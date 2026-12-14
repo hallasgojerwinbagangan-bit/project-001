@@ -2,6 +2,10 @@
 (() => {
   'use strict';
 
+  const RELEASE = 'menu-20261215-r3';
+  if (document.documentElement.dataset.p001AppRelease === RELEASE) return;
+  document.documentElement.dataset.p001AppRelease = RELEASE;
+
   const $ = id => document.getElementById(id);
   const list = value => Array.isArray(value) ? value : [];
   const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -330,6 +334,8 @@
   }
 
   function flatShelf() { return reducedMotion.matches || lowPower || !window.CSS?.supports('transform-style', 'preserve-3d'); }
+  // Desktop keeps three covers even in low-power mode. Native scroll-snap is mobile only.
+  function nativeShelf() { return mobile.matches && flatShelf(); }
 
   // Queue spans all loaded topics, even when the Library is filtered.
   function queueStats() {
@@ -457,7 +463,7 @@
     const nav = $('topic-nav');
     const groups = groupedTopics();
     $('sidebar').dataset.view = panelView;
-    $('panel-title').textContent = panelView === 'menu' ? 'Menu' : panelView === 'review' ? 'Review Queue' : 'Your bookshelf';
+    $('panel-title').textContent = panelView === 'menu' ? 'Menu' : panelView === 'review' ? 'Review Queue' : openBook ? 'Library' : 'Your bookshelf';
     $('panel-eyebrow').textContent = panelView === 'menu' ? 'PROJECT 001' : panelView === 'review' ? 'LOCAL PRACTICE' : 'YOUR LIBRARY';
     $('library-count').classList.toggle('hidden', panelView !== 'library');
     if (panelView === 'menu') { renderMenu(nav); return; }
@@ -475,8 +481,9 @@
       return;
     }
     const index = groups.findIndex(([subject]) => subject === activeBook);
-    const flat = flatShelf();
-    nav.innerHTML = `${back}<div class="shelf-stage${flat ? ' flat-shelf' : ''}" id="shelf-stage" aria-label="Book carousel" tabindex="0">${groups.map(([subject, topics], i) => {
+    const flat = nativeShelf();
+    const flatDesktop = !mobile.matches && flatShelf();
+    nav.innerHTML = `${back}<div class="shelf-stage${flat ? ' flat-shelf' : flatDesktop ? ' flat-desktop' : ''}" id="shelf-stage" aria-label="Book carousel" tabindex="0">${groups.map(([subject, topics], i) => {
       const visited = topics.filter(t => state.progress.visited.includes(t.meta.id)).length;
       const selected = i === index;
       let pos = 'offstage';
@@ -489,7 +496,7 @@
       const stage = $('shelf-stage');
       const cover = stage.children[index];
       // Defer until the panel has a layout; no recurring animation loop.
-      requestAnimationFrame(() => { if (stage.isConnected && cover) stage.scrollLeft = cover.offsetLeft - stage.offsetLeft - (stage.clientWidth - cover.offsetWidth)/2; });
+      requestAnimationFrame(() => { if (stage.isConnected && cover) stage.scrollLeft += cover.getBoundingClientRect().left + cover.offsetWidth/2 - stage.getBoundingClientRect().left - stage.clientWidth/2; });
     }
   }
 
@@ -964,8 +971,13 @@
     $('search-input').focus();
   }
 
+  function resetMenu() {
+    panelView = 'menu'; openBook = null; bookFilter = ''; swipe = null; ignoreClickUntil = 0;
+    renderSidebar();
+  }
+
   function openDrawer() {
-    panelView = 'menu'; openBook = null; bookFilter = '';
+    resetMenu();
     $('sidebar').classList.add('is-open');
     $('study-layout').classList.add('library-open');
     $('sidebar').inert = false;
@@ -976,7 +988,7 @@
       $('sidebar').setAttribute('role','dialog'); $('sidebar').setAttribute('aria-modal','true');
       $('topbar').inert = true; $('main-content').inert = true;
     }
-    renderSidebar(); renderResume(); $('sidebar').scrollTop=0; $('drawer-close').focus({preventScroll:true});
+    renderResume(); $('sidebar').scrollTop=0; $('drawer-close').focus({preventScroll:true});
   }
 
   function closeDrawer(restoreFocus = true) {
@@ -989,6 +1001,7 @@
     $('topbar').inert = false; $('main-content').inert = false;
     if (wasOpen && restoreFocus) $(mobile.matches?'menu-toggle':'rail-toggle').focus({preventScroll:true});
     $('sidebar').inert = true;
+    resetMenu();
   }
 
   function setTheme(theme, persist = true) {
@@ -1145,7 +1158,7 @@
     });
     $('topic-nav').addEventListener('pointerdown', e => {
       const stage=e.target.closest('#shelf-stage');
-      if(!stage || flatShelf() || !e.isPrimary || e.button!==0) return;
+      if(!stage || nativeShelf() || !e.isPrimary || e.button!==0) return;
       swipe={id:e.pointerId,x:e.clientX,y:e.clientY};
     });
     // Listen at window level so mouse drags ending outside the shelf still snap.
@@ -1262,6 +1275,8 @@
   function init() {
     bindEvents();
     closeDrawer(false);
+    // Reset on back-forward cache restoration too, on both layouts.
+    window.addEventListener('pageshow', e => { if (e.persisted) closeDrawer(false); });
     $('student-context').value = context;
     setTheme(storage.get('p001_theme'), false);
     updateNetwork();
