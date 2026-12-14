@@ -64,7 +64,7 @@ quiz:
       D is also a correct decision (true negative).
   - id: q3
     difficulty: medium
-    question: In quality control, a batch is acceptable if its mean weight equals 500 g (H0). Rejecting a good batch is an example of:
+    question: "In quality control, a batch is acceptable if its mean weight equals 500 g (H0). Rejecting a good batch is an example of:"
     choices:
       - "A. A Type I error (producer's risk)."
       - "B. A Type II error (consumer's risk)."
