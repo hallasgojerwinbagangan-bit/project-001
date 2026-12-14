@@ -24,6 +24,7 @@
   let quickReview = false;
   const CONTEXTS = ['Senior High', 'College (Broad)', 'Review for Upcoming College'];
   let context = CONTEXTS.includes(storage.get('p001_student_context')) ? storage.get('p001_student_context') : CONTEXTS[1];
+  let panelView = 'menu';
   let activeBook = null;
   let openBook = null;
   let bookFilter = '';
@@ -330,31 +331,159 @@
 
   function flatShelf() { return reducedMotion.matches || lowPower || !window.CSS?.supports('transform-style', 'preserve-3d'); }
 
+  // Queue spans all loaded topics, even when the Library is filtered.
+  function queueStats() {
+    const rows = state.topics.map(topic => {
+      const id = topic.meta.id;
+      return { topic, missed: savedMissed(topic).length, score: state.progress.bestQuiz[id],
+        visited: state.progress.visited.includes(id) };
+    });
+    const scores = rows.filter(r => typeof r.score === 'number');
+    return { rows, visited: rows.filter(r => r.visited).length,
+      avg: scores.length ? Math.round(scores.reduce((sum, r) => sum + r.score, 0) / scores.length) : null,
+      mastered: rows.filter(r => r.score === 100 && !r.missed).length,
+      pending: rows.reduce((sum, r) => sum + r.missed, 0) };
+  }
+
+  function weakRows(rows) {
+    return rows.filter(r => r.missed || !r.visited || typeof r.score !== 'number' || r.score < 80)
+      .sort((a, b) => (a.score ?? -1) - (b.score ?? -1) || b.missed - a.missed || a.topic.meta.title.localeCompare(b.topic.meta.title));
+  }
+
+  function switchPanel(view, focus = true) {
+    panelView = view;
+    openBook = null; bookFilter = '';
+    if (view === 'library') {
+      const subject = topicById(state.currentId)?.meta.subject;
+      if (groupedTopics().some(([name]) => name === subject)) activeBook = subject;
+    }
+    renderSidebar();
+    $('sidebar').scrollTop = 0;
+    if (focus) (view === 'menu' ? $('menu-library') : $('back-menu'))?.focus({preventScroll:true});
+  }
+
+  function renderMenu(nav) {
+    const { pending } = queueStats();
+    nav.innerHTML = `<p class="menu-intro">Choose how you want to study.</p>
+      <button type="button" class="feature-row" id="menu-library"><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h6v16H4zm10 0h6v16h-6M4 8h6m4 0h6"/></svg></span><span class="feature-copy"><strong>Library</strong><small>Browse subjects &amp; topics</small></span><span class="feature-chevron" aria-hidden="true">›</span></button>
+      <button type="button" class="feature-row" id="menu-review"><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 3 6m-3-6V6m0 6h6m2-4v5l3 2"/></svg></span><span class="feature-copy"><strong>Review Queue</strong><small>Missed questions · Weak spots · 5-min cram</small></span>${pending ? `<span class="queue-badge" aria-label="${pending} pending missed questions">${pending}</span>` : ''}<span class="feature-chevron" aria-hidden="true">›</span></button>`;
+  }
+
+  function renderQueue(nav) {
+    const stats = queueStats();
+    const missed = stats.rows.filter(r => r.missed).sort((a,b) => b.missed-a.missed || (a.score??-1)-(b.score??-1));
+    const weak = weakRows(stats.rows);
+    const row = (r, isMissed) => `<button type="button" class="queue-topic" ${isMissed ? 'data-queue-practice' : 'data-topic'}="${esc(r.topic.meta.id)}"><span><strong>${esc(r.topic.meta.title)}</strong><small>${isMissed ? `${r.missed} missed · Retake` : !r.visited ? 'Not visited · Open topic' : r.missed ? `${r.missed} missed · Open topic` : typeof r.score !== 'number' ? 'No quiz score · Open topic' : 'Open topic'}</small></span>${typeof r.score === 'number' ? `<span class="nav-score">${r.score}%</span>` : ''}</button>`;
+    nav.innerHTML = `<button type="button" id="back-menu" class="back-shelf">← Back to Menu</button><p class="menu-intro">Saved on this browser. Includes all loaded topics, regardless of study level.</p>
+      <section class="queue-section"><h3>Local study stats</h3><div class="queue-stats"><div><strong>${stats.visited}/${stats.rows.length}</strong><small>Visited</small></div><div><strong>${stats.avg === null ? '—' : stats.avg+'%'}</strong><small>Best avg.</small></div><div><strong>${stats.mastered}</strong><small>Mastered</small></div></div><p class="queue-note">Mastered = 100% best quiz and no saved mistakes.</p></section>
+      <section class="queue-section cram-launch"><p class="eyebrow">SHORT ON TIME?</p><h3>5-Minute Cram</h3><p>Up to 5 questions from weak topics, with formulas and common mistakes. No timer or score penalty.</p><button type="button" class="primary-btn" id="start-cram" ${stats.rows.some(r=>list(r.topic.meta.quiz).length) ? '' : 'disabled'}>Start rapid drill →</button></section>
+      <section class="queue-section"><h3>Missed questions <span class="queue-badge">${stats.pending}</span></h3>${missed.length ? missed.map(r=>row(r,true)).join('') : '<p class="queue-note">No saved mistakes yet. Try a topic quiz to build your review queue.</p><button type="button" class="queue-library" id="queue-library">Browse Library →</button>'}</section>
+      <section class="queue-section"><h3>Weak topics</h3><p class="queue-note">Unvisited or unscored first, then lowest best scores. Includes unscored topics, scores below 80% or saved mistakes.</p>${weak.length ? weak.map(r=>row(r,false)).join('') : '<p class="queue-note">No weak topics identified yet.</p>'}</section>`;
+  }
+
+  function cramItems() {
+    const { rows } = queueStats();
+    const weak = weakRows(rows);
+    // Prioritize recorded misses, then round-robin weak topics, then fill from other topics.
+    const ordered = [...weak, ...rows.filter(r=>!weak.includes(r))];
+    const pools = ordered.map(r=>({topic:r.topic, entries:quizEntries(r.topic)}));
+    const selected = [], seen = new Set();
+    function add(topic, entry) {
+      const key = JSON.stringify([topic.meta.id, entry.id]);
+      if (selected.length < 5 && !seen.has(key)) { seen.add(key); selected.push({topic, ...entry}); }
+    }
+    function roundRobin(buckets) {
+      for (let i=0; selected.length<5 && buckets.some(b=>b.entries.length>i);i++) {
+        for (const b of buckets) if (b.entries[i]) add(b.topic,b.entries[i]);
+      }
+    }
+    roundRobin(pools.map(b=>({...b,entries:b.entries.filter(e=>list(state.progress.missedByTopic[b.topic.meta.id]).includes(e.id))})));
+    roundRobin(pools.filter(b=>weak.some(r=>r.topic===b.topic)));
+    roundRobin(pools);
+    return selected;
+  }
+
+  function startCram() {
+    const items = cramItems();
+    if (!items.length) { notify('No quiz questions are available yet.'); return; }
+    const topics = [...new Set(items.map(e=>e.topic))];
+    const notes = topics.map(t=>{
+      const formulas = list(t.meta.formulas).slice(0,2);
+      const mistakes = list(t.meta.worked_problems).map(p=>text(p.common_mistakes)).filter(Boolean).slice(0,1);
+      return `<div class="cram-reference"><strong>${esc(t.meta.title)}</strong>${formulas.map(f=>`<div class="cram-formula"><span>${esc(f.name)}</span><code>${esc(f.expr)}</code></div>`).join('')}${mistakes.map(m=>`<p><strong>Watch out:</strong> ${esc(m)}</p>`).join('')}${!formulas.length && !mistakes.length ? '<p class="when">No formula or mistake note listed.</p>' : ''}</div>`;
+    }).join('');
+    const box = $('cram-content');
+    box.innerHTML = `<p class="muted">${items.length} questions · about 5 minutes. Your best full-quiz scores will not change. Each answer updates your saved mistakes.</p><details class="cram-notes" open><summary>Formula strip &amp; common mistakes</summary>${notes}</details><div id="cram-questions"></div><div id="cram-status" role="status" aria-live="polite">0 of ${items.length} answered</div><button type="button" id="cram-return" class="cram-return">← Return to Review Queue</button>`;
+    $('cram-return').addEventListener('click',endCram);
+    let answered=0, correct=0;
+    items.forEach(({topic,question,id}, index)=>{
+      const card=document.createElement('section'); card.className='quiz-card cram-card';
+      card.innerHTML=`<div class="card-kicker"><span>${index+1} / ${items.length}</span><span>${esc(question.difficulty || 'normal')}</span></div><p class="when">${esc(topic.meta.title)}</p><h3 id="cram-question-${index}">${esc(question.question)}</h3><div class="choices" role="group" aria-labelledby="cram-question-${index}"></div><div class="explanation hidden" aria-live="polite"><strong>Why:</strong> ${esc(question.explanation || 'No explanation supplied.')}</div>`;
+      const right=correctChoiceIndex(question);
+      const buttons=list(question.choices).map((choice,i)=>{
+        const c=choiceInfo(choice,i), b=document.createElement('button'); b.type='button';b.className='quiz-choice';
+        b.innerHTML=`<span class="choice-letter">${esc(c.letter)}</span><span class="choice-text">${esc(c.label)}</span><span class="choice-feedback"></span>`;
+        b.addEventListener('click',()=>{
+          if(card.dataset.done)return;card.dataset.done='1';answered++;
+          const ok=i===right; if(ok)correct++;
+          buttons.forEach((button,j)=>{button.disabled=true;if(j===right || j===i){button.classList.add(j===right?'correct':'wrong');button.querySelector('.choice-feedback').textContent=j===right?'Correct':'Wrong';}});
+          card.querySelector('.explanation').classList.remove('hidden');
+          const tid=topic.meta.id, pending=new Set(list(state.progress.missedByTopic[tid]));
+          if(ok)pending.delete(id);else pending.add(id);
+          if(pending.size)state.progress.missedByTopic[tid]=[...pending];else delete state.progress.missedByTopic[tid];
+          if(!state.progress.visited.includes(tid))state.progress.visited.push(tid);
+          saveProgress();
+          const status=$('cram-status');
+          status.textContent=answered===items.length?`Score: ${correct}/${items.length} (${Math.round(correct/items.length*100)}%). Saved mistakes updated.`:`${answered} of ${items.length} answered`;
+        });
+        card.querySelector('.choices').append(b);return b;
+      });
+      $('cram-questions').append(card);
+    });
+    showDialog($('cram-modal'));
+    $('cram-modal').scrollTop=0; $('cram-close').focus();
+  }
+
+  function endCram() {
+    if (!$('cram-modal').open) return;
+    closeDialog($('cram-modal'));
+    if (state.currentId) { const topic=topicById(state.currentId); if(topic)refreshSavedReview(topic); }
+    else if(loaded)renderHome();
+    openDrawer(); switchPanel('review');
+  }
+
   function renderSidebar() {
     clearTimeout(shelfScrollTimer);
     const nav = $('topic-nav');
     const groups = groupedTopics();
+    $('sidebar').dataset.view = panelView;
+    $('panel-title').textContent = panelView === 'menu' ? 'Menu' : panelView === 'review' ? 'Review Queue' : 'Your bookshelf';
+    $('panel-eyebrow').textContent = panelView === 'menu' ? 'PROJECT 001' : panelView === 'review' ? 'LOCAL PRACTICE' : 'YOUR LIBRARY';
+    $('library-count').classList.toggle('hidden', panelView !== 'library');
+    if (panelView === 'menu') { renderMenu(nav); return; }
+    if (panelView === 'review') { renderQueue(nav); return; }
+    const back = '<button type="button" id="back-menu" class="back-shelf">← Back to Menu</button>';
     const total = groups.reduce((sum, [,topics]) => sum + topics.length, 0);
     $('library-count').textContent = loaded ? `${total} of ${state.topics.length} topics · ${context}` : 'Loading your library…';
     if (!groups.some(([subject]) => subject === activeBook)) activeBook = groups[0]?.[0] || null;
     if (!groups.some(([subject]) => subject === openBook)) { openBook = null; bookFilter = ''; }
-    if (!groups.length) { nav.innerHTML = `<p class="muted">${loaded ? 'No topics available at this study level.' : 'Loading topics…'}</p>`; return; }
+    if (!groups.length) { nav.innerHTML = `${back}<p class="muted">${loaded ? 'No topics available at this study level.' : 'Loading topics…'}</p>`; return; }
     if (openBook) {
       const topics = groups.find(([subject]) => subject === openBook)[1];
-      nav.innerHTML = `<button type="button" id="back-shelf" class="back-shelf">← Back to shelf</button><h3 class="book-list-title">${esc(displaySubject(openBook))}</h3><label class="sr-only" for="book-filter">Filter topics</label><input id="book-filter" type="search" placeholder="Filter topics…" value="${esc(bookFilter)}" autocomplete="off"><div id="book-topic-list"></div>`;
+      nav.innerHTML = `${back}<button type="button" id="back-shelf" class="back-shelf">← Back to shelf</button><h3 class="book-list-title">${esc(displaySubject(openBook))}</h3><label class="sr-only" for="book-filter">Filter topics</label><input id="book-filter" type="search" placeholder="Filter topics…" value="${esc(bookFilter)}" autocomplete="off"><div id="book-topic-list"></div>`;
       renderBookRows(topics);
       return;
     }
     const index = groups.findIndex(([subject]) => subject === activeBook);
     const flat = flatShelf();
-    nav.innerHTML = `<div class="shelf-stage${flat ? ' flat-shelf' : ''}" id="shelf-stage" aria-label="Book carousel" tabindex="0">${groups.map(([subject, topics], i) => {
+    nav.innerHTML = `${back}<div class="shelf-stage${flat ? ' flat-shelf' : ''}" id="shelf-stage" aria-label="Book carousel" tabindex="0">${groups.map(([subject, topics], i) => {
       const visited = topics.filter(t => state.progress.visited.includes(t.meta.id)).length;
       const selected = i === index;
       let pos = 'offstage';
       if (selected) pos = 'front';
       else if (groups.length > 2 && i === (index - 1 + groups.length) % groups.length) pos = 'left';
       else if (i === (index + 1) % groups.length) pos = 'right';
-      return `<button type="button" class="book-cover cover-${coverStyle(subject)} ${pos}" data-book-index="${i}" aria-label="${esc(displaySubject(subject))}, ${topics.length} topics, ${visited} visited. ${selected ? 'Open topics' : 'Select book'}" ${selected ? 'aria-current="true"' : ''} ${!flat && (pos === 'offstage' || (mobile.matches && !selected)) ? 'tabindex="-1" aria-hidden="true"' : ''}><span class="cover-series">PROJECT 001 / STUDY LIBRARY</span><span class="cover-rule"></span><span class="cover-title">${esc(displaySubject(subject))}</span><span class="cover-count">${topics.length} ${topics.length === 1 ? 'topic' : 'topics'}</span><span class="cover-progress"><span class="cover-track"><span style="width:${visited/topics.length*100}%"></span></span><span>${visited}/${topics.length} visited</span></span></button>`;
+      return `<button type="button" class="book-cover cover-${coverStyle(subject)} ${pos}" data-book-index="${i}" aria-label="${esc(displaySubject(subject))}, ${topics.length} topics, ${visited} visited. Open topics" ${selected ? 'aria-current="true"' : ''} ${!flat && (pos === 'offstage' || (mobile.matches && !selected)) ? 'tabindex="-1" aria-hidden="true"' : ''}><span class="cover-series">PROJECT 001 / STUDY LIBRARY</span><span class="cover-rule"></span><span class="cover-title">${esc(displaySubject(subject))}</span><span class="cover-count">${topics.length} ${topics.length === 1 ? 'topic' : 'topics'}</span><span class="cover-progress"><span class="cover-track"><span style="width:${visited/topics.length*100}%"></span></span><span>${visited}/${topics.length} visited</span></span></button>`;
     }).join('')}</div><div class="shelf-controls"><button type="button" id="book-prev" aria-label="Previous book" ${groups.length<2?'disabled':''}>←</button><span id="shelf-position" aria-live="polite">${index+1} / ${groups.length}</span><button type="button" id="book-next" aria-label="Next book" ${groups.length<2?'disabled':''}>→</button></div><div class="shelf-dots" aria-label="Choose a book">${groups.map(([subject],i)=>`<button type="button" data-book-dot="${i}" aria-label="Select ${esc(displaySubject(subject))}" aria-pressed="${i===index}"><span></span></button>`).join('')}</div><button type="button" id="open-book" class="primary-btn">Open ${esc(displaySubject(activeBook))}</button><p class="shelf-hint">Swipe or use the arrows to browse.</p>`;
     if (flat) {
       const stage = $('shelf-stage');
@@ -394,7 +523,7 @@
         cover.tabIndex = hidden ? -1 : 0;
         if (hidden) cover.setAttribute('aria-hidden', 'true'); else cover.removeAttribute('aria-hidden');
         if (selected) cover.setAttribute('aria-current', 'true'); else cover.removeAttribute('aria-current');
-        cover.setAttribute('aria-label', `${displaySubject(subject)}, ${topics.length} topics, ${visited} visited. ${selected ? 'Open topics' : 'Select book'}`);
+        cover.setAttribute('aria-label', `${displaySubject(subject)}, ${topics.length} topics, ${visited} visited. Open topics`);
       });
       $('shelf-position').textContent = `${index+1} / ${groups.length}`;
       $('open-book').textContent = `Open ${displaySubject(activeBook)}`;
@@ -413,7 +542,8 @@
 
   function drillBook(subject = activeBook) {
     if (!groupedTopics().some(([name])=>name===subject)) return;
-    openBook = activeBook = subject; bookFilter = ''; renderSidebar();
+    panelView = 'library'; openBook = activeBook = subject; bookFilter = ''; renderSidebar();
+    $('sidebar').scrollTop = 0;
     $('back-shelf')?.focus({preventScroll:true});
   }
 
@@ -454,7 +584,7 @@
       <p class="intro">A free, focused reviewer for Industrial Engineering students and college entrance examinees. Explore the essentials of mathematics, statistics and physics, one concept at a time.</p>
       <div class="home-actions"><button id="start-first" class="primary-btn" type="button"${first ? ` data-topic="${esc(first.meta.id)}"` : ' disabled'}>Start studying <span aria-hidden="true">→</span></button><button id="home-search" type="button">Find a concept</button></div>
       <p class="home-note">${count} ${count === 1 ? 'topic' : 'topics'} available · No account needed · Learn at your own pace</p>
-    </div>${homeProgress()}${groups.length ? `<section class="home-library"><p class="eyebrow">THE COLLECTION</p><h2>Choose a subject</h2>${groups.map(([subject, topics], i) => `<button class="subject-card" type="button" data-home-book="${esc(subject)}"><span class="subject-number" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><span class="subject-copy"><strong>${esc(subject)}</strong><small>${topics.length} ${topics.length === 1 ? 'topic' : 'topics'} · Open collection</small></span><span aria-hidden="true">→</span></button>`).join('')}</section>` : ''}`;
+    </div>${homeProgress()}<button type="button" id="home-queue" class="home-queue">Open Review Queue →</button>${groups.length ? `<section class="home-library"><p class="eyebrow">THE COLLECTION</p><h2>Choose a subject</h2>${groups.map(([subject, topics], i) => `<button class="subject-card" type="button" data-home-book="${esc(subject)}"><span class="subject-number" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><span class="subject-copy"><strong>${esc(subject)}</strong><small>${topics.length} ${topics.length === 1 ? 'topic' : 'topics'} · Open collection</small></span><span aria-hidden="true">→</span></button>`).join('')}</section>` : ''}`;
     renderSidebar(); renderResume(); resetScroll();
   }
 
@@ -825,7 +955,7 @@
   }
 
   function openSearch() {
-    if ($('import-modal').open || $('copy-modal').open || $('print-modal').open) return;
+    if ($('import-modal').open || $('copy-modal').open || $('print-modal').open || $('cram-modal').open) return;
     if (!$('search-modal').open) {
       $('search-input').value = '';
       renderSearch('');
@@ -835,18 +965,18 @@
   }
 
   function openDrawer() {
-    openBook = null; bookFilter = '';
+    panelView = 'menu'; openBook = null; bookFilter = '';
     $('sidebar').classList.add('is-open');
     $('study-layout').classList.add('library-open');
     $('sidebar').inert = false;
     for (const id of ['menu-toggle','rail-toggle']) $(id).setAttribute('aria-expanded','true');
-    $('menu-toggle').setAttribute('aria-label','Close topic library');
+    $('menu-toggle').setAttribute('aria-label','Close menu');
     if (mobile.matches) {
       $('drawer-backdrop').classList.remove('hidden'); document.body.classList.add('drawer-open');
       $('sidebar').setAttribute('role','dialog'); $('sidebar').setAttribute('aria-modal','true');
       $('topbar').inert = true; $('main-content').inert = true;
     }
-    renderSidebar(); $('drawer-close').focus({preventScroll:true});
+    renderSidebar(); renderResume(); $('sidebar').scrollTop=0; $('drawer-close').focus({preventScroll:true});
   }
 
   function closeDrawer(restoreFocus = true) {
@@ -854,7 +984,7 @@
     $('sidebar').classList.remove('is-open'); $('study-layout').classList.remove('library-open');
     $('drawer-backdrop').classList.add('hidden'); document.body.classList.remove('drawer-open');
     for (const id of ['menu-toggle','rail-toggle']) $(id).setAttribute('aria-expanded','false');
-    $('menu-toggle').setAttribute('aria-label','Open topic library');
+    $('menu-toggle').setAttribute('aria-label','Open menu');
     $('sidebar').removeAttribute('role'); $('sidebar').removeAttribute('aria-modal');
     $('topbar').inert = false; $('main-content').inert = false;
     if (wasOpen && restoreFocus) $(mobile.matches?'menu-toggle':'rail-toggle').focus({preventScroll:true});
@@ -964,6 +1094,7 @@
       const copy = e.target.closest('.copy-solution');
       if (mode) setReaderMode(mode.dataset.mode);
       else if (practice) openPractice(practice.dataset.practice);
+      else if (e.target.closest('#home-queue')) {openDrawer();switchPanel('review');}
       else if (homeBook) { openDrawer(); drillBook(homeBook.dataset.homeBook); }
       else if (e.target.closest('#practice-toggle')) {
         const open = $('practice-list').classList.toggle('hidden') === false;
@@ -994,12 +1125,14 @@
       const cover = e.target.closest('[data-book-index]');
       const dot = e.target.closest('[data-book-dot]');
       if (cover && performance.now() < ignoreClickUntil) return;
-      if (topic) openTopic(topic.dataset.topic);
-      else if (cover) {
-        const subject = groupedTopics()[Number(cover.dataset.bookIndex)]?.[0];
-        if (subject === activeBook) drillBook(subject);
-        else selectBook(Number(cover.dataset.bookIndex), true);
-      } else if (dot) selectBook(Number(dot.dataset.bookDot), true);
+      const practice = e.target.closest('[data-queue-practice]');
+      if (practice) openPractice(practice.dataset.queuePractice);
+      else if (topic) openTopic(topic.dataset.topic);
+      else if (e.target.closest('#menu-library,#queue-library')) switchPanel('library');
+      else if (e.target.closest('#menu-review')) switchPanel('review');
+      else if (e.target.closest('#back-menu')) switchPanel('menu');
+      else if (e.target.closest('#start-cram')) startCram();
+      else if (cover) drillBook(groupedTopics()[Number(cover.dataset.bookIndex)]?.[0]); else if (dot) selectBook(Number(dot.dataset.bookDot), true);
       else if (e.target.closest('#book-prev')) moveBook(-1, true);
       else if (e.target.closest('#book-next')) moveBook(1, true);
       else if (e.target.closest('#open-book')) drillBook();
@@ -1035,7 +1168,7 @@
         const i=Number(nearest.dataset.bookIndex),groups=groupedTopics();
         if(!groups[i])return;
         activeBook=groups[i][0];
-        covers.forEach((c,j)=>{c.classList.toggle('front',j===i);c.removeAttribute('aria-current');c.setAttribute('aria-label',`${displaySubject(groups[j][0])}, ${groups[j][1].length} topics. ${j===i?'Open topics':'Select book'}`);});nearest.setAttribute('aria-current','true');
+        covers.forEach((c,j)=>{c.classList.toggle('front',j===i);c.removeAttribute('aria-current');c.setAttribute('aria-label',`${displaySubject(groups[j][0])}, ${groups[j][1].length} topics. Open topics`);});nearest.setAttribute('aria-current','true');
         $('shelf-position').textContent=`${i+1} / ${groups.length}`;
         $('open-book').textContent=`Open ${displaySubject(activeBook)}`;
         $('topic-nav').querySelectorAll('[data-book-dot]').forEach((d,j)=>d.setAttribute('aria-pressed',String(i===j)));
@@ -1061,6 +1194,7 @@
       showDialog($('import-modal')); $('import-text').focus();
     });
     for (const id of ['import-cancel', 'import-close']) $(id).addEventListener('click', () => closeDialog($('import-modal')));
+    $('cram-close').addEventListener('click', endCram);
     $('copy-close').addEventListener('click', () => closeDialog($('copy-modal')));
     $('import-form').addEventListener('submit', e => {
       e.preventDefault();
@@ -1082,8 +1216,8 @@
       }
     });
     for (const dialog of document.querySelectorAll('dialog.modal')) {
-      dialog.addEventListener('cancel', e => { e.preventDefault(); closeDialog(dialog); });
-      dialog.addEventListener('click', e => { if (e.target === dialog) closeDialog(dialog); });
+      dialog.addEventListener('cancel', e => { e.preventDefault(); if(dialog.id==='cram-modal')endCram();else closeDialog(dialog); });
+      dialog.addEventListener('click', e => { if (e.target === dialog) {if(dialog.id==='cram-modal')endCram();else closeDialog(dialog);} });
     }
     document.querySelector('.skip-link').addEventListener('click', e => {
       e.preventDefault(); $('reader').focus(); $('reader').scrollIntoView({ block: 'start' });
@@ -1092,7 +1226,7 @@
       if (e.isComposing) return;
       if (e.key === 'Escape') {
         const dialog = document.querySelector('dialog[open]');
-        if (dialog) { e.preventDefault(); closeDialog(dialog); return; }
+        if (dialog) { e.preventDefault(); if(dialog.id==='cram-modal')endCram();else closeDialog(dialog); return; }
       }
       if ($('sidebar').classList.contains('is-open')) {
         if (e.key === 'Escape') { e.preventDefault(); closeDrawer(); return; }
@@ -1108,7 +1242,7 @@
       const typing = target instanceof HTMLElement && (target.matches('input,textarea,select') || target.isContentEditable);
       const shortcut = (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k';
       if (shortcut || (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey)) {
-        if ($('import-modal').open || $('copy-modal').open || $('print-modal').open) return;
+        if ($('import-modal').open || $('copy-modal').open || $('print-modal').open || $('cram-modal').open) return;
         e.preventDefault(); openSearch();
       }
     });
