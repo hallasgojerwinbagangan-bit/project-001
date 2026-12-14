@@ -129,7 +129,7 @@ worked_problems:
     common_mistakes: >
       Using sigma directly instead of SE = sigma / sqrt(n), or multiplying 1.96 by sigma instead of by the standard error.
   - id: w2
-    problem: A process is designed for a mean cycle time of 30 minutes (H0: mu = 30, Ha: mu != 30). A sample of n = 36 has mean x_bar = 32 minutes, with sigma = 6 minutes. Test at alpha = 0.05 using critical z = +/-1.96.
+    problem: "A process is designed for a mean cycle time of 30 minutes (H0: mu = 30, Ha: mu != 30). A sample of n = 36 has mean x_bar = 32 minutes, with sigma = 6 minutes. Test at alpha = 0.05 using critical z = +/-1.96."
     given: "mu_0 = 30, x_bar = 32, sigma = 6, n = 36, alpha = 0.05, z_crit = +/-1.96"
     required: "Test statistic z and hypothesis-test decision"
     steps:
