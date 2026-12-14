@@ -85,7 +85,7 @@ quiz:
       D subtracts 1.5 instead of adding.
   - id: q5
     difficulty: medium
-    question: A z-score of -2.1 indicates that the raw value is:
+    question: "A z-score of -2.1 indicates that the raw value is:"
     choices:
       - "A. 2.1 units below zero."
       - "B. 2.1 standard deviations below the mean."
