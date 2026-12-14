@@ -22,6 +22,17 @@
   let loaded = false;
   let reviewing = false;
   let quickReview = false;
+  const CONTEXTS = ['Senior High', 'College (Broad)', 'Review for Upcoming College'];
+  let context = CONTEXTS.includes(storage.get('p001_student_context')) ? storage.get('p001_student_context') : CONTEXTS[1];
+  let activeBook = null;
+  let openBook = null;
+  let bookFilter = '';
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const lowPower = (navigator.deviceMemory > 0 && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency <= 2);
+  let swipe = null;
+  let ignoreClickUntil = 0;
+  let shelfScrollTimer;
+
 
   function normalizeProgress(value) {
     if (!record(value)) value = {};
@@ -228,17 +239,38 @@
     }
   }
 
+  // Exact live-repository IDs; no changes to topics.json or Markdown files.
+  // Future IDs are included only in College (Broad) until explicitly mapped.
+  const SENIOR_HIGH_IDS = new Set([
+    'math-functions', 'math-quadratics', 'math-systems-linear', 'math-trigonometry',
+    'stats-descriptive', 'stats-probability-counting', 'stats-normal-zscores',
+    'physics-units-vectors-kinematics', 'physics-newtons-laws-fbd', 'physics-work-energy-power'
+  ]);
+  const COLLEGE_REVIEW_IDS = new Set([
+    ...SENIOR_HIGH_IDS, 'math-limits-derivatives', 'physics-momentum-collisions'
+  ]);
+  function topicRelevant(topic) {
+    if (context === 'College (Broad)') return true;
+    return (context === 'Senior High' ? SENIOR_HIGH_IDS : COLLEGE_REVIEW_IDS).has(topic.meta.id);
+  }
+
   function groupedTopics() {
     const groups = new Map();
-    for (const t of state.topics) {
-      const subject = t.meta.subject;
-      if (!groups.has(subject)) groups.set(subject, []);
-      groups.get(subject).push(t);
+    for (const t of state.topics.filter(topicRelevant)) {
+      if (!groups.has(t.meta.subject)) groups.set(t.meta.subject, []);
+      groups.get(t.meta.subject).push(t);
     }
-    return [...groups.entries()].sort((a, b) => {
-      const rank = s => SUBJECTS.includes(s) ? SUBJECTS.indexOf(s) : SUBJECTS.length;
-      return rank(a[0]) - rank(b[0]);
-    });
+    return [...groups.entries()].sort((a,b) => a[0].localeCompare(b[0], 'en'));
+  }
+
+  function setContext(value) {
+    if (!CONTEXTS.includes(value)) return;
+    context = value;
+    $('student-context').value = context;
+    if (!storage.set('p001_student_context', context)) notify('Study level changed for this session only.');
+    bookFilter = '';
+    if (!state.currentId) renderHome();
+    else renderSidebar();
   }
 
   function topicById(id) { return state.topics.find(t => t.meta.id === id); }
@@ -285,14 +317,104 @@
     $('network-detail').textContent = offline ? (state.topics.length ? 'Loaded topics still work. Keep this page open.' : 'No topics loaded yet. Reconnect to load the library.') : 'Study at your own pace.';
   }
 
+  function displaySubject(subject) {
+    return subject === SUBJECTS[1] ? 'Statistics & Probability' : subject;
+  }
+
+  function coverStyle(subject) {
+    if (subject === SUBJECTS[0]) return 'math';
+    if (subject === SUBJECTS[1]) return 'stats';
+    if (subject === SUBJECTS[2]) return 'physics';
+    return 'other';
+  }
+
+  function flatShelf() { return reducedMotion.matches || lowPower || !window.CSS?.supports('transform-style', 'preserve-3d'); }
+
   function renderSidebar() {
+    clearTimeout(shelfScrollTimer);
     const nav = $('topic-nav');
-    nav.innerHTML = groupedTopics().map(([subject, topics]) => `<h4>${esc(subject)}</h4>${topics.map(t => {
-      const id = t.meta.id;
-      const active = state.currentId === id;
-      const score = own(state.progress.bestQuiz, id) ? `<span class="nav-score" aria-label="Best quiz score ${state.progress.bestQuiz[id]} percent">${state.progress.bestQuiz[id]}%</span>` : '';
-      return `<button type="button" class="nav-item${active ? ' active' : ''}" data-topic="${esc(id)}"${active ? ' aria-current="page"' : ''}><span class="nav-title">${esc(t.meta.title)}</span>${score}</button>`;
-    }).join('')}`).join('') || `<p class="muted">${loaded ? 'No topics available.' : 'Loading topics…'}</p>`;
+    const groups = groupedTopics();
+    const total = groups.reduce((sum, [,topics]) => sum + topics.length, 0);
+    $('library-count').textContent = loaded ? `${total} of ${state.topics.length} topics · ${context}` : 'Loading your library…';
+    if (!groups.some(([subject]) => subject === activeBook)) activeBook = groups[0]?.[0] || null;
+    if (!groups.some(([subject]) => subject === openBook)) { openBook = null; bookFilter = ''; }
+    if (!groups.length) { nav.innerHTML = `<p class="muted">${loaded ? 'No topics available at this study level.' : 'Loading topics…'}</p>`; return; }
+    if (openBook) {
+      const topics = groups.find(([subject]) => subject === openBook)[1];
+      nav.innerHTML = `<button type="button" id="back-shelf" class="back-shelf">← Back to shelf</button><h3 class="book-list-title">${esc(displaySubject(openBook))}</h3><label class="sr-only" for="book-filter">Filter topics</label><input id="book-filter" type="search" placeholder="Filter topics…" value="${esc(bookFilter)}" autocomplete="off"><div id="book-topic-list"></div>`;
+      renderBookRows(topics);
+      return;
+    }
+    const index = groups.findIndex(([subject]) => subject === activeBook);
+    const flat = flatShelf();
+    nav.innerHTML = `<div class="shelf-stage${flat ? ' flat-shelf' : ''}" id="shelf-stage" aria-label="Book carousel" tabindex="0">${groups.map(([subject, topics], i) => {
+      const visited = topics.filter(t => state.progress.visited.includes(t.meta.id)).length;
+      const selected = i === index;
+      let pos = 'offstage';
+      if (selected) pos = 'front';
+      else if (groups.length > 2 && i === (index - 1 + groups.length) % groups.length) pos = 'left';
+      else if (i === (index + 1) % groups.length) pos = 'right';
+      return `<button type="button" class="book-cover cover-${coverStyle(subject)} ${pos}" data-book-index="${i}" aria-label="${esc(displaySubject(subject))}, ${topics.length} topics, ${visited} visited. ${selected ? 'Open topics' : 'Select book'}" ${selected ? 'aria-current="true"' : ''} ${!flat && (pos === 'offstage' || (mobile.matches && !selected)) ? 'tabindex="-1" aria-hidden="true"' : ''}><span class="cover-series">PROJECT 001 / STUDY LIBRARY</span><span class="cover-rule"></span><span class="cover-title">${esc(displaySubject(subject))}</span><span class="cover-count">${topics.length} ${topics.length === 1 ? 'topic' : 'topics'}</span><span class="cover-progress"><span class="cover-track"><span style="width:${visited/topics.length*100}%"></span></span><span>${visited}/${topics.length} visited</span></span></button>`;
+    }).join('')}</div><div class="shelf-controls"><button type="button" id="book-prev" aria-label="Previous book" ${groups.length<2?'disabled':''}>←</button><span id="shelf-position" aria-live="polite">${index+1} / ${groups.length}</span><button type="button" id="book-next" aria-label="Next book" ${groups.length<2?'disabled':''}>→</button></div><div class="shelf-dots" aria-label="Choose a book">${groups.map(([subject],i)=>`<button type="button" data-book-dot="${i}" aria-label="Select ${esc(displaySubject(subject))}" aria-pressed="${i===index}"><span></span></button>`).join('')}</div><button type="button" id="open-book" class="primary-btn">Open ${esc(displaySubject(activeBook))}</button><p class="shelf-hint">Swipe or use the arrows to browse.</p>`;
+    if (flat) {
+      const stage = $('shelf-stage');
+      const cover = stage.children[index];
+      // Defer until the panel has a layout; no recurring animation loop.
+      requestAnimationFrame(() => { if (stage.isConnected && cover) stage.scrollLeft = cover.offsetLeft - stage.offsetLeft - (stage.clientWidth - cover.offsetWidth)/2; });
+    }
+  }
+
+  function renderBookRows(topics = groupedTopics().find(([subject])=>subject===openBook)?.[1] || []) {
+    const query = bookFilter.trim().toLowerCase();
+    $('book-topic-list').innerHTML = topics.map((t,i) => ({t,i})).filter(({t}) => `${t.meta.title} ${t.meta.id}`.toLowerCase().includes(query)).map(({t,i}) => {
+      const id = t.meta.id, active = state.currentId === id;
+      const score = own(state.progress.bestQuiz,id) ? `<span class="nav-score" aria-label="Best quiz score ${state.progress.bestQuiz[id]} percent">${state.progress.bestQuiz[id]}%</span>` : '';
+      return `<button type="button" class="nav-item${active?' active':''}" data-topic="${esc(id)}" title="${esc(t.meta.title)}"${active?' aria-current="page"':''}><span class="nav-index">${String(i+1).padStart(2,'0')}</span><span class="nav-title">${esc(t.meta.title)}</span>${score}</button>`;
+    }).join('') || '<p class="muted">No matching topics.</p>';
+  }
+
+  function selectBook(index, focus = false) {
+    const groups = groupedTopics();
+    if (!groups.length) return;
+    index = (index % groups.length + groups.length) % groups.length;
+    activeBook = groups[index][0];
+    const stage = $('shelf-stage');
+    if (!stage || stage.children.length !== groups.length || openBook) {
+      renderSidebar();
+    } else {
+      const flat = stage.classList.contains('flat-shelf');
+      [...stage.children].forEach((cover, i) => {
+        const [subject, topics] = groups[i];
+        const visited = topics.filter(t => state.progress.visited.includes(t.meta.id)).length;
+        const selected = i === index;
+        const position = selected ? 'front' : groups.length > 2 && i === (index - 1 + groups.length) % groups.length ? 'left' : i === (index + 1) % groups.length ? 'right' : 'offstage';
+        cover.classList.remove('front', 'left', 'right', 'offstage');
+        cover.classList.add(position);
+        const hidden = !flat && (position === 'offstage' || (mobile.matches && !selected));
+        cover.tabIndex = hidden ? -1 : 0;
+        if (hidden) cover.setAttribute('aria-hidden', 'true'); else cover.removeAttribute('aria-hidden');
+        if (selected) cover.setAttribute('aria-current', 'true'); else cover.removeAttribute('aria-current');
+        cover.setAttribute('aria-label', `${displaySubject(subject)}, ${topics.length} topics, ${visited} visited. ${selected ? 'Open topics' : 'Select book'}`);
+      });
+      $('shelf-position').textContent = `${index+1} / ${groups.length}`;
+      $('open-book').textContent = `Open ${displaySubject(activeBook)}`;
+      $('topic-nav').querySelectorAll('[data-book-dot]').forEach((dot,i)=>dot.setAttribute('aria-pressed',String(i===index)));
+      if (flat) {
+        const cover = stage.children[index];
+        stage.scrollLeft += cover.getBoundingClientRect().left + cover.offsetWidth/2 - stage.getBoundingClientRect().left - stage.clientWidth/2;
+      }
+    }
+    if (focus) $('shelf-stage')?.focus({preventScroll:true});
+  }
+
+  function moveBook(delta, focus = false) {
+    selectBook(groupedTopics().findIndex(([subject])=>subject===activeBook)+delta, focus);
+  }
+
+  function drillBook(subject = activeBook) {
+    if (!groupedTopics().some(([name])=>name===subject)) return;
+    openBook = activeBook = subject; bookFilter = ''; renderSidebar();
+    $('back-shelf')?.focus({preventScroll:true});
   }
 
   function renderResume() {
@@ -323,8 +445,8 @@
     $('reader').classList.remove('quick-review');
     document.title = 'Project 001 — Study without distractions';
     const groups = groupedTopics();
-    const first = topicById('math-functions') || groups[0]?.[1][0];
-    const count = state.topics.length;
+    const first = groups.flatMap(([,topics])=>topics).find(t=>t.meta.id==='math-functions') || groups[0]?.[1][0];
+    const count = groups.reduce((sum,[,topics])=>sum+topics.length,0);
     $('reader').innerHTML = `<div class="empty-state">
       <p class="eyebrow">PROJECT 001 / STUDY SPACE</p>
       <p class="trust-line">Free forever · No login · Works offline once loaded · No ads</p><p class="when offline-note">Keep this page open when offline. Reopening or refreshing offline depends on your browser cache.</p>
@@ -332,7 +454,7 @@
       <p class="intro">A free, focused reviewer for Industrial Engineering students and college entrance examinees. Explore the essentials of mathematics, statistics and physics, one concept at a time.</p>
       <div class="home-actions"><button id="start-first" class="primary-btn" type="button"${first ? ` data-topic="${esc(first.meta.id)}"` : ' disabled'}>Start studying <span aria-hidden="true">→</span></button><button id="home-search" type="button">Find a concept</button></div>
       <p class="home-note">${count} ${count === 1 ? 'topic' : 'topics'} available · No account needed · Learn at your own pace</p>
-    </div>${homeProgress()}${groups.length ? `<section class="home-library"><p class="eyebrow">THE COLLECTION</p><h2>Choose a subject</h2>${groups.map(([subject, topics], i) => `<button class="subject-card" type="button" data-topic="${esc(topics[0].meta.id)}"><span class="subject-number" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><span class="subject-copy"><strong>${esc(subject)}</strong><small>${topics.length} ${topics.length === 1 ? 'topic' : 'topics'} · Open collection</small></span><span aria-hidden="true">→</span></button>`).join('')}</section>` : ''}`;
+    </div>${homeProgress()}${groups.length ? `<section class="home-library"><p class="eyebrow">THE COLLECTION</p><h2>Choose a subject</h2>${groups.map(([subject, topics], i) => `<button class="subject-card" type="button" data-home-book="${esc(subject)}"><span class="subject-number" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><span class="subject-copy"><strong>${esc(subject)}</strong><small>${topics.length} ${topics.length === 1 ? 'topic' : 'topics'} · Open collection</small></span><span aria-hidden="true">→</span></button>`).join('')}</section>` : ''}`;
     renderSidebar(); renderResume(); resetScroll();
   }
 
@@ -713,30 +835,30 @@
   }
 
   function openDrawer() {
-    if (!mobile.matches) return;
+    openBook = null; bookFilter = '';
     $('sidebar').classList.add('is-open');
-    $('drawer-backdrop').classList.remove('hidden');
-    document.body.classList.add('drawer-open');
-    $('menu-toggle').setAttribute('aria-expanded', 'true');
-    $('menu-toggle').setAttribute('aria-label', 'Close topic library');
-    $('sidebar').setAttribute('role', 'dialog');
-    $('sidebar').setAttribute('aria-modal', 'true');
+    $('study-layout').classList.add('library-open');
     $('sidebar').inert = false;
-    $('topbar').inert = true; $('main-content').inert = true;
-    $('drawer-close').focus();
+    for (const id of ['menu-toggle','rail-toggle']) $(id).setAttribute('aria-expanded','true');
+    $('menu-toggle').setAttribute('aria-label','Close topic library');
+    if (mobile.matches) {
+      $('drawer-backdrop').classList.remove('hidden'); document.body.classList.add('drawer-open');
+      $('sidebar').setAttribute('role','dialog'); $('sidebar').setAttribute('aria-modal','true');
+      $('topbar').inert = true; $('main-content').inert = true;
+    }
+    renderSidebar(); $('drawer-close').focus({preventScroll:true});
   }
 
   function closeDrawer(restoreFocus = true) {
     const wasOpen = $('sidebar').classList.contains('is-open');
-    $('sidebar').classList.remove('is-open');
-    $('drawer-backdrop').classList.add('hidden');
-    document.body.classList.remove('drawer-open');
-    $('menu-toggle').setAttribute('aria-expanded', 'false');
-    $('menu-toggle').setAttribute('aria-label', 'Open topic library');
+    $('sidebar').classList.remove('is-open'); $('study-layout').classList.remove('library-open');
+    $('drawer-backdrop').classList.add('hidden'); document.body.classList.remove('drawer-open');
+    for (const id of ['menu-toggle','rail-toggle']) $(id).setAttribute('aria-expanded','false');
+    $('menu-toggle').setAttribute('aria-label','Open topic library');
     $('sidebar').removeAttribute('role'); $('sidebar').removeAttribute('aria-modal');
     $('topbar').inert = false; $('main-content').inert = false;
-    if (wasOpen && restoreFocus && mobile.matches) $('menu-toggle').focus();
-    $('sidebar').inert = mobile.matches;
+    if (wasOpen && restoreFocus) $(mobile.matches?'menu-toggle':'rail-toggle').focus({preventScroll:true});
+    $('sidebar').inert = true;
   }
 
   function setTheme(theme, persist = true) {
@@ -837,10 +959,12 @@
       const topic = e.target.closest('[data-topic]');
       const mode = e.target.closest('[data-mode]');
       const practice = e.target.closest('[data-practice]');
+      const homeBook = e.target.closest('[data-home-book]');
       const expand = e.target.closest('.expand-steps');
       const copy = e.target.closest('.copy-solution');
       if (mode) setReaderMode(mode.dataset.mode);
       else if (practice) openPractice(practice.dataset.practice);
+      else if (homeBook) { openDrawer(); drillBook(homeBook.dataset.homeBook); }
       else if (e.target.closest('#practice-toggle')) {
         const open = $('practice-list').classList.toggle('hidden') === false;
         $('practice-toggle').setAttribute('aria-expanded', String(open));
@@ -867,12 +991,62 @@
     });
     $('sidebar').addEventListener('click', e => {
       const topic = e.target.closest('[data-topic]');
+      const cover = e.target.closest('[data-book-index]');
+      const dot = e.target.closest('[data-book-dot]');
+      if (cover && performance.now() < ignoreClickUntil) return;
       if (topic) openTopic(topic.dataset.topic);
+      else if (cover) {
+        const subject = groupedTopics()[Number(cover.dataset.bookIndex)]?.[0];
+        if (subject === activeBook) drillBook(subject);
+        else selectBook(Number(cover.dataset.bookIndex), true);
+      } else if (dot) selectBook(Number(dot.dataset.bookDot), true);
+      else if (e.target.closest('#book-prev')) moveBook(-1, true);
+      else if (e.target.closest('#book-next')) moveBook(1, true);
+      else if (e.target.closest('#open-book')) drillBook();
+      else if (e.target.closest('#back-shelf')) { openBook=null; bookFilter=''; renderSidebar(); $('shelf-stage')?.focus(); }
     });
-    $('menu-toggle').addEventListener('click', () => $('sidebar').classList.contains('is-open') ? closeDrawer() : openDrawer());
-    $('drawer-close').addEventListener('click', () => closeDrawer());
-    $('drawer-backdrop').addEventListener('click', () => closeDrawer());
-    mobile.addEventListener('change', () => closeDrawer(false));
+    $('topic-nav').addEventListener('input', e => { if(e.target.id==='book-filter'){bookFilter=e.target.value;renderBookRows();} });
+    $('topic-nav').addEventListener('keydown',e=>{
+      if(!e.target.closest('#shelf-stage') || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
+      e.preventDefault();moveBook(e.key==='ArrowLeft'?-1:1,true);
+    });
+    $('topic-nav').addEventListener('pointerdown', e => {
+      const stage=e.target.closest('#shelf-stage');
+      if(!stage || flatShelf() || !e.isPrimary || e.button!==0) return;
+      swipe={id:e.pointerId,x:e.clientX,y:e.clientY};
+    });
+    // Listen at window level so mouse drags ending outside the shelf still snap.
+    window.addEventListener('pointerup', e => {
+      if(!swipe || swipe.id!==e.pointerId) return;
+      const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y; swipe=null;
+      if(Math.abs(dx)>38 && Math.abs(dx)>Math.abs(dy)*1.3){ignoreClickUntil=performance.now()+350;moveBook(dx<0?1:-1);}
+    });
+    window.addEventListener('pointercancel',()=>{swipe=null;});
+    // Native scrolling in reduced-motion/weak-device mode; update without rebuilding the scroller.
+    $('topic-nav').addEventListener('scroll',e=>{
+      const stage=e.target;
+      if(stage.id!=='shelf-stage' || !stage.classList.contains('flat-shelf'))return;
+      clearTimeout(shelfScrollTimer);
+      shelfScrollTimer=setTimeout(()=>{
+        if(!stage.isConnected || !stage.clientWidth)return;
+        const center=stage.getBoundingClientRect().left+stage.clientWidth/2;
+        const covers=[...stage.querySelectorAll('.book-cover')];
+        const nearest=covers.reduce((best,c)=>Math.abs(c.getBoundingClientRect().left+c.offsetWidth/2-center)<Math.abs(best.getBoundingClientRect().left+best.offsetWidth/2-center)?c:best,covers[0]);
+        const i=Number(nearest.dataset.bookIndex),groups=groupedTopics();
+        if(!groups[i])return;
+        activeBook=groups[i][0];
+        covers.forEach((c,j)=>{c.classList.toggle('front',j===i);c.removeAttribute('aria-current');c.setAttribute('aria-label',`${displaySubject(groups[j][0])}, ${groups[j][1].length} topics. ${j===i?'Open topics':'Select book'}`);});nearest.setAttribute('aria-current','true');
+        $('shelf-position').textContent=`${i+1} / ${groups.length}`;
+        $('open-book').textContent=`Open ${displaySubject(activeBook)}`;
+        $('topic-nav').querySelectorAll('[data-book-dot]').forEach((d,j)=>d.setAttribute('aria-pressed',String(i===j)));
+      },100);
+    },true);
+    $('student-context').addEventListener('change',e=>setContext(e.target.value));
+    for(const id of ['menu-toggle','rail-toggle']) $(id).addEventListener('click',()=> $('sidebar').classList.contains('is-open')?closeDrawer():openDrawer());
+    $('drawer-close').addEventListener('click',()=>closeDrawer());
+    $('drawer-backdrop').addEventListener('click',()=>closeDrawer());
+    mobile.addEventListener('change',()=>closeDrawer(false));
+    reducedMotion.addEventListener('change',renderSidebar);
     $('theme-toggle').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'warm' ? 'white' : 'warm'));
     $('export-btn').addEventListener('click', () => copyText(encodeProgress(state.progress), 'Progress code copied.'));
     $('share-btn').addEventListener('click', shareTopic);
@@ -922,8 +1096,8 @@
       }
       if ($('sidebar').classList.contains('is-open')) {
         if (e.key === 'Escape') { e.preventDefault(); closeDrawer(); return; }
-        if (e.key === 'Tab') {
-          const items = [...$('sidebar').querySelectorAll('button:not(:disabled),a[href]')].filter(el => el.getClientRects().length);
+        if (mobile.matches && e.key === 'Tab') {
+          const items = [...$('sidebar').querySelectorAll('button:not(:disabled),a[href],input,[tabindex="0"]')].filter(el => el.tabIndex >= 0 && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden');
           const first = items[0], last = items[items.length - 1];
           if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last?.focus(); }
           else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus(); }
@@ -954,6 +1128,7 @@
   function init() {
     bindEvents();
     closeDrawer(false);
+    $('student-context').value = context;
     setTheme(storage.get('p001_theme'), false);
     updateNetwork();
     if (/Mac|iPhone|iPad/i.test(navigator.platform || '')) $('shortcut-label').textContent = '⌘ K';
