@@ -502,3 +502,20 @@ textarea {display:block;width:100%;max-width:100%;min-height:110px;resize:vertic
 @media print {.home-queue {display:none!important}}
 
 .cram-return {width:100%;margin-top:12px;color:var(--accent);font-weight:600}
+
+/* Menu consistency release: desktop and mobile share the same panel state. */
+:root { --p001-release: menu-20261215-r3; }
+#release-warning {max-width:72ch;width:100%;border:1px solid var(--border);border-radius:8px;padding:12px;margin:0 0 20px;background:var(--note-bg);color:var(--note);font-size:13px;line-height:1.5}
+@media screen and (min-width:821px) {
+  #study-layout:not(.library-open) #sidebar {display:none!important}
+  #study-layout.library-open #sidebar.is-open {display:flex}
+  #study-layout:not(.library-open) .library-rail {display:block}
+  #sidebar .shelf-stage {--cover-w:clamp(132px,12vw,158px);--peek:clamp(88px,7.5vw,101px)}
+  /* A low-power desktop still has left, center and right books, without 3D. */
+  .shelf-stage.flat-desktop {perspective:none}
+  .flat-desktop .book-cover {transition:none;box-shadow:3px 3px 0 #b9b29f}
+  .flat-desktop .book-cover.left {transform:translateX(calc(-50% - var(--peek))) scale(.81)}
+  .flat-desktop .book-cover.right {transform:translateX(calc(-50% + var(--peek))) scale(.81)}
+  .flat-desktop .book-cover.front {transform:translateX(-50%)}
+}
+@media print {#release-warning {display:none!important}}
