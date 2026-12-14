@@ -90,7 +90,7 @@ quiz:
       D lowers the threshold, which would weaken the evidence against H0.
   - id: q5
     difficulty: medium
-    question: According to the Central Limit Theorem, as sample size n becomes sufficiently large, the sampling distribution of the sample mean approaches:
+    question: "According to the Central Limit Theorem, as sample size n becomes sufficiently large, the sampling distribution of the sample mean approaches:"
     choices:
       - "A. A uniform distribution regardless of the population."
       - "B. A normal distribution regardless of the population shape."
