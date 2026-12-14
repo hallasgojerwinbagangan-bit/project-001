@@ -27,7 +27,7 @@ key_terms:
   - term: Hypotenuse
     definition: The longest side of a right triangle, located opposite the 90-degree angle.
   - term: SOH-CAH-TOA
-    definition: The mnemonic for right-triangle ratios: sine = opposite/hypotenuse, cosine = adjacent/hypotenuse, tangent = opposite/adjacent.
+    definition: "The mnemonic for right-triangle ratios: sine = opposite/hypotenuse, cosine = adjacent/hypotenuse, tangent = opposite/adjacent."
   - term: Pythagorean identity
     definition: The fundamental equation sin^2(theta) + cos^2(theta) = 1 that holds for every angle theta.
   - term: Angle of elevation
