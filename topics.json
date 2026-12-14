@@ -1,0 +1,17 @@
+[
+  { "path": "content/math/01-functions.md" },
+  { "path": "content/math/02-quadratics.md" },
+  { "path": "content/math/03-systems-linear.md" },
+  { "path": "content/math/04-trigonometry.md" },
+  { "path": "content/math/05-limits-derivatives.md" },
+  { "path": "content/stats/01-descriptive-stats.md" },
+  { "path": "content/stats/02-probability-counting.md" },
+  { "path": "content/stats/03-discrete-distributions.md" },
+  { "path": "content/stats/04-normal-zscores.md" },
+  { "path": "content/stats/05-sampling-hypothesis.md" },
+  { "path": "content/physics/01-units-vectors-kinematics.md" },
+  { "path": "content/physics/02-newtons-laws-fbd.md" },
+  { "path": "content/physics/03-work-energy-power.md" },
+  { "path": "content/physics/04-momentum-collisions.md" },
+  { "path": "content/physics/05-torque-rotation.md" }
+]
