@@ -504,7 +504,7 @@ textarea {display:block;width:100%;max-width:100%;min-height:110px;resize:vertic
 .cram-return {width:100%;margin-top:12px;color:var(--accent);font-weight:600}
 
 /* Menu consistency release: desktop and mobile share the same panel state. */
-:root { --p001-release: menu-20261215-r3; }
+:root { --p001-release: bookmarks-20261215-r1; }
 #release-warning {max-width:72ch;width:100%;border:1px solid var(--border);border-radius:8px;padding:12px;margin:0 0 20px;background:var(--note-bg);color:var(--note);font-size:13px;line-height:1.5}
 @media screen and (min-width:821px) {
   #study-layout:not(.library-open) #sidebar {display:none!important}
@@ -519,3 +519,64 @@ textarea {display:block;width:100%;max-width:100%;min-height:110px;resize:vertic
   .flat-desktop .book-cover.front {transform:translateX(-50%)}
 }
 @media print {#release-warning {display:none!important}}
+
+
+/* Bookmarks: use the same local, editorial design language. */
+.bookmark-card-heading {display:flex;align-items:flex-start;gap:8px;min-width:0;justify-content:space-between}
+.bookmark-card-heading > :first-child {flex:1;min-width:0}
+.bookmark-toggle {display:grid;place-items:center;flex:0 0 44px;width:44px;min-height:44px;padding:0;border:1px solid transparent;border-radius:10px;color:var(--accent);background:transparent}
+.bookmark-toggle svg {width:21px;height:21px}
+.bookmark-toggle[aria-pressed="true"] {background:var(--accent-soft);border-color:var(--border)}
+.bookmark-toggle[aria-pressed="true"] svg {fill:currentColor}
+.topic-title-row .bookmark-toggle {margin-top:3px}
+.bookmark-highlight {outline:2px solid var(--accent);outline-offset:3px}
+.bookmark-section {border-top:1px solid var(--border);padding:16px 0}
+.bookmark-section h3 {font:500 20px/1.3 var(--editorial);margin:0 0 12px}
+.bookmark-section > .when {font-size:12px;margin:0}
+.bookmark-row {background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px;min-width:0;overflow-wrap:anywhere}
+#topic-nav .bookmark-row h4 {font-size:14px;line-height:1.4;text-transform:none;letter-spacing:0;color:var(--fg);margin:0 0 4px}
+.bookmark-row small {display:block;color:var(--muted);font-size:11px;margin-bottom:8px}
+.bookmark-row strong,.bookmark-row p {display:block;font-size:13px;line-height:1.5;margin:5px 0}
+.bookmark-row code {display:block;font:12px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;background:var(--code);padding:8px;border-radius:5px}
+.bookmark-row-actions {display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.bookmark-row-actions button {font-size:12px;padding:6px 10px;flex:1;min-height:44px}
+.bookmark-row-actions button:first-child {color:var(--accent);font-weight:650}
+.bookmark-empty {border:1px dashed var(--border);padding:18px;border-radius:12px;text-align:center;color:var(--muted);font-size:13px}
+.bookmark-empty svg {width:28px;height:28px;color:var(--accent)}
+.bookmark-empty button {width:100%;color:var(--accent)}
+.mobile-menu-utilities {display:none}
+
+/* Mobile-only: one compact app bar, one full-width search, one study-level row. */
+@media screen and (max-width:820px) {
+  .topbar {grid-template-columns:minmax(0,1fr) 44px 44px;grid-template-rows:auto auto auto;gap:5px 6px;padding:6px 12px;align-items:center}
+  .brand-group {grid-column:1;grid-row:1;gap:5px;min-width:0;overflow:visible}
+  #menu-toggle {display:grid;place-items:center;width:44px;min-width:44px;height:44px;padding:0;flex:0 0 44px}
+  #menu-toggle span,.brand small,.top-actions button span {display:none}
+  .brand {gap:6px;font-size:14px;min-width:0;min-height:44px}
+  .brand-mark {display:grid;width:28px;height:28px;flex:0 0 28px;font-size:13px;border-radius:7px}
+  .top-actions {display:contents}
+  #share-btn,#theme-toggle {width:44px;min-width:44px;height:44px;min-height:44px;padding:0;display:grid;place-items:center;border-radius:9px}
+  #share-btn {grid-column:2;grid-row:1}
+  #theme-toggle {grid-column:3;grid-row:1}
+  #share-btn svg,#theme-toggle svg {width:21px;height:21px}
+  #export-btn,#import-btn {display:none}
+  #search-trigger {grid-column:1/-1;grid-row:2;width:100%;max-width:none;min-width:0;margin:0;min-height:44px;border-radius:12px}
+  #search-trigger kbd {display:none}
+  .context-control {grid-column:1/-1;grid-row:3;min-width:0;justify-content:space-between;gap:8px;padding:0}
+  .context-control label {flex:0 0 auto;font-size:11px}
+  #student-context {flex:0 1 245px;min-width:0;width:100%;max-width:100%;min-height:44px;border-radius:22px;font-size:12px;padding:8px 10px}
+  .mobile-menu-utilities {display:grid;gap:6px;border-top:1px solid var(--border);padding:16px 0 0;margin-top:16px}
+  .mobile-menu-utilities button {display:flex;align-items:center;gap:10px;width:100%;text-align:left;min-height:44px;font-size:13px;background:transparent}
+  .mobile-menu-utilities .when {font-size:11px;margin:4px 0 0}
+}
+@media screen and (max-width:360px) {
+  .topbar {padding-inline:8px;gap:4px}
+  .brand-group {gap:3px}
+  .brand-mark {display:none}
+  #student-context {font-size:11px;padding-inline:7px}
+}
+@media print {
+  .bookmark-toggle,.mobile-menu-utilities {display:none!important}
+  .bookmark-card-heading {display:block}
+  .bookmark-highlight {outline:none!important}
+}
