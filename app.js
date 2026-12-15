@@ -2,7 +2,7 @@
 (() => {
   'use strict';
 
-  const RELEASE = 'editorial-20261215-r1';
+  const RELEASE = 'welcome-20261215-r1';
   if (document.documentElement.dataset.p001AppRelease === RELEASE) return;
   document.documentElement.dataset.p001AppRelease = RELEASE;
 
@@ -152,6 +152,7 @@
     }
     const badge = $('bookmark-count');
     if (badge) { badge.textContent = bookmarkCount(); badge.classList.toggle('hidden', !bookmarkCount()); }
+    refreshHomeCounts();
   }
 
   function changeBookmark(kind, item, removeOnly = false) {
@@ -228,6 +229,7 @@
   function saveProgress() {
     const saved = storage.set('p001_progress', JSON.stringify(state.progress));
     if (!saved) notify('Progress is available for this session only. Export a copy before leaving.');
+    refreshHomeCounts();
     return saved;
   }
 
@@ -422,8 +424,8 @@
     $('student-context').value = context;
     if (!storage.set('p001_student_context', context)) notify('Study level changed for this session only.');
     bookFilter = '';
-    if (!state.currentId) renderHome();
-    else renderSidebar();
+    if (!state.currentId) renderHome(false);
+    else { renderSidebar(); refreshBooklet(); }
   }
 
   function topicById(id) { return state.topics.find(t => t.meta.id === id); }
@@ -507,19 +509,18 @@
   function switchPanel(view, focus = true) {
     panelView = view;
     openBook = null; bookFilter = '';
-    if (view === 'library') {
+    if (view === 'menu' || view === 'library') {
       const subject = topicById(state.currentId)?.meta.subject;
       if (groupedTopics().some(([name]) => name === subject)) activeBook = subject;
     }
     renderSidebar();
     $('sidebar').scrollTop = 0;
-    if (focus) (view === 'menu' || view === 'library' ? $('shelf-stage') || $('menu-library') : $('back-menu'))?.focus({preventScroll:true});
+    if (focus) (view === 'menu' || view === 'library' ? $('shelf-stage') || $('menu-review') : $('back-menu'))?.focus({preventScroll:true});
   }
 
   function renderMenu(nav) {
     const { pending } = queueStats();
     nav.insertAdjacentHTML('beforeend', `<div class="menu-features"><p class="eyebrow menu-section-label">STUDY TOOLS</p>
-      <button type="button" class="feature-row" id="menu-library"><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h6v16H4zm10 0h6v16h-6M4 8h6m4 0h6"/></svg></span><span class="feature-copy"><strong>Library</strong><small>Browse subjects &amp; topics</small></span><span class="feature-chevron" aria-hidden="true">›</span></button>
       <button type="button" class="feature-row" id="menu-review"><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 3 6m-3-6V6m0 6h6m2-4v5l3 2"/></svg></span><span class="feature-copy"><strong>Review Queue</strong><small>Missed questions · Weak spots · 5-min cram</small></span>${pending ? `<span class="queue-badge" aria-label="${pending} pending missed questions">${pending}</span>` : ''}<span class="feature-chevron" aria-hidden="true">›</span></button>
       <button type="button" class="feature-row" id="menu-bookmarks"><span class="feature-icon" aria-hidden="true">${bookmarkIcon}</span><span class="feature-copy"><strong>Bookmarks</strong><small>Saved topics, questions &amp; formulas</small></span><span id="bookmark-count" class="queue-badge${bookmarkCount() ? '' : ' hidden'}">${bookmarkCount()}</span><span class="feature-chevron" aria-hidden="true">›</span></button>
       </div>`);
@@ -618,7 +619,7 @@
     $('library-count').classList.toggle('hidden', !['menu','library'].includes(panelView));
     if (panelView === 'review') { renderQueue(nav); return; }
     if (panelView === 'bookmarks') { renderBookmarks(nav); return; }
-    const back = panelView === 'menu' ? '' : '<button type="button" id="back-menu" class="back-shelf">← Back to Menu</button>';
+    const back = ''; // The shelf is the default menu; only topic lists need Back to shelf.
     const total = groups.reduce((sum, [,topics]) => sum + topics.length, 0);
     $('library-count').textContent = loaded ? `${total} of ${state.topics.length} topics · ${context}` : 'Loading your library…';
     if (!groups.some(([subject]) => subject === activeBook)) activeBook = groups[Math.min(1, groups.length-1)]?.[0] || null;
@@ -710,7 +711,7 @@
     const topic = topicById(state.progress.lastTopic);
     for (const id of ['resume-banner', 'mobile-resume']) {
       const box = $(id);
-      if (!topic || topic.meta.id === state.currentId) {
+      if (!state.currentId || !topic || topic.meta.id === state.currentId) {
         box.classList.add('hidden'); box.replaceChildren(); continue;
       }
       box.classList.remove('hidden');
@@ -729,22 +730,62 @@
     updateProgress();
   }
 
-  function renderHome() {
+  function restoreConnectionLine() {
+    const line = $('connection-line');
+    $('main-content').insertBefore(line, $('release-warning'));
+  }
+
+  const actionIcons = {
+    quiz: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="m8 12 2 2 5-5m-7 8h7"/></svg>',
+    print: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7zM16 11h1"/></svg>',
+    pdf: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg>',
+    shelf: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v16H4zm10 0h6v16h-6M4 8h6m4 0h6"/></svg>',
+    review: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 1 3 6m-3-6V6m0 6h6m2-4v5l3 2"/></svg>',
+    search: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>',
+    cram: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
+  };
+
+  function refreshHomeCounts() {
+    if (state.currentId || !$('home-bookmark-count')) return;
+    const stats = queueStats();
+    $('home-bookmark-count').textContent = `${bookmarkCount()} saved`;
+    $('home-review-count').textContent = `${stats.pending} missed · ${weakRows(stats.rows).length} weak or untested topics`;
+  }
+
+  function showHomePanel(view = 'menu') {
+    if (!$('sidebar').classList.contains('is-open')) openDrawer(false);
+    switchPanel(view);
+    if (view === 'menu') ($('shelf-stage') || $('drawer-close')).focus({preventScroll:true});
+  }
+
+  function renderHome(scroll = true) {
+    restoreConnectionLine();
+    ++bookletRequest; bookletAbort?.abort();
     state.currentId = null;
     $('reader').classList.remove('quick-review');
     document.title = 'Project 001 — Study without distractions';
     const groups = groupedTopics();
-    const first = groups.flatMap(([,topics])=>topics).find(t=>t.meta.id==='math-functions') || groups[0]?.[1][0];
     const count = groups.reduce((sum,[,topics])=>sum+topics.length,0);
-    $('reader').innerHTML = `<div class="empty-state">
-      <p class="eyebrow">PROJECT 001 / STUDY SPACE</p>
-      <p class="trust-line">Free forever · No login · Works offline once loaded · No ads</p><p class="when offline-note">Keep this page open when offline. Reopening or refreshing offline depends on your browser cache.</p>
-      <h1>Make room for understanding.</h1>
-      <p class="intro">A free, focused reviewer for Industrial Engineering students and college entrance examinees. Explore the essentials of mathematics, statistics and physics, one concept at a time.</p>
-      <div class="home-actions"><button id="start-first" class="primary-btn" type="button"${first ? ` data-topic="${esc(first.meta.id)}"` : ' disabled'}>Start studying <span aria-hidden="true">→</span></button><button id="home-search" type="button">Find a concept</button></div>
-      <p class="home-note">${count} ${count === 1 ? 'topic' : 'topics'} available · No account needed · Learn at your own pace</p>
-    </div>${homeProgress()}<button type="button" id="home-queue" class="home-queue">Open Review Queue →</button>${groups.length ? `<section class="home-library"><p class="eyebrow">THE COLLECTION</p><h2>Choose a subject</h2>${groups.map(([subject, topics], i) => `<button class="subject-card" type="button" data-home-book="${esc(subject)}"><span class="subject-number" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><span class="subject-copy"><strong>${esc(subject)}</strong><small>${topics.length} ${topics.length === 1 ? 'topic' : 'topics'} · Open collection</small></span><span aria-hidden="true">→</span></button>`).join('')}</section>` : ''}`;
-    renderSidebar(); renderResume(); resetScroll();
+    const last = topicById(state.progress.lastTopic);
+    const firstVisit = storage.get('p001_visited') !== 'true';
+    const canCram = state.topics.some(t => quizEntries(t).length);
+    $('reader').innerHTML = `<div class="empty-state welcome-hub">
+      <p class="eyebrow">PROJECT 001 / ${firstVisit ? 'WELCOME' : 'STUDY SPACE'}</p>
+      <h1>Hello learners!!</h1>
+      <p class="intro">A free, zero-login, calm study reviewer for Mathematics, Statistics and Physics. Learn one concept at a time, at your own pace.</p>
+      <p class="trust-line">Free forever · No login · No ads · Loaded topics work offline</p><p class="when offline-note">Keep this page open when offline. Reopening or refreshing offline depends on your browser cache.</p>
+      <section class="welcome-level"><label class="eyebrow" for="home-context">01 / CHOOSE YOUR STUDY LEVEL</label><select id="home-context">${CONTEXTS.map(c=>`<option${c===context?' selected':''}>${esc(c)}</option>`).join('')}</select><p class="when">${count} of ${state.topics.length} loaded topics available at this level.</p></section>
+      <section class="welcome-continue"><div><p class="eyebrow">02 / ${last ? 'PICK UP WHERE YOU LEFT OFF' : 'START LEARNING'}</p><h2>${last ? 'Continue where you left off' : 'Ready when you are'}</h2>${last ? `<p>${esc(last.meta.title)}${!topicRelevant(last)?' · Outside your current study level':''}</p>` : '<p>Open the bookshelf and find your first lesson.</p>'}</div><button id="start-first" class="primary-btn" type="button"${last ? ` data-topic="${esc(last.meta.id)}"` : ''}>${last ? 'Continue: '+esc(last.meta.title) : 'Open Bookshelf / Start Learning'} <span aria-hidden="true">→</span></button></section>
+      <section class="welcome-shortcuts"><p class="eyebrow">03 / QUICK ACCESS</p><div class="welcome-grid">
+      <button type="button" id="home-shelf" class="welcome-card">${actionIcons.shelf}<span><strong>Explore Bookshelf</strong><small>${groups.length} subject collections · ${count} topics</small></span><span aria-hidden="true">›</span></button>
+      <button type="button" id="home-queue" class="welcome-card">${actionIcons.review}<span><strong>Review Queue</strong><small id="home-review-count"></small></span><span aria-hidden="true">›</span></button>
+      <button type="button" id="home-bookmarks" class="welcome-card">${bookmarkIcon}<span><strong>Bookmarks</strong><small id="home-bookmark-count"></small></span><span aria-hidden="true">›</span></button>
+      <button type="button" id="home-search" class="welcome-card">${actionIcons.search}<span><strong>Search Concepts</strong><small>Find terms, formulas and questions</small></span><span aria-hidden="true">›</span></button>
+      <button type="button" id="home-cram" class="welcome-card" ${canCram?'':'disabled'}>${actionIcons.cram}<span><strong>Quick Cram</strong><small>${canCram?'5-minute mixed practice':'No quiz questions loaded yet'}</small></span><span aria-hidden="true">›</span></button></div></section>
+    </div>${homeProgress()}`;
+    refreshHomeCounts();
+    storage.set('p001_visited', 'true');
+    renderSidebar(); renderResume(); if(scroll) resetScroll();
   }
 
   function goHome() {
@@ -870,7 +911,61 @@
     return content ? `<section class="reader-section" ${extra}><h2>${esc(title)}</h2>${content}</section>` : '';
   }
 
+  const bookletSubjects = {'Mathematics':'math', 'Statistics and Probability':'stats', 'Physics':'physics'};
+  const bookletLevels = {'Senior High':'senior-high', 'College (Broad)':'college-broad', 'Review for Upcoming College':'upcoming-college'};
+  const bookletCache = new Map();
+  let bookletRequest = 0, bookletAbort;
+
+  function bookletCandidates(topic) {
+    const root = new URL('./', location.href);
+    const raw = topic.meta.booklet_pdf;
+    const explicit = typeof raw === 'string' ? raw : record(raw) ? raw[context] || raw[bookletLevels[context]] : null;
+    const subject = bookletSubjects[topic.meta.subject];
+    return [...new Set([explicit, subject ? `content/booklets/${subject}/${bookletLevels[context]}.pdf` : null].flatMap(path => {
+      if(typeof path !== 'string' || !path.trim()) return [];
+      try {
+        const url = new URL(path, root);
+        return url.origin === root.origin && url.pathname.startsWith(root.pathname) && /\.pdf$/i.test(url.pathname) && /^https?:$/.test(url.protocol) ? [url.href] : [];
+      } catch (_) { return []; }
+    }))];
+  }
+
+  async function refreshBooklet() {
+    const request = ++bookletRequest;
+    bookletAbort?.abort();
+    const link = $('booklet-link'), topic = topicById(state.currentId);
+    if (!link || !topic) return;
+    link.classList.add('hidden'); link.removeAttribute('href');
+    const controller = new AbortController(); bookletAbort = controller;
+    try {
+      for (const url of bookletCandidates(topic)) {
+        let exists = bookletCache.get(url);
+        if (exists === undefined) {
+          const timeout = setTimeout(()=>controller.abort(), 4000);
+          try {
+            const response = await fetch(url, {method:'HEAD', signal:controller.signal, redirect:'error'});
+            const mime = (response.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
+            exists = response.ok && mime === 'application/pdf';
+            if (exists || response.status === 404 || response.status === 410) bookletCache.set(url, exists);
+          } catch (_) { exists = false; }
+          finally { clearTimeout(timeout); }
+        }
+        if (request !== bookletRequest || controller.signal.aborted || !link.isConnected) return;
+        if (exists) { link.href = url; link.classList.remove('hidden'); return; }
+      }
+    } catch (_) { /* Optional companion; no reader failure if unavailable. */ }
+  }
+
+  function jumpSection(id) {
+    const target = $(id);
+    if (!target || !$('reader').contains(target)) return;
+    target.scrollIntoView({block:'start', behavior:reducedMotion.matches?'instant':'smooth'});
+    target.setAttribute('tabindex','-1'); target.focus({preventScroll:true});
+    updateProgress();
+  }
+
   function renderTopic(topic) {
+    restoreConnectionLine();
     const m = topic.meta;
     const objectives = list(m.objectives).map(o => `<li>${esc(o)}</li>`).join('');
     const terms = list(m.key_terms).map(k => `<li><div class="bookmark-card-heading"><div><strong>${esc(k.term)}</strong> — ${esc(k.definition)}</div>${bookmarkButton('terms', {topicId:m.id, term:text(k.term)})}</div></li>`).join('');
@@ -882,9 +977,11 @@
     const meta = [m.last_verified ? `Last verified: ${text(m.last_verified)}` : 'Last verified: Not specified', m.verified_by ? `Verified by: ${text(m.verified_by)}` : 'Verified by: Not specified', `License: ${text(m.license) || 'Not specified'}`];
     const prereqs = list(m.prerequisites).map(id => topicById(id)).filter(Boolean);
     $('reader').classList.toggle('quick-review', quickReview);
-    $('reader').innerHTML = `<header class="topic-heading"><p class="eyebrow">${esc(m.subject)} / STUDY NOTES</p><div class="bookmark-card-heading topic-title-row"><h1>${esc(m.title)}</h1>${bookmarkButton('topics', m.id)}</div><div class="meta"><span>${esc(m.subject)}</span>${meta.map(s => `<span>${esc(s)}</span>`).join('')}</div></header>
-      <div class="reader-actions"><div class="reader-modes" role="group" aria-label="Study mode"><button type="button" data-mode="full" aria-pressed="${!quickReview}">Full Reader</button><button type="button" data-mode="quick" aria-pressed="${quickReview}">Quick Review</button></div><button type="button" id="print-trigger" aria-haspopup="dialog">Print / Save PDF</button><button type="button" id="jump-quiz">Go to quiz</button></div>
-      ${text(m.summary) ? `<div class="summary"><span class="eyebrow">THE BIG IDEA</span><p>${esc(m.summary)}</p></div>` : ''}
+    const sections = [['overview-section','Overview'], ...(terms?[['terms-section','Key Terms']]:[]), ...(formulas?[['formulas-section','Formulas']]:[]), ...(problems?[['worked-section','Worked Problems']]:[]), ['quiz-section','Quiz']];
+    $('reader').innerHTML = `<header class="topic-heading"><div class="meta topic-meta-strip"><span id="topic-network-slot"></span><span class="subject-crumb">${esc(m.subject)} / Study notes</span><span class="verification-meta">${meta.map(esc).join(' · ')}</span></div><div class="bookmark-card-heading topic-title-row"><h1>${esc(m.title)}</h1><div class="title-bookmark">${bookmarkButton('topics', m.id)}</div></div></header>
+      <div class="reader-actions study-toolbar"><div class="reader-modes" role="group" aria-label="Study mode"><button type="button" data-mode="full" aria-pressed="${!quickReview}">Full Reader</button><button type="button" data-mode="quick" aria-pressed="${quickReview}">Quick Review</button></div><div class="reader-utilities"><button type="button" id="jump-quiz" title="Go to Quiz">${actionIcons.quiz}<span class="action-long">Go to Quiz</span><span class="action-short">Quiz</span></button><button type="button" id="print-trigger" aria-haspopup="dialog" title="Print / Save PDF">${actionIcons.print}<span class="action-long">Print / Save PDF</span><span class="action-short">Print</span></button><a id="booklet-link" class="hidden" target="_blank" rel="noopener noreferrer" title="Open / Download Booklet (PDF)" aria-label="Open booklet PDF in a new tab">${actionIcons.pdf}<span class="action-long">Booklet (PDF)</span><span class="action-short">PDF</span></a><div class="mobile-topic-bookmark">${bookmarkButton('topics', m.id)}</div></div></div>
+      <nav class="topic-anchors" aria-label="In this topic">${sections.map(([id,label])=>`<button type="button" data-section="${id}">${label}</button>`).join('')}</nav>
+      <div id="overview-section" class="summary"><span class="eyebrow">THE BIG IDEA</span><p>${text(m.summary) ? esc(m.summary) : 'Read the topic notes and practice the available questions.'}</p></div>
       ${section('Learning objectives', objectives ? `<ul>${objectives}</ul>` : '', 'data-full-only')}
       ${prereqs.length ? `<p class="when" data-full-only>Related foundations: ${prereqs.map(t => `<a href="#topic=${encodeURIComponent(t.meta.id)}">${esc(t.meta.title)}</a>`).join(' · ')}</p>` : ''}
       ${section('Key terms', terms ? `<ul class="term-list">${terms}</ul>` : '', 'id="terms-section"')}
@@ -893,6 +990,9 @@
       <div class="body-content" data-full-only></div>
       ${section('Step-by-step worked problems', problems ? `<button type="button" id="expand-all-problems">Expand All Steps in All Problems</button>${problems}` : '', 'id="worked-section"')}
       <section class="reader-section" id="quiz-section"><h2>Quick check quiz</h2><div id="saved-review" class="hidden"></div><div id="quiz-container"></div><div id="print-full-quiz" class="print-only"></div></section>`;
+    $('topic-network-slot').replaceWith($('connection-line'));
+    updateNetwork();
+    refreshBooklet();
     try { $('reader').querySelector('.body-content').append(renderMarkdown(topic.body)); }
     catch (error) {
       console.error('Project 001: Markdown rendering failed', error);
@@ -1264,6 +1364,9 @@
       if (item && e.pointerType === 'mouse') selectSearch(Number(item.dataset.searchIndex), false);
     });
     // Delegation survives home/reader re-rendering and restores the start CTA every time.
+    $('reader').addEventListener('change', e => {
+      if (e.target.id === 'home-context') { setContext(e.target.value); $('home-context')?.focus({preventScroll:true}); }
+    });
     $('reader').addEventListener('click', e => {
       const pill = e.target.closest('.recall-pill');
       const step = e.target.closest('.reveal-next');
@@ -1275,7 +1378,11 @@
       const copy = e.target.closest('.copy-solution');
       if (mode) setReaderMode(mode.dataset.mode);
       else if (practice) openPractice(practice.dataset.practice);
-      else if (e.target.closest('#home-queue')) {openDrawer();switchPanel('review');}
+      else if (e.target.closest('[data-section]')) jumpSection(e.target.closest('[data-section]').dataset.section);
+      else if (e.target.closest('#home-queue')) showHomePanel('review');
+      else if (e.target.closest('#home-bookmarks')) showHomePanel('bookmarks');
+      else if (e.target.closest('#home-cram')) startCram();
+      else if (e.target.closest('#home-shelf') || (e.target.closest('#start-first') && !topic)) showHomePanel();
       else if (homeBook) { openDrawer(); drillBook(homeBook.dataset.homeBook); }
       else if (e.target.closest('#practice-toggle')) {
         const open = $('practice-list').classList.toggle('hidden') === false;
@@ -1314,7 +1421,7 @@
       else if (e.target.closest('#menu-bookmarks')) switchPanel('bookmarks');
       else if (practice) openPractice(practice.dataset.queuePractice);
       else if (topic) openTopic(topic.dataset.topic);
-      else if (e.target.closest('#menu-library,#queue-library,#bookmark-library')) switchPanel('library');
+      else if (e.target.closest('#queue-library,#bookmark-library')) switchPanel('menu');
       else if (e.target.closest('#menu-review')) switchPanel('review');
       else if (e.target.closest('#back-menu')) switchPanel('menu');
       else if (e.target.closest('#start-cram')) startCram();
@@ -1322,7 +1429,7 @@
       else if (e.target.closest('#book-prev')) moveBook(-1, true);
       else if (e.target.closest('#book-next')) moveBook(1, true);
       else if (e.target.closest('#open-book')) drillBook();
-      else if (e.target.closest('#back-shelf')) { openBook=null; bookFilter=''; renderSidebar(); $('shelf-stage')?.focus(); }
+      else if (e.target.closest('#back-shelf')) { switchPanel('menu'); }
     });
     $('topic-nav').addEventListener('input', e => { if(e.target.id==='book-filter'){bookFilter=e.target.value;renderBookRows();} });
     $('topic-nav').addEventListener('keydown',e=>{
@@ -1373,7 +1480,7 @@
     $('print-full').addEventListener('click', () => printTopic(false));
     $('print-sheet').addEventListener('click', () => printTopic(true));
     window.addEventListener('afterprint', clearPrintMode);
-    window.addEventListener('online', updateNetwork);
+    window.addEventListener('online', () => { updateNetwork(); if(state.currentId) refreshBooklet(); });
     window.addEventListener('offline', updateNetwork);
     $('import-btn').addEventListener('click', () => {
       $('import-text').value = ''; $('import-error').classList.add('hidden');
