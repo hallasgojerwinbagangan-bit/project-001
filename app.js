@@ -2,7 +2,7 @@
 (() => {
   'use strict';
 
-  const RELEASE = 'menu-20261215-r3';
+  const RELEASE = 'bookmarks-20261215-r1';
   if (document.documentElement.dataset.p001AppRelease === RELEASE) return;
   document.documentElement.dataset.p001AppRelease = RELEASE;
 
@@ -68,6 +68,154 @@
   }
 
   const state = { topics: [], currentId: null, progress: readProgress() };
+
+  // Bookmarks are independent of progress imports and quiz scores.
+  const BOOKMARK_KEY = 'p001_bookmarks';
+  const BOOKMARK_TYPES = ['topics', 'formulas', 'terms', 'questions'];
+  const bookmarkIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg>';
+  const cleanBookmarkText = value => typeof value === 'string' ? value.trim().slice(0, 12000) : '';
+
+  function cleanBookmark(kind, item) {
+    if (kind === 'topics') return safeId(item) ? item : null;
+    if (!record(item) || !safeId(item.topicId)) return null;
+    const topicId = item.topicId;
+    if (kind === 'formulas') {
+      const name = cleanBookmarkText(item.name), expr = cleanBookmarkText(item.expr);
+      return name || expr ? { topicId, name, expr } : null;
+    }
+    if (kind === 'terms') {
+      const term = cleanBookmarkText(item.term);
+      return term ? { topicId, term } : null;
+    }
+    if (kind === 'questions' && safeId(item.questionId)) {
+      return { topicId, questionId: item.questionId, question: cleanBookmarkText(item.question) };
+    }
+    return null;
+  }
+
+  function bookmarkIdentity(kind, item) {
+    if (kind === 'topics') return item;
+    if (kind === 'formulas') return JSON.stringify([item.topicId, item.name, item.expr]);
+    if (kind === 'terms') return JSON.stringify([item.topicId, item.term]);
+    return JSON.stringify([item.topicId, item.questionId]);
+  }
+
+  function normalizeBookmarks(value) {
+    const result = { topics: [], formulas: [], questions: [], terms: [] };
+    if (!record(value)) return result;
+    for (const kind of BOOKMARK_TYPES) {
+      const seen = new Set();
+      for (const raw of list(value[kind])) {
+        const item = cleanBookmark(kind, raw);
+        if (item === null) continue;
+        const key = bookmarkIdentity(kind, item);
+        if (!seen.has(key)) { seen.add(key); result[kind].push(item); }
+      }
+    }
+    return result;
+  }
+
+  function readBookmarks() {
+    try { return normalizeBookmarks(JSON.parse(storage.get(BOOKMARK_KEY) || '{}')); }
+    catch (_) { return normalizeBookmarks(null); }
+  }
+  let bookmarks = readBookmarks();
+  const bookmarkCount = () => BOOKMARK_TYPES.reduce((sum, kind) => sum + bookmarks[kind].length, 0);
+  const bookmarkIndex = (kind, item) => bookmarks[kind].findIndex(saved => bookmarkIdentity(kind, saved) === bookmarkIdentity(kind, item));
+  const bookmarkLabel = kind => ({ topics: 'topic', formulas: 'formula', terms: 'key term', questions: 'question' })[kind];
+
+  function bookmarkButton(kind, raw) {
+    const item = cleanBookmark(kind, raw);
+    if (item === null) return '';
+    const saved = bookmarkIndex(kind, item) >= 0;
+    const label = `${saved ? 'Remove' : 'Save'} ${bookmarkLabel(kind)} bookmark`;
+    return `<button type="button" class="bookmark-toggle" data-bookmark-kind="${kind}" data-bookmark-item="${esc(JSON.stringify(item))}" aria-pressed="${saved}" aria-label="${label}" title="${label}">${bookmarkIcon}</button>`;
+  }
+
+  function readBookmarkButton(button) {
+    const kind = button.dataset.bookmarkKind;
+    if (!BOOKMARK_TYPES.includes(kind)) return null;
+    try {
+      const item = cleanBookmark(kind, JSON.parse(button.dataset.bookmarkItem));
+      return item === null ? null : { kind, item };
+    } catch (_) { return null; }
+  }
+
+  function syncBookmarkButtons() {
+    for (const button of document.querySelectorAll('.bookmark-toggle')) {
+      const value = readBookmarkButton(button);
+      if (!value) continue;
+      const saved = bookmarkIndex(value.kind, value.item) >= 0;
+      const label = `${saved ? 'Remove' : 'Save'} ${bookmarkLabel(value.kind)} bookmark`;
+      button.setAttribute('aria-pressed', String(saved));
+      button.setAttribute('aria-label', label); button.title = label;
+    }
+    const badge = $('bookmark-count');
+    if (badge) { badge.textContent = bookmarkCount(); badge.classList.toggle('hidden', !bookmarkCount()); }
+  }
+
+  function changeBookmark(kind, item, removeOnly = false) {
+    const index = bookmarkIndex(kind, item);
+    if (index >= 0) bookmarks[kind].splice(index, 1);
+    else if (!removeOnly) bookmarks[kind].push(item);
+    else return;
+    const saved = storage.set(BOOKMARK_KEY, JSON.stringify(bookmarks));
+    syncBookmarkButtons();
+    if (panelView === 'bookmarks') {
+      const scroll = $('sidebar').scrollTop;
+      renderSidebar(); $('sidebar').scrollTop = scroll;
+      if (removeOnly) ($('topic-nav').querySelector('[data-bookmark-remove]') || $('back-menu'))?.focus({preventScroll:true});
+    }
+    notify(saved ? (index >= 0 ? 'Bookmark removed.' : 'Bookmark saved on this browser.') : 'Bookmark changed for this session only. Local storage is unavailable.');
+  }
+
+  function renderBookmarks(nav) {
+    const groups = [
+      ['Saved Topics', ['topics']],
+      ['Saved Formulas / Key Terms', ['formulas', 'terms']],
+      ['Saved Quiz Questions', ['questions']]
+    ];
+    const row = (kind, item, index) => {
+      const topicId = kind === 'topics' ? item : item.topicId;
+      const topic = topicById(topicId);
+      const title = topic?.meta.title || topicId;
+      const detail = kind === 'formulas' ? `<strong>${esc(item.name)}</strong><code>${esc(item.expr)}</code>` : kind === 'terms' ? `<strong>${esc(item.term)}</strong>` : kind === 'questions' ? `<p>${esc(item.question || 'Saved question')}</p>` : '';
+      const action = kind === 'topics' ? 'Open' : kind === 'questions' ? 'Go to quiz' : 'Open topic';
+      return `<article class="bookmark-row"><h4>${esc(title)}</h4><small>${esc(topic?.meta.subject || 'Topic currently unavailable')}${topic && !topicRelevant(topic) ? ' · Outside study level' : ''}</small>${detail}<div class="bookmark-row-actions"><button type="button" data-bookmark-open="${kind}:${index}" ${topic ? '' : 'disabled'}>${action}</button><button type="button" data-bookmark-remove="${kind}:${index}" aria-label="Remove ${esc(bookmarkLabel(kind))} bookmark from ${esc(title)}">Remove</button></div></article>`;
+    };
+    nav.innerHTML = `<button type="button" id="back-menu" class="back-shelf">← Back to Menu</button><p class="menu-intro">Saved on this browser. Bookmarks stay available across study levels.</p>${bookmarkCount() ? groups.map(([title,kinds]) => `<section class="bookmark-section"><h3>${title}</h3>${kinds.map(kind => bookmarks[kind].map((item,i) => row(kind,item,i)).join('')).join('') || '<p class="when">Nothing saved in this section yet.</p>'}</section>`).join('') : `<div class="bookmark-empty">${bookmarkIcon}<p>No bookmarks yet — tap the bookmark icon on any topic, formula, or quiz question to save it here for quick review.</p><button type="button" id="bookmark-library">Browse Library</button></div>`}`;
+  }
+
+  function bookmarkAction(value, remove) {
+    const [kind, indexText] = value.split(':');
+    if (!BOOKMARK_TYPES.includes(kind) || !/^\d+$/.test(indexText)) return;
+    const item = bookmarks[kind][Number(indexText)];
+    if (item === undefined) return;
+    if (remove) { changeBookmark(kind, item, true); return; }
+    const id = kind === 'topics' ? item : item.topicId;
+    const topic = topicById(id);
+    if (!topic || !openTopic(id)) return;
+    if (kind === 'topics') { resetScroll(); return; }
+    const find = () => [...$('reader').querySelectorAll('.bookmark-toggle')].find(button => {
+      const entry = readBookmarkButton(button);
+      return entry && entry.kind === kind && bookmarkIdentity(kind, entry.item) === bookmarkIdentity(kind,item);
+    });
+    let button = find();
+    // A saved question may not be in the currently displayed mistake-only subset.
+    if (kind === 'questions' && !button) {
+      if (quizEntries(topic).some(entry => entry.id === item.questionId)) { startQuiz(topic); button = find(); }
+    }
+    if (button) {
+      const target = button.closest('.formula-card,.term-list li,.quiz-card') || button;
+      target.scrollIntoView({block:'start'}); button.focus({preventScroll:true});
+      target.classList.add('bookmark-highlight');
+      setTimeout(() => target.classList.remove('bookmark-highlight'), 2400);
+    } else {
+      const section = $(kind === 'questions' ? 'quiz-section' : kind === 'terms' ? 'terms-section' : 'formulas-section');
+      section?.scrollIntoView({block:'start'});
+      notify('This saved item may have changed. Showing the topic instead.');
+    }
+  }
 
   function notify(message) {
     clearTimeout(toastTimer);
@@ -372,7 +520,9 @@
     const { pending } = queueStats();
     nav.innerHTML = `<p class="menu-intro">Choose how you want to study.</p>
       <button type="button" class="feature-row" id="menu-library"><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h6v16H4zm10 0h6v16h-6M4 8h6m4 0h6"/></svg></span><span class="feature-copy"><strong>Library</strong><small>Browse subjects &amp; topics</small></span><span class="feature-chevron" aria-hidden="true">›</span></button>
-      <button type="button" class="feature-row" id="menu-review"><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 3 6m-3-6V6m0 6h6m2-4v5l3 2"/></svg></span><span class="feature-copy"><strong>Review Queue</strong><small>Missed questions · Weak spots · 5-min cram</small></span>${pending ? `<span class="queue-badge" aria-label="${pending} pending missed questions">${pending}</span>` : ''}<span class="feature-chevron" aria-hidden="true">›</span></button>`;
+      <button type="button" class="feature-row" id="menu-review"><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 3 6m-3-6V6m0 6h6m2-4v5l3 2"/></svg></span><span class="feature-copy"><strong>Review Queue</strong><small>Missed questions · Weak spots · 5-min cram</small></span>${pending ? `<span class="queue-badge" aria-label="${pending} pending missed questions">${pending}</span>` : ''}<span class="feature-chevron" aria-hidden="true">›</span></button>
+      <button type="button" class="feature-row" id="menu-bookmarks"><span class="feature-icon" aria-hidden="true">${bookmarkIcon}</span><span class="feature-copy"><strong>Bookmarks</strong><small>Saved topics, questions &amp; formulas</small></span><span id="bookmark-count" class="queue-badge${bookmarkCount() ? '' : ' hidden'}">${bookmarkCount()}</span><span class="feature-chevron" aria-hidden="true">›</span></button>
+      <section class="mobile-menu-utilities" aria-label="Progress tools"><p class="eyebrow">PROGRESS TOOLS</p><button type="button" id="menu-export"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>Export Progress</button><button type="button" id="menu-import"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Import Progress</button><p class="when">Export copies a progress code. Paste it on another phone/browser to continue where you left off.</p></section>`;
   }
 
   function renderQueue(nav) {
@@ -424,7 +574,7 @@
     let answered=0, correct=0;
     items.forEach(({topic,question,id}, index)=>{
       const card=document.createElement('section'); card.className='quiz-card cram-card';
-      card.innerHTML=`<div class="card-kicker"><span>${index+1} / ${items.length}</span><span>${esc(question.difficulty || 'normal')}</span></div><p class="when">${esc(topic.meta.title)}</p><h3 id="cram-question-${index}">${esc(question.question)}</h3><div class="choices" role="group" aria-labelledby="cram-question-${index}"></div><div class="explanation hidden" aria-live="polite"><strong>Why:</strong> ${esc(question.explanation || 'No explanation supplied.')}</div>`;
+      card.innerHTML=`<div class="card-kicker"><span>${index+1} / ${items.length}</span><span>${esc(question.difficulty || 'normal')}</span></div><p class="when">${esc(topic.meta.title)}</p><div class="bookmark-card-heading"><h3 id="cram-question-${index}">${esc(question.question)}</h3>${bookmarkButton('questions', {topicId:topic.meta.id, questionId:id, question:text(question.question)})}</div><div class="choices" role="group" aria-labelledby="cram-question-${index}"></div><div class="explanation hidden" aria-live="polite"><strong>Why:</strong> ${esc(question.explanation || 'No explanation supplied.')}</div>`;
       const right=correctChoiceIndex(question);
       const buttons=list(question.choices).map((choice,i)=>{
         const c=choiceInfo(choice,i), b=document.createElement('button'); b.type='button';b.className='quiz-choice';
@@ -463,11 +613,12 @@
     const nav = $('topic-nav');
     const groups = groupedTopics();
     $('sidebar').dataset.view = panelView;
-    $('panel-title').textContent = panelView === 'menu' ? 'Menu' : panelView === 'review' ? 'Review Queue' : openBook ? 'Library' : 'Your bookshelf';
-    $('panel-eyebrow').textContent = panelView === 'menu' ? 'PROJECT 001' : panelView === 'review' ? 'LOCAL PRACTICE' : 'YOUR LIBRARY';
+    $('panel-title').textContent = panelView === 'menu' ? 'Menu' : panelView === 'review' ? 'Review Queue' : panelView === 'bookmarks' ? 'Bookmarks' : openBook ? 'Library' : 'Your bookshelf';
+    $('panel-eyebrow').textContent = panelView === 'menu' ? 'PROJECT 001' : panelView === 'review' ? 'LOCAL PRACTICE' : panelView === 'bookmarks' ? 'SAVED FOR LATER' : 'YOUR LIBRARY';
     $('library-count').classList.toggle('hidden', panelView !== 'library');
     if (panelView === 'menu') { renderMenu(nav); return; }
     if (panelView === 'review') { renderQueue(nav); return; }
+    if (panelView === 'bookmarks') { renderBookmarks(nav); return; }
     const back = '<button type="button" id="back-menu" class="back-shelf">← Back to Menu</button>';
     const total = groups.reduce((sum, [,topics]) => sum + topics.length, 0);
     $('library-count').textContent = loaded ? `${total} of ${state.topics.length} topics · ${context}` : 'Loading your library…';
@@ -719,8 +870,8 @@
   function renderTopic(topic) {
     const m = topic.meta;
     const objectives = list(m.objectives).map(o => `<li>${esc(o)}</li>`).join('');
-    const terms = list(m.key_terms).map(k => `<li><strong>${esc(k.term)}</strong> — ${esc(k.definition)}</li>`).join('');
-    const formulas = list(m.formulas).map(f => `<div class="formula-card"><h3>${esc(f.name)}</h3><div class="formula-expr" tabindex="0" role="region" aria-label="${esc(f.name)} formula">${esc(f.expr)}</div><div class="when"><strong>When to use:</strong> ${esc(f.when)}</div></div>`).join('');
+    const terms = list(m.key_terms).map(k => `<li><div class="bookmark-card-heading"><div><strong>${esc(k.term)}</strong> — ${esc(k.definition)}</div>${bookmarkButton('terms', {topicId:m.id, term:text(k.term)})}</div></li>`).join('');
+    const formulas = list(m.formulas).map(f => `<div class="formula-card"><div class="bookmark-card-heading"><h3>${esc(f.name)}</h3>${bookmarkButton('formulas', {topicId:m.id, name:text(f.name), expr:text(f.expr)})}</div><div class="formula-expr" tabindex="0" role="region" aria-label="${esc(f.name)} formula">${esc(f.expr)}</div><div class="when"><strong>When to use:</strong> ${esc(f.when)}</div></div>`).join('');
     const problems = list(m.worked_problems).map((p, index) => {
       const steps = list(p.steps);
       return `<div class="problem-card" data-problem="${esc(p.id || index + 1)}" data-problem-index="${index}"><div class="card-kicker"><span>Worked problem ${String(index + 1).padStart(2, '0')}</span><span>${steps.length} ${steps.length === 1 ? 'step' : 'steps'}</span></div><h3>${esc(p.problem)}</h3><dl class="problem-data"><dt>Given</dt><dd>${esc(p.given) || '—'}</dd><dt>Required</dt><dd>${esc(p.required) || '—'}</dd></dl><div class="steps-wrap" id="steps-${index}">${steps.map((s, i) => `<div class="step-item" data-step="${i}"><strong>Step ${i + 1}</strong>${esc(s)}</div>`).join('')}</div><div class="step-actions"><button type="button" class="reveal-next" aria-controls="steps-${index} answer-${index}">${steps.length ? 'Reveal Next Step' : 'Reveal Answer'} <span aria-hidden="true">→</span></button><button type="button" class="expand-steps" aria-controls="steps-${index} answer-${index}">Expand All Steps</button><button type="button" class="copy-solution">Copy solution</button><span class="when step-count" aria-live="polite">${steps.length ? `0 of ${steps.length} steps` : 'Solution available'}</span></div><div id="answer-${index}" class="problem-answer hidden" aria-live="polite"><p><strong>Final answer</strong><br>${esc(p.answer)}</p>${text(p.common_mistakes) ? `<p class="mistake-note"><strong>Common mistakes:</strong> ${esc(p.common_mistakes)}</p>` : ''}</div></div>`;
@@ -728,7 +879,7 @@
     const meta = [m.last_verified ? `Last verified: ${text(m.last_verified)}` : 'Last verified: Not specified', m.verified_by ? `Verified by: ${text(m.verified_by)}` : 'Verified by: Not specified', `License: ${text(m.license) || 'Not specified'}`];
     const prereqs = list(m.prerequisites).map(id => topicById(id)).filter(Boolean);
     $('reader').classList.toggle('quick-review', quickReview);
-    $('reader').innerHTML = `<header class="topic-heading"><p class="eyebrow">${esc(m.subject)} / STUDY NOTES</p><h1>${esc(m.title)}</h1><div class="meta"><span>${esc(m.subject)}</span>${meta.map(s => `<span>${esc(s)}</span>`).join('')}</div></header>
+    $('reader').innerHTML = `<header class="topic-heading"><p class="eyebrow">${esc(m.subject)} / STUDY NOTES</p><div class="bookmark-card-heading topic-title-row"><h1>${esc(m.title)}</h1>${bookmarkButton('topics', m.id)}</div><div class="meta"><span>${esc(m.subject)}</span>${meta.map(s => `<span>${esc(s)}</span>`).join('')}</div></header>
       <div class="reader-actions"><div class="reader-modes" role="group" aria-label="Study mode"><button type="button" data-mode="full" aria-pressed="${!quickReview}">Full Reader</button><button type="button" data-mode="quick" aria-pressed="${quickReview}">Quick Review</button></div><button type="button" id="print-trigger" aria-haspopup="dialog">Print / Save PDF</button><button type="button" id="jump-quiz">Go to quiz</button></div>
       ${text(m.summary) ? `<div class="summary"><span class="eyebrow">THE BIG IDEA</span><p>${esc(m.summary)}</p></div>` : ''}
       ${section('Learning objectives', objectives ? `<ul>${objectives}</ul>` : '', 'data-full-only')}
@@ -824,10 +975,11 @@
     container.innerHTML = `<p class="quiz-intro">${isRetake ? 'Review the questions you missed. This attempt does not change your saved best score.' : 'Check your understanding. Select one answer per question, then review the explanation.'}</p><div class="quiz-items"></div><div id="quiz-status" role="status" aria-live="polite"><p>0 of ${items.length} answered</p></div>`;
     const area = container.querySelector('.quiz-items');
     const status = $('quiz-status');
+    const questionIds = new Map(quizEntries(topic).map(entry => [entry.question, entry.id]));
     items.forEach((question, index) => {
       const card = document.createElement('section');
       card.className = 'quiz-card';
-      card.innerHTML = `<div class="card-kicker"><span>${isRetake ? 'Review question' : 'Question'} ${String(index + 1).padStart(2, '0')} / ${items.length}</span><span class="difficulty">${esc(question.difficulty || 'normal')}</span></div><h3 id="quiz-question-${index}">${esc(question.question)}</h3><div class="choices" role="group" aria-labelledby="quiz-question-${index}"></div><div class="explanation hidden" aria-live="polite"><strong>Why:</strong> ${esc(question.explanation || 'No explanation supplied.')}<div class="copy-explanation-wrap"><button type="button" class="copy-explanation">Copy explanation</button></div></div>`;
+      card.innerHTML = `<div class="card-kicker"><span>${isRetake ? 'Review question' : 'Question'} ${String(index + 1).padStart(2, '0')} / ${items.length}</span><span class="difficulty">${esc(question.difficulty || 'normal')}</span></div><div class="bookmark-card-heading"><h3 id="quiz-question-${index}">${esc(question.question)}</h3>${bookmarkButton('questions', {topicId:topic.meta.id, questionId:questionIds.get(question), question:text(question.question)})}</div><div class="choices" role="group" aria-labelledby="quiz-question-${index}"></div><div class="explanation hidden" aria-live="polite"><strong>Why:</strong> ${esc(question.explanation || 'No explanation supplied.')}<div class="copy-explanation-wrap"><button type="button" class="copy-explanation">Copy explanation</button></div></div>`;
       const correctIndex = correctChoiceIndex(question);
       const choices = list(question.choices).map(choiceInfo);
       card.querySelector('.copy-explanation').addEventListener('click', () => copyText([
@@ -1077,6 +1229,17 @@
   }
 
   function bindEvents() {
+    document.addEventListener('click', e => {
+      const button = e.target.closest('.bookmark-toggle');
+      if (!button) return;
+      const entry = readBookmarkButton(button);
+      if (entry) changeBookmark(entry.kind, entry.item);
+    });
+    window.addEventListener('storage', e => {
+      if (e.key !== BOOKMARK_KEY && e.key !== null) return;
+      bookmarks = readBookmarks(); syncBookmarkButtons();
+      if (panelView === 'bookmarks') renderSidebar();
+    });
     $('home-btn').addEventListener('click', goHome);
     $('search-trigger').addEventListener('click', openSearch);
     $('search-close').addEventListener('click', () => closeDialog($('search-modal')));
@@ -1139,9 +1302,16 @@
       const dot = e.target.closest('[data-book-dot]');
       if (cover && performance.now() < ignoreClickUntil) return;
       const practice = e.target.closest('[data-queue-practice]');
-      if (practice) openPractice(practice.dataset.queuePractice);
+      const savedOpen = e.target.closest('[data-bookmark-open]');
+      const savedRemove = e.target.closest('[data-bookmark-remove]');
+      if (savedOpen) bookmarkAction(savedOpen.dataset.bookmarkOpen, false);
+      else if (savedRemove) bookmarkAction(savedRemove.dataset.bookmarkRemove, true);
+      else if (e.target.closest('#menu-bookmarks')) switchPanel('bookmarks');
+      else if (e.target.closest('#menu-export')) { closeDrawer(); $('export-btn').click(); }
+      else if (e.target.closest('#menu-import')) { closeDrawer(); $('import-btn').click(); }
+      else if (practice) openPractice(practice.dataset.queuePractice);
       else if (topic) openTopic(topic.dataset.topic);
-      else if (e.target.closest('#menu-library,#queue-library')) switchPanel('library');
+      else if (e.target.closest('#menu-library,#queue-library,#bookmark-library')) switchPanel('library');
       else if (e.target.closest('#menu-review')) switchPanel('review');
       else if (e.target.closest('#back-menu')) switchPanel('menu');
       else if (e.target.closest('#start-cram')) startCram();
