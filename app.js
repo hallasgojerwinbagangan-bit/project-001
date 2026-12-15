@@ -1,8 +1,8 @@
-/* HAllWENG TOOL — static study space. No server-side services required. */
+/* HALLWENG — static study space. No server-side services required. */
 (() => {
   'use strict';
 
-  const RELEASE = 'hallweng-20261215-flagship-r1';
+  const RELEASE = 'hallweng-20261215-suite-r1';
   if (document.documentElement.dataset.p001AppRelease === RELEASE) return;
   document.documentElement.dataset.p001AppRelease = RELEASE;
 
@@ -11,7 +11,7 @@
   const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
   const own = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
   const safeId = id => typeof id === 'string' && id.trim() === id && id.length > 0 && id.length <= 200 && !/[\u0000-\u001f\u007f]/.test(id) && !['__proto__', 'constructor', 'prototype'].includes(id) && !own(Object.prototype,id);
-  const text = value => value == null ? '' : value instanceof Date ? value.toISOString().slice(0, 10) : typeof value === 'object' ? (Array.isArray(value) ? value.map(text).join(' · ') : '') : String(value);
+  const text = value => value == null ? '' : value instanceof Date ? value.toISOString().slice(0, 10) : typeof value === 'object' ? (Array.isArray(value) ? value.map(text).join(' · ') : '') : mask(value);
   const esc = value => text(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const storage = {
     get(key) { try { return localStorage.getItem(key); } catch (_) { return null; } },
@@ -31,7 +31,7 @@
   let context = CONTEXTS.includes(storedContext) ? storedContext : (own(contextAliases, storedContext) ? contextAliases[storedContext] : CONTEXTS[1]);
   const pillars = Object.freeze(['academics', 'skills', 'business']);
   const PILLAR_INFO = Object.freeze({
-    academics: { title: 'Academics', focus: 'Students', description: 'Mathematics, Statistics and Probability, and Physics.', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5-9 5-9-5zm4 3v6c3 3 7 3 10 0v-6m4-3v8"/></svg>', planned: [] },
+    academics: { title: 'Academics', focus: 'All students & self-learners', description: 'Foundations in Mathematics, Statistics and Probability, and Physics for students across majors, entrance and board examinees, and independent learners.', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5-9 5-9-5zm4 3v6c3 3 7 3 10 0v-6m4-3v8"/></svg>', planned: [] },
     skills: { title: 'Skills', focus: 'Freelancers', description: 'A workspace for building practical, independent professional skills.', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18m-11 0v3h4v-3"/></svg>', planned: ['Service & Pricing Foundations', 'Client Communication', 'Portfolio & Proof', 'Getting Paid & Admin', 'Practical Skill Tracks'] },
     business: { title: 'Business', focus: 'Gold Standard — Aspiring Entrepreneurs', description: 'A workspace for building disciplined, evidence-based businesses.', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 16v-4h4v4m2 0V8h4v8m2 0V4h4v12"/></svg>', planned: ['Validate the Opportunity', 'Offer, Pricing & Positioning', 'Operations & Systems', 'Finance & Cashflow', 'Growth & Distribution'] }
   });
@@ -77,11 +77,190 @@
   let shelfScrollTimer;
 
 
+  // HALLWENG extension: local-only, bounded, independently validated state.
+  const CAUSES = ['Method','Data/Measurement','Concept/Material','Execution/Machine','Assumption/Man','Context/Environment'];
+  const CHECKPOINTS = ['Select the method and required result','Check given data, signs and units','Recall the concept or formula','Check arithmetic and execution','Check assumptions and domain','Check context and plausibility'];
+  const readerModes = ['full','quick','flip','cram','book'];
+  let readerMode = 'full', flipIndex = 0, flipRevealed = false, activePack = null;
+  const reviewPage={due:0,weak:0};
+  function reviewPageHTML(items,key,row){const n=Math.max(1,Math.ceil(items.length/20));reviewPage[key]=Math.max(0,Math.min(n-1,reviewPage[key]));const i=reviewPage[key];return items.slice(i*20,i*20+20).map(row).join('')+(n>1?`<div class="review-pagination"><button type="button" data-review-page="${key}" data-review-delta="-1" ${i===0?'disabled':''}>←</button><span>Page ${i+1} / ${n}</span><button type="button" data-review-page="${key}" data-review-delta="1" ${i===n-1?'disabled':''}>→</button></div>`:'');}
+
+  let lowData = storage.get('p001_low_data') === 'true';
+  const PLAN = {
+    skills: [
+      ['Service & Pricing Foundations','Choose a service you can deliver reliably.',['Define one deliverable and its acceptance criteria','Estimate work hours, direct costs and revision risk','Compare the quote with alternatives; set a minimum viable rate','Test the offer on a small project and review actual hours']],
+      ['Client Communication','Turn ambiguous requests into agreed work.',['Summarize the client’s desired outcome','Confirm scope, deadline and feedback owner','Agree on revision boundaries and acceptance criteria','Send a concise status update and record decisions']],
+      ['Portfolio & Proof','Demonstrate capability with permission and evidence.',['Choose a representative project','Remove confidential or identifying information','Explain problem, method and verified outcome','Check that every claim is supported by evidence']],
+      ['Getting Paid & Admin','Create a repeatable delivery and payment workflow.',['Write down price, payment terms and deliverables','Set a milestone and acceptance checklist','Track invoices, expenses and due dates','Review collections and applicable local obligations']],
+      ['Practical Skill Tracks','Develop capability through small deliberate projects.',['Choose a skill with a real use case','Define one testable performance goal','Complete a small practice project','Compare results against the goal and revise the method']]
+    ],
+    business: [
+      ['Validate the Opportunity','Test the problem before committing capital.',['State the customer segment and observed problem','Gather evidence from potential customers','Test the smallest offer that can measure demand','Use evidence to continue, revise or stop']],
+      ['Offer, Pricing & Positioning','Make the offer economically and practically viable.',['Specify the customer outcome and alternatives','Calculate variable cost and contribution per sale','Test willingness to pay with a limited pilot','Review margin, demand and customer feedback together']],
+      ['Operations & Systems','Improve flow and quality without local optimization.',['Map the process from request to delivery','Identify the bottleneck, defects and rework','Test a small standard-work improvement','Compare lead time, quality and throughput after the change']],
+      ['Finance & Cashflow','Keep liquidity separate from reported profit.',['List expected cash inflows, timing and uncertainty','Separate fixed and variable expenses','Estimate a cash reserve and a downside scenario','Review actual cash movement before expanding']],
+      ['Growth & Distribution','Scale only after a repeatable value proposition.',['Identify a promising distribution channel','Define cost, conversion and retention measures','Run a small measurable distribution experiment','Compare incremental contribution and capacity before scaling']]
+    ]
+  };
+  const PACKS = {
+    'senior-high-math': {title:'Senior High Math Pack',ids:['math-functions','math-quadratics','math-systems-linear','math-trigonometry']},
+    'entrance-core': {title:'Entrance Review Core 12',ids:['math-functions','math-quadratics','math-systems-linear','math-trigonometry','math-limits-derivatives','stats-descriptive','stats-probability-counting','stats-normal-zscores','physics-units-vectors-kinematics','physics-newtons-laws-fbd','physics-work-energy-power','physics-momentum-collisions']}
+  };
+  // No telemetry, cookies or external script by default. Optional integration is intentionally inactive.
+  const analyticsConfig = Object.freeze({enabled:false, send:null});
+  function emitAggregate(event) { if(analyticsConfig.enabled && typeof analyticsConfig.send==='function' && ['view','assessment_complete'].includes(event)) {try{analyticsConfig.send({event});}catch(_){}} }
+  const verifierMasks=new Set();
+  const mask=value=>{let s=String(value);for(const name of verifierMasks)s=s.replace(new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),'HALLWENG');return s;};
+  function finishLoader(){const loader=$('loading-hw');if(!loader)return;if(reducedMotion.matches||lowData){loader.classList.add('hidden');return;}loader.classList.add('hw-ready');setTimeout(()=>{if(!loading)loader.classList.add('hidden');},180);}
+  function cleanCount(value,max=1000000){return Number.isSafeInteger(value)&&value>=0?Math.min(max,value):0;}
+  function cleanDate(value){return typeof value==='number'&&Number.isFinite(value)&&value>=0&&value<=8640000000000000?value:0;}
+  function normalizeExtensions(v){
+    const levels={},causes={},playbooks={},activity={};
+    for(const [tid,rows] of Object.entries(record(v.levels)?v.levels:{}).slice(0,1000)){
+      if(!safeId(tid)||!record(rows))continue;
+      const clean={};
+      for(const [key,row] of Object.entries(rows)){
+        if(!/^(quiz|practice|spot)_(easy|medium|hard)$/.test(key)||!record(row))continue;
+        const completed=[];
+        // Only contiguous valid perfect completions count. Imported progress is local, not a credential.
+        for(let n=1;n<=10;n++){if(!list(row.completed).includes(n)||row.best?.[n]!==100)break;completed.push(n);}
+        const best={};for(const [n,pct] of Object.entries(record(row.best)?row.best:{}))if(/^(?:[1-9]|10)$/.test(n)&&typeof pct==='number'&&Number.isFinite(pct)&&pct>=0&&pct<=100)best[n]=Math.round(pct);
+        clean[key]={completed,unlocked:Math.min(10,completed.length+1),best};
+      }
+      if(Object.keys(clean).length)levels[tid]=clean;
+    }
+    for(const [tid,rows] of Object.entries(record(v.rootCauses)?v.rootCauses:{}).slice(0,1000)){
+      if(!safeId(tid)||!record(rows))continue;
+      const clean={}; for(const [mode,counts] of Object.entries(rows)){if(!['quiz','practice','spot','flip','cram','playbook'].includes(mode)||!record(counts))continue;clean[mode]={};for(const c of CAUSES)if(cleanCount(counts[c]))clean[mode][c]=cleanCount(counts[c]);}
+      if(Object.keys(clean).length)causes[tid]=clean;
+    }
+    for(const [key,row] of Object.entries(record(v.playbooks)?v.playbooks:{})){
+      if(!/^(skills|business)-[0-4]$/.test(key)||!record(row))continue;
+      const done=[...new Set(list(row.done).filter(n=>Number.isInteger(n)&&n>=0&&n<4))];
+      playbooks[key]={done,box:Math.min(3,cleanCount(row.box)),streak:cleanCount(row.streak),last:cleanDate(row.last),due:cleanDate(row.due),weak:row.weak===true,cause:CAUSES.includes(row.cause)?row.cause:null};
+    }
+    const raw=record(v.activity)?v.activity:{};
+    for(const k of ['flipReveals','flipChecks','cramSessions'])activity[k]=cleanCount(raw[k]);
+    return {levels,rootCauses:causes,playbooks,activity};
+  }
+  function levelRecord(tid,mode,difficulty,create=false){
+    const key=`${mode}_${difficulty}`,rows=state.progress.levels;
+    if(create){const group=rows[tid]||(rows[tid]={});return group[key]||(group[key]={completed:[],unlocked:1,best:{}});}
+    return rows[tid]?.[key]||{completed:[],unlocked:1,best:{}};
+  }
+  function levelPlan(topic,mode,difficulty,level){
+    const multiplier=2**(level-1),offset=multiplier-1;
+    const pool=assessmentBank(topic).filter(i=>i.mode===mode&&i.difficulty===difficulty);
+    const take=(items,base)=>items.slice(base*offset,base*(offset+multiplier));
+    if(mode==='quiz'){
+      const mc=difficulty==='easy'?10:difficulty==='medium'?20:0, id=difficulty==='medium'?5:difficulty==='hard'?30:0;
+      return {target:(mc+id)*multiplier,items:[...take(pool.filter(i=>i.type==='mc'),mc),...take(pool.filter(i=>i.type==='id'),id)]};
+    }
+    const base=Math.max(1,Math.min(5,pool.filter(i=>i.source!=='Calculated variant').length));
+    return {target:base*multiplier,items:take(pool,base)};
+  }
+  function causeCounts(tid=null){
+    const total=Object.fromEntries(CAUSES.map(c=>[c,0]));
+    for(const [id,rows] of Object.entries(state.progress.rootCauses)){if(tid&&tid!==id)continue;for(const counts of Object.values(rows))for(const c of CAUSES)total[c]+=counts[c]||0;}
+    return Object.entries(total).filter(([,n])=>n>0).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+  }
+  function addCause(tid,mode,cause){
+    if(!safeId(tid)||!CAUSES.includes(cause))return;
+    const rows=state.progress.rootCauses[tid]||(state.progress.rootCauses[tid]={}), counts=rows[mode]||(rows[mode]={});
+    counts[cause]=Math.min(1000000,(counts[cause]||0)+1);saveProgress();
+  }
+  function paretoHtml(tid=null){
+    const counts=causeCounts(tid),total=counts.reduce((s,[,n])=>s+n,0);let cumulative=0;
+    return `<section class="queue-section pareto"><h3>Top failure modes</h3><p class="when">Self-reported Ishikawa 6M causes, not automatically inferred diagnoses.</p>${counts.length?counts.map(([cause,n])=>{cumulative+=n;return `<div class="pareto-row"><span>${esc(cause)} · ${n}</span><small>${Math.round(cumulative/total*100)}% cumulative</small><progress max="${total}" value="${n}" aria-label="${esc(cause)} count"></progress></div>`;}).join(''):'<p class="when">No root causes recorded yet. Diagnose a mistake to build your profile.</p>'}<h4>Critical checkpoint checklist</h4><ul>${(counts.length?counts.slice(0,3).map(([c])=>CHECKPOINTS[CAUSES.indexOf(c)]):CHECKPOINTS.slice(0,3)).map(c=>`<li>${esc(c)}</li>`).join('')}</ul></section>`;
+  }
+  function diagnosisUI(feedback,topic,item,wasWrong){
+    const row=state.progress.mastery.items[topic.meta.id]?.[item.id];
+    if(!wasWrong&&!row?.needsDiagnosis)return;
+    const form=document.createElement('form');form.className='diagnosis-form';
+    form.innerHTML=`<h4>Check &amp; Act — diagnose the cause</h4><p class="when">Identify the step or claim that led to your response. Use the explanation above to correct it. Your explanation stays in this form and is not saved.</p><label>Root cause (6M)<select name="cause" required><option value="">Choose a cause</option>${CAUSES.map((c,i)=>`<option value="${esc(c)}">${esc(c)} — ${esc(CHECKPOINTS[i])}</option>`).join('')}</select></label><label>What went wrong, and how will you correct it?<textarea required maxlength="500" rows="2" placeholder="Explain the violated rule and correction. Do not include personal information."></textarea></label><label class="check-label"><input type="checkbox" required> I have checked the corrected answer and will retry independently.</label><button type="submit">Save diagnosis</button><p role="status" class="when"></p>`;
+    form.onsubmit=e=>{e.preventDefault();const cause=form.elements.cause.value;if(!CAUSES.includes(cause))return;const r=state.progress.mastery.items[topic.meta.id]?.[item.id];if(!r)return;if(wasWrong)addCause(topic.meta.id,item.mode,cause);r.needsDiagnosis=false;r.cleared=r.streak>=2;saveProgress();form.querySelectorAll('select,textarea,input,button').forEach(x=>x.disabled=true);form.querySelector('[role=status]').textContent='Diagnosis recorded. Independent correct responses are still required for retention.';};feedback.append(form);
+  }
+  // Finite, checked procedural family. Only enabled when the source actually contains the recognized momentum expression.
+  // Integer inputs and rational times keep answer keys exact; no arbitrary parsing/eval of formulas.
+  function addCalculatedVariants(topic,add){
+    const expressions=list(topic.meta.formulas).map(f=>answerKey(f.expr).replace(/\s/g,''));
+    const momentum=expressions.includes('p=m*v');
+    const impulse=expressions.some(x=>x.includes('δp=m*v_f-m*v_i'));
+    if(!momentum||!impulse)return;
+    for(let n=0;n<64;n++){
+      const m=1+n%8,vi=3+Math.floor(n/8),vf=-(1+(n*3)%5),dt=.2;
+      const pi=m*vi,pf=m*vf,dp=pf-pi,force=dp*5;
+      const scenario=`A ${m} kg cart moves east at ${vi} m/s, then rebounds west at ${-vf} m/s in 0.2 s. Take east as positive.`;
+      const why=`Initial momentum = ${pi} kg*m/s; final momentum = ${pf} kg*m/s. Change = ${dp} kg*m/s. Average force = ${dp}/0.2 = ${force} N.`;
+      const make=(mode,difficulty,suffix,fields)=>add({id:stableItemId(mode,difficulty,`impulse-v1-${n}-${suffix}`),mode,difficulty,source:'Calculated variant',...fields});
+      const choices=(correct,others)=>{const a=[...new Set(others.filter(x=>x!==correct))].slice(0,3);a.splice(n%(a.length+1),0,correct);return a.map(String);};
+      make('quiz','easy','p',{type:'mc',question:`A ${m} kg cart travels east at ${vi} m/s. What is its signed momentum in kg*m/s, east positive?`,answer:String(pi),choices:choices(pi,[-pi,m+vi,pi+vi,pi+m]),explanation:`p = m*v = ${m}*${vi} = ${pi} kg*m/s.`});
+      make('quiz','medium','dp',{type:'mc',question:scenario+' What is its signed change in momentum in kg*m/s?',answer:String(dp),choices:choices(dp,[-dp,pi+pf,pf,pi]),explanation:why});
+      make('quiz','medium','pf',{type:'id',question:scenario+' State the signed final momentum in kg*m/s (number only).',answer:String(pf),aliases:[`${pf} kg*m/s`],explanation:why});
+      make('quiz','hard','force',{type:'id',question:scenario+' Compute the signed average force in newtons (number only).',answer:String(force),aliases:[`${force} N`],explanation:why});
+      for(const difficulty of LEVELS){
+        make('practice',difficulty,'force',{type:'practice',question:scenario,given:`m=${m} kg; v_i=+${vi} m/s; v_f=${vf} m/s; Δt=0.2 s`,required:'Signed average force (N)',answer:`${force} N`,aliases:[String(force)],steps:[`Initial momentum = ${pi} kg*m/s.`,`Final momentum = ${pf} kg*m/s.`,`Δp = ${pf} - ${pi} = ${dp} kg*m/s.`,`F_avg = ${dp}/0.2 = ${force} N.`],note:'Assign opposite signs to the initial and rebound velocities.',task:'Solve independently before checking the worked method.'});
+        const lines=difficulty==='easy'?[`p_i = ${pi} kg*m/s`,`p_f = ${-pf} kg*m/s`,`Use Δp = p_f - p_i.`]:difficulty==='medium'?[`p_i = ${pi} kg*m/s; p_f = ${pf} kg*m/s`,`Δp = p_i - p_f = ${-dp} kg*m/s`,`F_avg = Δp/Δt.`]:[`Δp = ${dp} kg*m/s`,`F_avg = Δp*Δt = ${dp*.2} N`,`A negative force points west.`];
+        const reason=difficulty==='easy'?'Rebound velocity is west, so its momentum must be negative.':difficulty==='medium'?'Change in momentum is final minus initial, not initial minus final.':'Impulse equals average force multiplied by time; solve by dividing by time.';
+        const correction=difficulty==='easy'?`p_f = ${pf} kg*m/s`:difficulty==='medium'?`Δp = p_f - p_i = ${dp} kg*m/s`:`F_avg = Δp/Δt = ${force} N`;
+        const reasonDistractors=difficulty==='easy'?['The mass changes sign when the cart rebounds.','The contact time determines the sign of momentum.']:difficulty==='medium'?['Change in momentum is the sum of initial and final momentum.','Only the magnitude of the final momentum is required.']:['Average force equals change in velocity divided by mass.','The sign of the change in momentum should always be positive.'];
+        const correctionDistractors=difficulty==='easy'?[`p_f = ${pi} kg*m/s`,`p_f = ${vf} kg*m/s`]:difficulty==='medium'?[`Δp = p_f + p_i = ${pf+pi} kg*m/s`,`Δp = ${pf} kg*m/s`]:[`F_avg = ${-force} N`,`F_avg = ${dp} N`];
+        make('spot',difficulty,'force',{type:'spot',question:scenario,lines,flaw:1,reason,correction,reasonDistractors,correctionDistractors,explanation:why});
+      }
+    }
+  }
+  function bookModePanel(topic){
+    const panel=$('alternate-reader');if(!panel)return;
+    const root=new URL('./',location.href);let url;
+    try{url=new URL(topic.path.replace(/\.md$/i,'.pdf'),root);if(url.origin!==root.origin||!url.pathname.startsWith(root.pathname)||!url.pathname.endsWith('.pdf'))throw Error('Invalid PDF');}catch(_){panel.innerHTML='<h2>Book not planted yet for this topic</h2>';return;}
+    panel.innerHTML='<section class="book-surface"><p class="eyebrow">BOOK / BLACK INK</p><h2>Companion PDF</h2><p id="book-status" role="status">Checking for the topic’s PDF…</p><a id="booklet-link" class="primary-btn hidden" target="_blank" rel="noopener noreferrer">Open / Download PDF ↗</a><p class="when">The file opens in your browser’s PDF viewer or downloads on supported phones. No embedded PDF engine.</p></section>';
+    refreshBooklet(url.href);
+  }
+  function flashItems(topic){return assessmentBank(topic).filter(i=>i.mode==='flip');}
+  function renderFlip(topic){
+    const panel=$('alternate-reader'),items=flashItems(topic);if(!panel)return;
+    if(!items.length){panel.innerHTML='<h2>Flip Cards</h2><p>No key terms are listed in this lesson yet.</p>';return;}
+    flipIndex=(flipIndex+items.length)%items.length;const item=items[flipIndex];flipRevealed=false;
+    panel.innerHTML=`<section class="flip-workspace"><p class="eyebrow">TERM RECALL · ${flipIndex+1} / ${items.length}</p><button type="button" id="flip-card" class="flip-card" aria-pressed="false"><span class="flip-front"><strong>${esc(item.term)}</strong><small>Tap or press Space to reveal</small></span><span class="flip-back" hidden>${esc(item.answer)}</span></button><div class="flip-controls"><button type="button" id="flip-prev">← Previous</button><span>${flipIndex+1} / ${items.length}</span><button type="button" id="flip-next">Next →</button></div><div id="flip-check" class="self-check hidden"><button type="button" data-flip-check="yes">Remembered</button><button type="button" data-flip-check="no">Need review</button></div><p class="when" id="flip-result" aria-live="polite">Self-checks are not graded quiz scores.</p></section>`;
+    const card=$('flip-card');card.onclick=()=>{const show=card.getAttribute('aria-pressed')!=='true';card.setAttribute('aria-pressed',String(show));card.querySelector('.flip-front').hidden=show;card.querySelector('.flip-back').hidden=!show;if(show&&!flipRevealed){flipRevealed=true;state.progress.activity.flipReveals++;saveProgress();$('flip-check').classList.remove('hidden');}};
+    const move=delta=>{flipIndex+=delta;renderFlip(topic);$('flip-card')?.focus();};$('flip-prev').onclick=()=>move(-1);$('flip-next').onclick=()=>move(1);
+    card.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(e.key==='ArrowLeft'?-1:1);}};
+    for(const b of panel.querySelectorAll('[data-flip-check]'))b.onclick=()=>{const ok=b.dataset.flipCheck==='yes';recordAssessment(topic,item,ok);state.progress.activity.flipChecks++;saveProgress();panel.querySelectorAll('[data-flip-check]').forEach(x=>x.disabled=true);$('flip-result').textContent=ok?'Recall recorded.':'Added to your Review Plan.';diagnosisUI($('flip-result').parentElement,topic,item,!ok);};
+  }
+  function renderCramReader(topic){
+    const panel=$('alternate-reader'),m=topic.meta,items=assessmentBank(topic).filter(i=>i.mode==='cram').slice(0,5);
+    panel.innerHTML=`<section class="cram-reader"><p class="eyebrow">HIGH-YIELD SURVIVAL SHEET</p><h2>Cram Mode</h2><p>${esc(m.summary)}</p><h3>Formula strip</h3>${list(m.formulas).length?list(m.formulas).map(f=>`<div class="formula-card"><strong>${esc(f.name)}</strong><div class="formula-expr">${esc(f.expr)}</div></div>`).join(''):'<p class="when">No formulas listed.</p>'}<h3>Top terms</h3><ul>${list(m.key_terms).slice(0,6).map(t=>`<li><strong>${esc(t.term)}</strong> — ${esc(t.definition)}</li>`).join('')}</ul><h3>Critical traps</h3>${list(m.worked_problems).filter(p=>text(p.common_mistakes)).map(p=>`<p class="mistake-note">${esc(p.common_mistakes)}</p>`).join('')||'<p class="when">No authored mistake notes.</p>'}${paretoHtml(m.id)}<h3>Rapid self-check</h3><p class="when">${items.length} available prompts. No time pressure.</p>${items.map((item,i)=>`<details class="cram-prompt"><summary>${i+1}. ${esc(item.question)}</summary><p>${esc(item.answer)} — ${esc(item.explanation)}</p></details>`).join('')}<button class="primary-btn" type="button" id="cram-reader-start" ${items.length?'':'disabled'}>Start ${items.length} self-check questions</button></section>`;
+    $('cram-reader-start').onclick=()=>{state.progress.activity.cramSessions++;saveProgress();openAssessment(topic,'cram',items);};
+  }
+  function playbookCards(pillar){
+    return PLAN[pillar].map(([name,goal,steps],index)=>{const key=`${pillar}-${index}`,row=state.progress.playbooks[key],done=row?.done||[];return `<article class="pillar-module playbook-card" id="playbook-${key}"><div class="card-kicker"><span>PLAYBOOK ${String(index+1).padStart(2,'0')}</span><span>${done.length}/4 checkpoints</span></div><h3>${esc(name)}</h3><p>${esc(goal)}</p><p class="when">Plan → Do → Check → Act. Use this as a framework, not a certification.</p><div class="playbook-checklist">${steps.map((step,i)=>`<label class="check-label"><input type="checkbox" data-playbook="${key}" data-checkpoint="${i}" ${done.includes(i)?'checked':''}> ${esc(step)}</label>`).join('')}</div><div class="playbook-actions"><label>Root cause if stuck<select data-playbook-cause="${key}"><option value="">Choose a cause</option>${CAUSES.map(c=>`<option${row?.cause===c?' selected':''}>${esc(c)}</option>`).join('')}</select></label><button type="button" data-playbook-result="weak" data-playbook-key="${key}">Needs work</button><button type="button" data-playbook-result="clear" data-playbook-key="${key}" ${done.length!==4?'disabled':''}>Record self-check</button></div><p class="when" data-playbook-status="${key}">${row?.last?`Last self-check: ${new Date(row.last).toLocaleDateString()} · ${row.weak?'Needs work':`Box ${row.box}`}`:'No self-check recorded.'}</p></article>`;}).join('');
+  }
+  function updatePlaybook(input){const key=input.dataset.playbook,index=Number(input.dataset.checkpoint);if(!/^(skills|business)-[0-4]$/.test(key)||!Number.isInteger(index)||index<0||index>3)return;const row=state.progress.playbooks[key]||(state.progress.playbooks[key]={done:[],box:0,streak:0,last:0,due:0,weak:false,cause:null});const done=new Set(row.done);if(input.checked)done.add(index);else done.delete(index);row.done=[...done];if(done.size<4){row.streak=0;row.box=0;row.weak=true;row.due=Date.now();}saveProgress();const card=input.closest('.playbook-card');card.querySelector('.card-kicker span:last-child').textContent=`${done.size}/4 checkpoints`;card.querySelector('[data-playbook-result=clear]').disabled=done.size!==4;if(baseView==='skills'||baseView==='business')renderSidebar();}
+  function checkPlaybook(button){const key=button.dataset.playbookKey;if(!/^(skills|business)-[0-4]$/.test(key))return;const row=state.progress.playbooks[key]||(state.progress.playbooks[key]={done:[],box:0,streak:0,last:0,due:0,weak:false,cause:null});const cause=button.closest('.playbook-card').querySelector('select').value;const ok=button.dataset.playbookResult==='clear';if(ok&&row.done.length!==4)return;if(!ok&&!CAUSES.includes(cause)){notify('Choose a root cause first.');return;}const now=Date.now();row.box=ok?Math.min(3,row.box+1):0;row.streak=ok?row.streak+1:0;row.last=now;row.due=now+[0,1,3,7][row.box]*86400000;row.weak=!ok||row.streak<2;row.cause=CAUSES.includes(cause)?cause:null;if(!ok)addCause(key,'playbook',cause);saveProgress();button.closest('.playbook-card').querySelector('[data-playbook-status]').textContent=ok?`Self-check saved · Box ${row.box}. Revisit on ${new Date(row.due).toLocaleDateString()}.`:'Root cause saved · revisit today.';notify('Playbook progress saved locally.');}
+  function openPlaybook(key){if(!/^(skills|business)-[0-4]$/.test(key))return;const pillar=key.split('-')[0];if(baseView!==pillar)openPillar(pillar);if(mobile.matches)closeDrawer(false);else switchPanel('menu',false);const card=$(`playbook-${key}`);card?.scrollIntoView({block:'start',behavior:reducedMotion.matches?'instant':'smooth'});card?.setAttribute('tabindex','-1');card?.focus({preventScroll:true});}
+  function playbookReview(){const rows=Object.entries(state.progress.playbooks).filter(([,r])=>r.last||r.weak).sort((a,b)=>Number(b[1].weak)-Number(a[1].weak)||a[1].due-b[1].due),now=new Date();now.setHours(23,59,59,999);return `<section class="queue-section"><h3>Cross-pillar review</h3>${rows.length?rows.map(([key,row])=>{const [pillar,n]=key.split('-');return `<button type="button" class="queue-topic" data-open-playbook="${key}"><span><strong>${esc(PLAN[pillar][+n][0])}</strong><small>${esc(pillar)} · ${row.weak?'Needs work':row.due<=+now?'Due today':'Scheduled'} · Box ${row.box}</small></span>→</button>`;}).join(''):'<p class="when">Complete a Skills or Business playbook to schedule a review here.</p>'}</section>`;}
+  function canonicalUrl(){const url=new URL('./',location.href);url.search='';url.hash='';return url.href;}
+  function topicUrl(id){return `${canonicalUrl()}#topic=${encodeURIComponent(id)}`;}
+  function openPack(id,{updateHash=true}={}){if(!own(PACKS,id))return false;openPillar('academics',{updateHash:false,focus:false});activePack=id;const pack=PACKS[id];if(updateHash){const u=new URL(location.href);u.hash=`pack=${id}`;history.pushState(null,'',u);}const available=pack.ids.map(topicById).filter(Boolean);$('reader').innerHTML=`<div class="welcome-hub"><button type="button" data-home class="pillar-back">← Back to Hello there :)</button><p class="eyebrow">CLASSROOM STUDY PACK</p><h1>${esc(pack.title)}</h1><p>${available.length} of ${pack.ids.length} curated topics loaded. This pack is a selection of foundation lessons, not an official syllabus endorsement.</p>${available.map(t=>`<button type="button" class="queue-topic" data-topic="${esc(t.meta.id)}"><span>${esc(t.meta.title)}</span>→</button>`).join('')}<button type="button" data-copy-pack="${id}">Copy pack link</button></div>`;document.title=`${pack.title} — HALLWENG`;return true;}
+  function impactData(){const records=state.progress;return {schemaVersion:3,topicsVisited:records.visited.length,bestQuiz:records.bestQuiz,levels:records.levels,mastery:{best:records.mastery.best,cleared:Object.fromEntries(Object.entries(records.mastery.items).map(([id,items])=>[id,{attempted:Object.keys(items).length,cleared:Object.values(items).filter(r=>r.cleared).length}]))},rootCauses:records.rootCauses,activity:records.activity,playbooks:records.playbooks,bookmarkCounts:Object.fromEntries(BOOKMARK_TYPES.map(k=>[k,bookmarks[k].length]))};}
+  function renderTrust(){
+    restoreConnectionLine();state.currentId=null;activePack=null;readerMode='full';$('reader').classList.remove('quick-review');$('reader').dataset.readerMode='full';++bookletRequest;bookletAbort?.abort();$('study-layout').dataset.page='home';document.title='Trust & adoption — HALLWENG';
+    $('reader').innerHTML=`<div class="trust-page"><button type="button" data-home class="pillar-back">← Back to Hello there :)</button><p class="eyebrow">HALLWENG / TRUST & GOVERNANCE</p><h1>Trust Charter</h1><div class="summary"><strong>Free forever · No login · No ads · No personal data collection by the app · Openly licensed educational content where indicated.</strong><p>Progress stays in this browser unless you export or share it. GitHub Pages and external library hosts may process ordinary network requests. No analytics integration is enabled. UI branding does not change original authorship or license obligations.</p></div><h2>Accessibility & control</h2><label class="check-label"><input type="checkbox" id="low-data" ${lowData?'checked':''}> Low-data / reduced visual effects mode</label><p class="when">Text-first lessons; PDFs are checked only when Book mode is selected. This is not an offline PWA.</p><button type="button" data-clear-local>Clear my HALLWENG data</button><h2>Local impact & portfolio</h2><p>Export local mastery, playbooks, root-cause counts and activity without account data.</p><button type="button" data-info="portfolio">Open Impact Ledger →</button><h2>School adoption & study packs</h2><p>Use curated topic links, printable reviewers and available companion PDFs. Confirm alignment with your own syllabus. Content retains the license declared in each topic; preserve attribution when redistributing. Report corrections with topic ID and section. Review changes through GitHub pull requests, update verification metadata, and validate schema and answer keys before publishing.</p>${Object.entries(PACKS).map(([id,p])=>`<button class="queue-topic" type="button" data-pack="${id}"><span>${esc(p.title)}</span>→</button>`).join('')}<h2>V2 gate</h2><p>Offline PWA/APK, community contributions and expanded tracks are deferred. Evaluate actual learning outcomes, content accuracy and device performance before expanding.</p><p class="when">Public Markdown and repository URLs can identify their author. The UI mask does not anonymize Git history or original content files.</p></div>`;
+  }
+  function renderPortfolio(){
+    restoreConnectionLine();state.currentId=null;activePack=null;readerMode='full';$('reader').classList.remove('quick-review');$('reader').dataset.readerMode='full';++bookletRequest;bookletAbort?.abort();$('study-layout').dataset.page='home';document.title='Impact Ledger — HALLWENG';const d=impactData();
+    const reached=Object.entries(d.levels).flatMap(([tid,rows])=>Object.entries(rows).map(([key,r])=>({tid,key,level:r.unlocked,done:r.completed.length})));const selected=new Set([...state.progress.visited,...bookmarks.topics]);
+    $('reader').innerHTML=`<div class="trust-page"><button type="button" data-info="trust" class="pillar-back">← Back to Trust Charter</button><p class="eyebrow">LOCAL / IDENTITY-FREE</p><h1>Impact Ledger</h1><p class="when">Self-reported activity is not a credential or a measurement of institutional impact.</p><div class="queue-stats"><div><strong>${d.topicsVisited}</strong><small>Visited</small></div><div><strong>${d.activity.cramSessions}</strong><small>Cram sessions</small></div><div><strong>${bookmarkCount()}</strong><small>Bookmarks</small></div></div><h2>Levels reached</h2>${reached.length?reached.map(r=>`<p>${esc(topicById(r.tid)?.meta.title||r.tid)} · ${esc(r.key)} · Level ${r.level} (${r.done} complete)</p>`).join(''):'<p class="when">No completed levels yet.</p>'}${paretoHtml()}<h2>Playbook portfolio</h2>${playbookReview()}<button type="button" data-impact-copy>Copy Impact Ledger JSON</button><button type="button" data-impact-download>Download JSON</button><h2>Study Pack Code</h2><p class="when">Select topics to share. The pack includes topic links, saved-item references and optional local progress counts; no personal fields or free-text notes.</p><div class="pack-choices">${state.topics.map(t=>`<label class="check-label"><input type="checkbox" data-pack-topic="${esc(t.meta.id)}" ${selected.has(t.meta.id)?'checked':''}> ${esc(t.meta.title)}</label>`).join('')||'<p>No loaded topics.</p>'}</div><label class="check-label"><input id="pack-progress" type="checkbox"> Include selected topics’ best quiz scores</label><button type="button" data-study-pack-copy>Copy Study Pack Code</button></div>`;
+  }
+  function openInfo(view,{updateHash=true}={}){if(!['trust','portfolio'].includes(view))return;restoreConnectionLine();if(mobile.matches)closeDrawer(false);baseView=view;panelView='menu';openBook=null;bookFilter='';if(updateHash){const u=new URL(location.href);u.hash=`view=${view}`;history.pushState(null,'',u);}if(view==='trust')renderTrust();else renderPortfolio();renderSidebar();renderResume();resetScroll();$('reader').focus({preventScroll:true});}
+  function clearLocal(){if(!window.confirm('Clear HALLWENG progress, bookmarks, study levels and preferences on this browser? This cannot be undone. Export first if you want a backup.'))return;for(const k of ['p001_progress','p001_bookmarks','p001_theme','p001_student_context','p001_active_pillar','p001_visited','p001_low_data'])try{localStorage.removeItem(k);}catch(_){}state.progress=normalizeProgress({});bookmarks=normalizeBookmarks({});context=CONTEXTS[1];activePillar='academics';lowData=false;document.documentElement.dataset.lowData='false';$('student-context').value=context;setTheme('white',false);goHome();notify('Local HALLWENG data cleared.');}
+  function copyStudyPack(){const ids=[...$('reader').querySelectorAll('[data-pack-topic]:checked')].map(x=>x.dataset.packTopic).filter(id=>topicById(id));if(!ids.length){notify('Select at least one topic.');return;}const include=$('pack-progress')?.checked;const p={version:1,brand:'HALLWENG',site:canonicalUrl(),topics:ids.map(id=>({id,url:topicUrl(id)})),bookmarks:{topics:bookmarks.topics.filter(id=>ids.includes(id)),formulas:bookmarks.formulas.filter(x=>ids.includes(x.topicId)&&list(topicById(x.topicId)?.meta.formulas).some(f=>text(f.name)===x.name&&text(f.expr)===x.expr)).map(x=>({topicId:x.topicId,name:x.name})),terms:bookmarks.terms.filter(x=>ids.includes(x.topicId)&&list(topicById(x.topicId)?.meta.key_terms).some(k=>text(k.term)===x.term)),questions:bookmarks.questions.filter(x=>ids.includes(x.topicId)&&assessmentBank(topicById(x.topicId)).some(q=>q.id===x.questionId)).map(x=>({topicId:x.topicId,questionId:x.questionId}))},...(include?{bestQuiz:Object.fromEntries(ids.filter(id=>own(state.progress.bestQuiz,id)).map(id=>[id,state.progress.bestQuiz[id]]))}:{})};copyText(mask(JSON.stringify(p)),'Study Pack Code copied.');}
+
   // Assessment adapter: no network, no generated numerical answer keys. IDs are
   // deterministic across reloads; authored IDs are retained for old bookmarks.
-  const ASSESSMENT_LABELS = {quiz:'Quiz',practice:'Practice Problems',spot:'Spot the Mistake'};
+  const ASSESSMENT_LABELS = {quiz:'Quiz',practice:'Practice Problems',spot:'Spot the Mistake',flip:'Flip Cards',cram:'Cram Mode'};
   const LEVELS = ['easy','medium','hard'];
-  function validMode(mode) { return ['quiz','practice','spot'].includes(mode); }
+  function validMode(mode) { return ['quiz','practice','spot','flip','cram'].includes(mode); }
   function levelOf(value) { return ['easy','medium','hard'].includes(text(value).toLowerCase()) ? text(value).toLowerCase() : 'medium'; }
   function normalizeMastery(value) {
     const result={items:{},best:{}};
@@ -95,7 +274,7 @@
         if(!safeId(id)||!record(r)||!validMode(r.mode)||!['easy','medium','hard'].includes(r.difficulty))continue;
         const attempts=count(r.attempts); if(!attempts)continue;
         const correct=Math.min(attempts,count(r.correct)), streak=Math.min(correct,count(r.streak));
-        clean[id]={mode:r.mode,difficulty:r.difficulty,attempts,correct,streak,box:Math.min(3,count(r.box)),last:date(r.last),due:date(r.due),cleared:streak>=2};
+        clean[id]={mode:r.mode,difficulty:r.difficulty,attempts,correct,streak,box:Math.min(3,count(r.box)),last:date(r.last),due:date(r.due),needsDiagnosis:r.needsDiagnosis===true,cleared:streak>=2&&r.needsDiagnosis!==true};
       }
       if(Object.keys(clean).length)result.items[tid]=clean;
     }
@@ -118,7 +297,7 @@
   }
   function matchIdentification(value,item){
     const input=answerKey(value); if(!input)return false;
-    const accepted=[item.answer,...list(item.aliases)];
+    const accepted=[...([item.answer].flat()),...list(item.aliases)].flatMap(a=>typeof a==='string'&&/^[a-z][a-z -]+(?: \/ [a-z][a-z -]+)+$/i.test(a)?a.split(/ \/ /):[a]);
     if(accepted.some(a=>answerKey(a)===input))return true;
     const prose=x=>/^[a-z][a-z ,.'’–-]*$/i.test(text(x).trim());
     const proseKey=x=>answerKey(x).replace(/\b(?:the|a|an)\s+/g,'').replace(/[,'’.!?-]/g,' ').replace(/\s+/g,' ').trim();
@@ -127,7 +306,7 @@
     // Bare numbers accepted only where the authored expected answer is unitless.
     const scalar=/^([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)\s*(.*)$/;
     const x=input.match(scalar);
-    return !!x && [item.answer,...list(item.aliases)].some(a=>{const y=answerKey(a).match(scalar);return y&&x[2]===y[2]&&Number.isFinite(+x[1])&&Number.isFinite(+y[1])&&+x[1]===+y[1];});
+    return !!x && accepted.some(a=>{const y=answerKey(a).match(scalar);return y&&x[2]===y[2]&&Number.isFinite(+x[1])&&Number.isFinite(+y[1])&&Math.abs(+x[1]-+y[1])<=1e-9*Math.max(1,Math.abs(+y[1]));});
   }
   function stableItemId(mode,level,key){
     let hash=2166136261; for(let i=0;i<key.length;i++){hash^=key.charCodeAt(i);hash=Math.imul(hash,16777619);}
@@ -137,7 +316,7 @@
   function assessmentBank(topic){
     if(banks.has(topic))return banks.get(topic);
     try {return deriveAssessmentBank(topic);}
-    catch(error){console.warn('HAllWENG TOOL: assessment bank could not be prepared',topic.meta.id,error);banks.set(topic,[]);return [];}
+    catch(error){console.warn('HALLWENG: assessment bank could not be prepared',topic.meta.id,error);banks.set(topic,[]);return [];}
   }
   function deriveAssessmentBank(topic){
     const m=topic.meta,items=[],ids=new Set(),questions=new Set();
@@ -154,7 +333,7 @@
     for(const {question:q,id} of quizEntries(topic)){
       const right=correctChoiceIndex(q),choices=list(q.choices).map((c,i)=>choiceInfo(c,i).label);
       if(right>=0)add({id,mode:'quiz',difficulty:levelOf(q.difficulty),type:'mc',question:text(q.question),choices,answer:choices[right],explanation:text(q.explanation)||`The original answer key identifies ${choices[right]}.`,source:'Authored'});
-      else if(['id','identification'].includes(text(q.type).toLowerCase()))add({id,mode:'quiz',difficulty:levelOf(q.difficulty),type:'id',question:text(q.question),answer:text(q.answer),aliases:list(q.aliases||q.accepted_answers).map(text),explanation:text(q.explanation),source:'Authored'});
+      else if(['id','identification'].includes(text(q.type).toLowerCase()))add({id,mode:'quiz',difficulty:levelOf(q.difficulty),type:'id',question:text(q.question),answer:text(Array.isArray(q.answer)?q.answer[0]:q.answer),aliases:[...list(q.answer).slice(1),...list(q.aliases||q.accepted_answers)].map(text),explanation:text(q.explanation),source:'Authored'});
     }
     function mc(difficulty,question,answer,pool,explanation){
       answer=text(answer).trim();const others=[...new Set(pool.map(x=>text(x).trim()))].filter(x=>x&&answerKey(x)!==answerKey(answer));
@@ -252,6 +431,10 @@
         }
       }
     }
+    for(const k of terms)add({id:stableItemId('flip','easy',text(k.term)+'|'+text(k.definition)),mode:'flip',difficulty:'easy',type:'id',term:text(k.term),question:`Recall the definition of ${text(k.term)}`,answer:text(k.definition),explanation:text(k.definition),source:'Original key term'});
+    const rapid=items.filter(i=>i.mode==='quiz'&&i.type==='mc').sort((a,b)=>(a.source==='Authored'?0:1)-(b.source==='Authored'?0:1)).slice(0,5);
+    for(const q of rapid)add({...q,id:stableItemId('cram','easy',q.id),mode:'cram',difficulty:'easy',source:'Lesson self-check'});
+    addCalculatedVariants(topic,add);
     items.sort((a,b)=>(a.source==='Authored'?0:1)-(b.source==='Authored'?0:1));banks.set(topic,items);return items;
   }
   function assessmentItems(topic,mode,difficulty){
@@ -266,7 +449,7 @@
     const rows=mastery.items[tid]||(mastery.items[tid]={});
     const prev=rows[item.id]||{attempts:0,correct:0,streak:0,box:0};
     const box=correct?Math.min(3,prev.box+1):0,streak=correct?prev.streak+1:0,now=Date.now();
-    rows[item.id]={mode:item.mode,difficulty:item.difficulty,attempts:prev.attempts+1,correct:prev.correct+(correct?1:0),streak,box,last:now,due:now+[0,1,3,7][box]*86400000,cleared:streak>=2};
+    rows[item.id]={mode:item.mode,difficulty:item.difficulty,attempts:prev.attempts+1,correct:prev.correct+(correct?1:0),streak,box,last:now,due:now+[0,1,3,7][box]*86400000,needsDiagnosis:!correct||prev.needsDiagnosis===true,cleared:streak>=2&&prev.needsDiagnosis!==true};
     if(item.mode==='quiz'){
       const pending=new Set(list(state.progress.missedByTopic[tid]));
       if(correct)pending.delete(item.id);else pending.add(item.id);
@@ -293,19 +476,19 @@
     const items=reviewItems(),due=items.filter(r=>r.due),weak=items.filter(r=>r.weak),best=state.progress.mastery.best;
     const row=r=>`<button class="queue-topic" type="button" data-review-topic="${esc(r.topic.meta.id)}" data-review-item="${esc(r.item.id)}"><span><strong>${esc(r.topic.meta.title)}</strong><small>${esc(ASSESSMENT_LABELS[r.item.mode])} · ${esc(r.item.difficulty)} · ${r.r?Math.round(r.accuracy*100)+'% accuracy':'Previous mistake'}</small><small>${esc(r.item.question.slice(0,85))}</small></span><span aria-hidden="true">→</span></button>`;
     const summary=Object.entries(best).filter(([id])=>topicById(id)).map(([id,scores])=>`<p class="when"><strong>${esc(topicById(id).meta.title)}</strong><br>${Object.entries(scores).map(([k,v])=>`${esc(k.replace('_',' '))}: ${v}%`).join(' · ')}</p>`).join('');
-    const breakdown=['quiz','practice','spot'].map(mode=>{
+    const breakdown=['quiz','practice','spot','flip','cram'].map(mode=>{
       const modes=items.filter(r=>r.item.mode===mode&&r.r);
       if(!modes.length)return '';
       return `<p class="when"><strong>${esc(ASSESSMENT_LABELS[mode])}</strong><br>${['easy','medium','hard'].map(level=>{const group=modes.filter(r=>r.item.difficulty===level);return group.length?`${level}: ${group.filter(r=>r.r.cleared).length}/${group.length} cleared`:'';}).filter(Boolean).join(' · ')}</p>`;
     }).join('');
     const masteredTopics=state.topics.filter(t=>{const records=Object.values(state.progress.mastery.items[t.meta.id]||{});return records.length>0&&records.every(r=>r.cleared);}).length;
-    return `<section class="queue-section"><h3>Assessment mastery</h3><p>${new Set(items.map(x=>x.topic.meta.id)).size} topics assessed · ${items.filter(x=>x.r?.cleared).length}/${items.length} reviewed items cleared · ${masteredTopics} topics with all attempted items cleared</p><p class="queue-note">Correct responses advance boxes 0–3; review intervals are now, 1, 3 and 7 days. Two consecutive correct responses clear an item. Topic counts describe attempted items, not full syllabus mastery.</p>${breakdown}${summary}</section><section class="queue-section"><h3>Due today (${due.length})</h3>${due.length?due.map(row).join(''):'<p class="queue-note">No scheduled reviews due. Use Quiz, Practice or Spot the Mistake to start a review plan.</p>'}</section><section class="queue-section"><h3>Weak spots (${weak.length})</h3>${weak.length?weak.map(row).join(''):'<p class="queue-note">No recorded weak spots yet.</p>'}</section><section class="queue-section"><h3>Recommended next</h3>${(due[0]||weak[0])?row(due[0]||weak[0]):'<p class="queue-note">Choose a topic and try an assessment.</p>'}</section>`;
+    return `<section class="queue-section"><h3>Assessment mastery</h3><p>${new Set(items.map(x=>x.topic.meta.id)).size} topics assessed · ${items.filter(x=>x.r?.cleared).length}/${items.length} reviewed items cleared · ${masteredTopics} topics with all attempted items cleared</p><p class="queue-note">Correct responses advance boxes 0–3; review intervals are now, 1, 3 and 7 days. Two consecutive correct responses and a recorded diagnosis after an error clear an item. Topic counts describe attempted items, not full syllabus mastery.</p>${breakdown}${summary}</section><section class="queue-section"><h3>Due today (${due.length})</h3>${due.length?reviewPageHTML(due,'due',row):'<p class="queue-note">No scheduled reviews due. Use Quiz, Practice or Spot the Mistake to start a review plan.</p>'}</section><section class="queue-section"><h3>Weak spots (${weak.length})</h3>${weak.length?reviewPageHTML(weak,'weak',row):'<p class="queue-note">No recorded weak spots yet.</p>'}</section><section class="queue-section"><h3>Recommended next</h3>${(due[0]||weak[0])?row(due[0]||weak[0]):'<p class="queue-note">Choose a topic and try an assessment.</p>'}</section>`;
   }
   let assessmentSession=null;
   function openAssessment(topic,mode,subset=null){
     if(!topic||!validMode(mode))return;
     const trigger=$('assessment-modal').open?assessmentSession?.trigger:document.activeElement;
-    assessmentSession={topic,mode,difficulty:subset?.[0]?.difficulty||'easy',subset,trigger};
+    assessmentSession={topic,mode,difficulty:subset?.[0]?.difficulty||'easy',subset,trigger,level:1,offset:0,answered:0,correct:0,verified:0,missed:[],items:null};
     $('assessment-topic').textContent=topic.meta.title;
     $('assessment-title').textContent=ASSESSMENT_LABELS[mode];
     renderAssessment();showDialog($('assessment-modal'));$('assessment-modal').scrollTop=0;$('assessment-close').focus({preventScroll:true});
@@ -316,30 +499,35 @@
   }
   function renderAssessment(){
     const session=assessmentSession;if(!session)return;
-    const {topic,mode,difficulty,subset}=session;
-    const items=subset||assessmentItems(topic,mode,difficulty),target=mode==='quiz'?{easy:10,medium:25,hard:30}[difficulty]:null;
-    const box=$('assessment-content');
-    const count=mode==='quiz'&&!subset?`Available: ${items.length} of ${target} target · ${items.filter(q=>q.type==='mc').length} multiple choice · ${items.filter(q=>q.type==='id').length} identification`: `${items.length} ${items.length===1?'item':'items'} available`;
-    box.innerHTML=`<p class="muted">${subset?'Targeted review. Best full-quiz scores will not change.':mode==='practice'?'Learner-paced problem solving. No grade or timer.':'Answer each item, then check the explanation. No timer.'}</p>${subset?'':`<div class="assessment-levels" role="group" aria-label="Difficulty">${['easy','medium','hard'].map(l=>`<button type="button" data-level="${l}" aria-pressed="${l===difficulty}">${l[0].toUpperCase()+l.slice(1)}</button>`).join('')}</div>`}<p class="assessment-count" role="status">${esc(count)}</p>${!subset&&target&&items.length<target?'<p class="when">The lesson does not supply enough distinct, suitable questions for the full target. Available questions are shown without padding.</p>':''}<div id="assessment-items"></div><div id="assessment-status" aria-live="polite" role="status">${items.length?`0 of ${items.length} ${mode==='practice'?'completed':'answered'}`:'No suitable items are available at this level. Try a different difficulty or return to the reader.'}</div><button type="button" class="assessment-exit">← Back to reader</button>`;
+    const {topic,mode,difficulty,subset,level}=session;
+    const plan=subset?{items:subset,target:subset.length}:levelPlan(topic,mode,difficulty,level);
+    if(!session.items){session.items=plan.items;session.target=plan.target;}
+    const items=session.items,target=session.target,rec=levelRecord(topic.meta.id,mode,difficulty),batchSize=5,batch=items.slice(session.offset,session.offset+batchSize);
+    const box=$('assessment-content'),count=`Available: ${items.length} of ${target} target${mode==='quiz'?` · ${items.filter(q=>q.type==='mc').length} multiple choice · ${items.filter(q=>q.type==='id').length} identification`:''}`;
+    box.innerHTML=`<p class="muted">${subset?'Targeted review. Best full-quiz scores and level unlocks do not change.':mode==='practice'?'Learner-paced problem solving. To unlock a level, verify each final answer before revealing steps.':'Plan: check the given data, method, units and assumptions before answering. No timer.'}</p>${subset?'':`<div class="assessment-levels" role="group" aria-label="Difficulty">${LEVELS.map(l=>`<button type="button" data-level="${l}" aria-pressed="${l===difficulty}">${l[0].toUpperCase()+l.slice(1)}</button>`).join('')}</div><label class="level-select">Progression level<select id="progression-level">${Array.from({length:10},(_,n)=>n+1).map(n=>`<option value="${n}" ${n===level?'selected':''} ${n>rec.unlocked?'disabled':''}>Level ${n}${rec.completed.includes(n)?' · Complete':n>rec.unlocked?' · Locked':''}</option>`).join('')}</select></label>${rec.completed.includes(10)?'<p class="mastery-badge">Level 10 · Maximum local mastery</p>':''}`}<p class="assessment-count" role="status">${esc(count)}</p>${!subset&&items.length<target?'<p class="when">This level has fewer verified distinct items than the target. You may study them; the next level remains locked until a complete target can be passed. No repeated filler is added.</p>':''}${batch.length?`<p class="when">Batch ${Math.floor(session.offset/batchSize)+1} of ${Math.ceil(items.length/batchSize)} · Questions ${session.offset+1}–${session.offset+batch.length}</p>`:''}<div id="assessment-items"></div><div id="assessment-status" aria-live="polite" role="status">${items.length?`${session.answered} of ${items.length} ${mode==='practice'?'completed':'answered'}`:'No suitable items are available at this level. Try another difficulty or return to the reader.'}</div><button type="button" class="assessment-exit">← Back to reader</button>`;
     box.querySelector('.assessment-exit').onclick=closeAssessment;
-    for(const b of box.querySelectorAll('[data-level]'))b.onclick=()=>{session.difficulty=b.dataset.level;renderAssessment();box.querySelector(`[data-level="${session.difficulty}"]`)?.focus();};
-    const missed=[];let answered=0,correct=0;
-    function finish(card,item,ok){
-      if(card.dataset.done)return;card.dataset.done='1';answered++;if(ok)correct++;else missed.push(item);
-      recordAssessment(topic,item,ok); const status=$('assessment-status');
-      status.textContent=`${answered} of ${items.length} ${mode==='practice'?'completed':'answered'}`;
-      if(answered===items.length){
-        const pct=Math.round(correct/items.length*100),tid=topic.meta.id;
-        if(!subset&&mode!=='practice'){
-          const scores=state.progress.mastery.best[tid]||(state.progress.mastery.best[tid]={});const key=`${mode}_${difficulty}`;scores[key]=Math.max(scores[key]??-1,pct);
-          if(mode==='quiz')state.progress.bestQuiz[tid]=Math.max(state.progress.bestQuiz[tid]??-1,pct);
-          saveProgress();
+    function restart(d,l){Object.assign(session,{difficulty:d,level:l,offset:0,answered:0,correct:0,verified:0,missed:[],items:null});renderAssessment();}
+    for(const b of box.querySelectorAll('[data-level]'))b.onclick=()=>{if(b.dataset.level===difficulty)return;restart(b.dataset.level,1);box.querySelector(`[data-level="${session.difficulty}"]`)?.focus();};
+    if($('progression-level'))$('progression-level').onchange=e=>{const l=Number(e.target.value);if(l>=1&&l<=rec.unlocked)restart(difficulty,l);};
+    function finish(card,item,ok,verified=true){
+      if(card.dataset.done)return;card.dataset.done='1';session.answered++;if(ok)session.correct++;else session.missed.push(item);if(ok&&verified)session.verified++;
+      recordAssessment(topic,item,ok);diagnosisUI(card.querySelector('.explanation'),topic,item,!ok);
+      const status=$('assessment-status');status.textContent=`${session.answered} of ${items.length} ${mode==='practice'?'completed':'answered'}`;
+      if(session.answered===items.length){
+        const pct=session.correct===items.length?100:Math.min(99,Math.round(session.correct/items.length*100)),tid=topic.meta.id;let unlocked=false;
+        if(!subset&&['quiz','practice','spot'].includes(mode)){
+          const r=levelRecord(tid,mode,difficulty,true),verifiedPct=session.verified===items.length?100:Math.min(99,Math.round(session.verified/items.length*100));r.best[level]=Math.max(r.best[level]??-1,verifiedPct);
+          if(mode!=='practice'){const scores=state.progress.mastery.best[tid]||(state.progress.mastery.best[tid]={});const key=`${mode}_${difficulty}`;scores[key]=Math.max(scores[key]??-1,pct);if(mode==='quiz')state.progress.bestQuiz[tid]=Math.max(state.progress.bestQuiz[tid]??-1,pct);}
+          // Never promote on a rounded 100%, a partial bank, a self-report, or a targeted retake.
+          if(items.length===target&&session.verified===target&&items.every(x=>!state.progress.mastery.items[tid]?.[x.id]?.needsDiagnosis)&&!r.completed.includes(level)&&level<=r.unlocked){r.completed.push(level);r.completed.sort((a,b)=>a-b);r.unlocked=Math.min(10,level+1);unlocked=true;}saveProgress();emitAggregate('assessment_complete');
         }
-        status.textContent=mode==='practice'?`Completed ${answered}/${items.length}. ${correct} self-reported independent solutions; no grade recorded.`:`Score: ${correct}/${items.length} (${pct}%)`;
-        if(missed.length){const b=document.createElement('button');b.type='button';b.className='primary-btn';b.textContent=`Review Missed ${mode==='quiz'?'Questions':'Items'} (${missed.length})`;b.onclick=()=>{openAssessment(topic,mode,missed.slice());$('assessment-modal').scrollTop=0;};status.append(document.createElement('br'),b);}
-      }
+        status.textContent=mode==='practice'?`Completed ${session.answered}/${items.length}. ${session.verified} answers verified before reveal; ${session.correct-session.verified} independent solutions self-reported.`:`Score: ${session.correct}/${items.length} (${pct}%)`;
+        if(unlocked){const note=document.createElement('p');note.textContent=level===10?'Level 10 complete — maximum local mastery.':`Level ${level+1} unlocked.`;status.append(note);if(level<10){const next=document.createElement('button');next.type='button';next.textContent=`Start Level ${level+1}`;next.onclick=()=>restart(difficulty,level+1);status.append(next);}}
+        else if(!subset&&session.correct===items.length){const note=document.createElement('p');note.className='when';note.textContent='Perfect on available items. Progression requires the full verified target and independently checked answers.';status.append(note);}
+        if(session.missed.length){const b=document.createElement('button');b.type='button';b.className='primary-btn';b.textContent=`Review Missed ${mode==='quiz'?'Questions':'Items'} (${session.missed.length})`;b.onclick=()=>{openAssessment(topic,mode,session.missed.slice());$('assessment-modal').scrollTop=0;};status.append(document.createElement('br'),b);}
+      }else if(session.answered===session.offset+batch.length){const b=document.createElement('button');b.type='button';b.className='primary-btn';b.id='next-assessment-batch';b.textContent='Next batch →';b.onclick=()=>{session.offset+=batchSize;renderAssessment();$('assessment-modal').scrollTop=0;$('assessment-items').setAttribute('tabindex','-1');$('assessment-items').focus({preventScroll:true});};status.append(document.createElement('br'),b);}
     }
-    items.forEach((item,i)=>{
+    batch.forEach((item,index)=>{const i=session.offset+index;
       const card=document.createElement('section');card.className='quiz-card assessment-card';
       card.innerHTML=`<div class="card-kicker"><span>${i+1} / ${items.length} · ${esc(item.difficulty)}</span><span>${esc(item.source)}</span></div><div class="bookmark-card-heading"><h3>${esc(item.question)}</h3>${item.mode==='quiz'?bookmarkButton('questions',{topicId:topic.meta.id,questionId:item.id,question:item.question}):''}</div><div class="assessment-inputs"></div><div class="explanation hidden" aria-live="polite"></div>`;
       const inputs=card.querySelector('.assessment-inputs'),feedback=card.querySelector('.explanation');
@@ -353,15 +541,17 @@
         inputs.innerHTML='<form class="identification-form"><label>Type your answer<input type="text" required autocomplete="off" spellcheck="false" placeholder="Answer in the lesson’s notation"></label><button type="submit" class="primary-btn">Check Answer</button></form><p class="when">Use the lesson’s symbols and units. Equivalent formatting is accepted; symbolic algebra is not evaluated.</p>';
         const form=inputs.querySelector('form'),input=form.querySelector('input');form.onsubmit=e=>{e.preventDefault();if(card.dataset.done||!input.value.trim())return;const ok=matchIdentification(input.value,item);form.querySelectorAll('input,button').forEach(b=>b.disabled=true);showFeedback(ok,`Accepted answer: ${item.answer}. ${item.explanation||''}`);finish(card,item,ok);};
       }else if(item.type==='practice'){
-        inputs.innerHTML=`<p class="when">${esc(item.task)}</p><dl class="problem-data"><dt>Given</dt><dd>${esc(item.given||'See problem statement')}</dd><dt>Required</dt><dd>${esc(item.required||'Final answer')}</dd></dl><div class="practice-steps">${item.steps.map((step,j)=>`<div class="step-item"><strong>Step ${j+1}</strong>${esc(step)}</div>`).join('')}</div><button type="button" class="primary-btn practice-reveal">${item.steps.length?'Reveal Next Step':'Reveal Answer'}</button><div class="practice-answer hidden"><p><strong>Final answer:</strong> ${esc(item.answer)}</p>${item.note?`<p><strong>Common mistakes:</strong> ${esc(item.note)}</p>`:''}<p>How did you do?</p><div class="self-check"><button type="button" data-self="yes">Solved independently</button><button type="button" data-self="no">Need more practice</button></div></div>`;
-        const reveal=inputs.querySelector('.practice-reveal');reveal.onclick=()=>{const next=inputs.querySelector('.step-item:not(.show)');next?.classList.add('show');if(!inputs.querySelector('.step-item:not(.show)')){inputs.querySelector('.practice-answer').classList.remove('hidden');reveal.disabled=true;reveal.textContent='Solution shown';}};
-        for(const b of inputs.querySelectorAll('[data-self]'))b.onclick=()=>{if(card.dataset.done)return;inputs.querySelectorAll('[data-self]').forEach(x=>x.disabled=true);feedback.classList.remove('hidden');feedback.textContent=b.dataset.self==='yes'?'Independent solution recorded.':'Added to your weak spots.';finish(card,item,b.dataset.self==='yes');};
+        inputs.innerHTML=`<p class="when">${esc(item.task)}</p><dl class="problem-data"><dt>Given</dt><dd>${esc(item.given||'See problem statement')}</dd><dt>Required</dt><dd>${esc(item.required||'Final answer')}</dd></dl><form class="practice-verify identification-form"><label>Optional: enter final answer before revealing steps<input required autocomplete="off" spellcheck="false"></label><button type="submit">Check independent answer</button></form><div class="practice-steps">${item.steps.map((step,j)=>`<div class="step-item"><strong>Step ${j+1}</strong>${esc(step)}</div>`).join('')}</div><button type="button" class="primary-btn practice-reveal">${item.steps.length?'Reveal Next Step':'Reveal Answer'}</button><div class="practice-answer hidden"><p><strong>Final answer:</strong> ${esc(item.answer)}</p>${item.note?`<p><strong>Common mistakes:</strong> ${esc(item.note)}</p>`:''}<p>How did you do?</p><div class="self-check"><button type="button" data-self="yes">Solved independently</button><button type="button" data-self="no">Need more practice</button></div></div>`;
+        const verify=inputs.querySelector('.practice-verify'),reveal=inputs.querySelector('.practice-reveal');
+        verify.onsubmit=e=>{e.preventDefault();if(card.dataset.done)return;const ok=matchIdentification(verify.querySelector('input').value,item);verify.querySelectorAll('input,button').forEach(x=>x.disabled=true);inputs.querySelectorAll('[data-self]').forEach(x=>x.disabled=true);showFeedback(ok,`Recorded solution: ${item.answer}. ${item.note||''}`);finish(card,item,ok,true);};
+        reveal.onclick=()=>{verify.querySelectorAll('input,button').forEach(x=>x.disabled=true);const next=inputs.querySelector('.step-item:not(.show)');next?.classList.add('show');if(!inputs.querySelector('.step-item:not(.show)')){inputs.querySelector('.practice-answer').classList.remove('hidden');reveal.disabled=true;reveal.textContent='Solution shown';}};
+        for(const b of inputs.querySelectorAll('[data-self]'))b.onclick=()=>{if(card.dataset.done)return;inputs.querySelectorAll('[data-self]').forEach(x=>x.disabled=true);feedback.classList.remove('hidden');feedback.textContent=b.dataset.self==='yes'?'Independent solution recorded.':'Added to your weak spots.';finish(card,item,b.dataset.self==='yes',false);};
       }else if(item.type==='spot'){
-        const whyDistractors=['The problem has no required result.','Every listed claim must be correct because it appears in a worked solution.'].filter(x=>x!==item.reason);
-        const correctionDistractors=['Keep the flawed claim unchanged.','Skip the reasoning and copy an unrelated result.'].filter(x=>x!==item.correction);
-        const options=(right,wrong)=>{const result=[...wrong];result.splice(i%(result.length+1),0,right);return result.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');};
-        inputs.innerHTML=`<p class="when">This solution deliberately contains one flawed claim or step. Identify it, explain why, and select a correction.</p><ol class="diagnostic-lines">${item.lines.map(line=>`<li>${esc(line)}</li>`).join('')}</ol><form class="spot-form"><label>1. Which step is flawed?<select required name="flaw"><option value="">Select a step</option>${item.lines.map((_,j)=>`<option value="${j}">Step ${j+1}</option>`).join('')}</select></label><label>2. Why is it wrong?<select required name="reason"><option value="">Choose a reason</option>${options(item.reason,whyDistractors)}</select></label><label>3. What is the correction?<select required name="correction"><option value="">Choose a correction</option>${options(item.correction,correctionDistractors)}</select></label><button type="submit" class="primary-btn">Check reasoning</button></form>`;
-        const form=inputs.querySelector('form');form.onsubmit=e=>{e.preventDefault();if(card.dataset.done)return;const fd=new FormData(form);const ok=Number(fd.get('flaw'))===item.flaw&&fd.get('reason')===item.reason&&fd.get('correction')===item.correction;form.querySelectorAll('select,button').forEach(x=>x.disabled=true);showFeedback(ok,`Step ${item.flaw+1}: ${item.reason} Correction: ${item.correction}. ${item.explanation||''}`);finish(card,item,ok);};
+        const whyDistractors=(item.reasonDistractors|| (item.source==='Calculated variant'?['Mass should be subtracted from the velocity before calculating momentum.','Momentum is a scalar, so direction never affects the calculation.','The contact time changes the mass of the object.']:['The result can be obtained without checking the stated quantities.','The conclusion follows from the first step alone.'])).filter(x=>x!==item.reason).slice(0,2);
+        const correctionDistractors=(item.correctionDistractors||[item.lines[item.flaw],...(item.lines.filter((_,j)=>j!==item.flaw))]).filter(x=>x!==item.correction).slice(0,2);
+        const options=(right,wrong)=>{const result=[...new Set(wrong)].filter(x=>x!==right);result.splice(i%(result.length+1),0,right);return result.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');};
+        inputs.innerHTML=`<p class="when">This solution deliberately contains one flawed claim or step. Identify it, explain why, and select a correction.</p><ol class="diagnostic-lines">${item.lines.map(line=>`<li>${esc(line)}</li>`).join('')}</ol><form class="spot-form"><label>1. Which step is flawed?<select required name="flaw"><option value="">Select a step</option>${item.lines.map((_,j)=>`<option value="${j}">Step ${j+1}</option>`).join('')}</select></label><label>2. Why is it wrong?<select required name="reason"><option value="">Choose a reason</option>${options(item.reason,whyDistractors)}</select></label><label>3. What is the correction?<select required name="correction"><option value="">Choose a correction</option>${options(item.correction,correctionDistractors)}</select></label><label>4. Root-cause branch (self-classification)<select name="cause" required><option value="">Choose a branch</option>${CAUSES.map(c=>`<option>${esc(c)}</option>`).join('')}</select></label><button type="submit" class="primary-btn">Check reasoning</button></form>`;
+        const form=inputs.querySelector('form');form.onsubmit=e=>{e.preventDefault();if(card.dataset.done)return;const fd=new FormData(form);const ok=Number(fd.get('flaw'))===item.flaw&&fd.get('reason')===item.reason&&fd.get('correction')===item.correction;form.querySelectorAll('select,button').forEach(x=>x.disabled=true);showFeedback(ok,`Step ${item.flaw+1}: ${item.reason} Correction: ${item.correction}. ${item.explanation||''}`);finish(card,item,ok);const cause=feedback.querySelector('.diagnosis-form select');if(cause&&CAUSES.includes(fd.get('cause')))cause.value=fd.get('cause');};
       }
       $('assessment-items').append(card);
     });
@@ -371,27 +561,27 @@
     if (!record(value)) value = {};
     const bestQuiz = {};
     if (record(value.bestQuiz)) {
-      for (const [id, score] of Object.entries(value.bestQuiz)) {
+      for (const [id, score] of Object.entries(value.bestQuiz).slice(0,1000)) {
         if (safeId(id) && typeof score === 'number' && Number.isFinite(score) && score >= 0 && score <= 100) {
           bestQuiz[id] = Math.round(score);
         }
       }
     }
     const lastTopic = safeId(value.lastTopic) ? value.lastTopic : null;
-    const visited = [...new Set([...list(value.visited).filter(safeId), ...Object.keys(bestQuiz), ...(lastTopic ? [lastTopic] : [])])];
+    const visited = [...new Set([...list(value.visited).slice(0,1000).filter(safeId), ...Object.keys(bestQuiz), ...(lastTopic ? [lastTopic] : [])])];
     const missedByTopic = {};
     if (record(value.missedByTopic)) {
-      for (const [id, ids] of Object.entries(value.missedByTopic)) {
+      for (const [id, ids] of Object.entries(value.missedByTopic).slice(0,1000)) {
         if (!safeId(id) || !Array.isArray(ids)) continue;
-        const clean = [...new Set(ids.filter(safeId))];
+        const clean = [...new Set(ids.slice(0,20000).filter(safeId))];
         if (clean.length) missedByTopic[id] = clean;
       }
     }
-    return { lastTopic, bestQuiz, visited: [...new Set([...visited, ...Object.keys(missedByTopic)])], missedByTopic, schemaVersion: 2, mastery: normalizeMastery(value.mastery), ...(record(value.bookmarks) ? {bookmarks: value.bookmarks} : {}) };
+    return { lastTopic, bestQuiz, visited: [...new Set([...visited, ...Object.keys(missedByTopic)])], missedByTopic, schemaVersion: 3, ...normalizeExtensions(value), mastery: normalizeMastery(value.mastery), ...(record(value.bookmarks) ? {bookmarks: value.bookmarks} : {}) };
   }
 
   function readProgress() {
-    try { return normalizeProgress(JSON.parse(storage.get('p001_progress') || '{}')); }
+    try { const raw=storage.get('p001_progress')||'{}';return normalizeProgress(raw.length<=3000000?JSON.parse(raw):null); }
     catch (_) { return normalizeProgress(null); }
   }
 
@@ -401,7 +591,7 @@
   const BOOKMARK_KEY = 'p001_bookmarks';
   const BOOKMARK_TYPES = ['topics', 'formulas', 'terms', 'questions'];
   const bookmarkIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg>';
-  const cleanBookmarkText = value => typeof value === 'string' ? value.trim().slice(0, 12000) : '';
+  const cleanBookmarkText = value => typeof value === 'string' ? mask(value.trim().slice(0, 12000)) : '';
 
   function cleanBookmark(kind, item) {
     if (kind === 'topics') return safeId(item) ? item : null;
@@ -433,7 +623,7 @@
     if (!record(value)) return result;
     for (const kind of BOOKMARK_TYPES) {
       const seen = new Set();
-      for (const raw of list(value[kind])) {
+      for (const raw of list(value[kind]).slice(0,2000)) {
         const item = cleanBookmark(kind, raw);
         if (item === null) continue;
         const key = bookmarkIdentity(kind, item);
@@ -528,6 +718,7 @@
     if (!topic || !openTopic(id)) return;
     if (kind === 'topics') { resetScroll(); return; }
     if(kind==='questions'){const q=assessmentBank(topic).find(q=>q.id===item.questionId); if(q){openAssessment(topic,q.mode,[q]);}else notify('This saved question is no longer available.');return;}
+    if(!['full','quick'].includes(readerMode))setReaderMode('full');
     const find = () => [...$('reader').querySelectorAll('.bookmark-toggle')].find(button => {
       const entry = readBookmarkButton(button);
       return entry && entry.kind === kind && bookmarkIdentity(kind, entry.item) === bookmarkIdentity(kind,item);
@@ -554,7 +745,7 @@
   }
 
   function saveProgress() {
-    if (own(state.progress, 'bookmarks')) state.progress.bookmarks = normalizeBookmarks(bookmarks);
+    state.progress.bookmarks = normalizeBookmarks(bookmarks);
     const saved = storage.set('p001_progress', JSON.stringify(state.progress));
     if (!saved) notify('Progress is available for this session only. Export a copy before leaving.');
     return saved;
@@ -612,9 +803,16 @@
     }
     for (const p of list(meta.worked_problems)) {
       if (p.steps != null && !Array.isArray(p.steps)) throw new Error('Invalid worked problem steps');
+      if(typeof p.problem!=='string'||!p.problem.trim()||!text(p.answer).trim())throw new Error('Worked problem requires a problem and answer');
     }
     meta.subject = subjectName(meta.subject);
-    return { path, meta, body: match[2], searchFields: makeSearchFields(meta, match[2]) };
+    if(typeof meta.verified_by==='string'&&meta.verified_by.trim()&&meta.verified_by.trim().length<=200&&meta.verified_by.trim().toLowerCase()!=='hallweng')verifierMasks.add(meta.verified_by.trim());
+    if(meta.verified_by)meta.verified_by='HALLWENG';
+    const body=mask(match[2]);
+    // Render-time mask: original files, IDs and licenses are unchanged.
+    function maskValues(value,depth=0){if(depth>25)throw Error('Topic metadata is too deeply nested');if(typeof value==='string')return mask(value);if(Array.isArray(value))return value.map(v=>maskValues(v,depth+1));if(record(value))return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,maskValues(v,depth+1)]));return value;}
+    const displayMeta=maskValues(meta);displayMeta.id=meta.id;
+    return { path, meta:displayMeta, body, searchFields: makeSearchFields(displayMeta, body) };
   }
 
   function makeSearchFields(m, body) {
@@ -627,9 +825,8 @@
   }
 
   async function fetchChecked(path) {
-    const response = await fetch(path);
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    return response;
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+    try{const response=await fetch(path,{signal:controller.signal});if(!response.ok)throw new Error(`HTTP ${response.status}`);const body=await response.text();return {text:async()=>body,json:async()=>JSON.parse(body)};}finally{clearTimeout(timer);}
   }
 
   function showWarning(message, failed = [], retry = false) {
@@ -665,6 +862,7 @@
   async function loadAllTopics() {
     if (loading) return;
     loading = true;
+    $('loading-hw')?.classList.remove('hidden','hw-ready');
     $('reader').setAttribute('aria-busy', 'true');
     showWarning('');
     try {
@@ -692,7 +890,7 @@
         if (result.status === 'rejected') {
           const reason = result.reason?.message || 'Unknown loading error';
           failed.push({ path, reason: reason.split('\n')[0] });
-          console.warn('HAllWENG TOOL: topic could not be refreshed', path, result.reason);
+          console.warn('HALLWENG: topic could not be refreshed', path, result.reason);
           const cached = previous.get(path);
           if (cached && !seen.has(cached.meta.id)) {
             state.topics.push(cached); seen.add(cached.meta.id);
@@ -710,7 +908,7 @@
       routeFromHash(true);
       updateNetwork();
     } catch (error) {
-      console.error('HAllWENG TOOL: library loading failed', error);
+      console.warn('HALLWENG: library loading failed', error);
       loaded = true;
       showWarning(`Unable to load the topic library. ${error.message || 'Please try again.'}`, [], true);
       if (!state.currentId) routeFromHash(true);
@@ -718,6 +916,7 @@
       renderResume();
     } finally {
       loading = false;
+      finishLoader();
       updateNetwork();
       $('reader').setAttribute('aria-busy', 'false');
       if ($('search-modal').open) renderSearch($('search-input').value);
@@ -755,7 +954,7 @@
     $('student-context').value = context;
     if (!storage.set('p001_student_context', Object.keys(contextAliases).find(k=>contextAliases[k]===context))) notify('Study level changed for this session only.');
     bookFilter = '';
-    if (!state.currentId) renderLanding(false);
+    if (!state.currentId) {if(activePack)openPack(activePack,{updateHash:false});else renderLanding(false);}
     else { renderSidebar(); refreshBooklet(); }
   }
 
@@ -802,7 +1001,7 @@
     return 'other';
   }
 
-  function flatShelf() { return reducedMotion.matches || lowPower || !window.CSS?.supports('transform-style', 'preserve-3d'); }
+  function flatShelf() { return lowData || reducedMotion.matches || lowPower || !window.CSS?.supports('transform-style', 'preserve-3d'); }
   // Desktop keeps three covers even in low-power mode. Native scroll-snap is mobile only.
   function nativeShelf() { return mobile.matches && flatShelf(); }
 
@@ -816,7 +1015,7 @@
     const scores = rows.filter(r => typeof r.score === 'number');
     return { rows, visited: rows.filter(r => r.visited).length,
       avg: scores.length ? Math.round(scores.reduce((sum, r) => sum + r.score, 0) / scores.length) : null,
-      mastered: rows.filter(r => r.score === 100 && !r.missed).length,
+      mastered: Object.values(state.progress.levels).flatMap(rows=>Object.values(rows)).filter(row=>row.completed.includes(10)).length,
       pending: rows.reduce((sum, r) => sum + r.missed, 0) };
   }
 
@@ -838,7 +1037,7 @@
   }
 
   function renderMenu(nav) {
-    const pending = reviewItems().filter(r=>r.due || r.weak).length;
+    const pending = reviewItems().filter(r=>r.due || r.weak).length+Object.values(state.progress.playbooks).filter(r=>r.weak||r.last&&r.due<=Date.now()).length;
     nav.insertAdjacentHTML('beforeend', `<div class="menu-features"><p class="eyebrow menu-section-label">STUDY TOOLS</p>
       <button type="button" class="feature-row" id="menu-review"><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 3 6m-3-6V6m0 6h6m2-4v5l3 2"/></svg></span><span class="feature-copy"><strong>Review Plan</strong><small>Due today · Weak spots · Mastery progress</small></span>${pending ? `<span class="queue-badge" aria-label="${pending} pending missed questions">${pending}</span>` : ''}<span class="feature-chevron" aria-hidden="true">›</span></button>
       <button type="button" class="feature-row" id="menu-bookmarks"><span class="feature-icon" aria-hidden="true">${bookmarkIcon}</span><span class="feature-copy"><strong>Bookmarks</strong><small>Saved topics, questions &amp; formulas</small></span><span id="bookmark-count" class="queue-badge${bookmarkCount() ? '' : ' hidden'}">${bookmarkCount()}</span><span class="feature-chevron" aria-hidden="true">›</span></button>
@@ -851,9 +1050,9 @@
     const weak = weakRows(stats.rows);
     const row = (r, isMissed) => `<button type="button" class="queue-topic" ${isMissed ? 'data-queue-practice' : 'data-topic'}="${esc(r.topic.meta.id)}"><span><strong>${esc(r.topic.meta.title)}</strong><small>${isMissed ? `${r.missed} missed · Retake` : !r.visited ? 'Not visited · Open topic' : r.missed ? `${r.missed} missed · Open topic` : typeof r.score !== 'number' ? 'No quiz score · Open topic' : 'Open topic'}</small></span>${typeof r.score === 'number' ? `<span class="nav-score">${r.score}%</span>` : ''}</button>`;
     nav.innerHTML = `<button type="button" id="back-menu" class="back-shelf">← Back to Menu</button><p class="menu-intro">Saved on this browser. Includes all loaded topics, regardless of study level.</p>
-      ${topicById(state.progress.lastTopic) ? `<section class="queue-section"><h3>Continue reading</h3><button type="button" class="queue-topic" data-topic="${esc(state.progress.lastTopic)}"><span>${esc(topicById(state.progress.lastTopic).meta.title)}</span><span aria-hidden="true">→</span></button></section>` : ''}<section class="queue-section"><h3>Local study stats</h3><div class="queue-stats"><div><strong>${stats.visited}/${stats.rows.length}</strong><small>Visited</small></div><div><strong>${stats.avg === null ? '—' : stats.avg+'%'}</strong><small>Best avg.</small></div><div><strong>${stats.mastered}</strong><small>Mastered</small></div></div><p class="queue-note">Mastered = 100% legacy best quiz and no saved quiz mistakes; see assessment mastery below.</p></section>
+      ${topicById(state.progress.lastTopic) ? `<section class="queue-section"><h3>Continue reading</h3><button type="button" class="queue-topic" data-topic="${esc(state.progress.lastTopic)}"><span>${esc(topicById(state.progress.lastTopic).meta.title)}</span><span aria-hidden="true">→</span></button></section>` : ''}<section class="queue-section"><h3>Local study stats</h3><div class="queue-stats"><div><strong>${stats.visited}/${stats.rows.length}</strong><small>Visited</small></div><div><strong>${stats.avg === null ? '—' : stats.avg+'%'}</strong><small>Best avg.</small></div><div><strong>${stats.mastered}</strong><small>Level 10 tracks</small></div></div><p class="queue-note">Best average is the legacy quiz average. Level 10 tracks count complete progression tracks, not whole-syllabus credentials.</p></section>
       <section class="queue-section cram-launch"><p class="eyebrow">SHORT ON TIME?</p><h3>5-Minute Cram</h3><p>Up to 5 questions from weak topics, with formulas and common mistakes. No timer or score penalty.</p><button type="button" class="primary-btn" id="start-cram" ${stats.rows.some(r=>assessmentBank(r.topic).some(i=>i.mode==='quiz'&&i.type==='mc')) ? '' : 'disabled'}>Start rapid drill →</button></section>
-      ${masteryPanel()}<section class="queue-section"><h3>Missed questions <span class="queue-badge">${stats.pending}</span></h3>${missed.length ? missed.map(r=>row(r,true)).join('') : '<p class="queue-note">No saved mistakes yet. Try a topic quiz to build your review queue.</p><button type="button" class="queue-library" id="queue-library">Browse Library →</button>'}</section>
+      ${masteryPanel()}${playbookReview()}${paretoHtml()}<section class="queue-section"><h3>Missed questions <span class="queue-badge">${stats.pending}</span></h3>${missed.length ? missed.map(r=>row(r,true)).join('') : '<p class="queue-note">No saved mistakes yet. Try a topic quiz to build your review queue.</p><button type="button" class="queue-library" id="queue-library">Browse Library →</button>'}</section>
       <section class="queue-section"><h3>Weak topics</h3><p class="queue-note">Unvisited or unscored first, then lowest best scores. Includes unscored topics, scores below 80% or saved mistakes.</p>${weak.length ? weak.map(r=>row(r,false)).join('') : '<p class="queue-note">No weak topics identified yet.</p>'}</section>`;
   }
 
@@ -882,6 +1081,7 @@
   function startCram() {
     const items = cramItems();
     if (!items.length) { notify('No quiz questions are available yet.'); return; }
+    state.progress.activity.cramSessions++;saveProgress();
     const topics = [...new Set(items.map(e=>e.topic))];
     const notes = topics.map(t=>{
       const formulas = list(t.meta.formulas).slice(0,2);
@@ -905,7 +1105,7 @@
           buttons.forEach((button,j)=>{button.disabled=true;if(j===right || j===i){button.classList.add(j===right?'correct':'wrong');button.querySelector('.choice-feedback').textContent=j===right?'✔ Correct':'✘ Wrong';}});
           card.querySelector('.explanation').classList.remove('hidden');
           const item=assessmentBank(topic).find(item=>item.id===id && item.mode==='quiz');
-          if(item) recordAssessment(topic,item,ok);
+          if(item){recordAssessment(topic,item,ok);diagnosisUI(card.querySelector('.explanation'),topic,item,!ok);}
           saveProgress();
           const status=$('cram-status');
           status.textContent=answered===items.length?`Score: ${correct}/${items.length} (${Math.round(correct/items.length*100)}%). Saved mistakes updated.`:`${answered} of ${items.length} answered`;
@@ -921,7 +1121,7 @@
   function endCram() {
     if (!$('cram-modal').open) return;
     closeDialog($('cram-modal'));
-    if (!state.currentId && loaded)renderLanding();
+    if (!state.currentId && loaded && !['trust','portfolio'].includes(baseView) && !activePack)renderLanding();
     openDrawer(); switchPanel('review');
   }
 
@@ -931,10 +1131,10 @@
     syncView();
     $('sidebar').dataset.view = panelView;
     const academic = hasAcademicContext();
-    const neutral = baseView === 'landing';
+    const neutral = ['landing','trust','portfolio'].includes(baseView);
     const panelTitle = panelView === 'review' ? 'Review Plan' : panelView === 'bookmarks' ? 'Bookmarks' : neutral ? 'Study space' : PILLAR_INFO[activePillar].title;
     $('panel-title').textContent = panelTitle;
-    $('panel-eyebrow').textContent = panelView === 'review' ? 'LOCAL PRACTICE' : panelView === 'bookmarks' ? 'SAVED FOR LATER' : academic ? 'YOUR LIBRARY' : neutral ? 'HAllWENG TOOL' : 'YOUR WORKSPACE';
+    $('panel-eyebrow').textContent = panelView === 'review' ? 'LOCAL PRACTICE' : panelView === 'bookmarks' ? 'SAVED FOR LATER' : academic ? 'YOUR LIBRARY' : neutral ? 'HALLWENG' : 'YOUR WORKSPACE';
     const count = $('library-count');
     count.classList.toggle('hidden', !academic || !['menu','library'].includes(panelView));
     if (!academic) count.textContent = '';
@@ -947,7 +1147,7 @@
     if (!academic) {
       const info = PILLAR_INFO[activePillar];
       const published = state.topics.filter(t => pillarOf(t) === activePillar);
-      nav.innerHTML = `<button type="button" class="back-shelf" data-home>← Back to Hello there :)</button><p class="workspace-hint">${esc(info.focus)}</p><section class="workspace-sidebar-plan" aria-label="Module roadmap"><p class="eyebrow">MODULE ROADMAP</p>${info.planned.map(name=>`<div class="workspace-plan-row"><span>${esc(name)}</span><small>Planned</small></div>`).join('')}</section>${published.length ? `<section class="workspace-sidebar-plan"><p class="eyebrow">PUBLISHED LESSONS</p>${published.map(t=>`<button type="button" class="queue-topic" data-topic="${esc(t.meta.id)}"><span>${esc(t.meta.title)}</span></button>`).join('')}</section>` : '<p class="when">Lessons will appear here when published.</p>'}`;
+      nav.innerHTML = `<button type="button" class="back-shelf" data-home>← Back to Hello there :)</button><p class="workspace-hint">${esc(info.focus)}</p><section class="workspace-sidebar-plan" aria-label="Playbooks"><p class="eyebrow">PLAYBOOKS</p>${PLAN[activePillar].map(([name],i)=>`<button type="button" class="queue-topic" data-open-playbook="${activePillar}-${i}"><span>${esc(name)}</span><small>${state.progress.playbooks[`${activePillar}-${i}`]?.done.length||0}/4</small></button>`).join('')}</section>${published.length ? `<section class="workspace-sidebar-plan"><p class="eyebrow">PUBLISHED LESSONS</p>${published.map(t=>`<button type="button" class="queue-topic" data-topic="${esc(t.meta.id)}"><span>${esc(t.meta.title)}</span></button>`).join('')}</section>` : '<p class="when">Interactive frameworks are available now. Additional authored lessons will appear here when published.</p>'}`;
       renderMenu(nav); return;
     }
     const groups = groupedTopics();
@@ -975,7 +1175,7 @@
       if (selected) pos = 'front';
       else if (groups.length > 2 && i === (index - 1 + groups.length) % groups.length) pos = 'left';
       else if (i === (index + 1) % groups.length) pos = 'right';
-      return `<button type="button" class="book-cover cover-${coverStyle(subject)} ${pos}" data-book-index="${i}" aria-label="${esc(displaySubject(subject))}, ${topics.length} topics, ${visited} visited. Open topics" ${selected ? 'aria-current="true"' : ''} ${!flat && (pos === 'offstage' || (mobile.matches && !selected)) ? 'tabindex="-1" aria-hidden="true"' : ''}><span class="cover-series">HAllWENG TOOL / STUDY LIBRARY</span><span class="cover-rule"></span><span class="cover-title">${esc(displaySubject(subject))}</span><span class="cover-count">${topics.length} ${topics.length === 1 ? 'topic' : 'topics'}</span><span class="cover-progress"><span class="cover-track"><span style="width:${visited/topics.length*100}%"></span></span><span>${visited}/${topics.length} visited</span></span></button>`;
+      return `<button type="button" class="book-cover cover-${coverStyle(subject)} ${pos}" data-book-index="${i}" aria-label="${esc(displaySubject(subject))}, ${topics.length} topics, ${visited} visited. Open topics" ${selected ? 'aria-current="true"' : ''} ${!flat && (pos === 'offstage' || (mobile.matches && !selected)) ? 'tabindex="-1" aria-hidden="true"' : ''}><span class="cover-series">HALLWENG / STUDY LIBRARY</span><span class="cover-rule"></span><span class="cover-title">${esc(displaySubject(subject))}</span><span class="cover-count">${topics.length} ${topics.length === 1 ? 'topic' : 'topics'}</span><span class="cover-progress"><span class="cover-track"><span style="width:${visited/topics.length*100}%"></span></span><span>${visited}/${topics.length} visited</span></span></button>`;
     }).join('')}</div><div class="shelf-controls"><button type="button" id="book-prev" aria-label="Previous book" ${groups.length<2?'disabled':''}>←</button><span id="shelf-position" class="sr-only" aria-live="polite">${index+1} / ${groups.length}</span><div class="shelf-dots" aria-label="Choose a book">${groups.map(([subject],i)=>`<button type="button" data-book-dot="${i}" aria-label="Select ${esc(displaySubject(subject))}" aria-pressed="${i===index}"><span></span></button>`).join('')}</div><button type="button" id="book-next" aria-label="Next book" ${groups.length<2?'disabled':''}>→</button></div><button type="button" id="open-book" class="primary-btn">Open ${esc(displaySubject(activeBook))}</button><p class="shelf-hint">Swipe or use the arrows to browse.</p>`;
     renderMenu(nav);
     if (flat) {
@@ -1096,10 +1296,10 @@
     restoreConnectionLine();
     ++bookletRequest; bookletAbort?.abort();
     state.currentId = null;
-    $('reader').classList.remove('quick-review');
+    readerMode='full';quickReview=false;$('reader').dataset.readerMode='full';$('reader').classList.remove('quick-review');
     const info = workspacePillar() ? PILLAR_INFO[workspacePillar()] : null;
     $('study-layout').dataset.page = info ? 'pillar' : 'home';
-    document.title = info ? `${info.title} — HAllWENG TOOL` : 'HAllWENG TOOL — Academics · Skills · Business';
+    document.title = info ? `${info.title} — HALLWENG` : 'HALLWENG — Academics · Skills · Business';
     if (!info) {
       // The base route deliberately contains only the greeting and pillar controls.
       // Keep the live landing DOM when asynchronous topic loading completes.
@@ -1113,15 +1313,15 @@
       const published = state.topics.filter(t => pillarOf(t)===workspacePillar()).length;
       const workspace = workspacePillar() === 'academics'
         ? `<section class="pillar-workspace academic-workspace"><p class="eyebrow">YOUR STUDY LEVEL</p><label class="sr-only" for="home-context">Choose study level</label><select id="home-context">${CONTEXTS.map(c=>`<option${c===context?' selected':''}>${esc(c)}</option>`).join('')}</select><p class="when">${academicCount} of ${academicTotal} loaded academic topics available at this level.</p><button type="button" id="home-shelf" class="primary-btn">Open Bookshelf →</button></section>`
-        : `<section class="pillar-workspace"><p class="eyebrow">MODULE ROADMAP</p><p class="muted">Planned modules are not published lessons. New content will appear in this workspace when available.</p>${info.planned.map(name=>`<article class="pillar-module"><h3>${esc(name)}</h3><span>Planned</span></article>`).join('')}<p class="when">${published} published ${published===1?'topic':'topics'}.${published?' Browse published lessons in the workspace sidebar.':''}</p>${published?'<button type="button" class="primary-btn" data-open-workspace>Browse published lessons →</button>':''}</section>`;
-      $('reader').innerHTML = `<div class="empty-state welcome-hub pillar-hub pillar-workspace-page"><button type="button" class="pillar-back" data-home>← Back to Hello there :)</button><p class="eyebrow">HAllWENG TOOL / ${esc(info.title.toUpperCase())}</p><h1>${esc(info.title)}</h1><p class="pillar-prompt">${esc(info.focus)}</p>${pillarButtons()}<p class="intro">${esc(info.description)}</p>${workspace}</div>`;
+        : `<section class="pillar-workspace"><p class="eyebrow">INTERACTIVE FRAMEWORKS</p><p class="muted">Work through practical decision frameworks at your own pace. These are planning and self-check tools, not graded credentials.</p>${playbookCards(workspacePillar())}<p class="when">${published} published ${published===1?'topic':'topics'}.${published?' Browse published lessons in the workspace sidebar.':''}</p>${published?'<button type="button" class="primary-btn" data-open-workspace>Browse published lessons →</button>':''}</section>`;
+      $('reader').innerHTML = `<div class="empty-state welcome-hub pillar-hub pillar-workspace-page"><button type="button" class="pillar-back" data-home>← Back to Hello there :)</button><p class="eyebrow">HALLWENG / ${esc(info.title.toUpperCase())}</p><h1>${esc(info.title)}</h1><p class="pillar-prompt">${esc(info.focus)}</p>${pillarButtons()}<p class="intro">${esc(info.description)}</p>${workspace}</div>`;
     }
     storage.set('p001_visited', 'true');
     renderSidebar(); renderResume(); if(scroll) resetScroll();
   }
 
   function renderHome(scroll = true) {
-    baseView = 'landing';
+    baseView = 'landing';activePack=null;
     panelView = 'menu'; openBook = null; activeBook = null; bookFilter = '';
     renderLanding(scroll);
   }
@@ -1130,7 +1330,7 @@
     if (!validPillar(id)) return false;
     if($('assessment-modal').open)closeAssessment();
     if (mobile.matches && $('sidebar').classList.contains('is-open')) closeDrawer(false);
-    activatePillar(id); baseView = id;
+    activatePillar(id); baseView = id;activePack=null;
     if (updateHash) {const url=new URL(location.href); url.hash=`pillar=${encodeURIComponent(id)}`; if(url.href!==location.href) history.pushState(null,'',url);}
     resetMenu(); renderLanding();
     if (focus && id === 'academics') showHomePanel();
@@ -1168,12 +1368,12 @@
       if (focus) $('reader').focus({ preventScroll: true });
       return true;
     }
-    state.currentId = id;
+    state.currentId = id;activePack=null;readerMode='full';quickReview=false;$('reader').dataset.readerMode='full';
     if (!openBook && groupedTopics().some(([subject]) => subject === topic.meta.subject)) activeBook = topic.meta.subject;
     try {
       renderTopic(topic);
     } catch (error) {
-      console.warn('HAllWENG TOOL: unable to render topic', id, error);
+      console.warn('HALLWENG: unable to render topic', id, error);
       // A damaged lesson must not prevent access to the rest of the library.
       state.currentId = null;
       if (updateHash) history.replaceState(history.state, '', location.pathname + location.search);
@@ -1185,7 +1385,7 @@
     state.progress.lastTopic = id;
     if (!state.progress.visited.includes(id)) state.progress.visited.push(id);
     saveProgress();
-    document.title = `${topic.meta.title} — HAllWENG TOOL`;
+    document.title = `${topic.meta.title} — HALLWENG`;
     storage.set('p001_visited','true');
     renderSidebar(); renderResume(); resetScroll();
     if (focus) $('reader').focus({ preventScroll: true });
@@ -1196,6 +1396,8 @@
     const params = new URLSearchParams(location.hash.slice(1));
     const id = params.get('topic');
     if (id && openTopic(id, { updateHash: false, focus: false, force })) return;
+    const pack=params.get('pack');if(!id&&pack&&openPack(pack,{updateHash:false}))return;
+    const view=params.get('view');if(!id&&['trust','portfolio'].includes(view)){openInfo(view,{updateHash:false});return;}
     const pillar = params.get('pillar');
     if (!id && validPillar(pillar)) { openPillar(pillar, {updateHash:false,focus:false}); return; }
     if (baseView !== 'landing' || state.currentId !== null) renderHome();
@@ -1232,7 +1434,7 @@
     setupRecallExtension();
     recallTokens = [];
     const template = document.createElement('template');
-    template.innerHTML = window.marked.parse(body || '', { gfm: true, async: false });
+    template.innerHTML = window.marked.parse(mask(body || ''), { gfm: true, async: false });
     const allowed = new Set('A P H1 H2 H3 H4 H5 H6 UL OL LI STRONG EM B I DEL S BLOCKQUOTE PRE CODE HR BR TABLE THEAD TBODY TFOOT TR TH TD IMG SPAN DIV SUP SUB KBD MARK DL DT DD INPUT'.split(' '));
     const drop = new Set('SCRIPT STYLE IFRAME OBJECT EMBED SVG MATH LINK META BASE FORM TEXTAREA SELECT BUTTON TEMPLATE NOSCRIPT'.split(' '));
     const safeUrl = (value, image = false) => {
@@ -1274,7 +1476,7 @@
           el.target = '_blank'; el.rel = 'noopener noreferrer';
         }
       }
-      if (tag === 'IMG') { el.loading = 'lazy'; el.decoding = 'async'; }
+      if (tag === 'IMG') { if(lowData){const alt=document.createElement('span');alt.textContent=el.alt||'[Image omitted in low-data mode]';el.replaceWith(alt);}else{el.loading='lazy';el.decoding='async';} }
       if (tag === 'INPUT') {
         if (el.type !== 'checkbox') el.remove();
         else { el.disabled = true; el.tabIndex = -1; }
@@ -1297,47 +1499,19 @@
   const bookletCache = new Map();
   let bookletRequest = 0, bookletAbort;
 
-  function bookletCandidates(topic) {
-    const root = new URL('./', location.href);
-    const raw = topic.meta.booklet_pdf;
-    const explicit = typeof raw === 'string' ? raw : record(raw) ? raw[context] || raw[bookletLevels[context]] : null;
-    const subject = bookletSubjects[topic.meta.subject];
-    return [...new Set([explicit, subject ? `content/booklets/${subject}/${bookletLevels[context]}.pdf` : null].flatMap(path => {
-      if(typeof path !== 'string' || !path.trim()) return [];
-      try {
-        const url = new URL(path, root);
-        return url.origin === root.origin && url.pathname.startsWith(root.pathname) && /\.pdf$/i.test(url.pathname) && /^https?:$/.test(url.protocol) ? [url.href] : [];
-      } catch (_) { return []; }
-    }))];
-  }
-
-  async function refreshBooklet() {
-    const request = ++bookletRequest;
-    bookletAbort?.abort();
-    const link = $('booklet-link'), topic = topicById(state.currentId);
-    if (!link || !topic) return;
-    link.classList.add('hidden'); link.removeAttribute('href');
-    const controller = new AbortController(); bookletAbort = controller;
-    try {
-      for (const url of bookletCandidates(topic)) {
-        let exists = bookletCache.get(url);
-        if (exists === undefined) {
-          const timeout = setTimeout(()=>controller.abort(), 4000);
-          try {
-            const response = await fetch(url, {method:'HEAD', signal:controller.signal, redirect:'error'});
-            const mime = (response.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
-            exists = response.ok && mime === 'application/pdf';
-            if (exists || response.status === 404 || response.status === 410) bookletCache.set(url, exists);
-          } catch (_) { exists = false; }
-          finally { clearTimeout(timeout); }
-        }
-        if (request !== bookletRequest || controller.signal.aborted || !link.isConnected) return;
-        if (exists) { link.href = url; link.classList.remove('hidden'); return; }
-      }
-    } catch (_) { /* Optional companion; no reader failure if unavailable. */ }
+  async function refreshBooklet(explicit) {
+    const request=++bookletRequest;bookletAbort?.abort();if(readerMode!=='book')return;
+    const topic=topicById(state.currentId),link=$('booklet-link'),status=$('book-status');if(!topic||!link||!status)return;
+    const root=new URL('./',location.href),url=explicit||new URL(topic.path.replace(/\.md$/i,'.pdf'),root).href;
+    if(!url.startsWith(root.href)||!url.endsWith('.pdf')){status.textContent='Book not planted yet for this topic';return;}
+    const controller=new AbortController();bookletAbort=controller;let exists=bookletCache.get(url);
+    if(exists===undefined){const timer=setTimeout(()=>controller.abort(),5000);try{const response=await fetch(url,{method:'HEAD',signal:controller.signal,redirect:'error'});exists=response.ok&&(response.headers.get('content-type')||'').toLowerCase().includes('application/pdf');if(exists||[404,410].includes(response.status))bookletCache.set(url,exists);}catch(_){exists=false;}finally{clearTimeout(timer);}}
+    if(request!==bookletRequest||!link.isConnected||readerMode!=='book')return;
+    status.textContent=exists?'The companion book is available.':'Book not planted yet for this topic';if(exists){link.href=url;link.classList.remove('hidden');}
   }
 
   function jumpSection(id) {
+    if(!['full','quick'].includes(readerMode))setReaderMode('full');
     const target = $(id);
     if (!target || !$('reader').contains(target)) return;
     target.scrollIntoView({block:'start', behavior:reducedMotion.matches?'instant':'smooth'});
@@ -1355,12 +1529,12 @@
       const steps = list(p.steps);
       return `<div class="problem-card" data-problem="${esc(p.id || index + 1)}" data-problem-index="${index}"><div class="card-kicker"><span>Worked problem ${String(index + 1).padStart(2, '0')}</span><span>${steps.length} ${steps.length === 1 ? 'step' : 'steps'}</span></div><h3>${esc(p.problem)}</h3><dl class="problem-data"><dt>Given</dt><dd>${esc(p.given) || '—'}</dd><dt>Required</dt><dd>${esc(p.required) || '—'}</dd></dl><div class="steps-wrap" id="steps-${index}">${steps.map((s, i) => `<div class="step-item" data-step="${i}"><strong>Step ${i + 1}</strong>${esc(s)}</div>`).join('')}</div><div class="step-actions"><button type="button" class="reveal-next" aria-controls="steps-${index} answer-${index}">${steps.length ? 'Reveal Next Step' : 'Reveal Answer'} <span aria-hidden="true">→</span></button><button type="button" class="expand-steps" aria-controls="steps-${index} answer-${index}">Expand All Steps</button><button type="button" class="copy-solution">Copy solution</button><span class="when step-count" aria-live="polite">${steps.length ? `0 of ${steps.length} steps` : 'Solution available'}</span></div><div id="answer-${index}" class="problem-answer hidden" aria-live="polite"><p><strong>Final answer</strong><br>${esc(p.answer)}</p>${text(p.common_mistakes) ? `<p class="mistake-note"><strong>Common mistakes:</strong> ${esc(p.common_mistakes)}</p>` : ''}</div></div>`;
     }).join('');
-    const meta = [m.last_verified ? `Last verified: ${text(m.last_verified)}` : 'Last verified: Not specified', m.verified_by ? `Verified by: ${text(m.verified_by)}` : 'Verified by: Not specified', `License: ${text(m.license) || 'Not specified'}`];
+    const meta = [m.last_verified ? `Last verified: ${text(m.last_verified)}` : 'Last verified: Not specified', m.verified_by ? 'Verified by: HALLWENG' : 'Verifier not specified', `License: ${text(m.license) || 'Not specified'}`];
     const prereqs = list(m.prerequisites).map(id => topicById(id)).filter(Boolean);
     $('reader').classList.toggle('quick-review', quickReview);
     const sections = [['overview-section','Overview'], ...(terms?[['terms-section','Key Terms']]:[]), ...(formulas?[['formulas-section','Formulas']]:[]), ...(problems?[['worked-section','Worked Problems']]:[])];
     $('reader').innerHTML = `<header class="topic-heading"><div class="meta topic-meta-strip"><span id="topic-network-slot"></span><span class="subject-crumb">${esc(m.subject)} / Study notes</span><span class="verification-meta">${meta.map(esc).join(' · ')}</span></div><div class="bookmark-card-heading topic-title-row"><h1>${esc(m.title)}</h1><div class="title-bookmark">${bookmarkButton('topics', m.id)}</div></div></header>
-      <div class="reader-actions study-toolbar"><div class="reader-modes" role="group" aria-label="Study mode"><button type="button" data-mode="full" aria-pressed="${!quickReview}">Full Reader</button><button type="button" data-mode="quick" aria-pressed="${quickReview}">Quick Review</button></div><div class="reader-utilities"><button type="button" id="jump-quiz" title="Go to Quiz">${actionIcons.quiz}<span class="action-long">Go to Quiz</span><span class="action-short">Quiz</span></button><button type="button" data-assessment="practice" title="Practice Problems">${actionIcons.shelf}<span class="action-long">Practice Problems</span><span class="action-short">Practice</span></button><button type="button" data-assessment="spot" title="Spot the Mistake">${actionIcons.review}<span class="action-long">Spot the Mistake</span><span class="action-short">Mistake</span></button><button type="button" id="print-trigger" aria-haspopup="dialog" title="Print / Save PDF">${actionIcons.print}<span class="action-long">Print / Save PDF</span><span class="action-short">Print</span></button><a id="booklet-link" class="hidden" target="_blank" rel="noopener noreferrer" title="Open / Download Booklet (PDF)" aria-label="Open booklet PDF in a new tab">${actionIcons.pdf}<span class="action-long">Booklet (PDF)</span><span class="action-short">PDF</span></a><div class="mobile-topic-bookmark">${bookmarkButton('topics', m.id)}</div></div></div>
+      <div class="reader-actions study-toolbar"><div class="reader-modes" role="group" aria-label="Study mode">${[['full','Full Reader'],['quick','Quick Review'],['flip','Flip Cards'],['cram','Cram Mode'],['book','Book']].map(([id,label])=>`<button type="button" data-mode="${id}" aria-pressed="${readerMode===id}">${label}</button>`).join('')}</div><div class="reader-utilities"><button type="button" id="jump-quiz" title="Go to Quiz">${actionIcons.quiz}<span class="action-long">Go to Quiz</span><span class="action-short">Quiz</span></button><button type="button" data-assessment="practice" title="Practice Problems">${actionIcons.shelf}<span class="action-long">Practice Problems</span><span class="action-short">Practice</span></button><button type="button" data-assessment="spot" title="Spot the Mistake">${actionIcons.review}<span class="action-long">Spot the Mistake</span><span class="action-short">Mistake</span></button><button type="button" id="print-trigger" aria-haspopup="dialog" title="Print / Save PDF">${actionIcons.print}<span class="action-long">Print / Save PDF</span><span class="action-short">Print</span></button><div class="mobile-topic-bookmark">${bookmarkButton('topics', m.id)}</div></div></div>
       <nav class="topic-anchors" aria-label="In this topic">${sections.map(([id,label])=>`<button type="button" data-section="${id}">${label}</button>`).join('')}</nav>
       <div id="overview-section" class="summary"><span class="eyebrow">THE BIG IDEA</span><p>${text(m.summary) ? esc(m.summary) : 'Read the topic notes and practice the available questions.'}</p></div>
       ${section('Learning objectives', objectives ? `<ul>${objectives}</ul>` : '', 'data-full-only')}
@@ -1370,13 +1544,12 @@
       ${!terms && !formulas ? '<p class="sheet-empty">No formulas or key terms are listed for this topic.</p>' : ''}
       <div class="body-content" data-full-only></div>
       ${section('Step-by-step worked problems', problems ? `<button type="button" id="expand-all-problems">Expand All Steps in All Problems</button>${problems}` : '', 'id="worked-section"')}
-      <section class="print-only" id="print-full-quiz">${printAuthoredQuiz(topic)}</section>`;
+      <div id="alternate-reader" class="hidden"></div><button type="button" class="report-topic" data-report-topic>Report an error / Suggest correction</button><p class="print-only print-canonical">HALLWENG · ${esc(topicUrl(m.id))} · ${esc(m.license||'License not specified')}</p><section class="print-only" id="print-full-quiz">${printAuthoredQuiz(topic)}</section>`;
     $('topic-network-slot').replaceWith($('connection-line'));
     updateNetwork();
-    refreshBooklet();
     try { $('reader').querySelector('.body-content').append(renderMarkdown(topic.body)); }
     catch (error) {
-      console.error('HAllWENG TOOL: Markdown rendering failed', error);
+      console.warn('HALLWENG: Markdown rendering failed', error);
       const p = document.createElement('p'); p.textContent = topic.body; p.style.whiteSpace = 'pre-wrap';
       $('reader').querySelector('.body-content').append(p);
       notify('Markdown formatting was unavailable. Plain text is shown instead.');
@@ -1409,9 +1582,12 @@
   }
 
   function setReaderMode(mode) {
-    quickReview = mode === 'quick';
-    $('reader').classList.toggle('quick-review', quickReview);
-    for (const button of $('reader').querySelectorAll('[data-mode]')) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+    if(!readerModes.includes(mode))return;const topic=topicById(state.currentId);if(!topic)return;
+    if(mode===readerMode)return;readerMode=mode;quickReview=mode==='quick';++bookletRequest;bookletAbort?.abort();
+    $('reader').dataset.readerMode=mode;$('reader').classList.toggle('quick-review',quickReview);
+    for(const b of $('reader').querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
+    const alternate=$('alternate-reader');alternate.classList.toggle('hidden',['full','quick'].includes(mode));
+    if(mode==='flip'){flipIndex=0;renderFlip(topic);}else if(mode==='cram')renderCramReader(topic);else if(mode==='book')bookModePanel(topic);else alternate.replaceChildren();
     updateProgress();
   }
 
@@ -1426,7 +1602,7 @@
     const topic = topicById(state.currentId);
     const problem = list(topic?.meta.worked_problems)[Number(card.dataset.problemIndex)];
     if (!problem) return;
-    const message = [`HAllWENG TOOL — ${topic.meta.title}`, `Problem: ${text(problem.problem)}`, `Given: ${text(problem.given)}`, `Required: ${text(problem.required)}`, ...list(problem.steps).map((step,i) => `Step ${i+1}: ${text(step)}`), `Answer: ${text(problem.answer)}`, ...(text(problem.common_mistakes) ? [`Common mistakes: ${text(problem.common_mistakes)}`] : []), location.href].join('\n');
+    const message = [`HALLWENG — ${topic.meta.title}`, `Problem: ${text(problem.problem)}`, `Given: ${text(problem.given)}`, `Required: ${text(problem.required)}`, ...list(problem.steps).map((step,i) => `Step ${i+1}: ${text(step)}`), `Answer: ${text(problem.answer)}`, ...(text(problem.common_mistakes) ? [`Common mistakes: ${text(problem.common_mistakes)}`] : []), location.href].join('\n');
     copyText(message, 'Worked solution copied.');
   }
 
@@ -1553,7 +1729,7 @@
   }
 
   function encodeProgress(progress) {
-    const bytes = new TextEncoder().encode(JSON.stringify(progress));
+    const bytes = new TextEncoder().encode(mask(JSON.stringify({...progress,bookmarks:normalizeBookmarks(bookmarks)})));
     let binary = '';
     for (const byte of bytes) binary += String.fromCharCode(byte);
     return btoa(binary);
@@ -1561,24 +1737,26 @@
 
   function decodeProgress(code) {
     const compact = code.replace(/\s/g, '');
-    if (!compact || compact.length > 1000000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(compact)) throw new Error('Invalid Base64 code');
+    if (!compact || compact.length > 4000000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(compact)) throw new Error('Invalid Base64 code');
     const binary = atob(compact);
     let raw;
     try { raw = new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(binary, c => c.charCodeAt(0))); }
     catch (_) { raw = binary; } // Compatibility with earlier btoa(JSON.stringify(...)) exports.
-    const value = JSON.parse(raw);
+    const value = JSON.parse(mask(raw));
     if (!record(value) || (!own(value, 'lastTopic') && !own(value, 'bestQuiz'))) throw new Error('Invalid progress object');
     if (own(value, 'bestQuiz') && !record(value.bestQuiz)) throw new Error('bestQuiz must be an object');
     if (own(value, 'lastTopic') && value.lastTopic !== null && typeof value.lastTopic !== 'string') throw new Error('lastTopic must be a string or null');
     if (own(value, 'visited') && !Array.isArray(value.visited)) throw new Error('visited must be an array');
     if (own(value, 'mastery') && !record(value.mastery)) throw new Error('mastery must be an object');
     if (own(value, 'missedByTopic') && !record(value.missedByTopic)) throw new Error('missedByTopic must be an object');
+    for(const field of ['levels','rootCauses','playbooks','activity','bookmarks'])if(own(value,field)&&!record(value[field]))throw new Error('Invalid '+field);
     const normalized = normalizeProgress(value);
     if (own(normalized, 'bookmarks')) normalized.bookmarks = normalizeBookmarks(normalized.bookmarks);
     return normalized;
   }
 
   async function copyText(value, message) {
+    value=mask(value);
     try {
       if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
       await navigator.clipboard.writeText(value);
@@ -1592,7 +1770,9 @@
 
   async function shareTopic() {
     const topic = topicById(state.currentId);
-    const message = topic ? `HAllWENG TOOL — Free reviewer: ${topic.meta.title} (${topic.meta.subject}) with step-by-step solutions & quiz. No login needed: ${location.href}` : `HAllWENG TOOL — ${workspacePillar() ? PILLAR_INFO[workspacePillar()].title : 'Academics, Skills and Business'}. No login needed: ${location.href}`;
+    const modes={full:'Full Reader',quick:'Quick Review',flip:'Flip Cards',cram:'Cram Mode',book:'Book'};
+    const link=topic?topicUrl(topic.meta.id):activePack?`${canonicalUrl()}#pack=${activePack}`:canonicalUrl();
+    const message=mask(topic?`HALLWENG — ${topic.meta.title} (${topic.meta.subject})\nStudy notes, worked solutions and practice. Try ${modes[readerMode]||'Full Reader'}.\nFree · No login · No ads\n${link}`:`HALLWENG — ${activePack?PACKS[activePack].title:'Academics, Skills and Business'}\nFree learning and practical frameworks. No login · No ads\n${link}`);
     if (typeof navigator.share === 'function') {
       try { await navigator.share({ text: message }); return; }
       catch (error) { if (error?.name === 'AbortError') return; }
@@ -1650,7 +1830,9 @@
     });
     // Delegation survives home/reader re-rendering and restores the start CTA every time.
     $('reader').addEventListener('change', e => {
-      if (e.target.id === 'home-context') { setContext(e.target.value); $('home-context')?.focus({preventScroll:true}); }
+      if(e.target.matches('[data-playbook]'))updatePlaybook(e.target);
+      else if(e.target.id==='low-data'){lowData=e.target.checked;storage.set('p001_low_data',String(lowData));document.documentElement.dataset.lowData=String(lowData);renderSidebar();}
+      else if (e.target.id === 'home-context') { setContext(e.target.value); $('home-context')?.focus({preventScroll:true}); }
     });
     // Use native button keyboard activation; never synthesize a second click.
     $('reader').addEventListener('keydown', e => {
@@ -1675,7 +1857,17 @@
       const homeBook = e.target.closest('[data-home-book]');
       const expand = e.target.closest('.expand-steps');
       const copy = e.target.closest('.copy-solution');
-      if (e.target.closest('[data-assessment]')) {const topic=topicById(state.currentId); if(topic)openAssessment(topic,e.target.closest('[data-assessment]').dataset.assessment);}
+      if(e.target.closest('[data-open-playbook]'))openPlaybook(e.target.closest('[data-open-playbook]').dataset.openPlaybook);
+      else if(e.target.closest('[data-playbook-result]'))checkPlaybook(e.target.closest('[data-playbook-result]'));
+      else if(e.target.closest('[data-info]'))openInfo(e.target.closest('[data-info]').dataset.info);
+      else if(e.target.closest('[data-clear-local]'))clearLocal();
+      else if(e.target.closest('[data-pack]'))openPack(e.target.closest('[data-pack]').dataset.pack);
+      else if(e.target.closest('[data-copy-pack]'))copyText(`${canonicalUrl()}#pack=${e.target.closest('[data-copy-pack]').dataset.copyPack}`,'Study pack link copied.');
+      else if(e.target.closest('[data-impact-copy]'))copyText(mask(JSON.stringify(impactData(),null,2)),'Impact Ledger copied.');
+      else if(e.target.closest('[data-impact-download]')){const u=URL.createObjectURL(new Blob([mask(JSON.stringify(impactData(),null,2))],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='hallweng-impact.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+      else if(e.target.closest('[data-study-pack-copy]'))copyStudyPack();
+      else if(e.target.closest('[data-report-topic]')){const t=topicById(state.currentId);if(t)copyText(`HALLWENG correction report\nTopic: ${t.meta.id}\nSection: [specify]\nIssue: [describe]\nSuggested correction and evidence: [optional]\n${topicUrl(t.meta.id)}`,'Correction report template copied.');}
+      else if(e.target.closest('[data-assessment]')) {const topic=topicById(state.currentId); if(topic)openAssessment(topic,e.target.closest('[data-assessment]').dataset.assessment);}
       else if (mode) setReaderMode(mode.dataset.mode);
       else if (practice) openPractice(practice.dataset.practice);
       else if (e.target.closest('[data-section]')) jumpSection(e.target.closest('[data-section]').dataset.section);
@@ -1712,15 +1904,18 @@
       const practice = e.target.closest('[data-queue-practice]');
       const savedOpen = e.target.closest('[data-bookmark-open]');
       const savedRemove = e.target.closest('[data-bookmark-remove]');
-      if (e.target.closest('button[data-pillar]')) openPillar(e.target.closest('button[data-pillar]').dataset.pillar);
+      if(e.target.closest('[data-open-playbook]'))openPlaybook(e.target.closest('[data-open-playbook]').dataset.openPlaybook);
+      else if(e.target.closest('[data-info]'))openInfo(e.target.closest('[data-info]').dataset.info);
+      else if (e.target.closest('button[data-pillar]')) openPillar(e.target.closest('button[data-pillar]').dataset.pillar);
       else if (e.target.closest('[data-home]')) goHome();
       else if (savedOpen) bookmarkAction(savedOpen.dataset.bookmarkOpen, false);
       else if (savedRemove) bookmarkAction(savedRemove.dataset.bookmarkRemove, true);
       else if (e.target.closest('#menu-bookmarks')) switchPanel('bookmarks');
-      else if (e.target.closest('[data-review-item]')) {const b=e.target.closest('[data-review-item]');const t=topicById(b.dataset.reviewTopic);const item=t && assessmentBank(t).find(x=>x.id===b.dataset.reviewItem);if(item && openTopic(t.meta.id))openAssessment(t,item.mode,[item]);}
+      else if (e.target.closest('[data-review-item]')) {const b=e.target.closest('[data-review-item]');const t=topicById(b.dataset.reviewTopic);const item=t && assessmentBank(t).find(x=>x.id===b.dataset.reviewItem);if(item && openTopic(t.meta.id)){if(item.mode==='flip'){setReaderMode('flip');flipIndex=flashItems(t).findIndex(x=>x.id===item.id);renderFlip(t);}else openAssessment(t,item.mode,[item]);}}
       else if (practice) openPractice(practice.dataset.queuePractice);
       else if (topic) openTopic(topic.dataset.topic);
       else if (e.target.closest('#queue-library,#bookmark-library')) { exploreAcademics(); }
+      else if(e.target.closest('[data-review-page]')){const b=e.target.closest('[data-review-page]'),key=b.dataset.reviewPage;if(['due','weak'].includes(key)){reviewPage[key]+=Number(b.dataset.reviewDelta)||0;const top=$('sidebar').scrollTop;renderSidebar();$('sidebar').scrollTop=top;$(`topic-nav`).querySelector(`[data-review-page="${key}"]:not(:disabled)`)?.focus({preventScroll:true});}}
       else if (e.target.closest('#menu-review')) switchPanel('review');
       else if (e.target.closest('#back-menu')) switchPanel('menu');
       else if (e.target.closest('#start-cram')) startCram();
@@ -1795,6 +1990,7 @@
       try {
         const imported = decodeProgress($('import-text').value);
         state.progress = imported;
+        if(own(imported,'bookmarks')){bookmarks=normalizeBookmarks(imported.bookmarks);storage.set(BOOKMARK_KEY,JSON.stringify(bookmarks));syncBookmarkButtons();}
         const saved = saveProgress();
         if (state.currentId) {
           renderSidebar(); renderResume();
@@ -1802,7 +1998,7 @@
         closeDialog($('import-modal'));
         if (saved) notify('Progress imported.');
       } catch (_) {
-        $('import-error').textContent = 'Invalid progress code. Paste a valid HAllWENG TOOL export; your existing progress has not changed.';
+        $('import-error').textContent = 'Invalid progress code. Paste a valid HALLWENG export; your existing progress has not changed.';
         $('import-error').classList.remove('hidden');
         $('import-text').focus();
       }
@@ -1868,7 +2064,7 @@
   function resetRouteOnReload() {
     if (!location.hash) return;
     const freshTopic = new URLSearchParams(location.hash.slice(1)).get('topic');
-    if (!wasReloaded() && freshTopic) return;
+    if (!wasReloaded() && (freshTopic||own(PACKS,new URLSearchParams(location.hash.slice(1)).get('pack')))) return;
     // Replace rather than push so a reload does not add a misleading history entry.
     const url = new URL(location.href);
     url.hash = '';
@@ -1877,7 +2073,11 @@
 
   function init() {
     resetRouteOnReload();
+    document.documentElement.dataset.lowData=String(lowData);
+    $('canonical-link').href=canonicalUrl();
     bindEvents();
+    window.addEventListener('error',event=>{if(event.error){$('loading-hw')?.classList.add('hidden');notify('A tool encountered an error. Return home or reload; saved data has not been cleared.');}});
+    window.addEventListener('unhandledrejection',()=>{$('loading-hw')?.classList.add('hidden');notify('A request could not finish. Try again when connected.');});
     baseView = 'landing';
     syncView();
     syncViewport();
@@ -1891,6 +2091,6 @@
   }
 
   // The scripts are deferred, but this also works if app.js is loaded at the end of body.
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
-  else init();
+  function safeInit(){try{init();}catch(error){$('loading-hw')?.classList.add('hidden');$('reader')?.setAttribute('aria-busy','false');showWarning('The workspace could not initialize. Reload to retry; saved data has not been cleared.',[],false);console.warn('HALLWENG initialization failed',error);}}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',safeInit,{once:true});else safeInit();
 })();
