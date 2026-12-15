@@ -2,7 +2,7 @@
 (() => {
   'use strict';
 
-  const RELEASE = 'hallweng-20261215-state-r1';
+  const RELEASE = 'hallweng-20261215-motion-r1';
   if (document.documentElement.dataset.p001AppRelease === RELEASE) return;
   document.documentElement.dataset.p001AppRelease = RELEASE;
 
@@ -798,11 +798,32 @@
     if (view === 'menu') ($('shelf-stage') || $('drawer-close')).focus({preventScroll:true});
   }
 
-  function pillarButtons() {
-    return `<nav class="pillar-access" aria-label="Learning pillars">${pillars.map(id => {
+  function pillarButtons(enter = false) {
+    return `<nav class="pillar-access${enter ? ' pillar-enter' : ''}" aria-label="Learning pillars">${pillars.map(id => {
       const info = PILLAR_INFO[id];
-      return `<button type="button" class="pillar-button" data-pillar="${id}"${!workspacePillar() && id==='academics'?' id="start-first"':''}${workspacePillar()===id?' aria-current="page"':''}>${info.icon}<strong>${esc(info.title)}</strong></button>`;
+      return `<button type="button" class="pillar-button" data-pillar="${id}" aria-label="${esc(info.title + ' — ' + info.focus)}"${!workspacePillar() && id==='academics'?' id="start-first"':''}${workspacePillar()===id?' aria-current="page"':''}>${info.icon}<strong>${esc(info.title)}</strong></button>`;
     }).join('')}</nav>`;
+  }
+
+  // The original button is replaced synchronously when a pillar opens. Keep
+  // a short-lived, inert visual ring outside the reader so navigation never waits.
+  function pulsePillar(button) {
+    if (reducedMotion.matches || button.disabled) return;
+    const rect = button.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const ring = document.createElement('span');
+    ring.className = 'pillar-pulse-ring';
+    ring.setAttribute('aria-hidden', 'true');
+    Object.assign(ring.style, {
+      left: `${rect.left}px`, top: `${rect.top}px`,
+      width: `${rect.width}px`, height: `${rect.height}px`
+    });
+    document.body.append(ring);
+    // Fallback cleanup also covers interrupted animations and preference changes.
+    const timer = setTimeout(() => ring.remove(), 500);
+    const cleanup = () => { clearTimeout(timer); ring.remove(); };
+    ring.addEventListener('animationend', cleanup, { once: true });
+    ring.addEventListener('animationcancel', cleanup, { once: true });
   }
 
   function renderLanding(scroll = true) {
@@ -815,7 +836,11 @@
     document.title = info ? `${info.title} — HAllWENG TOOL` : 'HAllWENG TOOL — Academics · Skills · Business';
     if (!info) {
       // The base route deliberately contains only the greeting and pillar controls.
-      $('reader').innerHTML = `<div class="empty-state welcome-hub pillar-hub minimal-landing"><h1>Hello there :)</h1><p class="pillar-prompt">What are we building today?</p>${pillarButtons()}</div>`;
+      // Keep the live landing DOM when asynchronous topic loading completes.
+      // This preserves keyboard focus and avoids replaying the entrance animation.
+      if (!$('reader').querySelector('.minimal-landing .pillar-button:not(:disabled)')) {
+        $('reader').innerHTML = `<div class="empty-state welcome-hub pillar-hub minimal-landing"><h1>Hello there :)</h1><p class="pillar-prompt">What are we building today?</p>${pillarButtons(true)}</div>`;
+      }
     } else {
       const academicCount = state.topics.filter(t => pillarOf(t)==='academics' && topicRelevant(t)).length;
       const academicTotal = state.topics.filter(t => pillarOf(t)==='academics').length;
@@ -1456,7 +1481,21 @@
     $('reader').addEventListener('change', e => {
       if (e.target.id === 'home-context') { setContext(e.target.value); $('home-context')?.focus({preventScroll:true}); }
     });
+    // Use native button keyboard activation; never synthesize a second click.
+    $('reader').addEventListener('keydown', e => {
+      const button = e.target.closest('.pillar-button');
+      if (button && !button.disabled && (e.key === 'Enter' || e.key === ' ')) {
+        button.classList.add('pillar-key-pressed');
+      }
+    });
+    $('reader').addEventListener('keyup', e => {
+      if (e.key === 'Enter' || e.key === ' ') e.target.closest('.pillar-button')?.classList.remove('pillar-key-pressed');
+    });
+    $('reader').addEventListener('focusout', e => {
+      e.target.closest('.pillar-button')?.classList.remove('pillar-key-pressed');
+    });
     $('reader').addEventListener('click', e => {
+      const pillar = e.target.closest('.pillar-button[data-pillar]');
       const pill = e.target.closest('.recall-pill');
       const step = e.target.closest('.reveal-next');
       const topic = e.target.closest('[data-topic]');
@@ -1468,6 +1507,7 @@
       if (mode) setReaderMode(mode.dataset.mode);
       else if (practice) openPractice(practice.dataset.practice);
       else if (e.target.closest('[data-section]')) jumpSection(e.target.closest('[data-section]').dataset.section);
+      else if (pillar && !pillar.disabled) { pulsePillar(pillar); openPillar(pillar.dataset.pillar); }
       else if (e.target.closest('button[data-pillar]')) openPillar(e.target.closest('button[data-pillar]').dataset.pillar);
       else if (e.target.closest('[data-home]')) goHome();
       else if (e.target.closest('#home-shelf')) exploreAcademics();
