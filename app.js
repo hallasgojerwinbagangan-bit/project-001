@@ -2,7 +2,7 @@
 (() => {
   'use strict';
 
-  const RELEASE = 'bookmarks-20261215-r1';
+  const RELEASE = 'editorial-20261215-r1';
   if (document.documentElement.dataset.p001AppRelease === RELEASE) return;
   document.documentElement.dataset.p001AppRelease = RELEASE;
 
@@ -513,16 +513,16 @@
     }
     renderSidebar();
     $('sidebar').scrollTop = 0;
-    if (focus) (view === 'menu' ? $('menu-library') : $('back-menu'))?.focus({preventScroll:true});
+    if (focus) (view === 'menu' || view === 'library' ? $('shelf-stage') || $('menu-library') : $('back-menu'))?.focus({preventScroll:true});
   }
 
   function renderMenu(nav) {
     const { pending } = queueStats();
-    nav.innerHTML = `<p class="menu-intro">Choose how you want to study.</p>
+    nav.insertAdjacentHTML('beforeend', `<div class="menu-features"><p class="eyebrow menu-section-label">STUDY TOOLS</p>
       <button type="button" class="feature-row" id="menu-library"><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h6v16H4zm10 0h6v16h-6M4 8h6m4 0h6"/></svg></span><span class="feature-copy"><strong>Library</strong><small>Browse subjects &amp; topics</small></span><span class="feature-chevron" aria-hidden="true">›</span></button>
       <button type="button" class="feature-row" id="menu-review"><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 3 6m-3-6V6m0 6h6m2-4v5l3 2"/></svg></span><span class="feature-copy"><strong>Review Queue</strong><small>Missed questions · Weak spots · 5-min cram</small></span>${pending ? `<span class="queue-badge" aria-label="${pending} pending missed questions">${pending}</span>` : ''}<span class="feature-chevron" aria-hidden="true">›</span></button>
       <button type="button" class="feature-row" id="menu-bookmarks"><span class="feature-icon" aria-hidden="true">${bookmarkIcon}</span><span class="feature-copy"><strong>Bookmarks</strong><small>Saved topics, questions &amp; formulas</small></span><span id="bookmark-count" class="queue-badge${bookmarkCount() ? '' : ' hidden'}">${bookmarkCount()}</span><span class="feature-chevron" aria-hidden="true">›</span></button>
-      <section class="mobile-menu-utilities" aria-label="Progress tools"><p class="eyebrow">PROGRESS TOOLS</p><button type="button" id="menu-export"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>Export Progress</button><button type="button" id="menu-import"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Import Progress</button><p class="when">Export copies a progress code. Paste it on another phone/browser to continue where you left off.</p></section>`;
+      </div>`);
   }
 
   function renderQueue(nav) {
@@ -613,22 +613,22 @@
     const nav = $('topic-nav');
     const groups = groupedTopics();
     $('sidebar').dataset.view = panelView;
-    $('panel-title').textContent = panelView === 'menu' ? 'Menu' : panelView === 'review' ? 'Review Queue' : panelView === 'bookmarks' ? 'Bookmarks' : openBook ? 'Library' : 'Your bookshelf';
-    $('panel-eyebrow').textContent = panelView === 'menu' ? 'PROJECT 001' : panelView === 'review' ? 'LOCAL PRACTICE' : panelView === 'bookmarks' ? 'SAVED FOR LATER' : 'YOUR LIBRARY';
-    $('library-count').classList.toggle('hidden', panelView !== 'library');
-    if (panelView === 'menu') { renderMenu(nav); return; }
+    $('panel-title').textContent = panelView === 'menu' ? 'Study space' : panelView === 'review' ? 'Review Queue' : panelView === 'bookmarks' ? 'Bookmarks' : openBook ? 'Library' : 'Your bookshelf';
+    $('panel-eyebrow').textContent = panelView === 'menu' ? 'YOUR LIBRARY' : panelView === 'review' ? 'LOCAL PRACTICE' : panelView === 'bookmarks' ? 'SAVED FOR LATER' : 'YOUR LIBRARY';
+    $('library-count').classList.toggle('hidden', !['menu','library'].includes(panelView));
     if (panelView === 'review') { renderQueue(nav); return; }
     if (panelView === 'bookmarks') { renderBookmarks(nav); return; }
-    const back = '<button type="button" id="back-menu" class="back-shelf">← Back to Menu</button>';
+    const back = panelView === 'menu' ? '' : '<button type="button" id="back-menu" class="back-shelf">← Back to Menu</button>';
     const total = groups.reduce((sum, [,topics]) => sum + topics.length, 0);
     $('library-count').textContent = loaded ? `${total} of ${state.topics.length} topics · ${context}` : 'Loading your library…';
-    if (!groups.some(([subject]) => subject === activeBook)) activeBook = groups[0]?.[0] || null;
+    if (!groups.some(([subject]) => subject === activeBook)) activeBook = groups[Math.min(1, groups.length-1)]?.[0] || null;
     if (!groups.some(([subject]) => subject === openBook)) { openBook = null; bookFilter = ''; }
-    if (!groups.length) { nav.innerHTML = `${back}<p class="muted">${loaded ? 'No topics available at this study level.' : 'Loading topics…'}</p>`; return; }
+    if (!groups.length) { nav.innerHTML = `${back}<p class="muted">${loaded ? 'No topics available at this study level.' : 'Loading topics…'}</p>`; renderMenu(nav); return; }
     if (openBook) {
       const topics = groups.find(([subject]) => subject === openBook)[1];
       nav.innerHTML = `${back}<button type="button" id="back-shelf" class="back-shelf">← Back to shelf</button><h3 class="book-list-title">${esc(displaySubject(openBook))}</h3><label class="sr-only" for="book-filter">Filter topics</label><input id="book-filter" type="search" placeholder="Filter topics…" value="${esc(bookFilter)}" autocomplete="off"><div id="book-topic-list"></div>`;
       renderBookRows(topics);
+      renderMenu(nav);
       return;
     }
     const index = groups.findIndex(([subject]) => subject === activeBook);
@@ -642,7 +642,8 @@
       else if (groups.length > 2 && i === (index - 1 + groups.length) % groups.length) pos = 'left';
       else if (i === (index + 1) % groups.length) pos = 'right';
       return `<button type="button" class="book-cover cover-${coverStyle(subject)} ${pos}" data-book-index="${i}" aria-label="${esc(displaySubject(subject))}, ${topics.length} topics, ${visited} visited. Open topics" ${selected ? 'aria-current="true"' : ''} ${!flat && (pos === 'offstage' || (mobile.matches && !selected)) ? 'tabindex="-1" aria-hidden="true"' : ''}><span class="cover-series">PROJECT 001 / STUDY LIBRARY</span><span class="cover-rule"></span><span class="cover-title">${esc(displaySubject(subject))}</span><span class="cover-count">${topics.length} ${topics.length === 1 ? 'topic' : 'topics'}</span><span class="cover-progress"><span class="cover-track"><span style="width:${visited/topics.length*100}%"></span></span><span>${visited}/${topics.length} visited</span></span></button>`;
-    }).join('')}</div><div class="shelf-controls"><button type="button" id="book-prev" aria-label="Previous book" ${groups.length<2?'disabled':''}>←</button><span id="shelf-position" aria-live="polite">${index+1} / ${groups.length}</span><button type="button" id="book-next" aria-label="Next book" ${groups.length<2?'disabled':''}>→</button></div><div class="shelf-dots" aria-label="Choose a book">${groups.map(([subject],i)=>`<button type="button" data-book-dot="${i}" aria-label="Select ${esc(displaySubject(subject))}" aria-pressed="${i===index}"><span></span></button>`).join('')}</div><button type="button" id="open-book" class="primary-btn">Open ${esc(displaySubject(activeBook))}</button><p class="shelf-hint">Swipe or use the arrows to browse.</p>`;
+    }).join('')}</div><div class="shelf-controls"><button type="button" id="book-prev" aria-label="Previous book" ${groups.length<2?'disabled':''}>←</button><span id="shelf-position" class="sr-only" aria-live="polite">${index+1} / ${groups.length}</span><div class="shelf-dots" aria-label="Choose a book">${groups.map(([subject],i)=>`<button type="button" data-book-dot="${i}" aria-label="Select ${esc(displaySubject(subject))}" aria-pressed="${i===index}"><span></span></button>`).join('')}</div><button type="button" id="book-next" aria-label="Next book" ${groups.length<2?'disabled':''}>→</button></div><button type="button" id="open-book" class="primary-btn">Open ${esc(displaySubject(activeBook))}</button><p class="shelf-hint">Swipe or use the arrows to browse.</p>`;
+    renderMenu(nav);
     if (flat) {
       const stage = $('shelf-stage');
       const cover = stage.children[index];
@@ -748,7 +749,8 @@
 
   function goHome() {
     setHash(null);
-    closeDrawer(false);
+    if (mobile.matches) closeDrawer(false);
+    else resetMenu();
     renderHome();
     $('reader').focus({ preventScroll: true });
   }
@@ -757,12 +759,13 @@
     const topic = topicById(id);
     if (!topic) return false;
     if (updateHash) setHash(id);
-    closeDrawer(false);
+    if (mobile.matches) closeDrawer(false);
     if (state.currentId === id && !force) {
       if (focus) $('reader').focus({ preventScroll: true });
       return true;
     }
     state.currentId = id;
+    if (!openBook && groupedTopics().some(([subject]) => subject === topic.meta.subject)) activeBook = topic.meta.subject;
     state.progress.lastTopic = id;
     if (!state.progress.visited.includes(id)) state.progress.visited.push(id);
     saveProgress();
@@ -1103,7 +1106,7 @@
 
   function showDialog(dialog) {
     if (dialog.open) return;
-    closeDrawer(false);
+    if (mobile.matches) closeDrawer(false);
     dialog.classList.remove('hidden');
     dialog.showModal();
   }
@@ -1128,7 +1131,9 @@
     renderSidebar();
   }
 
-  function openDrawer() {
+  function openDrawer(focus = true) {
+    const subject = topicById(state.currentId)?.meta.subject;
+    if (groupedTopics().some(([name]) => name === subject)) activeBook = subject;
     resetMenu();
     $('sidebar').classList.add('is-open');
     $('study-layout').classList.add('library-open');
@@ -1140,7 +1145,7 @@
       $('sidebar').setAttribute('role','dialog'); $('sidebar').setAttribute('aria-modal','true');
       $('topbar').inert = true; $('main-content').inert = true;
     }
-    renderResume(); $('sidebar').scrollTop=0; $('drawer-close').focus({preventScroll:true});
+    renderResume(); $('sidebar').scrollTop=0; if (focus) $('drawer-close').focus({preventScroll:true});
   }
 
   function closeDrawer(restoreFocus = true) {
@@ -1159,7 +1164,7 @@
   function setTheme(theme, persist = true) {
     const next = theme === 'warm' ? 'warm' : 'white';
     document.documentElement.dataset.theme = next;
-    $('theme-label').textContent = next === 'warm' ? 'Paper' : 'White';
+    $('theme-label').textContent = next === 'warm' ? 'Warm Paper' : 'White';
     $('theme-toggle').setAttribute('aria-label', `Current theme: ${next === 'warm' ? 'Warm Paper' : 'Pure Studio White'}. Switch theme`);
     $('theme-toggle').title = next === 'warm' ? 'Switch to Pure Studio White' : 'Switch to Warm Paper';
     if (persist && !storage.set('p001_theme', next)) notify('Theme changed for this session only.');
@@ -1307,8 +1312,6 @@
       if (savedOpen) bookmarkAction(savedOpen.dataset.bookmarkOpen, false);
       else if (savedRemove) bookmarkAction(savedRemove.dataset.bookmarkRemove, true);
       else if (e.target.closest('#menu-bookmarks')) switchPanel('bookmarks');
-      else if (e.target.closest('#menu-export')) { closeDrawer(); $('export-btn').click(); }
-      else if (e.target.closest('#menu-import')) { closeDrawer(); $('import-btn').click(); }
       else if (practice) openPractice(practice.dataset.queuePractice);
       else if (topic) openTopic(topic.dataset.topic);
       else if (e.target.closest('#menu-library,#queue-library,#bookmark-library')) switchPanel('library');
@@ -1361,10 +1364,10 @@
     for(const id of ['menu-toggle','rail-toggle']) $(id).addEventListener('click',()=> $('sidebar').classList.contains('is-open')?closeDrawer():openDrawer());
     $('drawer-close').addEventListener('click',()=>closeDrawer());
     $('drawer-backdrop').addEventListener('click',()=>closeDrawer());
-    mobile.addEventListener('change',()=>closeDrawer(false));
+    mobile.addEventListener('change',syncViewport);
     reducedMotion.addEventListener('change',renderSidebar);
     $('theme-toggle').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'warm' ? 'white' : 'warm'));
-    $('export-btn').addEventListener('click', () => copyText(encodeProgress(state.progress), 'Progress code copied.'));
+    $('export-btn').addEventListener('click', () => { if (mobile.matches) closeDrawer(false); copyText(encodeProgress(state.progress), 'Progress code copied.'); });
     $('share-btn').addEventListener('click', shareTopic);
     $('print-close').addEventListener('click', () => closeDialog($('print-modal')));
     $('print-full').addEventListener('click', () => printTopic(false));
@@ -1442,11 +1445,15 @@
     }
   }
 
+  function syncViewport() {
+    closeDrawer(false);
+    if (!mobile.matches) openDrawer(false);
+  }
+
   function init() {
     bindEvents();
-    closeDrawer(false);
-    // Reset on back-forward cache restoration too, on both layouts.
-    window.addEventListener('pageshow', e => { if (e.persisted) closeDrawer(false); });
+    syncViewport();
+    window.addEventListener('pageshow', e => { if (e.persisted) syncViewport(); });
     $('student-context').value = context;
     setTheme(storage.get('p001_theme'), false);
     updateNetwork();
