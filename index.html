@@ -8,13 +8,13 @@
   <title>Project 001 — Study without distractions</title>
   <script>try { if (localStorage.getItem('p001_theme') === 'warm') document.documentElement.dataset.theme = 'warm'; } catch (_) {}</script>
   <style>svg{width:19px;height:19px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.skip-link:not(:focus){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.hidden{display:none!important}</style>
-  <link rel="stylesheet" href="./style.css?v=editorial-20261215-r1">
+  <link rel="stylesheet" href="./style.css?v=welcome-20261215-r1">
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
-  <script defer src="./app.js?v=editorial-20261215-r1"></script>
+  <script defer src="./app.js?v=welcome-20261215-r1"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
-      const expected = 'editorial-20261215-r1';
+      const expected = 'welcome-20261215-r1';
       const css = getComputedStyle(document.documentElement).getPropertyValue('--p001-release').trim();
       const js = document.documentElement.dataset.p001AppRelease;
       if (css !== expected || js !== expected) {
@@ -54,11 +54,11 @@
     </aside>
     <button id="drawer-backdrop" class="drawer-backdrop hidden" type="button" tabindex="-1" aria-label="Close menu"></button>
     <main class="reader-wrap" id="main-content">
-      <div class="connection-line"><span id="network-status" class="network-pill" role="status">Checking connection</span><span id="network-detail"></span></div>
+      <div class="connection-line" id="connection-line"><span id="network-status" class="network-pill" role="status">Checking connection</span><span id="network-detail"></span></div>
       <div id="release-warning" class="hidden" role="alert">The website files are from different releases or did not load. Refresh the page after the matching HTML, CSS and JavaScript have been deployed.</div>
       <div id="load-warning" class="load-warning hidden" role="status"></div>
       <div id="mobile-resume" class="resume mobile-resume hidden"></div>
-      <article id="reader" class="reader" tabindex="-1" aria-busy="true"><div class="empty-state"><p class="eyebrow">PROJECT 001 / STUDY SPACE</p><p class="trust-line">Free forever · No login · Works offline once loaded · No ads</p><p class="when offline-note">Keep this page open when offline. Reopening or refreshing offline depends on your browser cache.</p><h1>Make room for<br>understanding.</h1><p>Preparing your topic library…</p><button id="start-first" class="primary-btn" type="button" disabled>Start studying <span aria-hidden="true">→</span></button></div></article>
+      <article id="reader" class="reader" tabindex="-1" aria-busy="true"><div class="empty-state"><p class="eyebrow">PROJECT 001 / STUDY SPACE</p><p class="trust-line">Free forever · No login · Works offline once loaded · No ads</p><p class="when offline-note">Keep this page open when offline. Reopening or refreshing offline depends on your browser cache.</p><h1>Hello learners!!</h1><p>Preparing your topic library…</p><button id="start-first" class="primary-btn" type="button" disabled>Start studying <span aria-hidden="true">→</span></button></div></article>
       <footer class="reader-footer">Project 001 <span>Export copies a progress code. Paste it on another phone/browser to continue where you left off.</span></footer>
     </main>
   </div>
