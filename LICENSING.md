@@ -1,0 +1,22 @@
+# Project 001 — Content Licensing Policy
+Version 0.1 · Effective 2026-12-14
+
+1. Original content authored for Project 001 by Jerwin B. Hallasgo
+   is licensed under Creative Commons Attribution-NonCommercial-
+   ShareAlike 4.0 (CC BY-NC-SA 4.0).
+
+2. Third-party content may be included only if it is public
+   domain, CC0, CC BY, or CC BY-SA, and must carry attribution
+   in the `sources` field of the topic file.
+
+3. No content may be copied from commercial textbooks, review
+   centers, paid platforms, or instructor-provided materials
+   without explicit written permission.
+
+4. All figures and diagrams must be original or openly licensed,
+   with attribution recorded.
+
+5. Every topic file must record `last_verified` and `verified_by`.
+
+6. Content of unclear licensing status is removed until the
+   question is resolved. Unclear is not the same as okay.

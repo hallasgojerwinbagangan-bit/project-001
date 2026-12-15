@@ -1,0 +1,125 @@
+{
+  "version": "3.0",
+  "rules": {
+    "assessment": "Academics and English in Skills only. All Business and remaining Skills lessons are reading-only.",
+    "runtime_catalog": "topics.json",
+    "format": "YAML front matter and Markdown"
+  },
+  "pillars": {
+    "business": {
+      "assessment": false,
+      "parent_fields": [
+        {
+          "key": "intro-economics",
+          "title": "Intro to Economics",
+          "coverage": "scarcity, opportunity cost, supply/demand, incentives, market structures, macro basics"
+        },
+        {
+          "key": "making-business-ideas",
+          "title": "Making Business Ideas",
+          "coverage": "Lean Startup, customer discovery, problem-solution fit, MVP, validation psychology"
+        },
+        {
+          "key": "think-outside-the-box",
+          "title": "How to Think Outside the Box",
+          "coverage": "creativity frameworks, constraints, analogy, assumption reversal, systematic ideation"
+        },
+        {
+          "key": "turn-ideas-alive",
+          "title": "Turn Ideas Alive",
+          "coverage": "sources of funds, freelancing/side hustles, step-by-step launch, bootstrapping, unit economics"
+        },
+        {
+          "key": "management-for-ideas",
+          "title": "How to Build Management for Your Ideas",
+          "coverage": "turning ideas into systems, roles, workflows, KPIs, operations"
+        },
+        {
+          "key": "manage-your-time",
+          "title": "Manage Your Time",
+          "coverage": "prioritization, capacity planning, time blocks, scheduling, focus systems"
+        },
+        {
+          "key": "leadership",
+          "title": "Leadership",
+          "coverage": "types, styles, situational leadership, decision-making, team dynamics"
+        },
+        {
+          "key": "management-system",
+          "title": "Management System",
+          "coverage": "SOPs, PDCA, quality, swimlanes, bottlenecks, documentation"
+        },
+        {
+          "key": "managing-people",
+          "title": "Managing People",
+          "coverage": "motivation, feedback, delegation, conflict, performance"
+        },
+        {
+          "key": "intro-corporations",
+          "title": "Introduction to Corporations",
+          "coverage": "legal forms, governance, shares, boards, stakeholders"
+        },
+        {
+          "key": "capitalism-vs-socialism",
+          "title": "Capitalism vs Socialism",
+          "coverage": "resource allocation, incentives, markets, state planning, mixed economies, neutral analysis"
+        }
+      ]
+    },
+    "skills": {
+      "assessment": false,
+      "parent_fields": [
+        {
+          "key": "cooking",
+          "title": "Cooking",
+          "coverage": "fundamentals, knife skills, food safety, recipes, meal prep"
+        },
+        {
+          "key": "communication",
+          "title": "Communication",
+          "coverage": "listening, clarity, writing, feedback, conflict"
+        },
+        {
+          "key": "leadership",
+          "title": "Leadership",
+          "coverage": "self-leadership, influence, styles, team coordination"
+        },
+        {
+          "key": "socialism",
+          "title": "Socialism",
+          "coverage": "concepts, history, models, critiques, comparisons; neutral"
+        },
+        {
+          "key": "laws-of-power",
+          "title": "Robert Greene — Laws of Power",
+          "coverage": "power dynamics awareness, historical principles, ethics/risks, defensive reading"
+        },
+        {
+          "key": "public-speaking",
+          "title": "Public Speaking",
+          "coverage": "structure, delivery, nerves, visuals, Q&A"
+        },
+        {
+          "key": "english",
+          "title": "English",
+          "coverage": "grammar, vocabulary, writing, speaking, comprehension"
+        },
+        {
+          "key": "music",
+          "title": "Music",
+          "coverage": "rhythm, ear training, practice systems, theory basics"
+        },
+        {
+          "key": "computer-literacy",
+          "title": "Computer Literacy",
+          "coverage": "OS/files, internet safety, docs/sheets, troubleshooting, tools"
+        },
+        {
+          "key": "physical",
+          "title": "Physical",
+          "coverage": "fitness basics, mobility, nutrition, recovery, discipline"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "HALLWENG Topic Manifest",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "path",
+      "pillar",
+      "subject",
+      "title",
+      "contexts",
+      "order",
+      "pdf",
+      "status",
+      "capabilities",
+      "summary",
+      "track",
+      "version",
+      "semester",
+      "license",
+      "keywords",
+      "curriculum_code",
+      "changelog",
+      "verification_scope",
+      "prerequisites",
+      "aliases",
+      "sources",
+      "sha256",
+      "pdf_sha256",
+      "minutes",
+      "last_verified",
+      "verified_by"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^content/[a-z0-9/-]+[.]md$"
+      },
+      "pillar": {
+        "enum": [
+          "academics",
+          "skills",
+          "business"
+        ]
+      },
+      "subject": {
+        "type": "string"
+      },
+      "title": {
+        "type": "string"
+      },
+      "contexts": {
+        "type": "array",
+        "items": {
+          "enum": [
+            "senior_high",
+            "college_broad",
+            "review_college"
+          ]
+        }
+      },
+      "order": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "pdf": {
+        "type": "string",
+        "description": "Optional override. Default is pdfs/<id>.pdf",
+        "pattern": "^pdfs/[a-z0-9/-]+[.]pdf$"
+      },
+      "status": {
+        "enum": [
+          "published",
+          "draft",
+          "archived"
+        ],
+        "default": "published"
+      },
+      "capabilities": {
+        "type": "object",
+        "properties": {
+          "assessments": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "assessments"
+        ]
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "summary": {
+        "type": "string",
+        "minLength": 1
+      },
+      "track": {
+        "type": "string",
+        "minLength": 1
+      },
+      "version": {
+        "type": "string",
+        "minLength": 1
+      },
+      "semester": {
+        "type": "string",
+        "minLength": 1
+      },
+      "license": {
+        "type": "string",
+        "minLength": 1
+      },
+      "keywords": {
+        "type": "string",
+        "minLength": 1
+      },
+      "curriculum_code": {
+        "type": "string",
+        "minLength": 1
+      },
+      "changelog": {
+        "type": "string",
+        "minLength": 1
+      },
+      "verification_scope": {
+        "type": "string",
+        "minLength": 1
+      },
+      "prerequisites": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "uniqueItems": true
+      },
+      "aliases": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "uniqueItems": true
+      },
+      "sources": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "uniqueItems": true
+      },
+      "sha256": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "pdf_sha256": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "minutes": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "last_verified": {
+        "type": "string",
+        "format": "date"
+      },
+      "verified_by": {
+        "const": "HALLWENG"
+      }
+    },
+    "additionalProperties": true,
+    "if": {
+      "anyOf": [
+        {
+          "properties": {
+            "pillar": {
+              "const": "academics"
+            }
+          }
+        },
+        {
+          "properties": {
+            "pillar": {
+              "const": "skills"
+            },
+            "subject": {
+              "const": "English"
+            },
+            "id": {
+              "pattern": "^skills-english-"
+            }
+          }
+        }
+      ]
+    },
+    "then": {
+      "properties": {
+        "capabilities": {
+          "properties": {
+            "assessments": {
+              "const": true
+            }
+          }
+        }
+      }
+    },
+    "else": {
+      "properties": {
+        "capabilities": {
+          "properties": {
+            "assessments": {
+              "const": false
+            }
+          }
+        }
+      }
+    }
+  }
+}

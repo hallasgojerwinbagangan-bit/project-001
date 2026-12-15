@@ -1,0 +1,11 @@
+# HALLWENG release changes
+
+## 2026.12.16-r3
+
+- Started from the audited Project 001 archive. Retained its 78 topic IDs. Added 66 Academic topics, expanded the original academic notes and activated assessment for the three English lessons.
+- Added 144 companion PDFs, a structured manifest, content digests, an on-demand worker and an optional diagnostic panel.
+- Restored the greeting on refresh per the new product requirement. Fresh topic and pack links still open their targets. Retained legacy topic URL aliases.
+- Added search commands, synonyms, single-edit fuzzy matching, concept summaries, a timed mixed drill, classroom code opening and a local pre-import backup.
+- Replaced exponentially growing item demands with ten finite retrieval rounds. The quiz target sizes stay constant between rounds. The earlier requirement to use full verified attempts for promotion remains.
+- Added a compact book selector for shelves with more than four books. Fixed a font-metric collapse at small widths. Kept the two top-bar utilities and sidebar progress tools.
+- The release contains the static website only. Old planning appendices and unused templates remain in the original archive.

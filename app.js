@@ -1,0 +1,2486 @@
+/* HALLWENG — static study space. No server-side services required. */
+(() => {
+  'use strict';
+
+  const RELEASE = 'hallweng-20261216-r3';
+  if (document.documentElement.dataset.p001AppRelease === RELEASE) return;
+  document.documentElement.dataset.p001AppRelease = RELEASE;
+
+  const $ = id => document.getElementById(id);
+  const list = value => Array.isArray(value) ? value : [];
+  const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+  const own = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
+  const safeId = id => typeof id === 'string' && id.trim() === id && id.length > 0 && id.length <= 200 && !/[\u0000-\u001f\u007f]/.test(id) && !['__proto__', 'constructor', 'prototype'].includes(id) && !own(Object.prototype,id);
+  const text = value => value == null ? '' : value instanceof Date ? value.toISOString().slice(0, 10) : typeof value === 'object' ? (Array.isArray(value) ? value.map(text).join(' · ') : '') : mask(value);
+  const esc = value => text(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const storage = {
+    get(key) { try { return localStorage.getItem(key); } catch (_) { return null; } },
+    set(key, value) { try { localStorage.setItem(key, value); return true; } catch (_) { return false; } }
+  };
+  const SUBJECTS = ['Mathematics', 'Statistics and Probability', 'Physics'];
+  const mobile = window.matchMedia('(max-width: 820px)');
+  let toastTimer;
+  let searchHits = [];
+  let searchIndex = -1;
+  let loading = false;
+  let loaded = false;
+  let incompleteLibrary = true;
+  let quickReview = false;
+  const CONTEXTS = ['Senior High', 'College (Broad)', 'Review for Upcoming College'];
+  const storedContext = storage.get('p001_student_context');
+  const contextAliases = {senior_high: CONTEXTS[0], college_broad: CONTEXTS[1], review_college: CONTEXTS[2]};
+  let context = CONTEXTS.includes(storedContext) ? storedContext : (own(contextAliases, storedContext) ? contextAliases[storedContext] : CONTEXTS[1]);
+  const pillars = Object.freeze(['academics', 'skills', 'business']);
+  const PILLAR_INFO = Object.freeze({
+    academics: { title: 'Academics', focus: 'All students & self-learners', description: 'Foundations in Mathematics, Statistics and Probability, and Physics for students across majors, entrance and board examinees, and independent learners.', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5-9 5-9-5zm4 3v6c3 3 7 3 10 0v-6m4-3v8"/></svg>', planned: [] },
+    skills: { title: 'Skills', focus: 'Freelancers', description: 'A workspace for building practical, independent professional skills.', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18m-11 0v3h4v-3"/></svg>', planned: ['Service & Pricing Foundations', 'Client Communication', 'Portfolio & Proof', 'Getting Paid & Admin', 'Practical Skill Tracks'] },
+    business: { title: 'Business', focus: 'Gold Standard — Aspiring Entrepreneurs', description: 'A workspace for building disciplined, evidence-based businesses.', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 16v-4h4v4m2 0V8h4v8m2 0V4h4v12"/></svg>', planned: ['Validate the Opportunity', 'Offer, Pricing & Positioning', 'Operations & Systems', 'Finance & Cashflow', 'Growth & Distribution'] }
+  });
+  const validPillar = value => pillars.includes(value);
+  let activePillar = validPillar(storage.get('p001_active_pillar')) ? storage.get('p001_active_pillar') : 'academics';
+  // Main view is independent of the last persisted pillar. Review and bookmarks
+  // are panel views: preserve the underlying reader/workspace when they open.
+  let baseView = 'landing';
+  let currentView = 'landing';
+  const workspacePillar = () => validPillar(baseView) ? baseView : null;
+  const hasAcademicContext = () => baseView === 'academics' || (baseView === 'topic' && activePillar === 'academics');
+  function syncView() {
+    currentView = panelView === 'review' || panelView === 'bookmarks' ? panelView : baseView;
+    const root = document.documentElement;
+    root.dataset.currentView = currentView;
+    root.dataset.workspaceView = baseView;
+    const showStudyLevel = hasAcademicContext() && (currentView==='academics'||currentView==='topic');
+    root.dataset.academicContext = String(showStudyLevel);
+    root.dataset.activePillar = activePillar;
+    document.querySelector('.context-control').classList.toggle('hidden', !showStudyLevel);
+    // No workspace badge on the neutral landing. The pillar heading already
+    // identifies Skills and Business; do not create an empty mobile header row.
+    const indicator = $('pillar-indicator');
+    indicator.textContent = '';
+    indicator.classList.add('hidden');
+  }
+  const pillarOf = topic => validPillar(topic?.meta?.pillar) ? topic.meta.pillar : 'academics';
+  const eligible=m=>m.pillar==='academics'||(m.pillar==='skills'&&m.subject==='English'&&m.id.startsWith('skills-english-'));
+  const measured=t=>!!t&&eligible(t.meta)&&t.meta.capabilities?.assessments===true;
+  const declaredReadingOnly = new Set();
+  function pdfUrl(topic){try{const root=new URL('./',document.baseURI);const url=new URL(topic.pdf||`pdfs/${encodeURIComponent(topic.meta.id)}.pdf`,root);return url.origin===root.origin&&url.pathname.startsWith(root.pathname)&&/\.pdf$/i.test(url.pathname)&&!url.username&&!url.password?url.href:null;}catch(_){return null;}}
+  function activatePillar(id) {
+    if (!validPillar(id)) return;
+    if (activePillar !== id) { activeBook = null; openBook = null; bookFilter = ''; panelView = 'menu'; }
+    activePillar = id;
+    storage.set('p001_active_pillar', id);
+    document.documentElement.dataset.activePillar = id;
+  }
+  let panelView = 'menu';
+  let activeBook = null;
+  let openBook = null;
+  let bookFilter = '';
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const lowPower = (navigator.deviceMemory > 0 && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency <= 2);
+  let swipe = null;
+  let ignoreClickUntil = 0;
+  let shelfScrollTimer;
+
+
+  // HALLWENG extension: local-only, bounded, independently validated state.
+  const CAUSES = ['Method','Data/Measurement','Concept/Material','Execution/Machine','Assumption/Man','Context/Environment'];
+  const CHECKPOINTS = ['Select the method and required result','Check given data, signs and units','Recall the concept or formula','Check arithmetic and execution','Check assumptions and domain','Check context and plausibility'];
+  const readerModes = ['full','quick','flip','cram','book'];
+  let readerMode = 'full', flipIndex = 0, flipRevealed = false, activePack = null;
+  const reviewPage={due:0,weak:0};
+  function reviewPageHTML(items,key,row){const n=Math.max(1,Math.ceil(items.length/20));reviewPage[key]=Math.max(0,Math.min(n-1,reviewPage[key]));const i=reviewPage[key];return items.slice(i*20,i*20+20).map(row).join('')+(n>1?`<div class="review-pagination"><button type="button" data-review-page="${key}" data-review-delta="-1" ${i===0?'disabled':''}>←</button><span>Page ${i+1} / ${n}</span><button type="button" data-review-page="${key}" data-review-delta="1" ${i===n-1?'disabled':''}>→</button></div>`:'');}
+
+  let lowData = storage.get('p001_low_data') === 'true';
+  const PLAN = {
+    skills: [
+      ['Service & Pricing Foundations','Choose a service you can deliver reliably.',['Define one deliverable and its acceptance criteria','Estimate work hours, direct costs and revision risk','Compare the quote with alternatives; set a minimum viable rate','Test the offer on a small project and review actual hours']],
+      ['Client Communication','Turn ambiguous requests into agreed work.',['Summarize the client’s desired outcome','Confirm scope, deadline and feedback owner','Agree on revision boundaries and acceptance criteria','Send a concise status update and record decisions']],
+      ['Portfolio & Proof','Demonstrate capability with permission and evidence.',['Choose a representative project','Remove confidential or identifying information','Explain problem, method and verified outcome','Check that every claim is supported by evidence']],
+      ['Getting Paid & Admin','Create a repeatable delivery and payment workflow.',['Write down price, payment terms and deliverables','Set a milestone and acceptance checklist','Track invoices, expenses and due dates','Review collections and applicable local obligations']],
+      ['Practical Skill Tracks','Develop capability through small deliberate projects.',['Choose a skill with a real use case','Define one testable performance goal','Complete a small practice project','Compare results against the goal and revise the method']]
+    ],
+    business: [
+      ['Validate the Opportunity','Test the problem before committing capital.',['State the customer segment and observed problem','Gather evidence from potential customers','Test the smallest offer that can measure demand','Use evidence to continue, revise or stop']],
+      ['Offer, Pricing & Positioning','Make the offer economically and practically viable.',['Specify the customer outcome and alternatives','Calculate variable cost and contribution per sale','Test willingness to pay with a limited pilot','Review margin, demand and customer feedback together']],
+      ['Operations & Systems','Improve flow and quality without local optimization.',['Map the process from request to delivery','Identify the bottleneck, defects and rework','Test a small standard-work improvement','Compare lead time, quality and throughput after the change']],
+      ['Finance & Cashflow','Keep liquidity separate from reported profit.',['List expected cash inflows, timing and uncertainty','Separate fixed and variable expenses','Estimate a cash reserve and a downside scenario','Review actual cash movement before expanding']],
+      ['Growth & Distribution','Scale only after a repeatable value proposition.',['Identify a promising distribution channel','Define cost, conversion and retention measures','Run a small measurable distribution experiment','Compare incremental contribution and capacity before scaling']]
+    ]
+  };
+  const PACKS = {
+    'bsie-foundations':{title:'BSIE foundation study group',ids:['calculus-1','physics-engineers','chemistry-engineers','programming','engineering-drawing']},
+    'exam-prep':{title:'Entrance test mixed review',ids:['cat-math','cat-science','cat-reading','cat-abstract']},
+    'english-practice':{title:'English practice group',ids:["skills-english-grammar-for-clear-meaning", "skills-english-vocabulary-in-context", "skills-english-reading-and-writing-for-comprehension"]}, 
+    'senior-high-math': {title:'Senior High Math Pack',ids:['math-functions','math-quadratics','math-systems-linear','math-trigonometry']},
+    'entrance-core': {title:'Entrance Review Core 12',ids:['math-functions','math-quadratics','math-systems-linear','math-trigonometry','math-limits-derivatives','stats-descriptive','stats-probability-counting','stats-normal-zscores','physics-units-vectors-kinematics','physics-newtons-laws-fbd','physics-work-energy-power','physics-momentum-collisions']}
+  };
+  // No telemetry, cookies or external script by default. Optional integration is intentionally inactive.
+  const analyticsConfig = Object.freeze({enabled:false, send:null});
+  function emitAggregate(event) { if(analyticsConfig.enabled && typeof analyticsConfig.send==='function' && ['view','assessment_complete'].includes(event)) {try{analyticsConfig.send({event});}catch(_){}} }
+  const verifierMasks=new Set(['Jerwin B. Hallasgo']);
+  const mask=value=>{let s=String(value);for(const name of verifierMasks)s=s.replace(new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),'HALLWENG');return s;};
+  function finishLoader(){const loader=$('loading-hw');if(!loader)return;if(reducedMotion.matches||lowData){loader.classList.add('hidden');return;}loader.classList.add('hw-ready');setTimeout(()=>{if(!loading)loader.classList.add('hidden');},180);}
+  function cleanCount(value,max=1000000){return Number.isSafeInteger(value)&&value>=0?Math.min(max,value):0;}
+  function cleanDate(value){return typeof value==='number'&&Number.isFinite(value)&&value>=0&&value<=8640000000000000?value:0;}
+  function normalizeExtensions(v){
+    const levels={},causes={},playbooks={},activity={};
+    for(const [tid,rows] of Object.entries(record(v.levels)?v.levels:{}).slice(0,1000)){
+      if(!safeId(tid)||!record(rows))continue;
+      const clean={};
+      for(const [key,row] of Object.entries(rows)){
+        if(!/^(quiz|practice|spot)_(easy|medium|hard)$/.test(key)||!record(row))continue;
+        const completed=[];
+        // Only contiguous valid perfect completions count. Imported progress is local, not a credential.
+        for(let n=1;n<=10;n++){if(!list(row.completed).includes(n)||row.best?.[n]!==100)break;completed.push(n);}
+        const best={};for(const [n,pct] of Object.entries(record(row.best)?row.best:{}))if(/^(?:[1-9]|10)$/.test(n)&&typeof pct==='number'&&Number.isFinite(pct)&&pct>=0&&pct<=100)best[n]=Math.round(pct);
+        clean[key]={completed,unlocked:Math.min(10,completed.length+1),best};
+      }
+      if(Object.keys(clean).length)levels[tid]=clean;
+    }
+    for(const [tid,rows] of Object.entries(record(v.rootCauses)?v.rootCauses:{}).slice(0,1000)){
+      if(!safeId(tid)||!record(rows))continue;
+      const clean={}; for(const [mode,counts] of Object.entries(rows)){if(!['quiz','practice','spot','flip','cram','playbook'].includes(mode)||!record(counts))continue;clean[mode]={};for(const c of CAUSES)if(cleanCount(counts[c]))clean[mode][c]=cleanCount(counts[c]);}
+      if(Object.keys(clean).length)causes[tid]=clean;
+    }
+    const raw=record(v.activity)?v.activity:{};
+    for(const k of ['flipReveals','flipChecks','cramSessions'])activity[k]=cleanCount(raw[k]);
+    return {levels,rootCauses:causes,playbooks,activity};
+  }
+  function levelRecord(tid,mode,difficulty,create=false){
+    const key=`${mode}_${difficulty}`,rows=state.progress.levels;
+    if(create){const group=rows[tid]||(rows[tid]={});return group[key]||(group[key]={completed:[],unlocked:1,best:{}});}
+    return rows[tid]?.[key]||{completed:[],unlocked:1,best:{}};
+  }
+  function levelPlan(topic,mode,difficulty,level){
+    // Ten retrieval rounds. Rotate the verified pool without duplicate items in a round.
+    const multiplier=1;
+    const pool=assessmentBank(topic).filter(i=>i.mode===mode&&i.difficulty===difficulty&&
+      (mode!=='quiz'||['Authored','Applied review','Calculated variant'].includes(i.source)));
+    const take=(items,base)=>{
+      if(!items.length||!base)return [];
+      const offset=((level-1)*7)%items.length;
+      return items.slice(offset).concat(items.slice(0,offset)).slice(0,base);
+    };
+    if(mode==='quiz'){
+      const mc=difficulty==='easy'?10:difficulty==='medium'?20:0, id=difficulty==='medium'?5:difficulty==='hard'?30:0;
+      return {target:(mc+id)*multiplier,items:[...take(pool.filter(i=>i.type==='mc'),mc),...take(pool.filter(i=>i.type==='id'),id)]};
+    }
+    const base=Math.max(1,Math.min(5,pool.filter(i=>i.source!=='Calculated variant').length));
+    return {target:base*multiplier,items:take(pool,base)};
+  }
+  function causeCounts(tid=null){
+    const total=Object.fromEntries(CAUSES.map(c=>[c,0]));
+    for(const [id,rows] of Object.entries(state.progress.rootCauses)){if((tid&&tid!==id)||!measured(topicById(id)))continue;for(const counts of Object.values(rows))for(const c of CAUSES)total[c]+=counts[c]||0;}
+    return Object.entries(total).filter(([,n])=>n>0).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+  }
+  function addCause(tid,mode,cause){
+    if(!safeId(tid)||!CAUSES.includes(cause))return;
+    const rows=state.progress.rootCauses[tid]||(state.progress.rootCauses[tid]={}), counts=rows[mode]||(rows[mode]={});
+    counts[cause]=Math.min(1000000,(counts[cause]||0)+1);saveProgress();
+  }
+  function paretoHtml(tid=null){
+    const counts=causeCounts(tid),total=counts.reduce((s,[,n])=>s+n,0);let cumulative=0;
+    return `<section class="queue-section pareto"><h3>Top failure modes</h3><p class="when">Self-reported Ishikawa 6M causes, not automatically inferred diagnoses.</p>${counts.length?counts.map(([cause,n])=>{cumulative+=n;return `<div class="pareto-row"><span>${esc(cause)} · ${n}</span><small>${Math.round(cumulative/total*100)}% cumulative</small><progress max="${total}" value="${n}" aria-label="${esc(cause)} count"></progress></div>`;}).join(''):'<p class="when">No root causes recorded yet. Diagnose a mistake to build your profile.</p>'}<h4>Critical checkpoint checklist</h4><ul>${(counts.length?counts.slice(0,3).map(([c])=>CHECKPOINTS[CAUSES.indexOf(c)]):CHECKPOINTS.slice(0,3)).map(c=>`<li>${esc(c)}</li>`).join('')}</ul></section>`;
+  }
+  function diagnosisUI(feedback,topic,item,wasWrong,onSaved){
+    const row=state.progress.mastery.items[topic.meta.id]?.[item.id];
+    if(!wasWrong&&!row?.needsDiagnosis)return;
+    const form=document.createElement('form');form.className='diagnosis-form';
+    form.innerHTML=`<h4>Check &amp; Act — diagnose the cause</h4><p class="when">Identify the step or claim that led to your response. Use the explanation above to correct it. Your explanation stays in this form and is not saved.</p><label>Root cause (6M)<select name="cause" required><option value="">Choose a cause</option>${CAUSES.map((c,i)=>`<option value="${esc(c)}">${esc(c)} — ${esc(CHECKPOINTS[i])}</option>`).join('')}</select></label><label>What went wrong, and how will you correct it?<textarea required maxlength="500" rows="2" placeholder="Explain the violated rule and correction. Do not include personal information."></textarea></label><label class="check-label"><input type="checkbox" required> I have checked the corrected answer and will retry independently.</label><button type="submit">Save diagnosis</button><p role="status" class="when"></p>`;
+    form.onsubmit=e=>{e.preventDefault();const cause=form.elements.cause.value;if(!CAUSES.includes(cause))return;const r=state.progress.mastery.items[topic.meta.id]?.[item.id];if(!r)return;if(wasWrong)addCause(topic.meta.id,item.mode,cause);r.needsDiagnosis=false;r.cleared=r.streak>=2;saveProgress();onSaved?.();form.querySelectorAll('select,textarea,input,button').forEach(x=>x.disabled=true);form.querySelector('[role=status]').textContent='Diagnosis recorded. Independent correct responses are still required for retention.';};feedback.append(form);
+  }
+  // Finite, checked procedural family. Only enabled when the source actually contains the recognized momentum expression.
+  // Integer inputs and rational times keep answer keys exact; no arbitrary parsing/eval of formulas.
+  function addCalculatedVariants(topic,add){
+    const expressions=list(topic.meta.formulas).map(f=>answerKey(f.expr).replace(/\s/g,''));
+    const momentum=expressions.includes('p=m*v');
+    const impulse=expressions.some(x=>x.includes('δp=m*v_f-m*v_i'));
+    if(!momentum||!impulse)return;
+    for(let n=0;n<64;n++){
+      const m=1+n%8,vi=3+Math.floor(n/8),vf=-(1+(n*3)%5),dt=.2;
+      const pi=m*vi,pf=m*vf,dp=pf-pi,force=dp*5;
+      const scenario=`A ${m} kg cart moves east at ${vi} m/s, then rebounds west at ${-vf} m/s in 0.2 s. Take east as positive.`;
+      const why=`Initial momentum = ${pi} kg*m/s; final momentum = ${pf} kg*m/s. Change = ${dp} kg*m/s. Average force = ${dp}/0.2 = ${force} N.`;
+      const make=(mode,difficulty,suffix,fields)=>add({id:stableItemId(mode,difficulty,`impulse-v1-${n}-${suffix}`),mode,difficulty,source:'Calculated variant',...fields});
+      const choices=(correct,others)=>{const a=[...new Set(others.filter(x=>x!==correct))].slice(0,3);a.splice(n%(a.length+1),0,correct);return a.map(String);};
+      make('quiz','easy','p',{type:'mc',question:`A ${m} kg cart travels east at ${vi} m/s. What is its signed momentum in kg*m/s, east positive?`,answer:String(pi),choices:choices(pi,[-pi,m+vi,pi+vi,pi+m]),explanation:`p = m*v = ${m}*${vi} = ${pi} kg*m/s.`});
+      make('quiz','medium','dp',{type:'mc',question:scenario+' What is its signed change in momentum in kg*m/s?',answer:String(dp),choices:choices(dp,[-dp,pi+pf,pf,pi]),explanation:why});
+      make('quiz','medium','pf',{type:'id',question:scenario+' State the signed final momentum in kg*m/s (number only).',answer:String(pf),aliases:[`${pf} kg*m/s`],explanation:why});
+      make('quiz','hard','force',{type:'id',question:scenario+' Compute the signed average force in newtons (number only).',answer:String(force),aliases:[`${force} N`],explanation:why});
+      for(const difficulty of LEVELS){
+        make('practice',difficulty,'force',{type:'practice',question:scenario,given:`m=${m} kg; v_i=+${vi} m/s; v_f=${vf} m/s; Δt=0.2 s`,required:'Signed average force (N)',answer:`${force} N`,aliases:[String(force)],steps:[`Initial momentum = ${pi} kg*m/s.`,`Final momentum = ${pf} kg*m/s.`,`Δp = ${pf} - ${pi} = ${dp} kg*m/s.`,`F_avg = ${dp}/0.2 = ${force} N.`],note:'Assign opposite signs to the initial and rebound velocities.',task:'Solve independently before checking the worked method.'});
+        const lines=difficulty==='easy'?[`p_i = ${pi} kg*m/s`,`p_f = ${-pf} kg*m/s`,`Use Δp = p_f - p_i.`]:difficulty==='medium'?[`p_i = ${pi} kg*m/s; p_f = ${pf} kg*m/s`,`Δp = p_i - p_f = ${-dp} kg*m/s`,`F_avg = Δp/Δt.`]:[`Δp = ${dp} kg*m/s`,`F_avg = Δp*Δt = ${dp*.2} N`,`A negative force points west.`];
+        const reason=difficulty==='easy'?'Rebound velocity is west, so its momentum must be negative.':difficulty==='medium'?'Change in momentum is final minus initial, not initial minus final.':'Impulse equals average force multiplied by time; solve by dividing by time.';
+        const correction=difficulty==='easy'?`p_f = ${pf} kg*m/s`:difficulty==='medium'?`Δp = p_f - p_i = ${dp} kg*m/s`:`F_avg = Δp/Δt = ${force} N`;
+        const reasonDistractors=difficulty==='easy'?['The mass changes sign when the cart rebounds.','The contact time determines the sign of momentum.']:difficulty==='medium'?['Change in momentum is the sum of initial and final momentum.','Only the magnitude of the final momentum is required.']:['Average force equals change in velocity divided by mass.','The sign of the change in momentum should always be positive.'];
+        const correctionDistractors=difficulty==='easy'?[`p_f = ${pi} kg*m/s`,`p_f = ${vf} kg*m/s`]:difficulty==='medium'?[`Δp = p_f + p_i = ${pf+pi} kg*m/s`,`Δp = ${pf} kg*m/s`]:[`F_avg = ${-force} N`,`F_avg = ${dp} N`];
+        make('spot',difficulty,'force',{type:'spot',question:scenario,lines,flaw:1,reason,correction,reasonDistractors,correctionDistractors,explanation:why});
+      }
+    }
+  }
+  function bookModePanel(topic){
+    const panel=$('alternate-reader');if(!panel)return;
+    let url;
+    try{const path=pdfUrl(topic);if(!path)throw Error('Invalid PDF');url=new URL(path);}catch(_){panel.innerHTML='<h2>Booklet not uploaded yet</h2>';return;}
+    panel.innerHTML='<section class="book-surface"><p class="eyebrow">BOOK / BLACK INK</p><h2>Companion PDF</h2><p id="book-status" role="status">Checking for the topic’s PDF…</p><a id="booklet-link" class="primary-btn hidden" target="_blank" rel="noopener noreferrer">Open / Download PDF ↗</a><p class="when">The file opens in your browser’s PDF viewer or downloads on supported phones. No embedded PDF engine.</p></section>';
+    refreshBooklet(url.href);
+  }
+  function flashItems(topic){if(measured(topic))return assessmentBank(topic).filter(i=>i.mode==='flip');return list(topic.meta.key_terms).map((k,i)=>({id:`reading-term-${i}`,term:text(k.term),answer:text(k.definition)})).filter(k=>k.term&&k.answer);}
+  function renderFlip(topic){
+    const panel=$('alternate-reader'),items=flashItems(topic);if(!panel)return;
+    if(!items.length){panel.innerHTML='<h2>Flip Cards</h2><p>No key terms are listed in this lesson yet.</p>';return;}
+    flipIndex=(flipIndex+items.length)%items.length;const item=items[flipIndex];flipRevealed=false;
+    panel.innerHTML=`<section class="flip-workspace"><p class="eyebrow">TERM RECALL · ${flipIndex+1} / ${items.length}</p><button type="button" id="flip-card" class="flip-card" aria-pressed="false"><span class="flip-front"><strong>${esc(item.term)}</strong><small>Tap or press Space to reveal</small></span><span class="flip-back" hidden>${esc(item.answer)}</span></button><div class="flip-controls"><button type="button" id="flip-prev">← Previous</button><span>${flipIndex+1} / ${items.length}</span><button type="button" id="flip-next">Next →</button></div>${measured(topic)?'<div id="flip-check" class="self-check hidden"><button type="button" data-flip-check="yes">Remembered</button><button type="button" data-flip-check="no">Need review</button></div><p class="when" id="flip-result" aria-live="polite">Self-checks are not graded quiz scores.</p>':'<p class="when">Recall at your own pace. No results are recorded.</p>'}</section>`;
+    const card=$('flip-card');card.onclick=()=>{const show=card.getAttribute('aria-pressed')!=='true';card.setAttribute('aria-pressed',String(show));card.querySelector('.flip-front').hidden=show;card.querySelector('.flip-back').hidden=!show;if(show&&!flipRevealed&&measured(topic)){flipRevealed=true;state.progress.activity.flipReveals++;saveProgress();$('flip-check').classList.remove('hidden');}};
+    const move=delta=>{flipIndex+=delta;renderFlip(topic);$('flip-card')?.focus();};$('flip-prev').onclick=()=>move(-1);$('flip-next').onclick=()=>move(1);
+    card.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(e.key==='ArrowLeft'?-1:1);}};
+    for(const b of panel.querySelectorAll('[data-flip-check]'))b.onclick=()=>{const ok=b.dataset.flipCheck==='yes';recordAssessment(topic,item,ok);state.progress.activity.flipChecks++;saveProgress();panel.querySelectorAll('[data-flip-check]').forEach(x=>x.disabled=true);$('flip-result').textContent=ok?'Recall recorded.':'Added to your Review Plan.';diagnosisUI($('flip-result').parentElement,topic,item,!ok);};
+  }
+  function renderCramReader(topic){
+    const panel=$('alternate-reader'),m=topic.meta;
+    if(!measured(topic)){panel.innerHTML=`<section class="cram-reader"><p class="eyebrow">QUICK REFERENCE · NOT GRADED</p><h2>Cram Mode</h2><p>${esc(m.summary)}</p><h3>Core frameworks</h3>${list(m.formulas).map(f=>`<div class="formula-card"><strong>${esc(f.name)}</strong><div class="formula-expr">${esc(f.expr)}</div><p>${esc(f.when)}</p></div>`).join('')}<h3>Key ideas</h3><ul>${list(m.key_terms).map(t=>`<li><strong>${esc(t.term)}</strong> — ${esc(t.definition)}</li>`).join('')}</ul><h3>Before applying</h3><ul>${list(m.objectives).map(o=>`<li>${esc(o)}</li>`).join('')}</ul><p class="when">Use as a reference. No results or mastery scores are recorded.</p></section>`;return;}
+    const items=assessmentBank(topic).filter(i=>i.mode==='cram').slice(0,5);
+    panel.innerHTML=`<section class="cram-reader"><p class="eyebrow">HIGH-YIELD SURVIVAL SHEET</p><h2>Cram Mode</h2><p>${esc(m.summary)}</p><h3>Formula strip</h3>${list(m.formulas).length?list(m.formulas).map(f=>`<div class="formula-card"><strong>${esc(f.name)}</strong><div class="formula-expr">${esc(f.expr)}</div></div>`).join(''):'<p class="when">No formulas listed.</p>'}<h3>Top terms</h3><ul>${list(m.key_terms).slice(0,6).map(t=>`<li><strong>${esc(t.term)}</strong> — ${esc(t.definition)}</li>`).join('')}</ul><h3>Critical traps</h3>${list(m.worked_problems).filter(p=>text(p.common_mistakes)).map(p=>`<p class="mistake-note">${esc(p.common_mistakes)}</p>`).join('')||'<p class="when">No authored mistake notes.</p>'}${paretoHtml(m.id)}<h3>Rapid self-check</h3><p class="when">${items.length} available prompts. No time pressure.</p>${items.map((item,i)=>`<details class="cram-prompt"><summary>${i+1}. ${esc(item.question)}</summary><p>${esc(item.answer)} — ${esc(item.explanation)}</p></details>`).join('')}<button class="primary-btn" type="button" id="cram-reader-start" ${items.length?'':'disabled'}>Start ${items.length} self-check questions</button></section>`;
+    $('cram-reader-start').onclick=()=>{state.progress.activity.cramSessions++;saveProgress();openAssessment(topic,'cram',items);};
+  }
+  function readingLibrary(pillar,sidebar=false){
+    const groups=new Map();for(const topic of state.topics.filter(t=>pillarOf(t)===pillar)){const name=topic.meta.subject;if(!groups.has(name))groups.set(name,[]);groups.get(name).push(topic);}
+    if(!groups.size)return '<p class="when">No published lessons loaded yet. Try reloading the library.</p>';
+    return [...groups.entries()].sort(([a],[b])=>a.localeCompare(b,'en')).map(([subject,topics])=>[subject,topics.slice().sort((a,b)=>(a.order||0)-(b.order||0)||a.meta.title.localeCompare(b.meta.title))]).map(([subject,topics])=>`<details class="reading-group" ${sidebar&&topics.some(t=>t.meta.id===state.currentId)?'open':''}><summary>${esc(subject)} <span>${topics.length} lessons</span></summary><div>${topics.map(t=>`<button type="button" class="queue-topic${t.meta.id===state.currentId?' active':''}" data-topic="${esc(t.meta.id)}"><span>${esc(t.meta.title)}</span>→</button>`).join('')}</div></details>`).join('');
+  }
+  function playbookReview(){return '';}
+
+  function canonicalUrl(){const url=new URL('./',location.href);url.search='';url.hash='';return url.href;}
+  function topicUrl(id){return `${canonicalUrl()}#topic=${encodeURIComponent(id)}`;}
+  function openPack(id,{updateHash=true}={}){if(!own(PACKS,id))return false;openPillar('academics',{updateHash:false,focus:false});activePack=id;const pack=PACKS[id];if(updateHash){const u=new URL(location.href);u.hash=`pack=${id}`;history.pushState(null,'',u);}const available=pack.ids.map(topicById).filter(Boolean);$('reader').innerHTML=`<div class="welcome-hub"><button type="button" data-home class="pillar-back">← Back to Hello there :)</button><p class="eyebrow">CLASSROOM STUDY PACK</p><h1>${esc(pack.title)}</h1><p>${available.length} of ${pack.ids.length} curated topics loaded. This pack is a selection of foundation lessons, not an official syllabus endorsement.</p>${available.map(t=>`<button type="button" class="queue-topic" data-topic="${esc(t.meta.id)}"><span>${esc(t.meta.title)}</span>→</button>`).join('')}<button type="button" data-copy-pack="${id}">Copy pack link</button></div>`;document.title=`${pack.title} — HALLWENG`;return true;}
+  function impactData(){const records=state.progress;const academicOnly=obj=>Object.fromEntries(Object.entries(obj).filter(([id])=>measured(topicById(id))));return {schemaVersion:4,concepts:concepts(),topicsVisited:records.visited.filter(id=>measured(topicById(id))).length,bestQuiz:academicOnly(records.bestQuiz),levels:academicOnly(records.levels),mastery:{best:academicOnly(records.mastery.best),cleared:Object.fromEntries(Object.entries(academicOnly(records.mastery.items)).map(([id,items])=>[id,{attempted:Object.keys(items).length,cleared:Object.values(items).filter(r=>r.cleared).length}]))},rootCauses:academicOnly(records.rootCauses),activity:records.activity,bookmarkCounts:Object.fromEntries(BOOKMARK_TYPES.map(k=>[k,bookmarks[k].length]))};}
+  function renderTrust(){
+    restoreConnectionLine();state.currentId=null;activePack=null;readerMode='full';$('reader').classList.remove('quick-review');$('reader').dataset.readerMode='full';++bookletRequest;bookletAbort?.abort();$('study-layout').dataset.page='home';document.title='Trust & adoption — HALLWENG';
+    $('reader').innerHTML=`<div class="trust-page"><button type="button" data-home class="pillar-back">← Back to Hello there :)</button><p class="eyebrow">HALLWENG / TRUST & GOVERNANCE</p><h1>Trust Charter</h1><div class="summary"><strong>Free forever · No login · No ads · No personal data collection by the app · Openly licensed educational content where indicated.</strong><p>Progress stays in this browser unless you export or share it. GitHub Pages and external library hosts may process ordinary network requests. No analytics integration is enabled. UI branding does not change original authorship or license obligations.</p></div><h2>Accessibility & control</h2><label class="check-label"><input type="checkbox" id="low-data" ${lowData?'checked':''}> Low-data / reduced visual effects mode</label><p class="when">Text-first lessons; PDFs are checked only when Book mode is selected. This is not an offline PWA.</p><button type="button" data-clear-local>Clear my HALLWENG data</button><h2>Local impact & portfolio</h2><p>Export Academic and English mastery, root-cause counts and activity without account data. English includes practice. Other Skills and Business lessons are reading-only.</p><button type="button" data-info="portfolio">Open Impact Ledger →</button><h2>School adoption & study packs</h2><p>Use curated topic links, printable reviewers and available companion PDFs. Confirm alignment with your own syllabus. Content retains the license declared in each topic; preserve attribution when redistributing. Report corrections with topic ID and section. Review changes through GitHub pull requests, update verification metadata, and validate schema and answer keys before publishing.</p>${Object.entries(PACKS).map(([id,p])=>`<button class="queue-topic" type="button" data-pack="${id}"><span>${esc(p.title)}</span>→</button>`).join('')}<h2>V2 gate</h2><p>Offline PWA/APK, community contributions and expanded tracks are deferred. Evaluate actual learning outcomes, content accuracy and device performance before expanding.</p><p class="when">Public Markdown and repository URLs can identify their author. The UI mask does not anonymize Git history or original content files.</p></div>`;
+  }
+  function renderPortfolio(){
+    restoreConnectionLine();state.currentId=null;activePack=null;readerMode='full';$('reader').classList.remove('quick-review');$('reader').dataset.readerMode='full';++bookletRequest;bookletAbort?.abort();$('study-layout').dataset.page='home';document.title='Impact Ledger — HALLWENG';const d=impactData();
+    const reached=Object.entries(d.levels).flatMap(([tid,rows])=>Object.entries(rows).map(([key,r])=>({tid,key,level:r.unlocked,done:r.completed.length})));const selected=new Set([...state.progress.visited,...bookmarks.topics]);
+    $('reader').innerHTML=`<div class="trust-page"><button type="button" data-info="trust" class="pillar-back">← Back to Trust Charter</button><p class="eyebrow">LOCAL / IDENTITY-FREE</p><h1>Impact Ledger</h1><p class="when">Self-reported activity is not a credential or a measurement of institutional impact.</p><div class="queue-stats"><div><strong>${d.topicsVisited}</strong><small>Visited</small></div><div><strong>${d.activity.cramSessions}</strong><small>Cram sessions</small></div><div><strong>${bookmarkCount()}</strong><small>Bookmarks</small></div></div><h2>Levels reached</h2>${reached.length?reached.map(r=>`<p>${esc(topicById(r.tid)?.meta.title||r.tid)} · ${esc(r.key)} · Level ${r.level} (${r.done} complete)</p>`).join(''):'<p class="when">No completed levels yet.</p>'}${paretoHtml()}<button type="button" data-impact-copy>Copy Impact Ledger JSON</button><button type="button" data-impact-download>Download JSON</button><h2>Study Pack Code</h2><p class="when">Select topics to share. The pack includes topic links, saved-item references and optional local progress counts; no personal fields or free-text notes.</p><div class="pack-choices">${state.topics.map(t=>`<label class="check-label"><input type="checkbox" data-pack-topic="${esc(t.meta.id)}" ${selected.has(t.meta.id)?'checked':''}> ${esc(t.meta.title)}</label>`).join('')||'<p>No loaded topics.</p>'}</div><label class="check-label"><input id="pack-progress" type="checkbox"> Include selected topics’ best quiz scores</label><button type="button" data-study-pack-copy>Copy Study Pack Code</button></div>`;
+  }
+  function openInfo(view,{updateHash=true}={}){
+    cancelNavigation();if(!['trust','portfolio'].includes(view))return;restoreConnectionLine();if(mobile.matches)closeDrawer(false);baseView=view;panelView='menu';openBook=null;bookFilter='';if(updateHash){const u=new URL(location.href);u.hash=`view=${view}`;history.pushState(null,'',u);}if(view==='trust')renderTrust();else renderPortfolio();renderSidebar();renderResume();resetScroll();$('reader').focus({preventScroll:true});}
+  function clearLocal(){if(!window.confirm('Clear HALLWENG progress, bookmarks, study levels and preferences on this browser? This cannot be undone. Export first if you want a backup.'))return;clearTimeout(pendingWrite);pendingWrite=0;for(const k of [backupKey,'p001_progress','p001_bookmarks','p001_theme','p001_student_context','p001_active_pillar','p001_visited','p001_low_data'])try{localStorage.removeItem(k);}catch(_){}state.progress=normalizeProgress({});bookmarks=normalizeBookmarks({});context=CONTEXTS[1];activePillar='academics';lowData=false;document.documentElement.dataset.lowData='false';$('student-context').value=context;setTheme('white',false);goHome();notify('Local HALLWENG data cleared.');}
+  function copyStudyPack(){const ids=[...$('reader').querySelectorAll('[data-pack-topic]:checked')].map(x=>x.dataset.packTopic).filter(id=>topicById(id));if(!ids.length){notify('Select at least one topic.');return;}const include=$('pack-progress')?.checked;const p={version:1,brand:'HALLWENG',site:canonicalUrl(),topics:ids.map(id=>({id,url:topicUrl(id)})),bookmarks:{topics:bookmarks.topics.filter(id=>ids.includes(id)),formulas:bookmarks.formulas.filter(x=>ids.includes(x.topicId)&&list(topicById(x.topicId)?.meta.formulas).some(f=>text(f.name)===x.name&&text(f.expr)===x.expr)).map(x=>({topicId:x.topicId,name:x.name})),terms:bookmarks.terms.filter(x=>ids.includes(x.topicId)&&list(topicById(x.topicId)?.meta.key_terms).some(k=>text(k.term)===x.term)),questions:bookmarks.questions.filter(x=>ids.includes(x.topicId)&&assessmentBank(topicById(x.topicId)).some(q=>q.id===x.questionId)).map(x=>({topicId:x.topicId,questionId:x.questionId}))},...(include?{bestQuiz:Object.fromEntries(ids.filter(id=>measured(topicById(id))&&own(state.progress.bestQuiz,id)).map(id=>[id,state.progress.bestQuiz[id]]))}:{})};copyText(mask(JSON.stringify(p)),'Study Pack Code copied.');}
+
+  // Assessment adapter: no network, no generated numerical answer keys. IDs are
+  // deterministic across reloads; authored IDs are retained for old bookmarks.
+  const ASSESSMENT_LABELS = {quiz:'Quiz',practice:'Practice Problems',spot:'Spot the Mistake',flip:'Flip Cards',cram:'Cram Mode'};
+  const LEVELS = ['easy','medium','hard'];
+  function validMode(mode) { return ['quiz','practice','spot','flip','cram'].includes(mode); }
+  function levelOf(value) { return ['easy','medium','hard'].includes(text(value).toLowerCase()) ? text(value).toLowerCase() : 'medium'; }
+  function normalizeMastery(value) {
+    const result={items:{},best:{}};
+    if(!record(value)) return result;
+    const count=(x,max=1000000)=>Number.isSafeInteger(x)&&x>=0?Math.min(x,max):0;
+    const date=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0&&x<=8640000000000000?x:0;
+    for(const [tid,entries] of Object.entries(record(value.items)?value.items:{}).slice(0,1000)){
+      if(!safeId(tid)||!record(entries))continue;
+      const clean={};
+      for(const [id,r] of Object.entries(entries).slice(0,1000)){
+        if(!safeId(id)||!record(r)||!validMode(r.mode)||!['easy','medium','hard'].includes(r.difficulty))continue;
+        const attempts=count(r.attempts); if(!attempts)continue;
+        const correct=Math.min(attempts,count(r.correct)), streak=Math.min(correct,count(r.streak));
+        clean[id]={concept:typeof r.concept==='string'?r.concept.slice(0,120):'',mode:r.mode,difficulty:r.difficulty,attempts,correct,streak,box:Math.min(3,count(r.box)),last:date(r.last),due:date(r.due),needsDiagnosis:r.needsDiagnosis===true,cleared:streak>=2&&r.needsDiagnosis!==true};
+      }
+      if(Object.keys(clean).length)result.items[tid]=clean;
+    }
+    for(const [tid,entries] of Object.entries(record(value.best)?value.best:{}).slice(0,1000)){
+      if(!safeId(tid)||!record(entries))continue;
+      const clean={};
+      for(const [key,score] of Object.entries(entries)) if(/^(quiz|spot)_(easy|medium|hard)$/.test(key)&&typeof score==='number'&&Number.isFinite(score)&&score>=0&&score<=100)clean[key]=Math.round(score);
+      if(Object.keys(clean).length)result.best[tid]=clean;
+    }
+    return result;
+  }
+  function answerKey(raw, grading = false) {
+    // Preserve signs, decimal points, units, mathematical operators, and order.
+    // Never turn -4.5 into 4.5 or 1.5 into 15 by stripping punctuation.
+    return text(raw).replace(/[²³]/g,c=>c==='²'?'^2':'^3').normalize('NFKC').toLowerCase().trim()
+      .replace(/[−–]/g,'-').replace(/[×·⋅]/g,'*').replace(/÷/g,'/')
+      .replace(/\bdelta\s*/g,'δ').replace(/δ\s*/g,'δ').replace(grading ? /[.?]+$/g : /[.!?]+$/g,'')
+      .replace(/(\d),(?=\d{3}(?:\D|$))/g,'$1')
+      .replace(/\s+/g,' ').replace(/\s*([=+*/^(),;])\s*/g,'$1').trim();
+  }
+  function matchIdentification(value,item){
+    // Keep bank deduplication and existing item IDs independent of grading.
+    const gradingKey = raw => answerKey(raw, true).replace(/\s*-\s*/g,'-');
+    const input=gradingKey(value); if(!input)return false;
+    if(item.id?.startsWith('contrast-'))return input===gradingKey(item.answer);
+    if(item.id?.startsWith('model-')){
+      const number=String(value).trim().replace(/−/g,'-');
+      return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(number)&&Math.abs(Number(number)-Number(item.answer))<1e-8;
+    }
+    const accepted=[...([item.answer].flat()),...list(item.aliases)].flatMap(a=>typeof a==='string'&&/^[a-z][a-z -]+(?: \/ [a-z][a-z -]+)+$/i.test(a)?a.split(/ \/ /):[a]);
+    if(accepted.some(a=>gradingKey(a)===input))return true;
+    const prose=x=>!/(?:^|\s)[a-z]\s*[-–]\s*[a-z](?:\s|$)/i.test(text(x))&&/^[a-z][a-z ,.'’–-]*$/i.test(text(x).trim());
+    const proseKey=x=>answerKey(x).replace(/\b(?:the|a|an)\s+/g,'').replace(/[,'’.!?-]/g,' ').replace(/\s+/g,' ').trim();
+    if(prose(value)&&accepted.some(a=>prose(a)&&proseKey(a)===proseKey(value)))return true;
+    // Numeric equivalence only for a single scalar with the same units/direction.
+    // Bare numbers accepted only where the authored expected answer is unitless.
+    const scalar=/^([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)\s*(.*)$/;
+    const x=input.match(scalar);
+    return !!x && accepted.some(a=>{const y=gradingKey(a).match(scalar);return y&&x[2]===y[2]&&Number.isFinite(+x[1])&&Number.isFinite(+y[1])&&Math.abs(+x[1]-+y[1])<=1e-9*Math.max(1,Math.abs(+y[1]));});
+  }
+  function stableItemId(mode,level,key){
+    let hash=2166136261; for(let i=0;i<key.length;i++){hash^=key.charCodeAt(i);hash=Math.imul(hash,16777619);}
+    return `derived-${mode}-${level}-${(hash>>>0).toString(36)}`;
+  }
+  const banks=new WeakMap();
+  function assessmentBank(topic){
+    if(!measured(topic)||!topic.ready)return [];
+    if(banks.has(topic))return banks.get(topic);
+    try {return deriveAssessmentBank(topic);}
+    catch(error){console.warn('HALLWENG: assessment bank could not be prepared',topic.meta.id,error);banks.set(topic,[]);return [];}
+  }
+  function deriveAssessmentBank(topic){
+    const m=topic.meta,items=[],ids=new Set(),questions=new Set();
+    function add(item){
+      if(!text(item.question).trim()||!safeId(item.id)||ids.has(item.id))return;
+      if(item.type==='mc' && (item.choices.length<2||item.choices.filter(c=>c===item.answer).length!==1))return;
+      if(item.type==='id'&&!text(item.answer).trim())return;
+      const key=JSON.stringify([item.mode,item.difficulty,answerKey(item.question),item.type]);
+      if(questions.has(key))return;questions.add(key);ids.add(item.id);items.push(item);
+    }
+    const terms=list(m.key_terms).filter(x=>text(x.term).trim()&&text(x.definition).trim());
+    const formulas=list(m.formulas).filter(x=>text(x.name).trim()&&text(x.expr).trim());
+    const problems=list(m.worked_problems).filter(x=>text(x.problem).trim()&&text(x.answer).trim());
+    for(const {question:q,id} of quizEntries(topic)){
+      const right=correctChoiceIndex(q),choices=list(q.choices).map((c,i)=>choiceInfo(c,i).label);
+      if(right>=0)add({id,concept:q.concept,mode:'quiz',difficulty:levelOf(q.difficulty),type:'mc',question:text(q.question),choices,answer:choices[right],explanation:text(q.explanation)||`The original answer key identifies ${choices[right]}.`,source:q.variant?'Applied review':'Authored'});
+      else if(['id','identification'].includes(text(q.type).toLowerCase()))add({id,concept:q.concept,mode:'quiz',difficulty:levelOf(q.difficulty),type:'id',question:text(q.question),answer:text(Array.isArray(q.answer)?q.answer[0]:q.answer),aliases:[...list(q.answer).slice(1),...list(q.aliases||q.accepted_answers)].map(text),explanation:text(q.explanation),source:q.variant?'Applied review':'Authored'});
+    }
+    function mc(difficulty,question,answer,pool,explanation){
+      answer=text(answer).trim();const others=[...new Set(pool.map(x=>text(x).trim()))].filter(x=>x&&answerKey(x)!==answerKey(answer));
+      if(!answer||!others.length)return;
+      const id=stableItemId('quiz',difficulty,question+'|'+answer);
+      const choices=others.slice(0,3);choices.splice(parseInt(id.split('-').pop(),36)%(choices.length+1),0,answer);
+      add({id,mode:'quiz',difficulty,type:'mc',question,choices,answer,explanation,source:'Derived from lesson'});
+    }
+    function ident(difficulty,question,answer,explanation,aliases=[]){
+      add({id:stableItemId('quiz',difficulty,question+'|'+answer),mode:'quiz',difficulty,type:'id',question,answer:text(answer),aliases,explanation,source:'Derived from lesson'});
+    }
+    // Future authored practice/diagnostic schemas. Prefer valid authored items.
+    for(const [index,p] of list(m.practice_problems).entries()){
+      if(!text(p.problem||p.question)||!text(p.answer))continue;
+      const difficulty=levelOf(p.difficulty);
+      add({id:safeId(p.id)&&p.id.length<185?'practice-'+p.id:stableItemId('practice',difficulty,text(p.problem||p.question)),mode:'practice',difficulty,type:'practice',question:text(p.problem||p.question),answer:text(p.answer),given:text(p.given),required:text(p.required),steps:list(p.steps).map(text),note:text(p.common_mistakes),task:'Work through the problem before checking the solution.',source:'Authored'});
+    }
+    for(const p of list(m.spot_the_mistake)){
+      const lines=list(p.steps||p.lines).map(text),flaw=p.flaw_index;
+      if(!lines.length||!Number.isInteger(flaw)||flaw<0||flaw>=lines.length||!text(p.reason)||!text(p.correction))continue;
+      const difficulty=levelOf(p.difficulty);
+      add({id:safeId(p.id)&&p.id.length<190?'spot-'+p.id:stableItemId('spot',difficulty,text(p.question||p.problem)),mode:'spot',difficulty,type:'spot',question:text(p.question||p.problem),lines,flaw,reason:text(p.reason),correction:text(p.correction),explanation:text(p.explanation),source:'Authored'});
+    }
+    const names=terms.map(k=>k.term),defs=terms.map(k=>k.definition),fn=formulas.map(f=>f.name),fx=formulas.map(f=>f.expr);
+    for(const k of terms){
+      mc('easy',`Which key term matches this definition? ${text(k.definition)}`,k.term,names,text(k.definition));
+      mc('medium',`Which definition is recorded for “${text(k.term)}”?`,k.definition,defs,`${text(k.term)}: ${text(k.definition)}`);
+      ident('medium',`Name the key term described here: ${text(k.definition)}`,k.term,text(k.definition),list(k.aliases).map(text));
+    }
+    for(const f of formulas){
+      mc('easy',`Which expression is listed for ${text(f.name)}?`,f.expr,fx,text(f.when));
+      mc('medium',`Which named formula corresponds to ${text(f.expr)}?`,f.name,fn,text(f.when));
+      if(text(f.when).trim()){
+        mc('medium',`Which formula is recommended in this situation? ${text(f.when)}`,f.name,fn,`${text(f.name)}: ${text(f.expr)}`);
+        ident('hard',`Write the formula expression for this application: ${text(f.when)}. Use the lesson's notation.`,f.expr,`${text(f.name)}: ${text(f.expr)}`,list(f.aliases).map(text));
+      }
+      ident('medium',`Name the formula represented by ${text(f.expr)}.`,f.name,text(f.when));
+      ident('hard',`Write the complete expression for ${text(f.name)} using the lesson's symbols.`,f.expr,text(f.when),list(f.aliases).map(text));
+    }
+    // Authored hard MC can become identification without inventing an answer key.
+    // Exact-answer phrasing is intentional; equivalent algebra is not symbolically solved.
+    for(const q of items.slice().filter(q=>q.mode==='quiz'&&q.type==='mc'&&q.source==='Authored')){
+      if(q.difficulty==='hard'&&!/^(?:which (?:of|statement|option|choice)|select|choose)/i.test(q.question))ident('hard',`${q.question} Give the answer using the lesson's notation.`,q.answer,q.explanation);
+      if(q.difficulty==='medium'&&!/^(?:which (?:of|statement|option|choice)|select|choose)/i.test(q.question))ident('medium',`${q.question} Give the answer using the lesson's notation.`,q.answer,q.explanation);
+    }
+    for(const [index,p] of problems.entries()){
+      const steps=list(p.steps).map(text).filter(Boolean),problem=text(p.problem),answer=text(p.answer),given=text(p.given),required=text(p.required),note=text(p.common_mistakes);
+      const otherAnswers=problems.filter(x=>x!==p).map(x=>x.answer);
+      mc('medium',`For this worked problem, which final result matches the solution? ${problem}`,answer,otherAnswers,steps.join('\n')||answer);
+      if(steps.length>=3)mc('medium',`For this worked problem: ${problem}\nThe solution starts with: ${steps[0]} Which step follows next in the worked method?`,steps[1],steps.slice(2),steps.slice(0,2).join('\n'));
+      // Only derive quantitative intermediate checks from explicitly labeled, single-scalar final results.
+      for(const step of steps){
+        const eq=step.lastIndexOf('=');const label=step.split(':')[0].trim();
+        if(eq<0||!step.includes(':')||! /^(?:compute|find|solve|calculate|determine)/i.test(label))continue;
+        const result=step.slice(eq+1).trim().replace(/\.$/,'');
+        if(!/^[+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?:\s+[a-zA-Z][^=]*)?$/.test(result))continue;
+        if(/\b(?:and|or|instead|because)\b/i.test(result))continue;
+        const aliases=[];const short=result.match(/^(.+?)\s+\([^()]+\)$/);if(short)aliases.push(short[1]);
+        ident('hard',`${problem}\nIntermediate calculation: ${label}. Give the result with its sign and units as applicable.`,result,step,aliases);
+      }
+      ident('hard',`Solve: ${problem}\nRequired: ${required||'Final result'}. Give the complete final answer, including signs and units where applicable.`,answer,steps.join('\n')||answer,list(p.aliases).map(text));
+      // Each difficulty uses the original problem with a different learning scaffold;
+      // no unsupported parameter substitutions or fake calculated results.
+      for(const difficulty of ['easy','medium','hard']){
+        const task=difficulty==='easy'?'Identify the known values and required result, then follow the method.':difficulty==='medium'?'Solve independently before revealing the steps.':'Solve independently, then explain the method and check the common mistake or assumptions.';
+        add({id:stableItemId('practice',difficulty,problem),mode:'practice',difficulty,type:'practice',question:problem,answer,given,required,steps,note,task,source:'Original worked problem · scaffold'});
+      }
+      // Diagnostic claims: deliberately false statements clearly marked as such.
+      // Every correction is grounded in the authored solution, not a guessed answer.
+      if(steps.length){
+        const first=steps[0],last=steps[steps.length-1];
+        // Find an actual numeric arithmetic result that can be altered safely.
+        const arithmetic=steps.map((s,i)=>({s,i,m:s.match(/=\s*([+-]?\d+(?:\.\d+)?)(?=\s+(?:[a-zA-Z]|\()|\s*$)/)})).find(x=>x.m&&Number.isFinite(Number(x.m[1])));
+        if(arithmetic){
+          const {s,i,m:match}=arithmetic;const wrong=Number(match[1])===0?'1':String(-Number(match[1]));
+          const start=match.index+match[0].lastIndexOf(match[1]);const flawed=s.slice(0,start)+wrong+s.slice(start+match[1].length);
+          const lines=steps.map((step,j)=>j===i?flawed:step);
+          add({id:stableItemId('spot','easy',problem+'sign'),mode:'spot',difficulty:'easy',type:'spot',question:problem,lines,flaw:i,reason:'The calculated sign or numerical result was changed.',correction:s,explanation:`Compare with the original worked step: ${s}`,source:'Derived diagnostic'});
+        }else add({id:stableItemId('spot','easy',problem+'result'),mode:'spot',difficulty:'easy',type:'spot',question:problem,lines:[`Given: ${given||problem}`,`Claim: the required final answer does not need to be calculated or stated.`],flaw:1,reason:'The required result has not been supplied.',correction:answer,explanation:`The original worked answer is ${answer}.`,source:'Derived diagnostic'});
+        add({id:stableItemId('spot','medium',problem+'rule'),mode:'spot',difficulty:'medium',type:'spot',question:problem,lines:[first,'Claim: the given quantities and required result may be ignored; the same procedure works regardless of the problem.',last],flaw:1,reason:'The method depends on the given quantities and what must be found.',correction:`Given: ${given||'Use the original problem statement.'}; Required: ${required||'Final result'}.`,explanation:note||steps.join('\n'),source:'Derived diagnostic'});
+        if(steps.length>1||note)add({id:stableItemId('spot','hard',problem+'assumption'),mode:'spot',difficulty:'hard',type:'spot',question:problem,lines:[...steps.slice(0,-1),'Claim: the final reasoning step may be omitted because intermediate work always proves the required result.',`Proposed final answer: ${answer}`],flaw:Math.max(0,steps.length-1),reason:'The conclusion must follow from the complete reasoning; intermediate work alone does not establish it.',correction:last,explanation:note||`The final step in the original solution is: ${last}`,source:'Derived diagnostic'});
+      }else{
+        for(const difficulty of ['easy','medium','hard'])add({id:stableItemId('spot',difficulty,problem+'missing-answer'),mode:'spot',difficulty,type:'spot',question:problem,lines:[`Given: ${given||problem}`,`Claim: the required result can be omitted.`],flaw:1,reason:'The solution does not answer the stated requirement.',correction:answer,explanation:note||`The recorded final answer is ${answer}.`,source:'Original answer · diagnostic'});
+      }
+    }
+    // When no worked examples exist, use the available authored quiz scenarios
+    // rather than inventing parameter values or pretending a lesson has content.
+    if(!problems.length){
+      for(const q of items.slice().filter(x=>x.mode==='quiz'&&x.type==='mc'&&x.source==='Authored')){
+        const wrong=q.choices.find(x=>x!==q.answer);
+        for(const difficulty of ['easy','medium','hard']){
+          const task=difficulty==='easy'?'Identify the question and attempt it before reading the explanation.':difficulty==='medium'?'Solve or explain independently using the lesson material.':'Justify your answer and explain why an alternative would fail.';
+          add({id:stableItemId('practice',difficulty,q.id),mode:'practice',difficulty,type:'practice',question:q.question,answer:q.answer,given:'See original question.',required:'Give and justify the correct response.',steps:q.explanation?[q.explanation]:[],note:'',task,source:'Authored quiz scenario · scaffold'});
+          if(wrong)add({id:stableItemId('spot',difficulty,q.id),mode:'spot',difficulty,type:'spot',question:q.question,lines:['Read the original problem and identify its required result.',`Proposed claim: ${wrong}`],flaw:1,reason:'The proposed claim conflicts with the authored answer key.',correction:q.answer,explanation:q.explanation,source:'Authored distractor · diagnostic'});
+        }
+      }
+    }
+    for(const k of terms)add({id:stableItemId('flip','easy',text(k.term)+'|'+text(k.definition)),mode:'flip',difficulty:'easy',type:'id',term:text(k.term),question:`Recall the definition of ${text(k.term)}`,answer:text(k.definition),explanation:text(k.definition),source:'Original key term'});
+    const rapid=items.filter(i=>i.mode==='quiz'&&i.type==='mc').sort((a,b)=>(a.source==='Authored'?0:1)-(b.source==='Authored'?0:1)).slice(0,5);
+    for(const q of rapid)add({...q,id:stableItemId('cram','easy',q.id),mode:'cram',difficulty:'easy',source:'Lesson self-check'});
+    addCalculatedVariants(topic,add);
+    items.sort((a,b)=>(a.source==='Authored'?0:1)-(b.source==='Authored'?0:1));banks.set(topic,items);return items;
+  }
+  function recordAssessment(topic,item,correct){
+    if(!measured(topic))return;
+    const tid=topic.meta.id,mastery=state.progress.mastery;
+    const rows=mastery.items[tid]||(mastery.items[tid]={});
+    const prev=rows[item.id]||{attempts:0,correct:0,streak:0,box:0};
+    const box=correct?Math.min(3,prev.box+1):0,streak=correct?prev.streak+1:0,now=Date.now();
+    rows[item.id]={concept:item.concept||item.term||topic.meta.title,mode:item.mode,difficulty:item.difficulty,attempts:prev.attempts+1,correct:prev.correct+(correct?1:0),streak,box,last:now,due:now+[0,1,3,7][box]*86400000,needsDiagnosis:!correct||prev.needsDiagnosis===true,cleared:streak>=2&&prev.needsDiagnosis!==true};
+    if(item.mode==='quiz'){
+      const pending=new Set(list(state.progress.missedByTopic[tid]));
+      if(correct)pending.delete(item.id);else pending.add(item.id);
+      if(pending.size)state.progress.missedByTopic[tid]=[...pending];else delete state.progress.missedByTopic[tid];
+    }
+    if(!state.progress.visited.includes(tid))state.progress.visited.push(tid);
+    saveProgress();
+  }
+  function reviewItems(){
+    const endOfDay=new Date();endOfDay.setHours(23,59,59,999);
+    const result=[],now=endOfDay.getTime(),mastery=state.progress.mastery;
+    for(const topic of state.topics){
+      const tid=topic.meta.id,rows=mastery.items[tid]||{},legacy=new Set(list(state.progress.missedByTopic[tid]));
+      if(!Object.keys(rows).length&&!legacy.size)continue;
+      for(const item of assessmentBank(topic)){
+        const r=rows[item.id]; if(!r&&!legacy.has(item.id))continue;
+        const accuracy=r?r.correct/r.attempts:0;
+        result.push({topic,item,r,accuracy,due:!r||r.due<=now,weak:legacy.has(item.id)||!!r&&(!r.cleared||accuracy<.8)});
+      }
+    }
+    return result.sort((a,b)=>a.accuracy-b.accuracy||(a.r?.due||0)-(b.r?.due||0));
+  }
+  function masteryPanel(){
+    const items=reviewItems(),due=items.filter(r=>r.due),weak=items.filter(r=>r.weak),best=state.progress.mastery.best;
+    const row=r=>`<button class="queue-topic" type="button" data-review-topic="${esc(r.topic.meta.id)}" data-review-item="${esc(r.item.id)}"><span><strong>${esc(r.topic.meta.title)}</strong><small>${esc(ASSESSMENT_LABELS[r.item.mode])} · ${esc(r.item.difficulty)} · ${r.r?Math.round(r.accuracy*100)+'% accuracy':'Previous mistake'}</small><small>${esc(r.item.question.slice(0,85))}</small></span><span aria-hidden="true">→</span></button>`;
+    const summary=Object.entries(best).filter(([id])=>measured(topicById(id))).map(([id,scores])=>`<p class="when"><strong>${esc(topicById(id).meta.title)}</strong><br>${Object.entries(scores).map(([k,v])=>`${esc(k.replace('_',' '))}: ${v}%`).join(' · ')}</p>`).join('');
+    const breakdown=['quiz','practice','spot','flip','cram'].map(mode=>{
+      const modes=items.filter(r=>r.item.mode===mode&&r.r);
+      if(!modes.length)return '';
+      return `<p class="when"><strong>${esc(ASSESSMENT_LABELS[mode])}</strong><br>${['easy','medium','hard'].map(level=>{const group=modes.filter(r=>r.item.difficulty===level);return group.length?`${level}: ${group.filter(r=>r.r.cleared).length}/${group.length} cleared`:'';}).filter(Boolean).join(' · ')}</p>`;
+    }).join('');
+    const masteredTopics=state.topics.filter(measured).filter(t=>{const records=Object.values(state.progress.mastery.items[t.meta.id]||{});return records.length>0&&records.every(r=>r.cleared);}).length;
+    return `<section class="queue-section"><h3>Assessment mastery</h3><p>${new Set(items.map(x=>x.topic.meta.id)).size} topics assessed · ${items.filter(x=>x.r?.cleared).length}/${items.length} reviewed items cleared · ${masteredTopics} topics with all attempted items cleared</p><p class="queue-note">Correct responses advance boxes 0–3; review intervals are now, 1, 3 and 7 days. Two consecutive correct responses and a recorded diagnosis after an error clear an item. Topic counts describe attempted items, not full syllabus mastery.</p>${breakdown}${summary}</section><section class="queue-section"><h3>Due today (${due.length})</h3>${due.length?reviewPageHTML(due,'due',row):'<p class="queue-note">No scheduled reviews due. Use Quiz, Practice or Spot the Mistake to start a review plan.</p>'}</section><section class="queue-section"><h3>Weak spots (${weak.length})</h3>${weak.length?reviewPageHTML(weak,'weak',row):'<p class="queue-note">No recorded weak spots yet.</p>'}</section><section class="queue-section"><h3>Recommended next</h3>${(due[0]||weak[0])?row(due[0]||weak[0]):'<p class="queue-note">Choose a topic and try an assessment.</p>'}</section>`;
+  }
+  let assessmentSession=null;
+  function openAssessment(topic,mode,subset=null){
+    if(!measured(topic)||!validMode(mode))return;
+    const trigger=$('assessment-modal').open?assessmentSession?.trigger:document.activeElement;
+    assessmentSession={topic,mode,difficulty:subset?.[0]?.difficulty||'easy',subset,trigger,level:1,offset:0,answered:0,correct:0,verified:0,missed:[],items:null};
+    $('assessment-topic').textContent=topic.meta.title;
+    $('assessment-title').textContent=ASSESSMENT_LABELS[mode];
+    renderAssessment();showDialog($('assessment-modal'));$('assessment-modal').scrollTop=0;$('assessment-close').focus({preventScroll:true});
+  }
+  function closeAssessment(){
+    const trigger=assessmentSession?.trigger;closeDialog($('assessment-modal'));assessmentSession=null;$('assessment-content').replaceChildren();renderSidebar();renderResume();
+    if(trigger?.isConnected&&!trigger.closest('[inert]'))trigger.focus({preventScroll:true});else $('jump-quiz')?.focus({preventScroll:true});
+  }
+  function renderAssessment(){
+    const session=assessmentSession;if(!session)return;
+    const {topic,mode,difficulty,subset,level}=session;
+    const plan=subset?{items:subset,target:subset.length}:levelPlan(topic,mode,difficulty,level);
+    if(!session.items){session.items=plan.items;session.target=plan.target;}
+    const items=session.items,target=session.target,rec=levelRecord(topic.meta.id,mode,difficulty),batchSize=5,batch=items.slice(session.offset,session.offset+batchSize);
+    const box=$('assessment-content'),count=`Available: ${items.length} of ${target} target${mode==='quiz'?` · ${items.filter(q=>q.type==='mc').length} multiple choice · ${items.filter(q=>q.type==='id').length} identification`:''}`;
+    box.innerHTML=`<p class="muted">${subset?'Targeted review. Best full-quiz scores and level unlocks do not change.':mode==='practice'?'Learner-paced problem solving. To unlock a level, verify each final answer before revealing steps.':'Plan: check the given data, method, units and assumptions before answering. No timer.'}</p>${subset?'':`<div class="assessment-levels" role="group" aria-label="Difficulty">${LEVELS.map(l=>`<button type="button" data-level="${l}" aria-pressed="${l===difficulty}">${l[0].toUpperCase()+l.slice(1)}</button>`).join('')}</div><label class="level-select">Retrieval round · later levels revisit material<select id="progression-level">${Array.from({length:10},(_,n)=>n+1).map(n=>`<option value="${n}" ${n===level?'selected':''} ${n>rec.unlocked?'disabled':''}>Level ${n}${rec.completed.includes(n)?' · Complete':n>rec.unlocked?' · Locked':''}</option>`).join('')}</select></label>${rec.completed.includes(10)?'<p class="mastery-badge">Level 10 · Maximum local mastery</p>':''}`}<p class="assessment-count" role="status">${esc(count)}</p>${!subset&&items.length<target?'<p class="when">This level has fewer verified distinct items than the target. You may study them; the next level remains locked until a complete target can be passed. No repeated filler is added.</p>':''}${batch.length?`<p class="when">Batch ${Math.floor(session.offset/batchSize)+1} of ${Math.ceil(items.length/batchSize)} · Questions ${session.offset+1}–${session.offset+batch.length}</p>`:''}<div id="assessment-items"></div><div id="assessment-status" aria-live="polite" role="status">${items.length?`${session.answered} of ${items.length} ${mode==='practice'?'completed':'answered'}`:'No suitable items are available at this level. Try another difficulty or return to the reader.'}</div><button type="button" class="assessment-exit">← Back to reader</button>`;
+    box.querySelector('.assessment-exit').onclick=closeAssessment;
+    if (mode === 'quiz' && !subset && !session.offset) {
+      const originals = assessmentBank(topic).filter(q=>q.mode==='quiz' && q.source==='Authored');
+      if (originals.length) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = 'Practice original questions (' + originals.length + ')';
+        button.onclick = () => openAssessment(topic, 'quiz', originals);
+        box.querySelector('.assessment-count').after(button);
+      }
+    }
+    function restart(d,l){Object.assign(session,{difficulty:d,level:l,offset:0,answered:0,correct:0,verified:0,missed:[],items:null});renderAssessment();}
+    for(const b of box.querySelectorAll('[data-level]'))b.onclick=()=>{if(b.dataset.level===difficulty)return;restart(b.dataset.level,1);box.querySelector(`[data-level="${session.difficulty}"]`)?.focus();};
+    if($('progression-level'))$('progression-level').onchange=e=>{const l=Number(e.target.value);if(l>=1&&l<=rec.unlocked)restart(difficulty,l);};
+    function finish(card,item,ok,verified=true){
+      if(card.dataset.done)return;card.dataset.done='1';session.answered++;if(ok)session.correct++;else session.missed.push(item);if(ok&&verified)session.verified++;
+      recordAssessment(topic,item,ok);diagnosisUI(card.querySelector('.explanation'),topic,item,!ok,()=>{
+        if (assessmentSession===session && session.answered===items.length && !subset &&
+            session.verified===target && items.length===target && !rec.completed.includes(level) &&
+            items.every(x=>!state.progress.mastery.items[topic.meta.id]?.[x.id]?.needsDiagnosis)) {
+          completeSession($('assessment-status'), true);
+        }
+      });
+      const status=$('assessment-status');status.textContent=`${session.answered} of ${items.length} ${mode==='practice'?'completed':'answered'}`;
+      if(session.answered===items.length){
+        completeSession(status);
+      }else if(session.answered===session.offset+batch.length){
+        if (!subset && items.length===target && session.verified===session.answered &&
+            batch.some(x=>state.progress.mastery.items[topic.meta.id]?.[x.id]?.needsDiagnosis)) {
+          status.append(' Save any pending diagnoses before continuing to qualify for a level unlock.');
+        }
+        const b=document.createElement('button');b.type='button';b.className='primary-btn';b.id='next-assessment-batch';b.textContent='Next batch →';b.onclick=()=>{session.offset+=batchSize;renderAssessment();$('assessment-modal').scrollTop=0;$('assessment-items').setAttribute('tabindex','-1');$('assessment-items').focus({preventScroll:true});};status.append(document.createElement('br'),b);}
+    }
+    function completeSession(status, recheck = false){
+        const pct=session.correct===items.length?100:Math.min(99,Math.round(session.correct/items.length*100)),tid=topic.meta.id;let unlocked=false;
+        if(!subset&&['quiz','practice','spot'].includes(mode)){
+          const r=levelRecord(tid,mode,difficulty,true),verifiedPct=session.verified===items.length?100:Math.min(99,Math.round(session.verified/items.length*100));r.best[level]=Math.max(r.best[level]??-1,verifiedPct);
+          if(mode!=='practice'){const scores=state.progress.mastery.best[tid]||(state.progress.mastery.best[tid]={});const key=`${mode}_${difficulty}`;scores[key]=Math.max(scores[key]??-1,pct);if(mode==='quiz')state.progress.bestQuiz[tid]=Math.max(state.progress.bestQuiz[tid]??-1,pct);}
+          // Never promote on a rounded 100%, a partial bank, a self-report, or a targeted retake.
+          if(items.length===target&&session.verified===target&&items.every(x=>!state.progress.mastery.items[tid]?.[x.id]?.needsDiagnosis)&&!r.completed.includes(level)&&level<=r.unlocked){r.completed.push(level);r.completed.sort((a,b)=>a-b);r.unlocked=Math.min(10,level+1);unlocked=true;}saveProgress();if (!recheck) emitAggregate('assessment_complete');
+        }
+        status.textContent=mode==='practice'?`Completed ${session.answered}/${items.length}. ${session.verified} answers verified before reveal; ${session.correct-session.verified} independent solutions self-reported.`:`Score: ${session.correct}/${items.length} (${pct}%)`;
+        if(unlocked){const note=document.createElement('p');note.textContent=level===10?'Level 10 complete — maximum local mastery.':`Level ${level+1} unlocked.`;status.append(note);if(level<10){const next=document.createElement('button');next.type='button';next.textContent=`Start Level ${level+1}`;next.onclick=()=>restart(difficulty,level+1);status.append(next);}}
+        else if(!subset&&session.correct===items.length){const note=document.createElement('p');note.className='when';note.textContent=rec.completed.includes(level)?'Level already complete.':items.length===target&&session.verified===target?'Complete the outstanding diagnoses to unlock the next level.':'Perfect on available items. Progression requires the full verified target and independently checked answers.';status.append(note);}
+        if(session.missed.length){const b=document.createElement('button');b.type='button';b.className='primary-btn';b.textContent=`Review Missed ${mode==='quiz'?'Questions':'Items'} (${session.missed.length})`;b.onclick=()=>{openAssessment(topic,mode,session.missed.slice());$('assessment-modal').scrollTop=0;};status.append(document.createElement('br'),b);}
+    }
+    batch.forEach((item,index)=>{const i=session.offset+index;
+      const card=document.createElement('section');card.className='quiz-card assessment-card';
+      card.innerHTML=`<div class="card-kicker"><span>${i+1} / ${items.length} · ${esc(item.difficulty)}</span><span>${esc(item.source)}</span></div><div class="bookmark-card-heading"><h3>${esc(item.question)}</h3>${item.mode==='quiz'?bookmarkButton('questions',{topicId:topic.meta.id,questionId:item.id,question:item.question}):''}</div><div class="assessment-inputs"></div><div class="explanation hidden" aria-live="polite"></div>`;
+      const inputs=card.querySelector('.assessment-inputs'),feedback=card.querySelector('.explanation');
+      function showFeedback(ok,explanation){
+        feedback.classList.remove('hidden');feedback.innerHTML=`<strong class="${ok?'assessment-correct':'assessment-wrong'}">${ok?'✔ Correct':'✘ Wrong'}</strong><p><strong>Why:</strong> ${esc(explanation)}</p>`;
+        const copy=document.createElement('button');copy.type='button';copy.textContent='Copy explanation';copy.onclick=()=>copyText(`${topic.meta.title}\n${item.question}\n${explanation}`,'Explanation copied.');feedback.append(copy);
+      }
+      if(item.type==='mc'){
+        inputs.classList.add('choices');const buttons=item.choices.map((choice,j)=>{const b=document.createElement('button');b.type='button';b.className='quiz-choice';b.innerHTML=`<span class="choice-letter">${String.fromCharCode(65+j)}</span><span class="choice-text">${esc(choice)}</span><span class="choice-feedback"></span>`;b.onclick=()=>{if(card.dataset.done)return;const ok=choice===item.answer;buttons.forEach((x,k)=>{x.disabled=true;if(item.choices[k]===item.answer||k===j){x.classList.add(item.choices[k]===item.answer?'correct':'wrong');x.querySelector('.choice-feedback').textContent=item.choices[k]===item.answer?'✔ Correct':'✘ Wrong';}});showFeedback(ok,`Answer: ${item.answer}. ${item.explanation||''}`);finish(card,item,ok);};inputs.append(b);return b;});
+      }else if(item.type==='id'){
+        inputs.innerHTML='<form class="identification-form"><label>Type your answer<input type="text" required autocomplete="off" spellcheck="false" placeholder="Answer in the lesson’s notation"></label><button type="submit" class="primary-btn">Check Answer</button></form><p class="when">Use the lesson’s symbols and units. Equivalent formatting is accepted; symbolic algebra is not evaluated.</p>';
+        const form=inputs.querySelector('form'),input=form.querySelector('input');form.onsubmit=e=>{e.preventDefault();if(card.dataset.done||!input.value.trim())return;const ok=matchIdentification(input.value,item);form.querySelectorAll('input,button').forEach(b=>b.disabled=true);showFeedback(ok,`Accepted answer: ${item.answer}. ${item.explanation||''}`);finish(card,item,ok);};
+      }else if(item.type==='practice'){
+        inputs.innerHTML=`<p class="when">${esc(item.task)}</p><dl class="problem-data"><dt>Given</dt><dd>${esc(item.given||'See problem statement')}</dd><dt>Required</dt><dd>${esc(item.required||'Final answer')}</dd></dl><form class="practice-verify identification-form"><label>Optional: enter final answer before revealing steps<input required autocomplete="off" spellcheck="false"></label><button type="submit">Check independent answer</button></form><div class="practice-steps">${item.steps.map((step,j)=>`<div class="step-item"><strong>Step ${j+1}</strong>${esc(step)}</div>`).join('')}</div><button type="button" class="primary-btn practice-reveal">${item.steps.length?'Reveal Next Step':'Reveal Answer'}</button><div class="practice-answer hidden"><p><strong>Final answer:</strong> ${esc(item.answer)}</p>${item.note?`<p><strong>Common mistakes:</strong> ${esc(item.note)}</p>`:''}<p>How did you do?</p><div class="self-check"><button type="button" data-self="yes">Solved independently</button><button type="button" data-self="no">Need more practice</button></div></div>`;
+        const verify=inputs.querySelector('.practice-verify'),reveal=inputs.querySelector('.practice-reveal');
+        verify.onsubmit=e=>{e.preventDefault();if(card.dataset.done)return;const ok=matchIdentification(verify.querySelector('input').value,item);verify.querySelectorAll('input,button').forEach(x=>x.disabled=true);inputs.querySelectorAll('[data-self]').forEach(x=>x.disabled=true);showFeedback(ok,`Recorded solution: ${item.answer}. ${item.note||''}`);finish(card,item,ok,true);};
+        reveal.onclick=()=>{verify.querySelectorAll('input,button').forEach(x=>x.disabled=true);const next=inputs.querySelector('.step-item:not(.show)');next?.classList.add('show');if(!inputs.querySelector('.step-item:not(.show)')){inputs.querySelector('.practice-answer').classList.remove('hidden');reveal.disabled=true;reveal.textContent='Solution shown';}};
+        for(const b of inputs.querySelectorAll('[data-self]'))b.onclick=()=>{if(card.dataset.done)return;inputs.querySelectorAll('[data-self]').forEach(x=>x.disabled=true);feedback.classList.remove('hidden');feedback.textContent=b.dataset.self==='yes'?'Independent solution recorded.':'Added to your weak spots.';finish(card,item,b.dataset.self==='yes',false);};
+      }else if(item.type==='spot'){
+        const whyDistractors=(item.reasonDistractors|| (item.source==='Calculated variant'?['Mass should be subtracted from the velocity before calculating momentum.','Momentum is a scalar, so direction never affects the calculation.','The contact time changes the mass of the object.']:['The result can be obtained without checking the stated quantities.','The conclusion follows from the first step alone.'])).filter(x=>x!==item.reason).slice(0,2);
+        const correctionDistractors=(item.correctionDistractors||[item.lines[item.flaw],...(item.lines.filter((_,j)=>j!==item.flaw))]).filter(x=>x!==item.correction).slice(0,2);
+        const options=(right,wrong)=>{const result=[...new Set(wrong)].filter(x=>x!==right);result.splice(i%(result.length+1),0,right);return result.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');};
+        inputs.innerHTML=`<p class="when">This solution deliberately contains one flawed claim or step. Identify it, explain why, and select a correction.</p><ol class="diagnostic-lines">${item.lines.map(line=>`<li>${esc(line)}</li>`).join('')}</ol><form class="spot-form"><label>1. Which step is flawed?<select required name="flaw"><option value="">Select a step</option>${item.lines.map((_,j)=>`<option value="${j}">Step ${j+1}</option>`).join('')}</select></label><label>2. Why is it wrong?<select required name="reason"><option value="">Choose a reason</option>${options(item.reason,whyDistractors)}</select></label><label>3. What is the correction?<select required name="correction"><option value="">Choose a correction</option>${options(item.correction,correctionDistractors)}</select></label><label>4. Root-cause branch (self-classification)<select name="cause" required><option value="">Choose a branch</option>${CAUSES.map(c=>`<option>${esc(c)}</option>`).join('')}</select></label><button type="submit" class="primary-btn">Check reasoning</button></form>`;
+        const form=inputs.querySelector('form');form.onsubmit=e=>{e.preventDefault();if(card.dataset.done)return;const fd=new FormData(form);const ok=Number(fd.get('flaw'))===item.flaw&&fd.get('reason')===item.reason&&fd.get('correction')===item.correction;form.querySelectorAll('select,button').forEach(x=>x.disabled=true);showFeedback(ok,`Step ${item.flaw+1}: ${item.reason} Correction: ${item.correction}. ${item.explanation||''}`);finish(card,item,ok);const cause=feedback.querySelector('.diagnosis-form select');if(cause&&CAUSES.includes(fd.get('cause')))cause.value=fd.get('cause');};
+      }
+      $('assessment-items').append(card);
+    });
+  }
+
+  function normalizeProgress(value) {
+    if (!record(value)) value = {};
+    const bestQuiz = {};
+    if (record(value.bestQuiz)) {
+      for (const [id, score] of Object.entries(value.bestQuiz).slice(0,1000)) {
+        if (safeId(id) && typeof score === 'number' && Number.isFinite(score) && score >= 0 && score <= 100) {
+          bestQuiz[id] = Math.round(score);
+        }
+      }
+    }
+    const lastTopic = safeId(value.lastTopic) ? value.lastTopic : null;
+    const visited = [...new Set([...list(value.visited).slice(0,1000).filter(safeId), ...Object.keys(bestQuiz), ...(lastTopic ? [lastTopic] : [])])];
+    const missedByTopic = {};
+    if (record(value.missedByTopic)) {
+      for (const [id, ids] of Object.entries(value.missedByTopic).slice(0,1000)) {
+        if (!safeId(id) || !Array.isArray(ids)) continue;
+        const clean = [...new Set(ids.slice(0,20000).filter(safeId))];
+        if (clean.length) missedByTopic[id] = clean;
+      }
+    }
+    return { lastTopic, bestQuiz, visited: [...new Set([...visited, ...Object.keys(missedByTopic)])], missedByTopic, schemaVersion: 4, ...normalizeExtensions(value), mastery: normalizeMastery(value.mastery), ...(record(value.bookmarks) ? {bookmarks: value.bookmarks} : {}) };
+  }
+
+  function readProgress() {
+    try { const raw=storage.get('p001_progress')||'{}';return normalizeProgress(raw.length<=3000000?JSON.parse(raw):null); }
+    catch (_) { return normalizeProgress(null); }
+  }
+
+  const state = { topics: [], currentId: null, progress: readProgress() };
+
+  // Bookmarks are independent of progress imports and quiz scores.
+  const BOOKMARK_KEY = 'p001_bookmarks';
+  const BOOKMARK_TYPES = ['topics', 'formulas', 'terms', 'questions'];
+  const bookmarkIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg>';
+  const cleanBookmarkText = value => typeof value === 'string' ? mask(value.trim().slice(0, 12000)) : '';
+
+  function cleanBookmark(kind, item) {
+    if (kind === 'topics') return safeId(item) ? item : null;
+    if (!record(item) || !safeId(item.topicId)) return null;
+    const topicId = item.topicId;
+    if (kind === 'formulas') {
+      const name = cleanBookmarkText(item.name), expr = cleanBookmarkText(item.expr);
+      return name || expr ? { topicId, name, expr } : null;
+    }
+    if (kind === 'terms') {
+      const term = cleanBookmarkText(item.term);
+      return term ? { topicId, term } : null;
+    }
+    if (kind === 'questions' && safeId(item.questionId)) {
+      return { topicId, questionId: item.questionId, question: cleanBookmarkText(item.question) };
+    }
+    return null;
+  }
+
+  function bookmarkIdentity(kind, item) {
+    if (kind === 'topics') return item;
+    if (kind === 'formulas') return JSON.stringify([item.topicId, item.name, item.expr]);
+    if (kind === 'terms') return JSON.stringify([item.topicId, item.term]);
+    return JSON.stringify([item.topicId, item.questionId]);
+  }
+
+  function normalizeBookmarks(value) {
+    const result = { topics: [], formulas: [], questions: [], terms: [] };
+    if (!record(value)) return result;
+    for (const kind of BOOKMARK_TYPES) {
+      const seen = new Set();
+      for (const raw of list(value[kind]).slice(0,2000)) {
+        const item = cleanBookmark(kind, raw);
+        if (item === null) continue;
+        const key = bookmarkIdentity(kind, item);
+        if (!seen.has(key)) { seen.add(key); result[kind].push(item); }
+      }
+    }
+    return result;
+  }
+
+  function readBookmarks() {
+    try { const saved = storage.get(BOOKMARK_KEY); return normalizeBookmarks(saved === null ? state.progress.bookmarks : JSON.parse(saved)); }
+    catch (_) { return normalizeBookmarks(null); }
+  }
+  let bookmarks = readBookmarks();
+  if (own(state.progress, 'bookmarks')) state.progress.bookmarks = normalizeBookmarks(state.progress.bookmarks);
+  if (storage.get(BOOKMARK_KEY) === null && record(state.progress.bookmarks)) storage.set(BOOKMARK_KEY, JSON.stringify(bookmarks));
+  const bookmarkCount = () => BOOKMARK_TYPES.reduce((sum, kind) => sum + bookmarks[kind].length, 0);
+  const bookmarkIndex = (kind, item) => bookmarks[kind].findIndex(saved => bookmarkIdentity(kind, saved) === bookmarkIdentity(kind, item));
+  const bookmarkLabel = kind => ({ topics: 'topic', formulas: 'formula', terms: 'key term', questions: 'question' })[kind];
+
+  function bookmarkButton(kind, raw) {
+    const item = cleanBookmark(kind, raw);
+    if (item === null) return '';
+    const saved = bookmarkIndex(kind, item) >= 0;
+    const label = `${saved ? 'Remove' : 'Save'} ${bookmarkLabel(kind)} bookmark`;
+    return `<button type="button" class="bookmark-toggle" data-bookmark-kind="${kind}" data-bookmark-item="${esc(JSON.stringify(item))}" aria-pressed="${saved}" aria-label="${label}" title="${label}">${bookmarkIcon}</button>`;
+  }
+
+  function readBookmarkButton(button) {
+    const kind = button.dataset.bookmarkKind;
+    if (!BOOKMARK_TYPES.includes(kind)) return null;
+    try {
+      const item = cleanBookmark(kind, JSON.parse(button.dataset.bookmarkItem));
+      return item === null ? null : { kind, item };
+    } catch (_) { return null; }
+  }
+
+  function syncBookmarkButtons() {
+    for (const button of document.querySelectorAll('.bookmark-toggle')) {
+      const value = readBookmarkButton(button);
+      if (!value) continue;
+      const saved = bookmarkIndex(value.kind, value.item) >= 0;
+      const label = `${saved ? 'Remove' : 'Save'} ${bookmarkLabel(value.kind)} bookmark`;
+      button.setAttribute('aria-pressed', String(saved));
+      button.setAttribute('aria-label', label); button.title = label;
+    }
+    const badge = $('bookmark-count');
+    if (badge) { badge.textContent = bookmarkCount(); badge.classList.toggle('hidden', !bookmarkCount()); }
+  }
+
+  function changeBookmark(kind, item, removeOnly = false) {
+    const index = bookmarkIndex(kind, item);
+    if (index >= 0) bookmarks[kind].splice(index, 1);
+    else if (!removeOnly) bookmarks[kind].push(item);
+    else return;
+    const saved = storage.set(BOOKMARK_KEY, JSON.stringify(bookmarks));
+    if (own(state.progress, 'bookmarks')) saveProgress();
+    syncBookmarkButtons();
+    if (panelView === 'bookmarks') {
+      const scroll = $('sidebar').scrollTop;
+      renderSidebar(); $('sidebar').scrollTop = scroll;
+      if (removeOnly) ($('topic-nav').querySelector('[data-bookmark-remove]') || $('back-menu'))?.focus({preventScroll:true});
+    }
+    notify(saved ? (index >= 0 ? 'Bookmark removed.' : 'Bookmark saved on this browser.') : 'Bookmark changed for this session only. Local storage is unavailable.');
+  }
+
+  function renderBookmarks(nav) {
+    const groups = [
+      ['Saved Topics', ['topics']],
+      ['Saved Formulas / Key Terms', ['formulas', 'terms']],
+      ['Saved Quiz Questions', ['questions']]
+    ];
+    const row = (kind, item, index) => {
+      const topicId = kind === 'topics' ? item : item.topicId;
+      const topic = topicById(topicId);
+      const title = topic?.meta.title || topicId;
+      const detail = kind === 'formulas' ? `<strong>${esc(item.name)}</strong><code>${esc(item.expr)}</code>` : kind === 'terms' ? `<strong>${esc(item.term)}</strong>` : kind === 'questions' ? `<p>${esc(item.question || 'Saved question')}</p>` : '';
+      const action = kind === 'topics' ? 'Open' : kind === 'questions' ? 'Go to quiz' : 'Open topic';
+      return `<article class="bookmark-row"><h4>${esc(title)}</h4><small>${esc(topic?.meta.subject || 'Topic currently unavailable')}${topic && !topicRelevant(topic) ? ' · Outside study level' : ''}</small>${detail}<div class="bookmark-row-actions"><button type="button" data-bookmark-open="${kind}:${index}" ${topic ? '' : 'disabled'}>${action}</button><button type="button" data-bookmark-remove="${kind}:${index}" aria-label="Remove ${esc(bookmarkLabel(kind))} bookmark from ${esc(title)}">Remove</button></div></article>`;
+    };
+    nav.innerHTML = `<button type="button" id="back-menu" class="back-shelf">← Back to Menu</button><p class="menu-intro">Saved on this browser. Bookmarks stay available across study levels.</p>${bookmarkCount() ? groups.map(([title,kinds]) => `<section class="bookmark-section"><h3>${title}</h3>${kinds.map(kind => bookmarks[kind].map((item,i) => row(kind,item,i)).join('')).join('') || '<p class="when">Nothing saved in this section yet.</p>'}</section>`).join('') : `<div class="bookmark-empty">${bookmarkIcon}<p>No bookmarks yet — tap the bookmark icon on any topic, formula, or quiz question to save it here for quick review.</p><button type="button" id="bookmark-library">Browse Library</button></div>`}`;
+  }
+
+  function bookmarkAction(value, remove) {
+    const [kind, indexText] = value.split(':');
+    if (!BOOKMARK_TYPES.includes(kind) || !/^\d+$/.test(indexText)) return;
+    const item = bookmarks[kind][Number(indexText)];
+    if (item === undefined) return;
+    if (remove) { changeBookmark(kind, item, true); return; }
+    const id = kind === 'topics' ? item : item.topicId;
+    const topic = topicById(id);
+    if(topic&&!topic.ready)return requestLesson(topic,()=>bookmarkAction(value,remove));
+    if (!topic || (kind==='questions'&&!measured(topic)) || !openTopic(id)) return;
+    if (kind === 'topics') { resetScroll(); return; }
+    if(kind==='questions'){const q=assessmentBank(topic).find(q=>q.id===item.questionId); if(q){openAssessment(topic,q.mode,[q]);}else notify('This saved question is no longer available.');return;}
+    if(!['full','quick'].includes(readerMode))setReaderMode('full');
+    const find = () => [...$('reader').querySelectorAll('.bookmark-toggle')].find(button => {
+      const entry = readBookmarkButton(button);
+      return entry && entry.kind === kind && bookmarkIdentity(kind, entry.item) === bookmarkIdentity(kind,item);
+    });
+    let button = find();
+    if (button) {
+      const target = button.closest('.formula-card,.term-list li,.quiz-card') || button;
+      target.scrollIntoView({block:'start'}); button.focus({preventScroll:true});
+      target.classList.add('bookmark-highlight');
+      setTimeout(() => target.classList.remove('bookmark-highlight'), 2400);
+    } else {
+      const section = $(kind === 'terms' ? 'terms-section' : 'formulas-section');
+      section?.scrollIntoView({block:'start'});
+      notify('This saved item may have changed. Showing the topic instead.');
+    }
+  }
+
+  function notify(message) {
+    clearTimeout(toastTimer);
+    const box = $('toast');
+    box.textContent = message;
+    box.classList.remove('hidden');
+    toastTimer = setTimeout(() => box.classList.add('hidden'), 4000);
+  }
+
+  // Remove legacy assessment records for reading-only pillars. Unknown academic
+  // IDs survive a partial/offline load; known non-academic IDs never score.
+  function isReadingOnlyId(id){
+    const t=topicById(id);
+    return t?!measured(t):/^(skills|business)(?:-|$)/i.test(id)&&!id.startsWith('skills-english-');
+  }
+  function cleanAssessmentState(progress) {
+    const blocked=isReadingOnlyId;
+    for(const table of [progress.bestQuiz,progress.missedByTopic,progress.levels,progress.rootCauses,progress.mastery.items,progress.mastery.best])
+      for(const id of Object.keys(table||{}))if(blocked(id))delete table[id];
+    progress.visited=list(progress.visited).filter(id=>!blocked(id));
+    // Earlier blueprint versions stored graded non-academic playbooks here.
+    progress.playbooks={};
+    return progress;
+  }
+  function saveProgress(now=false) {
+    clearTimeout(pendingWrite);pendingWrite=0;
+    if(!now){pendingWrite=setTimeout(()=>{pendingWrite=0;saveProgress(true);},150);return true;}
+    cleanAssessmentState(state.progress);
+    const questionCount=bookmarks.questions.length;
+    bookmarks.questions=bookmarks.questions.filter(item=>!isReadingOnlyId(item.topicId));
+    if(questionCount!==bookmarks.questions.length)storage.set(BOOKMARK_KEY,mask(JSON.stringify(bookmarks)));
+    state.progress.bookmarks = normalizeBookmarks(bookmarks);
+    const raw = mask(JSON.stringify(state.progress));
+    // Keep the previous readable snapshot if this one exceeds the import budget.
+    const saved = raw.length <= 3000000 && storage.set('p001_progress', raw);
+    if (!saved) notify('Progress is available for this session only. Export a copy before leaving.');
+    return saved;
+  }
+
+  function subjectName(value) {
+    const s = text(value).trim();
+    if (/^(math|mathematics)$/i.test(s)) return SUBJECTS[0];
+    if (/^(stats|statistics|statistics\s*(?:&|and)\s*probability|probability and statistics)$/i.test(s)) return SUBJECTS[1];
+    if (/^physics$/i.test(s)) return SUBJECTS[2];
+    return s || 'Other';
+  }
+
+  function choiceInfo(choice, index) {
+    const raw = text(choice).trim();
+    // Accept A. / A) / A followed by whitespace, including lowercase labels.
+    const match = raw.match(/^([a-z])(?:[.)]\s*|\s+)([\s\S]*)$/i);
+    return match ? { letter: match[1].toUpperCase(), label: match[2].trim(), raw } :
+      { letter: String.fromCharCode(65 + index), label: raw, raw };
+  }
+
+  function correctChoiceIndex(question) {
+    const choices = list(question.choices).map(choiceInfo);
+    const answer = text(question.answer).trim();
+    const letter = answer.match(/^([a-z])(?:[.)]\s*.*|\s+.*)?$/i);
+    if (letter) {
+      const i = choices.findIndex(c => c.letter === letter[1].toUpperCase());
+      if (i !== -1) return i;
+    }
+    const normalized = answer.toLowerCase();
+    return choices.findIndex(c => c.raw.toLowerCase() === normalized || c.label.toLowerCase() === normalized);
+  }
+
+  function parseTopicFile(raw, path, entry={}) {
+    const clean = raw.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+    const match = clean.match(/^---[ \t]*\n([\s\S]*?)^---[ \t]*(?:\n|$)([\s\S]*)/m);
+    if (!match || match.index !== 0) throw new Error('Missing YAML front matter');
+    // JSON_SCHEMA preserves ISO dates as strings and handles quoted/folded YAML scalars.
+    // Invalid unquoted colon-space values are not silently rewritten; the loader isolates that file.
+    if (match[1].length > 256000) throw Error('Topic metadata exceeds the size limit');
+    const meta = window.jsyaml.load(match[1], { schema: window.jsyaml.JSON_SCHEMA });
+    // Reject shared or cyclic YAML structures before any recursive formatting.
+    const visited = new WeakSet();
+    function checkTree(value, depth) {
+      if (!value || typeof value !== 'object') return;
+      if (depth > 25 || visited.has(value)) throw Error('Use plain nested topic metadata without shared aliases');
+      visited.add(value);
+      for (const child of Object.values(value)) checkTree(child, depth + 1);
+    }
+    checkTree(meta, 0);
+    if (!record(meta) || !safeId(meta.id) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(meta.id) || typeof meta.title !== 'string' || !meta.title.trim()) {
+      throw new Error('Topic requires a valid id and title');
+    }
+    if(entry.id!=null && entry.id!==meta.id)throw Error('Manifest/topic ID mismatch');
+    if(entry.pillar!=null&&!validPillar(entry.pillar))throw Error('Invalid manifest pillar');
+    if(entry.pillar!=null&&meta.pillar!=null&&entry.pillar!==meta.pillar)throw Error('Manifest/topic pillar mismatch');
+    if(meta.pillar!=null&&!validPillar(meta.pillar))throw Error('Invalid topic pillar');
+    meta.pillar=entry.pillar||pillarOf({meta});
+    meta.capabilities={assessments:eligible(meta)&&entry.capabilities?.assessments!==false&&meta.capabilities?.assessments!==false};
+    if(!meta.capabilities.assessments){meta.quiz=[];meta.practice_problems=[];meta.spot_the_mistake=[];}
+    for (const field of ['key_terms', 'formulas', 'worked_problems', 'quiz', 'practice_problems', 'spot_the_mistake']) {
+      if (meta[field] != null && (!Array.isArray(meta[field]) || meta[field].some(item => !record(item)))) {
+        throw new Error(`Invalid ${field} list`);
+      }
+    }
+    // A malformed quiz should not strand learners in an unfinishable session.
+    for (const q of list(meta.quiz)) {
+      if (['identification','id'].includes(text(q.type).toLowerCase()) && text(q.question).trim() && text(q.answer).trim()) continue;
+      if (!text(q.question).trim() || list(q.choices).length < 2 || list(q.choices).length > 26 || q.choices.some(c => !text(c).trim()) || correctChoiceIndex(q) < 0) {
+        throw new Error('Quiz has an invalid question, choices or answer');
+      }
+    }
+    for (const p of list(meta.worked_problems)) {
+      if (p.steps != null && !Array.isArray(p.steps)) throw new Error('Invalid worked problem steps');
+      if(typeof p.problem!=='string'||!p.problem.trim()||!text(p.answer).trim())throw new Error('Worked problem requires a problem and answer');
+    }
+    meta.subject = subjectName(meta.subject);
+    if(typeof meta.verified_by==='string'&&meta.verified_by.trim()&&meta.verified_by.trim().length<=200&&meta.verified_by.trim().toLowerCase()!=='hallweng')verifierMasks.add(meta.verified_by.trim());
+    if(meta.verified_by)meta.verified_by='HALLWENG';
+    const body=mask(match[2]);
+    // Render-time mask: original files, IDs and licenses are unchanged.
+    function maskValues(value,depth=0){if(depth>25)throw Error('Topic metadata is too deeply nested');if(typeof value==='string')return mask(value);if(Array.isArray(value))return value.map(v=>maskValues(v,depth+1));if(record(value))return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,maskValues(v,depth+1)]));return value;}
+    const displayMeta=maskValues(meta);displayMeta.id=meta.id;
+    return { path, pdf:typeof entry.pdf==='string'?entry.pdf:null, order:Number.isInteger(entry.order)?entry.order:0, meta:displayMeta, body, searchFields: makeSearchFields(displayMeta, body) };
+  }
+
+  function makeSearchFields(m, body) {
+    const field = (value, weight) => ({ value: text(value), weight });
+    return [field(m.title, 8), field(m.summary, 5), field(m.subject, 3),
+      ...list(m.key_terms).map(k => field(`${text(k.term)} ${text(k.definition)}`, 4)),
+      ...list(m.formulas).map(f => field(`${text(f.name)} ${text(f.expr)} ${text(f.when)}`, 4)),
+      ...list(m.quiz).map(q => field(q.question, 3)),
+      field(body, 1)];
+  }
+
+  async function fetchChecked(path) {
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+    try{const response=await fetch(path,{signal:controller.signal});if(!response.ok)throw new Error(`HTTP ${response.status}`);const body=await response.text();return {text:async()=>body,json:async()=>JSON.parse(body)};}finally{clearTimeout(timer);}
+  }
+
+  function showWarning(message, failed = [], retry = false) {
+    const box = $('load-warning');
+    box.replaceChildren();
+    box.classList.toggle('hidden', !message);
+    if (!message) return;
+    const p = document.createElement('div');
+    p.textContent = mask(message);
+    box.append(p);
+    if (failed.length) {
+      const details = document.createElement('details');
+      const summary = document.createElement('summary');
+      summary.textContent = 'Files that could not be loaded';
+      details.append(summary);
+      const ul = document.createElement('ul');
+      for (const entry of failed) {
+        const li = document.createElement('li');
+        li.textContent = mask(`${entry.path}: ${entry.reason}`);
+        ul.append(li);
+      }
+      details.append(ul);
+      box.append(details);
+    }
+    if (retry) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = 'Retry loading';
+      if (!window.jsyaml?.load || !window.marked?.parse) {
+        b.textContent = 'Reload page';
+        b.addEventListener('click', () => location.reload());
+      } else b.addEventListener('click', loadAllTopics);
+      box.append(b);
+    }
+  }
+
+  const manifestHash='f440bad6e9896274bac8eced194fb033db325a4de0b437e9957f7d0390c730d5';
+  const catalog=new Map(), transfers=new Map();
+  let worker, serial=0, navigation=0, faults=0;
+  async function digest(raw) {
+    if(!globalThis.crypto?.subtle) throw Error('Use HTTPS or localhost to verify content');
+    const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw));
+    return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  }
+  function indexed(entry) {
+    const f=makeSearchFields(entry,'');
+    f.push({value:entry.keywords,weight:4},{value:entry.aliases.join(' '),weight:7},{value:entry.track,weight:3});
+    for(const field of f)field.lower=field.value.toLowerCase();
+    return f;
+  }
+  function validateCatalog(data) {
+    if(!Array.isArray(data)||!data.length)throw Error('Invalid catalog');
+    const seen=new Set(),slug=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+    for(const e of data){
+      if(!record(e)||!safeId(e.id)||!slug.test(e.id)||seen.has(e.id)||!validPillar(e.pillar)||
+        !/^content\/[a-z0-9/-]+\.md$/.test(e.path)||!/^pdfs\/[a-z0-9/-]+\.pdf$/.test(e.pdf)||
+        ![e.title,e.subject,e.track,e.summary,e.keywords,e.last_verified,e.license].every(v=>typeof v==='string'&&v.trim())||
+        !Number.isInteger(e.order)||!Number.isInteger(e.minutes)||e.version!=='2026.12.16-r3'||
+        ![e.contexts,e.aliases,e.prerequisites,e.sources].every(a=>Array.isArray(a)&&a.every(x=>typeof x==='string'))||
+        !/^[a-f0-9]{64}$/.test(e.sha256)||typeof e.capabilities?.assessments!=='boolean'||
+        e.capabilities.assessments!==eligible(e)) throw Error('Invalid or duplicate catalog entry');
+      seen.add(e.id);
+    }
+    if(data.some(e=>e.prerequisites.some(id=>!seen.has(id)||id===e.id)))throw Error('Invalid prerequisite');
+    return data.filter(e=>e.status==='published');
+  }
+  function sendJob(entry,pdf=false) {
+    if(!worker) {
+      worker=new Worker('./catalog-worker.js?v='+RELEASE);
+      worker.onmessage=({data})=>{
+        const job=transfers.get(data.key);
+        if(!job)return;
+        transfers.delete(data.key);
+        if(data.error)job.reject(Error(data.error)); else job.resolve(data.body);
+      };
+      worker.onerror=e=>{
+        e.preventDefault();worker.terminate();worker=null;
+        for(const t of transfers.values())t.reject(Error('Worker unavailable'));
+        transfers.clear();
+      };
+    }
+    return new Promise((resolve,reject)=>{
+      const key=++serial;
+      const timer=setTimeout(()=>{transfers.delete(key);reject(Error('Worker timeout'));},pdf?6800:13000);
+      transfers.set(key,{resolve:x=>{clearTimeout(timer);resolve(x);},reject:e=>{clearTimeout(timer);reject(e);}});
+      if(pdf)worker.postMessage({key,url:entry.pdf,head:true});
+      else worker.postMessage({key,url:new URL(entry.path+'?v='+entry.sha256.slice(0,12),document.baseURI).href,sha:entry.sha256});
+    });
+  }
+  async function fetchLesson(e) {
+    try{return await sendJob(e);}
+    catch {
+      await new Promise(r=>setTimeout(r,320));
+      const raw=await (await fetchChecked(e.path+'?retry='+Date.now())).text();
+      if(await digest(raw)!==e.sha256)throw Error('Checksum mismatch. Refresh the complete release.');
+      return raw;
+    }
+  }
+  const tasks=[];
+  let running=0;
+  function drain(){
+    while(running<4 && tasks.length){
+      running++;
+      const {run,resolve,reject}=tasks.shift();
+      run().then(resolve,reject).finally(()=>{running--;drain();});
+    }
+  }
+  function hydrate(t) {
+    if(!t)return Promise.reject(Error('Unknown lesson'));
+    if(t.ready)return Promise.resolve(t);
+    if(!t.pending)t.pending=new Promise((resolve,reject)=>{
+      const run=async()=>{
+        const e=t.entry, raw=await fetchLesson(e);
+        const parsed=parseTopicFile(raw,e.path,e);
+        if(parsed.meta.title!==e.title||parsed.meta.subject!==e.subject||parsed.meta.version!==e.version||
+           measured(parsed)!==measured(t))throw Error('Lesson metadata differs from catalog');
+        Object.assign(t,parsed,{ready:true,searchFields:t.searchFields});
+        return t;
+      };
+      tasks.push({run,resolve,reject});drain();
+    }).finally(()=>{t.pending=null;});
+    return t.pending;
+  }
+  function cancelNavigation(){
+    navigation++;
+    if(!loading)$('reader').setAttribute('aria-busy','false');
+    if($('load-warning').dataset.lesson){showWarning('');delete $('load-warning').dataset.lesson;}
+  }
+  async function requestLesson(t,action) {
+    cancelNavigation();
+    const ticket=navigation;
+    $('reader').setAttribute('aria-busy','true');
+    if(mobile.matches)closeDrawer(false);
+    try{await hydrate(t);}
+    catch(error){
+      if(ticket===navigation){
+        showWarning('This lesson could not load. '+error.message);
+        const b=document.createElement('button');b.type='button';b.textContent='Retry lesson';
+        b.onclick=()=>requestLesson(t,action);$('load-warning').append(b);$('load-warning').dataset.lesson='true';
+      }
+      return;
+    } finally{if(ticket===navigation)$('reader').setAttribute('aria-busy','false');}
+    if(ticket===navigation)action();
+  }
+  async function loadAllTopics() {
+    if(loading)return;
+    loading=true;
+    $('reader').setAttribute('aria-busy','true');
+    showWarning('');
+    try {
+      if(!window.jsyaml?.load||!window.marked?.parse)throw Error('Required script unavailable. Check your connection.');
+      let raw;
+      for(let attempt=0;attempt<2;attempt++){
+        try{
+          raw=await (await fetchChecked('topics.json?v='+RELEASE+(attempt?'&reload='+Date.now():''))).text();
+          if(await digest(raw)!==manifestHash)throw Error('Manifest mismatch. Refresh after the full release is deployed.');
+          break;
+        }catch(err){if(attempt)throw err;await new Promise(r=>setTimeout(r,350));}
+      }
+      const entries=validateCatalog(JSON.parse(raw));
+      catalog.clear();declaredReadingOnly.clear();
+      for(const e of entries){
+        if(!e.capabilities.assessments)declaredReadingOnly.add(e.id);
+        catalog.set(e.id,{entry:e,meta:e,body:'',path:e.path,pdf:e.pdf,order:e.order,ready:false,searchFields:indexed(e)});
+      }
+      state.topics=[...catalog.values()];
+      loaded=true;incompleteLibrary=false;
+      cleanAssessmentState(state.progress);
+      loading=false;
+      routeFromHash(true);
+      if(new URLSearchParams(location.search).has('qa'))installQA();
+    } catch(err){
+      incompleteLibrary=true;
+      showWarning('Catalog unavailable. '+err.message,[],true);
+    } finally{
+      loading=false;finishLoader();updateNetwork();
+      if(![...catalog.values()].some(t=>t.pending))$('reader').setAttribute('aria-busy','false');
+      if($('search-modal').open)renderSearch($('search-input').value);
+      updateProgress();
+    }
+  }
+  function topicRelevant(t){
+    return pillarOf(t)!=='academics'||t.entry.contexts.includes(Object.keys(contextAliases).find(k=>contextAliases[k]===context));
+  }
+
+  // v4 only stores local study state. Never import active code or UI markup.
+  const backupKey='p001_preimport';
+  let pendingWrite=0;
+  function flushProgress(){
+    if(pendingWrite){clearTimeout(pendingWrite);pendingWrite=0;return saveProgress(true);}
+    return true;
+  }
+  function applyImport(imported,rollback=false){
+    flushProgress();
+    const old=JSON.stringify({...state.progress,bookmarks}), before=storage.get(BOOKMARK_KEY);
+    const next=own(imported,'bookmarks')?normalizeBookmarks(imported.bookmarks):bookmarks;
+    next.questions=next.questions.filter(x=>!isReadingOnlyId(x.topicId));
+    const clean=cleanAssessmentState({...imported,bookmarks:next});
+    const raw=mask(JSON.stringify(clean));
+    if(raw.length>3000000||(!rollback&&!storage.set(backupKey,old)))throw Error('Backup unavailable');
+    if(!storage.set(BOOKMARK_KEY,JSON.stringify(next)))throw Error('Insufficient storage');
+    if(!storage.set('p001_progress',raw)){
+      storage.set(BOOKMARK_KEY,before||JSON.stringify(bookmarks));throw Error('Insufficient storage');
+    }
+    state.progress=clean;bookmarks=next;syncBookmarkButtons();renderSidebar();renderResume();
+    if(baseView==='portfolio')renderPortfolio();
+  }
+  function rollbackImport(){
+    try{
+      const raw=storage.get(backupKey);
+      if(!raw)return notify('No pre-import snapshot on this device.');
+      if(!confirm('Replace current progress and bookmarks with the pre-import snapshot?'))return;
+      applyImport(normalizeProgress(JSON.parse(raw)),true);
+      notify('Progress restored.');
+    }catch{notify('Restore failed. Check storage space.');}
+  }
+  function concepts(){
+    const rows=[];
+    for(const [id,items] of Object.entries(state.progress.mastery.items)){
+      const t=topicById(id);if(!measured(t))continue;
+      const groups=new Map();
+      for(const r of Object.values(items)){
+        const name=r.concept||ASSESSMENT_LABELS[r.mode]||'Review';
+        const row=groups.get(name)||{id,name,attempts:0,correct:0,cleared:0,items:0};
+        row.items++;row.attempts+=r.attempts;row.correct+=r.correct;if(r.cleared)row.cleared++;
+        groups.set(name,row);
+      }
+      rows.push(...groups.values());
+    }
+    return rows.sort((a,b)=>a.correct/a.attempts-b.correct/b.attempts);
+  }
+  function recommend(){
+    const ordered=reviewItems();
+    const priority=ordered.find(x=>x.due)||ordered.find(x=>x.weak);
+    const t=priority?.topic||state.topics.find(t=>measured(t)&&topicRelevant(t)&&!state.progress.visited.includes(t.meta.id))||topicById(state.progress.lastTopic);
+    const rows=concepts().slice(0,5);
+    return '<section class="queue-section"><h3>Recommended next</h3>'+
+      (measured(t)?'<button type="button" class="queue-topic" data-topic="'+esc(t.meta.id)+'">'+esc(t.meta.title)+'</button>':'')+
+      (rows.length?'<h3>Concept progress</h3>'+rows.map(r=>'<p class="when">'+esc(topicById(r.id)?.meta.title)+' · '+esc(r.name)+' · '+r.correct+'/'+r.attempts+' correct · '+r.cleared+'/'+r.items+' cleared</p>').join(''):'')+
+      '<button type="button" class="primary-btn" data-exam>Timed mixed drill</button></section>';
+  }
+  function reviewAllowed(){return !['skills','business'].includes(baseView)&&(baseView!=='topic'||measured(topicById(state.currentId)));}
+  async function prepareReview(){
+    if(!reviewAllowed())openPillar('academics',{focus:false});
+    openDrawer(false);switchPanel('review');
+    const rows=state.topics.filter(t=>measured(t)&&!t.ready&&(state.progress.mastery.items[t.meta.id]||state.progress.missedByTopic[t.meta.id]));
+    const res=await Promise.allSettled(rows.map(hydrate));
+    if(panelView==='review'&&rows.length)renderSidebar();
+    if(res.some(r=>r.status==='rejected'))notify('Some review items could not load. Reopen Review Plan to retry.');
+  }
+  async function sampleTopics(limit){
+    const pool=state.topics.filter(t=>measured(t)&&(topicRelevant(t)||t.meta.id===state.currentId));
+    // Include a second language lesson during an English drill, without scoring other Skills.
+    if(topicById(state.currentId)?.entry.track==='English')pool.sort((a,b)=>Number(b.entry.track==='English')-Number(a.entry.track==='English'));
+    const chosen=[],current=topicById(state.currentId);
+    if(measured(current))chosen.push(current);
+    if(current?.entry.track==='English')chosen.push(...pool.filter(t=>t!==current&&t.entry.track==='English').slice(0,limit-1));
+    for(const t of pool.filter(t=>t.ready&&!chosen.includes(t)))if(chosen.length<limit)chosen.push(t);
+    const remaining=pool.filter(t=>!chosen.includes(t));
+    while(chosen.length<limit&&remaining.length)chosen.push(remaining.splice(Math.floor(Math.random()*remaining.length),1)[0]);
+    const results=await Promise.allSettled(chosen.map(hydrate));
+    return results.filter(r=>r.status==='fulfilled').map(r=>r.value);
+  }
+  let examTimer=0,examRun=0;
+  function exitExam(){
+    examRun++;clearInterval(examTimer);closeDialog($('exam-modal'));$('exam-body').replaceChildren();
+  }
+  function offerExam(){
+    const panel=$('exam-body');
+    panel.innerHTML='<p>Six multiple-choice questions across three lessons. You have five minutes from the first question. Results stay in this dialog and never change your progress.</p><button class="primary-btn" id="exam-start">Begin five-minute drill</button>';
+    showDialog($('exam-modal'));
+    $('exam-start').onclick=async()=>{
+      const current=++examRun;panel.textContent='Preparing questions…';
+      const topics=await sampleTopics(3);
+      if(current!==examRun)return;
+      const qs=topics.flatMap(t=>['easy','medium'].map(d=>{
+        const pool=assessmentBank(t).filter(i=>i.mode==='quiz'&&i.type==='mc'&&i.difficulty===d);
+        return pool[Math.floor(Math.random()*pool.length)];
+      })).filter(Boolean);
+      if(qs.length!==6){panel.textContent='Three full lessons are required. Reconnect and try again.';return;}
+      const deadline=Date.now()+300000,answers=[];
+      function finish(){
+        clearInterval(examTimer);
+        panel.innerHTML='<h3>'+qs.filter((q,i)=>q.answer===answers[i]).length+' of 6 correct</h3>'+qs.map((q,i)=>'<p><b>'+esc(q.question)+'</b><br>Your answer · '+esc(answers[i]??'Skipped')+'<br>Key · '+esc(q.answer)+'<br>'+esc(q.explanation)+'</p>').join('');
+      }
+      function tick(){
+        const seconds=Math.ceil((deadline-Date.now())/1000);
+        if(seconds<=0){finish();return false;}
+        $('exam-time').textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+        return true;
+      }
+      function show(){
+        const q=qs[answers.length];
+        if(!q){finish();return;}
+        panel.innerHTML='<p><span id="exam-time" role="timer"></span> remaining · '+(answers.length+1)+' of 6</p><h3 tabindex="-1">'+esc(q.question)+'</h3>'+q.choices.map((v,i)=>'<button type="button" class="queue-topic" data-pick="'+i+'">'+esc(v)+'</button>').join('')+'<button id="exam-done">Finish early</button>';
+        tick();panel.querySelector('h3')?.focus();
+        for(const b of panel.querySelectorAll('[data-pick]'))b.onclick=()=>{if(tick()){answers.push(q.choices[b.dataset.pick]);show();}};
+        $('exam-done').onclick=finish;
+      }
+      examTimer=setInterval(tick,500);show();
+    };
+  }
+  function editDistanceOne(a,b){
+    if(a.length<4||Math.abs(a.length-b.length)>1)return false;
+    if(a.length>b.length)return editDistanceOne(b,a);
+    let i=0,j=0,d=0;
+    while(i<a.length&&j<b.length){
+      if(a[i]===b[j]){i++;j++;continue;}
+      if(++d>1)return false;
+      if(a.length===b.length)i++;
+      j++;
+    }
+    return d+b.length-j<=1;
+  }
+  function commands(query){
+    const jobs=[
+      ['Open Review Plan',prepareReview],['Toggle theme',()=>$('theme-toggle').click()],
+      ['Export progress',()=>$('export-btn').click()],['Import progress',()=>$('import-btn').click()],
+      ['Restore pre-import snapshot',rollbackImport],['Clear local data',clearLocal],
+      ['Start timed exam simulation',offerExam],['Trust Charter',()=>openInfo('trust')],['Local Impact Ledger',()=>openInfo('portfolio')],
+      ['Open study pack code',()=>showDialog($('pack-modal'))],
+      ...Object.entries(PACKS).map(([id,p])=>[p.title,()=>openPack(id)])
+    ];
+    if(state.currentId){
+      jobs.push(['Print or save PDF',()=>$('print-trigger').click()]);
+      ['Full Reader','Quick Review','Flip Cards','Cram Mode','Book'].forEach((name,i)=>jobs.push(['Switch to '+name,()=>setReaderMode(readerModes[i])]));
+    }
+    return jobs.filter(([title])=>query.split(/\s+/).every(s=>title.toLowerCase().includes(s))).map(([title,action])=>({action,topic:{meta:{title,subject:'Command'}},snippet:'Run on this device'}));
+  }
+  function openPackCode(){
+    try{
+      const raw=$('pack-code').value.trim();
+      if(raw.length>200000)throw Error();
+      const input=JSON.parse(raw);
+      if(input.brand!=='HALLWENG'||input.version!==1||!Array.isArray(input.topics))throw Error();
+      const ids=[...new Set(input.topics.map(t=>t.id))];
+      if(!ids.length||ids.some(id=>!topicById(id)))throw Error();
+      closeDialog($('pack-modal'));$('pack-code').value='';
+      const code='group-'+ids.join('.');
+      PACKS[code]={title:'Classroom review',ids};openPack(code);
+    }catch{$('pack-error').textContent='Paste a valid HALLWENG classroom code containing available study topics.';}
+  }
+  function installQA(){
+    if($('pilot'))return;
+    const box=document.createElement('details');box.id='pilot';
+    box.innerHTML='<summary>Pilot QA · local checks</summary><p>Checks all lessons and PDF headers. This uses additional data.</p><button id="audit-run">Check library</button><button disabled id="audit-save">Export report</button><pre role="status" id="audit-result"></pre>';
+    $('main-content').prepend(box);
+    $('audit-run').onclick=async()=>{
+      const run=$('audit-run'),result=$('audit-result');run.disabled=true;
+      const report={release:RELEASE,manifest:'verified',topics:catalog.size,missingPDF:[],failed:[],gaps:[],runtimeErrors:faults};
+      let n=0;
+      async function check(){
+        while(n<state.topics.length){
+          const t=state.topics[n++];result.textContent='Checking '+n+' / '+catalog.size;
+          try{await hydrate(t);if(measured(t))for(const d of LEVELS){
+            const p=levelPlan(t,'quiz',d,1);
+            if(p.items.length<p.target)report.gaps.push([t.meta.id,d,p.items.length,p.target]);
+          }}catch{report.failed.push(t.meta.id);}
+          const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),7000);
+          try{const res=await fetch(pdfUrl(t),{method:'HEAD',redirect:'error',signal:ctrl.signal});
+            if(!res.ok||!res.headers.get('content-type')?.includes('application/pdf'))report.missingPDF.push(t.meta.id);
+          }catch{report.missingPDF.push(t.meta.id);}finally{clearTimeout(timer);}
+        }
+      }
+      await Promise.all(Array.from({length:4},check));
+      try{const s=await navigator.storage.estimate();report.originQuota=s.quota;report.originUsage=s.usage;}catch{}
+      report.progressBytes=new Blob([storage.get('p001_progress')||'']).size;report.runtimeErrors=faults;
+      result.textContent=JSON.stringify(report,null,2);run.disabled=false;
+      const save=$('audit-save');save.disabled=false;
+      save.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([result.textContent],{type:'application/json'}));a.download='hallweng-qa.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
+    };
+  }
+  function groupedTopics() {
+    const groups = new Map();
+    for (const t of state.topics.filter(t => pillarOf(t) === activePillar && topicRelevant(t))) {
+      if (!groups.has(t.meta.subject)) groups.set(t.meta.subject, []);
+      groups.get(t.meta.subject).push(t);
+    }
+    return [...groups.entries()].map(([name,items])=>[name,items.sort((a,b)=>a.order-b.order)]).sort((a,b) => a[0].localeCompare(b[0], 'en'));
+  }
+
+  function setContext(value) {
+    if (!CONTEXTS.includes(value) || !hasAcademicContext()) return;
+    context = value;
+    $('student-context').value = context;
+    if (!storage.set('p001_student_context', Object.keys(contextAliases).find(k=>contextAliases[k]===context))) notify('Study level changed for this session only.');
+    bookFilter = '';
+    if (!state.currentId) {if(activePack)openPack(activePack,{updateHash:false});else renderLanding(false);}
+    else { renderSidebar(); refreshBooklet(); }
+  }
+
+  function topicById(id) { return catalog.get(id); }
+
+  function quizEntries(topic) {
+    const items = list(topic.meta.quiz);
+    const used = new Set();
+    const reserved = new Set(items.map(q => q.id).filter(safeId));
+    return items.map((question, index) => {
+      let id = question.id;
+      if (!safeId(id) || used.has(id)) {
+        id = `p001-question-${index + 1}`;
+        while (reserved.has(id) || used.has(id)) id += '-';
+      }
+      used.add(id);
+      return { question, id };
+    });
+  }
+
+  function savedMissed(topic) {
+    const ids = new Set(list(state.progress.missedByTopic[topic.meta.id]));
+    if(!ids.size)return [];
+    return assessmentBank(topic).filter(item=>item.mode==='quiz' && ids.has(item.id));
+  }
+
+  function updateNetwork() {
+    const offline = navigator.onLine === false;
+    $('connection-line').dataset.offline = String(offline);
+    const pill = $('network-status');
+    pill.textContent = offline ? 'Offline' : 'Online';
+    pill.classList.toggle('offline', offline);
+    $('network-detail').textContent = offline ? (state.topics.length ? 'Loaded topics still work. Keep this page open.' : 'No catalog available yet. Reconnect to load the library.') : 'Study at your own pace.';
+  }
+
+  function displaySubject(subject) {
+    return subject === SUBJECTS[1] ? 'Statistics & Probability' : subject;
+  }
+
+  function coverStyle(subject) {
+    if (subject === SUBJECTS[0]) return 'math';
+    if (subject === SUBJECTS[1]) return 'stats';
+    if (subject === SUBJECTS[2]) return 'physics';
+    return 'other';
+  }
+
+  function flatShelf() { return lowData || reducedMotion.matches || lowPower || !window.CSS?.supports('transform-style', 'preserve-3d'); }
+  // Desktop keeps three covers even in low-power mode. Native scroll-snap is mobile only.
+  function nativeShelf() { return mobile.matches && flatShelf(); }
+
+  // Queue spans all loaded topics, even when the Library is filtered.
+  function queueStats() {
+    const rows = state.topics.filter(measured).map(topic => {
+      const id = topic.meta.id;
+      return { topic, missed: savedMissed(topic).length, score: state.progress.bestQuiz[id],
+        visited: state.progress.visited.includes(id) };
+    });
+    const scores = rows.filter(r => typeof r.score === 'number');
+    return { rows, visited: rows.filter(r => r.visited).length,
+      avg: scores.length ? Math.round(scores.reduce((sum, r) => sum + r.score, 0) / scores.length) : null,
+      mastered: Object.entries(state.progress.levels).filter(([id])=>measured(topicById(id))).flatMap(([,rows])=>Object.values(rows)).filter(row=>row.completed.includes(10)).length,
+      pending: rows.reduce((sum, r) => sum + r.missed, 0) };
+  }
+
+  function weakRows(rows) {
+    return rows.filter(r => r.missed || !r.visited || typeof r.score !== 'number' || r.score < 80)
+      .sort((a, b) => (a.score ?? -1) - (b.score ?? -1) || b.missed - a.missed || a.topic.meta.title.localeCompare(b.topic.meta.title));
+  }
+
+  function switchPanel(view, focus = true) {
+    if(view==='review'&&!reviewAllowed())return;
+    panelView = view;
+    openBook = null; bookFilter = '';
+    if (view === 'menu' || view === 'library') {
+      const subject = topicById(state.currentId)?.meta.subject;
+      if (groupedTopics().some(([name]) => name === subject)) activeBook = subject;
+    }
+    renderSidebar();
+    $('sidebar').scrollTop = 0;
+    if (focus) (view === 'menu' || view === 'library' ? $('shelf-stage') || $('menu-review') : $('back-menu'))?.focus({preventScroll:true});
+  }
+
+  function renderMenu(nav) {
+    const readingOnly=!reviewAllowed();
+    const pending=readingOnly?0:Object.entries(state.progress.mastery.items).reduce((count,[id,items])=>count+(measured(topicById(id))?Object.values(items).filter(r=>!r.cleared||r.due<=Date.now()||r.correct/r.attempts<.8).length:0),0);
+    nav.insertAdjacentHTML('beforeend', `<div class="menu-features"><p class="eyebrow menu-section-label">STUDY TOOLS</p>
+      ${readingOnly?'':`<button type="button" class="feature-row" id="menu-review"><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 3 6m-3-6V6m0 6h6m2-4v5l3 2"/></svg></span><span class="feature-copy"><strong>Review Plan</strong><small>Due today · Weak spots · Mastery progress</small></span>${pending ? `<span class="queue-badge" aria-label="${pending} pending missed questions">${pending}</span>` : ''}<span class="feature-chevron" aria-hidden="true">›</span></button>`}
+      <button type="button" class="feature-row" id="menu-bookmarks"><span class="feature-icon" aria-hidden="true">${bookmarkIcon}</span><span class="feature-copy"><strong>Bookmarks</strong><small>Saved topics, questions &amp; formulas</small></span><span id="bookmark-count" class="queue-badge${bookmarkCount() ? '' : ' hidden'}">${bookmarkCount()}</span><span class="feature-chevron" aria-hidden="true">›</span></button>
+      </div>`);
+  }
+
+  function renderQueue(nav) {
+    const stats = queueStats();
+    const missed = stats.rows.filter(r => r.missed).sort((a,b) => b.missed-a.missed || (a.score??-1)-(b.score??-1));
+    const weak = weakRows(stats.rows);
+    const row = (r, isMissed) => `<button type="button" class="queue-topic" ${isMissed ? 'data-queue-practice' : 'data-topic'}="${esc(r.topic.meta.id)}"><span><strong>${esc(r.topic.meta.title)}</strong><small>${isMissed ? `${r.missed} missed · Retake` : !r.visited ? 'Not visited · Open topic' : r.missed ? `${r.missed} missed · Open topic` : typeof r.score !== 'number' ? 'No quiz score · Open topic' : 'Open topic'}</small></span>${typeof r.score === 'number' ? `<span class="nav-score">${r.score}%</span>` : ''}</button>`;
+    nav.innerHTML = `<button type="button" id="back-menu" class="back-shelf">← Back to Menu</button><p class="menu-intro">Saved on this browser. Academics and English across study levels.</p>${recommend()}
+      ${measured(topicById(state.progress.lastTopic)) ? `<section class="queue-section"><h3>Continue reading</h3><button type="button" class="queue-topic" data-topic="${esc(state.progress.lastTopic)}"><span>${esc(topicById(state.progress.lastTopic).meta.title)}</span><span aria-hidden="true">→</span></button></section>` : ''}<section class="queue-section"><h3>Local study stats</h3><div class="queue-stats"><div><strong>${stats.visited}/${stats.rows.length}</strong><small>Visited</small></div><div><strong>${stats.avg === null ? '—' : stats.avg+'%'}</strong><small>Best avg.</small></div><div><strong>${stats.mastered}</strong><small>Level 10 tracks</small></div></div><p class="queue-note">Best average is the legacy quiz average. Level 10 tracks count complete progression tracks, not whole-syllabus credentials.</p></section>
+      <section class="queue-section cram-launch"><p class="eyebrow">SHORT ON TIME?</p><h3>5-Minute Cram</h3><p>Up to 5 questions from weak topics, with formulas and common mistakes. No timer or score penalty.</p><button type="button" class="primary-btn" id="start-cram" ${stats.rows.length ? '' : 'disabled'}>Start rapid drill →</button></section>
+      ${masteryPanel()}${paretoHtml()}<section class="queue-section"><h3>Missed questions <span class="queue-badge">${stats.pending}</span></h3>${missed.length ? missed.map(r=>row(r,true)).join('') : '<p class="queue-note">No saved mistakes yet. Try a topic quiz to build your review queue.</p><button type="button" class="queue-library" id="queue-library">Browse Library →</button>'}</section>
+      <section class="queue-section"><h3>Weak topics</h3><p class="queue-note">Unvisited or unscored first, then lowest best scores. Includes unscored topics, scores below 80% or saved mistakes.</p>${weak.length ? weak.map(r=>row(r,false)).join('') : '<p class="queue-note">No weak topics identified yet.</p>'}</section>`;
+  }
+
+  function cramItems() {
+    const { rows } = queueStats();
+    const weak = weakRows(rows);
+    // Prioritize recorded misses, then round-robin weak topics, then fill from other topics.
+    const ordered = [...weak, ...rows.filter(r=>!weak.includes(r))];
+    const pools = ordered.map(r=>({topic:r.topic, entries:assessmentBank(r.topic).filter(i=>i.mode==='quiz'&&i.type==='mc').map(i=>({id:i.id,question:{question:i.question,choices:i.choices.map((c,j)=>`${String.fromCharCode(65+j)}. ${c}`),answer:String.fromCharCode(65+i.choices.indexOf(i.answer)),difficulty:i.difficulty,explanation:i.explanation}}))}));
+    const selected = [], seen = new Set();
+    function add(topic, entry) {
+      const key = JSON.stringify([topic.meta.id, entry.id]);
+      if (selected.length < 5 && !seen.has(key)) { seen.add(key); selected.push({topic, ...entry}); }
+    }
+    function roundRobin(buckets) {
+      for (let i=0; selected.length<5 && buckets.some(b=>b.entries.length>i);i++) {
+        for (const b of buckets) if (b.entries[i]) add(b.topic,b.entries[i]);
+      }
+    }
+    roundRobin(pools.map(b=>({...b,entries:b.entries.filter(e=>list(state.progress.missedByTopic[b.topic.meta.id]).includes(e.id))})));
+    roundRobin(pools.filter(b=>weak.some(r=>r.topic===b.topic)));
+    roundRobin(pools);
+    return selected;
+  }
+
+  function startCram() {
+    const items = cramItems();
+    if (!items.length) { notify('No quiz questions are available yet.'); return; }
+    state.progress.activity.cramSessions++;saveProgress();
+    const topics = [...new Set(items.map(e=>e.topic))];
+    const notes = topics.map(t=>{
+      const formulas = list(t.meta.formulas).slice(0,2);
+      const mistakes = list(t.meta.worked_problems).map(p=>text(p.common_mistakes)).filter(Boolean).slice(0,1);
+      return `<div class="cram-reference"><strong>${esc(t.meta.title)}</strong>${formulas.map(f=>`<div class="cram-formula"><span>${esc(f.name)}</span><code>${esc(f.expr)}</code></div>`).join('')}${mistakes.map(m=>`<p><strong>Watch out:</strong> ${esc(m)}</p>`).join('')}${!formulas.length && !mistakes.length ? '<p class="when">No formula or mistake note listed.</p>' : ''}</div>`;
+    }).join('');
+    const box = $('cram-content');
+    box.innerHTML = `<p class="muted">${items.length} questions · about 5 minutes. Your best full-quiz scores will not change. Each answer updates your saved mistakes.</p><details class="cram-notes" open><summary>Formula strip &amp; common mistakes</summary>${notes}</details><div id="cram-questions"></div><div id="cram-status" role="status" aria-live="polite">0 of ${items.length} answered</div><button type="button" id="cram-return" class="cram-return">← Return to Review Plan</button>`;
+    $('cram-return').addEventListener('click',endCram);
+    let answered=0, correct=0;
+    items.forEach(({topic,question,id}, index)=>{
+      const card=document.createElement('section'); card.className='quiz-card cram-card';
+      card.innerHTML=`<div class="card-kicker"><span>${index+1} / ${items.length}</span><span>${esc(question.difficulty || 'normal')}</span></div><p class="when">${esc(topic.meta.title)}</p><div class="bookmark-card-heading"><h3 id="cram-question-${index}">${esc(question.question)}</h3>${bookmarkButton('questions', {topicId:topic.meta.id, questionId:id, question:text(question.question)})}</div><div class="choices" role="group" aria-labelledby="cram-question-${index}"></div><div class="explanation hidden" aria-live="polite"><strong>Why:</strong> ${esc(question.explanation || 'No explanation supplied.')}</div>`;
+      const right=correctChoiceIndex(question);
+      const buttons=list(question.choices).map((choice,i)=>{
+        const c=choiceInfo(choice,i), b=document.createElement('button'); b.type='button';b.className='quiz-choice';
+        b.innerHTML=`<span class="choice-letter">${esc(c.letter)}</span><span class="choice-text">${esc(c.label)}</span><span class="choice-feedback"></span>`;
+        b.addEventListener('click',()=>{
+          if(card.dataset.done)return;card.dataset.done='1';answered++;
+          const ok=i===right; if(ok)correct++;
+          buttons.forEach((button,j)=>{button.disabled=true;if(j===right || j===i){button.classList.add(j===right?'correct':'wrong');button.querySelector('.choice-feedback').textContent=j===right?'✔ Correct':'✘ Wrong';}});
+          card.querySelector('.explanation').classList.remove('hidden');
+          const item=assessmentBank(topic).find(item=>item.id===id && item.mode==='quiz');
+          if(item){recordAssessment(topic,item,ok);diagnosisUI(card.querySelector('.explanation'),topic,item,!ok);}
+          saveProgress();
+          const status=$('cram-status');
+          status.textContent=answered===items.length?`Score: ${correct}/${items.length} (${Math.round(correct/items.length*100)}%). Saved mistakes updated.`:`${answered} of ${items.length} answered`;
+        });
+        card.querySelector('.choices').append(b);return b;
+      });
+      $('cram-questions').append(card);
+    });
+    showDialog($('cram-modal'));
+    $('cram-modal').scrollTop=0; $('cram-close').focus();
+  }
+
+  function endCram() {
+    if (!$('cram-modal').open) return;
+    closeDialog($('cram-modal'));
+    if (!state.currentId && loaded && !['trust','portfolio'].includes(baseView) && !activePack)renderLanding();
+    openDrawer(); switchPanel('review');
+  }
+
+  function renderSidebar() {
+    clearTimeout(shelfScrollTimer);
+    const nav = $('topic-nav');
+    syncView();
+    $('sidebar').dataset.view = panelView;
+    const academic = hasAcademicContext();
+    const neutral = ['landing','trust','portfolio'].includes(baseView);
+    const panelTitle = panelView === 'review' ? 'Review Plan' : panelView === 'bookmarks' ? 'Bookmarks' : neutral ? 'Study space' : PILLAR_INFO[activePillar].title;
+    $('panel-title').textContent = panelTitle;
+    $('panel-eyebrow').textContent = panelView === 'review' ? 'LOCAL PRACTICE' : panelView === 'bookmarks' ? 'SAVED FOR LATER' : academic ? 'YOUR LIBRARY' : neutral ? 'HALLWENG' : 'YOUR WORKSPACE';
+    const count = $('library-count');
+    count.classList.toggle('hidden', !academic || !['menu','library'].includes(panelView));
+    if (!academic) count.textContent = '';
+    if (panelView === 'review') { renderQueue(nav); return; }
+    if (panelView === 'bookmarks') { renderBookmarks(nav); return; }
+    if (neutral) {
+      nav.innerHTML = '<p class="workspace-hint">Choose a pillar to open its workspace.</p>';
+      renderMenu(nav); return;
+    }
+    if (!academic) {
+      const info=PILLAR_INFO[activePillar];
+      nav.innerHTML=`<button type="button" class="back-shelf" data-home>← Back to Hello there :)</button><p class="workspace-hint">${esc(info.focus)} · Reading library</p><section class="workspace-sidebar-plan" aria-label="Published lessons">${readingLibrary(activePillar,true)}</section>`;
+      renderMenu(nav);return;
+    }
+    const groups = groupedTopics();
+    const back = ''; // The shelf is the default menu; only topic lists need Back to shelf.
+    const total = groups.reduce((sum, [,topics]) => sum + topics.length, 0);
+    const pillarTotal = state.topics.filter(t => pillarOf(t) === activePillar).length;
+    $('library-count').textContent = loaded ? (activePillar === 'academics' ? `${total} of ${pillarTotal} topics · ${context}` : `${pillarTotal} published ${pillarTotal === 1 ? 'topic' : 'topics'} · ${PILLAR_INFO[activePillar].focus}`) : 'Loading your library…';
+    if (!groups.some(([subject]) => subject === activeBook)) activeBook = groups[Math.min(1, groups.length-1)]?.[0] || null;
+    if (!groups.some(([subject]) => subject === openBook)) { openBook = null; bookFilter = ''; }
+    if (!groups.length) { nav.innerHTML = `${back}<div class="pillar-sidebar-empty">${PILLAR_INFO[activePillar].icon}<p>${loaded ? (activePillar === 'academics' ? 'No topics available at this study level.' : 'New modules will appear here when published.') : 'Loading topics…'}</p><button type="button" data-pillar="academics" ${activePillar === 'academics' ? 'class="hidden"' : ''}>Explore Academics →</button></div>`; renderMenu(nav); return; }
+    if (openBook) {
+      const topics = groups.find(([subject]) => subject === openBook)[1];
+      nav.innerHTML = `${back}<button type="button" id="back-shelf" class="back-shelf">← Back to shelf</button><h3 class="book-list-title">${esc(displaySubject(openBook))}</h3><label class="sr-only" for="book-filter">Filter topics</label><input id="book-filter" type="search" placeholder="Filter topics…" value="${esc(bookFilter)}" autocomplete="off"><div id="book-topic-list"></div>`;
+      renderBookRows(topics);
+      renderMenu(nav);
+      return;
+    }
+    const index = groups.findIndex(([subject]) => subject === activeBook);
+    const flat = nativeShelf();
+    const flatDesktop = !mobile.matches && flatShelf();
+    nav.innerHTML = `${back}<div class="shelf-stage${flat ? ' flat-shelf' : flatDesktop ? ' flat-desktop' : ''}" id="shelf-stage" aria-label="Book carousel" tabindex="0">${groups.map(([subject, topics], i) => {
+      const visited = topics.filter(t => state.progress.visited.includes(t.meta.id)).length;
+      const selected = i === index;
+      let pos = 'offstage';
+      if (selected) pos = 'front';
+      else if (groups.length > 2 && i === (index - 1 + groups.length) % groups.length) pos = 'left';
+      else if (i === (index + 1) % groups.length) pos = 'right';
+      return `<button type="button" class="book-cover cover-${coverStyle(subject)} ${pos}" data-book-index="${i}" aria-label="${esc(displaySubject(subject))}, ${topics.length} topics, ${visited} visited. Open topics" ${selected ? 'aria-current="true"' : ''} ${!flat && (pos === 'offstage' || (mobile.matches && !selected)) ? 'tabindex="-1" aria-hidden="true"' : ''}><span class="cover-series">HALLWENG / STUDY LIBRARY</span><span class="cover-rule"></span><span class="cover-title">${esc(displaySubject(subject))}</span><span class="cover-count">${topics.length} ${topics.length === 1 ? 'topic' : 'topics'}</span><span class="cover-progress"><span class="cover-track"><span style="width:${visited/topics.length*100}%"></span></span><span>${visited}/${topics.length} visited</span></span></button>`;
+    }).join('')}</div><div class="shelf-controls"><button type="button" id="book-prev" aria-label="Previous book" ${groups.length<2?'disabled':''}>←</button><span id="shelf-position" class="sr-only" aria-live="polite">${index+1} / ${groups.length}</span>${groups.length>4?'<select id="choose-book" aria-label="Choose a book">'+groups.map(([subject],i)=>'<option value="'+i+'" '+(i===index?'selected':'')+'>'+esc(displaySubject(subject))+'</option>').join('')+'</select>':''}<div class="shelf-dots ${groups.length>4?'hidden':''}" aria-label="Choose a book">${groups.map(([subject],i)=>`<button type="button" data-book-dot="${i}" aria-label="Select ${esc(displaySubject(subject))}" aria-pressed="${i===index}"><span></span></button>`).join('')}</div><button type="button" id="book-next" aria-label="Next book" ${groups.length<2?'disabled':''}>→</button></div><button type="button" id="open-book" class="primary-btn">Open ${esc(displaySubject(activeBook))}</button><p class="shelf-hint">Swipe or use the arrows to browse.</p>`;
+    renderMenu(nav);
+    if (flat) {
+      const stage = $('shelf-stage');
+      const cover = stage.children[index];
+      // Defer until the panel has a layout; no recurring animation loop.
+      requestAnimationFrame(() => { if (stage.isConnected && cover) stage.scrollLeft += cover.getBoundingClientRect().left + cover.offsetWidth/2 - stage.getBoundingClientRect().left - stage.clientWidth/2; });
+    }
+  }
+
+  function renderBookRows(topics = groupedTopics().find(([subject])=>subject===openBook)?.[1] || []) {
+    const query = bookFilter.trim().toLowerCase();
+    $('book-topic-list').innerHTML = topics.map((t,i) => ({t,i})).filter(({t}) => `${t.meta.title} ${t.meta.id}`.toLowerCase().includes(query)).map(({t,i}) => {
+      const id = t.meta.id, active = state.currentId === id;
+      const score = measured(t) && own(state.progress.bestQuiz,id) ? `<span class="nav-score" aria-label="Best quiz score ${state.progress.bestQuiz[id]} percent">${state.progress.bestQuiz[id]}%</span>` : '';
+      return `<button type="button" class="nav-item${active?' active':''}" data-topic="${esc(id)}" title="${esc(t.meta.title)}"${active?' aria-current="page"':''}><span class="nav-index">${String(i+1).padStart(2,'0')}</span><span class="nav-title">${esc(t.meta.title)}</span>${score}</button>`;
+    }).join('') || '<p class="muted">No matching topics.</p>';
+  }
+
+  function selectBook(index, focus = false) {
+    const groups = groupedTopics();
+    if (!groups.length) return;
+    index = (index % groups.length + groups.length) % groups.length;
+    activeBook = groups[index][0];
+    const stage = $('shelf-stage');
+    if (!stage || stage.children.length !== groups.length || openBook) {
+      renderSidebar();
+    } else {
+      const flat = stage.classList.contains('flat-shelf');
+      [...stage.children].forEach((cover, i) => {
+        const [subject, topics] = groups[i];
+        const visited = topics.filter(t => state.progress.visited.includes(t.meta.id)).length;
+        const selected = i === index;
+        const position = selected ? 'front' : groups.length > 2 && i === (index - 1 + groups.length) % groups.length ? 'left' : i === (index + 1) % groups.length ? 'right' : 'offstage';
+        cover.classList.remove('front', 'left', 'right', 'offstage');
+        cover.classList.add(position);
+        const hidden = !flat && (position === 'offstage' || (mobile.matches && !selected));
+        cover.tabIndex = hidden ? -1 : 0;
+        if (hidden) cover.setAttribute('aria-hidden', 'true'); else cover.removeAttribute('aria-hidden');
+        if (selected) cover.setAttribute('aria-current', 'true'); else cover.removeAttribute('aria-current');
+        cover.setAttribute('aria-label', `${displaySubject(subject)}, ${topics.length} topics, ${visited} visited. Open topics`);
+      });
+      if($('choose-book'))$('choose-book').value=String(index);
+      $('shelf-position').textContent = `${index+1} / ${groups.length}`;
+      $('open-book').textContent = `Open ${displaySubject(activeBook)}`;
+      $('topic-nav').querySelectorAll('[data-book-dot]').forEach((dot,i)=>dot.setAttribute('aria-pressed',String(i===index)));
+      if (flat) {
+        const cover = stage.children[index];
+        stage.scrollLeft += cover.getBoundingClientRect().left + cover.offsetWidth/2 - stage.getBoundingClientRect().left - stage.clientWidth/2;
+      }
+    }
+    if (focus) $('shelf-stage')?.focus({preventScroll:true});
+  }
+
+  function moveBook(delta, focus = false) {
+    selectBook(groupedTopics().findIndex(([subject])=>subject===activeBook)+delta, focus);
+  }
+
+  function drillBook(subject = activeBook) {
+    if (!groupedTopics().some(([name])=>name===subject)) return;
+    panelView = 'library'; openBook = activeBook = subject; bookFilter = ''; renderSidebar();
+    $('sidebar').scrollTop = 0;
+    $('back-shelf')?.focus({preventScroll:true});
+  }
+
+  function renderResume() {
+    const topic = topicById(state.progress.lastTopic);
+    for (const id of ['resume-banner', 'mobile-resume']) {
+      const box = $(id);
+      if (!hasAcademicContext() || !topic || topic.meta.id === state.currentId || (id === 'mobile-resume' && !state.currentId)) {
+        box.classList.add('hidden'); box.replaceChildren(); continue;
+      }
+      box.classList.remove('hidden');
+      box.innerHTML = `<p class="eyebrow">CONTINUE READING</p><strong>${esc(topic.meta.title)}</strong><button type="button" class="primary-btn"${id === 'resume-banner' ? ' id="resume-btn"' : ''} data-topic="${esc(topic.meta.id)}">Continue where you left off <span aria-hidden="true">→</span></button>`;
+    }
+  }
+
+  function setHash(id) {
+    const url = new URL(location.href);
+    url.hash = id === null ? '' : `topic=${encodeURIComponent(id)}`;
+    if (url.href !== location.href) history.pushState(null, '', url);
+  }
+
+  function resetScroll() {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    updateProgress();
+  }
+
+  function restoreConnectionLine() {
+    const line = $('connection-line');
+    $('main-content').insertBefore(line, $('release-warning'));
+  }
+
+  const actionIcons = {
+    quiz: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="m8 12 2 2 5-5m-7 8h7"/></svg>',
+    print: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7zM16 11h1"/></svg>',
+    pdf: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg>',
+    shelf: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v16H4zm10 0h6v16h-6M4 8h6m4 0h6"/></svg>',
+    review: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 1 3 6m-3-6V6m0 6h6m2-4v5l3 2"/></svg>',
+    search: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>',
+    cram: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
+  };
+
+  function showHomePanel(view = 'menu') {
+    if (!$('sidebar').classList.contains('is-open')) openDrawer(false);
+    switchPanel(view);
+    if (view === 'menu') ($('shelf-stage') || $('drawer-close')).focus({preventScroll:true});
+  }
+
+  function pillarButtons() {
+    const previews = {academics:['Students · Courses · Entrance prep','81 topics · Bookshelf · Quizzes'],skills:['Freelancers · Practical capability','Freelancing foundations · Client workflow'],business:['Aspiring Entrepreneurs · Gold Standard','Validation · Pricing · Operations']};
+    return `<nav class="pillar-access" aria-label="Learning pillars">${pillars.map(id => {
+      const info = PILLAR_INFO[id]; const [audience,preview] = previews[id];
+      return `<div class="pillar-choice"><button type="button" class="pillar-button" data-pillar="${id}" aria-label="${esc(info.title+' — '+audience)}"${!workspacePillar() && id==='academics'?' id="start-first"':''}${workspacePillar()===id?' aria-current="page"':''}>${info.icon}<strong>${esc(info.title)}</strong><span class="pillar-arrow" aria-hidden="true">→</span></button><span class="pillar-preview">${esc(preview)}</span></div>`;
+    }).join('')}</nav>`;
+  }
+
+  function renderLanding(scroll = true) {
+    restoreConnectionLine();
+    ++bookletRequest; bookletAbort?.abort();
+    state.currentId = null;
+    readerMode='full';quickReview=false;$('reader').dataset.readerMode='full';$('reader').classList.remove('quick-review');
+    const info = workspacePillar() ? PILLAR_INFO[workspacePillar()] : null;
+    $('study-layout').dataset.page = info ? 'pillar' : 'home';
+    document.title = info ? `${info.title} — HALLWENG` : 'HALLWENG — Academics · Skills · Business';
+    if (!info) {
+      // The base route deliberately contains only the greeting and pillar controls.
+      // Keep the live landing DOM when asynchronous topic loading completes.
+      // This preserves keyboard focus and avoids replaying the entrance animation.
+      if (!$('reader').querySelector('.minimal-landing .pillar-button:not(:disabled)')) {
+        $('reader').innerHTML = `<div class="empty-state welcome-hub pillar-hub minimal-landing"><h1>Hello there :)</h1><p class="pillar-prompt">What are we building today?</p>${pillarButtons(true)}</div>`;
+      }
+    } else {
+      const academicCount = state.topics.filter(t => pillarOf(t)==='academics' && topicRelevant(t)).length;
+      const academicTotal = state.topics.filter(t => pillarOf(t)==='academics').length;
+      const published = state.topics.filter(t => pillarOf(t)===workspacePillar()).length;
+      const workspace = workspacePillar() === 'academics'
+        ? `<section class="pillar-workspace academic-workspace"><p class="eyebrow">YOUR STUDY LEVEL</p><label class="sr-only" for="home-context">Choose study level</label><select id="home-context">${CONTEXTS.map(c=>`<option${c===context?' selected':''}>${esc(c)}</option>`).join('')}</select><p class="when">${academicCount} of ${academicTotal} loaded academic topics available at this level.</p><button type="button" id="home-shelf" class="primary-btn">Open Bookshelf →</button></section>`
+        : `<section class="pillar-workspace"><p class="eyebrow">READING LIBRARY</p><p class="muted">${workspacePillar()==='skills'?'Read practical guides. English also offers quizzes and review.':'Read practical guides without grades or scores.'}</p>${readingLibrary(workspacePillar())}</section>`;
+      $('reader').innerHTML = `<div class="empty-state welcome-hub pillar-hub pillar-workspace-page"><button type="button" class="pillar-back" data-home>← Back to Hello there :)</button><p class="eyebrow">HALLWENG / ${esc(info.title.toUpperCase())}</p><h1>${esc(info.title)}</h1><p class="pillar-prompt">${esc(info.focus)}</p>${pillarButtons()}<p class="intro">${esc(info.description)}</p>${workspace}</div>`;
+    }
+    storage.set('p001_visited', 'true');
+    renderSidebar(); renderResume(); if(scroll) resetScroll();
+  }
+
+  function renderHome(scroll = true) {
+    cancelNavigation();
+    baseView = 'landing';activePack=null;
+    panelView = 'menu'; openBook = null; activeBook = null; bookFilter = '';
+    renderLanding(scroll);
+  }
+
+  function openPillar(id, {updateHash=true, focus=true} = {}) {
+    cancelNavigation();
+    if (!validPillar(id)) return false;
+    if($('assessment-modal').open)closeAssessment();
+    if (mobile.matches && $('sidebar').classList.contains('is-open')) closeDrawer(false);
+    activatePillar(id); baseView = id;activePack=null;
+    if (updateHash) {const url=new URL(location.href); url.hash=`pillar=${encodeURIComponent(id)}`; if(url.href!==location.href) history.pushState(null,'',url);}
+    resetMenu(); renderLanding();
+    if (focus && id === 'academics') showHomePanel();
+    else if (focus) $('reader').focus({preventScroll:true});
+    return true;
+  }
+
+  function exploreAcademics() {
+    if (activePillar !== 'academics' || workspacePillar() !== 'academics') openPillar('academics', {focus:false});
+    showHomePanel();
+  }
+
+  function goHome() {
+    if($('assessment-modal').open)closeAssessment();
+    setHash(null);
+    baseView = 'landing';
+    if (mobile.matches) closeDrawer(false);
+    else resetMenu();
+    renderHome();
+    $('reader').focus({ preventScroll: true });
+  }
+
+  function openTopic(id, { updateHash = true, focus = true, force = false } = {}) {
+    if($('assessment-modal').open && state.currentId!==id)closeAssessment();
+    const topic = topicById(id);
+    if (!topic) return false;
+    if (!topic.ready) {
+      if(updateHash)setHash(id);
+      requestLesson(topic,()=>openTopic(id,{updateHash:false,focus,force}));
+      return true;
+    }
+    cancelNavigation();
+    activatePillar(pillarOf(topic)); baseView = 'topic';
+    if (panelView === 'review' || panelView === 'bookmarks') {
+      panelView = 'menu'; openBook = null; bookFilter = '';
+    }
+    if (updateHash) setHash(id);
+    if (mobile.matches) closeDrawer(false);
+    if (state.currentId === id && !force) {
+      renderSidebar(); renderResume();
+      if (focus) $('reader').focus({ preventScroll: true });
+      return true;
+    }
+    state.currentId = id;activePack=null;readerMode='full';quickReview=false;$('reader').dataset.readerMode='full';
+    if (!openBook && groupedTopics().some(([subject]) => subject === topic.meta.subject)) activeBook = topic.meta.subject;
+    try {
+      renderTopic(topic);
+    } catch (error) {
+      console.warn('HALLWENG: unable to render topic', id, error);
+      // A damaged lesson must not prevent access to the rest of the library.
+      state.currentId = null;
+      if (updateHash) history.replaceState(history.state, '', location.pathname + location.search);
+      renderHome();
+      notify('This topic could not be displayed. Other loaded topics remain available.');
+      return false;
+    }
+    $('study-layout').dataset.page = 'topic';
+    state.progress.lastTopic = id;
+    if (measured(topic) && !state.progress.visited.includes(id)) state.progress.visited.push(id);
+    saveProgress();
+    document.title = `${topic.meta.title} — HALLWENG`;
+    storage.set('p001_visited','true');
+    renderSidebar(); renderResume(); resetScroll();
+    if (focus) $('reader').focus({ preventScroll: true });
+    return true;
+  }
+
+  // Historic links only. A real manifest ID always takes priority.
+  const legacyTopics = new Map([
+    ['stats-probability','stats-probability-counting'],
+    ['stats-random-variables','stats-discrete-distributions'],
+    ['stats-normal','stats-normal-zscores'],
+    ['stats-sampling-inference','stats-sampling-hypothesis'],
+    ['phys-kinematics','physics-units-vectors-kinematics'],
+    ['phys-dynamics','physics-newtons-laws-fbd'],
+    ['phys-energy','physics-work-energy-power'],
+    ['phys-momentum','physics-momentum-collisions'],
+    ['phys-rotation','physics-torque-rotation']
+  ]);
+
+  function routeFromHash(force = false) {
+    cancelNavigation();
+    if ($('assessment-modal').open) closeAssessment();
+    if ($('cram-modal').open) endCram();
+    const params = new URLSearchParams(location.hash.slice(1));
+    let id = params.get('topic');
+    if (!topicById(id) && legacyTopics.has(id) && topicById(legacyTopics.get(id))) {
+      id = legacyTopics.get(id);
+      params.set('topic', id);
+      history.replaceState(history.state, '', '#' + params.toString());
+    }
+    if (id && openTopic(id, { updateHash: false, focus: false, force })) return;
+    const pack=params.get('pack');
+    if(pack?.startsWith('group-')&&pack.length<8000){
+      const ids=[...new Set(pack.slice(6).split('.'))];
+      if(ids.length&&ids.every(id=>topicById(id)))PACKS[pack]={title:'Classroom review',ids};
+    }
+    if(!id&&pack&&openPack(pack,{updateHash:false}))return;
+    const view=params.get('view');if(!id&&['trust','portfolio'].includes(view)){openInfo(view,{updateHash:false});return;}
+    const pillar = params.get('pillar');
+    if (!id && validPillar(pillar)) { openPillar(pillar, {updateHash:false,focus:false}); return; }
+    if (baseView !== 'landing' || state.currentId !== null) renderHome();
+    else if (force) renderLanding(false);
+    if (id && loaded && !incompleteLibrary) {
+      history.replaceState(history.state, '', location.pathname + location.search);
+      notify('That topic is not available in the loaded library.');
+    }
+  }
+
+  // A Marked inline extension avoids corrupting code fences or interpreting recall definitions as Markdown.
+  let recallTokens = [];
+  let recallExtensionReady = false;
+  function setupRecallExtension() {
+    if (recallExtensionReady) return;
+    window.marked.use({ extensions: [{
+      name: 'p001Recall', level: 'inline',
+      start(src) { const at = src.indexOf('{{'); return at < 0 ? undefined : at; },
+      tokenizer(src) {
+        const m = /^\{\{([^|{}\n]+)\|([^{}\n]+)\}\}/.exec(src);
+        if (m) return { type: 'p001Recall', raw: m[0], term: m[1].trim(), definition: m[2].trim() };
+      },
+      renderer(token) {
+        const index = recallTokens.push({ term: token.term, definition: token.definition }) - 1;
+        return `<span data-p001-recall="${index}"></span>`;
+      }
+    }] });
+    recallExtensionReady = true;
+  }
+
+  // The only permitted HTML is ordinary study content. Rebuild generated recall pills as DOM elements.
+  // No inline handlers, arbitrary styles, scripts, embedded frames or javascript: links survive.
+  function renderMarkdown(body) {
+    setupRecallExtension();
+    recallTokens = [];
+    const template = document.createElement('template');
+    template.innerHTML = window.marked.parse(mask(body || ''), { gfm: true, async: false });
+    const allowed = new Set('A P H1 H2 H3 H4 H5 H6 UL OL LI STRONG EM B I DEL S BLOCKQUOTE PRE CODE HR BR TABLE THEAD TBODY TFOOT TR TH TD IMG SPAN DIV SUP SUB KBD MARK DL DT DD INPUT'.split(' '));
+    const drop = new Set('SCRIPT STYLE IFRAME OBJECT EMBED SVG MATH LINK META BASE FORM TEXTAREA SELECT BUTTON TEMPLATE NOSCRIPT'.split(' '));
+    const safeUrl = (value, image = false) => {
+      try {
+        const u = new URL(value, location.href);
+        return ['http:', 'https:'].includes(u.protocol) || (!image && u.protocol === 'mailto:');
+      } catch (_) { return false; }
+    };
+    for (const el of [...template.content.querySelectorAll('*')]) {
+      if (!template.content.contains(el)) continue;
+      const tag = el.tagName;
+      if (drop.has(tag)) { el.remove(); continue; }
+      if (!allowed.has(tag)) { el.replaceWith(...el.childNodes); continue; }
+      if (tag === 'SPAN' && el.hasAttribute('data-p001-recall')) {
+        const token = recallTokens[Number(el.getAttribute('data-p001-recall'))];
+        if (token) {
+          const pill = document.createElement('button');
+          pill.type = 'button'; pill.className = 'recall-pill'; pill.setAttribute('aria-expanded', 'false');
+          const term = document.createElement('span'); term.className = 'pill-term'; term.textContent = token.term;
+          const def = document.createElement('span'); def.className = 'pill-def'; def.textContent = token.definition;
+          pill.append(term, def); el.replaceWith(pill); continue;
+        }
+      }
+      for (const attr of [...el.attributes]) {
+        const name = attr.name.toLowerCase();
+        const allowedAttr = (tag === 'A' && ['href', 'title'].includes(name)) ||
+          (tag === 'IMG' && ['src', 'alt', 'title'].includes(name)) ||
+          (tag === 'OL' && name === 'start') ||
+          (['TH', 'TD'].includes(tag) && ['colspan', 'rowspan'].includes(name)) ||
+          (tag === 'INPUT' && ['type', 'checked', 'disabled'].includes(name));
+        if (!allowedAttr || (name === 'href' && !safeUrl(attr.value)) || (name === 'src' && !safeUrl(attr.value, true))) el.removeAttribute(attr.name);
+      }
+      if (tag === 'A' && el.hasAttribute('href')) {
+        const href = el.getAttribute('href');
+        if (href.startsWith('#') && !href.startsWith('#topic=')) {
+          // Heading-anchor hashes must not replace the SPA topic route.
+          el.removeAttribute('href');
+        } else if (new URL(href, location.href).origin !== location.origin) {
+          el.target = '_blank'; el.rel = 'noopener noreferrer';
+        }
+      }
+      if (tag === 'IMG') { if(lowData){const alt=document.createElement('span');alt.textContent=el.alt||'[Image omitted in low-data mode]';el.replaceWith(alt);}else{el.loading='lazy';el.decoding='async';} }
+      if (tag === 'INPUT') {
+        if (el.type !== 'checkbox') el.remove();
+        else { el.disabled = true; el.tabIndex = -1; }
+      }
+    }
+    for (const table of template.content.querySelectorAll('table')) {
+      const wrap = document.createElement('div'); wrap.className = 'table-scroll'; wrap.tabIndex = 0;
+      wrap.setAttribute('role', 'region'); wrap.setAttribute('aria-label', 'Scrollable table');
+      table.before(wrap); wrap.append(table);
+    }
+    return template.content;
+  }
+
+  function section(title, content, extra = '') {
+    return content ? `<section class="reader-section" ${extra}><h2>${esc(title)}</h2>${content}</section>` : '';
+  }
+
+  const bookletSubjects = {'Mathematics':'math', 'Statistics and Probability':'stats', 'Physics':'physics'};
+  const bookletLevels = {'Senior High':'senior-high', 'College (Broad)':'college-broad', 'Review for Upcoming College':'upcoming-college'};
+  const bookletCache = new Map();
+  let bookletRequest = 0, bookletAbort;
+
+  async function refreshBooklet(explicit) {
+    const request=++bookletRequest;bookletAbort?.abort();if(readerMode!=='book')return;
+    const topic=topicById(state.currentId),link=$('booklet-link'),status=$('book-status');if(!topic||!link||!status)return;
+    const root=new URL('./',document.baseURI),url=explicit||pdfUrl(topic);
+    if(!url||!url.startsWith(root.href)||!/\.pdf$/i.test(new URL(url).pathname)){status.textContent='Booklet not uploaded yet';return;}
+    const controller=new AbortController();bookletAbort=controller;let exists=bookletCache.get(url);
+    if(exists===undefined){
+      try{
+        // The worker checks headers alone, so a missing booklet never becomes an embedded document.
+        exists=await sendJob({pdf:url},true);
+      }catch{
+        const timer=setTimeout(()=>controller.abort(),6000);
+        try{
+          const response=await fetch(url,{method:'HEAD',signal:controller.signal,redirect:'error'});
+          exists=response.ok&&/application\/pdf/i.test(response.headers.get('content-type')||'');
+        }catch{exists=false;}finally{clearTimeout(timer);}
+      }
+      if(exists)bookletCache.set(url,true);
+    }
+    if(request!==bookletRequest||!link.isConnected||readerMode!=='book')return;
+    status.textContent=exists?'The companion book is available.':'Booklet not uploaded yet';if(exists){link.href=url;link.classList.remove('hidden');}
+  }
+
+  function jumpSection(id) {
+    if(!['full','quick'].includes(readerMode))setReaderMode('full');
+    const target = $(id);
+    if (!target || !$('reader').contains(target)) return;
+    target.scrollIntoView({block:'start', behavior:reducedMotion.matches?'instant':'smooth'});
+    target.setAttribute('tabindex','-1'); target.focus({preventScroll:true});
+    updateProgress();
+  }
+
+  function renderTopic(topic) {
+    restoreConnectionLine();
+    const m = topic.meta;
+    const objectives = list(m.objectives).map(o => `<li>${esc(o)}</li>`).join('');
+    const terms = list(m.key_terms).map(k => `<li><div class="bookmark-card-heading"><div><strong>${esc(k.term)}</strong> — ${esc(k.definition)}</div>${bookmarkButton('terms', {topicId:m.id, term:text(k.term)})}</div></li>`).join('');
+    const formulas = list(m.formulas).map(f => `<div class="formula-card"><div class="bookmark-card-heading"><h3>${esc(f.name)}</h3>${bookmarkButton('formulas', {topicId:m.id, name:text(f.name), expr:text(f.expr)})}</div><div class="formula-expr" tabindex="0" role="region" aria-label="${esc(f.name)} formula">${esc(f.expr)}</div><div class="when"><strong>When to use:</strong> ${esc(f.when)}</div></div>`).join('');
+    const problems = list(m.worked_problems).map((p, index) => {
+      const steps = list(p.steps);
+      return `<div class="problem-card" data-problem="${esc(p.id || index + 1)}" data-problem-index="${index}"><div class="card-kicker"><span>Worked problem ${String(index + 1).padStart(2, '0')}</span><span>${steps.length} ${steps.length === 1 ? 'step' : 'steps'}</span></div><h3>${esc(p.problem)}</h3><dl class="problem-data"><dt>Given</dt><dd>${esc(p.given) || '—'}</dd><dt>Required</dt><dd>${esc(p.required) || '—'}</dd></dl><div class="steps-wrap" id="steps-${index}">${steps.map((s, i) => `<div class="step-item" data-step="${i}"><strong>Step ${i + 1}</strong>${esc(s)}</div>`).join('')}</div><div class="step-actions"><button type="button" class="reveal-next" aria-controls="steps-${index} answer-${index}">${steps.length ? 'Reveal Next Step' : 'Reveal Answer'} <span aria-hidden="true">→</span></button><button type="button" class="expand-steps" aria-controls="steps-${index} answer-${index}">Expand All Steps</button><button type="button" class="copy-solution">Copy solution</button><span class="when step-count" aria-live="polite">${steps.length ? `0 of ${steps.length} steps` : 'Solution available'}</span></div><div id="answer-${index}" class="problem-answer hidden" aria-live="polite"><p><strong>Final answer</strong><br>${esc(p.answer)}</p>${text(p.common_mistakes) ? `<p class="mistake-note"><strong>Common mistakes:</strong> ${esc(p.common_mistakes)}</p>` : ''}</div></div>`;
+    }).join('');
+    const meta = [m.last_verified ? `Last verified: ${text(m.last_verified)}` : 'Last verified: Not specified', m.verified_by ? 'Verified by: HALLWENG' : 'Verifier not specified', `License: ${text(m.license) || 'Not specified'}`];
+    const prereqs = list(m.prerequisites).map(id => topicById(id)).filter(Boolean);
+    $('reader').classList.toggle('quick-review', quickReview);
+    const sections = [['overview-section','Overview'], ...(terms?[['terms-section','Key Terms']]:[]), ...(formulas?[['formulas-section','Formulas']]:[]), ...(problems?[['worked-section','Worked Problems']]:[])];
+    $('reader').innerHTML = `<header class="topic-heading"><div class="meta topic-meta-strip"><span id="topic-network-slot"></span><span class="subject-crumb">${esc(m.subject)} / Study notes</span><span class="verification-meta">${meta.map(esc).join(' · ')}</span></div><div class="bookmark-card-heading topic-title-row"><h1>${esc(m.title)}</h1><div class="title-bookmark">${bookmarkButton('topics', m.id)}</div></div></header>
+      <div class="reader-actions study-toolbar"><div class="reader-modes" role="group" aria-label="Study mode">${[['full','Full Reader'],['quick','Quick Review'],['flip','Flip Cards'],['cram','Cram Mode'],['book','Book']].map(([id,label])=>`<button type="button" data-mode="${id}" aria-pressed="${readerMode===id}">${label}</button>`).join('')}</div><div class="reader-utilities">${measured(topic)?`<button type="button" id="jump-quiz" title="Go to Quiz">${actionIcons.quiz}<span class="action-long">Go to Quiz</span><span class="action-short">Quiz</span></button><button type="button" data-assessment="practice" title="Practice Problems">${actionIcons.shelf}<span class="action-long">Practice Problems</span><span class="action-short">Practice</span></button><button type="button" data-assessment="spot" title="Spot the Mistake">${actionIcons.review}<span class="action-long">Spot the Mistake</span><span class="action-short">Mistake</span></button>`:''}<button type="button" id="print-trigger" aria-haspopup="dialog" title="Print / Save PDF">${actionIcons.print}<span class="action-long">Print / Save PDF</span><span class="action-short">Print</span></button><div class="mobile-topic-bookmark">${bookmarkButton('topics', m.id)}</div></div></div>
+      <nav class="topic-anchors" aria-label="In this topic">${sections.map(([id,label])=>`<button type="button" data-section="${id}">${label}</button>`).join('')}</nav>
+      <div id="overview-section" class="summary"><span class="eyebrow">THE BIG IDEA</span><p>${text(m.summary) ? esc(m.summary) : 'Read the topic notes and reference material.'}</p></div>
+      ${section('Learning objectives', objectives ? `<ul>${objectives}</ul>` : '', 'data-full-only')}
+      ${prereqs.length ? `<p class="when" data-full-only>Need a refresher? Open a prerequisite · ${prereqs.map(t => `<a href="#topic=${encodeURIComponent(t.meta.id)}">${esc(t.meta.title)}</a>`).join(' · ')}</p>` : ''}
+      ${section('Key terms', terms ? `<ul class="term-list">${terms}</ul>` : '', 'id="terms-section"')}
+      ${section('Formula reference', formulas, 'id="formulas-section"')}
+      ${!terms && !formulas ? '<p class="sheet-empty">No formulas or key terms are listed for this topic.</p>' : ''}
+      <div class="body-content" data-full-only></div>
+      ${section('Step-by-step worked problems', problems ? `<button type="button" id="expand-all-problems">Expand All Steps in All Problems</button>${problems}` : '', 'id="worked-section"')}
+      <div id="alternate-reader" class="hidden"></div><button type="button" class="report-topic" data-report-topic>Report an error / Suggest correction</button><p class="print-only print-canonical">HALLWENG · ${esc(topicUrl(m.id))} · ${esc(m.license||'License not specified')}</p><section class="print-only" id="print-full-quiz">${printAuthoredQuiz(topic)}</section>`;
+    $('topic-network-slot').replaceWith($('connection-line'));
+    updateNetwork();
+    try { $('reader').querySelector('.body-content').append(renderMarkdown(topic.body)); }
+    catch (error) {
+      console.warn('HALLWENG: Markdown rendering failed', error);
+      const p = document.createElement('p'); p.textContent = mask(topic.body); p.style.whiteSpace = 'pre-wrap';
+      $('reader').querySelector('.body-content').append(p);
+      notify('Markdown formatting was unavailable. Plain text is shown instead.');
+    }
+  }
+
+  function toggleRecall(pill) {
+    const revealed = pill.classList.toggle('revealed');
+    pill.setAttribute('aria-expanded', String(revealed));
+    updateProgress();
+  }
+
+  function revealStep(button, all = false) {
+    const card = button.closest('.problem-card');
+    const steps = [...card.querySelectorAll('.step-item')];
+    const next = steps.find(s => !s.classList.contains('show'));
+    if (all) steps.forEach(step => step.classList.add('show'));
+    else if (next) next.classList.add('show');
+    const shown = steps.filter(s => s.classList.contains('show')).length;
+    const done = shown === steps.length;
+    card.querySelector('.step-count').textContent = steps.length ? `${shown} of ${steps.length} steps` : 'Solution shown';
+    if (done) {
+      card.querySelector('.problem-answer').classList.remove('hidden');
+      const nextButton = card.querySelector('.reveal-next');
+      nextButton.textContent = steps.length ? 'All steps shown' : 'Answer shown';
+      nextButton.disabled = true;
+      card.querySelector('.expand-steps').disabled = true;
+    }
+    updateProgress();
+  }
+
+  function setReaderMode(mode) {
+    if(!readerModes.includes(mode))return;const topic=topicById(state.currentId);if(!topic)return;
+    if(mode===readerMode)return;readerMode=mode;quickReview=mode==='quick';++bookletRequest;bookletAbort?.abort();
+    $('reader').dataset.readerMode=mode;$('reader').classList.toggle('quick-review',quickReview);
+    for(const b of $('reader').querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
+    const alternate=$('alternate-reader');alternate.classList.toggle('hidden',['full','quick'].includes(mode));
+    if(mode==='flip'){flipIndex=0;renderFlip(topic);}else if(mode==='cram')renderCramReader(topic);else if(mode==='book')bookModePanel(topic);else alternate.replaceChildren();
+    updateProgress();
+  }
+
+  function openPractice(id) {
+    const topic = topicById(id);
+    if(topic&&!topic.ready)return requestLesson(topic,()=>openPractice(id));
+    if (!measured(topic) || !openTopic(id)) return;
+    const items = savedMissed(topic);
+    openAssessment(topic, 'quiz', items.length ? items : null);
+  }
+
+  function copySolution(card) {
+    const topic = topicById(state.currentId);
+    const problem = list(topic?.meta.worked_problems)[Number(card.dataset.problemIndex)];
+    if (!problem) return;
+    const message = [`HALLWENG — ${topic.meta.title}`, `Problem: ${text(problem.problem)}`, `Given: ${text(problem.given)}`, `Required: ${text(problem.required)}`, ...list(problem.steps).map((step,i) => `Step ${i+1}: ${text(step)}`), `Answer: ${text(problem.answer)}`, ...(text(problem.common_mistakes) ? [`Common mistakes: ${text(problem.common_mistakes)}`] : []), location.href].join('\n');
+    copyText(message, 'Worked solution copied.');
+  }
+
+  function printAuthoredQuiz(topic) {
+    if(!measured(topic))return '';
+    const questions=list(topic.meta.quiz);
+    const originals=questions.filter(q=>!q.variant);
+    const items=originals.length ? originals : LEVELS.map(d=>questions.find(q=>q.difficulty===d)).filter(Boolean);
+    return items.length ? `<h2>Independent review questions</h2>${items.map((q,i)=>`<div class="quiz-card"><strong>${i+1}. ${esc(q.question)}</strong>${list(q.choices).length?`<ol>${list(q.choices).map(c=>`<li>${esc(c)}</li>`).join('')}</ol>`:''}</div>`).join('')}<h3>Answer key</h3>${items.map((q,i)=>'<p>'+(i+1)+'. '+esc(q.answer)+' · '+esc(q.explanation)+'</p>').join('')}` : '';
+  }
+  function focusQuiz() { const topic=topicById(state.currentId); if(topic) openAssessment(topic,'quiz'); }
+
+  function snippet(value, query) {
+    const clean = text(value).replace(/\s+/g, ' ').trim();
+    if (clean.length <= 160) return clean;
+    const match = query ? clean.toLowerCase().indexOf(query.toLowerCase()) : -1;
+    const start = match > 55 ? match - 45 : 0;
+    return `${start ? '…' : ''}${clean.slice(start, start + 160)}${start + 160 < clean.length ? '…' : ''}`;
+  }
+
+  function renderSearch(query) {
+    const normalized = query.trim().toLowerCase();
+    const tokens = normalized.split(/\s+/).filter(Boolean);
+    searchHits = state.topics.flatMap(topic => {
+      if (!tokens.length) return [{ topic, score: 0, snippet: snippet(topic.meta.summary, '') }];
+      const matches = topic.searchFields;
+      for (const field of matches) field.lower ??= field.value.toLowerCase();
+      if (!tokens.every(token => matches.some(f => f.lower.includes(token)))) {
+        if(!tokens.every(token=>matches.some(f=>f.lower.includes(token)||f.lower.split(/[^a-z0-9]+/).some(word=>editDistanceOne(token,word)))))return [];
+        return [{topic,score:tokens.some(token=>topic.meta.title.toLowerCase().split(/[^a-z0-9]+/).some(word=>editDistanceOne(token,word)))?0.9:0.5,snippet:snippet(topic.meta.summary,'')}];
+      }
+      const score = matches.reduce((sum, f) => sum + (f.lower.includes(normalized) ? f.weight * 2 : tokens.some(token => f.lower.includes(token)) ? f.weight : 0), 0);
+      const preview = matches.filter(f => f.lower.includes(normalized)).sort((a, b) => b.weight - a.weight).find(f => f.value !== topic.meta.title && f.value !== topic.meta.subject);
+      return [{ topic, score, snippet: snippet(preview?.value || topic.meta.summary || topic.body, normalized) }];
+    }).sort((a, b) => b.score - a.score);
+    const pillarHits = pillars.filter(id => !tokens.length || tokens.every(t=>`${PILLAR_INFO[id].title} ${PILLAR_INFO[id].focus} ${PILLAR_INFO[id].description} ${PILLAR_INFO[id].planned.join(' ')}`.toLowerCase().includes(t))).map(id=>({pillar:id,topic:{meta:{title:PILLAR_INFO[id].title,subject:'Workspace'}},snippet:PILLAR_INFO[id].description}));
+    searchHits = [...pillarHits,...commands(normalized),...searchHits];
+    const res = $('search-results');
+    $('search-count').textContent = searchHits.length ? `${normalized ? 'Matches' : 'All topics'} · ${searchHits.length}` : loaded ? 'No matching topics' : 'Loading topics…';
+    res.innerHTML = searchHits.map((hit, i) => `<div id="search-option-${i}" class="search-item" role="option" aria-selected="false" data-search-index="${i}"><strong>${esc(hit.topic.meta.title)}</strong><span class="search-subject">${esc(hit.topic.meta.subject)}</span><div class="search-snippet">${esc(hit.snippet)}</div></div>`).join('');
+    searchIndex = -1;
+    if (searchHits.length) selectSearch(0, false);
+    else $('search-input').removeAttribute('aria-activedescendant');
+    res.scrollTop = 0;
+  }
+
+  function selectSearch(index, scroll = true) {
+    if (!searchHits.length) return;
+    searchIndex = (index + searchHits.length) % searchHits.length;
+    for (const item of $('search-results').querySelectorAll('.search-item')) {
+      const selected = Number(item.dataset.searchIndex) === searchIndex;
+      item.classList.toggle('active', selected);
+      item.setAttribute('aria-selected', String(selected));
+    }
+    const selected = $(`search-option-${searchIndex}`);
+    $('search-input').setAttribute('aria-activedescendant', selected.id);
+    if (scroll) selected.scrollIntoView({ block: 'nearest' });
+  }
+
+  function openSearchHit(index) {
+    const hit = searchHits[index];
+    if (!hit) return;
+    closeDialog($('search-modal'));
+    if(hit.action){hit.action();return;}
+    if(hit.pillar) openPillar(hit.pillar); else openTopic(hit.topic.meta.id);
+  }
+
+  function showDialog(dialog) {
+    if (dialog.open) return;
+    if (mobile.matches) closeDrawer(false);
+    dialog.classList.remove('hidden');
+    dialog.showModal();
+  }
+
+  function closeDialog(dialog) {
+    if (dialog.open) dialog.close();
+    dialog.classList.add('hidden');
+  }
+
+  function openSearch() {
+    if ($('exam-modal').open || $('pack-modal').open || $('import-modal').open || $('copy-modal').open || $('print-modal').open || $('cram-modal').open || $('assessment-modal').open) return;
+    if (!$('search-modal').open) {
+      $('search-input').value = '';
+      renderSearch('');
+      showDialog($('search-modal'));
+    }
+    $('search-input').focus();
+  }
+
+  function resetMenu() {
+    panelView = 'menu'; openBook = null; bookFilter = ''; swipe = null; ignoreClickUntil = 0;
+    renderSidebar();
+  }
+
+  function openDrawer(focus = true) {
+    const subject = topicById(state.currentId)?.meta.subject;
+    if (groupedTopics().some(([name]) => name === subject)) activeBook = subject;
+    resetMenu();
+    $('sidebar').classList.add('is-open');
+    $('study-layout').classList.add('library-open');
+    $('sidebar').inert = false;
+    for (const id of ['menu-toggle','rail-toggle']) $(id).setAttribute('aria-expanded','true');
+    $('menu-toggle').setAttribute('aria-label','Close menu');
+    if (mobile.matches) {
+      $('drawer-backdrop').classList.remove('hidden'); document.body.classList.add('drawer-open');
+      $('sidebar').setAttribute('role','dialog'); $('sidebar').setAttribute('aria-modal','true');
+      $('topbar').inert = true; $('main-content').inert = true;
+    }
+    renderResume(); $('sidebar').scrollTop=0; if (focus) $('drawer-close').focus({preventScroll:true});
+  }
+
+  function closeDrawer(restoreFocus = true) {
+    const wasOpen = $('sidebar').classList.contains('is-open');
+    $('sidebar').classList.remove('is-open'); $('study-layout').classList.remove('library-open');
+    $('drawer-backdrop').classList.add('hidden'); document.body.classList.remove('drawer-open');
+    for (const id of ['menu-toggle','rail-toggle']) $(id).setAttribute('aria-expanded','false');
+    $('menu-toggle').setAttribute('aria-label','Open menu');
+    $('sidebar').removeAttribute('role'); $('sidebar').removeAttribute('aria-modal');
+    $('topbar').inert = false; $('main-content').inert = false;
+    if (wasOpen && restoreFocus) $(mobile.matches?'menu-toggle':'rail-toggle').focus({preventScroll:true});
+    $('sidebar').inert = true;
+    resetMenu();
+  }
+
+  function setTheme(theme, persist = true) {
+    const next = theme === 'warm' ? 'warm' : 'white';
+    document.documentElement.dataset.theme = next;
+    $('theme-label').textContent = next === 'warm' ? 'Warm Paper' : 'White';
+    $('theme-toggle').setAttribute('aria-label', `Current theme: ${next === 'warm' ? 'Warm Paper' : 'Pure Studio White'}. Switch theme`);
+    $('theme-toggle').title = next === 'warm' ? 'Switch to Pure Studio White' : 'Switch to Warm Paper';
+    if (persist && !storage.set('p001_theme', next)) notify('Theme changed for this session only.');
+  }
+
+  function encodeProgress(progress) {
+    const bytes = new TextEncoder().encode(mask(JSON.stringify({...cleanAssessmentState(normalizeProgress(progress)),bookmarks:normalizeBookmarks(bookmarks)})));
+    let binary = '';
+    for (const byte of bytes) binary += String.fromCharCode(byte);
+    return btoa(binary);
+  }
+
+  function decodeProgress(code) {
+    const compact = code.replace(/\s/g, '');
+    if (!compact || compact.length > 4000000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(compact)) throw new Error('Invalid Base64 code');
+    const binary = atob(compact);
+    let raw;
+    try { raw = new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(binary, c => c.charCodeAt(0))); }
+    catch (_) { raw = binary; } // Compatibility with earlier btoa(JSON.stringify(...)) exports.
+    const value = JSON.parse(mask(raw));
+    if(!record(value))throw Error('Invalid progress object');
+    if(own(value,'schemaVersion')&&(!Number.isInteger(value.schemaVersion)||value.schemaVersion>4||value.schemaVersion<1))throw Error('Unsupported schema');
+    if(value.lastTopic!=null&&!safeId(value.lastTopic))throw Error('Invalid topic');
+    if(record(value.bestQuiz)&&Object.entries(value.bestQuiz).some(([k,v])=>!safeId(k)||!Number.isFinite(v)||v<0||v>100))throw Error('Invalid score');
+    if(Array.isArray(value.visited)&&!value.visited.every(safeId))throw Error('Invalid visit');
+    if(record(value.bookmarks)&&BOOKMARK_TYPES.some(k=>own(value.bookmarks,k)&&!Array.isArray(value.bookmarks[k])))throw Error('Invalid bookmarks');
+    if (!record(value) || (!own(value, 'lastTopic') && !own(value, 'bestQuiz'))) throw new Error('Invalid progress object');
+    if (own(value, 'bestQuiz') && !record(value.bestQuiz)) throw new Error('bestQuiz must be an object');
+    if (own(value, 'lastTopic') && value.lastTopic !== null && typeof value.lastTopic !== 'string') throw new Error('lastTopic must be a string or null');
+    if (own(value, 'visited') && !Array.isArray(value.visited)) throw new Error('visited must be an array');
+    if (own(value, 'mastery') && !record(value.mastery)) throw new Error('mastery must be an object');
+    if (own(value, 'missedByTopic') && !record(value.missedByTopic)) throw new Error('missedByTopic must be an object');
+    for(const field of ['levels','rootCauses','playbooks','activity','bookmarks'])if(own(value,field)&&!record(value[field]))throw new Error('Invalid '+field);
+    const normalized = normalizeProgress(value);
+    if (own(normalized, 'bookmarks')) normalized.bookmarks = normalizeBookmarks(normalized.bookmarks);
+    return normalized;
+  }
+
+  async function copyText(value, message) {
+    value=mask(value);
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+      await navigator.clipboard.writeText(value);
+      notify(message);
+    } catch (_) {
+      $('copy-text').value = value;
+      showDialog($('copy-modal'));
+      $('copy-text').focus(); $('copy-text').select();
+    }
+  }
+
+  async function shareTopic() {
+    const topic = topicById(state.currentId);
+    const modes={full:'Full Reader',quick:'Quick Review',flip:'Flip Cards',cram:'Cram Mode',book:'Book'};
+    const link=topic?topicUrl(topic.meta.id):activePack?`${canonicalUrl()}#pack=${activePack}`:canonicalUrl();
+    const message=mask(topic?`HALLWENG — ${topic.meta.title} (${topic.meta.subject})\n${measured(topic)?'Study notes, worked solutions and practice.':'Reading notes and practical frameworks.'} Try ${modes[readerMode]||'Full Reader'}.\nFree · No login · No ads\n${link}`:`HALLWENG — ${activePack?PACKS[activePack].title:'Academics, Skills and Business'}\nFree learning and practical frameworks. No login · No ads\n${link}`);
+    if (typeof navigator.share === 'function') {
+      try { await navigator.share({ text: message }); return; }
+      catch (error) { if (error?.name === 'AbortError') return; }
+    }
+    await copyText(message, 'Share message copied. Paste it into your group chat.');
+  }
+
+  function printTopic(sheet) {
+    closeDialog($('print-modal'));
+    document.body.classList.toggle('print-sheet', sheet);
+    document.body.classList.toggle('print-full', !sheet);
+    try { window.print(); }
+    catch (_) { clearPrintMode(); notify('Printing is unavailable in this browser.'); }
+  }
+
+  function clearPrintMode() { document.body.classList.remove('print-sheet', 'print-full'); }
+
+  function updateProgress() {
+    const root = document.documentElement;
+    const max = root.scrollHeight - root.clientHeight;
+    const pct = max > 0 ? Math.min(100, Math.max(0, root.scrollTop / max * 100)) : 0;
+    $('progress-bar').style.width = `${pct}%`;
+    $('progress-bar').setAttribute('aria-valuenow', String(Math.round(pct)));
+  }
+
+  function bindEvents() {
+    document.addEventListener('click', e => {
+      const button = e.target.closest('.bookmark-toggle');
+      if (!button) return;
+      const entry = readBookmarkButton(button);
+      if (entry) changeBookmark(entry.kind, entry.item);
+    });
+    window.addEventListener('storage', e => {
+      if (e.key !== BOOKMARK_KEY && e.key !== null) return;
+      bookmarks = readBookmarks(); syncBookmarkButtons();
+      if (panelView === 'bookmarks') renderSidebar();
+    });
+    $('home-btn').addEventListener('click', goHome);
+    $('search-trigger').addEventListener('click', openSearch);
+    $('search-close').addEventListener('click', () => closeDialog($('search-modal')));
+    $('search-input').addEventListener('input', e => renderSearch(e.target.value));
+    $('search-input').addEventListener('keydown', e => {
+      if (e.isComposing) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault(); selectSearch(searchIndex + (e.key === 'ArrowDown' ? 1 : -1));
+      } else if (e.key === 'Enter') { e.preventDefault(); openSearchHit(searchIndex); }
+    });
+    $('search-results').addEventListener('click', e => {
+      const item = e.target.closest('.search-item');
+      if (item) openSearchHit(Number(item.dataset.searchIndex));
+    });
+    $('search-results').addEventListener('pointerover', e => {
+      const item = e.target.closest('.search-item');
+      if (item && e.pointerType === 'mouse') selectSearch(Number(item.dataset.searchIndex), false);
+    });
+    // Delegation survives home/reader re-rendering and restores the start CTA every time.
+    $('reader').addEventListener('change', e => {
+      
+      if(e.target.id==='low-data'){lowData=e.target.checked;storage.set('p001_low_data',String(lowData));document.documentElement.dataset.lowData=String(lowData);renderSidebar();}
+      else if (e.target.id === 'home-context') { setContext(e.target.value); $('home-context')?.focus({preventScroll:true}); }
+    });
+    // Use native button keyboard activation; never synthesize a second click.
+    $('reader').addEventListener('keydown', e => {
+      const button = e.target.closest('.pillar-button');
+      if (button && !button.disabled && (e.key === 'Enter' || e.key === ' ')) {
+        button.classList.add('pillar-key-pressed');
+      }
+    });
+    $('reader').addEventListener('keyup', e => {
+      if (e.key === 'Enter' || e.key === ' ') e.target.closest('.pillar-button')?.classList.remove('pillar-key-pressed');
+    });
+    $('reader').addEventListener('focusout', e => {
+      e.target.closest('.pillar-button')?.classList.remove('pillar-key-pressed');
+    });
+    $('reader').addEventListener('click', e => {
+      const pillar = e.target.closest('.pillar-button[data-pillar]');
+      const pill = e.target.closest('.recall-pill');
+      const step = e.target.closest('.reveal-next');
+      const topic = e.target.closest('[data-topic]');
+      const mode = e.target.closest('[data-mode]');
+      const practice = e.target.closest('[data-practice]');
+      const homeBook = e.target.closest('[data-home-book]');
+      const expand = e.target.closest('.expand-steps');
+      const copy = e.target.closest('.copy-solution');
+      if(e.target.closest('[data-info]'))openInfo(e.target.closest('[data-info]').dataset.info);
+      else if(e.target.closest('[data-clear-local]'))clearLocal();
+      else if(e.target.closest('[data-pack]'))openPack(e.target.closest('[data-pack]').dataset.pack);
+      else if(e.target.closest('[data-copy-pack]'))copyText(`${canonicalUrl()}#pack=${e.target.closest('[data-copy-pack]').dataset.copyPack}`,'Study pack link copied.');
+      else if(e.target.closest('[data-impact-copy]'))copyText(mask(JSON.stringify(impactData(),null,2)),'Impact Ledger copied.');
+      else if(e.target.closest('[data-impact-download]')){const u=URL.createObjectURL(new Blob([mask(JSON.stringify(impactData(),null,2))],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='hallweng-impact.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+      else if(e.target.closest('[data-study-pack-copy]'))copyStudyPack();
+      else if(e.target.closest('[data-report-topic]')){const t=topicById(state.currentId);if(t)copyText(`HALLWENG correction report\nTopic: ${t.meta.id}\nSection: [specify]\nIssue: [describe]\nSuggested correction and evidence: [optional]\n${topicUrl(t.meta.id)}`,'Correction report template copied.');}
+      else if(e.target.closest('[data-assessment]')) {const topic=topicById(state.currentId); if(topic)openAssessment(topic,e.target.closest('[data-assessment]').dataset.assessment);}
+      else if (mode) setReaderMode(mode.dataset.mode);
+      else if (practice) openPractice(practice.dataset.practice);
+      else if (e.target.closest('[data-section]')) jumpSection(e.target.closest('[data-section]').dataset.section);
+      else if (pillar && !pillar.disabled) { openPillar(pillar.dataset.pillar); }
+      else if (e.target.closest('button[data-pillar]')) openPillar(e.target.closest('button[data-pillar]').dataset.pillar);
+      else if (e.target.closest('[data-home]')) goHome();
+      else if (e.target.closest('#home-shelf')) exploreAcademics();
+      else if (e.target.closest('[data-open-workspace]')) showHomePanel();
+      else if (homeBook) { openDrawer(); drillBook(homeBook.dataset.homeBook); }
+      else if (expand) revealStep(expand, true);
+      else if (e.target.closest('#expand-all-problems')) {
+        for (const button of $('reader').querySelectorAll('.reveal-next:not(:disabled)')) revealStep(button, true);
+      }
+      else if (copy) copySolution(copy.closest('.problem-card'));
+      else if (e.target.closest('#print-trigger')) showDialog($('print-modal'));
+      else if (e.target.closest('#jump-quiz')) focusQuiz();
+      else if (e.target.closest('#saved-retake')) {
+        const current = topicById(state.currentId);
+        if (current) openPractice(current.meta.id);
+      }
+      else if (pill) toggleRecall(pill);
+      else if (step) revealStep(step);
+      else if (topic) openTopic(topic.dataset.topic);
+    });
+    $('mobile-resume').addEventListener('click', e => {
+      const topic = e.target.closest('[data-topic]');
+      if (topic) openTopic(topic.dataset.topic);
+    });
+    $('sidebar').addEventListener('change', e => {if(e.target.id==='choose-book')selectBook(Number(e.target.value));});
+    $('sidebar').addEventListener('click', e => {
+      const topic = e.target.closest('[data-topic]');
+      const cover = e.target.closest('[data-book-index]');
+      const dot = e.target.closest('[data-book-dot]');
+      if (cover && performance.now() < ignoreClickUntil) return;
+      const practice = e.target.closest('[data-queue-practice]');
+      const savedOpen = e.target.closest('[data-bookmark-open]');
+      const savedRemove = e.target.closest('[data-bookmark-remove]');
+      if(e.target.closest('[data-info]'))openInfo(e.target.closest('[data-info]').dataset.info);
+      else if (e.target.closest('button[data-pillar]')) openPillar(e.target.closest('button[data-pillar]').dataset.pillar);
+      else if (e.target.closest('[data-home]')) goHome();
+      else if (savedOpen) bookmarkAction(savedOpen.dataset.bookmarkOpen, false);
+      else if (savedRemove) bookmarkAction(savedRemove.dataset.bookmarkRemove, true);
+      else if (e.target.closest('#menu-bookmarks')) switchPanel('bookmarks');
+      else if (e.target.closest('[data-review-item]')) {const b=e.target.closest('[data-review-item]');const t=topicById(b.dataset.reviewTopic);const item=t && assessmentBank(t).find(x=>x.id===b.dataset.reviewItem);if(item && openTopic(t.meta.id)){if(item.mode==='flip'){setReaderMode('flip');flipIndex=flashItems(t).findIndex(x=>x.id===item.id);renderFlip(t);}else openAssessment(t,item.mode,[item]);}}
+      else if (practice) openPractice(practice.dataset.queuePractice);
+      else if (topic) openTopic(topic.dataset.topic);
+      else if (e.target.closest('#queue-library,#bookmark-library')) { exploreAcademics(); }
+      else if(e.target.closest('[data-review-page]')){const b=e.target.closest('[data-review-page]'),key=b.dataset.reviewPage;if(['due','weak'].includes(key)){reviewPage[key]+=Number(b.dataset.reviewDelta)||0;const top=$('sidebar').scrollTop;renderSidebar();$('sidebar').scrollTop=top;$(`topic-nav`).querySelector(`[data-review-page="${key}"]:not(:disabled)`)?.focus({preventScroll:true});}}
+      else if (e.target.closest('#menu-review')) prepareReview();
+      else if (e.target.closest('#back-menu')) switchPanel('menu');
+      else if (e.target.closest('#start-cram')) sampleTopics(5).then(()=>{if(panelView==='review')startCram();});
+      else if (cover) drillBook(groupedTopics()[Number(cover.dataset.bookIndex)]?.[0]); else if (dot) selectBook(Number(dot.dataset.bookDot), true);
+      else if (e.target.closest('#book-prev')) moveBook(-1, true);
+      else if (e.target.closest('#book-next')) moveBook(1, true);
+      else if (e.target.closest('#open-book')) drillBook();
+      else if (e.target.closest('#back-shelf')) { switchPanel('menu'); }
+    });
+    $('topic-nav').addEventListener('input', e => { if(e.target.id==='book-filter'){bookFilter=e.target.value;renderBookRows();} });
+    $('topic-nav').addEventListener('keydown',e=>{
+      if(!e.target.closest('#shelf-stage') || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
+      e.preventDefault();moveBook(e.key==='ArrowLeft'?-1:1,true);
+    });
+    $('topic-nav').addEventListener('pointerdown', e => {
+      const stage=e.target.closest('#shelf-stage');
+      if(!stage || nativeShelf() || !e.isPrimary || e.button!==0) return;
+      swipe={id:e.pointerId,x:e.clientX,y:e.clientY};
+    });
+    // Listen at window level so mouse drags ending outside the shelf still snap.
+    window.addEventListener('pointerup', e => {
+      if(!swipe || swipe.id!==e.pointerId) return;
+      const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y; swipe=null;
+      if(Math.abs(dx)>38 && Math.abs(dx)>Math.abs(dy)*1.3){ignoreClickUntil=performance.now()+350;moveBook(dx<0?1:-1);}
+    });
+    window.addEventListener('pointercancel',()=>{swipe=null;});
+    // Native scrolling in reduced-motion/weak-device mode; update without rebuilding the scroller.
+    $('topic-nav').addEventListener('scroll',e=>{
+      const stage=e.target;
+      if(stage.id!=='shelf-stage' || !stage.classList.contains('flat-shelf'))return;
+      clearTimeout(shelfScrollTimer);
+      shelfScrollTimer=setTimeout(()=>{
+        if(!stage.isConnected || !stage.clientWidth)return;
+        const center=stage.getBoundingClientRect().left+stage.clientWidth/2;
+        const covers=[...stage.querySelectorAll('.book-cover')];
+        if (!covers.length || !$('shelf-position') || !$('open-book')) return;
+        const nearest=covers.reduce((best,c)=>Math.abs(c.getBoundingClientRect().left+c.offsetWidth/2-center)<Math.abs(best.getBoundingClientRect().left+best.offsetWidth/2-center)?c:best,covers[0]);
+        const i=Number(nearest.dataset.bookIndex),groups=groupedTopics();
+        if(!groups[i])return;
+        activeBook=groups[i][0];
+        if($('choose-book'))$('choose-book').value=String(i);
+        covers.forEach((c,j)=>{c.classList.toggle('front',j===i);c.removeAttribute('aria-current');c.setAttribute('aria-label',`${displaySubject(groups[j][0])}, ${groups[j][1].length} topics. Open topics`);});nearest.setAttribute('aria-current','true');
+        $('shelf-position').textContent=`${i+1} / ${groups.length}`;
+        $('open-book').textContent=`Open ${displaySubject(activeBook)}`;
+        $('topic-nav').querySelectorAll('[data-book-dot]').forEach((d,j)=>d.setAttribute('aria-pressed',String(i===j)));
+      },100);
+    },true);
+    $('student-context').addEventListener('change',e=>setContext(e.target.value));
+    for(const id of ['menu-toggle','rail-toggle']) $(id).addEventListener('click',()=> $('sidebar').classList.contains('is-open')?closeDrawer():openDrawer());
+    $('drawer-close').addEventListener('click',()=>closeDrawer());
+    $('drawer-backdrop').addEventListener('click',()=>closeDrawer());
+    mobile.addEventListener('change',syncViewport);
+    reducedMotion.addEventListener('change',renderSidebar);
+    $('theme-toggle').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'warm' ? 'white' : 'warm'));
+    $('export-btn').addEventListener('click', () => { if (mobile.matches) closeDrawer(false); const code = encodeProgress(state.progress);
+      if (code.length > 4000000) { notify('Progress exceeds the import limit. Remove unneeded bookmarks before exporting.'); return; }
+      copyText(code, 'Progress code copied.'); });
+    $('share-btn').addEventListener('click', shareTopic);
+    $('print-close').addEventListener('click', () => closeDialog($('print-modal')));
+    $('print-full').addEventListener('click', () => printTopic(false));
+    $('print-sheet').addEventListener('click', () => printTopic(true));
+    window.addEventListener('afterprint', clearPrintMode);
+    window.addEventListener('online', () => { updateNetwork(); if(state.currentId) refreshBooklet(); });
+    window.addEventListener('offline', updateNetwork);
+    $('import-btn').addEventListener('click', () => {
+      $('import-text').value = ''; $('import-error').classList.add('hidden');
+      showDialog($('import-modal')); $('import-text').focus();
+    });
+    for (const id of ['import-cancel', 'import-close']) $(id).addEventListener('click', () => closeDialog($('import-modal')));
+    $('cram-close').addEventListener('click', endCram);
+    $('assessment-close').addEventListener('click', closeAssessment);
+    $('copy-close').addEventListener('click', () => closeDialog($('copy-modal')));
+    $('import-form').addEventListener('submit', e => {
+      e.preventDefault();
+      try {
+        const imported = decodeProgress($('import-text').value);
+        applyImport(imported);
+        closeDialog($('import-modal'));
+        notify('Imported. Restore the previous snapshot from the menu if needed.');
+      } catch (_) {
+        $('import-error').textContent = 'Import failed. Check the code and available storage. Your previous progress is retained.';
+        $('import-error').classList.remove('hidden');
+        $('import-text').focus();
+      }
+    });
+    for (const dialog of document.querySelectorAll('dialog.modal')) {
+      dialog.addEventListener('cancel', e => { e.preventDefault(); if(dialog.id==='exam-modal')exitExam();else if(dialog.id==='cram-modal')endCram();else if(dialog.id==='assessment-modal')closeAssessment();else closeDialog(dialog); });
+      dialog.addEventListener('click', e => { if (e.target === dialog) {if(dialog.id==='exam-modal')exitExam();else if(dialog.id==='cram-modal')endCram();else if(dialog.id==='assessment-modal')closeAssessment();else closeDialog(dialog);} });
+    }
+    document.querySelector('.skip-link').addEventListener('click', e => {
+      e.preventDefault(); $('reader').focus(); $('reader').scrollIntoView({ block: 'start' });
+    });
+    document.addEventListener('keydown', e => {
+      if (e.isComposing) return;
+      if (e.key === 'Escape') {
+        const dialog = document.querySelector('dialog[open]');
+        if (dialog) { e.preventDefault(); if(dialog.id==='exam-modal')exitExam();else if(dialog.id==='cram-modal')endCram();else if(dialog.id==='assessment-modal')closeAssessment();else closeDialog(dialog); return; }
+      }
+      if ($('sidebar').classList.contains('is-open')) {
+        if (e.key === 'Escape' && mobile.matches) { e.preventDefault(); closeDrawer(); return; }
+        if (mobile.matches && e.key === 'Tab') {
+          const items = [...$('sidebar').querySelectorAll('button:not(:disabled),a[href],input,[tabindex="0"]')].filter(el => el.tabIndex >= 0 && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden');
+          const first = items[0], last = items[items.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last?.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus(); }
+          return;
+        }
+      }
+      const target = e.target;
+      const typing = target instanceof HTMLElement && (target.matches('input,textarea,select') || target.isContentEditable);
+      if(e.key==='Escape' && !typing && baseView!=='landing'){e.preventDefault();goHome();return;}
+      const shortcut = (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k';
+      if (shortcut || (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey)) {
+        if ($('exam-modal').open || $('pack-modal').open || $('import-modal').open || $('copy-modal').open || $('print-modal').open || $('cram-modal').open || $('assessment-modal').open) return;
+        e.preventDefault(); openSearch();
+      }
+    });
+    window.addEventListener('hashchange', () => { if (loaded) routeFromHash(); });
+    // Fragment changes, including history traversal, already fire hashchange.
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress, { passive: true });
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(() => {
+        document.documentElement.style.setProperty('--header-height', `${$('topbar').offsetHeight}px`);
+        updateProgress();
+      }).observe($('topbar'));
+      new ResizeObserver(updateProgress).observe($('reader'));
+    }
+  }
+
+  function syncViewport() {
+    closeDrawer(false);
+    if (!mobile.matches) openDrawer(false);
+  }
+
+  function init() {
+    if(performance.getEntriesByType('navigation')[0]?.type==='reload' && location.hash)
+      history.replaceState(null,'',location.pathname+location.search);
+    window.addEventListener('pagehide',flushProgress);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)flushProgress();});
+    $('exam-close').onclick=exitExam;
+    $('pack-submit').onclick=openPackCode;
+    $('pack-close').onclick=()=>closeDialog($('pack-modal'));
+    document.addEventListener('click',e=>{if(e.target.closest('[data-exam]'))offerExam();});
+    $('undo-import').onclick=rollbackImport;
+    $('open-pack').onclick=()=>showDialog($('pack-modal'));
+
+
+    document.documentElement.dataset.lowData=String(lowData);
+    $('canonical-link').href=canonicalUrl();
+    bindEvents();
+    window.addEventListener('error',event=>{if(event.error){faults++;$('loading-hw')?.classList.add('hidden');notify('A tool encountered an error. Return home or reload; saved data has not been cleared.');}});
+    window.addEventListener('unhandledrejection',()=>{faults++;$('loading-hw')?.classList.add('hidden');notify('A request could not finish. Try again when connected.');});
+    baseView = 'landing';
+    syncView();
+    syncViewport();
+    window.addEventListener('pageshow', e => { if (e.persisted) syncViewport(); });
+    $('student-context').value = context;
+    setTheme(storage.get('p001_theme'), false);
+    updateNetwork();
+    renderHome(false);
+    if (/Mac|iPhone|iPad/i.test(navigator.platform || '')) $('shortcut-label').textContent = '⌘ K';
+    loadAllTopics();
+  }
+
+  // The scripts are deferred, but this also works if app.js is loaded at the end of body.
+  function safeInit(){try{init();}catch(error){$('loading-hw')?.classList.add('hidden');$('reader')?.setAttribute('aria-busy','false');showWarning('The workspace could not initialize. Reload to retry; saved data has not been cleared.',[],false);console.warn('HALLWENG initialization failed',error);}}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',safeInit,{once:true});else safeInit();
+})();
