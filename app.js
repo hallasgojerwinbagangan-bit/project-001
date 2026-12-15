@@ -2,7 +2,7 @@
 (() => {
   'use strict';
 
-  const RELEASE = 'hallweng-20261215-r2';
+  const RELEASE = 'hallweng-20261215-state-r1';
   if (document.documentElement.dataset.p001AppRelease === RELEASE) return;
   document.documentElement.dataset.p001AppRelease = RELEASE;
 
@@ -27,7 +27,9 @@
   let reviewing = false;
   let quickReview = false;
   const CONTEXTS = ['Senior High', 'College (Broad)', 'Review for Upcoming College'];
-  let context = CONTEXTS.includes(storage.get('p001_student_context')) ? storage.get('p001_student_context') : CONTEXTS[1];
+  const storedContext = storage.get('p001_student_context');
+  const contextAliases = {senior_high: CONTEXTS[0], college_broad: CONTEXTS[1], review_college: CONTEXTS[2]};
+  let context = CONTEXTS.includes(storedContext) ? storedContext : (own(contextAliases, storedContext) ? contextAliases[storedContext] : CONTEXTS[1]);
   const pillars = Object.freeze(['academics', 'skills', 'business']);
   const PILLAR_INFO = Object.freeze({
     academics: { title: 'Academics', focus: 'Students', description: 'Mathematics, Statistics and Probability, and Physics.', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5-9 5-9-5zm4 3v6c3 3 7 3 10 0v-6m4-3v8"/></svg>', planned: [] },
@@ -36,7 +38,26 @@
   });
   const validPillar = value => pillars.includes(value);
   let activePillar = validPillar(storage.get('p001_active_pillar')) ? storage.get('p001_active_pillar') : 'academics';
-  let pagePillar = null; // null = platform home; a pillar id = workspace route.
+  // Main view is independent of the last persisted pillar. Review and bookmarks
+  // are panel views: preserve the underlying reader/workspace when they open.
+  let baseView = 'landing';
+  let currentView = 'landing';
+  const workspacePillar = () => validPillar(baseView) ? baseView : null;
+  const hasAcademicContext = () => baseView === 'academics' || (baseView === 'topic' && activePillar === 'academics');
+  function syncView() {
+    currentView = panelView === 'review' || panelView === 'bookmarks' ? panelView : baseView;
+    const root = document.documentElement;
+    root.dataset.currentView = currentView;
+    root.dataset.workspaceView = baseView;
+    root.dataset.academicContext = String(hasAcademicContext());
+    root.dataset.activePillar = activePillar;
+    document.querySelector('.context-control').classList.toggle('hidden', !hasAcademicContext());
+    // No workspace badge on the neutral landing. The pillar heading already
+    // identifies Skills and Business; do not create an empty mobile header row.
+    const indicator = $('pillar-indicator');
+    indicator.textContent = '';
+    indicator.classList.add('hidden');
+  }
   const pillarOf = topic => validPillar(topic?.meta?.pillar) ? topic.meta.pillar : 'academics';
   function activatePillar(id) {
     if (!validPillar(id)) return;
@@ -44,10 +65,6 @@
     activePillar = id;
     storage.set('p001_active_pillar', id);
     document.documentElement.dataset.activePillar = id;
-    document.querySelector('.context-control').classList.toggle('hidden', id !== 'academics');
-    const indicator = $('pillar-indicator');
-    indicator.textContent = PILLAR_INFO[id].title;
-    indicator.classList.toggle('hidden', id === 'academics');
   }
   let panelView = 'menu';
   let activeBook = null;
@@ -445,7 +462,7 @@
   }
 
   function setContext(value) {
-    if (!CONTEXTS.includes(value)) return;
+    if (!CONTEXTS.includes(value) || !hasAcademicContext()) return;
     context = value;
     $('student-context').value = context;
     if (!storage.set('p001_student_context', context)) notify('Study level changed for this session only.');
@@ -536,7 +553,7 @@
     nav.insertAdjacentHTML('beforeend', `<div class="menu-features"><p class="eyebrow menu-section-label">STUDY TOOLS</p>
       <button type="button" class="feature-row" id="menu-review"><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 3 6m-3-6V6m0 6h6m2-4v5l3 2"/></svg></span><span class="feature-copy"><strong>Review Queue</strong><small>Missed questions · Weak spots · 5-min cram</small></span>${pending ? `<span class="queue-badge" aria-label="${pending} pending missed questions">${pending}</span>` : ''}<span class="feature-chevron" aria-hidden="true">›</span></button>
       <button type="button" class="feature-row" id="menu-bookmarks"><span class="feature-icon" aria-hidden="true">${bookmarkIcon}</span><span class="feature-copy"><strong>Bookmarks</strong><small>Saved topics, questions &amp; formulas</small></span><span id="bookmark-count" class="queue-badge${bookmarkCount() ? '' : ' hidden'}">${bookmarkCount()}</span><span class="feature-chevron" aria-hidden="true">›</span></button>
-      </div><div class="pillar-sidebar-switch" aria-label="Switch workspace">${pillars.map(id => `<button type="button" data-pillar="${id}" aria-pressed="${id===activePillar}">${PILLAR_INFO[id].title}</button>`).join('')}</div>`);
+      </div>`);
   }
 
   function renderQueue(nav) {
@@ -545,7 +562,7 @@
     const weak = weakRows(stats.rows);
     const row = (r, isMissed) => `<button type="button" class="queue-topic" ${isMissed ? 'data-queue-practice' : 'data-topic'}="${esc(r.topic.meta.id)}"><span><strong>${esc(r.topic.meta.title)}</strong><small>${isMissed ? `${r.missed} missed · Retake` : !r.visited ? 'Not visited · Open topic' : r.missed ? `${r.missed} missed · Open topic` : typeof r.score !== 'number' ? 'No quiz score · Open topic' : 'Open topic'}</small></span>${typeof r.score === 'number' ? `<span class="nav-score">${r.score}%</span>` : ''}</button>`;
     nav.innerHTML = `<button type="button" id="back-menu" class="back-shelf">← Back to Menu</button><p class="menu-intro">Saved on this browser. Includes all loaded topics, regardless of study level.</p>
-      <section class="queue-section"><h3>Local study stats</h3><div class="queue-stats"><div><strong>${stats.visited}/${stats.rows.length}</strong><small>Visited</small></div><div><strong>${stats.avg === null ? '—' : stats.avg+'%'}</strong><small>Best avg.</small></div><div><strong>${stats.mastered}</strong><small>Mastered</small></div></div><p class="queue-note">Mastered = 100% best quiz and no saved mistakes.</p></section>
+      ${topicById(state.progress.lastTopic) ? `<section class="queue-section"><h3>Continue reading</h3><button type="button" class="queue-topic" data-topic="${esc(state.progress.lastTopic)}"><span>${esc(topicById(state.progress.lastTopic).meta.title)}</span><span aria-hidden="true">→</span></button></section>` : ''}<section class="queue-section"><h3>Local study stats</h3><div class="queue-stats"><div><strong>${stats.visited}/${stats.rows.length}</strong><small>Visited</small></div><div><strong>${stats.avg === null ? '—' : stats.avg+'%'}</strong><small>Best avg.</small></div><div><strong>${stats.mastered}</strong><small>Mastered</small></div></div><p class="queue-note">Mastered = 100% best quiz and no saved mistakes.</p></section>
       <section class="queue-section cram-launch"><p class="eyebrow">SHORT ON TIME?</p><h3>5-Minute Cram</h3><p>Up to 5 questions from weak topics, with formulas and common mistakes. No timer or score penalty.</p><button type="button" class="primary-btn" id="start-cram" ${stats.rows.some(r=>list(r.topic.meta.quiz).length) ? '' : 'disabled'}>Start rapid drill →</button></section>
       <section class="queue-section"><h3>Missed questions <span class="queue-badge">${stats.pending}</span></h3>${missed.length ? missed.map(r=>row(r,true)).join('') : '<p class="queue-note">No saved mistakes yet. Try a topic quiz to build your review queue.</p><button type="button" class="queue-library" id="queue-library">Browse Library →</button>'}</section>
       <section class="queue-section"><h3>Weak topics</h3><p class="queue-note">Unvisited or unscored first, then lowest best scores. Includes unscored topics, scores below 80% or saved mistakes.</p>${weak.length ? weak.map(r=>row(r,false)).join('') : '<p class="queue-note">No weak topics identified yet.</p>'}</section>`;
@@ -625,13 +642,29 @@
   function renderSidebar() {
     clearTimeout(shelfScrollTimer);
     const nav = $('topic-nav');
-    const groups = groupedTopics();
+    syncView();
     $('sidebar').dataset.view = panelView;
-    $('panel-title').textContent = panelView === 'menu' ? PILLAR_INFO[activePillar].title : panelView === 'review' ? 'Review Queue' : panelView === 'bookmarks' ? 'Bookmarks' : openBook ? 'Library' : 'Your bookshelf';
-    $('panel-eyebrow').textContent = panelView === 'menu' ? (activePillar === 'academics' ? 'YOUR LIBRARY' : 'YOUR WORKSPACE') : panelView === 'review' ? 'LOCAL PRACTICE' : panelView === 'bookmarks' ? 'SAVED FOR LATER' : 'YOUR LIBRARY';
-    $('library-count').classList.toggle('hidden', !['menu','library'].includes(panelView));
+    const academic = hasAcademicContext();
+    const neutral = baseView === 'landing';
+    const panelTitle = panelView === 'review' ? 'Review Queue' : panelView === 'bookmarks' ? 'Bookmarks' : neutral ? 'Study space' : PILLAR_INFO[activePillar].title;
+    $('panel-title').textContent = panelTitle;
+    $('panel-eyebrow').textContent = panelView === 'review' ? 'LOCAL PRACTICE' : panelView === 'bookmarks' ? 'SAVED FOR LATER' : academic ? 'YOUR LIBRARY' : neutral ? 'HAllWENG TOOL' : 'YOUR WORKSPACE';
+    const count = $('library-count');
+    count.classList.toggle('hidden', !academic || !['menu','library'].includes(panelView));
+    if (!academic) count.textContent = '';
     if (panelView === 'review') { renderQueue(nav); return; }
     if (panelView === 'bookmarks') { renderBookmarks(nav); return; }
+    if (neutral) {
+      nav.innerHTML = '<p class="workspace-hint">Choose a pillar to open its workspace.</p>';
+      renderMenu(nav); return;
+    }
+    if (!academic) {
+      const info = PILLAR_INFO[activePillar];
+      const published = state.topics.filter(t => pillarOf(t) === activePillar);
+      nav.innerHTML = `<button type="button" class="back-shelf" data-home>← Back to Hello there :)</button><p class="workspace-hint">${esc(info.focus)}</p><section class="workspace-sidebar-plan" aria-label="Module roadmap"><p class="eyebrow">MODULE ROADMAP</p>${info.planned.map(name=>`<div class="workspace-plan-row"><span>${esc(name)}</span><small>Planned</small></div>`).join('')}</section>${published.length ? `<section class="workspace-sidebar-plan"><p class="eyebrow">PUBLISHED LESSONS</p>${published.map(t=>`<button type="button" class="queue-topic" data-topic="${esc(t.meta.id)}"><span>${esc(t.meta.title)}</span></button>`).join('')}</section>` : '<p class="when">Lessons will appear here when published.</p>'}`;
+      renderMenu(nav); return;
+    }
+    const groups = groupedTopics();
     const back = ''; // The shelf is the default menu; only topic lists need Back to shelf.
     const total = groups.reduce((sum, [,topics]) => sum + topics.length, 0);
     const pillarTotal = state.topics.filter(t => pillarOf(t) === activePillar).length;
@@ -725,7 +758,7 @@
     const topic = topicById(state.progress.lastTopic);
     for (const id of ['resume-banner', 'mobile-resume']) {
       const box = $(id);
-      if (!topic || topic.meta.id === state.currentId || (id === 'mobile-resume' && !state.currentId)) {
+      if (!hasAcademicContext() || !topic || topic.meta.id === state.currentId || (id === 'mobile-resume' && !state.currentId)) {
         box.classList.add('hidden'); box.replaceChildren(); continue;
       }
       box.classList.remove('hidden');
@@ -768,7 +801,7 @@
   function pillarButtons() {
     return `<nav class="pillar-access" aria-label="Learning pillars">${pillars.map(id => {
       const info = PILLAR_INFO[id];
-      return `<button type="button" class="pillar-button" data-pillar="${id}"${!pagePillar && id==='academics'?' id="start-first"':''}${pagePillar===id?' aria-current="page"':''}>${info.icon}<strong>${esc(info.title)}</strong></button>`;
+      return `<button type="button" class="pillar-button" data-pillar="${id}"${!workspacePillar() && id==='academics'?' id="start-first"':''}${workspacePillar()===id?' aria-current="page"':''}>${info.icon}<strong>${esc(info.title)}</strong></button>`;
     }).join('')}</nav>`;
   }
 
@@ -777,31 +810,35 @@
     ++bookletRequest; bookletAbort?.abort();
     state.currentId = null;
     $('reader').classList.remove('quick-review');
-    const info = pagePillar ? PILLAR_INFO[pagePillar] : null;
+    const info = workspacePillar() ? PILLAR_INFO[workspacePillar()] : null;
     $('study-layout').dataset.page = info ? 'pillar' : 'home';
     document.title = info ? `${info.title} — HAllWENG TOOL` : 'HAllWENG TOOL — Academics · Skills · Business';
     if (!info) {
       // The base route deliberately contains only the greeting and pillar controls.
-      $('reader').innerHTML = `<div class="empty-state welcome-hub pillar-hub minimal-landing"><h1>Hello there :)</h1><p class="pillar-prompt">Hello there, learn what?</p>${pillarButtons()}</div>`;
+      $('reader').innerHTML = `<div class="empty-state welcome-hub pillar-hub minimal-landing"><h1>Hello there :)</h1><p class="pillar-prompt">What are we building today?</p>${pillarButtons()}</div>`;
     } else {
       const academicCount = state.topics.filter(t => pillarOf(t)==='academics' && topicRelevant(t)).length;
       const academicTotal = state.topics.filter(t => pillarOf(t)==='academics').length;
-      const published = state.topics.filter(t => pillarOf(t)===pagePillar).length;
-      const workspace = pagePillar === 'academics'
+      const published = state.topics.filter(t => pillarOf(t)===workspacePillar()).length;
+      const workspace = workspacePillar() === 'academics'
         ? `<section class="pillar-workspace academic-workspace"><p class="eyebrow">YOUR STUDY LEVEL</p><label class="sr-only" for="home-context">Choose study level</label><select id="home-context">${CONTEXTS.map(c=>`<option${c===context?' selected':''}>${esc(c)}</option>`).join('')}</select><p class="when">${academicCount} of ${academicTotal} loaded academic topics available at this level.</p><button type="button" id="home-shelf" class="primary-btn">Open Bookshelf →</button></section>`
-        : `<section class="pillar-workspace"><p class="eyebrow">MODULE ROADMAP</p><p class="muted">Planned modules are not published lessons. New content will appear in this workspace when available.</p>${info.planned.map(name=>`<article class="pillar-module"><h3>${esc(name)}</h3><span>Planned</span></article>`).join('')}<p class="when">${published} published ${published===1?'topic':'topics'}.${published?' Browse published topics using the bookshelf.':''}</p>${published?'<button type="button" class="primary-btn" data-open-workspace>Open Bookshelf →</button>':''}</section>`;
+        : `<section class="pillar-workspace"><p class="eyebrow">MODULE ROADMAP</p><p class="muted">Planned modules are not published lessons. New content will appear in this workspace when available.</p>${info.planned.map(name=>`<article class="pillar-module"><h3>${esc(name)}</h3><span>Planned</span></article>`).join('')}<p class="when">${published} published ${published===1?'topic':'topics'}.${published?' Browse published lessons in the workspace sidebar.':''}</p>${published?'<button type="button" class="primary-btn" data-open-workspace>Browse published lessons →</button>':''}</section>`;
       $('reader').innerHTML = `<div class="empty-state welcome-hub pillar-hub pillar-workspace-page"><button type="button" class="pillar-back" data-home>← Back to Hello there :)</button><p class="eyebrow">HAllWENG TOOL / ${esc(info.title.toUpperCase())}</p><h1>${esc(info.title)}</h1><p class="pillar-prompt">${esc(info.focus)}</p>${pillarButtons()}<p class="intro">${esc(info.description)}</p>${workspace}</div>`;
     }
     storage.set('p001_visited', 'true');
     renderSidebar(); renderResume(); if(scroll) resetScroll();
   }
 
-  function renderHome(scroll = true) { pagePillar = null; renderLanding(scroll); }
+  function renderHome(scroll = true) {
+    baseView = 'landing';
+    panelView = 'menu'; openBook = null; activeBook = null; bookFilter = '';
+    renderLanding(scroll);
+  }
 
   function openPillar(id, {updateHash=true, focus=true} = {}) {
     if (!validPillar(id)) return false;
     if (mobile.matches && $('sidebar').classList.contains('is-open')) closeDrawer(false);
-    activatePillar(id); pagePillar = id;
+    activatePillar(id); baseView = id;
     if (updateHash) {const url=new URL(location.href); url.hash=`pillar=${encodeURIComponent(id)}`; if(url.href!==location.href) history.pushState(null,'',url);}
     resetMenu(); renderLanding();
     if (focus && id === 'academics') showHomePanel();
@@ -810,12 +847,13 @@
   }
 
   function exploreAcademics() {
-    if (activePillar !== 'academics' || pagePillar !== 'academics') openPillar('academics', {focus:false});
+    if (activePillar !== 'academics' || workspacePillar() !== 'academics') openPillar('academics', {focus:false});
     showHomePanel();
   }
 
   function goHome() {
     setHash(null);
+    baseView = 'landing';
     if (mobile.matches) closeDrawer(false);
     else resetMenu();
     renderHome();
@@ -825,10 +863,14 @@
   function openTopic(id, { updateHash = true, focus = true, force = false } = {}) {
     const topic = topicById(id);
     if (!topic) return false;
-    activatePillar(pillarOf(topic)); pagePillar = null;
+    activatePillar(pillarOf(topic)); baseView = 'topic';
+    if (panelView === 'review' || panelView === 'bookmarks') {
+      panelView = 'menu'; openBook = null; bookFilter = '';
+    }
     if (updateHash) setHash(id);
     if (mobile.matches) closeDrawer(false);
     if (state.currentId === id && !force) {
+      renderSidebar(); renderResume();
       if (focus) $('reader').focus({ preventScroll: true });
       return true;
     }
@@ -862,8 +904,12 @@
     if (id && openTopic(id, { updateHash: false, focus: false, force })) return;
     const pillar = params.get('pillar');
     if (!id && validPillar(pillar)) { openPillar(pillar, {updateHash:false,focus:false}); return; }
-    if (force || state.currentId !== null || pagePillar !== null) renderHome();
-    if (id && loaded) notify('That topic is not available in the loaded library.');
+    if (baseView !== 'landing' || state.currentId !== null) renderHome();
+    else if (force) renderLanding(false);
+    if (id && loaded) {
+      history.replaceState(history.state, '', location.pathname + location.search);
+      notify('That topic is not available in the loaded library.');
+    }
   }
 
   // A Marked inline extension avoids corrupting code fences or interpreting recall definitions as Markdown.
@@ -1350,7 +1396,7 @@
 
   async function shareTopic() {
     const topic = topicById(state.currentId);
-    const message = topic ? `HAllWENG TOOL — Free reviewer: ${topic.meta.title} (${topic.meta.subject}) with step-by-step solutions & quiz. No login needed: ${location.href}` : `HAllWENG TOOL — ${pagePillar ? PILLAR_INFO[pagePillar].title : 'Academics, Skills and Business'}. No login needed: ${location.href}`;
+    const message = topic ? `HAllWENG TOOL — Free reviewer: ${topic.meta.title} (${topic.meta.subject}) with step-by-step solutions & quiz. No login needed: ${location.href}` : `HAllWENG TOOL — ${workspacePillar() ? PILLAR_INFO[workspacePillar()].title : 'Academics, Skills and Business'}. No login needed: ${location.href}`;
     if (typeof navigator.share === 'function') {
       try { await navigator.share({ text: message }); return; }
       catch (error) { if (error?.name === 'AbortError') return; }
@@ -1455,6 +1501,7 @@
       const savedOpen = e.target.closest('[data-bookmark-open]');
       const savedRemove = e.target.closest('[data-bookmark-remove]');
       if (e.target.closest('button[data-pillar]')) openPillar(e.target.closest('button[data-pillar]').dataset.pillar);
+      else if (e.target.closest('[data-home]')) goHome();
       else if (savedOpen) bookmarkAction(savedOpen.dataset.bookmarkOpen, false);
       else if (savedRemove) bookmarkAction(savedRemove.dataset.bookmarkRemove, true);
       else if (e.target.closest('#menu-bookmarks')) switchPanel('bookmarks');
@@ -1606,7 +1653,9 @@
   }
 
   function resetRouteOnReload() {
-    if (!wasReloaded() || !location.hash) return;
+    if (!location.hash) return;
+    const freshTopic = new URLSearchParams(location.hash.slice(1)).get('topic');
+    if (!wasReloaded() && freshTopic) return;
     // Replace rather than push so a reload does not add a misleading history entry.
     const url = new URL(location.href);
     url.hash = '';
@@ -1616,7 +1665,8 @@
   function init() {
     resetRouteOnReload();
     bindEvents();
-    activatePillar(activePillar);
+    baseView = 'landing';
+    syncView();
     syncViewport();
     window.addEventListener('pageshow', e => { if (e.persisted) syncViewport(); });
     $('student-context').value = context;
