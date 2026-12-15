@@ -2,7 +2,7 @@
 (() => {
   'use strict';
 
-  const RELEASE = 'hallweng-20261215-r1';
+  const RELEASE = 'hallweng-20261215-r2';
   if (document.documentElement.dataset.p001AppRelease === RELEASE) return;
   document.documentElement.dataset.p001AppRelease = RELEASE;
 
@@ -141,6 +141,7 @@
     catch (_) { return normalizeBookmarks(null); }
   }
   let bookmarks = readBookmarks();
+  if (own(state.progress, 'bookmarks')) state.progress.bookmarks = normalizeBookmarks(state.progress.bookmarks);
   if (storage.get(BOOKMARK_KEY) === null && record(state.progress.bookmarks)) storage.set(BOOKMARK_KEY, JSON.stringify(bookmarks));
   const bookmarkCount = () => BOOKMARK_TYPES.reduce((sum, kind) => sum + bookmarks[kind].length, 0);
   const bookmarkIndex = (kind, item) => bookmarks[kind].findIndex(saved => bookmarkIdentity(kind, saved) === bookmarkIdentity(kind, item));
@@ -174,7 +175,6 @@
     }
     const badge = $('bookmark-count');
     if (badge) { badge.textContent = bookmarkCount(); badge.classList.toggle('hidden', !bookmarkCount()); }
-    refreshHomeCounts();
   }
 
   function changeBookmark(kind, item, removeOnly = false) {
@@ -253,7 +253,6 @@
     if (own(state.progress, 'bookmarks')) state.progress.bookmarks = normalizeBookmarks(bookmarks);
     const saved = storage.set('p001_progress', JSON.stringify(state.progress));
     if (!saved) notify('Progress is available for this session only. Export a copy before leaving.');
-    refreshHomeCounts();
     return saved;
   }
 
@@ -477,22 +476,9 @@
     return quizEntries(topic).filter(entry => ids.has(entry.id)).map(entry => entry.question);
   }
 
-  function practiceTopics() {
-    return state.topics.map(topic => ({ topic, missed: savedMissed(topic).length,
-      score: state.progress.bestQuiz[topic.meta.id] }))
-      .filter(entry => entry.missed || (typeof entry.score === 'number' && entry.score < 100))
-      .sort((a,b) => b.missed - a.missed || (a.score ?? 100) - (b.score ?? 100));
-  }
-
-  function homeProgress() {
-    const scores = Object.values(state.progress.bestQuiz);
-    const avg = scores.length ? `${Math.round(scores.reduce((sum,n) => sum+n,0)/scores.length)}%` : 'Not yet recorded';
-    const weak = practiceTopics();
-    return `<section class="local-progress" aria-label="Your saved progress"><p class="eyebrow">ON THIS BROWSER</p><p class="progress-summary"><strong>Topics visited: ${state.progress.visited.length}</strong><span>Best quiz average: ${avg}</span></p><p class="when">Saved on this device, not an account. Older progress records may only include your last topic and quiz scores.</p>${weak.length ? `<button type="button" id="practice-toggle" aria-expanded="false" aria-controls="practice-list">Mistake-Only Practice / Review Weak Topics (${weak.length})</button><div id="practice-list" class="hidden">${weak.map(({topic,missed,score}) => `<button type="button" class="practice-item" data-practice="${esc(topic.meta.id)}"><strong>${esc(topic.meta.title)}</strong><span>${missed ? `Retake ${missed} missed ${missed === 1 ? 'question' : 'questions'}` : 'Full quiz — no saved missed questions'}${typeof score === 'number' ? ` · Best ${score}%` : ''}</span></button>`).join('')}</div>` : ''}</section>`;
-  }
-
   function updateNetwork() {
     const offline = navigator.onLine === false;
+    $('connection-line').dataset.offline = String(offline);
     const pill = $('network-status');
     pill.textContent = offline ? 'Offline' : 'Online';
     pill.classList.toggle('offline', offline);
@@ -739,11 +725,11 @@
     const topic = topicById(state.progress.lastTopic);
     for (const id of ['resume-banner', 'mobile-resume']) {
       const box = $(id);
-      if (!state.currentId || !topic || topic.meta.id === state.currentId) {
+      if (!topic || topic.meta.id === state.currentId || (id === 'mobile-resume' && !state.currentId)) {
         box.classList.add('hidden'); box.replaceChildren(); continue;
       }
       box.classList.remove('hidden');
-      box.innerHTML = `<p class="eyebrow">CONTINUE READING</p><strong>${esc(topic.meta.title)}</strong><button type="button" class="primary-btn"${id === 'resume-banner' ? ' id="resume-btn"' : ''} data-topic="${esc(topic.meta.id)}">Resume where you left off <span aria-hidden="true">→</span></button>`;
+      box.innerHTML = `<p class="eyebrow">CONTINUE READING</p><strong>${esc(topic.meta.title)}</strong><button type="button" class="primary-btn"${id === 'resume-banner' ? ' id="resume-btn"' : ''} data-topic="${esc(topic.meta.id)}">Continue where you left off <span aria-hidden="true">→</span></button>`;
     }
   }
 
@@ -773,13 +759,6 @@
     cram: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
   };
 
-  function refreshHomeCounts() {
-    if (state.currentId || !$('home-bookmark-count')) return;
-    const stats = queueStats();
-    $('home-bookmark-count').textContent = `${bookmarkCount()} saved`;
-    $('home-review-count').textContent = `${stats.pending} missed · ${weakRows(stats.rows).length} weak or untested topics`;
-  }
-
   function showHomePanel(view = 'menu') {
     if (!$('sidebar').classList.contains('is-open')) openDrawer(false);
     switchPanel(view);
@@ -787,21 +766,10 @@
   }
 
   function pillarButtons() {
-    return `<nav class="pillar-access" aria-label="Learning pillars">${pillars.map(id => {const info=PILLAR_INFO[id];return `<button type="button" class="pillar-button" data-pillar="${id}" ${pagePillar===id?'aria-current="page"':''}>${info.icon}<strong>${info.title}</strong></button>`;}).join('')}</nav>`;
-  }
-
-  function quickAccess() {
-    const canCram = state.topics.some(t => quizEntries(t).length);
-    const card = (id, icon, title, description, disabled = false) => `<button type="button" id="${id}" class="welcome-card" ${disabled?'disabled':''}>${icon}<span><strong>${title}</strong><small>${description}</small></span><span aria-hidden="true">›</span></button>`;
-    return `<section class="welcome-shortcuts"><p class="eyebrow">QUICK ACCESS</p><div class="welcome-grid">
-      ${card('home-shelf',actionIcons.shelf,'Explore Academics','Browse subjects and topics')}
-      ${card('home-queue',actionIcons.review,'Review Queue','<span id="home-review-count"></span>')}
-      ${card('home-bookmarks',bookmarkIcon,'Bookmarks','<span id="home-bookmark-count"></span>')}
-      ${card('home-search',actionIcons.search,'Search Concepts','Find terms, formulas and questions')}
-      ${card('home-cram',actionIcons.cram,'Quick Cram',canCram?'5-minute mixed practice':'No quiz questions loaded yet',!canCram)}
-      ${card('home-export','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>','Export Progress','Copy a progress code')}
-      ${card('home-import','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>','Import Progress','Restore a progress code')}
-      </div></section>`;
+    return `<nav class="pillar-access" aria-label="Learning pillars">${pillars.map(id => {
+      const info = PILLAR_INFO[id];
+      return `<button type="button" class="pillar-button" data-pillar="${id}"${!pagePillar && id==='academics'?' id="start-first"':''}${pagePillar===id?' aria-current="page"':''}>${info.icon}<strong>${esc(info.title)}</strong></button>`;
+    }).join('')}</nav>`;
   }
 
   function renderLanding(scroll = true) {
@@ -810,25 +778,20 @@
     state.currentId = null;
     $('reader').classList.remove('quick-review');
     const info = pagePillar ? PILLAR_INFO[pagePillar] : null;
+    $('study-layout').dataset.page = info ? 'pillar' : 'home';
     document.title = info ? `${info.title} — HAllWENG TOOL` : 'HAllWENG TOOL — Academics · Skills · Business';
-    const last = topicById(state.progress.lastTopic);
-    const firstVisit = storage.get('p001_visited') !== 'true';
-    const academicCount = state.topics.filter(t => pillarOf(t)==='academics' && topicRelevant(t)).length;
-    const academicTotal = state.topics.filter(t => pillarOf(t)==='academics').length;
-    const continueCard = `<section class="welcome-continue"><div><p class="eyebrow">${last?'PICK UP WHERE YOU LEFT OFF':'START LEARNING'}</p><h2>${last?'Continue where you left off':'Ready when you are'}</h2><p>${last?esc(last.meta.title):'Explore the academic library and choose a lesson.'}</p></div><button id="start-first" class="primary-btn" type="button"${last?` data-topic="${esc(last.meta.id)}"`:''}>${last?'Continue: '+esc(last.meta.title):'Open Bookshelf / Start Learning'} <span aria-hidden="true">→</span></button></section>`;
-    const studyLevel = `<section class="welcome-level"><label class="eyebrow" for="home-context">CHOOSE YOUR STUDY LEVEL</label><select id="home-context">${CONTEXTS.map(c=>`<option${c===context?' selected':''}>${esc(c)}</option>`).join('')}</select><p class="when">${academicCount} of ${academicTotal} loaded academic topics available at this level.</p></section>`;
-    const workspace = info && pagePillar !== 'academics' ? `<section class="pillar-workspace"><p class="eyebrow">MODULE ROADMAP</p><p class="muted">The workspace is ready for future content. Planned modules are not published lessons.</p>${info.planned.map(name=>`<article class="pillar-module"><h3>${esc(name)}</h3><span>Planned</span></article>`).join('')}<p class="when">${state.topics.filter(t=>pillarOf(t)===pagePillar).length} published topics. Published modules will be browsable from this workspace's shelf.</p></section>` : '';
-    $('reader').innerHTML = `<div class="empty-state welcome-hub pillar-hub">
-      <p class="eyebrow">HAllWENG TOOL / ${info?esc(info.title.toUpperCase()):firstVisit?'WELCOME':'LEARNING SPACE'}</p>
-      ${info?'<button type="button" class="pillar-back" data-home>← Back to Hello there :)</button>':''}
-      <h1>${info?esc(info.title):'Hello there :)'}</h1>
-      <p class="pillar-prompt">${info?esc(info.focus):'Hello there, learn what?'}</p>
-      ${pillarButtons()}
-      <p class="intro">${info?esc(info.description):'A free, zero-login learning workspace for students, freelancers and aspiring entrepreneurs.'}</p>
-      <p class="trust-line">Free to learn · No login · No ads · Loaded topics work offline</p><p class="when offline-note">Keep this page open when offline. Reopening or refreshing offline depends on your browser cache.</p>
-      ${pagePillar==='academics'?studyLevel:''}${workspace}${continueCard}${quickAccess()}
-    </div>${homeProgress()}`;
-    refreshHomeCounts();
+    if (!info) {
+      // The base route deliberately contains only the greeting and pillar controls.
+      $('reader').innerHTML = `<div class="empty-state welcome-hub pillar-hub minimal-landing"><h1>Hello there :)</h1><p class="pillar-prompt">Hello there, learn what?</p>${pillarButtons()}</div>`;
+    } else {
+      const academicCount = state.topics.filter(t => pillarOf(t)==='academics' && topicRelevant(t)).length;
+      const academicTotal = state.topics.filter(t => pillarOf(t)==='academics').length;
+      const published = state.topics.filter(t => pillarOf(t)===pagePillar).length;
+      const workspace = pagePillar === 'academics'
+        ? `<section class="pillar-workspace academic-workspace"><p class="eyebrow">YOUR STUDY LEVEL</p><label class="sr-only" for="home-context">Choose study level</label><select id="home-context">${CONTEXTS.map(c=>`<option${c===context?' selected':''}>${esc(c)}</option>`).join('')}</select><p class="when">${academicCount} of ${academicTotal} loaded academic topics available at this level.</p><button type="button" id="home-shelf" class="primary-btn">Open Bookshelf →</button></section>`
+        : `<section class="pillar-workspace"><p class="eyebrow">MODULE ROADMAP</p><p class="muted">Planned modules are not published lessons. New content will appear in this workspace when available.</p>${info.planned.map(name=>`<article class="pillar-module"><h3>${esc(name)}</h3><span>Planned</span></article>`).join('')}<p class="when">${published} published ${published===1?'topic':'topics'}.${published?' Browse published topics using the bookshelf.':''}</p>${published?'<button type="button" class="primary-btn" data-open-workspace>Open Bookshelf →</button>':''}</section>`;
+      $('reader').innerHTML = `<div class="empty-state welcome-hub pillar-hub pillar-workspace-page"><button type="button" class="pillar-back" data-home>← Back to Hello there :)</button><p class="eyebrow">HAllWENG TOOL / ${esc(info.title.toUpperCase())}</p><h1>${esc(info.title)}</h1><p class="pillar-prompt">${esc(info.focus)}</p>${pillarButtons()}<p class="intro">${esc(info.description)}</p>${workspace}</div>`;
+    }
     storage.set('p001_visited', 'true');
     renderSidebar(); renderResume(); if(scroll) resetScroll();
   }
@@ -841,7 +804,8 @@
     activatePillar(id); pagePillar = id;
     if (updateHash) {const url=new URL(location.href); url.hash=`pillar=${encodeURIComponent(id)}`; if(url.href!==location.href) history.pushState(null,'',url);}
     resetMenu(); renderLanding();
-    if (focus) $('reader').focus({preventScroll:true});
+    if (focus && id === 'academics') showHomePanel();
+    else if (focus) $('reader').focus({preventScroll:true});
     return true;
   }
 
@@ -870,11 +834,22 @@
     }
     state.currentId = id;
     if (!openBook && groupedTopics().some(([subject]) => subject === topic.meta.subject)) activeBook = topic.meta.subject;
+    try {
+      renderTopic(topic);
+    } catch (error) {
+      console.warn('HAllWENG TOOL: unable to render topic', id, error);
+      // A damaged lesson must not prevent access to the rest of the library.
+      state.currentId = null;
+      if (updateHash) history.replaceState(history.state, '', location.pathname + location.search);
+      renderHome();
+      notify('This topic could not be displayed. Other loaded topics remain available.');
+      return false;
+    }
+    $('study-layout').dataset.page = 'topic';
     state.progress.lastTopic = id;
     if (!state.progress.visited.includes(id)) state.progress.visited.push(id);
     saveProgress();
     document.title = `${topic.meta.title} — HAllWENG TOOL`;
-    renderTopic(topic);
     storage.set('p001_visited','true');
     renderSidebar(); renderResume(); resetScroll();
     if (focus) $('reader').focus({ preventScroll: true });
@@ -1356,7 +1331,9 @@
     if (own(value, 'lastTopic') && value.lastTopic !== null && typeof value.lastTopic !== 'string') throw new Error('lastTopic must be a string or null');
     if (own(value, 'visited') && !Array.isArray(value.visited)) throw new Error('visited must be an array');
     if (own(value, 'missedByTopic') && !record(value.missedByTopic)) throw new Error('missedByTopic must be an object');
-    return normalizeProgress(value);
+    const normalized = normalizeProgress(value);
+    if (own(normalized, 'bookmarks')) normalized.bookmarks = normalizeBookmarks(normalized.bookmarks);
+    return normalized;
   }
 
   async function copyText(value, message) {
@@ -1445,19 +1422,11 @@
       if (mode) setReaderMode(mode.dataset.mode);
       else if (practice) openPractice(practice.dataset.practice);
       else if (e.target.closest('[data-section]')) jumpSection(e.target.closest('[data-section]').dataset.section);
-      else if (e.target.closest('#home-queue')) showHomePanel('review');
-      else if (e.target.closest('#home-bookmarks')) showHomePanel('bookmarks');
-      else if (e.target.closest('#home-cram')) startCram();
       else if (e.target.closest('button[data-pillar]')) openPillar(e.target.closest('button[data-pillar]').dataset.pillar);
       else if (e.target.closest('[data-home]')) goHome();
-      else if (e.target.closest('#home-export')) $('export-btn').click();
-      else if (e.target.closest('#home-import')) $('import-btn').click();
-      else if (e.target.closest('#home-shelf') || (e.target.closest('#start-first') && !topic)) exploreAcademics();
+      else if (e.target.closest('#home-shelf')) exploreAcademics();
+      else if (e.target.closest('[data-open-workspace]')) showHomePanel();
       else if (homeBook) { openDrawer(); drillBook(homeBook.dataset.homeBook); }
-      else if (e.target.closest('#practice-toggle')) {
-        const open = $('practice-list').classList.toggle('hidden') === false;
-        $('practice-toggle').setAttribute('aria-expanded', String(open));
-      }
       else if (expand) revealStep(expand, true);
       else if (e.target.closest('#expand-all-problems')) {
         for (const button of $('reader').querySelectorAll('.reveal-next:not(:disabled)')) revealStep(button, true);
@@ -1472,7 +1441,6 @@
       else if (pill) toggleRecall(pill);
       else if (step) revealStep(step);
       else if (topic) openTopic(topic.dataset.topic);
-      else if (e.target.closest('#home-search')) openSearch();
     });
     $('mobile-resume').addEventListener('click', e => {
       const topic = e.target.closest('[data-topic]');
@@ -1528,6 +1496,7 @@
         if(!stage.isConnected || !stage.clientWidth)return;
         const center=stage.getBoundingClientRect().left+stage.clientWidth/2;
         const covers=[...stage.querySelectorAll('.book-cover')];
+        if (!covers.length || !$('shelf-position') || !$('open-book')) return;
         const nearest=covers.reduce((best,c)=>Math.abs(c.getBoundingClientRect().left+c.offsetWidth/2-center)<Math.abs(best.getBoundingClientRect().left+best.offsetWidth/2-center)?c:best,covers[0]);
         const i=Number(nearest.dataset.bookIndex),groups=groupedTopics();
         if(!groups[i])return;
@@ -1628,7 +1597,24 @@
     if (!mobile.matches) openDrawer(false);
   }
 
+  function wasReloaded() {
+    try {
+      const navigation = performance.getEntriesByType?.('navigation')?.[0];
+      if (navigation?.type) return navigation.type === 'reload';
+      return performance.navigation?.type === 1;
+    } catch (_) { return false; }
+  }
+
+  function resetRouteOnReload() {
+    if (!wasReloaded() || !location.hash) return;
+    // Replace rather than push so a reload does not add a misleading history entry.
+    const url = new URL(location.href);
+    url.hash = '';
+    history.replaceState(history.state, '', url);
+  }
+
   function init() {
+    resetRouteOnReload();
     bindEvents();
     activatePillar(activePillar);
     syncViewport();
@@ -1636,6 +1622,7 @@
     $('student-context').value = context;
     setTheme(storage.get('p001_theme'), false);
     updateNetwork();
+    renderHome(false);
     if (/Mac|iPhone|iPad/i.test(navigator.platform || '')) $('shortcut-label').textContent = '⌘ K';
     loadAllTopics();
   }
