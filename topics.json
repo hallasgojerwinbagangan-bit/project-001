@@ -1,0 +1,803 @@
+[
+  {
+    "path": "content/math/01-functions.md"
+  },
+  {
+    "path": "content/math/02-quadratics.md"
+  },
+  {
+    "path": "content/math/03-systems-linear.md"
+  },
+  {
+    "path": "content/math/04-trigonometry.md"
+  },
+  {
+    "path": "content/math/05-limits-derivatives.md"
+  },
+  {
+    "path": "content/stats/01-descriptive-stats.md"
+  },
+  {
+    "path": "content/stats/02-probability-counting.md"
+  },
+  {
+    "path": "content/stats/03-discrete-distributions.md"
+  },
+  {
+    "path": "content/stats/04-normal-zscores.md"
+  },
+  {
+    "path": "content/stats/05-sampling-hypothesis.md"
+  },
+  {
+    "path": "content/physics/01-units-vectors-kinematics.md"
+  },
+  {
+    "path": "content/physics/02-newtons-laws-fbd.md"
+  },
+  {
+    "path": "content/physics/03-work-energy-power.md"
+  },
+  {
+    "path": "content/physics/04-momentum-collisions.md"
+  },
+  {
+    "path": "content/physics/05-torque-rotation.md"
+  },
+  {
+    "id": "business-intro-economics-scarcity-and-opportunity-cost",
+    "path": "content/business/intro-economics/01-scarcity-and-opportunity-cost.md",
+    "pillar": "business",
+    "subject": "Intro to Economics",
+    "title": "Scarcity and opportunity cost",
+    "order": 1,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "business-intro-economics-supply-demand-and-incentives",
+    "path": "content/business/intro-economics/02-supply-demand-and-incentives.md",
+    "pillar": "business",
+    "subject": "Intro to Economics",
+    "title": "Supply, demand and incentives",
+    "order": 2,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "business-intro-economics-market-structures-and-the-wider-economy",
+    "path": "content/business/intro-economics/03-market-structures-and-the-wider-economy.md",
+    "pillar": "business",
+    "subject": "Intro to Economics",
+    "title": "Market structures and the wider economy",
+    "order": 3,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "business-making-business-ideas-discover-a-problem-worth-solving",
+    "path": "content/business/making-business-ideas/01-discover-a-problem-worth-solving.md",
+    "pillar": "business",
+    "subject": "Making Business Ideas",
+    "title": "Discover a problem worth solving",
+    "order": 1,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "business-making-business-ideas-test-problem-solution-fit",
+    "path": "content/business/making-business-ideas/02-test-problem-solution-fit.md",
+    "pillar": "business",
+    "subject": "Making Business Ideas",
+    "title": "Test problem-solution fit",
+    "order": 2,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "business-making-business-ideas-build-a-minimum-viable-test",
+    "path": "content/business/making-business-ideas/03-build-a-minimum-viable-test.md",
+    "pillar": "business",
+    "subject": "Making Business Ideas",
+    "title": "Build a minimum viable test",
+    "order": 3,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "business-think-outside-the-box-reverse-an-assumption",
+    "path": "content/business/think-outside-the-box/01-reverse-an-assumption.md",
+    "pillar": "business",
+    "subject": "How to Think Outside the Box",
+    "title": "Reverse an assumption",
+    "order": 1,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "business-think-outside-the-box-borrow-mechanisms-across-industries",
+    "path": "content/business/think-outside-the-box/02-borrow-mechanisms-across-industries.md",
+    "pillar": "business",
+    "subject": "How to Think Outside the Box",
+    "title": "Borrow mechanisms across industries",
+    "order": 2,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "business-think-outside-the-box-generate-alternatives-under-constraints",
+    "path": "content/business/think-outside-the-box/03-generate-alternatives-under-constraints.md",
+    "pillar": "business",
+    "subject": "How to Think Outside the Box",
+    "title": "Generate alternatives under constraints",
+    "order": 3,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "business-turn-ideas-alive-bootstrap-without-fragile-financing",
+    "path": "content/business/turn-ideas-alive/01-bootstrap-without-fragile-financing.md",
+    "pillar": "business",
+    "subject": "Turn Ideas Alive",
+    "title": "Bootstrap without fragile financing",
+    "order": 1,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "business-turn-ideas-alive-from-service-income-to-launch-capital",
+    "path": "content/business/turn-ideas-alive/02-from-service-income-to-launch-capital.md",
+    "pillar": "business",
+    "subject": "Turn Ideas Alive",
+    "title": "From service income to launch capital",
+    "order": 2,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "business-turn-ideas-alive-unit-economics-and-pilot-launch",
+    "path": "content/business/turn-ideas-alive/03-unit-economics-and-pilot-launch.md",
+    "pillar": "business",
+    "subject": "Turn Ideas Alive",
+    "title": "Unit economics and pilot launch",
+    "order": 3,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "business-management-for-ideas-define-ownership-before-delegation",
+    "path": "content/business/management-for-ideas/01-define-ownership-before-delegation.md",
+    "pillar": "business",
+    "subject": "How to Build Management for Your Ideas",
+    "title": "Define ownership before delegation",
+    "order": 1,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "business-management-for-ideas-map-the-flow-from-request-to-delivery",
+    "path": "content/business/management-for-ideas/02-map-the-flow-from-request-to-delivery.md",
+    "pillar": "business",
+    "subject": "How to Build Management for Your Ideas",
+    "title": "Map the flow from request to delivery",
+    "order": 2,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "business-management-for-ideas-build-a-useful-operating-dashboard",
+    "path": "content/business/management-for-ideas/03-build-a-useful-operating-dashboard.md",
+    "pillar": "business",
+    "subject": "How to Build Management for Your Ideas",
+    "title": "Build a useful operating dashboard",
+    "order": 3,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "business-manage-your-time-prioritization-and-opportunity-cost",
+    "path": "content/business/manage-your-time/01-prioritization-and-opportunity-cost.md",
+    "pillar": "business",
+    "subject": "Manage Your Time",
+    "title": "Prioritization and opportunity cost",
+    "order": 1,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "business-manage-your-time-capacity-and-time-blocking",
+    "path": "content/business/manage-your-time/02-capacity-and-time-blocking.md",
+    "pillar": "business",
+    "subject": "Manage Your Time",
+    "title": "Capacity and time blocking",
+    "order": 2,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "business-manage-your-time-limit-work-in-progress",
+    "path": "content/business/manage-your-time/03-limit-work-in-progress.md",
+    "pillar": "business",
+    "subject": "Manage Your Time",
+    "title": "Limit work in progress",
+    "order": 3,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "business-leadership-select-a-leadership-approach",
+    "path": "content/business/leadership/01-select-a-leadership-approach.md",
+    "pillar": "business",
+    "subject": "Leadership",
+    "title": "Select a leadership approach",
+    "order": 1,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "business-leadership-make-decisions-under-uncertainty",
+    "path": "content/business/leadership/02-make-decisions-under-uncertainty.md",
+    "pillar": "business",
+    "subject": "Leadership",
+    "title": "Make decisions under uncertainty",
+    "order": 2,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "business-leadership-build-coordination-and-psychological-safety",
+    "path": "content/business/leadership/03-build-coordination-and-psychological-safety.md",
+    "pillar": "business",
+    "subject": "Leadership",
+    "title": "Build coordination and psychological safety",
+    "order": 3,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "business-management-system-write-standard-work-and-sops",
+    "path": "content/business/management-system/01-write-standard-work-and-sops.md",
+    "pillar": "business",
+    "subject": "Management System",
+    "title": "Write standard work and SOPs",
+    "order": 1,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "business-management-system-pdca-and-quality-improvement",
+    "path": "content/business/management-system/02-pdca-and-quality-improvement.md",
+    "pillar": "business",
+    "subject": "Management System",
+    "title": "PDCA and quality improvement",
+    "order": 2,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "business-management-system-bottlenecks-and-swimlanes",
+    "path": "content/business/management-system/03-bottlenecks-and-swimlanes.md",
+    "pillar": "business",
+    "subject": "Management System",
+    "title": "Bottlenecks and swimlanes",
+    "order": 3,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "business-managing-people-motivation-and-fair-expectations",
+    "path": "content/business/managing-people/01-motivation-and-fair-expectations.md",
+    "pillar": "business",
+    "subject": "Managing People",
+    "title": "Motivation and fair expectations",
+    "order": 1,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "business-managing-people-feedback-and-delegation",
+    "path": "content/business/managing-people/02-feedback-and-delegation.md",
+    "pillar": "business",
+    "subject": "Managing People",
+    "title": "Feedback and delegation",
+    "order": 2,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "business-managing-people-resolve-conflict-with-a-shared-process",
+    "path": "content/business/managing-people/03-resolve-conflict-with-a-shared-process.md",
+    "pillar": "business",
+    "subject": "Managing People",
+    "title": "Resolve conflict with a shared process",
+    "order": 3,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "business-intro-corporations-business-structures-and-legal-separation",
+    "path": "content/business/intro-corporations/01-business-structures-and-legal-separation.md",
+    "pillar": "business",
+    "subject": "Introduction to Corporations",
+    "title": "Business structures and legal separation",
+    "order": 1,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "business-intro-corporations-shares-ownership-and-financing",
+    "path": "content/business/intro-corporations/02-shares-ownership-and-financing.md",
+    "pillar": "business",
+    "subject": "Introduction to Corporations",
+    "title": "Shares, ownership and financing",
+    "order": 2,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "business-intro-corporations-governance-and-stakeholder-decisions",
+    "path": "content/business/intro-corporations/03-governance-and-stakeholder-decisions.md",
+    "pillar": "business",
+    "subject": "Introduction to Corporations",
+    "title": "Governance and stakeholder decisions",
+    "order": 3,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "business-capitalism-vs-socialism-ownership-and-coordination",
+    "path": "content/business/capitalism-vs-socialism/01-ownership-and-coordination.md",
+    "pillar": "business",
+    "subject": "Capitalism vs Socialism",
+    "title": "Ownership and coordination",
+    "order": 1,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "business-capitalism-vs-socialism-incentives-information-and-public-goals",
+    "path": "content/business/capitalism-vs-socialism/02-incentives-information-and-public-goals.md",
+    "pillar": "business",
+    "subject": "Capitalism vs Socialism",
+    "title": "Incentives, information and public goals",
+    "order": 2,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "business-capitalism-vs-socialism-compare-mixed-economies-with-evidence",
+    "path": "content/business/capitalism-vs-socialism/03-compare-mixed-economies-with-evidence.md",
+    "pillar": "business",
+    "subject": "Capitalism vs Socialism",
+    "title": "Compare mixed economies with evidence",
+    "order": 3,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "skills-cooking-food-safety-as-a-kitchen-system",
+    "path": "content/skills/cooking/01-food-safety-as-a-kitchen-system.md",
+    "pillar": "skills",
+    "subject": "Cooking",
+    "title": "Food safety as a kitchen system",
+    "order": 1,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "skills-cooking-knife-skills-and-preparation-flow",
+    "path": "content/skills/cooking/02-knife-skills-and-preparation-flow.md",
+    "pillar": "skills",
+    "subject": "Cooking",
+    "title": "Knife skills and preparation flow",
+    "order": 2,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "skills-cooking-meal-planning-and-batch-cooking",
+    "path": "content/skills/cooking/03-meal-planning-and-batch-cooking.md",
+    "pillar": "skills",
+    "subject": "Cooking",
+    "title": "Meal planning and batch cooking",
+    "order": 3,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "skills-communication-listen-for-the-actual-requirement",
+    "path": "content/skills/communication/01-listen-for-the-actual-requirement.md",
+    "pillar": "skills",
+    "subject": "Communication",
+    "title": "Listen for the actual requirement",
+    "order": 1,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "skills-communication-write-actionable-messages",
+    "path": "content/skills/communication/02-write-actionable-messages.md",
+    "pillar": "skills",
+    "subject": "Communication",
+    "title": "Write actionable messages",
+    "order": 2,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "skills-communication-handle-feedback-and-disagreement",
+    "path": "content/skills/communication/03-handle-feedback-and-disagreement.md",
+    "pillar": "skills",
+    "subject": "Communication",
+    "title": "Handle feedback and disagreement",
+    "order": 3,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "skills-leadership-self-leadership-through-commitments",
+    "path": "content/skills/leadership/01-self-leadership-through-commitments.md",
+    "pillar": "skills",
+    "subject": "Leadership",
+    "title": "Self-leadership through commitments",
+    "order": 1,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "skills-leadership-influence-without-formal-authority",
+    "path": "content/skills/leadership/02-influence-without-formal-authority.md",
+    "pillar": "skills",
+    "subject": "Leadership",
+    "title": "Influence without formal authority",
+    "order": 2,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "skills-leadership-coordinate-a-small-team",
+    "path": "content/skills/leadership/03-coordinate-a-small-team.md",
+    "pillar": "skills",
+    "subject": "Leadership",
+    "title": "Coordinate a small team",
+    "order": 3,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "skills-socialism-socialist-traditions-and-core-ideas",
+    "path": "content/skills/socialism/01-socialist-traditions-and-core-ideas.md",
+    "pillar": "skills",
+    "subject": "Socialism",
+    "title": "Socialist traditions and core ideas",
+    "order": 1,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "skills-socialism-historical-models-and-institutions",
+    "path": "content/skills/socialism/02-historical-models-and-institutions.md",
+    "pillar": "skills",
+    "subject": "Socialism",
+    "title": "Historical models and institutions",
+    "order": 2,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "skills-socialism-evaluate-claims-about-economic-systems",
+    "path": "content/skills/socialism/03-evaluate-claims-about-economic-systems.md",
+    "pillar": "skills",
+    "subject": "Socialism",
+    "title": "Evaluate claims about economic systems",
+    "order": 3,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "skills-laws-of-power-recognize-power-and-dependency",
+    "path": "content/skills/laws-of-power/01-recognize-power-and-dependency.md",
+    "pillar": "skills",
+    "subject": "Robert Greene — Laws of Power",
+    "title": "Recognize power and dependency",
+    "order": 1,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "skills-laws-of-power-reputation-and-strategic-boundaries",
+    "path": "content/skills/laws-of-power/02-reputation-and-strategic-boundaries.md",
+    "pillar": "skills",
+    "subject": "Robert Greene — Laws of Power",
+    "title": "Reputation and strategic boundaries",
+    "order": 2,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "skills-laws-of-power-read-strategic-literature-critically",
+    "path": "content/skills/laws-of-power/03-read-strategic-literature-critically.md",
+    "pillar": "skills",
+    "subject": "Robert Greene — Laws of Power",
+    "title": "Read strategic literature critically",
+    "order": 3,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "skills-public-speaking-structure-a-talk-around-one-message",
+    "path": "content/skills/public-speaking/01-structure-a-talk-around-one-message.md",
+    "pillar": "skills",
+    "subject": "Public Speaking",
+    "title": "Structure a talk around one message",
+    "order": 1,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "skills-public-speaking-delivery-and-managing-nerves",
+    "path": "content/skills/public-speaking/02-delivery-and-managing-nerves.md",
+    "pillar": "skills",
+    "subject": "Public Speaking",
+    "title": "Delivery and managing nerves",
+    "order": 2,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "skills-public-speaking-visuals-and-audience-questions",
+    "path": "content/skills/public-speaking/03-visuals-and-audience-questions.md",
+    "pillar": "skills",
+    "subject": "Public Speaking",
+    "title": "Visuals and audience questions",
+    "order": 3,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "skills-english-grammar-for-clear-meaning",
+    "path": "content/skills/english/01-grammar-for-clear-meaning.md",
+    "pillar": "skills",
+    "subject": "English",
+    "title": "Grammar for clear meaning",
+    "order": 1,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "skills-english-vocabulary-in-context",
+    "path": "content/skills/english/02-vocabulary-in-context.md",
+    "pillar": "skills",
+    "subject": "English",
+    "title": "Vocabulary in context",
+    "order": 2,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "skills-english-reading-and-writing-for-comprehension",
+    "path": "content/skills/english/03-reading-and-writing-for-comprehension.md",
+    "pillar": "skills",
+    "subject": "English",
+    "title": "Reading and writing for comprehension",
+    "order": 3,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "skills-music-rhythm-and-steady-pulse",
+    "path": "content/skills/music/01-rhythm-and-steady-pulse.md",
+    "pillar": "skills",
+    "subject": "Music",
+    "title": "Rhythm and steady pulse",
+    "order": 1,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "skills-music-ear-training-and-pitch-relationships",
+    "path": "content/skills/music/02-ear-training-and-pitch-relationships.md",
+    "pillar": "skills",
+    "subject": "Music",
+    "title": "Ear training and pitch relationships",
+    "order": 2,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "skills-music-practice-systems-and-basic-theory",
+    "path": "content/skills/music/03-practice-systems-and-basic-theory.md",
+    "pillar": "skills",
+    "subject": "Music",
+    "title": "Practice systems and basic theory",
+    "order": 3,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "skills-computer-literacy-files-folders-and-backups",
+    "path": "content/skills/computer-literacy/01-files-folders-and-backups.md",
+    "pillar": "skills",
+    "subject": "Computer Literacy",
+    "title": "Files, folders and backups",
+    "order": 1,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "skills-computer-literacy-internet-safety-and-account-hygiene",
+    "path": "content/skills/computer-literacy/02-internet-safety-and-account-hygiene.md",
+    "pillar": "skills",
+    "subject": "Computer Literacy",
+    "title": "Internet safety and account hygiene",
+    "order": 2,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "skills-computer-literacy-documents-spreadsheets-and-troubleshooting",
+    "path": "content/skills/computer-literacy/03-documents-spreadsheets-and-troubleshooting.md",
+    "pillar": "skills",
+    "subject": "Computer Literacy",
+    "title": "Documents, spreadsheets and troubleshooting",
+    "order": 3,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "skills-physical-build-a-sustainable-activity-routine",
+    "path": "content/skills/physical/01-build-a-sustainable-activity-routine.md",
+    "pillar": "skills",
+    "subject": "Physical",
+    "title": "Build a sustainable activity routine",
+    "order": 1,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "skills-physical-mobility-strength-and-recovery",
+    "path": "content/skills/physical/02-mobility-strength-and-recovery.md",
+    "pillar": "skills",
+    "subject": "Physical",
+    "title": "Mobility, strength and recovery",
+    "order": 2,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  },
+  {
+    "id": "skills-physical-nutrition-and-consistent-habits",
+    "path": "content/skills/physical/03-nutrition-and-consistent-habits.md",
+    "pillar": "skills",
+    "subject": "Physical",
+    "title": "Nutrition and consistent habits",
+    "order": 3,
+    "status": "published",
+    "capabilities": {
+      "assessments": false
+    }
+  }
+]
