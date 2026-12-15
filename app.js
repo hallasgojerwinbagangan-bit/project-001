@@ -1,8 +1,8 @@
-/* Project 001 — static study space. No server-side services required. */
+/* HAllWENG TOOL — static study space. No server-side services required. */
 (() => {
   'use strict';
 
-  const RELEASE = 'welcome-20261215-r1';
+  const RELEASE = 'hallweng-20261215-r1';
   if (document.documentElement.dataset.p001AppRelease === RELEASE) return;
   document.documentElement.dataset.p001AppRelease = RELEASE;
 
@@ -28,6 +28,27 @@
   let quickReview = false;
   const CONTEXTS = ['Senior High', 'College (Broad)', 'Review for Upcoming College'];
   let context = CONTEXTS.includes(storage.get('p001_student_context')) ? storage.get('p001_student_context') : CONTEXTS[1];
+  const pillars = Object.freeze(['academics', 'skills', 'business']);
+  const PILLAR_INFO = Object.freeze({
+    academics: { title: 'Academics', focus: 'Students', description: 'Mathematics, Statistics and Probability, and Physics.', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5-9 5-9-5zm4 3v6c3 3 7 3 10 0v-6m4-3v8"/></svg>', planned: [] },
+    skills: { title: 'Skills', focus: 'Freelancers', description: 'A workspace for building practical, independent professional skills.', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18m-11 0v3h4v-3"/></svg>', planned: ['Digital productivity', 'Client communication', 'Freelance project delivery'] },
+    business: { title: 'Business', focus: 'Gold Standard — Aspiring Entrepreneurs', description: 'A workspace for building disciplined, evidence-based businesses.', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 16v-4h4v4m2 0V8h4v8m2 0V4h4v12"/></svg>', planned: ['Market research & validation', 'Finance & unit economics', 'Operations & continuous improvement'] }
+  });
+  const validPillar = value => pillars.includes(value);
+  let activePillar = validPillar(storage.get('p001_active_pillar')) ? storage.get('p001_active_pillar') : 'academics';
+  let pagePillar = null; // null = platform home; a pillar id = workspace route.
+  const pillarOf = topic => validPillar(topic?.meta?.pillar) ? topic.meta.pillar : 'academics';
+  function activatePillar(id) {
+    if (!validPillar(id)) return;
+    if (activePillar !== id) { activeBook = null; openBook = null; bookFilter = ''; panelView = 'menu'; }
+    activePillar = id;
+    storage.set('p001_active_pillar', id);
+    document.documentElement.dataset.activePillar = id;
+    document.querySelector('.context-control').classList.toggle('hidden', id !== 'academics');
+    const indicator = $('pillar-indicator');
+    indicator.textContent = PILLAR_INFO[id].title;
+    indicator.classList.toggle('hidden', id === 'academics');
+  }
   let panelView = 'menu';
   let activeBook = null;
   let openBook = null;
@@ -59,7 +80,7 @@
         if (clean.length) missedByTopic[id] = clean;
       }
     }
-    return { lastTopic, bestQuiz, visited: [...new Set([...visited, ...Object.keys(missedByTopic)])], missedByTopic };
+    return { lastTopic, bestQuiz, visited: [...new Set([...visited, ...Object.keys(missedByTopic)])], missedByTopic, ...(record(value.bookmarks) ? {bookmarks: value.bookmarks} : {}) };
   }
 
   function readProgress() {
@@ -116,10 +137,11 @@
   }
 
   function readBookmarks() {
-    try { return normalizeBookmarks(JSON.parse(storage.get(BOOKMARK_KEY) || '{}')); }
+    try { const saved = storage.get(BOOKMARK_KEY); return normalizeBookmarks(saved === null ? state.progress.bookmarks : JSON.parse(saved)); }
     catch (_) { return normalizeBookmarks(null); }
   }
   let bookmarks = readBookmarks();
+  if (storage.get(BOOKMARK_KEY) === null && record(state.progress.bookmarks)) storage.set(BOOKMARK_KEY, JSON.stringify(bookmarks));
   const bookmarkCount = () => BOOKMARK_TYPES.reduce((sum, kind) => sum + bookmarks[kind].length, 0);
   const bookmarkIndex = (kind, item) => bookmarks[kind].findIndex(saved => bookmarkIdentity(kind, saved) === bookmarkIdentity(kind, item));
   const bookmarkLabel = kind => ({ topics: 'topic', formulas: 'formula', terms: 'key term', questions: 'question' })[kind];
@@ -161,6 +183,7 @@
     else if (!removeOnly) bookmarks[kind].push(item);
     else return;
     const saved = storage.set(BOOKMARK_KEY, JSON.stringify(bookmarks));
+    if (own(state.progress, 'bookmarks')) saveProgress();
     syncBookmarkButtons();
     if (panelView === 'bookmarks') {
       const scroll = $('sidebar').scrollTop;
@@ -227,6 +250,7 @@
   }
 
   function saveProgress() {
+    if (own(state.progress, 'bookmarks')) state.progress.bookmarks = normalizeBookmarks(bookmarks);
     const saved = storage.set('p001_progress', JSON.stringify(state.progress));
     if (!saved) notify('Progress is available for this session only. Export a copy before leaving.');
     refreshHomeCounts();
@@ -350,7 +374,10 @@
         const root = new URL('./', location.href);
         const url = new URL(path, root);
         if (url.origin !== root.origin || !url.pathname.startsWith(root.pathname) || !/^https?:$/.test(url.protocol)) throw new Error('Topic path must stay within this site');
-        return parseTopicFile(await (await fetchChecked(path)).text(), path);
+        const topic = parseTopicFile(await (await fetchChecked(path)).text(), path);
+        // Legacy entries default to Academics. Future entries may declare a pillar.
+        topic.meta.pillar = validPillar(entry?.pillar) ? entry.pillar : pillarOf(topic);
+        return topic;
       }));
       const seen = new Set();
       const failed = [];
@@ -361,7 +388,7 @@
         if (result.status === 'rejected') {
           const reason = result.reason?.message || 'Unknown loading error';
           failed.push({ path, reason: reason.split('\n')[0] });
-          console.warn('Project 001: topic could not be refreshed', path, result.reason);
+          console.warn('HAllWENG TOOL: topic could not be refreshed', path, result.reason);
           const cached = previous.get(path);
           if (cached && !seen.has(cached.meta.id)) {
             state.topics.push(cached); seen.add(cached.meta.id);
@@ -379,10 +406,10 @@
       routeFromHash(true);
       updateNetwork();
     } catch (error) {
-      console.error('Project 001: library loading failed', error);
+      console.error('HAllWENG TOOL: library loading failed', error);
       loaded = true;
       showWarning(`Unable to load the topic library. ${error.message || 'Please try again.'}`, [], true);
-      if (!state.currentId) renderHome();
+      if (!state.currentId) routeFromHash(true);
       renderSidebar();
       renderResume();
     } finally {
@@ -405,13 +432,13 @@
     ...SENIOR_HIGH_IDS, 'math-limits-derivatives', 'physics-momentum-collisions'
   ]);
   function topicRelevant(topic) {
-    if (context === 'College (Broad)') return true;
+    if (pillarOf(topic) !== 'academics' || context === 'College (Broad)') return true;
     return (context === 'Senior High' ? SENIOR_HIGH_IDS : COLLEGE_REVIEW_IDS).has(topic.meta.id);
   }
 
   function groupedTopics() {
     const groups = new Map();
-    for (const t of state.topics.filter(topicRelevant)) {
+    for (const t of state.topics.filter(t => pillarOf(t) === activePillar && topicRelevant(t))) {
       if (!groups.has(t.meta.subject)) groups.set(t.meta.subject, []);
       groups.get(t.meta.subject).push(t);
     }
@@ -424,7 +451,7 @@
     $('student-context').value = context;
     if (!storage.set('p001_student_context', context)) notify('Study level changed for this session only.');
     bookFilter = '';
-    if (!state.currentId) renderHome(false);
+    if (!state.currentId) renderLanding(false);
     else { renderSidebar(); refreshBooklet(); }
   }
 
@@ -523,7 +550,7 @@
     nav.insertAdjacentHTML('beforeend', `<div class="menu-features"><p class="eyebrow menu-section-label">STUDY TOOLS</p>
       <button type="button" class="feature-row" id="menu-review"><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 3 6m-3-6V6m0 6h6m2-4v5l3 2"/></svg></span><span class="feature-copy"><strong>Review Queue</strong><small>Missed questions · Weak spots · 5-min cram</small></span>${pending ? `<span class="queue-badge" aria-label="${pending} pending missed questions">${pending}</span>` : ''}<span class="feature-chevron" aria-hidden="true">›</span></button>
       <button type="button" class="feature-row" id="menu-bookmarks"><span class="feature-icon" aria-hidden="true">${bookmarkIcon}</span><span class="feature-copy"><strong>Bookmarks</strong><small>Saved topics, questions &amp; formulas</small></span><span id="bookmark-count" class="queue-badge${bookmarkCount() ? '' : ' hidden'}">${bookmarkCount()}</span><span class="feature-chevron" aria-hidden="true">›</span></button>
-      </div>`);
+      </div><div class="pillar-sidebar-switch" aria-label="Switch workspace">${pillars.map(id => `<button type="button" data-pillar="${id}" aria-pressed="${id===activePillar}">${PILLAR_INFO[id].title}</button>`).join('')}</div>`);
   }
 
   function renderQueue(nav) {
@@ -605,7 +632,7 @@
     if (!$('cram-modal').open) return;
     closeDialog($('cram-modal'));
     if (state.currentId) { const topic=topicById(state.currentId); if(topic)refreshSavedReview(topic); }
-    else if(loaded)renderHome();
+    else if(loaded)renderLanding();
     openDrawer(); switchPanel('review');
   }
 
@@ -614,17 +641,18 @@
     const nav = $('topic-nav');
     const groups = groupedTopics();
     $('sidebar').dataset.view = panelView;
-    $('panel-title').textContent = panelView === 'menu' ? 'Study space' : panelView === 'review' ? 'Review Queue' : panelView === 'bookmarks' ? 'Bookmarks' : openBook ? 'Library' : 'Your bookshelf';
-    $('panel-eyebrow').textContent = panelView === 'menu' ? 'YOUR LIBRARY' : panelView === 'review' ? 'LOCAL PRACTICE' : panelView === 'bookmarks' ? 'SAVED FOR LATER' : 'YOUR LIBRARY';
+    $('panel-title').textContent = panelView === 'menu' ? PILLAR_INFO[activePillar].title : panelView === 'review' ? 'Review Queue' : panelView === 'bookmarks' ? 'Bookmarks' : openBook ? 'Library' : 'Your bookshelf';
+    $('panel-eyebrow').textContent = panelView === 'menu' ? (activePillar === 'academics' ? 'YOUR LIBRARY' : 'YOUR WORKSPACE') : panelView === 'review' ? 'LOCAL PRACTICE' : panelView === 'bookmarks' ? 'SAVED FOR LATER' : 'YOUR LIBRARY';
     $('library-count').classList.toggle('hidden', !['menu','library'].includes(panelView));
     if (panelView === 'review') { renderQueue(nav); return; }
     if (panelView === 'bookmarks') { renderBookmarks(nav); return; }
     const back = ''; // The shelf is the default menu; only topic lists need Back to shelf.
     const total = groups.reduce((sum, [,topics]) => sum + topics.length, 0);
-    $('library-count').textContent = loaded ? `${total} of ${state.topics.length} topics · ${context}` : 'Loading your library…';
+    const pillarTotal = state.topics.filter(t => pillarOf(t) === activePillar).length;
+    $('library-count').textContent = loaded ? (activePillar === 'academics' ? `${total} of ${pillarTotal} topics · ${context}` : `${pillarTotal} published ${pillarTotal === 1 ? 'topic' : 'topics'} · ${PILLAR_INFO[activePillar].focus}`) : 'Loading your library…';
     if (!groups.some(([subject]) => subject === activeBook)) activeBook = groups[Math.min(1, groups.length-1)]?.[0] || null;
     if (!groups.some(([subject]) => subject === openBook)) { openBook = null; bookFilter = ''; }
-    if (!groups.length) { nav.innerHTML = `${back}<p class="muted">${loaded ? 'No topics available at this study level.' : 'Loading topics…'}</p>`; renderMenu(nav); return; }
+    if (!groups.length) { nav.innerHTML = `${back}<div class="pillar-sidebar-empty">${PILLAR_INFO[activePillar].icon}<p>${loaded ? (activePillar === 'academics' ? 'No topics available at this study level.' : 'New modules will appear here when published.') : 'Loading topics…'}</p><button type="button" data-pillar="academics" ${activePillar === 'academics' ? 'class="hidden"' : ''}>Explore Academics →</button></div>`; renderMenu(nav); return; }
     if (openBook) {
       const topics = groups.find(([subject]) => subject === openBook)[1];
       nav.innerHTML = `${back}<button type="button" id="back-shelf" class="back-shelf">← Back to shelf</button><h3 class="book-list-title">${esc(displaySubject(openBook))}</h3><label class="sr-only" for="book-filter">Filter topics</label><input id="book-filter" type="search" placeholder="Filter topics…" value="${esc(bookFilter)}" autocomplete="off"><div id="book-topic-list"></div>`;
@@ -642,7 +670,7 @@
       if (selected) pos = 'front';
       else if (groups.length > 2 && i === (index - 1 + groups.length) % groups.length) pos = 'left';
       else if (i === (index + 1) % groups.length) pos = 'right';
-      return `<button type="button" class="book-cover cover-${coverStyle(subject)} ${pos}" data-book-index="${i}" aria-label="${esc(displaySubject(subject))}, ${topics.length} topics, ${visited} visited. Open topics" ${selected ? 'aria-current="true"' : ''} ${!flat && (pos === 'offstage' || (mobile.matches && !selected)) ? 'tabindex="-1" aria-hidden="true"' : ''}><span class="cover-series">PROJECT 001 / STUDY LIBRARY</span><span class="cover-rule"></span><span class="cover-title">${esc(displaySubject(subject))}</span><span class="cover-count">${topics.length} ${topics.length === 1 ? 'topic' : 'topics'}</span><span class="cover-progress"><span class="cover-track"><span style="width:${visited/topics.length*100}%"></span></span><span>${visited}/${topics.length} visited</span></span></button>`;
+      return `<button type="button" class="book-cover cover-${coverStyle(subject)} ${pos}" data-book-index="${i}" aria-label="${esc(displaySubject(subject))}, ${topics.length} topics, ${visited} visited. Open topics" ${selected ? 'aria-current="true"' : ''} ${!flat && (pos === 'offstage' || (mobile.matches && !selected)) ? 'tabindex="-1" aria-hidden="true"' : ''}><span class="cover-series">HAllWENG TOOL / STUDY LIBRARY</span><span class="cover-rule"></span><span class="cover-title">${esc(displaySubject(subject))}</span><span class="cover-count">${topics.length} ${topics.length === 1 ? 'topic' : 'topics'}</span><span class="cover-progress"><span class="cover-track"><span style="width:${visited/topics.length*100}%"></span></span><span>${visited}/${topics.length} visited</span></span></button>`;
     }).join('')}</div><div class="shelf-controls"><button type="button" id="book-prev" aria-label="Previous book" ${groups.length<2?'disabled':''}>←</button><span id="shelf-position" class="sr-only" aria-live="polite">${index+1} / ${groups.length}</span><div class="shelf-dots" aria-label="Choose a book">${groups.map(([subject],i)=>`<button type="button" data-book-dot="${i}" aria-label="Select ${esc(displaySubject(subject))}" aria-pressed="${i===index}"><span></span></button>`).join('')}</div><button type="button" id="book-next" aria-label="Next book" ${groups.length<2?'disabled':''}>→</button></div><button type="button" id="open-book" class="primary-btn">Open ${esc(displaySubject(activeBook))}</button><p class="shelf-hint">Swipe or use the arrows to browse.</p>`;
     renderMenu(nav);
     if (flat) {
@@ -758,34 +786,68 @@
     if (view === 'menu') ($('shelf-stage') || $('drawer-close')).focus({preventScroll:true});
   }
 
-  function renderHome(scroll = true) {
+  function pillarButtons() {
+    return `<nav class="pillar-access" aria-label="Learning pillars">${pillars.map(id => {const info=PILLAR_INFO[id];return `<button type="button" class="pillar-button" data-pillar="${id}" ${pagePillar===id?'aria-current="page"':''}>${info.icon}<strong>${info.title}</strong></button>`;}).join('')}</nav>`;
+  }
+
+  function quickAccess() {
+    const canCram = state.topics.some(t => quizEntries(t).length);
+    const card = (id, icon, title, description, disabled = false) => `<button type="button" id="${id}" class="welcome-card" ${disabled?'disabled':''}>${icon}<span><strong>${title}</strong><small>${description}</small></span><span aria-hidden="true">›</span></button>`;
+    return `<section class="welcome-shortcuts"><p class="eyebrow">QUICK ACCESS</p><div class="welcome-grid">
+      ${card('home-shelf',actionIcons.shelf,'Explore Academics','Browse subjects and topics')}
+      ${card('home-queue',actionIcons.review,'Review Queue','<span id="home-review-count"></span>')}
+      ${card('home-bookmarks',bookmarkIcon,'Bookmarks','<span id="home-bookmark-count"></span>')}
+      ${card('home-search',actionIcons.search,'Search Concepts','Find terms, formulas and questions')}
+      ${card('home-cram',actionIcons.cram,'Quick Cram',canCram?'5-minute mixed practice':'No quiz questions loaded yet',!canCram)}
+      ${card('home-export','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>','Export Progress','Copy a progress code')}
+      ${card('home-import','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>','Import Progress','Restore a progress code')}
+      </div></section>`;
+  }
+
+  function renderLanding(scroll = true) {
     restoreConnectionLine();
     ++bookletRequest; bookletAbort?.abort();
     state.currentId = null;
     $('reader').classList.remove('quick-review');
-    document.title = 'Project 001 — Study without distractions';
-    const groups = groupedTopics();
-    const count = groups.reduce((sum,[,topics])=>sum+topics.length,0);
+    const info = pagePillar ? PILLAR_INFO[pagePillar] : null;
+    document.title = info ? `${info.title} — HAllWENG TOOL` : 'HAllWENG TOOL — Academics · Skills · Business';
     const last = topicById(state.progress.lastTopic);
     const firstVisit = storage.get('p001_visited') !== 'true';
-    const canCram = state.topics.some(t => quizEntries(t).length);
-    $('reader').innerHTML = `<div class="empty-state welcome-hub">
-      <p class="eyebrow">PROJECT 001 / ${firstVisit ? 'WELCOME' : 'STUDY SPACE'}</p>
-      <h1>Hello learners!!</h1>
-      <p class="intro">A free, zero-login, calm study reviewer for Mathematics, Statistics and Physics. Learn one concept at a time, at your own pace.</p>
-      <p class="trust-line">Free forever · No login · No ads · Loaded topics work offline</p><p class="when offline-note">Keep this page open when offline. Reopening or refreshing offline depends on your browser cache.</p>
-      <section class="welcome-level"><label class="eyebrow" for="home-context">01 / CHOOSE YOUR STUDY LEVEL</label><select id="home-context">${CONTEXTS.map(c=>`<option${c===context?' selected':''}>${esc(c)}</option>`).join('')}</select><p class="when">${count} of ${state.topics.length} loaded topics available at this level.</p></section>
-      <section class="welcome-continue"><div><p class="eyebrow">02 / ${last ? 'PICK UP WHERE YOU LEFT OFF' : 'START LEARNING'}</p><h2>${last ? 'Continue where you left off' : 'Ready when you are'}</h2>${last ? `<p>${esc(last.meta.title)}${!topicRelevant(last)?' · Outside your current study level':''}</p>` : '<p>Open the bookshelf and find your first lesson.</p>'}</div><button id="start-first" class="primary-btn" type="button"${last ? ` data-topic="${esc(last.meta.id)}"` : ''}>${last ? 'Continue: '+esc(last.meta.title) : 'Open Bookshelf / Start Learning'} <span aria-hidden="true">→</span></button></section>
-      <section class="welcome-shortcuts"><p class="eyebrow">03 / QUICK ACCESS</p><div class="welcome-grid">
-      <button type="button" id="home-shelf" class="welcome-card">${actionIcons.shelf}<span><strong>Explore Bookshelf</strong><small>${groups.length} subject collections · ${count} topics</small></span><span aria-hidden="true">›</span></button>
-      <button type="button" id="home-queue" class="welcome-card">${actionIcons.review}<span><strong>Review Queue</strong><small id="home-review-count"></small></span><span aria-hidden="true">›</span></button>
-      <button type="button" id="home-bookmarks" class="welcome-card">${bookmarkIcon}<span><strong>Bookmarks</strong><small id="home-bookmark-count"></small></span><span aria-hidden="true">›</span></button>
-      <button type="button" id="home-search" class="welcome-card">${actionIcons.search}<span><strong>Search Concepts</strong><small>Find terms, formulas and questions</small></span><span aria-hidden="true">›</span></button>
-      <button type="button" id="home-cram" class="welcome-card" ${canCram?'':'disabled'}>${actionIcons.cram}<span><strong>Quick Cram</strong><small>${canCram?'5-minute mixed practice':'No quiz questions loaded yet'}</small></span><span aria-hidden="true">›</span></button></div></section>
+    const academicCount = state.topics.filter(t => pillarOf(t)==='academics' && topicRelevant(t)).length;
+    const academicTotal = state.topics.filter(t => pillarOf(t)==='academics').length;
+    const continueCard = `<section class="welcome-continue"><div><p class="eyebrow">${last?'PICK UP WHERE YOU LEFT OFF':'START LEARNING'}</p><h2>${last?'Continue where you left off':'Ready when you are'}</h2><p>${last?esc(last.meta.title):'Explore the academic library and choose a lesson.'}</p></div><button id="start-first" class="primary-btn" type="button"${last?` data-topic="${esc(last.meta.id)}"`:''}>${last?'Continue: '+esc(last.meta.title):'Open Bookshelf / Start Learning'} <span aria-hidden="true">→</span></button></section>`;
+    const studyLevel = `<section class="welcome-level"><label class="eyebrow" for="home-context">CHOOSE YOUR STUDY LEVEL</label><select id="home-context">${CONTEXTS.map(c=>`<option${c===context?' selected':''}>${esc(c)}</option>`).join('')}</select><p class="when">${academicCount} of ${academicTotal} loaded academic topics available at this level.</p></section>`;
+    const workspace = info && pagePillar !== 'academics' ? `<section class="pillar-workspace"><p class="eyebrow">MODULE ROADMAP</p><p class="muted">The workspace is ready for future content. Planned modules are not published lessons.</p>${info.planned.map(name=>`<article class="pillar-module"><h3>${esc(name)}</h3><span>Planned</span></article>`).join('')}<p class="when">${state.topics.filter(t=>pillarOf(t)===pagePillar).length} published topics. Published modules will be browsable from this workspace's shelf.</p></section>` : '';
+    $('reader').innerHTML = `<div class="empty-state welcome-hub pillar-hub">
+      <p class="eyebrow">HAllWENG TOOL / ${info?esc(info.title.toUpperCase()):firstVisit?'WELCOME':'LEARNING SPACE'}</p>
+      ${info?'<button type="button" class="pillar-back" data-home>← Back to Hello there :)</button>':''}
+      <h1>${info?esc(info.title):'Hello there :)'}</h1>
+      <p class="pillar-prompt">${info?esc(info.focus):'Hello there, learn what?'}</p>
+      ${pillarButtons()}
+      <p class="intro">${info?esc(info.description):'A free, zero-login learning workspace for students, freelancers and aspiring entrepreneurs.'}</p>
+      <p class="trust-line">Free to learn · No login · No ads · Loaded topics work offline</p><p class="when offline-note">Keep this page open when offline. Reopening or refreshing offline depends on your browser cache.</p>
+      ${pagePillar==='academics'?studyLevel:''}${workspace}${continueCard}${quickAccess()}
     </div>${homeProgress()}`;
     refreshHomeCounts();
     storage.set('p001_visited', 'true');
     renderSidebar(); renderResume(); if(scroll) resetScroll();
+  }
+
+  function renderHome(scroll = true) { pagePillar = null; renderLanding(scroll); }
+
+  function openPillar(id, {updateHash=true, focus=true} = {}) {
+    if (!validPillar(id)) return false;
+    if (mobile.matches && $('sidebar').classList.contains('is-open')) closeDrawer(false);
+    activatePillar(id); pagePillar = id;
+    if (updateHash) {const url=new URL(location.href); url.hash=`pillar=${encodeURIComponent(id)}`; if(url.href!==location.href) history.pushState(null,'',url);}
+    resetMenu(); renderLanding();
+    if (focus) $('reader').focus({preventScroll:true});
+    return true;
+  }
+
+  function exploreAcademics() {
+    if (activePillar !== 'academics' || pagePillar !== 'academics') openPillar('academics', {focus:false});
+    showHomePanel();
   }
 
   function goHome() {
@@ -799,6 +861,7 @@
   function openTopic(id, { updateHash = true, focus = true, force = false } = {}) {
     const topic = topicById(id);
     if (!topic) return false;
+    activatePillar(pillarOf(topic)); pagePillar = null;
     if (updateHash) setHash(id);
     if (mobile.matches) closeDrawer(false);
     if (state.currentId === id && !force) {
@@ -810,8 +873,9 @@
     state.progress.lastTopic = id;
     if (!state.progress.visited.includes(id)) state.progress.visited.push(id);
     saveProgress();
-    document.title = `${topic.meta.title} — Project 001`;
+    document.title = `${topic.meta.title} — HAllWENG TOOL`;
     renderTopic(topic);
+    storage.set('p001_visited','true');
     renderSidebar(); renderResume(); resetScroll();
     if (focus) $('reader').focus({ preventScroll: true });
     return true;
@@ -821,7 +885,9 @@
     const params = new URLSearchParams(location.hash.slice(1));
     const id = params.get('topic');
     if (id && openTopic(id, { updateHash: false, focus: false, force })) return;
-    if (force || state.currentId !== null) renderHome();
+    const pillar = params.get('pillar');
+    if (!id && validPillar(pillar)) { openPillar(pillar, {updateHash:false,focus:false}); return; }
+    if (force || state.currentId !== null || pagePillar !== null) renderHome();
     if (id && loaded) notify('That topic is not available in the loaded library.');
   }
 
@@ -995,7 +1061,7 @@
     refreshBooklet();
     try { $('reader').querySelector('.body-content').append(renderMarkdown(topic.body)); }
     catch (error) {
-      console.error('Project 001: Markdown rendering failed', error);
+      console.error('HAllWENG TOOL: Markdown rendering failed', error);
       const p = document.createElement('p'); p.textContent = topic.body; p.style.whiteSpace = 'pre-wrap';
       $('reader').querySelector('.body-content').append(p);
       notify('Markdown formatting was unavailable. Plain text is shown instead.');
@@ -1055,7 +1121,7 @@
     const topic = topicById(state.currentId);
     const problem = list(topic?.meta.worked_problems)[Number(card.dataset.problemIndex)];
     if (!problem) return;
-    const message = [`Project 001 — ${topic.meta.title}`, `Problem: ${text(problem.problem)}`, `Given: ${text(problem.given)}`, `Required: ${text(problem.required)}`, ...list(problem.steps).map((step,i) => `Step ${i+1}: ${text(step)}`), `Answer: ${text(problem.answer)}`, ...(text(problem.common_mistakes) ? [`Common mistakes: ${text(problem.common_mistakes)}`] : []), location.href].join('\n');
+    const message = [`HAllWENG TOOL — ${topic.meta.title}`, `Problem: ${text(problem.problem)}`, `Given: ${text(problem.given)}`, `Required: ${text(problem.required)}`, ...list(problem.steps).map((step,i) => `Step ${i+1}: ${text(step)}`), `Answer: ${text(problem.answer)}`, ...(text(problem.common_mistakes) ? [`Common mistakes: ${text(problem.common_mistakes)}`] : []), location.href].join('\n');
     copyText(message, 'Worked solution copied.');
   }
 
@@ -1086,7 +1152,7 @@
       const correctIndex = correctChoiceIndex(question);
       const choices = list(question.choices).map(choiceInfo);
       card.querySelector('.copy-explanation').addEventListener('click', () => copyText([
-        `Project 001 — ${topic.meta.title}`, text(question.question),
+        `HAllWENG TOOL — ${topic.meta.title}`, text(question.question),
         `Correct answer: ${choices[correctIndex]?.raw || text(question.answer)}`,
         `Why: ${text(question.explanation) || 'No explanation supplied.'}`, location.href
       ].join('\n'), 'Quiz explanation copied.'));
@@ -1307,7 +1373,7 @@
 
   async function shareTopic() {
     const topic = topicById(state.currentId);
-    const message = topic ? `Project 001 — Free reviewer: ${topic.meta.title} (${topic.meta.subject}) with step-by-step solutions & quiz. No login needed: ${location.href}` : `Project 001 — Free reviewer for Mathematics, Statistics and Physics. No login needed: ${location.href}`;
+    const message = topic ? `HAllWENG TOOL — Free reviewer: ${topic.meta.title} (${topic.meta.subject}) with step-by-step solutions & quiz. No login needed: ${location.href}` : `HAllWENG TOOL — ${pagePillar ? PILLAR_INFO[pagePillar].title : 'Academics, Skills and Business'}. No login needed: ${location.href}`;
     if (typeof navigator.share === 'function') {
       try { await navigator.share({ text: message }); return; }
       catch (error) { if (error?.name === 'AbortError') return; }
@@ -1382,7 +1448,11 @@
       else if (e.target.closest('#home-queue')) showHomePanel('review');
       else if (e.target.closest('#home-bookmarks')) showHomePanel('bookmarks');
       else if (e.target.closest('#home-cram')) startCram();
-      else if (e.target.closest('#home-shelf') || (e.target.closest('#start-first') && !topic)) showHomePanel();
+      else if (e.target.closest('button[data-pillar]')) openPillar(e.target.closest('button[data-pillar]').dataset.pillar);
+      else if (e.target.closest('[data-home]')) goHome();
+      else if (e.target.closest('#home-export')) $('export-btn').click();
+      else if (e.target.closest('#home-import')) $('import-btn').click();
+      else if (e.target.closest('#home-shelf') || (e.target.closest('#start-first') && !topic)) exploreAcademics();
       else if (homeBook) { openDrawer(); drillBook(homeBook.dataset.homeBook); }
       else if (e.target.closest('#practice-toggle')) {
         const open = $('practice-list').classList.toggle('hidden') === false;
@@ -1416,12 +1486,13 @@
       const practice = e.target.closest('[data-queue-practice]');
       const savedOpen = e.target.closest('[data-bookmark-open]');
       const savedRemove = e.target.closest('[data-bookmark-remove]');
-      if (savedOpen) bookmarkAction(savedOpen.dataset.bookmarkOpen, false);
+      if (e.target.closest('button[data-pillar]')) openPillar(e.target.closest('button[data-pillar]').dataset.pillar);
+      else if (savedOpen) bookmarkAction(savedOpen.dataset.bookmarkOpen, false);
       else if (savedRemove) bookmarkAction(savedRemove.dataset.bookmarkRemove, true);
       else if (e.target.closest('#menu-bookmarks')) switchPanel('bookmarks');
       else if (practice) openPractice(practice.dataset.queuePractice);
       else if (topic) openTopic(topic.dataset.topic);
-      else if (e.target.closest('#queue-library,#bookmark-library')) switchPanel('menu');
+      else if (e.target.closest('#queue-library,#bookmark-library')) { exploreAcademics(); }
       else if (e.target.closest('#menu-review')) switchPanel('review');
       else if (e.target.closest('#back-menu')) switchPanel('menu');
       else if (e.target.closest('#start-cram')) startCram();
@@ -1499,11 +1570,11 @@
           renderSidebar(); renderResume();
           const topic = topicById(state.currentId);
           if (topic) refreshSavedReview(topic);
-        } else renderHome();
+        } else renderLanding();
         closeDialog($('import-modal'));
         if (saved) notify('Progress imported.');
       } catch (_) {
-        $('import-error').textContent = 'Invalid progress code. Paste a valid Project 001 export; your existing progress has not changed.';
+        $('import-error').textContent = 'Invalid progress code. Paste a valid HAllWENG TOOL export; your existing progress has not changed.';
         $('import-error').classList.remove('hidden');
         $('import-text').focus();
       }
@@ -1559,6 +1630,7 @@
 
   function init() {
     bindEvents();
+    activatePillar(activePillar);
     syncViewport();
     window.addEventListener('pageshow', e => { if (e.persisted) syncViewport(); });
     $('student-context').value = context;
