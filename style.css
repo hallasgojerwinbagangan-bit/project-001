@@ -502,7 +502,7 @@ textarea {display:block;width:100%;max-width:100%;min-height:110px;resize:vertic
 .cram-return {width:100%;margin-top:12px;color:var(--accent);font-weight:600}
 
 /* Menu consistency release: desktop and mobile share the same panel state. */
-:root { --p001-release: hallweng-20261215-state-r1; }
+:root { --p001-release: hallweng-20261215-motion-r1; }
 #release-warning {max-width:72ch;width:100%;border:1px solid var(--border);border-radius:8px;padding:12px;margin:0 0 20px;background:var(--note-bg);color:var(--note);font-size:13px;line-height:1.5}
 @media screen and (min-width:821px) {
   #study-layout:not(.library-open) #sidebar {display:none!important}
@@ -796,9 +796,7 @@ html[data-theme="warm"] {
   .pillar-access {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,20px);max-width:450px;margin:8px 0 24px;justify-items:center}
   .pillar-button {display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;width:100%;max-width:132px;aspect-ratio:1;border:1px solid var(--border);border-radius:50%;background:var(--accent-soft);color:var(--accent);padding:8px;min-width:0;min-height:64px;font:600 clamp(12px,1.5vw,15px)/1.2 var(--ui);transition:transform .15s ease}
   .pillar-button svg {width:30px;height:30px;stroke-width:1.5}
-  .pillar-button:hover,.pillar-button[aria-current="page"] {border-color:var(--accent);background:var(--accent-soft)}
   .pillar-button[aria-current="page"] {box-shadow:inset 0 0 0 1px var(--accent)}
-  .pillar-button:active {transform:scale(.97)}
   .pillar-back {display:block;min-height:44px;background:transparent;border:0;padding:4px 0;color:var(--accent);font-size:13px;text-align:left}
   .pillar-workspace {margin:0 0 20px;padding:18px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
   .pillar-workspace > p {font-size:13px;margin:0 0 12px}
@@ -823,7 +821,6 @@ html[data-theme="warm"] {
   .brand .brand-mark {width:22px;height:22px;flex-basis:22px;font-size:11px}
   .pillar-button {font-size:11px}
 }
-@media (prefers-reduced-motion:reduce) {.pillar-button {transition:none}.pillar-button:active {transform:none}}
 @media print {.pillar-hub,.pillar-indicator,.pillar-sidebar-switch {display:none!important}}
 
 /* Master shell: a quiet, always-available landing, with the shared reader untouched. */
@@ -837,9 +834,6 @@ html[data-theme="warm"] {
   .minimal-landing .pillar-prompt {margin:0 0 clamp(26px,4vw,42px);font-size:clamp(19px,2.4vw,25px)}
   .minimal-landing .pillar-access {width:min(100%,450px);gap:clamp(8px,2vw,22px);margin:0;justify-self:center}
   .pillar-button {border:1px solid var(--border);box-shadow:0 3px 10px #1f4e3d0a;transition:transform .16s ease,background .16s ease,border-color .16s ease;overflow-wrap:normal}
-  .pillar-button:hover:not(:disabled) {border-color:var(--accent);background:var(--surface);transform:translateY(-2px)}
-  .pillar-button:active:not(:disabled) {transform:scale(.97)}
-  .pillar-button:focus-visible {outline-offset:4px}
   .pillar-workspace-page .pillar-back {margin-bottom:10px}
   .academic-workspace {display:grid;gap:12px;justify-items:start}
   .academic-workspace > p {margin:0}
@@ -855,9 +849,6 @@ html[data-theme="warm"] {
   .minimal-landing .pillar-access {max-width:360px;gap:8px}
   .minimal-landing .pillar-button {max-width:110px;min-height:76px;padding:6px;gap:6px}
   .minimal-landing .pillar-button strong {font-size:clamp(11px,3.35vw,14px)}
-}
-@media (prefers-reduced-motion:reduce) {
-  .pillar-button,.pillar-button:hover:not(:disabled),.pillar-button:active:not(:disabled) {transition:none;transform:none}
 }
 
 /* State-driven shell: view controls the visible chrome, not the saved pillar. */
@@ -879,3 +870,60 @@ html[data-theme="warm"] {
   html[data-academic-context="false"] .topbar {grid-template-rows:auto auto}
   .minimal-landing .pillar-prompt {max-width:100%;overflow-wrap:normal}
 }
+
+/* Display-side pillar interactions only. No changes to the grid or circle size. */
+@media screen {
+  .pillar-button {
+    --pillar-ease: cubic-bezier(.2,.75,.25,1);
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 200ms var(--pillar-ease), box-shadow 200ms var(--pillar-ease),
+                background-color 200ms var(--pillar-ease), border-color 200ms var(--pillar-ease);
+  }
+  .pillar-button svg { transition: transform 200ms cubic-bezier(.2,.75,.25,1); }
+  .pillar-button[aria-current="page"] { border-color: var(--accent); }
+  .pillar-button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-color: var(--accent); }
+  .minimal-landing .pillar-enter .pillar-button:not(:disabled) {
+    animation: pillar-arrive 220ms var(--pillar-ease) backwards;
+  }
+  .minimal-landing .pillar-enter .pillar-button:nth-child(2) { animation-delay: 70ms; }
+  .minimal-landing .pillar-enter .pillar-button:nth-child(3) { animation-delay: 140ms; }
+  .pillar-pulse-ring {
+    position: fixed; z-index: 160; border-radius: 50%; pointer-events: none;
+    border: 2px solid var(--accent); box-shadow: 0 0 0 5px var(--accent-soft);
+    animation: pillar-pulse 340ms cubic-bezier(.2,.75,.25,1) both;
+  }
+  @keyframes pillar-arrive {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pillar-pulse {
+    from { opacity: .46; transform: scale(1); }
+    to { opacity: 0; transform: scale(1.2); }
+  }
+}
+@media screen and (hover:hover) and (pointer:fine) {
+  .pillar-button:hover:not(:disabled) {
+    border-color: var(--accent); background: var(--surface);
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 8px 22px rgba(31,78,61,.13);
+  }
+  .pillar-button:hover:not(:disabled) svg { transform: translateY(-1px) scale(1.08); }
+}
+@media screen {
+  .pillar-button:active:not(:disabled), .pillar-button.pillar-key-pressed:not(:disabled) {
+    transform: translateY(1px) scale(.97);
+    border-color: var(--accent); background: var(--accent-soft);
+    box-shadow: 0 2px 5px rgba(31,78,61,.08);
+  }
+  .minimal-landing .pillar-enter .pillar-button:active,
+  .minimal-landing .pillar-enter .pillar-button:focus-visible { animation: none; }
+  .pillar-button:active:not(:disabled) svg, .pillar-button.pillar-key-pressed svg { transform: none; }
+}
+@media screen and (prefers-reduced-motion:reduce) {
+  .pillar-button, .pillar-button:hover:not(:disabled), .pillar-button:active:not(:disabled),
+  .pillar-button.pillar-key-pressed:not(:disabled), .pillar-button svg,
+  .pillar-button:hover:not(:disabled) svg { animation: none!important; transition: none!important; transform: none!important; }
+  .pillar-pulse-ring { display: none!important; }
+}
+@media print { .pillar-pulse-ring { display: none!important; } }
