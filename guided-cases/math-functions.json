@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "lessonSha256": "5b75c0cf3bd2d4367312120306c4d27602ed6a5f6447b42799e118826fce2c7e",
+  "id": "math-functions",
+  "subject": "Mathematics",
+  "title": "What does a print order cost?",
+  "model": "printCost",
+  "intro": "A campus print shop charges ₱12 to set up a job, plus ₱2 per page. The setup fee applies even if you print zero pages.",
+  "concept": "A function assigns one output to each allowed input. Here, only whole page counts from 0 to 20 are allowed. Each dot stands for one possible order.",
+  "prediction": "If you double the pages, will the whole bill double?",
+  "rule": "C(n) = 12 + 2n",
+  "units": "n counts pages. C is the total in pesos.",
+  "steps": [
+    [
+      "Start with the fixed fee",
+      "At zero pages, C(0) = ₱12. This is the vertical intercept."
+    ],
+    [
+      "Add the page charge",
+      "Eight pages cost 8 × ₱2 = ₱16 in printing alone."
+    ],
+    [
+      "Combine the two parts",
+      "C(8) = ₱12 + ₱16 = ₱28. At 16 pages the bill is ₱44, less than twice ₱28. The setup fee is paid only once."
+    ]
+  ],
+  "prompt": "A classmate has ₱39. How many whole pages fit the budget? Explain why one more would fail.",
+  "hint": "Remove the fixed fee before dividing by the per-page price.",
+  "explanation": "13 pages. (39 − 12) ÷ 2 = 13.5, so round down. Thirteen cost ₱38 and fourteen cost ₱40. Rounding to the nearest page would exceed the budget.",
+  "cards": [
+    [
+      "Domain",
+      "The allowed inputs. Here, the integers from 0 to 20."
+    ],
+    [
+      "Intercept",
+      "The output at zero pages, ₱12."
+    ],
+    [
+      "Rate of change",
+      "Each extra page adds ₱2."
+    ]
+  ],
+  "later": "Tomorrow, try a ₱15 fee and ₱3 per page. How many pages fit ₱50?",
+  "laterNote": "11 pages cost ₱48. A twelfth would cost ₱51."
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "lessonSha256": "61398e81c9f2cc4a01844ec8132e55c24087a1feb88f30113a92645b6e86c038",
+  "id": "business-turn-ideas-alive-unit-economics-and-pilot-launch",
+  "subject": "Business",
+  "title": "Should the lunch stall open?",
+  "model": "lunchMargin",
+  "intro": "A student team sells lunch boxes for ₱50 each. Each box costs ₱32 to make. A stall costs ₱180 for the day. Start with confirmed orders only.",
+  "concept": "Contribution is the part of each sale left to cover the stall fee. After that fee is covered, extra contribution becomes operating surplus. Assume every prepared box sells and no other costs apply.",
+  "prediction": "Would ten preorders leave enough to pay the team for its time?",
+  "rule": "Surplus = (50 − 32)q − 180",
+  "units": "q is the number sold. All money amounts are in pesos.",
+  "steps": [
+    [
+      "Separate sales from contribution",
+      "Twelve sales bring in ₱600. Ingredients and packaging cost ₱384. That leaves ₱216 before rent."
+    ],
+    [
+      "Cover the stall fee",
+      "₱216 − ₱180 = ₱36. At ten boxes, ₱18 × 10 just covers rent. Nothing remains for labor."
+    ],
+    [
+      "Revisit the assumption",
+      "If one extra box is made and discarded, subtract another ₱32. A ₱36 surplus falls to ₱4."
+    ]
+  ],
+  "prompt": "The team has twelve preorders. A supplier offers better packaging for ₱4 more per box. What would you discuss before committing?",
+  "hint": "Compare the new contribution with the stall fee. Consider price, cancellations and unpaid time.",
+  "explanation": "One possible view is to test demand before ordering. At ₱36 cost, each sale contributes ₱14. Twelve cover ₱168 of rent, leaving a ₱12 gap. Thirteen sales cover rent, with just ₱2 left before labor.",
+  "cards": [
+    [
+      "Contribution",
+      "Selling price less variable cost per sale."
+    ],
+    [
+      "Break-even",
+      "Sales cover the costs included in the model."
+    ],
+    [
+      "Demand risk",
+      "Preorders may be cancelled. A prepared box can still cost money."
+    ]
+  ],
+  "later": "Next time, discuss what a refundable deposit would change.",
+  "laterNote": "A deposit may improve cash timing. A fully refundable one can still leave cancellation risk with the team."
+}

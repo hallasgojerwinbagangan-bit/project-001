@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "lessonSha256": "b25cc2e60fd76f48b306bbd557925e3053d24a428ef66d92a948372a8d47aabc",
+  "id": "production-planning",
+  "subject": "Industrial Engineering",
+  "title": "Can the line meet demand?",
+  "model": "linePace",
+  "intro": "A campus workshop needs 70 kits in 420 net minutes. One worker cuts, one packs and one seals. They work in parallel on successive kits.",
+  "concept": "Takt is the pace demand requires. The slowest station sets the ideal steady-state pace. Assume a running line with buffers, constant times, no losses and no start-up delay.",
+  "prediction": "If packing gets faster, when does another station take over?",
+  "rule": "Takt = 420 ÷ 70 = 6 min/kit",
+  "units": "Capacity estimate = floor(420 ÷ slowest station time).",
+  "steps": [
+    [
+      "Find the required pace",
+      "420 net minutes ÷ 70 kits = 6 minutes per kit. Demand sets this target."
+    ],
+    [
+      "Locate the constraint",
+      "Cut takes 4 minutes, pack takes 7 and seal takes 5. Packing limits the line to 420 ÷ 7 = 60 kits, a shortfall of 10."
+    ],
+    [
+      "Check the next constraint",
+      "At 5 minutes, pack and seal tie. Reducing pack to 4 still leaves seal at 5, so ideal capacity stays at 84 kits."
+    ]
+  ],
+  "prompt": "A new order needs 84 kits. Cut takes 4 minutes, pack 4 and seal 6. Would faster cutting close the gap? Show the target and shortfall.",
+  "hint": "Recalculate takt for the new order, then compare it with the longest station time.",
+  "explanation": "No. Takt is 420 ÷ 84 = 5 min/kit. Sealing allows 420 ÷ 6 = 70 kits, 14 short. Cutting faster cannot help. Bring sealing to 5 minutes or less, then recheck the line.",
+  "cards": [
+    [
+      "Takt time",
+      "Net available time divided by demand."
+    ],
+    [
+      "Bottleneck",
+      "The station or stations limiting steady-state output."
+    ],
+    [
+      "Shortfall",
+      "Demand minus available output when demand is higher."
+    ]
+  ],
+  "later": "With 360 minutes and a 6-minute bottleneck, can you make 65 kits?",
+  "laterNote": "Ideal capacity is 60 kits, five short."
+}

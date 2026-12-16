@@ -460,9 +460,9 @@
       const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw));
       return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join('');
     }
-    async function fetchChecked(path) {
+    async function fetchChecked(path, cache = 'no-cache') {
       const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
-      try{const response=await fetch(path,{signal:controller.signal,redirect:'error',cache:'no-cache'});if(!response.ok)throw new Error(`HTTP ${response.status}`);const body=await response.text();return {text:async()=>body,json:async()=>JSON.parse(body)};}finally{clearTimeout(timer);}
+      try{const response=await fetch(path,{signal:controller.signal,redirect:'error',cache});if(!response.ok)throw new Error(`HTTP ${response.status}`);const body=await response.text();return {text:async()=>body,json:async()=>JSON.parse(body)};}finally{clearTimeout(timer);}
     }
 
     function createQueue(limit){
@@ -518,7 +518,8 @@
     return;
   }
 
-  const RELEASE = 'hallweng-20261216-r4b';
+  const RELEASE = 'hallweng-20261217-r4c';
+  const GUIDED_CASE_PILOT = false;
   if (document.documentElement.dataset.p001AppRelease === RELEASE) return;
   document.documentElement.dataset.p001AppRelease = RELEASE;
 
@@ -1173,6 +1174,9 @@
       if (!window.jsyaml?.load || !window.marked?.parse) {
         b.textContent = 'Reload page';
         b.addEventListener('click', () => location.reload());
+      } else if (typeof retry === 'function') {
+        b.textContent = 'Reload complete release';
+        b.addEventListener('click', retry);
       } else b.addEventListener('click', loadAllTopics);
       box.append(b);
     }
@@ -1230,8 +1234,283 @@
     }).finally(()=>{t.pending=null;});
     return t.pending;
   }
+  // Astra’s reviewed guided-case models, view and release-bound data.
+  const GuidedCases = (() => {
+    const bindings = new Map([
+      ["math-functions", {subject: "Mathematics", model: "printCost", revision: 1,
+        lessonSha256: "5b75c0cf3bd2d4367312120306c4d27602ed6a5f6447b42799e118826fce2c7e",
+        path: "guided-cases/math-functions.json",
+        sha256: "ac79a89349347ccb66012b9f5e8f76fa8984b58052185eb406a6a94383ce2cad"}],
+      ["production-planning", {subject: "Industrial Engineering", model: "linePace", revision: 1,
+        lessonSha256: "b25cc2e60fd76f48b306bbd557925e3053d24a428ef66d92a948372a8d47aabc",
+        path: "guided-cases/production-planning.json",
+        sha256: "6b70f46f265bbb58951e2d0a9cd3af2c03ed31e10e31083e8525202ac13f5c56"}],
+      ["business-turn-ideas-alive-unit-economics-and-pilot-launch", {subject: "Business", model: "lunchMargin", revision: 1,
+        lessonSha256: "61398e81c9f2cc4a01844ec8132e55c24087a1feb88f30113a92645b6e86c038",
+        path: "guided-cases/business-turn-ideas-alive-unit-economics-and-pilot-launch.json",
+        sha256: "6d42d27a1201461ed0639078541b86d5972699a4b16b6bd6f035bbfaadea71ce"}]
+    ]);
+
+    // Pure, closed registry. All parameters refer to reviewed cases, never source expressions.
+    const models = Object.freeze({
+     printCost:{label:'Pages',unit:'pages',lo:0,hi:20,start:8,values:[0,8,16,20],cols:['Pages','Printing','Total'],caption:'Whole pages and total cost',calc(n){
+        const total=12+2*n;
+        return {value:'₱'+total,name:'Order total',line:'₱12 setup + ₱'+(2*n)+' printing. Each extra page adds ₱2.',row:[n,'₱'+2*n,'₱'+total],total};
+     }},
+     linePace:{label:'Packing time',unit:'min/kit',lo:3,hi:9,start:7,values:[7,6,5,4],cols:['Pack min','Limit','Kits'],caption:'Cut (4 min) → Pack → Seal (5 min)',calc(n){
+        const slow=Math.max(4,n,5),count=Math.floor(420/slow),limit=n>5?'Pack':n===5?'Pack + seal':'Seal';
+        return {value:count+' kits',name:'Ideal capacity',line:limit+' at '+slow+' min/kit. '+(count===70?'Exactly meets demand.':count<70?(70-count)+' kits short of demand.':(count-70)+' kits above demand.'),row:[n,limit,count],count,slow};
+     }},
+     lunchMargin:{label:'Orders sold',unit:'boxes',lo:0,hi:20,start:12,values:[0,9,10,12],cols:['Sold','Contribution','Balance'],caption:'Covering the daily stall fee',calc(n){
+        const balance=18*n-180, value=(balance<0?'−':'')+'₱'+Math.abs(balance);
+        return {value,name:balance>0?'Surplus':balance<0?'Loss':'Break-even',line:'₱'+(50*n)+' sales − ₱'+(32*n)+' variable costs − ₱180 rent.',row:[n,'₱'+(18*n),value],balance};
+     }}
+    });
+    function solve(model,n){
+      if(!Object.prototype.hasOwnProperty.call(models,model)) throw new RangeError('Unknown model');
+      const m=models[model];
+      if(!Number.isInteger(n)||n<m.lo||n>m.hi) throw new RangeError('Value outside model');
+      return m.calc(n);
+    }
+
+    function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
+    function btn(text,fn){let b=el('button',text);b.type='button';b.addEventListener('click',fn);return b}
+    function reveal(label,body){let d=el('details');d.append(el('summary',label),typeof body==='string'?el('p',body):body);return d}
+    function table(c){
+     const m=models[c.model],t=el('table'),head=t.createTHead().insertRow(),body=t.createTBody();
+     t.setAttribute('aria-label',m.caption+' examples');
+     for(let h of m.cols){const th=el('th',h);th.scope='col';head.append(th)}
+     for(let i of m.values){let row=body.insertRow();for(let cell of solve(c.model,i).row)row.append(el('td',cell))}
+     return t
+    }
+    function plot(c,n,r){
+     const svg=(tag,attrs,txt)=>{let e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(txt!==undefined)e.textContent=txt;return e};
+     let g=svg('svg',{viewBox:'0 0 400 220',role:'img','aria-label':models[c.model].caption+'. '+n+' '+models[c.model].unit+'. '+r.name+' '+r.value+'. '+r.line});
+     const bright='#d7f69a',white='#f4fffe',pale='#bed8d4',grid='#426365',peach='#ffca99';
+     const line=(x,y,X,Y,color=grid,w=1,d='')=>g.append(svg('line',{x1:x,y1:y,x2:X,y2:Y,stroke:color,'stroke-width':w,'stroke-dasharray':d}));
+     const word=(x,y,t,color=pale,anchor='middle',sz=15)=>g.append(svg('text',{x,y,fill:color,'font-size':sz,'text-anchor':anchor},t));
+     const box=(x,y,w,h,color,rx=4)=>g.append(svg('rect',{x,y,width:w,height:h,fill:color,rx}));
+     if(c.model==='printCost'){
+       let X=i=>45+16.7*i,Y=v=>165-v*2.55;
+       for(const v of [0,12,24,36,48]){line(45,Y(v),379,Y(v));word(34,Y(v)+5,v,pale,'end')}
+       for(const i of [0,5,10,15,20]){line(X(i),26,X(i),165);word(X(i),185,i)}
+       word(12,20,'₱',white,'start');word(210,211,'pages',white);
+       line(X(n),Y(r.total),X(n),165,peach,2,'4 4');
+       for(let i=0;i<=20;i++)g.append(svg('circle',{cx:X(i),cy:Y(12+2*i),r:i===n?7:3.6,fill:i===n?peach:bright,stroke:'#103639','stroke-width':1.2}));
+       let tx=X(n)+(n>=5?-10:11);word(tx,Y(r.total)+(n>=5?-14:24),'('+n+', '+r.total+')',peach,n>=5?'end':'start',17)
+     }else if(c.model==='linePace'){
+       const times=[4,n,5],labels=['Cut','Pack','Seal'];line(8,89,390,89,peach,1.5,'5 5');
+       for(let i=0;i<3;i++){
+         let x=72+128*i,y=161-times[i]*12;
+         box(x-26,y,52,161-y,times[i]===r.slow?bright:'#84c4c3');word(x,y+23,times[i],'#103639','middle',19);
+         word(x,185,labels[i],white);if(times[i]===r.slow)word(x,y-(times[i]===5?21:10),'Limit',bright);
+         if(i!==2)word(x+64,183,'→',pale,'middle',20)
+       }
+       word(7,20,'Minutes per kit',white,'start');word(392,20,'Dashed line = takt (6)',peach,'end');line(7,161,393,161,pale)
+     }else{
+       const X=v=>18+v;word(18,30,'Contribution',white,'start',17);word(378,30,'₱'+n*18,bright,'end',18);
+       box(18,46,360,32,grid);box(18,46,18*n,32,bright);
+       line(X(180),39,X(180),137,peach,2,'5 4');word(198,157,'₱180 stall fee',peach);
+       word(18,101,'₱0',pale,'start');word(378,101,'₱360',pale,'end');
+       word(198,189,n<10?(10-n)+' more to break even':n>10?(n-10)+' above break-even volume':'Rent is covered exactly',white,'middle',17)
+     }
+     return g
+    }
+    function explorer(c){
+     const m=models[c.model];let f=el('figure'),dark=el('div',undefined,'dark'),chart=el('div',undefined,'plot'),out=el('div',undefined,'result'),name=el('span'),value=el('b'),controls=el('div',undefined,'controls'),setting=el('div',undefined,'setting'),lab=el('label',m.label),val=el('span'),range=el('div',undefined,'range'),input=el('input'),limits=el('div',undefined,'limits'),line=el('p',undefined,'output');
+     lab.htmlFor='guided-case-param';input.id='guided-case-param';input.type='range';input.min=m.lo;input.max=m.hi;input.step=1;input.value=m.start;
+     function update(){let n=Number(input.value),r=solve(c.model,n);val.textContent=n+' '+m.unit;input.setAttribute('aria-valuetext',val.textContent);name.textContent=r.name;value.textContent=r.value;line.textContent=r.name+' '+r.value+'. '+r.line;chart.replaceChildren(plot(c,n,r))}
+     let minus=btn('−',()=>{input.stepDown();update()}),plus=btn('+',()=>{input.stepUp();update()});
+     minus.setAttribute('aria-label','− Decrease '+m.label);plus.setAttribute('aria-label','+ Increase '+m.label);
+     input.addEventListener('input',update);line.setAttribute('role','status');line.setAttribute('aria-atomic','true');
+     setting.append(lab,val);range.append(minus,input,plus);limits.append(el('span',m.lo),el('span',m.hi));out.append(name,value);controls.append(setting,range,limits,line,reveal('Compare four examples',table(c)));dark.append(el('figcaption',m.caption),chart,out);f.append(dark,controls);update();return f
+    }
+    function rule(c){let d=el('div',undefined,'rule');d.append(el('strong',c.rule),el('span',c.units,'fine'));return d}
+    function steps(c){let d=el('section');d.append(el('h3','Follow the example'));c.steps.forEach(([title,text],i)=>d.append(reveal((i+1)+'. '+title,text)));return d}
+    function transfer(c){
+     let d=el('section',undefined,'panel');d.append(el('h3',c.model==='lunchMargin'?'Discuss the trade-off':'Try a different case'),el('p',c.prompt),reveal('Get a hint',c.hint),reveal(c.model==='lunchMargin'?'Consider one approach':'Compare your reasoning',c.explanation),el('h3','Return to this later'),el('p',c.later),reveal('Review the idea',c.laterNote));return d
+    }
+    function full(c){
+     let top=el('div',undefined,'grid'),left=el('section',undefined,'left'),ask=el('div',undefined,'hint');
+     ask.append(el('b','Predict before you change it'),el('span',c.prediction));left.append(el('p',c.intro,'intro'),el('p',c.concept),rule(c),ask);
+     const recall=el('section');recall.append(el('h3','Recall the key terms'));c.cards.forEach(([term,meaning])=>recall.append(reveal(term,meaning)));top.append(left,explorer(c));let bottom=el('div',undefined,'grid lower');bottom.append(steps(c),transfer(c));return [top,bottom,recall]
+    }
+    function paper(c){
+     let d=el('div',undefined,'worksheet');
+     d.append(el('div','HW   /   HALLWENG     ·     '+c.subject+'     /     '+(c.model==='lunchMargin'?'Ungraded guide':'Practice sheet'),'tag'),el('h2',c.title),el('p',c.intro),el('p',c.concept),el('h3',c.rule),el('p',c.units),el('h3','Predict and compare'),el('p',c.prediction),table(c));
+     if(c.model==='linePace')d.append(el('p','Flow in minutes per kit — Cut 4 → Pack as shown → Seal 5.'));
+     d.append(el('h3','Worked example'));
+     c.steps.forEach(([title,txt],i)=>d.append(el('p',(i+1)+'. '+title+' — '+txt)));d.append(el('h3',c.model==='lunchMargin'?'Discuss a change':'Try it on paper'),el('p',c.prompt),el('div',undefined,'write'),el('div',undefined,'write'),el('p',c.later),el('div',undefined,'write'));
+     let key=el('div',undefined,'key');key.append(el('b','Fold here before you start  /  Compare reasoning'),el('p',c.hint),el('p',c.explanation),el('p',c.laterNote));const terms=el('dl');c.cards.forEach(([term,meaning])=>terms.append(el('dt',term),el('dd',meaning)));key.append(terms);d.append(key);return d
+    }
+
+    const stringKeys = [
+      'lessonSha256', 'id', 'subject', 'title', 'model', 'intro', 'concept', 'prediction',
+      'rule', 'units', 'prompt', 'hint', 'explanation', 'later', 'laterNote'
+    ];
+    const allKeys = new Set([...stringKeys, 'schemaVersion', 'revision', 'steps', 'cards']);
+    const maxBytes = 16 * 1024;
+    let pending;
+
+    function textValue(value) {
+      if (typeof value !== 'string' || /[<>\x00-\x1f]/.test(value)) return false;
+      const length = [...value].length;
+      return length >= 1 && length <= 480;
+    }
+
+    function parseCase(raw, id, binding) {
+      const data = JSON.parse(raw);
+      if (!data || typeof data !== 'object' || Array.isArray(data)) throw Error('Invalid case object');
+      // Read complete JSON string tokens so escaped spellings of a key compare equally.
+      const keys = new Set();
+      for (const token of raw.matchAll(/("(?:[^"\\]|\\[\s\S])*")\s*(:)?/g)) {
+        if (!token[2]) continue;
+        const key = JSON.parse(token[1]);
+        if (keys.has(key) || !allKeys.has(key)) throw Error('Invalid case key');
+        keys.add(key);
+      }
+      if (keys.size !== allKeys.size || data.schemaVersion !== 1 ||
+          !Number.isInteger(data.revision) || data.revision < 1 || data.revision > 999999 ||
+          data.revision !== binding.revision || data.id !== id || data.subject !== binding.subject ||
+          data.model !== binding.model || data.lessonSha256 !== binding.lessonSha256 ||
+          !stringKeys.every(key => textValue(data[key]))) throw Error('Invalid case binding or value');
+      for (const pairs of [data.steps, data.cards]) {
+        if (!Array.isArray(pairs) || pairs.length !== 3 || !pairs.every(pair =>
+          Array.isArray(pair) && pair.length === 2 && pair.every(textValue))) throw Error('Invalid case pairs');
+      }
+      return data;
+    }
+
+    async function readCase(id, binding, controller) {
+      const root = new URL('./', document.baseURI);
+      const url = new URL(binding.path, root);
+      if (root.origin !== location.origin || url.href !== root.href + binding.path) throw Error('Invalid case URL');
+      url.searchParams.set('v', binding.sha256);
+      const response = await fetch(url, {signal:controller.signal, redirect:'error', cache:'no-cache'});
+      if (!response.ok || response.url !== url.href || !response.body ||
+          Number(response.headers.get('content-length')) > maxBytes) throw Error('Case unavailable');
+      const reader = response.body.getReader();
+      const bytes = new Uint8Array(maxBytes);
+      let length = 0;
+      try {
+        while (true) {
+          const {done, value} = await reader.read();
+          if (done) break;
+          if (length + value.length > maxBytes) {
+            controller.abort();
+            throw Error('Case too large');
+          }
+          bytes.set(value, length);
+          length += value.length;
+        }
+      } finally {
+        reader.releaseLock();
+      }
+      const content = bytes.subarray(0, length);
+      const hash = await crypto.subtle.digest('SHA-256', content);
+      const hex = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2,'0')).join('');
+      if (hex !== binding.sha256) throw Error('Case checksum mismatch');
+      return parseCase(new TextDecoder('utf-8', {fatal:true}).decode(content), id, binding);
+    }
+
+    function cancel() {
+      if (!pending) return;
+      pending.abort();
+      pending = null;
+      // A same-topic navigation may leave the existing reader in place.
+      const slot = document.querySelector('#guided-case[data-loading="true"]');
+      if (slot?.querySelector('button')) {
+        slot.querySelector('button').removeAttribute('aria-disabled');
+        slot.querySelector('[role="status"]').textContent = '';
+        delete slot.dataset.loading;
+      } else {
+        slot?.remove();
+      }
+    }
+
+    function clear() {
+      cancel();
+      $('guided-case')?.remove();
+      $('guided-case-paper')?.remove();
+    }
+
+    function mount(topic) {
+      const id = topic.meta.id;
+      const binding = bindings.get(id);
+      const article = $('reader').querySelector('.body-content');
+      if (!binding || !topic.ready || topic.entry.sha256 !== binding.lessonSha256 ||
+          state.currentId !== id || readerMode !== 'full' || !article || $('guided-case')) return;
+
+      const slot = el('section', undefined, 'guided-case');
+      slot.id = 'guided-case';
+      slot.setAttribute('data-full-only','');
+      const heading = el('h2','Guided case');
+      heading.tabIndex = -1;
+      slot.setAttribute('aria-labelledby','guided-case-heading');
+      heading.id = 'guided-case-heading';
+      const status = el('p');
+      status.setAttribute('role','status');
+      const load = btn('Load guided case', () => start(true));
+
+      async function start(explicit) {
+        if (slot.dataset.loading || !slot.isConnected || state.currentId !== id || readerMode !== 'full') return;
+        const controller = new AbortController();
+        pending = controller;
+        slot.dataset.loading = 'true';
+        if (explicit) {
+          load.setAttribute('aria-disabled','true');
+          status.textContent = 'Loading guided case…';
+        }
+        const timer = setTimeout(() => controller.abort(), 8000);
+        const active = () => pending === controller && slot.isConnected &&
+          state.currentId === id && readerMode === 'full';
+        try {
+          const data = await readCase(id, binding, controller);
+          if (!active()) return;
+          if (controller.signal.aborted) throw Error('Case request timed out');
+          const fragment = document.createDocumentFragment();
+          const worksheet = paper(data);
+          worksheet.id = 'guided-case-paper';
+          worksheet.classList.add('guided-case','print-only');
+          heading.textContent = data.title;
+          fragment.append(heading, ...full(data));
+          slot.hidden = false;
+          const restoreFocus = explicit && document.activeElement === load;
+          slot.replaceChildren(fragment);
+          slot.after(worksheet);
+          if (restoreFocus) heading.focus({preventScroll:true});
+        } catch (_) {
+          if (!active()) return;
+          if (explicit) {
+            load.removeAttribute('aria-disabled');
+            status.textContent = 'Guided case unavailable. You can retry or continue with the lesson.';
+          } else {
+            slot.remove();
+          }
+        } finally {
+          clearTimeout(timer);
+          if (pending === controller) {
+            pending = null;
+            delete slot.dataset.loading;
+          }
+        }
+      }
+
+      article.after(slot);
+      if (lowData) {
+        slot.append(heading, load, status);
+      } else {
+        slot.hidden = true;
+        start(false);
+      }
+    }
+
+    return Object.freeze({mount, cancel, clear});
+  })();
+
   function cancelNavigation(){
     navigation++;
+    if (GUIDED_CASE_PILOT) GuidedCases.cancel();
     if(!loading)$('reader').setAttribute('aria-busy','false');
     if($('load-warning').dataset.lesson){showWarning('');delete $('load-warning').dataset.lesson;}
   }
@@ -1261,8 +1540,13 @@
       let raw;
       for(let attempt=0;attempt<2;attempt++){
         try{
-          raw=await (await fetchChecked('topics.json?v='+RELEASE+(attempt?'&reload='+Date.now():''))).text();
-          if(await digest(raw)!==manifestHash)throw Error('Manifest mismatch. Refresh after the full release is deployed.');
+          const url = 'topics.json?v='+RELEASE+(attempt?'&reload='+Date.now():'');
+          raw=await (await fetchChecked(url, attempt ? 'no-store' : 'no-cache')).text();
+          if(await digest(raw)!==manifestHash){
+            const error = Error('Manifest mismatch. Refresh after the full release is deployed.');
+            error.name = 'ManifestMismatch';
+            throw error;
+          }
           break;
         }catch(err){if(attempt)throw err;await new Promise(r=>setTimeout(r,350));}
       }
@@ -1280,7 +1564,11 @@
       if(new URLSearchParams(location.search).has('qa'))installQA();
     } catch(err){
       incompleteLibrary=true;
-      showWarning('Catalog unavailable. '+err.message,[],true);
+      showWarning('Catalog unavailable. '+err.message, [], err.name === 'ManifestMismatch' ? () => {
+        const url = new URL(location.href);
+        url.searchParams.set('release-retry', Date.now());
+        location.replace(url.href);
+      } : true);
     } finally{
       loading=false;finishLoader();updateNetwork();
       if(![...catalog.values()].some(t=>t.pending))$('reader').setAttribute('aria-busy','false');
@@ -1902,6 +2190,7 @@
     if (updateHash) setHash(id);
     if (mobile.matches) closeDrawer(false);
     if (state.currentId === id && !force) {
+      if (GUIDED_CASE_PILOT && readerMode === 'full') GuidedCases.mount(topic);
       renderSidebar(); renderResume();
       if (focus) $('reader').focus({ preventScroll: true });
       return true;
@@ -2145,6 +2434,7 @@
       $('reader').querySelector('.body-content').append(p);
       notify('Markdown formatting was unavailable. Plain text is shown instead.');
     }
+    if (GUIDED_CASE_PILOT) GuidedCases.mount(topic);
   }
 
   function toggleRecall(pill) {
@@ -2175,6 +2465,10 @@
   function setReaderMode(mode) {
     if(!readerModes.includes(mode))return;const topic=topicById(state.currentId);if(!topic)return;
     if(mode===readerMode)return;readerMode=mode;quickReview=mode==='quick';++bookletRequest;bookletAbort?.abort();
+    if (GUIDED_CASE_PILOT) {
+      GuidedCases.clear();
+      if (mode === 'full') GuidedCases.mount(topic);
+    }
     $('reader').dataset.readerMode=mode;$('reader').classList.toggle('quick-review',quickReview);
     for(const b of $('reader').querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
     const alternate=$('alternate-reader');alternate.classList.toggle('hidden',['full','quick'].includes(mode));
@@ -2660,6 +2954,11 @@
     bindEvents();
     window.addEventListener('error',event=>{if(event.error){faults++;$('loading-hw')?.classList.add('hidden');notify('A tool encountered an error. Return home or reload; saved data has not been cleared.');}});
     window.addEventListener('unhandledrejection',()=>{faults++;$('loading-hw')?.classList.add('hidden');notify('A request could not finish. Try again when connected.');});
+    const currentUrl = new URL(location.href);
+    if (currentUrl.searchParams.has('release-retry')) {
+      currentUrl.searchParams.delete('release-retry');
+      history.replaceState(history.state,'',currentUrl.href);
+    }
     baseView = 'landing';
     syncView();
     syncViewport();

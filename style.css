@@ -502,7 +502,7 @@ textarea {display:block;width:100%;max-width:100%;min-height:110px;resize:vertic
 .cram-return {width:100%;margin-top:12px;color:var(--accent);font-weight:600}
 
 /* Menu consistency release: desktop and mobile share the same panel state. */
-:root { --p001-release: hallweng-20261216-r4b; }
+:root { --p001-release: hallweng-20261217-r4c; }
 #release-warning {max-width:max(39.6rem,72ch);width:100%;border:1px solid var(--border);border-radius:8px;padding:12px;margin:0 0 20px;background:var(--note-bg);color:var(--note);font-size:13px;line-height:1.5}
 @media screen and (min-width:821px) {
   #study-layout:not(.library-open) #sidebar {display:none!important}
@@ -1047,4 +1047,38 @@ html[data-low-data="true"] .hw-ink,html[data-low-data="true"] .flip-back {animat
  .shelf-controls button{touch-action:manipulation}
  .reader-modes button{padding-inline:2px}
  .sidebar .menu-utilities{padding-bottom:env(safe-area-inset-bottom)}
+}
+
+/* Guided cases are a Full Reader supplement. Existing print and reader modes own their layouts. */
+.guided-case:not([hidden]) { margin-block: 1.5rem; overflow-wrap: anywhere; }
+.guided-case .grid { display: grid; gap: 1rem; }
+.guided-case .lower { margin-block: 1rem; }
+.guided-case figure { margin: 0; min-width: 0; }
+.guided-case .dark { background: #103639; color: #f4fffe; padding: .9rem; border-radius: .5rem; }
+.guided-case .plot svg { display: block; width: 100%; height: auto; }
+.guided-case .result { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; }
+.guided-case .controls, .guided-case .panel, .guided-case .hint, .guided-case .rule {
+  padding: .85rem; margin-block: .65rem; border: 1px solid currentColor; border-radius: .5rem;
+}
+.guided-case .setting, .guided-case .limits { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; }
+.guided-case .range { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .5rem; align-items: center; }
+.guided-case .range input { width: 100%; min-width: 0; }
+.guided-case button, .guided-case summary { min-height: 44px; }
+.guided-case .range button { min-width: 44px; }
+.guided-case summary { padding-block: .55rem; cursor: pointer; }
+.guided-case .rule > *, .guided-case .hint > * { display: block; }
+.guided-case table { width: 100%; border-collapse: collapse; }
+.guided-case th, .guided-case td { border: 1px solid currentColor; padding: .35rem; text-align: start; }
+@media screen and (min-width: 1050px) {
+  .guided-case .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (forced-colors: active) {
+  .guided-case .plot { forced-color-adjust: none; background: #103639; }
+}
+@media print {
+  #guided-case { display: none !important; }
+  #guided-case-paper { background: white; color: black; font-size: 11pt; }
+  #guided-case-paper .key { border-top: 1pt dashed black; padding-top: .6rem; }
+  #guided-case-paper .write { height: 22pt; border-bottom: 1px solid black; }
+  #guided-case-paper tr { break-inside: avoid; }
 }
