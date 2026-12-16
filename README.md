@@ -1,4 +1,4 @@
-# HALLWENG · 2026.12.17-r4e
+# HALLWENG · 2026.12.17-r4f
 
 A free, static study site for phones and desktop browsers. Start with a subject or use the search box to find a concept, a study group or an action. No account, server application, installation or payment is required.
 
@@ -22,14 +22,17 @@ Local preview from this directory uses `python -m http.server 8000 --bind 127.0.
 
 - On a phone, open the menu to browse the shelf. On a larger display, the sidebar opens by default. The study-level filter applies to the academic shelf. Search and review work across levels.
 - Choose Full Reader, Quick Review, Flip Cards, Cram Mode or Book. On a phone, use the Reader mode selector and More tools. Reloading a lesson keeps its link open. Book offers a printable companion after a header check. If a server fails to respond, use Retry booklet. A PDF can also be opened directly from the pdfs folder without running the site.
-- Use the top search box, Ctrl/Cmd+K or slash. Try “takt”, “ppc”, “exam”, “English practice group”, “review plan”, “impact” or “restore”. Commands that require an open topic appear inside the reader.
-- Review Plan uses item history to recommend what to study. A mixed timed drill has six questions and no score penalty. Complete any pending diagnosis before leaving a batch if you want the level to unlock.
-- In the menu, export progress before leaving a shared device. An import replaces local progress after saving one previous snapshot. Restore is available in the same menu. The Trust Charter offers a confirmed local data reset.
+- Search lists matching lessons first, followed by workspaces and commands with separate counts. Use the top search box, Ctrl/Cmd+K or slash. Try “takt”, “ppc”, “exam”, “English practice group”, “review plan”, “impact” or “restore”. Commands that require an open topic appear inside the reader.
+- Review Plan separates missed quiz questions from other attempts pending mastery. Due today includes overdue items and can overlap either count. The home page opens your next due item on this device. A mixed timed drill has six questions and no score penalty. Complete any pending diagnosis before leaving a batch if you want the level to unlock.
+- Open Progress tools in the menu to export progress before leaving a shared device. An import replaces local progress after saving one previous snapshot. Restore is available in the same menu. The Trust Charter offers a confirmed local data reset.
 - A study pack is a selection of topics. Create a code in the Impact Ledger and open it through the menu. Score sharing is optional. A pack does not import scores. Use Share to pass a public link through the device share sheet or copy it into Messenger, Viber or Discord.
+- Quiz settings opens the difficulty and level controls on phones. Try again practices an error without changing the first result, promotion or schedule.
 
 ## Scope
 
 The release contains 81 Academic topics, 30 Skills lessons and 33 Business lessons. Only the three English Skills lessons and Academics have assessment. Each of the 144 lessons has a black-and-white PDF. This is a review library with focused lessons. A semester course usually has many additional units and outcomes.
+
+See the [starter quiz quality standard](ASSESSMENT-QUALITY.md) for the three Easy Level 1 pilots and how to check future lessons.
 
 Consult CURRICULUM.md for scope, VERIFICATION.md for tested behavior, COVERAGE.csv for counts, CONTENT-ADAPTER.md for editing and ARCHITECTURE.md for design decisions and risks. Review LICENSING.md before redistributing the material.
 

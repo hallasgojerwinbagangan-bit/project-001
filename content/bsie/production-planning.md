@@ -765,6 +765,137 @@ quiz:
   concept: Change across cases
   variant: true
   type: identification
+- id: starter-01
+  difficulty: easy
+  starter: concept
+  concept: Takt meaning
+  question: Demand requires a takt of 4 minutes per unit. What does this tell the line supervisor?
+  choices:
+  - A. Every task takes exactly 4 minutes
+  - B. The line has 4 minutes of downtime
+  - C. The line needs one good unit every 4 minutes on average
+  - D. The line can produce only 4 units per hour
+  answer: C
+  explanation: Takt expresses the pace required by demand. Actual cycle times come from observing the process.
+- id: starter-02
+  difficulty: easy
+  starter: calculation
+  concept: Net available time
+  question: An 8-hour shift includes 30 minutes of breaks and 10 minutes of planned setup with no overlap. Demand is
+    110 good units. What is takt?
+  choices:
+  - A. 4.36 min/unit
+  - B. 4 min/unit
+  - C. 4.09 min/unit
+  - D. 0.25 min/unit
+  answer: B
+  explanation: There are 480 − 30 − 10 = 440 productive minutes. Divide by 110 good units to get 4 minutes per unit.
+- id: starter-03
+  difficulty: easy
+  starter: error
+  concept: Rate versus interval
+  question: A planner divides 120 units by 360 net minutes and labels the result takt in minutes per unit. What went
+    wrong?
+  choices:
+  - A. The shift must first be doubled
+  - B. Demand must be omitted
+  - C. The ratio already has the right units
+  - D. That quotient is units per minute and must be inverted
+  answer: D
+  explanation: 120/360 is a demand rate of one third of a unit per minute. The corresponding interval is 3 minutes per
+    unit.
+- id: starter-04
+  difficulty: easy
+  starter: application
+  concept: Bottleneck
+  question: Three serial stations each have one operator and steady cycle times of 2, 5 and 3 minutes. Which station
+    limits sustained output?
+  choices:
+  - A. Station 2
+  - B. Station 1
+  - C. Station 3
+  - D. All three equally
+  answer: A
+  explanation: Each unit needs all three stations. Station 2 can pass only 12 units per hour, fewer than the others.
+- id: starter-05
+  difficulty: easy
+  starter: concept
+  concept: Demand sensitivity
+  question: With unchanged net production time, customer demand doubles. What happens to takt?
+  choices:
+  - A. It doubles
+  - B. It stays the same
+  - C. It halves
+  - D. It falls to zero
+  answer: C
+  explanation: Demand is the denominator. Doubling it halves the allowed interval without automatically changing equipment
+    speed.
+- id: starter-06
+  difficulty: easy
+  starter: calculation
+  concept: Throughput gap
+  question: A line can complete 18 good units per hour for 6 productive hours. The order requires 120 units. What is
+    the shortfall?
+  choices:
+  - A. 6 units
+  - B. 12 units
+  - C. 18 units
+  - D. 108 units
+  answer: B
+  explanation: Capacity is 18 × 6 = 108 units. Subtract this from the 120 required to find the gap.
+- id: starter-07
+  difficulty: easy
+  starter: application
+  concept: Line balance
+  question: A line needs a 4-minute takt. Its two stations take 5 and 3 minutes per unit. A 1-minute task can move freely
+    between them. Which change meets the required pace in a steady, lossless line?
+  choices:
+  - A. Move the task from the faster station to the slower one
+  - B. Add stock before the slower station
+  - C. Speed up only the 3-minute station
+  - D. Move the task from the 5-minute station to the 3-minute station
+  answer: D
+  explanation: Redistributing the work gives 4 and 4 minutes. Both stations can then match demand without changing their
+    total work.
+- id: starter-08
+  difficulty: easy
+  starter: error
+  concept: Average cycle fallacy
+  question: A manager averages serial station times of 2 and 6 minutes and claims a 4-minute takt is feasible. Which
+    observation disproves the claim?
+  choices:
+  - A. The 6-minute station supplies only 10 units per hour against 15 required
+  - B. An average is never useful in planning
+  - C. The faster station can finish 30 per hour
+  - D. More inventory always decreases takt
+  answer: A
+  explanation: A mean hides the slowest operation. At steady state the 6-minute station prevents the line from reaching
+    15 units per hour.
+- id: starter-09
+  difficulty: easy
+  starter: calculation
+  concept: Yield allowance
+  question: Exactly 90% of starts become good units. How many starts are required to ship 180 good units with no rework?
+  choices:
+  - A. 162
+  - B. 198
+  - C. 200
+  - D. 180
+  answer: C
+  explanation: Solve 0.90 × starts = 180. Adding 10% to the shipment target would give only 198 starts.
+- id: starter-10
+  difficulty: easy
+  starter: application
+  concept: Capacity decision
+  question: The bottleneck needs 5 minutes per good unit. Demand is 90 units and net time is 400 minutes. With no other
+    losses, what minimum extra running time would cover the order?
+  choices:
+  - A. 10 minutes
+  - B. 50 minutes
+  - C. 80 minutes
+  - D. 90 minutes
+  answer: B
+  explanation: Ninety units need 450 minutes at the constraint. The shortfall is 450 − 400 = 50 minutes.
 order: 13
 track: BSIE
 contexts:

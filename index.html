@@ -12,13 +12,13 @@
   <title>HALLWENG — Academics · Skills · Business</title>
   <script>try { if (localStorage.getItem('p001_theme') === 'warm') document.documentElement.dataset.theme = 'warm'; } catch (_) {}</script>
   <style>svg{width:19px;height:19px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.skip-link:not(:focus){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.hidden{display:none!important}</style>
-  <link rel="stylesheet" href="./style.css?v=hallweng-20261217-r4e">
+  <link rel="stylesheet" href="./style.css?v=hallweng-20261217-r4f">
   <script defer src="./vendor/js-yaml-4.1.0.min.js" integrity="sha384-+pxiN6T7yvpryuJmE1gM9PX7yQit15auDb+ZwwvJOd/4be2Cie5/IuVXgQb/S9du"></script>
   <script defer src="./vendor/marked-12.0.2.min.js" integrity="sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi"></script>
-  <script defer src="./app.js?v=hallweng-20261217-r4e"></script>
+  <script defer src="./app.js?v=hallweng-20261217-r4f"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
-      const expected = 'hallweng-20261217-r4e';
+      const expected = 'hallweng-20261217-r4f';
       const css = getComputedStyle(document.documentElement).getPropertyValue('--p001-release').trim();
       const js = document.documentElement.dataset.p001AppRelease;
       if (css !== expected || js !== expected) {
@@ -41,7 +41,7 @@
   <header class="topbar" id="topbar">
     <div class="brand-group">
       <button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button>
-      <button id="home-btn" class="brand" type="button" aria-label="HALLWENG home"><span class="brand-mark" aria-hidden="true">HW</span><span class="brand-name">HALLWENG<small>THE STUDY SPACE</small></span></button>
+      <button id="home-btn" class="brand" type="button"><span class="brand-mark" aria-hidden="true">HW</span> <span class="brand-name">HALLWENG <small>THE STUDY SPACE</small></span><span class="sr-only"> Home</span></button>
     </div>
     <button id="search-trigger" class="search-btn" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><span>Search anything</span><kbd id="shortcut-label">Ctrl K</kbd></button>
     <div class="context-control hidden"><label for="student-context">Study level</label><select id="student-context" aria-label="Student context"><option>Senior High</option><option selected>College (Broad)</option><option>Review for Upcoming College</option></select></div>
@@ -57,13 +57,13 @@
       <div class="sidebar-heading"><div><p class="eyebrow" id="panel-eyebrow">HALLWENG</p><h2 id="panel-title">Study space</h2></div><button id="drawer-close" class="icon-btn drawer-close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
       <p id="library-count" class="library-count hidden" aria-live="polite"></p>
       <nav id="topic-nav" aria-label="Study menu"><p class="workspace-hint">Choose a pillar to open its workspace.</p></nav>
-      <section class="menu-utilities" aria-label="Progress tools"><p class="eyebrow">PROGRESS TOOLS</p>
+      <details class="menu-utilities"><summary>Progress tools</summary>
         <button id="export-btn" type="button" title="Export progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg><span>Export Progress</span></button>
         <button id="import-btn" type="button" title="Import progress" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Import Progress</span></button>
         <button type="button" id="undo-import">Restore pre-import snapshot</button>
         <button type="button" id="open-pack">Open study pack code</button>
         <p class="when">Export copies a progress code. Paste it on another phone/browser to continue where you left off.</p>
-      </section>
+      </details>
       <div id="resume-banner" class="resume hidden"></div>
       <div class="sidebar-footer"><span class="status-dot"></span> HALLWENG · Free to learn. <button type="button" class="trust-link" data-info="trust">Trust Charter / About</button></div>
     </aside>
@@ -82,7 +82,7 @@
       <div class="modal-heading"><h2 id="search-title">Search lessons and commands</h2><button class="icon-btn" id="search-close" type="button" aria-label="Close search">×</button></div>
       <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="search-input" type="search" placeholder="Topics, formulas, questions…" autocomplete="off" spellcheck="false" role="combobox" aria-label="Search the topic library" aria-autocomplete="list" aria-expanded="true" aria-controls="search-results"></div>
       <div id="search-count" class="search-count" role="status"></div>
-      <div id="search-results" class="search-results" role="listbox" aria-label="Matching topics"></div>
+      <div id="search-results" class="search-results" role="listbox" aria-label="Lessons, workspaces and commands"></div>
       <div class="search-footer"><span><kbd>↑</kbd> <kbd>↓</kbd> Navigate</span><span><kbd>Enter</kbd> Open</span><span><kbd>Esc</kbd> Close</span></div>
     </div>
   </dialog>

@@ -827,6 +827,134 @@ quiz:
   concept: Change across cases
   variant: true
   type: identification
+- id: starter-01
+  difficulty: easy
+  starter: application
+  concept: Resistance to outliers
+  question: Four customers wait 4, 5, 5 and 6 minutes. One waits 70 minutes after a breakdown. Which summary best describes
+    the middle wait while resisting that extreme value?
+  choices:
+  - A. Mean
+  - B. Median
+  - C. Range
+  - D. Maximum
+  answer: B
+  explanation: The ordered middle wait is 5 minutes. The 70-minute delay pulls the mean up to 18 minutes.
+- id: starter-02
+  difficulty: easy
+  starter: calculation
+  concept: Reconstructing a total
+  question: Six jobs average 12 minutes. Five of them take 60 minutes in total. How long did the remaining job take?
+  choices:
+  - A. 10 minutes
+  - B. 60 minutes
+  - C. 72 minutes
+  - D. 12 minutes
+  answer: D
+  explanation: The overall time is 6 × 12 = 72 minutes. Subtract the known 60 minutes.
+- id: starter-03
+  difficulty: easy
+  starter: error
+  concept: Median ordering
+  question: A clerk takes 9 as the median of 3, 9, 2, 5, 6 because it is the second entry. What is the correct method?
+  choices:
+  - A. Sort and take the third value, 5
+  - B. Take the middle unsorted entry, 2
+  - C. Take the highest value, 9
+  - D. Average the endpoints, 4.5
+  answer: A
+  explanation: The sorted times are 2, 3, 5, 6, 9. Equal numbers of entries fall on each side of 5.
+- id: starter-04
+  difficulty: easy
+  starter: concept
+  concept: Spread
+  question: Two queues both average 8 minutes. Queue A has a standard deviation of 1 minute and B has 4 minutes. Which
+    statement follows?
+  choices:
+  - A. B is always slower
+  - B. A has more customers
+  - C. A has less variation around its mean
+  - D. B has a higher median
+  answer: C
+  explanation: Standard deviation measures spread around the mean. It cannot establish a fixed ordering of every wait
+    or the number of customers.
+- id: starter-05
+  difficulty: easy
+  starter: calculation
+  concept: Weighted mean
+  question: A morning group of 10 students scores an average of 80. An afternoon group of 30 averages 60. What is the
+    overall mean?
+  choices:
+  - A. 70
+  - B. 65
+  - C. 75
+  - D. 60
+  answer: B
+  explanation: Combine total points and divide by total students. (10 × 80 + 30 × 60)/40 = 65.
+- id: starter-06
+  difficulty: easy
+  starter: application
+  concept: Mode
+  question: A uniform shop records sizes S, M, L, M, XL, S, M. Which single size should it stock most heavily if this
+    pattern continues?
+  choices:
+  - A. S
+  - B. L
+  - C. XL
+  - D. M
+  answer: D
+  explanation: The mode is M with three orders. S has two and the others have one each.
+- id: starter-07
+  difficulty: easy
+  starter: error
+  concept: Variance units
+  question: A report says that sample variance is 25 minutes and therefore standard deviation is 25 minutes. Which correction
+    is valid?
+  choices:
+  - A. Variance is 25 min² and standard deviation is 5 min
+  - B. Variance is 5 min² and standard deviation is 25 min
+  - C. Both measures use min²
+  - D. Standard deviation is 625 min
+  answer: A
+  explanation: Variance averages squared deviations with a sample adjustment. Its square root restores the original
+    unit.
+- id: starter-08
+  difficulty: easy
+  starter: calculation
+  concept: Sample variance
+  question: For a sample of three times 2, 4 and 6 seconds, what is the sample variance?
+  choices:
+  - A. 2 s²
+  - B. 8/3 s²
+  - C. 4 s²
+  - D. 8 s²
+  answer: C
+  explanation: The mean is 4. Squared deviations total 4 + 0 + 4 = 8. Divide by 3 − 1 = 2 to get 4 s².
+- id: starter-09
+  difficulty: easy
+  starter: concept
+  concept: Translation of data
+  question: Every recorded wait is corrected upward by exactly 2 minutes. Which statistic stays unchanged?
+  choices:
+  - A. Mean
+  - B. Range
+  - C. Median
+  - D. Minimum
+  answer: B
+  explanation: The maximum and minimum both increase by 2. Their difference stays the same.
+- id: starter-10
+  difficulty: easy
+  starter: application
+  concept: Interquartile range
+  question: A clinic reports a first quartile of 6 minutes and a third quartile of 15 minutes. What does the difference
+    of 9 minutes describe?
+  choices:
+  - A. The width of the middle half of the waits
+  - B. The mean wait
+  - C. The longest wait
+  - D. The distance between the minimum and maximum
+  answer: A
+  explanation: The interquartile range spans the 25th to the 75th percentile. It describes the central half of the distribution.
 worked_problems:
 - id: w1
   problem: For the sample 4, 8, 6, 10, 12, compute the mean, sample variance, and sample standard deviation.

@@ -508,14 +508,16 @@
   })();
   const {pdfUrl,parseRoute} = Navigation;
 
+  const banks=new WeakMap();
   // Node uses precisely the same rules as the browser, without starting a UI.
   if (typeof document==='undefined') {
-    if (typeof module==='object') module.exports={Assessment,StudyState,Transfer,CatalogSearch,ContentAdapter,LessonLoader,Navigation,eligible,measured};
+    if (typeof module==='object') module.exports={Assessment,StudyState,Transfer,CatalogSearch,ContentAdapter,LessonLoader,Navigation,eligible,measured,assessmentBank,levelPlan};
     return;
   }
 
-  const RELEASE = 'hallweng-20261217-r4e';
+  const RELEASE = 'hallweng-20261217-r4f';
   const GUIDED_CASE_PILOT = false;
+  const HOME_STARTER_ENABLED = false; // Independent opt-in, never enabled by a query parameter.
   if (document.documentElement.dataset.p001AppRelease === RELEASE) return;
   document.documentElement.dataset.p001AppRelease = RELEASE;
 
@@ -587,7 +589,7 @@
   const CHECKPOINTS = ['Select the method and required result','Check given data, signs and units','Recall the concept or formula','Check arithmetic and execution','Check assumptions and domain','Check context and plausibility'];
   const readerModes = ['full','quick','flip','cram','book'];
   let readerMode = 'full', flipIndex = 0, flipRevealed = false, activePack = null;
-  const reviewPage={due:0,weak:0};
+  const reviewPage={due:0,pending:0};
   function reviewPageHTML(items,key,row){const n=Math.max(1,Math.ceil(items.length/20));reviewPage[key]=Math.max(0,Math.min(n-1,reviewPage[key]));const i=reviewPage[key];return items.slice(i*20,i*20+20).map(row).join('')+(n>1?`<div class="review-pagination"><button type="button" data-review-page="${key}" data-review-delta="-1" ${i===0?'disabled':''}>←</button><span>Page ${i+1} / ${n}</span><button type="button" data-review-page="${key}" data-review-delta="1" ${i===n-1?'disabled':''}>→</button></div>`:'');}
 
   let lowData = storage.get('p001_low_data') === 'true';
@@ -610,6 +612,11 @@
   function levelPlan(topic,mode,difficulty,level){
     // Ten retrieval rounds. Rotate the verified pool without duplicate items in a round.
     const multiplier=1;
+    // The pilot is a separate first round. Preserve the old pools and rotations for later levels.
+    if(mode==='quiz' && difficulty==='easy' && level===1) {
+      const starter=assessmentBank(topic).filter(i=>i.source==='Starter');
+      if(starter.length) return {target:10, items:starter};
+    }
     const pool=assessmentBank(topic).filter(i=>i.mode===mode&&i.difficulty===difficulty&&
       (mode!=='quiz'||['Authored','Applied review','Calculated variant'].includes(i.source)));
     const take=(items,base)=>{
@@ -741,7 +748,6 @@
   // Assessment adapter: no network, no generated numerical answer keys. IDs are
   // deterministic across reloads; authored IDs are retained for old bookmarks.
   const ASSESSMENT_LABELS = {quiz:'Quiz',practice:'Practice Problems',spot:'Spot the Mistake',flip:'Flip Cards',cram:'Cram Mode'};
-  const banks=new WeakMap();
   function assessmentBank(topic){
     if(!measured(topic)||!topic.ready)return [];
     if(banks.has(topic))return banks.get(topic);
@@ -762,7 +768,7 @@
     const problems=list(m.worked_problems).filter(x=>text(x.problem).trim()&&text(x.answer).trim());
     for(const {question:q,id} of quizEntries(topic)){
       const right=correctChoiceIndex(q),choices=list(q.choices).map((c,i)=>choiceInfo(c,i).label);
-      if(right>=0)add({id,concept:q.concept,mode:'quiz',difficulty:levelOf(q.difficulty),type:'mc',question:text(q.question),choices,answer:choices[right],explanation:text(q.explanation)||`The original answer key identifies ${choices[right]}.`,source:q.variant?'Applied review':'Authored'});
+      if(right>=0)add({id,concept:q.concept,mode:'quiz',difficulty:levelOf(q.difficulty),type:'mc',question:text(q.question),choices,answer:choices[right],explanation:text(q.explanation)||`The original answer key identifies ${choices[right]}.`,source:q.starter?'Starter':q.variant?'Applied review':'Authored'});
       else if(['id','identification'].includes(text(q.type).toLowerCase()))add({id,concept:q.concept,mode:'quiz',difficulty:levelOf(q.difficulty),type:'id',question:text(q.question),answer:text(Array.isArray(q.answer)?q.answer[0]:q.answer),aliases:[...list(q.answer).slice(1),...list(q.aliases||q.accepted_answers)].map(text),explanation:text(q.explanation),source:q.variant?'Applied review':'Authored'});
     }
     function mc(difficulty,question,answer,pool,explanation){
@@ -862,7 +868,7 @@
       }
     }
     for(const k of terms)add({id:stableItemId('flip','easy',text(k.term)+'|'+text(k.definition)),mode:'flip',difficulty:'easy',type:'id',term:text(k.term),question:`Recall the definition of ${text(k.term)}`,answer:text(k.definition),explanation:text(k.definition),source:'Original key term'});
-    const rapid=items.filter(i=>i.mode==='quiz'&&i.type==='mc').sort((a,b)=>(a.source==='Authored'?0:1)-(b.source==='Authored'?0:1)).slice(0,5);
+    const rapid=items.filter(i=>i.mode==='quiz'&&i.type==='mc'&&i.source!=='Starter').sort((a,b)=>(a.source==='Authored'?0:1)-(b.source==='Authored'?0:1)).slice(0,5);
     for(const q of rapid)add({...q,id:stableItemId('cram','easy',q.id),mode:'cram',difficulty:'easy',source:'Lesson self-check'});
     addCalculatedVariants(topic,add);
     items.sort((a,b)=>(a.source==='Authored'?0:1)-(b.source==='Authored'?0:1));banks.set(topic,items);return items;
@@ -882,22 +888,69 @@
     if(!state.progress.visited.includes(tid))state.progress.visited.push(tid);
     saveProgress();
   }
-  function reviewItems(){
-    const endOfDay=new Date();endOfDay.setHours(23,59,59,999);
-    const result=[],now=endOfDay.getTime(),mastery=state.progress.mastery;
+  function reviewItems(includeUnloaded=false){
+    const end=new Date();
+    end.setHours(23,59,59,999);
+    const result=[];
     for(const topic of state.topics){
-      const tid=topic.meta.id,rows=mastery.items[tid]||{},legacy=new Set(list(state.progress.missedByTopic[tid]));
-      if(!Object.keys(rows).length&&!legacy.size)continue;
-      for(const item of assessmentBank(topic)){
-        const r=rows[item.id]; if(!r&&!legacy.has(item.id))continue;
-        const accuracy=r?r.correct/r.attempts:0;
-        result.push({topic,item,r,accuracy,due:!r||r.due<=now,weak:legacy.has(item.id)||!!r&&(!r.cleared||accuracy<.8)});
+      if(!measured(topic) || (!includeUnloaded && !topic.ready))continue;
+      const tid=topic.meta.id;
+      const records=state.progress.mastery.items[tid] || {};
+      const misses=new Set(list(state.progress.missedByTopic[tid]));
+      const ids=new Set([...Object.keys(records),...misses]);
+      if(!ids.size)continue;
+      const bank=topic.ready ? new Map(assessmentBank(topic).map(item=>[item.id,item])) : null;
+      for(const id of ids){
+        const item=bank?.get(id);
+        if(bank && !item)continue;
+        const r=records[id];
+        const missed=misses.has(id);
+        result.push({topic,id,item,r,missed,accuracy:r?r.correct/r.attempts:0,
+          pending:!missed && !!r && !r.cleared,
+          due:!r || r.due<=end.getTime()});
       }
     }
-    return result.sort((a,b)=>a.accuracy-b.accuracy||(a.r?.due||0)-(b.r?.due||0));
+    return result.sort((a,b)=>Number(b.missed)-Number(a.missed) ||
+      (a.r?.due||0)-(b.r?.due||0) || a.accuracy-b.accuracy);
   }
+
+  function openReviewItem(topic,id){
+    if(!measured(topic))return;
+    if(!topic.ready)return requestLesson(topic,()=>openReviewItem(topic,id));
+    const item=assessmentBank(topic).find(x=>x.id===id);
+    if(!item){renderHomeActions();notify('That item is no longer available. Open Review Plan for current items.');return;}
+    if(!openTopic(topic.meta.id))return;
+    if(item.mode==='flip'){
+      setReaderMode('flip');
+      flipIndex=flashItems(topic).findIndex(x=>x.id===id);
+      renderFlip(topic);
+    }else openAssessment(topic,item.mode,[item]);
+  }
+
+  function renderHomeActions(){
+    const host=$('home-actions');
+    if(!host || !loaded || baseView!=='landing')return;
+    const due=reviewItems(true).filter(row=>row.due);
+    const next=due[0];
+    const starter=HOME_STARTER_ENABLED && measured(topicById('math-functions'));
+    host.hidden=!next && !starter;
+    if(next){
+      host.innerHTML=`<button type="button" class="primary-btn" data-due>Review now · ${due.length} due today</button><p>${esc(next.topic.meta.title)}</p>`;
+      host.querySelector('button').onclick=()=>openReviewItem(next.topic,next.id);
+    }else if(starter){
+      host.innerHTML='<button type="button" class="primary-btn">Try one question · Functions</button>';
+      host.querySelector('button').onclick=()=>{
+        const t=topicById('math-functions');
+        requestLesson(t,()=>{
+          const first=levelPlan(t,'quiz','easy',1).items[0];
+          if(first && openTopic(t.meta.id))openAssessment(t,'quiz',[first],true);
+        });
+      };
+    }else host.replaceChildren();
+  }
+
   function masteryPanel(){
-    const items=reviewItems(),due=items.filter(r=>r.due),weak=items.filter(r=>r.weak),best=state.progress.mastery.best;
+    const items=reviewItems(),due=items.filter(r=>r.due),pending=items.filter(r=>r.pending),best=state.progress.mastery.best;
     const row=r=>`<button class="queue-topic" type="button" data-review-topic="${esc(r.topic.meta.id)}" data-review-item="${esc(r.item.id)}"><span><strong>${esc(r.topic.meta.title)}</strong><small>${esc(ASSESSMENT_LABELS[r.item.mode])} · ${esc(r.item.difficulty)} · ${r.r?Math.round(r.accuracy*100)+'% accuracy':'Previous mistake'}</small><small>${esc(r.item.question.slice(0,85))}</small></span><span aria-hidden="true">→</span></button>`;
     const summary=Object.entries(best).filter(([id])=>measured(topicById(id))).map(([id,scores])=>`<p class="when"><strong>${esc(topicById(id).meta.title)}</strong><br>${Object.entries(scores).map(([k,v])=>`${esc(k.replace('_',' '))}: ${v}%`).join(' · ')}</p>`).join('');
     const breakdown=['quiz','practice','spot','flip','cram'].map(mode=>{
@@ -906,13 +959,13 @@
       return `<p class="when"><strong>${esc(ASSESSMENT_LABELS[mode])}</strong><br>${['easy','medium','hard'].map(level=>{const group=modes.filter(r=>r.item.difficulty===level);return group.length?`${level}: ${group.filter(r=>r.r.cleared).length}/${group.length} cleared`:'';}).filter(Boolean).join(' · ')}</p>`;
     }).join('');
     const masteredTopics=state.topics.filter(measured).filter(t=>{const records=Object.values(state.progress.mastery.items[t.meta.id]||{});return records.length>0&&records.every(r=>r.cleared);}).length;
-    return `<section class="queue-section"><h3>Assessment mastery</h3><p>${new Set(items.map(x=>x.topic.meta.id)).size} topics assessed · ${items.filter(x=>x.r?.cleared).length}/${items.length} reviewed items cleared · ${masteredTopics} topics with all attempted items cleared</p><p class="queue-note">Correct responses advance boxes 0–3; review intervals are now, 1, 3 and 7 days. Two consecutive correct responses and a recorded diagnosis after an error clear an item. Topic counts describe attempted items, not full syllabus mastery.</p>${breakdown}${summary}</section><section class="queue-section"><h3>Due today (${due.length})</h3>${due.length?reviewPageHTML(due,'due',row):'<p class="queue-note">No scheduled reviews due. Use Quiz, Practice or Spot the Mistake to start a review plan.</p>'}</section><section class="queue-section"><h3>Weak spots (${weak.length})</h3>${weak.length?reviewPageHTML(weak,'weak',row):'<p class="queue-note">No recorded weak spots yet.</p>'}</section><section class="queue-section"><h3>Recommended next</h3>${(due[0]||weak[0])?row(due[0]||weak[0]):'<p class="queue-note">Choose a topic and try an assessment.</p>'}</section>`;
+    return `<section class="queue-section"><h3>Assessment mastery</h3><p>${new Set(items.map(x=>x.topic.meta.id)).size} topics assessed · ${items.filter(x=>x.r?.cleared).length}/${items.length} reviewed items cleared · ${masteredTopics} topics with all attempted items cleared</p><p class="queue-note">Correct responses advance boxes 0–3; review intervals are now, 1, 3 and 7 days. Two consecutive correct responses and a recorded diagnosis after an error clear an item. Topic counts describe attempted items, not full syllabus mastery.</p>${breakdown}${summary}</section><section class="queue-section"><h3>Due today (${due.length})</h3>${due.length?reviewPageHTML(due,'due',row):'<p class="queue-note">No scheduled reviews due. Use Quiz, Practice or Spot the Mistake to start a review plan.</p>'}</section><section class="queue-section"><h3>Pending mastery (${pending.length})</h3><p class="queue-note">Attempted items still being learned, excluding missed quiz questions. Due dates can overlap either group.</p>${pending.length?reviewPageHTML(pending,'pending',row):''}</section>`;
   }
   let assessmentSession=null;
-  function openAssessment(topic,mode,subset=null){
+  function openAssessment(topic,mode,subset=null,starter=false){
     if(!measured(topic)||!validMode(mode))return;
     const trigger=$('assessment-modal').open?assessmentSession?.trigger:document.activeElement;
-    assessmentSession={topic,mode,difficulty:subset?.[0]?.difficulty||'easy',subset,trigger,level:1,offset:0,answered:0,correct:0,verified:0,missed:[],items:null};
+    assessmentSession={topic,mode,starter,difficulty:subset?.[0]?.difficulty||'easy',subset,trigger,level:1,offset:0,answered:0,correct:0,verified:0,missed:[],items:null};
     $('assessment-topic').textContent=topic.meta.title;
     $('assessment-title').textContent=ASSESSMENT_LABELS[mode];
     renderAssessment();showDialog($('assessment-modal'));$('assessment-modal').scrollTop=0;$('assessment-close').focus({preventScroll:true});
@@ -929,7 +982,12 @@
     const items=session.items,target=session.target,rec=levelRecord(topic.meta.id,mode,difficulty),batchSize=5,batch=items.slice(session.offset,session.offset+batchSize);
     const box=$('assessment-content'),count=`Available: ${items.length} of ${target} target${mode==='quiz'?` · ${items.filter(q=>q.type==='mc').length} multiple choice · ${items.filter(q=>q.type==='id').length} identification`:''}`;
     box.innerHTML=`<p class="muted">${subset?'Targeted review. Best full-quiz scores and level unlocks do not change.':mode==='practice'?'Learner-paced problem solving. To unlock a level, verify each final answer before revealing steps.':'Plan: check the given data, method, units and assumptions before answering. No timer.'}</p>${subset?'':`<div class="assessment-levels" role="group" aria-label="Difficulty">${LEVELS.map(l=>`<button type="button" data-level="${l}" aria-pressed="${l===difficulty}">${l[0].toUpperCase()+l.slice(1)}</button>`).join('')}</div><label class="level-select">Retrieval round · later levels revisit material<select id="progression-level">${Array.from({length:10},(_,n)=>n+1).map(n=>`<option value="${n}" ${n===level?'selected':''} ${n>rec.unlocked?'disabled':''}>Level ${n}${rec.completed.includes(n)?' · Complete':n>rec.unlocked?' · Locked':''}</option>`).join('')}</select></label>${rec.completed.includes(10)?'<p class="mastery-badge">Level 10 · Maximum local mastery</p>':''}`}<p class="assessment-count" role="status">${esc(count)}</p>${!subset&&items.length<target?'<p class="when">This level has fewer verified distinct items than the target. You may study them; the next level remains locked until a complete target can be passed. No repeated filler is added.</p>':''}${batch.length?`<p class="when">Batch ${Math.floor(session.offset/batchSize)+1} of ${Math.ceil(items.length/batchSize)} · Questions ${session.offset+1}–${session.offset+batch.length}</p>`:''}<div id="assessment-items"></div><div id="assessment-status" aria-live="polite" role="status">${items.length?`${session.answered} of ${items.length} ${mode==='practice'?'completed':'answered'}`:'No suitable items are available at this level. Try another difficulty or return to the reader.'}</div><button type="button" class="assessment-exit">← Back to reader</button>`;
-    box.querySelector('.assessment-exit').onclick=closeAssessment;
+    const exit=box.querySelector('.assessment-exit');
+    exit.onclick=closeAssessment;
+    if(session.starter){
+      exit.textContent='Continue to Functions and Their Graphs';
+      box.firstElementChild.textContent='Try one question. Your answer schedules a local review without changing your quiz grade.';
+    }
     if (mode === 'quiz' && !subset && !session.offset) {
       const originals = assessmentBank(topic).filter(q=>q.mode==='quiz' && q.source==='Authored');
       if (originals.length) {
@@ -940,10 +998,31 @@
         box.querySelector('.assessment-count').after(button);
       }
     }
+    if(mode==='quiz' && !subset){
+      const countLine=box.querySelector('.assessment-count');
+      if(!session.offset && assessmentBank(topic).some(q=>q.source==='Starter')){
+        const variants=assessmentBank(topic).filter(q=>q.mode==='quiz' && q.difficulty==='easy' && q.source==='Applied review');
+        const button=document.createElement('button');
+        button.type='button';
+        button.textContent=`Numerical practice (${variants.length})`;
+        button.onclick=()=>openAssessment(topic,'quiz',variants);
+        countLine.after(button);
+      }
+      // Same controls and handlers on both layouts. Keep the first prompt close to the top.
+      const settings=document.createElement('details');
+      settings.className='quiz-settings';
+      settings.open=!mobile.matches;
+      const summary=document.createElement('summary');
+      summary.textContent=`${difficulty[0].toUpperCase()+difficulty.slice(1)} · Level ${level} · Quiz settings`;
+      settings.append(summary);
+      const list=$('assessment-items');
+      while(box.firstElementChild!==list)settings.append(box.firstElementChild);
+      box.prepend(settings);
+    }
     function restart(d,l){Object.assign(session,{difficulty:d,level:l,offset:0,answered:0,correct:0,verified:0,missed:[],items:null});renderAssessment();}
-    for(const b of box.querySelectorAll('[data-level]'))b.onclick=()=>{if(b.dataset.level===difficulty)return;restart(b.dataset.level,1);box.querySelector(`[data-level="${session.difficulty}"]`)?.focus();};
+    for(const b of box.querySelectorAll('[data-level]'))b.onclick=()=>{if(b.dataset.level===difficulty)return;restart(b.dataset.level,1);const settings=box.querySelector('.quiz-settings');if(settings)settings.open=true;box.querySelector(`[data-level="${session.difficulty}"]`)?.focus();};
     if($('progression-level'))$('progression-level').onchange=e=>{const l=Number(e.target.value);if(l>=1&&l<=rec.unlocked)restart(difficulty,l);};
-    function finish(card,item,ok,verified=true){
+    function finishScored(card,item,ok,verified=true){
       if(card.dataset.done)return;card.dataset.done='1';session.answered++;if(ok)session.correct++;else session.missed.push(item);if(ok&&verified)session.verified++;
       recordAssessment(topic,item,ok);diagnosisUI(card.querySelector('.explanation'),topic,item,!ok,()=>{
         if (assessmentSession===session && session.answered===items.length && !subset &&
@@ -975,10 +1054,45 @@
         else if(!subset&&session.correct===items.length){const note=document.createElement('p');note.className='when';note.textContent=rec.completed.includes(level)?'Level already complete.':items.length===target&&session.verified===target?'Complete the outstanding diagnoses to unlock the next level.':'Perfect on available items. Progression requires the full verified target and independently checked answers.';status.append(note);}
         if(session.missed.length){const b=document.createElement('button');b.type='button';b.className='primary-btn';b.textContent=`Review Missed ${mode==='quiz'?'Questions':'Items'} (${session.missed.length})`;b.onclick=()=>{openAssessment(topic,mode,session.missed.slice());$('assessment-modal').scrollTop=0;};status.append(document.createElement('br'),b);}
     }
-    batch.forEach((item,index)=>{const i=session.offset+index;
+    // Reuse the rendering and answer checks. A retry never touches the scored session or mastery.
+    function buildCard(item,i,original=null){
       const card=document.createElement('section');card.className='quiz-card assessment-card';
       card.innerHTML=`<div class="card-kicker"><span>${i+1} / ${items.length} · ${esc(item.difficulty)}</span><span>${esc(item.source)}</span></div><div class="bookmark-card-heading"><h3>${esc(item.question)}</h3>${item.mode==='quiz'?bookmarkButton('questions',{topicId:topic.meta.id,questionId:item.id,question:item.question}):''}</div><div class="assessment-inputs"></div><div class="explanation hidden" aria-live="polite"></div>`;
       const inputs=card.querySelector('.assessment-inputs'),feedback=card.querySelector('.explanation');
+      if(original){
+        card.querySelector('.card-kicker').textContent='Practice retry · first answer stays recorded';
+        card.querySelector('.bookmark-toggle')?.remove();
+        const cancel=document.createElement('button');
+        cancel.type='button';cancel.textContent='Back to first answer';
+        cancel.onclick=()=>restoreOriginal('Retry cancelled.');
+        card.append(cancel);
+      }
+      function restoreOriginal(message){
+        card.replaceWith(original);
+        const note=original.querySelector('.retry-note');
+        note.textContent=message;
+        note.focus();
+      }
+      function finish(current,question,ok,verified=true){
+        if(original){
+          restoreOriginal((ok?'Correct on retry. ':'Still incorrect. ')+'Your first answer and score are unchanged.');
+          return;
+        }
+        finishScored(current,question,ok,verified);
+        if(ok)return;
+        const button=document.createElement('button');
+        button.type='button';button.className='primary-btn retry-now';button.textContent='Try again';
+        const note=document.createElement('p');
+        note.className='retry-note';note.tabIndex=-1;note.setAttribute('role','status');
+        note.textContent='Practice only. Your first answer stays recorded.';
+        button.onclick=()=>{
+          const retry=buildCard(item,i,card);
+          card.replaceWith(retry);
+          const heading=retry.querySelector('h3');
+          heading.tabIndex=-1;heading.focus();
+        };
+        feedback.prepend(button,note);
+      }
       function showFeedback(ok,explanation){
         feedback.classList.remove('hidden');feedback.innerHTML=`<strong class="${ok?'assessment-correct':'assessment-wrong'}">${ok?'✔ Correct':'✘ Wrong'}</strong><p><strong>Why:</strong> ${esc(explanation)}</p>`;
         const copy=document.createElement('button');copy.type='button';copy.textContent='Copy explanation';copy.onclick=()=>copyText(`${topic.meta.title}\n${item.question}\n${explanation}`,'Explanation copied.');feedback.append(copy);
@@ -1001,8 +1115,9 @@
         inputs.innerHTML=`<p class="when">This solution deliberately contains one flawed claim or step. Identify it, explain why, and select a correction.</p><ol class="diagnostic-lines">${item.lines.map(line=>`<li>${esc(line)}</li>`).join('')}</ol><form class="spot-form"><label>1. Which step is flawed?<select required name="flaw"><option value="">Select a step</option>${item.lines.map((_,j)=>`<option value="${j}">Step ${j+1}</option>`).join('')}</select></label><label>2. Why is it wrong?<select required name="reason"><option value="">Choose a reason</option>${options(item.reason,whyDistractors)}</select></label><label>3. What is the correction?<select required name="correction"><option value="">Choose a correction</option>${options(item.correction,correctionDistractors)}</select></label><label>4. Root-cause branch (self-classification)<select name="cause" required><option value="">Choose a branch</option>${CAUSES.map(c=>`<option>${esc(c)}</option>`).join('')}</select></label><button type="submit" class="primary-btn">Check reasoning</button></form>`;
         const form=inputs.querySelector('form');form.onsubmit=e=>{e.preventDefault();if(card.dataset.done)return;const fd=new FormData(form);const ok=Number(fd.get('flaw'))===item.flaw&&fd.get('reason')===item.reason&&fd.get('correction')===item.correction;form.querySelectorAll('select,button').forEach(x=>x.disabled=true);showFeedback(ok,`Step ${item.flaw+1}: ${item.reason} Correction: ${item.correction}. ${item.explanation||''}`);finish(card,item,ok);const cause=feedback.querySelector('.diagnosis-form select');if(cause&&CAUSES.includes(fd.get('cause')))cause.value=fd.get('cause');};
       }
-      $('assessment-items').append(card);
-    });
+      return card;
+    }
+    batch.forEach((item,index)=>$('assessment-items').append(buildCard(item,session.offset+index)));
   }
 
   function readProgress() {
@@ -1193,7 +1308,7 @@
     }
   }
 
-  const manifestHash='764af2561ebd04223fbaa6bd42e14f21b2c6c312dda4566c5c6c3427d9873c9b';
+  const manifestHash='a519f18407b51a3998751adb54c84b762a2b008ca3e29e0387d7f69bff4b1271';
   const catalog=new Map(), transfers=new Map();
   let worker, serial=0, navigation=0, faults=0;
   function sendJob(entry,pdf=false) {
@@ -1249,13 +1364,13 @@
   const GuidedCases = (() => {
     const bindings = new Map([
       ["math-functions", {subject: "Mathematics", model: "printCost", revision: 1,
-        lessonSha256: "dba3ee779eade9df1a83c19c08fda74fd3554bb7d8c6ea22cc1b3fddc6ee6b6d",
+        lessonSha256: "f1f913e71af2a97e094452be2e792510df97ae7272971c3e4db8d82d6a87e8d0",
         path: "guided-cases/math-functions.json",
-        sha256: "ed293628fc9a55e538582e1f7cfec529ca355ed055f3d15d9bf080ed4ebefb8d"}],
+        sha256: "66b09206656c4d0751326e65686f574b250907a9d5ee448020aa8ea74322d09e"}],
       ["production-planning", {subject: "Industrial Engineering", model: "linePace", revision: 1,
-        lessonSha256: "b61db77e31282ff4a5a31003da9934bea880c9f4ca1e54d4b52531a5c059ed81",
+        lessonSha256: "26ed3a6bc6db3e8301b56de7ea65f87e676fc18bb4c7e88a23ea0f6ee0f64c09",
         path: "guided-cases/production-planning.json",
-        sha256: "85f07ad9ea35c1be57eda992454f84ccf8566b69a5ec4746c7aaad78551c2f5e"}],
+        sha256: "751c3c7f9c3175f874becb872a6a85e151873533ca97e69d577d11df09128474"}],
       ["business-turn-ideas-alive-unit-economics-and-pilot-launch", {subject: "Business", model: "lunchMargin", revision: 1,
         lessonSha256: "61398e81c9f2cc4a01844ec8132e55c24087a1feb88f30113a92645b6e86c038",
         path: "guided-cases/business-turn-ideas-alive-unit-economics-and-pilot-launch.json",
@@ -1607,6 +1722,7 @@
     const clean=cleanAssessmentState({...imported,bookmarks:next});
     storeImport(storage,JSON.stringify(clean),next,old,rollback);
     state.progress=clean;bookmarks=next;syncBookmarkButtons();renderSidebar();renderResume();
+    renderHomeActions();
     if(baseView==='portfolio')renderPortfolio();
   }
   function rollbackImport(){
@@ -1636,7 +1752,7 @@
   }
   function recommend(){
     const ordered=reviewItems();
-    const priority=ordered.find(x=>x.due)||ordered.find(x=>x.weak);
+    const priority=ordered.find(x=>x.due)||ordered.find(x=>x.pending);
     const t=priority?.topic||state.topics.find(t=>measured(t)&&topicRelevant(t)&&!state.progress.visited.includes(t.meta.id))||topicById(state.progress.lastTopic);
     const rows=concepts().slice(0,5);
     return '<section class="queue-section"><h3>Recommended next</h3>'+
@@ -1866,9 +1982,12 @@
 
   function renderMenu(nav) {
     const readingOnly=!reviewAllowed();
-    const pending=readingOnly?0:Object.entries(state.progress.mastery.items).reduce((count,[id,items])=>count+(measured(topicById(id))?Object.values(items).filter(r=>!r.cleared||r.due<=Date.now()||r.correct/r.attempts<.8).length:0),0);
+    const records=readingOnly?[]:reviewItems(true);
+    const due=records.filter(r=>r.due).length;
+    const misses=records.filter(r=>r.missed).length;
+    const pending=records.filter(r=>r.pending).length;
     nav.insertAdjacentHTML('beforeend', `<div class="menu-features"><p class="eyebrow menu-section-label">STUDY TOOLS</p>
-      ${readingOnly?'':`<button type="button" class="feature-row" id="menu-review"><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 3 6m-3-6V6m0 6h6m2-4v5l3 2"/></svg></span><span class="feature-copy"><strong>Review Plan</strong><small>Due today · Weak spots · Mastery progress</small></span>${pending ? `<span class="queue-badge" aria-label="${pending} pending missed questions">${pending}</span>` : ''}<span class="feature-chevron" aria-hidden="true">›</span></button>`}
+      ${readingOnly?'':`<button type="button" class="feature-row" id="menu-review"><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 3 6m-3-6V6m0 6h6m2-4v5l3 2"/></svg></span><span class="feature-copy"><strong>Review Plan</strong><small>${misses} missed · ${pending} pending mastery</small></span>${due ? `<span class="queue-badge">${due} due today</span>` : ''}<span class="feature-chevron" aria-hidden="true">›</span></button>`}
       <button type="button" class="feature-row" id="menu-bookmarks"><span class="feature-icon" aria-hidden="true">${bookmarkIcon}</span><span class="feature-copy"><strong>Bookmarks</strong><small>Saved topics, questions &amp; formulas</small></span><span id="bookmark-count" class="queue-badge${bookmarkCount() ? '' : ' hidden'}">${bookmarkCount()}</span><span class="feature-chevron" aria-hidden="true">›</span></button>
       </div>`);
   }
@@ -2003,7 +2122,7 @@
       if (selected) pos = 'front';
       else if (groups.length > 2 && i === (index - 1 + groups.length) % groups.length) pos = 'left';
       else if (i === (index + 1) % groups.length) pos = 'right';
-      return `<button type="button" class="book-cover cover-${coverStyle(subject)} ${pos}" data-book-index="${i}" aria-label="${esc(displaySubject(subject))}, ${topics.length} topics, ${visited} visited. Open topics" ${selected ? 'aria-current="true"' : ''} ${!flat && (pos === 'offstage' || (mobile.matches && !selected)) ? 'tabindex="-1" aria-hidden="true"' : ''}><span class="cover-series">HALLWENG / STUDY LIBRARY</span><span class="cover-rule"></span><span class="cover-title">${esc(displaySubject(subject))}</span><span class="cover-count">${topics.length} ${topics.length === 1 ? 'topic' : 'topics'}</span><span class="cover-progress"><span class="cover-track"><span style="width:${visited/topics.length*100}%"></span></span><span>${visited}/${topics.length} visited</span></span></button>`;
+      return `<button type="button" class="book-cover cover-${coverStyle(subject)} ${pos}" data-book-index="${i}" ${selected ? 'aria-current="true"' : ''} ${!flat && (pos === 'offstage' || (mobile.matches && !selected)) ? 'tabindex="-1" aria-hidden="true"' : ''}><span class="cover-series">HALLWENG / STUDY LIBRARY</span><span class="cover-rule"></span><span class="cover-title">${esc(displaySubject(subject))}</span><span class="cover-count">${topics.length} ${topics.length === 1 ? 'topic' : 'topics'}</span><span class="cover-progress"><span class="cover-track"><span style="width:${visited/topics.length*100}%"></span></span><span>${visited}/${topics.length} visited</span></span><span class="sr-only"> Open topics</span></button>`;
     }).join('')}</div><div class="shelf-controls"><button type="button" id="book-prev" aria-label="Previous book" ${groups.length<2?'disabled':''}>←</button><span id="shelf-position" class="sr-only" aria-live="polite">${index+1} / ${groups.length}</span>${groups.length>4?'<select id="choose-book" aria-label="Choose a book">'+groups.map(([subject],i)=>'<option value="'+i+'" '+(i===index?'selected':'')+'>'+esc(displaySubject(subject))+'</option>').join('')+'</select>':''}<div class="shelf-dots ${groups.length>4?'hidden':''}" aria-label="Choose a book">${groups.map(([subject],i)=>`<button type="button" data-book-dot="${i}" aria-label="Select ${esc(displaySubject(subject))}" aria-pressed="${i===index}"><span></span></button>`).join('')}</div><button type="button" id="book-next" aria-label="Next book" ${groups.length<2?'disabled':''}>→</button></div><button type="button" id="open-book" class="primary-btn">Open ${esc(displaySubject(activeBook))}</button><p class="shelf-hint">Swipe or use the arrows to browse.</p>`;
     renderMenu(nav);
     if (flat) {
@@ -2034,8 +2153,6 @@
     } else {
       const flat = stage.classList.contains('flat-shelf');
       [...stage.children].forEach((cover, i) => {
-        const [subject, topics] = groups[i];
-        const visited = topics.filter(t => state.progress.visited.includes(t.meta.id)).length;
         const selected = i === index;
         const position = selected ? 'front' : groups.length > 2 && i === (index - 1 + groups.length) % groups.length ? 'left' : i === (index + 1) % groups.length ? 'right' : 'offstage';
         cover.classList.remove('front', 'left', 'right', 'offstage');
@@ -2044,7 +2161,6 @@
         cover.tabIndex = hidden ? -1 : 0;
         if (hidden) cover.setAttribute('aria-hidden', 'true'); else cover.removeAttribute('aria-hidden');
         if (selected) cover.setAttribute('aria-current', 'true'); else cover.removeAttribute('aria-current');
-        cover.setAttribute('aria-label', `${displaySubject(subject)}, ${topics.length} topics, ${visited} visited. Open topics`);
       });
       if($('choose-book'))$('choose-book').value=String(index);
       $('shelf-position').textContent = `${index+1} / ${groups.length}`;
@@ -2114,7 +2230,7 @@
   }
 
   function pillarButtons() {
-    const previews = {academics:['Students · Courses · Entrance prep','81 topics · Bookshelf · Quizzes'],skills:['Freelancers · Practical capability','English practice · Communication · Practical skills'],business:['Entrepreneurship and business decisions','Validation · Pricing · Operations']};
+    const previews = {academics:['Students · Courses · Entrance prep','81 topics · Bookshelf · Quizzes'],skills:['Freelancers · Practical capability','English · Speaking · Computing'],business:['Entrepreneurship and business decisions','Validation · Pricing · Operations']};
     return `<nav class="pillar-access" aria-label="Learning pillars">${pillars.map(id => {
       const info = PILLAR_INFO[id]; const [audience,preview] = previews[id];
       return `<div class="pillar-choice"><button type="button" class="pillar-button" data-pillar="${id}" aria-label="${esc(info.title+' — '+audience)}"${!workspacePillar() && id==='academics'?' id="start-first"':''}${workspacePillar()===id?' aria-current="page"':''}>${info.icon}<strong>${esc(info.title)}</strong><span class="pillar-arrow" aria-hidden="true">→</span></button><span class="pillar-preview">${esc(preview)}</span></div>`;
@@ -2133,7 +2249,7 @@
       // Keep the live landing DOM when asynchronous topic loading completes.
       // This preserves keyboard focus and avoids replaying the entrance animation.
       if (!$('reader').querySelector('.minimal-landing .pillar-button:not(:disabled)')) {
-        $('reader').innerHTML = `<div class="empty-state welcome-hub pillar-hub minimal-landing"><h1>Learn with HALLWENG</h1><p class="pillar-prompt">Free review lessons, practice and printable guides for academics, practical skills and business.</p>${pillarButtons(true)}<button type="button" class="primary-btn landing-search" data-find-lesson>Find a lesson</button></div>`;
+        $('reader').innerHTML = `<div class="empty-state welcome-hub pillar-hub minimal-landing"><h1>Learn with HALLWENG</h1><p class="pillar-prompt">Free review lessons, practice and printable guides for academics, practical skills and business.</p><div id="home-actions" hidden></div>${pillarButtons(true)}<button type="button" class="primary-btn landing-search" data-find-lesson>Find a lesson</button></div>`;
       }
     } else {
       const academicCount = state.topics.filter(t => pillarOf(t)==='academics' && topicRelevant(t)).length;
@@ -2144,6 +2260,7 @@
         : `<section class="pillar-workspace"><p class="eyebrow">READING LIBRARY</p><p class="muted">${workspacePillar()==='skills'?'Read practical guides. English also offers quizzes and review.':'Read practical guides without grades or scores.'}</p>${readingLibrary(workspacePillar())}</section>`;
       $('reader').innerHTML = `<div class="empty-state welcome-hub pillar-hub pillar-workspace-page"><button type="button" class="pillar-back" data-home>← Back to home</button><p class="eyebrow">HALLWENG / ${esc(info.title.toUpperCase())}</p><h1>${esc(info.title)}</h1><p class="pillar-prompt">${esc(info.focus)}</p>${pillarButtons()}<p class="intro">${esc(info.description)}</p>${workspace}</div>`;
     }
+    renderHomeActions();
     storage.set('p001_visited', 'true');
     renderSidebar(); renderResume(); if(scroll) resetScroll();
   }
@@ -2507,7 +2624,7 @@
   function printAuthoredQuiz(topic) {
     if(!measured(topic))return '';
     const questions=list(topic.meta.quiz);
-    const originals=questions.filter(q=>!q.variant);
+    const originals=questions.filter(q=>!q.variant && !q.starter);
     const items=originals.length ? originals : LEVELS.map(d=>questions.find(q=>q.difficulty===d)).filter(Boolean);
     return items.length ? `<h2>Independent review questions</h2>${items.map((q,i)=>`<div class="quiz-card"><strong>${i+1}. ${esc(q.question)}</strong>${list(q.choices).length?`<ol>${list(q.choices).map(c=>`<li>${esc(c)}</li>`).join('')}</ol>`:''}</div>`).join('')}<h3>Answer key</h3>${items.map((q,i)=>'<p>'+(i+1)+'. '+esc(q.answer)+' · '+esc(q.explanation)+'</p>').join('')}` : '';
   }
@@ -2516,12 +2633,31 @@
   function renderSearch(query) {
     const normalized = CatalogSearch.normalize(query);
     const tokens = normalized.split(/\s+/).filter(Boolean);
-    searchHits=rankTopics(state.topics,normalized,tokens);
+    const lessons=rankTopics(state.topics,normalized,tokens);
+    if(!tokens.length) {
+      const preferred=workspacePillar() || 'academics';
+      const priority=hit=>Number(pillarOf(hit.topic)===preferred && topicRelevant(hit.topic));
+      lessons.sort((a,b)=>priority(b)-priority(a));
+    }
     const pillarHits = pillars.filter(id => !tokens.length || tokens.every(t=>`${PILLAR_INFO[id].title} ${PILLAR_INFO[id].focus} ${PILLAR_INFO[id].description} ${PILLAR_INFO[id].planned.join(' ')}`.toLowerCase().includes(t))).map(id=>({pillar:id,topic:{meta:{title:PILLAR_INFO[id].title,subject:'Workspace'}},snippet:PILLAR_INFO[id].description}));
-    searchHits = [...pillarHits,...commands(normalized),...searchHits];
-    const res = $('search-results');
-    $('search-count').textContent = searchHits.length ? `${normalized ? 'Matches' : 'All topics'} · ${searchHits.length}` : loaded ? 'No matching topics' : 'Loading topics…';
-    res.innerHTML = searchHits.map((hit, i) => `<div id="search-option-${i}" class="search-item" role="option" aria-selected="false" data-search-index="${i}"><strong>${esc(hit.topic.meta.title)}</strong><span class="search-subject">${esc(hit.topic.meta.subject)}</span><div class="search-snippet">${esc(hit.snippet)}</div></div>`).join('');
+    const actions=commands(normalized);
+    searchHits=[...lessons,...pillarHits,...actions];
+    const res=$('search-results');
+    const counts=[[lessons,'lesson'],[pillarHits,'workspace'],[actions,'command']];
+    $('search-count').textContent=searchHits.length
+      ? counts.map(([rows,label])=>`${rows.length} ${label}${rows.length===1?'':'s'}`).join(' · ')
+      : loaded?'No matches':'Loading lessons…';
+    let index=0;
+    res.innerHTML=counts.map(([rows,label])=>{
+      if(!rows.length)return '';
+      const title=label[0].toUpperCase()+label.slice(1)+'s';
+      const options=rows.map(hit=>{
+        const i=index++;
+        const snippet=hit.snippet===hit.topic.meta.id ? hit.topic.meta.summary : hit.snippet;
+        return `<div id="search-option-${i}" class="search-item" role="option" aria-selected="false" data-search-index="${i}"><strong>${esc(hit.topic.meta.title)}</strong><span class="search-subject">${esc(hit.topic.meta.subject)}</span><div class="search-snippet">${esc(snippet)}</div></div>`;
+      }).join('');
+      return `<div role="group" aria-label="${title}"><div class="search-label" aria-hidden="true">${title}</div>${options}</div>`;
+    }).join('');
     searchIndex = -1;
     if (searchHits.length) selectSearch(0, false);
     else $('search-input').removeAttribute('aria-activedescendant');
@@ -2771,11 +2907,14 @@
       else if (savedOpen) bookmarkAction(savedOpen.dataset.bookmarkOpen, false);
       else if (savedRemove) bookmarkAction(savedRemove.dataset.bookmarkRemove, true);
       else if (e.target.closest('#menu-bookmarks')) switchPanel('bookmarks');
-      else if (e.target.closest('[data-review-item]')) {const b=e.target.closest('[data-review-item]');const t=topicById(b.dataset.reviewTopic);const item=t && assessmentBank(t).find(x=>x.id===b.dataset.reviewItem);if(item && openTopic(t.meta.id)){if(item.mode==='flip'){setReaderMode('flip');flipIndex=flashItems(t).findIndex(x=>x.id===item.id);renderFlip(t);}else openAssessment(t,item.mode,[item]);}}
+      else if (e.target.closest('[data-review-item]')) {
+        const b=e.target.closest('[data-review-item]');
+        openReviewItem(topicById(b.dataset.reviewTopic),b.dataset.reviewItem);
+      }
       else if (practice) openPractice(practice.dataset.queuePractice);
       else if (topic) openTopic(topic.dataset.topic);
       else if (e.target.closest('#queue-library,#bookmark-library')) { exploreAcademics(); }
-      else if(e.target.closest('[data-review-page]')){const b=e.target.closest('[data-review-page]'),key=b.dataset.reviewPage;if(['due','weak'].includes(key)){reviewPage[key]+=Number(b.dataset.reviewDelta)||0;const top=$('sidebar').scrollTop;renderSidebar();$('sidebar').scrollTop=top;$(`topic-nav`).querySelector(`[data-review-page="${key}"]:not(:disabled)`)?.focus({preventScroll:true});}}
+      else if(e.target.closest('[data-review-page]')){const b=e.target.closest('[data-review-page]'),key=b.dataset.reviewPage;if(['due','pending'].includes(key)){reviewPage[key]+=Number(b.dataset.reviewDelta)||0;const top=$('sidebar').scrollTop;renderSidebar();$('sidebar').scrollTop=top;$(`topic-nav`).querySelector(`[data-review-page="${key}"]:not(:disabled)`)?.focus({preventScroll:true});}}
       else if (e.target.closest('#menu-review')) prepareReview();
       else if (e.target.closest('#back-menu')) switchPanel('menu');
       else if (e.target.closest('#start-cram')) sampleTopics(5).then(()=>{if(panelView==='review')startCram();});
@@ -2953,6 +3092,9 @@
 
   function init() {
     window.addEventListener('pagehide',flushProgress);
+    document.addEventListener('visibilitychange',()=>{
+      if(!document.hidden && baseView==='landing')renderHomeActions();
+    });
     document.addEventListener('visibilitychange',()=>{if(document.hidden)flushProgress();});
     $('exam-close').onclick=exitExam;
     $('pack-submit').onclick=openPackCode;

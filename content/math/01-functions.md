@@ -815,6 +815,130 @@ quiz:
   concept: Change across cases
   variant: true
   type: identification
+- id: starter-01
+  difficulty: easy
+  starter: concept
+  concept: Function rule
+  question: Which table defines y as a function of x?
+  choices:
+  - A. (1, 3), (1, 5), (2, 4)
+  - B. (1, 5), (2, 5), (3, 7)
+  - C. (2, 3), (3, 4), (2, 6)
+  - D. (3, 1), (3, 2), (3, 3)
+  answer: B
+  explanation: Each input must have just one output. Two different inputs may both map to 5.
+- id: starter-02
+  difficulty: easy
+  starter: application
+  concept: Practical domain
+  question: A printer accepts jobs of 1 to 80 whole pages. Which domain describes the page count n?
+  choices:
+  - A. Every real number from 1 to 80
+  - B. All nonnegative integers
+  - C. Integers from 1 through 80
+  - D. All integers below 80
+  answer: C
+  explanation: A count cannot include a fraction of a page, zero, or a job over 80 pages.
+- id: starter-03
+  difficulty: easy
+  starter: calculation
+  concept: Function composition
+  question: An order of 8 pages costs p(n) = 3n pesos before delivery. Delivery changes a bill b to d(b) = b + 20. Find
+    d(p(8)).
+  choices:
+  - A. ₱44
+  - B. ₱84
+  - C. ₱24
+  - D. ₱31
+  answer: A
+  explanation: Printing costs 3 × 8 = 24 pesos. Add 20 once to the bill. Applying delivery to the page count would give
+    84.
+- id: starter-04
+  difficulty: easy
+  starter: error
+  concept: Graph test
+  question: A student rejects y = x² as a function because a horizontal line crosses it twice. What is the mistake?
+  choices:
+  - A. Squaring must give a negative output
+  - B. A graph must pass through the origin
+  - C. Only straight lines are functions
+  - D. One must check for multiple outputs at a fixed x
+  answer: D
+  explanation: A vertical line fixes x. Horizontal crossings test whether two inputs share an output, which is allowed.
+- id: starter-05
+  difficulty: easy
+  starter: concept
+  concept: Range
+  question: A sensor reports y = 10 − x for inputs x in {1, 4, 9}. What is its range?
+  choices:
+  - A. {1, 4, 9}
+  - B. {1, 6, 9}
+  - C. Every real number from 1 to 9
+  - D. {11, 14, 19}
+  answer: B
+  explanation: The three outputs are 9, 6 and 1. Values between them need not be attainable.
+- id: starter-06
+  difficulty: easy
+  starter: application
+  concept: Intercept
+  question: In C(n) = 25 + 2n, a print shop charges a setup fee and a price per page. What does the vertical intercept
+    represent?
+  choices:
+  - A. The ₱25 setup fee
+  - B. The ₱2 price per page
+  - C. The maximum page count
+  - D. The page count for a ₱25 discount
+  answer: A
+  explanation: The constant 25 remains when the variable charge is zero. It is the fixed part of the model.
+- id: starter-07
+  difficulty: easy
+  starter: error
+  concept: Inverse operations
+  question: A cashier solves b = 4n + 12 by writing n = b/4 − 12. Which correction is valid?
+  choices:
+  - A. n = (b + 12)/4
+  - B. n = 4(b − 12)
+  - C. n = (b − 12)/4
+  - D. n = b − 12/4
+  answer: C
+  explanation: Undo the addition on the whole bill first. Dividing just b leaves the setup fee incorrectly scaled.
+- id: starter-08
+  difficulty: easy
+  starter: calculation
+  concept: Piecewise pricing
+  question: The first 10 pages cost ₱3 each and each extra page costs ₱2. How much do 14 pages cost?
+  choices:
+  - A. ₱28
+  - B. ₱42
+  - C. ₱32
+  - D. ₱38
+  answer: D
+  explanation: The two blocks cost 10 × 3 and 4 × 2 pesos. Only the last four pages receive the lower rate.
+- id: starter-09
+  difficulty: easy
+  starter: application
+  concept: Attainable outputs
+  question: A shop bills ₱10 plus ₱4 per whole copy. Which invoice is impossible under this rule?
+  choices:
+  - A. ₱14
+  - B. ₱18
+  - C. ₱24
+  - D. ₱30
+  answer: C
+  explanation: Subtracting the fixed fee from 24 leaves 14. That would require 3.5 copies. The other totals buy 1, 2
+    and 5 copies.
+- id: starter-10
+  difficulty: easy
+  starter: concept
+  concept: Inverse uniqueness
+  question: On all real inputs, which fact prevents f(x) = x² from having a single-valued inverse?
+  choices:
+  - A. Both −2 and 2 give 4
+  - B. Its graph passes through zero
+  - C. It has infinitely many inputs
+  - D. It has no negative outputs
+  answer: A
+  explanation: An inverse must recover exactly one input for each attainable output. The output 4 has two possible inputs.
 worked_problems:
 - id: w1
   problem: If f(x) = 2x + 1 and g(x) = x^2, find (f o g)(3) step by step.

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "revision": 1,
-  "lessonSha256": "b61db77e31282ff4a5a31003da9934bea880c9f4ca1e54d4b52531a5c059ed81",
+  "lessonSha256": "26ed3a6bc6db3e8301b56de7ea65f87e676fc18bb4c7e88a23ea0f6ee0f64c09",
   "id": "production-planning",
   "subject": "Industrial Engineering",
   "title": "Can the line meet demand?",

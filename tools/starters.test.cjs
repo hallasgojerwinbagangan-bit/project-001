@@ -1,0 +1,59 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const {readFileSync} = require('node:fs');
+const {resolve} = require('node:path');
+const yaml = require('../vendor/js-yaml-4.1.0.min.js');
+const {ContentAdapter, assessmentBank, levelPlan, measured} = require('../app.js');
+const catalog = require('../topics.json');
+
+// Review the decisions, distractors and key before adding a lesson here.
+const keys = new Map([
+  ['math-functions','BCADBACDCA'],
+  ['production-planning','CBDACBDACB'],
+  ['stats-descriptive','BDACBDACBA']
+]);
+const stem = q => q.toLowerCase().replace(/\d+(?:\.\d+)?/g,'#').replace(/\s+/g,' ').trim();
+const topics = catalog.map(entry=>{
+  const raw=readFileSync(resolve(__dirname,'..',entry.path),'utf8');
+  return {...ContentAdapter.parseTopicFile(raw,entry.path,entry,yaml),ready:true};
+});
+test('only reviewed lessons use the starter path and every eligible quiz has a full first round',()=>{
+  for(const t of topics) {
+    const bank=assessmentBank(t), id=t.meta.id;
+    if(!measured(t)){assert.deepEqual(bank,[],id);continue;}
+    assert.equal(t.meta.quiz.some(q=>q.starter),keys.has(id),id);
+    for(const difficulty of ['easy','medium','hard']){
+      const plan=levelPlan(t,'quiz',difficulty,1);
+      assert.equal(plan.items.length,plan.target,id);
+      assert.equal(new Set(plan.items.map(i=>i.id)).size,plan.target,id);
+    }
+  }
+});
+for(const [id,key] of keys) test(id+' starter blueprint, key and preserved practice',()=>{
+  const topic=topics.find(t=>t.meta.id===id);
+  const tagged=topic.meta.quiz.filter(q=>q.starter);
+  const {items}=levelPlan(topic,'quiz','easy',1);
+  assert.equal(items.length,10);
+  assert.deepEqual(items.map(q=>q.id),tagged.map(q=>q.id));
+  assert.equal(new Set(tagged.map(q=>q.concept)).size,10);
+  const skills=['concept','application','calculation','error'];
+  for(const skill of skills)assert.ok(tagged.filter(q=>q.starter===skill).length>=2,skill);
+  for(const q of tagged)assert.ok(skills.includes(q.starter) && q.concept.trim() && q.explanation.trim() && !q.variant);
+  for(const q of items){
+    assert.equal(q.source,'Starter');
+    assert.equal(q.difficulty,'easy');
+    assert.equal(q.choices.length,4);
+    assert.equal(new Set(q.choices).size,4);
+    assert.ok(items.filter(i=>stem(i.question)===stem(q.question)).length<=3,q.question);
+  }
+  assert.equal(items.map(q=>'ABCD'[q.choices.indexOf(q.answer)]).join(''),key);
+  const bank=assessmentBank(topic);
+  const variants=bank.filter(q=>q.mode==='quiz' && q.difficulty==='easy' && q.source==='Applied review');
+  assert.equal(variants.length,10);
+  for(const difficulty of ['easy','medium','hard']){
+    for(let level=difficulty==='easy'?2:1;level<=10;level++){
+      assert.ok(levelPlan(topic,'quiz',difficulty,level).items.every(q=>q.source!=='Starter'));
+    }
+  }
+});
