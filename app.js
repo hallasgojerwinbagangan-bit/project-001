@@ -102,6 +102,16 @@
         const clean={}; for(const [mode,counts] of Object.entries(rows)){if(!['quiz','practice','spot','flip','cram','playbook'].includes(mode)||!record(counts))continue;clean[mode]={};for(const c of CAUSES)if(cleanCount(counts[c]))clean[mode][c]=cleanCount(counts[c]);}
         if(Object.keys(clean).length)causes[tid]=clean;
       }
+      // Historical v3 checklists are portable data only. They never affect grades.
+      for (const [key,row] of Object.entries(record(v.playbooks) ? v.playbooks : {})) {
+        if (!/^(skills|business)-[0-4]$/.test(key) || !record(row)) continue;
+        playbooks[key] = {
+          done:[...new Set(list(row.done).filter(n=>Number.isInteger(n) && n>=0 && n<4))],
+          box:cleanCount(row.box,3), streak:cleanCount(row.streak),
+          last:cleanDate(row.last), due:cleanDate(row.due), weak:row.weak===true,
+          cause:CAUSES.includes(row.cause) ? row.cause : null
+        };
+      }
       const raw=record(v.activity)?v.activity:{};
       for(const k of ['flipReveals','flipChecks','cramSessions'])activity[k]=cleanCount(raw[k]);
       return {levels,rootCauses:causes,playbooks,activity};
@@ -216,7 +226,10 @@
       let raw;
       try { raw = new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(binary, c => c.charCodeAt(0))); }
       catch (_) { raw = binary; } // Compatibility with earlier btoa(JSON.stringify(...)) exports.
-      const value = JSON.parse(raw);
+      return validateProgress(JSON.parse(raw));
+    }
+
+    function validateProgress(value) {
       if(!record(value))throw Error('Invalid progress object');
       if(own(value,'schemaVersion') && value.schemaVersion===4 && (!own(value,'bestQuiz')||!own(value,'lastTopic')))throw Error('Incomplete snapshot');
       if(own(value,'schemaVersion')&&(!Number.isInteger(value.schemaVersion)||value.schemaVersion>4||value.schemaVersion<1))throw Error('Unsupported schema');
@@ -269,6 +282,9 @@
         return true;
       });
       mapping(value.activity,n=>Number.isSafeInteger(n)&&n>=0);
+      mapping(value.playbooks,(r,k)=>/^(skills|business)-[0-4]$/.test(k) && record(r) &&
+        Array.isArray(r.done) && r.done.every(n=>Number.isInteger(n) && n>=0 && n<4) &&
+        [r.box,r.streak,r.last,r.due].every(n=>n==null || Number.isSafeInteger(n) && n>=0));
       if(value.visited?.length>1000)throw Error('Too many visits');
       const normalized = normalizeProgress(value);
       if (own(normalized, 'bookmarks')) normalized.bookmarks = normalizeBookmarks(normalized.bookmarks);
@@ -276,17 +292,30 @@
     }
 
 
-    // Single-tab recovery. The progress record and legacy bookmark mirror must agree.
-    function storeImport(db,raw,next,previous,rollback){
-      const progressKey='p001_progress', markKey='p001_bookmarks';
-      if(new TextEncoder().encode(raw).length>3000000)throw Error('Oversize progress');
-      const prior=db.get(markKey);
-      if(!rollback&&!db.set('p001_preimport',previous))throw Error('Backup unavailable');
-      if(!db.set(markKey,JSON.stringify(next)))throw Error('Insufficient storage');
-      if(!db.set(progressKey,raw)){
-        if(prior===null)db.remove(markKey);
-        else db.set(markKey,prior);
-        throw Error('Insufficient storage');
+    // Capture every touched key, including an older undo snapshot. Reverse a
+    // failed write in reverse order, restoring both values and absent keys.
+    function storeImport(db,raw,next,previous,rollback) {
+      const changes = [
+        ...(!rollback ? [['p001_preimport',previous]] : []),
+        ['p001_bookmarks',JSON.stringify(next)],
+        ['p001_progress',raw]
+      ];
+      if (changes.some(([,value])=>new TextEncoder().encode(value).length>3000000))
+        throw Error('Oversize progress');
+      const undo = [];
+      try {
+        for (const [key,value] of changes) {
+          const prior = db.get(key);
+          if (prior === value) continue;
+          if (!db.set(key,value)) throw Error('Insufficient storage');
+          undo.push([key,prior]);
+        }
+      } catch (error) {
+        for (const [key,prior] of undo.reverse()) {
+          if (prior == null) db.remove(key);
+          else db.set(key,prior);
+        }
+        throw error;
       }
     }
     function shareMessage(topic,readerMode,link,packTitle){
@@ -294,7 +323,7 @@
 
       return topic?`HALLWENG — ${topic.meta.title} (${topic.meta.subject})\n${measured(topic)?'Study notes, worked solutions and practice.':'Reading notes and practical frameworks.'} Try ${modes[readerMode]||'Full Reader'}.\nFree · No login · No ads\n${link}`:`HALLWENG — ${packTitle||'Academics, Skills and Business'}\nFree learning and practical frameworks. No login · No ads\n${link}`;
     }
-    return Object.freeze({encodeProgress,decodeProgress,storeImport,shareMessage});
+    return Object.freeze({encodeProgress,decodeProgress,validateProgress,storeImport,shareMessage});
   })();
   const {encodeProgress,decodeProgress,storeImport,shareMessage} = Transfer;
 
@@ -498,13 +527,50 @@
     ]);
     function pdfUrl(topic,base){try{const root=new URL('./',base);const url=new URL(topic.pdf||`pdfs/${encodeURIComponent(topic.meta.id)}.pdf`,root);return url.origin===root.origin&&url.pathname.startsWith(root.pathname)&&/\.pdf$/i.test(url.pathname)&&!url.username&&!url.password?url.href:null;}catch(_){return null;}}
 
+    function resolveId(id,hasTopic) {
+      const alias = legacyTopics.get(id);
+      return alias && !hasTopic(id) && hasTopic(alias) ? alias : id;
+    }
+    function packIds(ids,hasTopic) {
+      if (!Array.isArray(ids) || !ids.length || ids.length>1000) throw Error('Invalid pack');
+      const resolved = ids.map(id=>resolveId(id,hasTopic));
+      if (!resolved.every(id=>safeId(id) && hasTopic(id))) throw Error('Unknown topic');
+      return [...new Set(resolved)];
+    }
+    function resolveProgress(progress,hasTopic) {
+      const resolve = id=>resolveId(id,hasTopic);
+      const migrate = table=>{
+        const next = {...table};
+        for (const old of legacyTopics.keys()) {
+          const current = resolve(old);
+          // Keep conflicting entries for export. The actual current ID wins in the UI.
+          if (own(next,old) && !own(next,current)) {
+            next[current] = next[old];
+            delete next[old];
+          }
+        }
+        return next;
+      };
+      const p = {...progress, lastTopic:resolve(progress.lastTopic),
+        visited:[...new Set(progress.visited.map(resolve))]};
+      for (const key of ['bestQuiz','missedByTopic','levels','rootCauses']) p[key]=migrate(progress[key]);
+      p.mastery = {items:migrate(progress.mastery.items),best:migrate(progress.mastery.best)};
+      if (progress.bookmarks) {
+        const marks = normalizeBookmarks(progress.bookmarks);
+        marks.topics = marks.topics.map(resolve);
+        for (const kind of ['questions','terms','formulas'])
+          for (const item of marks[kind]) item.topicId = resolve(item.topicId);
+        p.bookmarks = normalizeBookmarks(marks);
+      }
+      return p;
+    }
     function parseRoute(hash,hasTopic){
       const params=new URLSearchParams(hash.replace(/^#/,''));
-      const requested=params.get('topic'), alias=legacyTopics.get(requested);
-      if(alias&&!hasTopic(requested)&&hasTopic(alias))params.set('topic',alias);
-      return {params,id:params.get('topic'),canonicalized:requested!==params.get('topic')};
+      const requested=params.get('topic'), id=resolveId(requested,hasTopic);
+      if (id!==requested) params.set('topic',id);
+      return {params,id,canonicalized:requested!==id};
     }
-    return Object.freeze({pdfUrl,parseRoute});
+    return Object.freeze({pdfUrl,parseRoute,packIds,resolveProgress});
   })();
   const {pdfUrl,parseRoute} = Navigation;
 
@@ -1253,8 +1319,7 @@
     for(const table of [progress.bestQuiz,progress.missedByTopic,progress.levels,progress.rootCauses,progress.mastery.items,progress.mastery.best])
       for(const id of Object.keys(table||{}))if(blocked(id))delete table[id];
     progress.visited=list(progress.visited).filter(id=>!blocked(id));
-    // Earlier blueprint versions stored graded non-academic playbooks here.
-    progress.playbooks={};
+    // Checklist history is kept for round trips and never contributes to scores.
     return progress;
   }
   function saveProgress(now=false) {
@@ -1842,8 +1907,7 @@
       if(raw.length>200000)throw Error();
       const input=JSON.parse(raw);
       if(input.brand!=='HALLWENG'||input.version!==1||!Array.isArray(input.topics))throw Error();
-      const ids=[...new Set(input.topics.map(t=>t.id))];
-      if(!ids.length||ids.some(id=>!topicById(id)))throw Error();
+      const ids=Navigation.packIds(input.topics.map(t=>t.id),topicById);
       closeDialog($('pack-modal'));$('pack-code').value='';
       const code='group-'+ids.join('.');
       PACKS[code]={title:'Classroom review',ids};openPack(code);
@@ -2354,10 +2418,22 @@
     const {params,id,canonicalized}=parseRoute(location.hash,topicById);
     if(canonicalized)history.replaceState(history.state,'','#'+params.toString());
     if (id && openTopic(id, { updateHash: false, focus: false, force })) return;
-    const pack=params.get('pack');
-    if(pack?.startsWith('group-')&&pack.length<8000){
-      const ids=[...new Set(pack.slice(6).split('.'))];
-      if(ids.length&&ids.every(id=>topicById(id)))PACKS[pack]={title:'Classroom review',ids};
+    let pack=params.get('pack');
+    if (!id && pack?.startsWith('group-') && pack.length<8000) {
+      try {
+        const ids=Navigation.packIds(pack.slice(6).split('.'),topicById);
+        const canonical='group-'+ids.join('.');
+        if (canonical!==pack) {
+          params.set('pack',canonical);
+          history.replaceState(history.state,'','#'+params.toString());
+          pack=canonical;
+        }
+        PACKS[pack]={title:'Classroom review',ids};
+      } catch {
+        renderHome();
+        notify('This pack contains an unavailable lesson. Check the original code.');
+        return;
+      }
     }
     if(!id&&pack&&openPack(pack,{updateHash:false}))return;
     const view=params.get('view');if(!id&&['trust','portfolio'].includes(view)){openInfo(view,{updateHash:false});return;}
