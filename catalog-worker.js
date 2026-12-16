@@ -7,7 +7,10 @@ self.onmessage = async ({data:{key,url,sha,head=false}}) => {
     if(u.origin!==location.origin || !u.pathname.startsWith(new URL('./',location.href).pathname)) throw Error('Outside site');
     if(head){
       const headers=await fetch(u,{method:'HEAD',signal:controller.signal,redirect:'error'});
-      self.postMessage({key,body:headers.ok&&/application\/pdf/i.test(headers.headers.get('content-type')||'')});
+      // Complete the empty HEAD response before releasing it. No PDF bytes are requested.
+      await headers.arrayBuffer();
+      // Preserve the HTTP result so the reader can distinguish a missing file from a temporary outage.
+      self.postMessage({key,body:{status:headers.status,type:headers.headers.get('content-type')}});
       return;
     }
     const res=await fetch(u,{signal:controller.signal,redirect:'error',cache:'no-cache'});

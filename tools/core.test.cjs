@@ -61,3 +61,11 @@ test('cached search fields and queue with rejected work',async()=>{
   assert.equal(peak,2);
   assert.deepEqual(out.map(x=>x.value),[0,1,undefined,3,4]);
 });
+
+test('Book distinguishes a missing PDF from an inconclusive response',()=>{
+  const state=LessonLoader.bookletState;
+  for(const s of [404,410])assert.equal(state(s,'text/html'),'missing');
+  for(const s of [0,204,403,405,429,500,503])assert.equal(state(s,'application/pdf'),'unconfirmed');
+  for(const type of [null,'','text/html','application/pdfx','image/application/pdf'])assert.equal(state(200,type),'unconfirmed');
+  assert.equal(state(200,'Application/PDF; version=1.7'),'available');
+});

@@ -428,7 +428,7 @@
         if(!record(e)||!safeId(e.id)||!slug.test(e.id)||seen.has(e.id)||!validPillar(e.pillar)||
           !/^content\/[a-z0-9/-]+\.md$/.test(e.path)||(e.pdf!=null&&!/^pdfs\/[a-z0-9/-]+\.pdf$/.test(e.pdf))||
           ![e.title,e.subject,e.track,e.summary,e.keywords,e.last_verified,e.license].every(v=>typeof v==='string'&&v.trim())||
-          !Number.isInteger(e.order)||!Number.isInteger(e.minutes)||!['2026.12.16-r3','2026.12.16-r4'].includes(e.version)||e.minutes<=0||
+          !Number.isInteger(e.order)||!Number.isInteger(e.minutes)||!['2026.12.16-r3','2026.12.16-r4','2026.12.16-r4b'].includes(e.version)||e.minutes<=0||
           ![e.contexts,e.aliases,e.prerequisites,e.sources].every(a=>Array.isArray(a)&&a.every(x=>typeof x==='string'))||
           !/^[a-f0-9]{64}$/.test(e.sha256)||typeof e.capabilities?.assessments!=='boolean'||
           e.capabilities.assessments!==eligible(e)) throw Error('Invalid or duplicate catalog entry');
@@ -477,7 +477,13 @@
     }
       return job=>{tasks.push(job);drain();};
     }
-    return Object.freeze({digest,fetchChecked,createQueue});
+    function bookletState(status, type) {
+      if (status === 404 || status === 410) return 'missing';
+      if (status !== 200) return 'unconfirmed';
+      const mediaType = String(type || '').split(';',1)[0].trim().toLowerCase();
+      return mediaType === 'application/pdf' ? 'available' : 'unconfirmed';
+    }
+    return Object.freeze({digest,fetchChecked,createQueue,bookletState});
   })();
   const {digest,fetchChecked,createQueue} = LessonLoader;
 
@@ -512,7 +518,7 @@
     return;
   }
 
-  const RELEASE = 'hallweng-20261216-r4';
+  const RELEASE = 'hallweng-20261216-r4b';
   if (document.documentElement.dataset.p001AppRelease === RELEASE) return;
   document.documentElement.dataset.p001AppRelease = RELEASE;
 
@@ -1192,7 +1198,7 @@
     }
     return new Promise((resolve,reject)=>{
       const key=++serial;
-      const timer=setTimeout(()=>{transfers.delete(key);reject(Error('Worker timeout'));},pdf?6800:13000);
+      const timer=setTimeout(()=>{transfers.delete(key);reject(Error('Worker timeout'));},13000);
       transfers.set(key,{resolve:x=>{clearTimeout(timer);resolve(x);},reject:e=>{clearTimeout(timer);reject(e);}});
       if(pdf)worker.postMessage({key,url:entry.pdf,head:true});
       else worker.postMessage({key,url:new URL(entry.path+'?v='+entry.sha256.slice(0,12),document.baseURI).href,sha:entry.sha256});
@@ -1435,7 +1441,7 @@
     $('main-content').prepend(box);
     $('audit-run').onclick=async()=>{
       const run=$('audit-run'),result=$('audit-result');run.disabled=true;
-      const report={release:RELEASE,manifest:'verified',topics:catalog.size,missingPDF:[],failed:[],gaps:[],runtimeErrors:faults};
+      const report={release:RELEASE,manifest:'verified',topics:catalog.size,missingPDF:[],unconfirmedPDF:[],failed:[],gaps:[],runtimeErrors:faults};
       let n=0;
       async function check(){
         while(n<state.topics.length){
@@ -1446,8 +1452,11 @@
           }}catch{report.failed.push(t.meta.id);}
           const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),7000);
           try{const res=await fetch(pdfUrl(t,document.baseURI),{method:'HEAD',redirect:'error',signal:ctrl.signal});
-            if(!res.ok||!res.headers.get('content-type')?.includes('application/pdf'))report.missingPDF.push(t.meta.id);
-          }catch{report.missingPDF.push(t.meta.id);}finally{clearTimeout(timer);}
+            await res.arrayBuffer();
+            const outcome=LessonLoader.bookletState(res.status,res.headers.get('content-type'));
+            if(outcome==='missing')report.missingPDF.push(t.meta.id);
+            if(outcome==='unconfirmed')report.unconfirmedPDF.push(t.meta.id);
+          }catch{report.unconfirmedPDF.push(t.meta.id);}finally{clearTimeout(timer);}
         }
       }
       await Promise.all(Array.from({length:4},check));
@@ -2047,22 +2056,49 @@
     const topic=topicById(state.currentId),link=$('booklet-link'),status=$('book-status');if(!topic||!link||!status)return;
     const root=new URL('./',document.baseURI),url=explicit||pdfUrl(topic,document.baseURI);
     if(!url||!url.startsWith(root.href)||!/\.pdf$/i.test(new URL(url).pathname)){status.textContent='Booklet not uploaded yet';return;}
-    const controller=new AbortController();bookletAbort=controller;let exists=bookletCache.get(url);
-    if(exists===undefined){
-      try{
-        // The worker checks headers alone, so a missing booklet never becomes an embedded document.
-        exists=await sendJob({pdf:url},true);
+    const controller=new AbortController();
+    bookletAbort=controller;
+    const stale=()=>request!==bookletRequest || !link.isConnected || readerMode!=='book';
+    $('book-retry')?.remove();
+    let outcome=bookletCache.get(url);
+    if(!outcome){
+      status.textContent='Checking for the topic’s PDF…';
+      try {
+        const head=await sendJob({pdf:url},true);
+        outcome=LessonLoader.bookletState(head.status,head.type);
       }catch{
-        const timer=setTimeout(()=>controller.abort(),6000);
+        if(stale())return;
+        // The page can still check the file if Workers are unavailable.
+        const timer=setTimeout(()=>controller.abort(),8000);
         try{
           const response=await fetch(url,{method:'HEAD',signal:controller.signal,redirect:'error'});
-          exists=response.ok&&/application\/pdf/i.test(response.headers.get('content-type')||'');
-        }catch{exists=false;}finally{clearTimeout(timer);}
+          await response.arrayBuffer();
+          outcome=LessonLoader.bookletState(response.status,response.headers.get('content-type'));
+        }catch{
+          outcome='unconfirmed';
+        }finally{
+          clearTimeout(timer);
+        }
       }
-      if(exists)bookletCache.set(url,true);
+      if(outcome==='available')bookletCache.set(url,outcome);
     }
-    if(request!==bookletRequest||!link.isConnected||readerMode!=='book')return;
-    status.textContent=exists?'The companion book is available.':'Booklet not uploaded yet';if(exists){link.href=url;link.classList.remove('hidden');}
+    if(stale())return;
+    if(outcome==='available'){
+      status.textContent='The companion book is available.';
+      link.href=url;
+      link.classList.remove('hidden');
+      return;
+    }
+    status.textContent=outcome==='missing'
+      ? 'Booklet not uploaded yet'
+      : 'Could not confirm the booklet. Check your connection and try again.';
+    const retry=document.createElement('button');
+    retry.id='book-retry';
+    retry.type='button';
+    retry.className='primary-btn';
+    retry.textContent='Retry booklet';
+    retry.onclick=()=>refreshBooklet(url);
+    status.after(retry);
   }
 
   function jumpSection(id) {
