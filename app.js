@@ -581,7 +581,7 @@
     return;
   }
 
-  const RELEASE = 'hallweng-20261217-r4f';
+  const RELEASE = 'hallweng-20261217-r4g';
   const GUIDED_CASE_PILOT = false;
   const HOME_STARTER_ENABLED = false; // Independent opt-in, never enabled by a query parameter.
   if (document.documentElement.dataset.p001AppRelease === RELEASE) return;
@@ -1859,7 +1859,13 @@
     try{await hydrate(t);}
     catch(error){
       if(ticket===navigation){
-        showWarning('This lesson could not load. '+error.message);
+        const target=new URLSearchParams(location.hash.slice(1)).get('topic');
+        if (target===t.meta.id && state.currentId && state.currentId!==target) {
+          history.replaceState(history.state,'','#topic='+encodeURIComponent(state.currentId));
+        }
+        const previous=topicById(state.currentId);
+        const detail=previous && previous!==t ? ' Still showing '+previous.meta.title+'.' : '';
+        showWarning('Could not open '+t.meta.title+'.'+detail+' '+error.message);
         const b=document.createElement('button');b.type='button';b.textContent='Retry lesson';
         b.onclick=()=>requestLesson(t,action);$('load-warning').append(b);$('load-warning').dataset.lesson='true';
       }
@@ -2546,8 +2552,9 @@
     const topic = topicById(id);
     if (!topic) return false;
     if (!topic.ready) {
-      if(updateHash)setHash(id);
-      requestLesson(topic,()=>openTopic(id,{updateHash:false,focus,force}));
+      // Only commit a new route once the lesson can be displayed. A history
+      // traversal may have already changed the URL before this call.
+      requestLesson(topic,()=>openTopic(id,{updateHash:updateHash || location.hash!=='#topic='+id,focus,force}));
       return true;
     }
     cancelNavigation();
@@ -2805,7 +2812,7 @@
       ${!terms && !formulas ? '<p class="sheet-empty">No formulas or key terms are listed for this topic.</p>' : ''}
       <div class="body-content" data-full-only></div>
       ${section('Step-by-step worked problems', problems ? `<button type="button" id="expand-all-problems">Expand All Steps in All Problems</button>${problems}` : '', 'id="worked-section"')}
-      <div id="alternate-reader" class="hidden"></div><button type="button" class="report-topic" data-report-topic>Report an error / Suggest correction</button><p class="print-only print-canonical">HALLWENG · #topic=${esc(m.id)} · ${esc(m.license||'License not specified')}</p><section class="print-only" id="print-full-quiz">${printAuthoredQuiz(topic)}</section>`;
+      <div id="alternate-reader" class="hidden"></div><button type="button" class="report-topic" data-report-topic>Copy correction template</button><p class="print-only print-canonical">HALLWENG · #topic=${esc(m.id)} · ${esc(m.license||'License not specified')}</p><section class="print-only" id="print-full-quiz">${printAuthoredQuiz(topic)}</section>`;
     $('topic-network-slot').replaceWith($('connection-line'));
     updateNetwork();
     try { $('reader').querySelector('.body-content').append(renderMarkdown(topic.body)); }
@@ -3116,7 +3123,7 @@
       else if(e.target.closest('[data-impact-copy]'))copyText(JSON.stringify(impactData(),null,2),'Impact Ledger copied.');
       else if(e.target.closest('[data-impact-download]')){const u=URL.createObjectURL(new Blob([JSON.stringify(impactData(),null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='hallweng-impact.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
       else if(e.target.closest('[data-study-pack-copy]'))copyStudyPack();
-      else if(e.target.closest('[data-report-topic]')){const t=topicById(state.currentId);if(t)copyText(`HALLWENG correction report\nTopic: ${t.meta.id}\nSection: [specify]\nIssue: [describe]\nSuggested correction and evidence: [optional]\n${topicUrl(t.meta.id)}`,'Correction report template copied.');}
+      else if(e.target.closest('[data-report-topic]')){const t=topicById(state.currentId);if(t)copyText(`HALLWENG correction report\nTopic: ${t.meta.id}\nSection: [specify]\nIssue: [describe]\nSuggested correction and evidence: [optional]\n${topicUrl(t.meta.id)}`,'Template copied. Fill it in and share it separately. Nothing has been sent.');}
       else if(e.target.closest('[data-assessment]')) {const topic=topicById(state.currentId); if(topic)openAssessment(topic,e.target.closest('[data-assessment]').dataset.assessment);}
       else if (mode) setReaderMode(mode.dataset.mode);
       else if (practice) openPractice(practice.dataset.practice);
@@ -3367,11 +3374,6 @@
     bindEvents();
     window.addEventListener('error',event=>{if(event.error){faults++;$('loading-hw')?.classList.add('hidden');notify('A tool encountered an error. Return home or reload; saved data has not been cleared.');}});
     window.addEventListener('unhandledrejection',()=>{faults++;$('loading-hw')?.classList.add('hidden');notify('A request could not finish. Try again when connected.');});
-    const currentUrl = new URL(location.href);
-    if (currentUrl.searchParams.has('release-retry')) {
-      currentUrl.searchParams.delete('release-retry');
-      history.replaceState(history.state,'',currentUrl.href);
-    }
     baseView = 'landing';
     syncView();
     syncViewport();
@@ -3384,7 +3386,7 @@
     loadAllTopics();
   }
 
-  // The scripts are deferred, but this also works if app.js is loaded at the end of body.
+  // Only matching, integrity-checked assets can start a session or write saved work.
   function safeInit(){try{init();}catch(error){$('loading-hw')?.classList.add('hidden');$('reader')?.setAttribute('aria-busy','false');showWarning('The workspace could not initialize. Reload to retry; saved data has not been cleared.',[],false);console.warn('HALLWENG initialization failed',error);}}
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',safeInit,{once:true});else safeInit();
+  document.addEventListener('hallweng-ready',safeInit,{once:true});
 })();

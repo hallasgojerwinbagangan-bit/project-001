@@ -1,7 +1,7 @@
 """Guard against known publication and editorial regressions."""
 
-from base64 import b64encode
-from hashlib import sha256, sha384
+from seal_assets import sealed
+from hashlib import sha256
 import json
 import re
 
@@ -32,12 +32,10 @@ def check_assets(root, catalog):
     css = (root / "style.css").read_text()
     if re.search(r"https?://[^\s\"]+\.github\.io", html):
         raise ValueError("Keep the account-specific deployment address out of source metadata")
-    assets = re.findall(r'<script defer src="([^"]+)" integrity="sha384-([^"]+)"', html)
-    if {name for name, value in assets} != {"./vendor/js-yaml-4.1.0.min.js", "./vendor/marked-12.0.2.min.js"}:
-        raise ValueError("Use the two pinned local browser dependencies")
-    for name, value in assets:
-        if b64encode(sha384((root / name).read_bytes()).digest()).decode() != value:
-            raise ValueError(f"{name}: SRI digest mismatch")
+    if sealed(root, html) != html:
+        raise ValueError("Frontend integrity digest mismatch")
+    if html.count("<script defer src=") != 3 or html.count('<link rel="stylesheet"') != 1:
+        raise ValueError("Unexpected frontend assets")
     tokens = [re.search(pattern, source) for pattern, source in (
         (r"const RELEASE = '([^']+)'", app),
         (r"--p001-release:\s*([^;\s]+)", css),

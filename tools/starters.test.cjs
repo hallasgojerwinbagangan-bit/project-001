@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const {readFileSync} = require('node:fs');
 const {resolve} = require('node:path');
-const yaml = require('../vendor/js-yaml-4.1.0.min.js');
+const yaml = require('../vendor/js-yaml-4.3.3.min.js');
 const {ContentAdapter, assessmentBank, levelPlan, measured} = require('../app.js');
 const catalog = require('../topics.json');
 

@@ -225,6 +225,22 @@ class StudyHub(unittest.TestCase):
         p.wait_for_function("document.title.includes('Production Planning')")
         self.assertTrue(p.url.endswith('#topic=production-planning'))
 
+    def test_retry_library(self):
+        self.retry_case('vendor/js-yaml-4.3.3.min.js','corrupt')
+
+    def test_persistent_failure_no_loop(self):
+        p = self.p
+        p.route('**/app.js*',lambda route:route.abort())
+        p.goto(self.url+'#topic=math-functions')
+        p.wait_for_selector('#retry-release-assets')
+        with p.expect_navigation():
+            p.click('#retry-release-assets')
+        p.wait_for_selector('#retry-release-assets')
+        self.assertIn('app.js',p.inner_text('#release-warning'))
+        self.assertFalse(p.is_visible('#loading-hw'))
+        self.assertIsNone(p.evaluate("localStorage.getItem('p001_progress')"))
+        self.assertEqual(sum(urlsplit(r).path=='/project-001/' for r in self.server.requests),2)
+
     def test_retry_stale_css(self):
         self.retry_case('style.css','stale')
 
@@ -247,6 +263,9 @@ class StudyHub(unittest.TestCase):
         self.assertFalse(p.is_visible('#release-warning'))
         self.assertTrue(p.url.endswith('/#topic=math-functions'))
         self.assertGreaterEqual(sum(urlsplit(r).path==path for r in self.server.requests),2)
+        p.reload()
+        p.wait_for_selector('.topic-heading')
+        self.assertFalse(p.is_visible('#release-warning'))
 
 
 if __name__ == '__main__':
