@@ -20,7 +20,7 @@ Students see 49 topics in Senior High, 38 in College (Broad) and 16 in Review fo
 
 ## Depth by release
 
-The 15 original foundation lessons have extended applications. The three English lessons have longer editing and comprehension passages. The Socialism sequence and the opportunity cost reading use detailed worked scenarios. Across the other 56 ungraded guides and 66 Academic reviews, the five-layer long-form writing target remains open. Start with the lowest word counts in LESSON-AUDIT.csv. Verify the learning aim and the accuracy of each explanation with an appropriate subject specialist before classroom adoption.
+The 15 original foundation lessons have extended applications. The three English lessons have longer editing and comprehension passages. The Socialism and Intro to Economics series use detailed worked scenarios. Across the other 54 ungraded guides and 66 Academic reviews, the five-layer long-form writing target remains open. Start with the lowest word counts in LESSON-AUDIT.csv. Verify the learning aim and the accuracy of each explanation with an appropriate subject specialist before classroom adoption.
 
 ## Evidence and interpretation
 

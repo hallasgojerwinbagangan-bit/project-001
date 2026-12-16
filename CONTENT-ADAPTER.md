@@ -1,4 +1,4 @@
-# Content contract · r4
+# Content contract · r4b
 
 ## Editing a lesson
 
@@ -31,7 +31,7 @@ Review timing follows the local clock. A wrong response resets the box. Correct 
 
 ## Editorial controls
 
-The r4 catalog records each revision in the lesson and manifest together. The loader can also read the previous revision during a staged update. Keep the current asset version synchronized in HTML, CSS and JavaScript. Use new cache tokens at the next release. A same-name PDF must be regenerated if a printed explanation changes.
+The r4b catalog records each revision in the lesson and manifest together. The loader can also read the previous revision during a staged update. Keep the current asset version synchronized in HTML, CSS and JavaScript. Use new cache tokens at the next release. A same-name PDF must be regenerated if a printed explanation changes.
 
 The release audit counts words in summaries, objectives, glossary terms and definitions, formulas, worked problems, and the Markdown narrative including headings. The quiz bank, governance fields, URLs, recall definitions and item IDs do not count. Multi-part numeric tokens and hyphenated expressions are counted once. Every row names its reading type. Word counts are an editorial signal, never a claim of instructional quality. Aim for 1,500 or more words, including substantive reasoning and independent applications. Never add duplicated prose to reach that threshold.
 

@@ -1178,7 +1178,7 @@
     }
   }
 
-  const manifestHash='1c52a6b81f8094204972a786aa55a97f238c433ba18ff29b4be153c57c7f28e2';
+  const manifestHash='2d9996022c3ce5099e6f259e2150947dfad2db9f95310031dcc3af11ecb6fb0f';
   const catalog=new Map(), transfers=new Map();
   let worker, serial=0, navigation=0, faults=0;
   function sendJob(entry,pdf=false) {

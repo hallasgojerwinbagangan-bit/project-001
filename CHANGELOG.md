@@ -1,4 +1,10 @@
-# Changes in 2026.12.16-r4
+# Changes in 2026.12.16-r4b
+
+- Book now separates a temporary error from a missing PDF. Headers finish before the worker reports the result. Retry booklet checks again on demand. Pilot QA lists unconfirmed files separately.
+- Expanded the final two Intro to Economics readings. The campus lunch case covers shifts, elasticity, contribution and demand measurement. The printing case covers entry, supplier choice, usable output and purchasing power. Both remain ungraded.
+- Updated both booklets, release hashes, test notes and word counts.
+
+## Changes in 2026.12.16-r4
 
 - Preserved the original URLs, subject context memberships, stored progress keys and all authored quiz and worked-problem arrays.
 - Reworked the original 15 core lessons and English series. Wrote three extended readings on socialism, a business reading on opportunity cost and new case material across the other subjects. Replaced the generic objectives in 63 Skills and Business readings.

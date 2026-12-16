@@ -1,10 +1,10 @@
-# HALLWENG · 2026.12.16-r4
+# HALLWENG · 2026.12.16-r4b
 
 A free, static study site for phones and desktop browsers. Start with a subject or use the search box to find a concept, a study group or an action. No account, server application, installation or payment is required.
 
 ## Reading depth and limits
 
-All 144 published IDs have companion PDFs, at least six key terms and revised teaching material. The four longer ungraded readings cover socialist traditions, historical institutions, evaluating economic claims and opportunity cost. The original 15 core lessons and the three English readings also exceed 1,500 instructional words. Other lessons are shorter. This is an interim curriculum release. It does not meet the full length target across the library.
+All 144 published IDs have companion PDFs, at least six key terms and revised teaching material. The six longer ungraded readings cover the complete three-part sequences in Socialism and Intro to Economics. The original 15 core lessons and the three English readings also exceed 1,500 instructional words. Other lessons are shorter. This is an interim curriculum release. It does not meet the full length target across the library.
 
 See [the per-lesson audit](LESSON-AUDIT.csv), [test notes](VERIFICATION.md) and [the curriculum map](CURRICULUM.md). No assessment completion constitutes a credential or an official exam prediction.
 
@@ -21,7 +21,7 @@ Local preview from this directory uses `python -m http.server 8000 --bind 127.0.
 ## Student guide
 
 - On a phone, open the menu to browse the shelf. On a larger display, the sidebar opens by default. The study-level filter applies to the academic shelf. Search and review work across levels.
-- Choose Full Reader, Quick Review, Flip Cards, Cram Mode or Book. Book offers a printable companion after a header check. A PDF can also be opened directly from the pdfs folder without running the site.
+- Choose Full Reader, Quick Review, Flip Cards, Cram Mode or Book. Book offers a printable companion after a header check. If a server fails to respond, use Retry booklet. A PDF can also be opened directly from the pdfs folder without running the site.
 - Use the top search box, Ctrl/Cmd+K or slash. Try “takt”, “ppc”, “exam”, “English practice group”, “review plan”, “impact” or “restore”. Commands that require an open topic appear inside the reader.
 - Review Plan uses item history to recommend what to study. A mixed timed drill has six questions and no score penalty. Complete any pending diagnosis before leaving a batch if you want the level to unlock.
 - In the menu, export progress before leaving a shared device. An import replaces local progress after saving one previous snapshot. Restore is available in the same menu. The Trust Charter offers a confirmed local data reset.
