@@ -1,3 +1,11 @@
+# Changes in 2026.12.17-r4g
+
+- Coordinate study saves across tabs and preview replacement imports. Preserve undo data on a failed write and carry older checklists and topic IDs through transfers.
+- Check startup assets before enabling the app. Keep explicit retry effective on a second reload. Retain the previous lesson and address if navigation fails.
+- Describe the correction button as a copy action. Build the print-only quiz when printing, index search terms on demand and avoid building the closed phone menu.
+- Retire the pinned js-yaml 4.1.0 bundle in favor of the compatible 4.3.3 security update. Keep its MIT notice and local Marked dependency.
+- Add browser tests and a manually dispatched Pages workflow. Production artifacts omit developer tools, Git metadata and automation files. Keep old lesson URLs, the seven uncataloged files, all PDFs and all assessment rules.
+
 # Changes in 2026.12.16-r4b
 
 - Book now separates a temporary error from a missing PDF. Headers finish before the worker reports the result. Retry booklet checks again on demand. Pilot QA lists unconfirmed files separately.

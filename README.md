@@ -1,4 +1,4 @@
-# HALLWENG · 2026.12.17-r4f
+# HALLWENG · 2026.12.17-r4g
 
 A free, static study site for phones and desktop browsers. Start with a subject or use the search box to find a concept, a study group or an action. No account, server application, installation or payment is required.
 
@@ -8,11 +8,11 @@ All 144 published IDs have companion PDFs, at least six key terms and revised te
 
 See [the per-lesson audit](LESSON-AUDIT.csv), [test notes](VERIFICATION.md) and [the curriculum map](CURRICULUM.md). No assessment completion constitutes a credential or an official exam prediction.
 
-## Publish the site
+## Test and release
 
-1. Keep a release branch and export local study progress before switching versions. The pre-r4 branch is `backup/pre-astra-deep-rewrite`.
-2. Publish the repository root from the selected GitHub Pages branch. Include the hidden .nojekyll and .gitattributes files. Avoid adding a second HALLWENG subdirectory.
-3. Publish the release together. The manifest and lesson files are checked against SHA-256 hashes. A partial upload can block a lesson or the catalog.
+1. Use a feature branch. See [verification and rollback](VERIFICATION.md) for the exact commands, known limitations and publishing checklist.
+2. The Study Hub workflow tests pushes to main and fix branches and pull requests to main. Use GitHub Actions as the Pages source before merging. Direct branch publishing can bypass the verification job.
+3. Only the owner can request a deployment of an independently reviewed main revision. Publication requires a separate approval. The workflow verifies the exact revision and assembles a static artifact. Keep the complete release together.
 4. Visit the HTTPS address. Test the three pillars, then open #topic=production-planning in a fresh tab. Reload and confirm that Production Planning stays open. Test #topic=skills-english-grammar-for-clear-meaning for the exception to ungraded Skills.
 5. Add ?qa=1 to the site URL, expand Pilot QA and choose Check library. This optional diagnostic downloads all lesson text and checks companion headers. Run it on Wi-Fi. Export its report before clearing the tab.
 
@@ -24,7 +24,7 @@ Local preview from this directory uses `python -m http.server 8000 --bind 127.0.
 - Choose Full Reader, Quick Review, Flip Cards, Cram Mode or Book. On a phone, use the Reader mode selector and More tools. Reloading a lesson keeps its link open. Book offers a printable companion after a header check. If a server fails to respond, use Retry booklet. A PDF can also be opened directly from the pdfs folder without running the site.
 - Search lists matching lessons first, followed by workspaces and commands with separate counts. Use the top search box, Ctrl/Cmd+K or slash. Try “takt”, “ppc”, “exam”, “English practice group”, “review plan”, “impact” or “restore”. Commands that require an open topic appear inside the reader.
 - Review Plan separates missed quiz questions from other attempts pending mastery. Due today includes overdue items and can overlap either count. The home page opens your next due item on this device. A mixed timed drill has six questions and no score penalty. Complete any pending diagnosis before leaving a batch if you want the level to unlock.
-- Open Progress tools in the menu to export progress before leaving a shared device. An import replaces local progress after saving one previous snapshot. Restore is available in the same menu. The Trust Charter offers a confirmed local data reset.
+- Open Progress tools in the menu to export progress before leaving a shared device. Review the import summary before confirming replacement. Restore in the same menu swaps back to the previous snapshot. If a second tab has unsaved changes, copy its separate session code before choosing which version to use. The Trust Charter offers a confirmed local data reset.
 - A study pack is a selection of topics. Create a code in the Impact Ledger and open it through the menu. Score sharing is optional. A pack does not import scores. Use Share to pass a public link through the device share sheet or copy it into Messenger, Viber or Discord.
 - Quiz settings opens the difficulty and level controls on phones. Try again practices an error without changing the first result, promotion or schedule.
 
@@ -35,6 +35,12 @@ The release contains 81 Academic topics, 30 Skills lessons and 33 Business lesso
 See the [starter quiz quality standard](ASSESSMENT-QUALITY.md) for the three Easy Level 1 pilots and how to check future lessons.
 
 Consult CURRICULUM.md for scope, VERIFICATION.md for tested behavior, COVERAGE.csv for counts, CONTENT-ADAPTER.md for editing and ARCHITECTURE.md for design decisions and risks. Review LICENSING.md before redistributing the material.
+
+## Loading and recovery
+
+If a file fails validation, reconnect and use Reload website files. Keep browser data intact. If the warning persists, save the file name and the page address for the maintainer. The correction button copies a template for you to fill in and send separately. It never transmits a report.
+
+Keep an export somewhere private. A downloaded recovery file can contain raw records that need repair before importing. A browser reset, storage eviction or a lost phone can remove local work. The site has no remote recovery service. Study packs select lessons. They cannot transfer a grade to another browser.
 
 ## Deployment address and privacy
 

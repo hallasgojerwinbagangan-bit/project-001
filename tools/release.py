@@ -42,6 +42,10 @@ def check(online, destination):
         ASSESSMENT-QUALITY.md VERIFICATION.md ARCHITECTURE.md CHANGELOG.md CONTENT-ADAPTER.md
         hallweng.manifest.schema.json hallweng_taxonomy.json vendor/js-yaml-LICENSE.txt
         vendor/marked-LICENSE.md content/apple-touch-icon.png""".split())
+    # Preserve historical direct file URLs even outside the active catalog.
+    names.update({"content/text.txt", "pdfs/test.txt"})
+    names.update(f"content/skills/math/{n}.md" for n in (
+        "01-functions", "02-quadratics", "03-systems-linear", "04-trigonometry", "05-limits-derivatives"))
     names.update(t[k] for t in topics for k in ("path", "pdf"))
     names.update(p.relative_to(ROOT).as_posix() for p in (ROOT / "guided-cases").glob("*.json"))
     for pkg, (version, digest) in PINS.items():
