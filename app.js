@@ -808,7 +808,31 @@
   }
   function openInfo(view,{updateHash=true}={}){
     cancelNavigation();if(!['trust','portfolio'].includes(view))return;restoreConnectionLine();if(mobile.matches)closeDrawer(false);baseView=view;panelView='menu';openBook=null;bookFilter='';if(updateHash){const u=new URL(location.href);u.hash=`view=${view}`;history.pushState(null,'',u);}if(view==='trust')renderTrust();else renderPortfolio();renderSidebar();renderResume();resetScroll();$('reader').focus({preventScroll:true});}
-  function clearLocal(){if(!window.confirm('Clear HALLWENG progress, bookmarks, study levels and preferences on this browser? This cannot be undone. Export first if you want a backup.'))return;clearTimeout(pendingWrite);pendingWrite=0;for(const k of [backupKey,'p001_progress','p001_bookmarks','p001_theme','p001_student_context','p001_active_pillar','p001_visited','p001_low_data'])try{localStorage.removeItem(k);}catch(_){}state.progress=normalizeProgress({});bookmarks=normalizeBookmarks({});context=CONTEXTS[1];activePillar='academics';lowData=false;document.documentElement.dataset.lowData='false';$('student-context').value=context;setTheme('white',false);goHome();notify('Local HALLWENG data cleared.');}
+  async function clearLocal() {
+    if (!confirm('Clear progress, bookmarks, separate sessions and preferences in this browser? This cannot be undone. Export first to keep a copy.')) return;
+    try {
+      await exclusive(()=>{
+        if (pendingWrite || dirty || !samePair(storedPair(),baseline)) throw Error('Changed');
+        for (const key of [...recoveries(),backupKey,PROGRESS_KEY,BOOKMARK_KEY,'p001_theme',
+          'p001_student_context','p001_active_pillar','p001_visited','p001_low_data']) {
+          if (!storage.remove(key)) throw Error('Unavailable');
+        }
+        blocked='';
+        adopt(normalizeProgress({}),storedPair());
+      });
+      showSaveWarning();
+      context=CONTEXTS[1];
+      activePillar='academics';
+      lowData=false;
+      document.documentElement.dataset.lowData='false';
+      $('student-context').value=context;
+      setTheme('white',false);
+      goHome();
+      notify('Local HALLWENG data cleared.');
+    } catch {
+      notify('Could not reset safely. Check other tabs and storage access.');
+    }
+  }
   function copyStudyPack(){const ids=[...$('reader').querySelectorAll('[data-pack-topic]:checked')].map(x=>x.dataset.packTopic).filter(id=>topicById(id));if(!ids.length){notify('Select at least one topic.');return;}const include=$('pack-progress')?.checked;const p={version:1,brand:'HALLWENG',site:canonicalUrl(),topics:ids.map(id=>({id,url:topicUrl(id)})),bookmarks:{topics:bookmarks.topics.filter(id=>ids.includes(id)),formulas:bookmarks.formulas.filter(x=>ids.includes(x.topicId)&&list(topicById(x.topicId)?.meta.formulas).some(f=>text(f.name)===x.name&&text(f.expr)===x.expr)).map(x=>({topicId:x.topicId,name:x.name})),terms:bookmarks.terms.filter(x=>ids.includes(x.topicId)&&list(topicById(x.topicId)?.meta.key_terms).some(k=>text(k.term)===x.term)),questions:bookmarks.questions.filter(x=>ids.includes(x.topicId)&&assessmentBank(topicById(x.topicId)).some(q=>q.id===x.questionId)).map(x=>({topicId:x.topicId,questionId:x.questionId}))},...(include?{bestQuiz:Object.fromEntries(ids.filter(id=>measured(topicById(id))&&own(state.progress.bestQuiz,id)).map(id=>[id,state.progress.bestQuiz[id]]))}:{})};copyText(JSON.stringify(p),'Study Pack Code copied.');}
 
   // Assessment adapter: no network, no generated numerical answer keys. IDs are
@@ -1186,23 +1210,41 @@
     batch.forEach((item,index)=>$('assessment-items').append(buildCard(item,session.offset+index)));
   }
 
-  function readProgress() {
-    try { const raw=storage.get('p001_progress')||'{}';return normalizeProgress(raw.length<=3000000?JSON.parse(raw):null); }
-    catch (_) { return normalizeProgress(null); }
+  const PROGRESS_KEY='p001_progress', BOOKMARK_KEY='p001_bookmarks', backupKey='p001_preimport';
+  const recoveryPrefix='p001_recovery_';
+  const recoveryKey=recoveryPrefix+Date.now()+'_'+Math.random().toString(36).slice(2);
+  const state = { topics: [], currentId: null, progress: normalizeProgress({}) };
+  let bookmarks=normalizeBookmarks(null);
+  let baseline, pendingWrite=null, dirty=false, blocked='', revision=0;
+
+  // A denied read must never look like a new profile during a write.
+  const records={...storage, get:key=>localStorage.getItem(key)};
+  const storedPair=()=>[records.get(PROGRESS_KEY),records.get(BOOKMARK_KEY)];
+  const samePair=(a,b)=>a && b && a[0]===b[0] && a[1]===b[1];
+  const snapshot=()=>JSON.stringify({...state.progress,bookmarks});
+  function readSnapshot(raw,mirror=null) {
+    if (raw?.length>3000000 || mirror?.length>3000000) throw Error('Large record');
+    const value=raw===null ? {lastTopic:null,bestQuiz:{}} : JSON.parse(raw);
+    if (!record(value)) throw Error('Unreadable progress');
+    if (mirror!==null) value.bookmarks=JSON.parse(mirror);
+    const checked=Transfer.validateProgress(value);
+    return Navigation.resolveProgress(checked,topicById);
   }
-
-  const state = { topics: [], currentId: null, progress: readProgress() };
-
-  // Bookmarks are independent of progress imports and quiz scores.
-  const BOOKMARK_KEY = 'p001_bookmarks';
+  function adopt(progress,pair) {
+    state.progress=progress;
+    bookmarks=normalizeBookmarks(progress.bookmarks);
+    baseline=pair;
+    revision++;
+  }
+  function readStored() {
+    try {
+      const pair=storedPair();
+      if (!samePair(baseline,pair)) adopt(readSnapshot(...pair),pair);
+    } catch {
+      blocked='This browser’s saved data could not be read safely. It has been left untouched. Download a recovery copy before making any changes.';
+    }
+  }
   const bookmarkIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg>';
-  function readBookmarks() {
-    try { const saved = storage.get(BOOKMARK_KEY); return normalizeBookmarks(saved === null ? state.progress.bookmarks : JSON.parse(saved)); }
-    catch (_) { return normalizeBookmarks(null); }
-  }
-  let bookmarks = readBookmarks();
-  if (own(state.progress, 'bookmarks')) state.progress.bookmarks = normalizeBookmarks(state.progress.bookmarks);
-  if (storage.get(BOOKMARK_KEY) === null && record(state.progress.bookmarks)) storage.set(BOOKMARK_KEY, JSON.stringify(bookmarks));
   const bookmarkCount = () => BOOKMARK_TYPES.reduce((sum, kind) => sum + bookmarks[kind].length, 0);
   const bookmarkIndex = (kind, item) => bookmarks[kind].findIndex(saved => bookmarkIdentity(kind, saved) === bookmarkIdentity(kind, item));
   const bookmarkLabel = kind => ({ topics: 'topic', formulas: 'formula', terms: 'key term', questions: 'question' })[kind];
@@ -1242,15 +1284,14 @@
     if (index >= 0) bookmarks[kind].splice(index, 1);
     else if (!removeOnly) bookmarks[kind].push(item);
     else return;
-    const saved = storage.set(BOOKMARK_KEY, JSON.stringify(bookmarks));
-    if (own(state.progress, 'bookmarks')) saveProgress();
+    const saved = saveProgress();
     syncBookmarkButtons();
     if (panelView === 'bookmarks') {
       const scroll = $('sidebar').scrollTop;
       renderSidebar(); $('sidebar').scrollTop = scroll;
       if (removeOnly) ($('topic-nav').querySelector('[data-bookmark-remove]') || $('back-menu'))?.focus({preventScroll:true});
     }
-    notify(saved ? (index >= 0 ? 'Bookmark removed.' : 'Bookmark saved on this browser.') : 'Bookmark changed for this session only. Local storage is unavailable.');
+    saved.then(ok=>notify(ok ? (index >= 0 ? 'Bookmark removed.' : 'Bookmark saved on this browser.') : 'Bookmark changed in this tab only. See the save warning.'));
   }
 
   function renderBookmarks(nav) {
@@ -1264,7 +1305,7 @@
       const topic = topicById(topicId);
       const title = topic?.meta.title || topicId;
       const detail = kind === 'formulas' ? `<strong>${esc(item.name)}</strong><code>${esc(item.expr)}</code>` : kind === 'terms' ? `<strong>${esc(item.term)}</strong>` : kind === 'questions' ? `<p>${esc(item.question || 'Saved question')}</p>` : '';
-      const action = kind === 'topics' ? 'Open' : kind === 'questions' ? 'Go to quiz' : 'Open topic';
+      const action = kind === 'topics' ? 'Open' : kind === 'questions' && measured(topic) ? 'Go to quiz' : 'Open topic';
       return `<article class="bookmark-row"><h4>${esc(title)}</h4><small>${esc(topic?.meta.subject || 'Topic currently unavailable')}${topic && !topicRelevant(topic) ? ' · Outside study level' : ''}</small>${detail}<div class="bookmark-row-actions"><button type="button" data-bookmark-open="${kind}:${index}" ${topic ? '' : 'disabled'}>${action}</button><button type="button" data-bookmark-remove="${kind}:${index}" aria-label="Remove ${esc(bookmarkLabel(kind))} bookmark from ${esc(title)}">Remove</button></div></article>`;
     };
     nav.innerHTML = `<button type="button" id="back-menu" class="back-shelf">← Back to Menu</button><p class="menu-intro">Saved on this browser. Bookmarks stay available across study levels.</p>${bookmarkCount() ? groups.map(([title,kinds]) => `<section class="bookmark-section"><h3>${title}</h3>${kinds.map(kind => bookmarks[kind].map((item,i) => row(kind,item,i)).join('')).join('') || '<p class="when">Nothing saved in this section yet.</p>'}</section>`).join('') : `<div class="bookmark-empty">${bookmarkIcon}<p>No bookmarks yet — tap the bookmark icon on any topic, formula, or quiz question to save it here for quick review.</p><button type="button" id="bookmark-library">Browse Library</button></div>`}`;
@@ -1279,7 +1320,8 @@
     const id = kind === 'topics' ? item : item.topicId;
     const topic = topicById(id);
     if(topic&&!topic.ready)return requestLesson(topic,()=>bookmarkAction(value,remove));
-    if (!topic || (kind==='questions'&&!measured(topic)) || !openTopic(id)) return;
+    if (!topic || !openTopic(id)) return;
+    if (kind==='questions' && !measured(topic)) return;
     if (kind === 'topics') { resetScroll(); return; }
     if(kind==='questions'){const q=assessmentBank(topic).find(q=>q.id===item.questionId); if(q){openAssessment(topic,q.mode,[q]);}else notify('This saved question is no longer available.');return;}
     if(!['full','quick'].includes(readerMode))setReaderMode('full');
@@ -1308,33 +1350,137 @@
     toastTimer = setTimeout(() => box.classList.add('hidden'), 4000);
   }
 
-  // Remove legacy assessment records for reading-only pillars. Unknown academic
-  // IDs survive a partial/offline load; known non-academic IDs never score.
-  function isReadingOnlyId(id){
-    const t=topicById(id);
-    return t?!measured(t):/^(skills|business)(?:-|$)/i.test(id)&&!id.startsWith('skills-english-');
+  // A clean tab follows the other writer. Never silently rebase an active
+  // quiz or an unsaved change onto an import or restore from elsewhere.
+  function followOtherTab() {
+    if (dirty || blocked || !loaded || assessmentSession || $('cram-modal').open || $('exam-modal').open) return;
+    const before=revision;
+    readStored();
+    if (revision!==before) refreshProgress();
+    if (blocked) showSaveWarning();
   }
-  function cleanAssessmentState(progress) {
-    const blocked=isReadingOnlyId;
-    for(const table of [progress.bestQuiz,progress.missedByTopic,progress.levels,progress.rootCauses,progress.mastery.items,progress.mastery.best])
-      for(const id of Object.keys(table||{}))if(blocked(id))delete table[id];
-    progress.visited=list(progress.visited).filter(id=>!blocked(id));
-    // Checklist history is kept for round trips and never contributes to scores.
-    return progress;
+  function refreshProgress() {
+    syncBookmarkButtons();
+    renderSidebar();
+    renderResume();
+    renderHomeActions();
+    if (baseView==='portfolio') renderPortfolio();
   }
-  function saveProgress(now=false) {
-    clearTimeout(pendingWrite);pendingWrite=0;
-    if(!now){pendingWrite=setTimeout(()=>{pendingWrite=0;saveProgress(true);},150);return true;}
-    cleanAssessmentState(state.progress);
-    const questionCount=bookmarks.questions.length;
-    bookmarks.questions=bookmarks.questions.filter(item=>!isReadingOnlyId(item.topicId));
-    if(questionCount!==bookmarks.questions.length)storage.set(BOOKMARK_KEY,JSON.stringify(bookmarks));
-    state.progress.bookmarks = normalizeBookmarks(bookmarks);
-    const raw = JSON.stringify(state.progress);
-    // Keep the previous readable snapshot if this one exceeds the import budget.
-    const saved = new TextEncoder().encode(raw).length <= 3000000 && storage.set('p001_progress', raw);
-    if (!saved) notify('Progress is available for this session only. Export a copy before leaving.');
-    return saved;
+  function recoveries() {
+    try {return Object.keys(localStorage).filter(k=>/^p001_recovery_[0-9]+_[a-z0-9]+$/.test(k));}
+    catch {return [];}
+  }
+  function saveSeparateCopy() {
+    if (!dirty) return;
+    try {storage.set(recoveryKey,snapshot());} catch {}
+  }
+  function downloadCopy(data,name) {
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}));
+    link.download=name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+  }
+  function showSaveWarning() {
+    const box=$('save-warning'), copies=recoveries();
+    box.replaceChildren();
+    box.classList.toggle('hidden',!blocked && !copies.length);
+    if (!blocked && !copies.length) return;
+    const text=document.createElement('p');
+    text.textContent=blocked || 'A separate study session is available. Copy its progress code before choosing which session to keep.';
+    box.append(text);
+    const button=(label,action)=>{
+      const b=document.createElement('button');
+      b.type='button'; b.textContent=label; b.onclick=action; box.append(b);
+    };
+    if (blocked) {
+      button('Export this tab',exportProgress);
+      button('Download stored data',()=>{
+        try {
+          const [progress,marks]=storedPair();
+          downloadCopy(JSON.stringify({progress,bookmarks:marks,previous:records.get(backupKey)}),'hallweng-recovery.json');
+        } catch {notify('This browser is blocking access to stored data.');}
+      });
+    }
+    for (const key of copies) {
+      const date=new Date(Number(key.split('_')[2])).toLocaleString();
+      const raw=storage.get(key);
+      button('Copy session from '+date,()=>{
+        try {
+          const p=readSnapshot(raw);
+          copyText(encodeProgress(p,p.bookmarks),'Recovery code copied. Keep it private.');
+        } catch {downloadCopy(raw,'hallweng-session.txt');}
+      });
+      if (key!==recoveryKey) button('Remove copy from '+date,()=>{
+        if (!confirm('Remove only this separate session? Keep an export first.')) return;
+        if (storage.get(key)===raw) storage.remove(key);
+        showSaveWarning();
+      });
+    }
+  }
+  function pauseSaving(reason) {
+    blocked=reason;
+    saveSeparateCopy();
+    showSaveWarning();
+    return false;
+  }
+  const conflict='Progress changed in another tab. This tab has paused saving. Export this tab before reloading to see the other changes.';
+  const unavailable='Unable to save changes to this browser. Export this tab before leaving.';
+  // The lock only surrounds synchronous read/compare/write operations. There
+  // is no user prompt or network work inside it.
+  function exclusive(action) {
+    if (navigator.locks?.request) return navigator.locks.request('hallweng-progress',action);
+    // Older browsers serialize via an overlapping read/write transaction.
+    // No progress data is stored in this lock database.
+    return new Promise((resolve,reject)=>{
+      const request=indexedDB.open('hallweng-write-lock',1);
+      request.onupgradeneeded=()=>request.result.createObjectStore('lock');
+      request.onerror=()=>reject(Error('Storage lock unavailable'));
+      request.onblocked=()=>{
+        request.onsuccess=()=>request.result.close();
+        reject(Error('Storage lock busy'));
+      };
+      request.onsuccess=()=>{
+        const db=request.result;
+        const tx=db.transaction('lock','readwrite');
+        db.close();
+        tx.onabort=()=>reject(Error('Storage lock interrupted'));
+        tx.objectStore('lock').get(0).onsuccess=()=>{
+          try {resolve(action());} catch (err) {reject(err);}
+        };
+      };
+    });
+  }
+  function saveProgress() {
+    dirty=true;
+    if (pendingWrite) return pendingWrite;
+    if (blocked) {
+      if (baseline) return Promise.resolve(pauseSaving(blocked));
+      // Unreadable data must stay byte-for-byte intact. Keep new work available separately.
+      showSaveWarning();
+      return Promise.resolve(false);
+    }
+    pendingWrite=exclusive(()=>{
+      if (!samePair(storedPair(),baseline)) return pauseSaving(conflict);
+      const raw=snapshot();
+      storeImport(records,raw,bookmarks,null,true);
+      baseline=[raw,JSON.stringify(bookmarks)];
+      dirty=false;
+      revision++;
+      storage.remove(recoveryKey);
+      return true;
+    }).catch(()=>pauseSaving(unavailable)).finally(()=>{pendingWrite=null;});
+    return pendingWrite;
+  }
+  function exportProgress() {
+    if (mobile.matches) closeDrawer(false);
+    const code=encodeProgress(state.progress,bookmarks);
+    if (code.length>4000000) {
+      downloadCopy(snapshot(),'hallweng-large-session.json');
+      notify('This session exceeds the code limit. Keep the downloaded file for recovery.');
+      return;
+    }
+    copyText(code,'Progress code copied.');
   }
 
   function showWarning(message, failed = [], retry = false) {
@@ -1749,7 +1895,10 @@
       }
       state.topics=[...catalog.values()];
       loaded=true;incompleteLibrary=false;
-      cleanAssessmentState(state.progress);
+      // Aliases become unambiguous only after verifying the actual catalog.
+      adopt(Navigation.resolveProgress({...state.progress,bookmarks},topicById),baseline);
+      followOtherTab();
+      showSaveWarning();
       loading=false;
       routeFromHash(true);
       if(new URLSearchParams(location.search).has('qa'))installQA();
@@ -1771,34 +1920,62 @@
     return pillarOf(t)!=='academics'||t.entry.contexts.includes(Object.keys(contextAliases).find(k=>contextAliases[k]===context));
   }
 
-  // v4 only stores local study state. Never import active code or UI markup.
-  const backupKey='p001_preimport';
-  let pendingWrite=0;
-  function flushProgress(){
-    if(pendingWrite){clearTimeout(pendingWrite);pendingWrite=0;return saveProgress(true);}
-    return true;
+  // Preview a decoded record. Any edit or concurrent save invalidates consent.
+  let preview=null;
+  function resetPreview() {
+    preview=null;
+    $('import-preview').classList.add('hidden');
+    $('import-error').classList.add('hidden');
+    $('import-confirm').textContent='Review import';
   }
-  function applyImport(imported,rollback=false){
-    if(!flushProgress())throw Error('Unsaved local changes');
-    const old=JSON.stringify({...state.progress,bookmarks});
-    if(!rollback&&new TextEncoder().encode(old).length>3000000)throw Error('Snapshot exceeds the recovery budget');
-    const next=normalizeBookmarks(imported.bookmarks??bookmarks);
-    next.questions=next.questions.filter(x=>!isReadingOnlyId(x.topicId));
-    const clean=cleanAssessmentState({...imported,bookmarks:next});
-    storeImport(storage,JSON.stringify(clean),next,old,rollback);
-    state.progress=clean;bookmarks=next;syncBookmarkButtons();renderSidebar();renderResume();
-    renderHomeActions();
-    if(baseView==='portfolio')renderPortfolio();
+  function reviewImport(raw) {
+    const imported=Navigation.resolveProgress(decodeProgress(raw),topicById);
+    const scores=Object.keys(imported.bestQuiz).length;
+    const seen=imported.visited.length;
+    const marks=imported.bookmarks ? BOOKMARK_TYPES.reduce((n,k)=>n+imported.bookmarks[k].length,0) : null;
+    const unknown=new Set([...imported.visited,...Object.keys(imported.levels),...Object.keys(imported.mastery.items)]
+      .filter(id=>!topicById(id)));
+    const summary=[
+      seen+' visited topics and '+scores+' best scores in this code.',
+      marks===null ? 'Your bookmarks will stay.' : marks+' bookmarks will replace your current bookmarks.',
+      'This replaces the '+Object.keys(state.progress.bestQuiz).length+' best scores in this browser. You can undo the latest import.'
+    ];
+    if (!seen && !scores) summary.unshift('Warning — this code has no visits or quiz scores.');
+    if (unknown.size) summary.push('Some IDs are unavailable. Their records will stay in your export.');
+    preview={raw,imported,revision};
+    const box=$('import-preview');
+    box.textContent=summary.join(' ');
+    box.classList.remove('hidden');
+    $('import-confirm').textContent='Replace my progress';
+    box.focus();
   }
-  function rollbackImport(){
-    try{
-      const raw=storage.get(backupKey);
-      if(!raw)return notify('No pre-import snapshot on this device.');
-      if(raw.length>3000000)throw Error('Oversize snapshot');
-      if(!confirm('Replace current progress and bookmarks with the pre-import snapshot?'))return;
-      applyImport(normalizeProgress(JSON.parse(raw)),true);
+  async function applyImport(imported,expectedRevision,restoreRaw=null) {
+    if (pendingWrite) await pendingWrite;
+    if (!loaded || dirty || blocked) throw Error('Saving unavailable');
+    const old=snapshot();
+    const next=imported.bookmarks ?? bookmarks;
+    const clean={...imported,bookmarks:next};
+    const raw=JSON.stringify(clean);
+    await exclusive(()=>{
+      if (dirty || blocked || revision!==expectedRevision || !samePair(storedPair(),baseline) ||
+          (restoreRaw===null && (!$('import-modal').open || preview?.imported!==imported)) ||
+          (restoreRaw!==null && records.get(backupKey)!==restoreRaw)) throw Error('Progress changed');
+      // A restore also saves the outgoing session so an accidental restore can be undone.
+      storeImport(records,raw,next,old,false);
+      adopt(clean,[raw,JSON.stringify(next)]);
+    });
+    refreshProgress();
+  }
+  async function rollbackImport() {
+    try {
+      if (pendingWrite) await pendingWrite;
+      const raw=records.get(backupKey);
+      if (raw===null) return notify('No pre-import snapshot on this device.');
+      const prior=readSnapshot(raw);
+      if (!confirm('Restore the previous progress and bookmarks? Your current session will become the recovery copy.')) return;
+      await applyImport(prior,revision,raw);
       notify('Progress restored.');
-    }catch{notify('Restore failed. Check storage space.');}
+    } catch {notify('Restore stopped. Check storage and other tabs before trying again.');}
   }
   function concepts(){
     const rows=[];
@@ -2769,6 +2946,7 @@
   }
 
   function closeDialog(dialog) {
+    if (dialog.id==='import-modal') {resetPreview(); $('import-text').value='';}
     if (dialog.open) dialog.close();
     dialog.classList.add('hidden');
   }
@@ -2876,10 +3054,10 @@
       if (entry) changeBookmark(entry.kind, entry.item);
     });
     window.addEventListener('storage', e => {
-      if (e.key !== BOOKMARK_KEY && e.key !== null) return;
-      bookmarks = readBookmarks(); syncBookmarkButtons();
-      if (panelView === 'bookmarks') renderSidebar();
+      if (e.key===null || e.key===BOOKMARK_KEY || e.key===PROGRESS_KEY) followOtherTab();
+      if (e.key?.startsWith(recoveryPrefix)) showSaveWarning();
     });
+    window.addEventListener('pageshow',followOtherTab);
     $('home-btn').addEventListener('click', goHome);
     $('search-trigger').addEventListener('click', openSearch);
     $('search-close').addEventListener('click', () => closeDialog($('search-modal')));
@@ -3085,9 +3263,7 @@
     }
     reducedMotion.addEventListener('change',renderSidebar);
     $('theme-toggle').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'warm' ? 'white' : 'warm'));
-    $('export-btn').addEventListener('click', () => { if (mobile.matches) closeDrawer(false); const code = encodeProgress(cleanAssessmentState(normalizeProgress(state.progress)),bookmarks);
-      if (code.length > 4000000) { notify('Progress exceeds the import limit. Remove unneeded bookmarks before exporting.'); return; }
-      copyText(code, 'Progress code copied.'); });
+    $('export-btn').addEventListener('click',exportProgress);
     $('share-btn').addEventListener('click', shareTopic);
     $('print-close').addEventListener('click', () => closeDialog($('print-modal')));
     $('print-full').addEventListener('click', () => printTopic(false));
@@ -3096,25 +3272,31 @@
     window.addEventListener('online', () => { updateNetwork(); if(state.currentId) refreshBooklet(); });
     window.addEventListener('offline', updateNetwork);
     $('import-btn').addEventListener('click', () => {
-      $('import-text').value = ''; $('import-error').classList.add('hidden');
+      $('import-text').value = ''; resetPreview();
       showDialog($('import-modal')); $('import-text').focus();
     });
     for (const id of ['import-cancel', 'import-close']) $(id).addEventListener('click', () => closeDialog($('import-modal')));
     $('cram-close').addEventListener('click', endCram);
     $('assessment-close').addEventListener('click', closeAssessment);
     $('copy-close').addEventListener('click', () => closeDialog($('copy-modal')));
-    $('import-form').addEventListener('submit', e => {
+    $('import-text').addEventListener('input',resetPreview);
+    $('import-form').addEventListener('submit', async e => {
       e.preventDefault();
+      if ($('import-confirm').disabled) return;
       try {
-        const imported = decodeProgress($('import-text').value);
-        applyImport(imported);
+        const raw=$('import-text').value;
+        if (!loaded || blocked) throw Error('Unavailable');
+        if (!preview || preview.raw!==raw) return reviewImport(raw);
+        $('import-confirm').disabled=true;
+        await applyImport(preview.imported,preview.revision);
         closeDialog($('import-modal'));
         notify('Imported. Restore the previous snapshot from the menu if needed.');
-      } catch (_) {
-        $('import-error').textContent = 'Import failed. Check the code and available storage. Your previous progress is retained.';
+      } catch {
+        resetPreview();
+        $('import-error').textContent='Import stopped. Check the code, storage space and changes from other tabs. Review it again before replacing progress.';
         $('import-error').classList.remove('hidden');
         $('import-text').focus();
-      }
+      } finally { $('import-confirm').disabled=false; }
     });
     for (const dialog of document.querySelectorAll('dialog.modal')) {
       dialog.addEventListener('cancel', e => { e.preventDefault(); if(dialog.id==='exam-modal')exitExam();else if(dialog.id==='cram-modal')endCram();else if(dialog.id==='assessment-modal')closeAssessment();else closeDialog(dialog); });
@@ -3167,11 +3349,12 @@
   }
 
   function init() {
-    window.addEventListener('pagehide',flushProgress);
+    readStored();
+    window.addEventListener('pagehide',saveSeparateCopy);
     document.addEventListener('visibilitychange',()=>{
       if(!document.hidden && baseView==='landing')renderHomeActions();
     });
-    document.addEventListener('visibilitychange',()=>{if(document.hidden)flushProgress();});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)saveSeparateCopy();else followOtherTab();});
     $('exam-close').onclick=exitExam;
     $('pack-submit').onclick=openPackCode;
     $('pack-close').onclick=()=>closeDialog($('pack-modal'));

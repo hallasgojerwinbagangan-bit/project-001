@@ -143,6 +143,72 @@ class StudyHub(unittest.TestCase):
         p.wait_for_selector('#reader [data-topic="physics-work-energy-power"]')
         self.assertIsNone(p.evaluate("localStorage.getItem('p001_progress')"))
 
+    def test_simultaneous_writes_keep_both_sessions(self):
+        p,other=self.p,self.ctx.new_page()
+        for tab in (p,other):
+            tab.goto(self.url)
+            self.ready(tab)
+        p.evaluate("""() => {navigator.locks.request('hallweng-progress', () =>
+          new Promise(resolve=>window.releaseLock=resolve))}""")
+        p.wait_for_function("typeof window.releaseLock==='function'")
+        for tab,name in [(p,'math-functions'),(other,'math-quadratics')]:
+            tab.goto(self.url+'#topic='+name)
+            tab.wait_for_selector('.topic-heading')
+        p.evaluate("releaseLock()")
+        other.wait_for_selector('#save-warning')
+        p.wait_for_function("Object.keys(localStorage).some(k=>k.startsWith('p001_recovery_'))")
+        saved=p.evaluate("""Object.keys(localStorage).filter(k=>k==='p001_progress' ||
+          k.startsWith('p001_recovery_')).map(k=>JSON.parse(localStorage[k]).lastTopic)""")
+        self.assertCountEqual(saved,['math-functions','math-quadratics'])
+
+    def test_restore_and_invalidated_preview(self):
+        p,other=self.p,self.ctx.new_page()
+        for tab in (p,other):
+            tab.goto(self.url)
+            self.ready(tab)
+        old={'lastTopic':'math-functions','bestQuiz':{'math-functions':82}}
+        self.submit(old)
+        self.submit({'lastTopic':None},False)
+        other.goto(self.url+'#topic=math-quadratics')
+        other.wait_for_function("JSON.parse(localStorage.p001_progress).lastTopic==='math-quadratics'")
+        p.click('#import-confirm')
+        p.wait_for_selector('#import-error')
+        p.click('#import-cancel')
+        self.assertEqual(p.evaluate('JSON.parse(localStorage.p001_progress).bestQuiz'),old['bestQuiz'])
+        self.submit({'lastTopic':'phys-energy','bestQuiz':{'phys-energy':97}})
+        self.assertEqual(p.evaluate('JSON.parse(localStorage.p001_progress).bestQuiz'),{'physics-work-energy-power':97})
+        p.once('dialog',lambda dialog:dialog.accept())
+        self.menu()
+        p.click('#undo-import')
+        p.wait_for_function("JSON.parse(localStorage.p001_progress).bestQuiz['math-functions']===82")
+
+    def test_quiz_and_round_trip(self):
+        p=self.p
+        self.ctx.grant_permissions(['clipboard-read','clipboard-write'])
+        p.goto(self.url+'#topic=math-functions')
+        p.click('#jump-quiz')
+        for letter in 'BCADBACDCA':
+            if p.is_visible('#next-assessment-batch'):
+                p.click('#next-assessment-batch')
+            p.locator('.assessment-card:not([data-done])').first.locator('.quiz-choice').nth('ABCD'.index(letter)).click()
+        p.wait_for_function("JSON.parse(localStorage.p001_progress).bestQuiz['math-functions']===100")
+        p.reload()
+        p.wait_for_selector('.topic-heading')
+        self.menu()
+        p.click('#export-btn')
+        p.wait_for_function("async()=>!!(await navigator.clipboard.readText())")
+        raw=p.evaluate('navigator.clipboard.readText()')
+        self.submit({'lastTopic':None,'bestQuiz':{}})
+        self.submit(raw)
+        self.assertEqual(p.evaluate("JSON.parse(localStorage.p001_progress).levels['math-functions'].quiz_easy.unlocked"),2)
+
+    def test_fallback_without_web_locks(self):
+        p=self.p
+        p.add_init_script("Object.defineProperty(navigator,'locks',{value:undefined})")
+        p.goto(self.url+'#topic=math-functions')
+        p.wait_for_function("!!localStorage.p001_progress")
+        self.assertEqual(p.evaluate("JSON.parse(localStorage.p001_progress).lastTopic"),'math-functions')
+
     def test_navigation_failure_and_retry(self):
         p = self.p
         p.goto(self.url+'#topic=math-functions')
