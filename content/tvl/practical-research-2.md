@@ -11,9 +11,6 @@ formulas:
 - name: Response rate
   expr: R = 100 × x/(x+y)
   when: Find the response percentage among distinct eligible invitations. x = completed forms. y = unanswered invitations.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Nonresponse
   definition: Missing responses from eligible sampled units.
@@ -74,8 +71,8 @@ quiz:
   concept: Practical Research 2
 - id: model-1
   difficulty: easy
-  question: Find the response percentage among distinct eligible invitations. x = completed forms. y = unanswered invitations. Use x = 4 and y = 3. Give the number only, rounded
-    to three decimal places if needed.
+  question: Find the response percentage among distinct eligible invitations. x = completed forms. y = unanswered invitations. Use x = 4 and y = 3. Choose the best answer.
+    Round to three decimal places if needed.
   answer: B
   explanation: Response rate. R = 100 × x/(x+y). 100 × 4/(4+3) = 57.143
   concept: Response rate
@@ -87,8 +84,8 @@ quiz:
   - D. 42.857
 - id: model-2
   difficulty: easy
-  question: Find the response percentage among distinct eligible invitations. x = completed forms. y = unanswered invitations. Use x = 1 and y = 3. Give the number only, rounded
-    to three decimal places if needed.
+  question: Find the response percentage among distinct eligible invitations. x = completed forms. y = unanswered invitations. Use x = 1 and y = 3. Choose the best answer.
+    Round to three decimal places if needed.
   answer: C
   explanation: Response rate. R = 100 × x/(x+y). 100 × 1/(1+3) = 25
   concept: Response rate
@@ -100,8 +97,8 @@ quiz:
   - D. 24
 - id: model-3
   difficulty: easy
-  question: Find the response percentage among distinct eligible invitations. x = completed forms. y = unanswered invitations. Use x = 3 and y = 1. Give the number only, rounded
-    to three decimal places if needed.
+  question: Find the response percentage among distinct eligible invitations. x = completed forms. y = unanswered invitations. Use x = 3 and y = 1. Choose the best answer.
+    Round to three decimal places if needed.
   answer: D
   explanation: Response rate. R = 100 × x/(x+y). 100 × 3/(3+1) = 75
   concept: Response rate
@@ -113,8 +110,8 @@ quiz:
   - D. 75
 - id: model-4
   difficulty: easy
-  question: Find the response percentage among distinct eligible invitations. x = completed forms. y = unanswered invitations. Use x = 7 and y = 5. Give the number only, rounded
-    to three decimal places if needed.
+  question: Find the response percentage among distinct eligible invitations. x = completed forms. y = unanswered invitations. Use x = 7 and y = 5. Choose the best answer.
+    Round to three decimal places if needed.
   answer: A
   explanation: Response rate. R = 100 × x/(x+y). 100 × 7/(7+5) = 58.333
   concept: Response rate
@@ -126,8 +123,8 @@ quiz:
   - D. 60.333
 - id: model-5
   difficulty: easy
-  question: Find the response percentage among distinct eligible invitations. x = completed forms. y = unanswered invitations. Use x = 5 and y = 3. Give the number only, rounded
-    to three decimal places if needed.
+  question: Find the response percentage among distinct eligible invitations. x = completed forms. y = unanswered invitations. Use x = 5 and y = 3. Choose the best answer.
+    Round to three decimal places if needed.
   answer: C
   explanation: Response rate. R = 100 × x/(x+y). 100 × 5/(5+3) = 62.5
   concept: Response rate
@@ -139,8 +136,8 @@ quiz:
   - D. 63.5
 - id: model-6
   difficulty: easy
-  question: Find the response percentage among distinct eligible invitations. x = completed forms. y = unanswered invitations. Use x = 8 and y = 1. Give the number only, rounded
-    to three decimal places if needed.
+  question: Find the response percentage among distinct eligible invitations. x = completed forms. y = unanswered invitations. Use x = 8 and y = 1. Choose the best answer.
+    Round to three decimal places if needed.
   answer: C
   explanation: Response rate. R = 100 × x/(x+y). 100 × 8/(8+1) = 88.889
   concept: Response rate
@@ -152,8 +149,8 @@ quiz:
   - D. 90.889
 - id: model-7
   difficulty: easy
-  question: Find the response percentage among distinct eligible invitations. x = completed forms. y = unanswered invitations. Use x = 8 and y = 2. Give the number only, rounded
-    to three decimal places if needed.
+  question: Find the response percentage among distinct eligible invitations. x = completed forms. y = unanswered invitations. Use x = 8 and y = 2. Choose the best answer.
+    Round to three decimal places if needed.
   answer: B
   explanation: Response rate. R = 100 × x/(x+y). 100 × 8/(8+2) = 80
   concept: Response rate
@@ -165,8 +162,8 @@ quiz:
   - D. 10
 - id: model-8
   difficulty: easy
-  question: Find the response percentage among distinct eligible invitations. x = completed forms. y = unanswered invitations. Use x = 4 and y = 8. Give the number only, rounded
-    to three decimal places if needed.
+  question: Find the response percentage among distinct eligible invitations. x = completed forms. y = unanswered invitations. Use x = 4 and y = 8. Choose the best answer.
+    Round to three decimal places if needed.
   answer: B
   explanation: Response rate. R = 100 × x/(x+y). 100 × 4/(4+8) = 33.333
   concept: Response rate
@@ -178,8 +175,8 @@ quiz:
   - D. 36.333
 - id: model-9
   difficulty: easy
-  question: Find the response percentage among distinct eligible invitations. x = completed forms. y = unanswered invitations. Use x = 3 and y = 4. Give the number only, rounded
-    to three decimal places if needed.
+  question: Find the response percentage among distinct eligible invitations. x = completed forms. y = unanswered invitations. Use x = 3 and y = 4. Choose the best answer.
+    Round to three decimal places if needed.
   answer: C
   explanation: Response rate. R = 100 × x/(x+y). 100 × 3/(3+4) = 42.857
   concept: Response rate
@@ -191,8 +188,8 @@ quiz:
   - D. 12
 - id: model-10
   difficulty: easy
-  question: Find the response percentage among distinct eligible invitations. x = completed forms. y = unanswered invitations. Use x = 7 and y = 2. Give the number only, rounded
-    to three decimal places if needed.
+  question: Find the response percentage among distinct eligible invitations. x = completed forms. y = unanswered invitations. Use x = 7 and y = 2. Choose the best answer.
+    Round to three decimal places if needed.
   answer: D
   explanation: Response rate. R = 100 × x/(x+y). 100 × 7/(7+2) = 77.778
   concept: Response rate
@@ -205,7 +202,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the response percentage among distinct eligible invitations. x = completed forms. y = unanswered invitations. The recorded y is 5. The original x of 10 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Response rate. R = 100 × x/(x+y). Correct x to 10 − 2 = 8. Then 100 × 8/(8+5) = 61.538.
   concept: Response rate
@@ -218,7 +215,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the response percentage among distinct eligible invitations. x = completed forms. y = unanswered invitations. The recorded y is 9. The original x of 10 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Response rate. R = 100 × x/(x+y). Correct x to 10 − 2 = 8. Then 100 × 8/(8+9) = 47.059.
   concept: Response rate
@@ -231,7 +228,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the response percentage among distinct eligible invitations. x = completed forms. y = unanswered invitations. The recorded y is 2. The original x of 5 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Response rate. R = 100 × x/(x+y). Correct x to 5 − 2 = 3. Then 100 × 3/(3+2) = 60.
   concept: Response rate
@@ -244,7 +241,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the response percentage among distinct eligible invitations. x = completed forms. y = unanswered invitations. The recorded y is 1. The original x of 7 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Response rate. R = 100 × x/(x+y). Correct x to 7 − 2 = 5. Then 100 × 5/(5+1) = 83.333.
   concept: Response rate
@@ -257,7 +254,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the response percentage among distinct eligible invitations. x = completed forms. y = unanswered invitations. The recorded y is 8. The original x of 10 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Response rate. R = 100 × x/(x+y). Correct x to 10 − 2 = 8. Then 100 × 8/(8+8) = 50.
   concept: Response rate
@@ -270,7 +267,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the response percentage among distinct eligible invitations. x = completed forms. y = unanswered invitations. The recorded y is 5. The original x of 5 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Response rate. R = 100 × x/(x+y). Correct x to 5 − 2 = 3. Then 100 × 3/(3+5) = 37.5.
   concept: Response rate
@@ -283,7 +280,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the response percentage among distinct eligible invitations. x = completed forms. y = unanswered invitations. The recorded y is 8. The original x of 3 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Response rate. R = 100 × x/(x+y). Correct x to 3 − 2 = 1. Then 100 × 1/(1+8) = 11.111.
   concept: Response rate
@@ -296,7 +293,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the response percentage among distinct eligible invitations. x = completed forms. y = unanswered invitations. The recorded y is 5. The original x of 11 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Response rate. R = 100 × x/(x+y). Correct x to 11 − 2 = 9. Then 100 × 9/(9+5) = 64.286.
   concept: Response rate
@@ -309,7 +306,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the response percentage among distinct eligible invitations. x = completed forms. y = unanswered invitations. The recorded y is 5. The original x of 3 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Response rate. R = 100 × x/(x+y). Correct x to 3 − 2 = 1. Then 100 × 1/(1+5) = 16.667.
   concept: Response rate
@@ -322,7 +319,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the response percentage among distinct eligible invitations. x = completed forms. y = unanswered invitations. The recorded y is 3. The original x of 9 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Response rate. R = 100 × x/(x+y). Correct x to 9 − 2 = 7. Then 100 × 7/(7+3) = 70.
   concept: Response rate
@@ -335,7 +332,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the response percentage among distinct eligible invitations. x = completed forms. y = unanswered invitations. The recorded y is 2. The original x of 6 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Response rate. R = 100 × x/(x+y). Correct x to 6 − 2 = 4. Then 100 × 4/(4+2) = 66.667.
   concept: Response rate
@@ -348,7 +345,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the response percentage among distinct eligible invitations. x = completed forms. y = unanswered invitations. The recorded y is 5. The original x of 4 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Response rate. R = 100 × x/(x+y). Correct x to 4 − 2 = 2. Then 100 × 2/(2+5) = 28.571.
   concept: Response rate
@@ -361,7 +358,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the response percentage among distinct eligible invitations. x = completed forms. y = unanswered invitations. The recorded y is 7. The original x of 4 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Response rate. R = 100 × x/(x+y). Correct x to 4 − 2 = 2. Then 100 × 2/(2+7) = 22.222.
   concept: Response rate
@@ -374,7 +371,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the response percentage among distinct eligible invitations. x = completed forms. y = unanswered invitations. The recorded y is 1. The original x of 11 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Response rate. R = 100 × x/(x+y). Correct x to 11 − 2 = 9. Then 100 × 9/(9+1) = 90.
   concept: Response rate
@@ -387,7 +384,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the response percentage among distinct eligible invitations. x = completed forms. y = unanswered invitations. The recorded y is 9. The original x of 5 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Response rate. R = 100 × x/(x+y). Correct x to 5 − 2 = 3. Then 100 × 3/(3+9) = 25.
   concept: Response rate
@@ -400,7 +397,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the response percentage among distinct eligible invitations. x = completed forms. y = unanswered invitations. The recorded y is 8. The original x of 5 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Response rate. R = 100 × x/(x+y). Correct x to 5 − 2 = 3. Then 100 × 3/(3+8) = 27.273.
   concept: Response rate
@@ -413,7 +410,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the response percentage among distinct eligible invitations. x = completed forms. y = unanswered invitations. The recorded y is 7. The original x of 6 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Response rate. R = 100 × x/(x+y). Correct x to 6 − 2 = 4. Then 100 × 4/(4+7) = 36.364.
   concept: Response rate
@@ -426,7 +423,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the response percentage among distinct eligible invitations. x = completed forms. y = unanswered invitations. The recorded y is 4. The original x of 10 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Response rate. R = 100 × x/(x+y). Correct x to 10 − 2 = 8. Then 100 × 8/(8+4) = 66.667.
   concept: Response rate
@@ -439,7 +436,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the response percentage among distinct eligible invitations. x = completed forms. y = unanswered invitations. The recorded y is 6. The original x of 6 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Response rate. R = 100 × x/(x+y). Correct x to 6 − 2 = 4. Then 100 × 4/(4+6) = 40.
   concept: Response rate
@@ -452,7 +449,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the response percentage among distinct eligible invitations. x = completed forms. y = unanswered invitations. The recorded y is 1. The original x of 3 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Response rate. R = 100 × x/(x+y). Correct x to 3 − 2 = 1. Then 100 × 1/(1+1) = 50.
   concept: Response rate
@@ -811,8 +808,6 @@ To combine stratum estimates, multiply each subgroup proportion by its populatio
 ## Response rate · nonresponse
 
 {{Nonresponse|Missing responses from eligible sampled units}}. Find the response percentage among distinct eligible invitations. x = completed forms. y = unanswered invitations.
-
-With x = 6 and y = 3, the calculation gives `100 × 6/(6+3) = 66.667`. Hold y at 3 and raise x to 7. The result becomes `100 × 7/(7+3) = 70`. The change attributable to this one input under the stated model is **3.333**.
 
 A high response rate cannot correct an unrepresentative sampling frame.
 

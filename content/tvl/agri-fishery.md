@@ -11,9 +11,6 @@ formulas:
 - name: Grading yield
   expr: R = 100 × x/(x+y)
   when: Find the marketable percentage by mass. x = marketable mass in kg. y = rejected mass in kg.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Lot
   definition: Group of items tracked as one batch.
@@ -72,7 +69,7 @@ quiz:
   concept: Agri-Fishery Arts
 - id: model-1
   difficulty: easy
-  question: Find the marketable percentage by mass. x = marketable mass in kg. y = rejected mass in kg. Use x = 9 and y = 6. Give the number only, rounded to three decimal
+  question: Find the marketable percentage by mass. x = marketable mass in kg. y = rejected mass in kg. Use x = 9 and y = 6. Choose the best answer. Round to three decimal
     places if needed.
   answer: A
   explanation: Grading yield. R = 100 × x/(x+y). 100 × 9/(9+6) = 60
@@ -85,7 +82,7 @@ quiz:
   - D. 54
 - id: model-2
   difficulty: easy
-  question: Find the marketable percentage by mass. x = marketable mass in kg. y = rejected mass in kg. Use x = 1 and y = 6. Give the number only, rounded to three decimal
+  question: Find the marketable percentage by mass. x = marketable mass in kg. y = rejected mass in kg. Use x = 1 and y = 6. Choose the best answer. Round to three decimal
     places if needed.
   answer: D
   explanation: Grading yield. R = 100 × x/(x+y). 100 × 1/(1+6) = 14.286
@@ -98,7 +95,7 @@ quiz:
   - D. 14.286
 - id: model-3
   difficulty: easy
-  question: Find the marketable percentage by mass. x = marketable mass in kg. y = rejected mass in kg. Use x = 7 and y = 7. Give the number only, rounded to three decimal
+  question: Find the marketable percentage by mass. x = marketable mass in kg. y = rejected mass in kg. Use x = 7 and y = 7. Choose the best answer. Round to three decimal
     places if needed.
   answer: A
   explanation: Grading yield. R = 100 × x/(x+y). 100 × 7/(7+7) = 50
@@ -111,7 +108,7 @@ quiz:
   - D. 56.25
 - id: model-4
   difficulty: easy
-  question: Find the marketable percentage by mass. x = marketable mass in kg. y = rejected mass in kg. Use x = 6 and y = 2. Give the number only, rounded to three decimal
+  question: Find the marketable percentage by mass. x = marketable mass in kg. y = rejected mass in kg. Use x = 6 and y = 2. Choose the best answer. Round to three decimal
     places if needed.
   answer: D
   explanation: Grading yield. R = 100 × x/(x+y). 100 × 6/(6+2) = 75
@@ -124,7 +121,7 @@ quiz:
   - D. 75
 - id: model-5
   difficulty: easy
-  question: Find the marketable percentage by mass. x = marketable mass in kg. y = rejected mass in kg. Use x = 4 and y = 4. Give the number only, rounded to three decimal
+  question: Find the marketable percentage by mass. x = marketable mass in kg. y = rejected mass in kg. Use x = 4 and y = 4. Choose the best answer. Round to three decimal
     places if needed.
   answer: D
   explanation: Grading yield. R = 100 × x/(x+y). 100 × 4/(4+4) = 50
@@ -137,7 +134,7 @@ quiz:
   - D. 50
 - id: model-6
   difficulty: easy
-  question: Find the marketable percentage by mass. x = marketable mass in kg. y = rejected mass in kg. Use x = 7 and y = 5. Give the number only, rounded to three decimal
+  question: Find the marketable percentage by mass. x = marketable mass in kg. y = rejected mass in kg. Use x = 7 and y = 5. Choose the best answer. Round to three decimal
     places if needed.
   answer: C
   explanation: Grading yield. R = 100 × x/(x+y). 100 × 7/(7+5) = 58.333
@@ -150,7 +147,7 @@ quiz:
   - D. 62.333
 - id: model-7
   difficulty: easy
-  question: Find the marketable percentage by mass. x = marketable mass in kg. y = rejected mass in kg. Use x = 9 and y = 4. Give the number only, rounded to three decimal
+  question: Find the marketable percentage by mass. x = marketable mass in kg. y = rejected mass in kg. Use x = 9 and y = 4. Choose the best answer. Round to three decimal
     places if needed.
   answer: B
   explanation: Grading yield. R = 100 × x/(x+y). 100 × 9/(9+4) = 69.231
@@ -163,7 +160,7 @@ quiz:
   - D. 70.231
 - id: model-8
   difficulty: easy
-  question: Find the marketable percentage by mass. x = marketable mass in kg. y = rejected mass in kg. Use x = 1 and y = 5. Give the number only, rounded to three decimal
+  question: Find the marketable percentage by mass. x = marketable mass in kg. y = rejected mass in kg. Use x = 1 and y = 5. Choose the best answer. Round to three decimal
     places if needed.
   answer: C
   explanation: Grading yield. R = 100 × x/(x+y). 100 × 1/(1+5) = 16.667
@@ -176,7 +173,7 @@ quiz:
   - D. 19.667
 - id: model-9
   difficulty: easy
-  question: Find the marketable percentage by mass. x = marketable mass in kg. y = rejected mass in kg. Use x = 3 and y = 6. Give the number only, rounded to three decimal
+  question: Find the marketable percentage by mass. x = marketable mass in kg. y = rejected mass in kg. Use x = 3 and y = 6. Choose the best answer. Round to three decimal
     places if needed.
   answer: A
   explanation: Grading yield. R = 100 × x/(x+y). 100 × 3/(3+6) = 33.333
@@ -189,7 +186,7 @@ quiz:
   - D. 9
 - id: model-10
   difficulty: easy
-  question: Find the marketable percentage by mass. x = marketable mass in kg. y = rejected mass in kg. Use x = 4 and y = 8. Give the number only, rounded to three decimal
+  question: Find the marketable percentage by mass. x = marketable mass in kg. y = rejected mass in kg. Use x = 4 and y = 8. Choose the best answer. Round to three decimal
     places if needed.
   answer: A
   explanation: Grading yield. R = 100 × x/(x+y). 100 × 4/(4+8) = 33.333
@@ -203,7 +200,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the marketable percentage by mass. x = marketable mass in kg. y = rejected mass in kg. The recorded y is 7. The original x of 6 was two units too high. Use
-    the corrected x. Give the number only, rounded to three decimal places if needed.
+    the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Grading yield. R = 100 × x/(x+y). Correct x to 6 − 2 = 4. Then 100 × 4/(4+7) = 36.364.
   concept: Grading yield
@@ -216,7 +213,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the marketable percentage by mass. x = marketable mass in kg. y = rejected mass in kg. The recorded y is 3. The original x of 8 was two units too high. Use
-    the corrected x. Give the number only, rounded to three decimal places if needed.
+    the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Grading yield. R = 100 × x/(x+y). Correct x to 8 − 2 = 6. Then 100 × 6/(6+3) = 66.667.
   concept: Grading yield
@@ -229,7 +226,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the marketable percentage by mass. x = marketable mass in kg. y = rejected mass in kg. The recorded y is 3. The original x of 6 was two units too high. Use
-    the corrected x. Give the number only, rounded to three decimal places if needed.
+    the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Grading yield. R = 100 × x/(x+y). Correct x to 6 − 2 = 4. Then 100 × 4/(4+3) = 57.143.
   concept: Grading yield
@@ -242,7 +239,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the marketable percentage by mass. x = marketable mass in kg. y = rejected mass in kg. The recorded y is 7. The original x of 4 was two units too high. Use
-    the corrected x. Give the number only, rounded to three decimal places if needed.
+    the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Grading yield. R = 100 × x/(x+y). Correct x to 4 − 2 = 2. Then 100 × 2/(2+7) = 22.222.
   concept: Grading yield
@@ -255,7 +252,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the marketable percentage by mass. x = marketable mass in kg. y = rejected mass in kg. The recorded y is 2. The original x of 11 was two units too high. Use
-    the corrected x. Give the number only, rounded to three decimal places if needed.
+    the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Grading yield. R = 100 × x/(x+y). Correct x to 11 − 2 = 9. Then 100 × 9/(9+2) = 81.818.
   concept: Grading yield
@@ -268,7 +265,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the marketable percentage by mass. x = marketable mass in kg. y = rejected mass in kg. The recorded y is 9. The original x of 9 was two units too high. Use
-    the corrected x. Give the number only, rounded to three decimal places if needed.
+    the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Grading yield. R = 100 × x/(x+y). Correct x to 9 − 2 = 7. Then 100 × 7/(7+9) = 43.75.
   concept: Grading yield
@@ -281,7 +278,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the marketable percentage by mass. x = marketable mass in kg. y = rejected mass in kg. The recorded y is 4. The original x of 9 was two units too high. Use
-    the corrected x. Give the number only, rounded to three decimal places if needed.
+    the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Grading yield. R = 100 × x/(x+y). Correct x to 9 − 2 = 7. Then 100 × 7/(7+4) = 63.636.
   concept: Grading yield
@@ -294,7 +291,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the marketable percentage by mass. x = marketable mass in kg. y = rejected mass in kg. The recorded y is 2. The original x of 5 was two units too high. Use
-    the corrected x. Give the number only, rounded to three decimal places if needed.
+    the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Grading yield. R = 100 × x/(x+y). Correct x to 5 − 2 = 3. Then 100 × 3/(3+2) = 60.
   concept: Grading yield
@@ -307,7 +304,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the marketable percentage by mass. x = marketable mass in kg. y = rejected mass in kg. The recorded y is 4. The original x of 3 was two units too high. Use
-    the corrected x. Give the number only, rounded to three decimal places if needed.
+    the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Grading yield. R = 100 × x/(x+y). Correct x to 3 − 2 = 1. Then 100 × 1/(1+4) = 20.
   concept: Grading yield
@@ -320,7 +317,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the marketable percentage by mass. x = marketable mass in kg. y = rejected mass in kg. The recorded y is 7. The original x of 8 was two units too high. Use
-    the corrected x. Give the number only, rounded to three decimal places if needed.
+    the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Grading yield. R = 100 × x/(x+y). Correct x to 8 − 2 = 6. Then 100 × 6/(6+7) = 46.154.
   concept: Grading yield
@@ -333,7 +330,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the marketable percentage by mass. x = marketable mass in kg. y = rejected mass in kg. The recorded y is 4. The original x of 8 was two units too high. Use
-    the corrected x. Give the number only, rounded to three decimal places if needed.
+    the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Grading yield. R = 100 × x/(x+y). Correct x to 8 − 2 = 6. Then 100 × 6/(6+4) = 60.
   concept: Grading yield
@@ -346,7 +343,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the marketable percentage by mass. x = marketable mass in kg. y = rejected mass in kg. The recorded y is 7. The original x of 10 was two units too high. Use
-    the corrected x. Give the number only, rounded to three decimal places if needed.
+    the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Grading yield. R = 100 × x/(x+y). Correct x to 10 − 2 = 8. Then 100 × 8/(8+7) = 53.333.
   concept: Grading yield
@@ -359,7 +356,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the marketable percentage by mass. x = marketable mass in kg. y = rejected mass in kg. The recorded y is 4. The original x of 7 was two units too high. Use
-    the corrected x. Give the number only, rounded to three decimal places if needed.
+    the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Grading yield. R = 100 × x/(x+y). Correct x to 7 − 2 = 5. Then 100 × 5/(5+4) = 55.556.
   concept: Grading yield
@@ -372,7 +369,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the marketable percentage by mass. x = marketable mass in kg. y = rejected mass in kg. The recorded y is 9. The original x of 7 was two units too high. Use
-    the corrected x. Give the number only, rounded to three decimal places if needed.
+    the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Grading yield. R = 100 × x/(x+y). Correct x to 7 − 2 = 5. Then 100 × 5/(5+9) = 35.714.
   concept: Grading yield
@@ -385,7 +382,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the marketable percentage by mass. x = marketable mass in kg. y = rejected mass in kg. The recorded y is 3. The original x of 10 was two units too high. Use
-    the corrected x. Give the number only, rounded to three decimal places if needed.
+    the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Grading yield. R = 100 × x/(x+y). Correct x to 10 − 2 = 8. Then 100 × 8/(8+3) = 72.727.
   concept: Grading yield
@@ -398,7 +395,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the marketable percentage by mass. x = marketable mass in kg. y = rejected mass in kg. The recorded y is 7. The original x of 3 was two units too high. Use
-    the corrected x. Give the number only, rounded to three decimal places if needed.
+    the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Grading yield. R = 100 × x/(x+y). Correct x to 3 − 2 = 1. Then 100 × 1/(1+7) = 12.5.
   concept: Grading yield
@@ -411,7 +408,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the marketable percentage by mass. x = marketable mass in kg. y = rejected mass in kg. The recorded y is 1. The original x of 11 was two units too high. Use
-    the corrected x. Give the number only, rounded to three decimal places if needed.
+    the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Grading yield. R = 100 × x/(x+y). Correct x to 11 − 2 = 9. Then 100 × 9/(9+1) = 90.
   concept: Grading yield
@@ -424,7 +421,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the marketable percentage by mass. x = marketable mass in kg. y = rejected mass in kg. The recorded y is 1. The original x of 6 was two units too high. Use
-    the corrected x. Give the number only, rounded to three decimal places if needed.
+    the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Grading yield. R = 100 × x/(x+y). Correct x to 6 − 2 = 4. Then 100 × 4/(4+1) = 80.
   concept: Grading yield
@@ -437,7 +434,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the marketable percentage by mass. x = marketable mass in kg. y = rejected mass in kg. The recorded y is 7. The original x of 11 was two units too high. Use
-    the corrected x. Give the number only, rounded to three decimal places if needed.
+    the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Grading yield. R = 100 × x/(x+y). Correct x to 11 − 2 = 9. Then 100 × 9/(9+7) = 56.25.
   concept: Grading yield
@@ -450,7 +447,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the marketable percentage by mass. x = marketable mass in kg. y = rejected mass in kg. The recorded y is 1. The original x of 3 was two units too high. Use
-    the corrected x. Give the number only, rounded to three decimal places if needed.
+    the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Grading yield. R = 100 × x/(x+y). Correct x to 3 − 2 = 1. Then 100 × 1/(1+1) = 50.
   concept: Grading yield
@@ -808,8 +805,6 @@ For two lots with different masses, pooling the marketable kilograms and dividin
 ## Grading yield · lot
 
 {{Lot|Group of items tracked as one batch}}. Find the marketable percentage by mass. x = marketable mass in kg. y = rejected mass in kg.
-
-With x = 6 and y = 3, the calculation gives `100 × 6/(6+3) = 66.667`. Hold y at 3 and raise x to 7. The result becomes `100 × 7/(7+3) = 70`. The change attributable to this one input under the stated model is **3.333**.
 
 A count of items and a mass of items cannot be added. Moisture changes can also shift the measured ratio.
 

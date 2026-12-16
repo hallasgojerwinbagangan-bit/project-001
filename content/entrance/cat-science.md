@@ -11,9 +11,6 @@ formulas:
 - name: Density
   expr: R = x/y
   when: Find the mean sample density in g/mL. x = sample mass in g. y = displaced volume in mL.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Intensive property
   definition: Property independent of sample amount for a uniform substance under identical conditions.
@@ -72,7 +69,7 @@ quiz:
   concept: Entrance Science
 - id: model-1
   difficulty: easy
-  question: Find the mean sample density in g/mL. x = sample mass in g. y = displaced volume in mL. Use x = 2 and y = 8. Give the number only, rounded to three decimal places
+  question: Find the mean sample density in g/mL. x = sample mass in g. y = displaced volume in mL. Use x = 2 and y = 8. Choose the best answer. Round to three decimal places
     if needed.
   answer: A
   explanation: Density. R = x/y. 2/8 = 0.25
@@ -85,7 +82,7 @@ quiz:
   - D. -0.75
 - id: model-2
   difficulty: easy
-  question: Find the mean sample density in g/mL. x = sample mass in g. y = displaced volume in mL. Use x = 6 and y = 7. Give the number only, rounded to three decimal places
+  question: Find the mean sample density in g/mL. x = sample mass in g. y = displaced volume in mL. Use x = 6 and y = 7. Choose the best answer. Round to three decimal places
     if needed.
   answer: A
   explanation: Density. R = x/y. 6/7 = 0.857
@@ -98,7 +95,7 @@ quiz:
   - D. 42
 - id: model-3
   difficulty: easy
-  question: Find the mean sample density in g/mL. x = sample mass in g. y = displaced volume in mL. Use x = 1 and y = 8. Give the number only, rounded to three decimal places
+  question: Find the mean sample density in g/mL. x = sample mass in g. y = displaced volume in mL. Use x = 1 and y = 8. Choose the best answer. Round to three decimal places
     if needed.
   answer: B
   explanation: Density. R = x/y. 1/8 = 0.125
@@ -111,7 +108,7 @@ quiz:
   - D. 0.375
 - id: model-4
   difficulty: easy
-  question: Find the mean sample density in g/mL. x = sample mass in g. y = displaced volume in mL. Use x = 9 and y = 6. Give the number only, rounded to three decimal places
+  question: Find the mean sample density in g/mL. x = sample mass in g. y = displaced volume in mL. Use x = 9 and y = 6. Choose the best answer. Round to three decimal places
     if needed.
   answer: B
   explanation: Density. R = x/y. 9/6 = 1.5
@@ -124,7 +121,7 @@ quiz:
   - D. 54
 - id: model-5
   difficulty: easy
-  question: Find the mean sample density in g/mL. x = sample mass in g. y = displaced volume in mL. Use x = 9 and y = 7. Give the number only, rounded to three decimal places
+  question: Find the mean sample density in g/mL. x = sample mass in g. y = displaced volume in mL. Use x = 9 and y = 7. Choose the best answer. Round to three decimal places
     if needed.
   answer: C
   explanation: Density. R = x/y. 9/7 = 1.286
@@ -137,7 +134,7 @@ quiz:
   - D. 2.286
 - id: model-6
   difficulty: easy
-  question: Find the mean sample density in g/mL. x = sample mass in g. y = displaced volume in mL. Use x = 3 and y = 1. Give the number only, rounded to three decimal places
+  question: Find the mean sample density in g/mL. x = sample mass in g. y = displaced volume in mL. Use x = 3 and y = 1. Choose the best answer. Round to three decimal places
     if needed.
   answer: B
   explanation: Density. R = x/y. 3/1 = 3
@@ -150,7 +147,7 @@ quiz:
   - D. 2
 - id: model-7
   difficulty: easy
-  question: Find the mean sample density in g/mL. x = sample mass in g. y = displaced volume in mL. Use x = 4 and y = 5. Give the number only, rounded to three decimal places
+  question: Find the mean sample density in g/mL. x = sample mass in g. y = displaced volume in mL. Use x = 4 and y = 5. Choose the best answer. Round to three decimal places
     if needed.
   answer: B
   explanation: Density. R = x/y. 4/5 = 0.8
@@ -163,7 +160,7 @@ quiz:
   - D. -0.2
 - id: model-8
   difficulty: easy
-  question: Find the mean sample density in g/mL. x = sample mass in g. y = displaced volume in mL. Use x = 6 and y = 3. Give the number only, rounded to three decimal places
+  question: Find the mean sample density in g/mL. x = sample mass in g. y = displaced volume in mL. Use x = 6 and y = 3. Choose the best answer. Round to three decimal places
     if needed.
   answer: C
   explanation: Density. R = x/y. 6/3 = 2
@@ -176,7 +173,7 @@ quiz:
   - D. 18
 - id: model-9
   difficulty: easy
-  question: Find the mean sample density in g/mL. x = sample mass in g. y = displaced volume in mL. Use x = 8 and y = 8. Give the number only, rounded to three decimal places
+  question: Find the mean sample density in g/mL. x = sample mass in g. y = displaced volume in mL. Use x = 8 and y = 8. Choose the best answer. Round to three decimal places
     if needed.
   answer: A
   explanation: Density. R = x/y. 8/8 = 1
@@ -189,7 +186,7 @@ quiz:
   - D. 2
 - id: model-10
   difficulty: easy
-  question: Find the mean sample density in g/mL. x = sample mass in g. y = displaced volume in mL. Use x = 1 and y = 4. Give the number only, rounded to three decimal places
+  question: Find the mean sample density in g/mL. x = sample mass in g. y = displaced volume in mL. Use x = 1 and y = 4. Choose the best answer. Round to three decimal places
     if needed.
   answer: D
   explanation: Density. R = x/y. 1/4 = 0.25
@@ -203,7 +200,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the mean sample density in g/mL. x = sample mass in g. y = displaced volume in mL. The recorded y is 6. The original x of 5 was two units too high. Use the
-    corrected x. Give the number only, rounded to three decimal places if needed.
+    corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Density. R = x/y. Correct x to 5 − 2 = 3. Then 3/6 = 0.5.
   concept: Density
@@ -216,7 +213,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the mean sample density in g/mL. x = sample mass in g. y = displaced volume in mL. The recorded y is 4. The original x of 6 was two units too high. Use the
-    corrected x. Give the number only, rounded to three decimal places if needed.
+    corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Density. R = x/y. Correct x to 6 − 2 = 4. Then 4/4 = 1.
   concept: Density
@@ -229,7 +226,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the mean sample density in g/mL. x = sample mass in g. y = displaced volume in mL. The recorded y is 2. The original x of 11 was two units too high. Use the
-    corrected x. Give the number only, rounded to three decimal places if needed.
+    corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Density. R = x/y. Correct x to 11 − 2 = 9. Then 9/2 = 4.5.
   concept: Density
@@ -242,7 +239,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the mean sample density in g/mL. x = sample mass in g. y = displaced volume in mL. The recorded y is 1. The original x of 7 was two units too high. Use the
-    corrected x. Give the number only, rounded to three decimal places if needed.
+    corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Density. R = x/y. Correct x to 7 − 2 = 5. Then 5/1 = 5.
   concept: Density
@@ -255,7 +252,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the mean sample density in g/mL. x = sample mass in g. y = displaced volume in mL. The recorded y is 2. The original x of 4 was two units too high. Use the
-    corrected x. Give the number only, rounded to three decimal places if needed.
+    corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Density. R = x/y. Correct x to 4 − 2 = 2. Then 2/2 = 1.
   concept: Density
@@ -268,7 +265,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the mean sample density in g/mL. x = sample mass in g. y = displaced volume in mL. The recorded y is 5. The original x of 8 was two units too high. Use the
-    corrected x. Give the number only, rounded to three decimal places if needed.
+    corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Density. R = x/y. Correct x to 8 − 2 = 6. Then 6/5 = 1.2.
   concept: Density
@@ -281,7 +278,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the mean sample density in g/mL. x = sample mass in g. y = displaced volume in mL. The recorded y is 7. The original x of 10 was two units too high. Use the
-    corrected x. Give the number only, rounded to three decimal places if needed.
+    corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Density. R = x/y. Correct x to 10 − 2 = 8. Then 8/7 = 1.143.
   concept: Density
@@ -294,7 +291,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the mean sample density in g/mL. x = sample mass in g. y = displaced volume in mL. The recorded y is 1. The original x of 9 was two units too high. Use the
-    corrected x. Give the number only, rounded to three decimal places if needed.
+    corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Density. R = x/y. Correct x to 9 − 2 = 7. Then 7/1 = 7.
   concept: Density
@@ -307,7 +304,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the mean sample density in g/mL. x = sample mass in g. y = displaced volume in mL. The recorded y is 1. The original x of 11 was two units too high. Use the
-    corrected x. Give the number only, rounded to three decimal places if needed.
+    corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Density. R = x/y. Correct x to 11 − 2 = 9. Then 9/1 = 9.
   concept: Density
@@ -320,7 +317,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the mean sample density in g/mL. x = sample mass in g. y = displaced volume in mL. The recorded y is 5. The original x of 11 was two units too high. Use the
-    corrected x. Give the number only, rounded to three decimal places if needed.
+    corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Density. R = x/y. Correct x to 11 − 2 = 9. Then 9/5 = 1.8.
   concept: Density
@@ -333,7 +330,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the mean sample density in g/mL. x = sample mass in g. y = displaced volume in mL. The recorded y is 9. The original x of 7 was two units too high. Use the
-    corrected x. Give the number only, rounded to three decimal places if needed.
+    corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Density. R = x/y. Correct x to 7 − 2 = 5. Then 5/9 = 0.556.
   concept: Density
@@ -346,7 +343,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the mean sample density in g/mL. x = sample mass in g. y = displaced volume in mL. The recorded y is 8. The original x of 7 was two units too high. Use the
-    corrected x. Give the number only, rounded to three decimal places if needed.
+    corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Density. R = x/y. Correct x to 7 − 2 = 5. Then 5/8 = 0.625.
   concept: Density
@@ -359,7 +356,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the mean sample density in g/mL. x = sample mass in g. y = displaced volume in mL. The recorded y is 3. The original x of 9 was two units too high. Use the
-    corrected x. Give the number only, rounded to three decimal places if needed.
+    corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Density. R = x/y. Correct x to 9 − 2 = 7. Then 7/3 = 2.333.
   concept: Density
@@ -372,7 +369,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the mean sample density in g/mL. x = sample mass in g. y = displaced volume in mL. The recorded y is 6. The original x of 10 was two units too high. Use the
-    corrected x. Give the number only, rounded to three decimal places if needed.
+    corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Density. R = x/y. Correct x to 10 − 2 = 8. Then 8/6 = 1.333.
   concept: Density
@@ -385,7 +382,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the mean sample density in g/mL. x = sample mass in g. y = displaced volume in mL. The recorded y is 5. The original x of 3 was two units too high. Use the
-    corrected x. Give the number only, rounded to three decimal places if needed.
+    corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Density. R = x/y. Correct x to 3 − 2 = 1. Then 1/5 = 0.2.
   concept: Density
@@ -398,7 +395,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the mean sample density in g/mL. x = sample mass in g. y = displaced volume in mL. The recorded y is 6. The original x of 4 was two units too high. Use the
-    corrected x. Give the number only, rounded to three decimal places if needed.
+    corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Density. R = x/y. Correct x to 4 − 2 = 2. Then 2/6 = 0.333.
   concept: Density
@@ -411,7 +408,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the mean sample density in g/mL. x = sample mass in g. y = displaced volume in mL. The recorded y is 2. The original x of 9 was two units too high. Use the
-    corrected x. Give the number only, rounded to three decimal places if needed.
+    corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Density. R = x/y. Correct x to 9 − 2 = 7. Then 7/2 = 3.5.
   concept: Density
@@ -424,7 +421,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the mean sample density in g/mL. x = sample mass in g. y = displaced volume in mL. The recorded y is 2. The original x of 7 was two units too high. Use the
-    corrected x. Give the number only, rounded to three decimal places if needed.
+    corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Density. R = x/y. Correct x to 7 − 2 = 5. Then 5/2 = 2.5.
   concept: Density
@@ -437,7 +434,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the mean sample density in g/mL. x = sample mass in g. y = displaced volume in mL. The recorded y is 8. The original x of 8 was two units too high. Use the
-    corrected x. Give the number only, rounded to three decimal places if needed.
+    corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Density. R = x/y. Correct x to 8 − 2 = 6. Then 6/8 = 0.75.
   concept: Density
@@ -450,7 +447,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the mean sample density in g/mL. x = sample mass in g. y = displaced volume in mL. The recorded y is 7. The original x of 4 was two units too high. Use the
-    corrected x. Give the number only, rounded to three decimal places if needed.
+    corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Density. R = x/y. Correct x to 4 − 2 = 2. Then 2/7 = 0.286.
   concept: Density
@@ -808,8 +805,6 @@ For additive volumes, total density equals a volume-weighted mean of component d
 ## Density · intensive property
 
 {{Intensive property|Property independent of sample amount for a uniform substance under identical conditions}}. Find the mean sample density in g/mL. x = sample mass in g. y = displaced volume in mL.
-
-With x = 6 and y = 3, the calculation gives `6/3 = 2`. Hold y at 3 and raise x to 7. The result becomes `7/3 = 2.333`. The change attributable to this one input under the stated model is **0.333**.
 
 Use the change in liquid reading. The final cylinder reading includes the original liquid.
 

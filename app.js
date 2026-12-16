@@ -5,10 +5,8 @@
   const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
   const own = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
   const safeId = id => typeof id === 'string' && id.trim() === id && id.length > 0 && id.length <= 200 && !/[\u0000-\u001f\u007f]/.test(id) && !['__proto__', 'constructor', 'prototype'].includes(id) && !own(Object.prototype,id);
-  const text = value => value == null ? '' : value instanceof Date ? value.toISOString().slice(0, 10) : typeof value === 'object' ? (Array.isArray(value) ? value.map(text).join(' · ') : '') : mask(value);
+  const text = value => value == null ? '' : value instanceof Date ? value.toISOString().slice(0, 10) : typeof value === 'object' ? (Array.isArray(value) ? value.map(text).join(' · ') : '') : String(value);
   const esc = value => text(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const verifierMasks=new Set(['Jerwin B. Hallasgo']);
-  const mask=value=>{let s=String(value);for(const name of verifierMasks)s=s.replace(new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),'HALLWENG');return s;};
   const SUBJECTS = ['Mathematics', 'Statistics and Probability', 'Physics'];
   const pillars = Object.freeze(['academics', 'skills', 'business']);
   const validPillar = value => pillars.includes(value);
@@ -156,7 +154,7 @@
     }
 
     const BOOKMARK_TYPES = ['topics', 'formulas', 'terms', 'questions'];
-    const cleanBookmarkText = value => typeof value === 'string' ? mask(value.trim().slice(0, 12000)) : '';
+    const cleanBookmarkText = value => typeof value === 'string' ? value.trim().slice(0, 12000) : '';
 
     function cleanBookmark(kind, item) {
       if (kind === 'topics') return safeId(item) ? item : null;
@@ -204,7 +202,7 @@
 
   const Transfer = (() => {
     function encodeProgress(progress,bookmarks) {
-      const bytes = new TextEncoder().encode(mask(JSON.stringify({...normalizeProgress(progress),bookmarks:normalizeBookmarks(bookmarks)})));
+      const bytes = new TextEncoder().encode(JSON.stringify({...normalizeProgress(progress),bookmarks:normalizeBookmarks(bookmarks)}));
       let binary = '';
       for (const byte of bytes) binary += String.fromCharCode(byte);
       return btoa(binary);
@@ -218,7 +216,7 @@
       let raw;
       try { raw = new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(binary, c => c.charCodeAt(0))); }
       catch (_) { raw = binary; } // Compatibility with earlier btoa(JSON.stringify(...)) exports.
-      const value = JSON.parse(mask(raw));
+      const value = JSON.parse(raw);
       if(!record(value))throw Error('Invalid progress object');
       if(own(value,'schemaVersion') && value.schemaVersion===4 && (!own(value,'bestQuiz')||!own(value,'lastTopic')))throw Error('Incomplete snapshot');
       if(own(value,'schemaVersion')&&(!Number.isInteger(value.schemaVersion)||value.schemaVersion>4||value.schemaVersion<1))throw Error('Unsupported schema');
@@ -294,7 +292,7 @@
     function shareMessage(topic,readerMode,link,packTitle){
       const modes={full:'Full Reader',quick:'Quick Review',flip:'Flip Cards',cram:'Cram Mode',book:'Book'};
 
-      return mask(topic?`HALLWENG — ${topic.meta.title} (${topic.meta.subject})\n${measured(topic)?'Study notes, worked solutions and practice.':'Reading notes and practical frameworks.'} Try ${modes[readerMode]||'Full Reader'}.\nFree · No login · No ads\n${link}`:`HALLWENG — ${packTitle||'Academics, Skills and Business'}\nFree learning and practical frameworks. No login · No ads\n${link}`);
+      return topic?`HALLWENG — ${topic.meta.title} (${topic.meta.subject})\n${measured(topic)?'Study notes, worked solutions and practice.':'Reading notes and practical frameworks.'} Try ${modes[readerMode]||'Full Reader'}.\nFree · No login · No ads\n${link}`:`HALLWENG — ${packTitle||'Academics, Skills and Business'}\nFree learning and practical frameworks. No login · No ads\n${link}`;
     }
     return Object.freeze({encodeProgress,decodeProgress,storeImport,shareMessage});
   })();
@@ -310,12 +308,16 @@
         field(body, 1)];
     }
 
+    function normalize(value) {
+      return text(value).normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+    }
+
     function indexed(entry) {
       const f=makeSearchFields(entry,'');
-      f.push({value:entry.keywords,weight:4},{value:entry.aliases.join(' '),weight:7},{value:entry.track,weight:3});
+      f.push({value:text(entry.keywords),weight:4},{value:list(entry.aliases).join(' '),weight:7},{value:text(entry.track),weight:3},{value:text(entry.id),weight:6});
       for(const field of f){
-        field.lower=field.value.toLowerCase();
-        field.words=field.lower.split(/[^a-z0-9]+/);
+        field.lower=normalize(field.value);
+        field.words=field.lower.split(' ');
       }
       return f;
     }
@@ -353,7 +355,7 @@
         return [{ topic, score, snippet: snippet(preview?.value || topic.meta.summary || topic.body, normalized) }];
       }).sort((a, b) => b.score - a.score);
     }
-    return Object.freeze({indexed,rankTopics,editDistanceOne,snippet});
+    return Object.freeze({indexed,rankTopics,editDistanceOne,snippet,normalize});
   })();
   const {indexed,rankTopics,editDistanceOne,snippet} = CatalogSearch;
 
@@ -412,13 +414,7 @@
         if(typeof p.problem!=='string'||!p.problem.trim()||!text(p.answer).trim())throw new Error('Worked problem requires a problem and answer');
       }
       meta.subject = subjectName(meta.subject);
-      if(typeof meta.verified_by==='string'&&meta.verified_by.trim()&&meta.verified_by.trim().length<=200&&meta.verified_by.trim().toLowerCase()!=='hallweng')verifierMasks.add(meta.verified_by.trim());
-      if(meta.verified_by)meta.verified_by='HALLWENG';
-      const body=mask(match[2]);
-      // Render-time mask: original files, IDs and licenses are unchanged.
-      function maskValues(value,depth=0){if(depth>25)throw Error('Topic metadata is too deeply nested');if(typeof value==='string')return mask(value);if(Array.isArray(value))return value.map(v=>maskValues(v,depth+1));if(record(value))return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,maskValues(v,depth+1)]));return value;}
-      const displayMeta=maskValues(meta);displayMeta.id=meta.id;
-      return { path, pdf:typeof entry.pdf==='string'?entry.pdf:null, order:Number.isInteger(entry.order)?entry.order:0, meta:displayMeta, body };
+      return { path, pdf:typeof entry.pdf==='string'?entry.pdf:null, order:Number.isInteger(entry.order)?entry.order:0, meta, body:match[2] };
     }
 
     function validateCatalog(data) {
@@ -518,7 +514,7 @@
     return;
   }
 
-  const RELEASE = 'hallweng-20261217-r4c';
+  const RELEASE = 'hallweng-20261217-r4d';
   const GUIDED_CASE_PILOT = false;
   if (document.documentElement.dataset.p001AppRelease === RELEASE) return;
   document.documentElement.dataset.p001AppRelease = RELEASE;
@@ -542,9 +538,9 @@
   const contextAliases = {senior_high: CONTEXTS[0], college_broad: CONTEXTS[1], review_college: CONTEXTS[2]};
   let context = CONTEXTS.includes(storedContext) ? storedContext : (own(contextAliases, storedContext) ? contextAliases[storedContext] : CONTEXTS[1]);
   const PILLAR_INFO = Object.freeze({
-    academics: { title: 'Academics', focus: 'All students & self-learners', description: 'Foundations in Mathematics, Statistics and Probability, and Physics for students across majors, entrance and board examinees, and independent learners.', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5-9 5-9-5zm4 3v6c3 3 7 3 10 0v-6m4-3v8"/></svg>', planned: [] },
+    academics: { title: 'Academics', focus: 'All students & self-learners', description: 'Focused review in school subjects, engineering foundations and entrance preparation. Browse by study level or search all topics.', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5-9 5-9-5zm4 3v6c3 3 7 3 10 0v-6m4-3v8"/></svg>', planned: [] },
     skills: { title: 'Skills', focus: 'Freelancers', description: 'A workspace for building practical, independent professional skills.', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18m-11 0v3h4v-3"/></svg>', planned: ['Service & Pricing Foundations', 'Client Communication', 'Portfolio & Proof', 'Getting Paid & Admin', 'Practical Skill Tracks'] },
-    business: { title: 'Business', focus: 'Gold Standard — Aspiring Entrepreneurs', description: 'A workspace for building disciplined, evidence-based businesses.', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 16v-4h4v4m2 0V8h4v8m2 0V4h4v12"/></svg>', planned: ['Validate the Opportunity', 'Offer, Pricing & Positioning', 'Operations & Systems', 'Finance & Cashflow', 'Growth & Distribution'] }
+    business: { title: 'Business', focus: 'Business learners and aspiring entrepreneurs', description: 'A workspace for building disciplined, evidence-based businesses.', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 16v-4h4v4m2 0V8h4v8m2 0V4h4v12"/></svg>', planned: ['Validate the Opportunity', 'Offer, Pricing & Positioning', 'Operations & Systems', 'Finance & Cashflow', 'Growth & Distribution'] }
   });
   let activePillar = validPillar(storage.get('p001_active_pillar')) ? storage.get('p001_active_pillar') : 'academics';
   // Main view is independent of the last persisted pillar. Review and bookmarks
@@ -619,7 +615,22 @@
     const take=(items,base)=>{
       if(!items.length||!base)return [];
       const offset=((level-1)*7)%items.length;
-      return items.slice(offset).concat(items.slice(0,offset)).slice(0,base);
+      const rotated = items.slice(offset).concat(items.slice(0,offset));
+      if (mode !== 'quiz' || topic.meta.pillar !== 'skills') return rotated.slice(0,base);
+      const groups = new Map();
+      for (const item of rotated) {
+        const key = item.concept || item.id;
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(item);
+      }
+      const selected = [];
+      for (let round = 0; selected.length < Math.min(base,rotated.length); round++) {
+        for (const group of groups.values()) {
+          if (group[round]) selected.push(group[round]);
+          if (selected.length === base) break;
+        }
+      }
+      return selected;
     };
     if(mode==='quiz'){
       const mc=difficulty==='easy'?10:difficulty==='medium'?20:0, id=difficulty==='medium'?5:difficulty==='hard'?30:0;
@@ -711,11 +722,11 @@
 
   function canonicalUrl(){const url=new URL('./',location.href);url.search='';url.hash='';return url.href;}
   function topicUrl(id){return `${canonicalUrl()}#topic=${encodeURIComponent(id)}`;}
-  function openPack(id,{updateHash=true}={}){if(!own(PACKS,id))return false;openPillar('academics',{updateHash:false,focus:false});activePack=id;const pack=PACKS[id];if(updateHash){const u=new URL(location.href);u.hash=`pack=${id}`;history.pushState(null,'',u);}const available=pack.ids.map(topicById).filter(Boolean);$('reader').innerHTML=`<div class="welcome-hub"><button type="button" data-home class="pillar-back">← Back to Hello there :)</button><p class="eyebrow">CLASSROOM STUDY PACK</p><h1>${esc(pack.title)}</h1><p>${available.length} of ${pack.ids.length} curated topics loaded. This pack is a selection of foundation lessons, not an official syllabus endorsement.</p>${available.map(t=>`<button type="button" class="queue-topic" data-topic="${esc(t.meta.id)}"><span>${esc(t.meta.title)}</span>→</button>`).join('')}<button type="button" data-copy-pack="${id}">Copy pack link</button></div>`;document.title=`${pack.title} — HALLWENG`;return true;}
+  function openPack(id,{updateHash=true}={}){if(!own(PACKS,id))return false;openPillar('academics',{updateHash:false,focus:false});activePack=id;const pack=PACKS[id];if(updateHash){const u=new URL(location.href);u.hash=`pack=${id}`;history.pushState(null,'',u);}const available=pack.ids.map(topicById).filter(Boolean);$('reader').innerHTML=`<div class="welcome-hub"><button type="button" data-home class="pillar-back">← Back to home</button><p class="eyebrow">CLASSROOM STUDY PACK</p><h1>${esc(pack.title)}</h1><p>${available.length} of ${pack.ids.length} curated topics loaded. This pack is a selection of foundation lessons, not an official syllabus endorsement.</p>${available.map(t=>`<button type="button" class="queue-topic" data-topic="${esc(t.meta.id)}"><span>${esc(t.meta.title)}</span>→</button>`).join('')}<button type="button" data-copy-pack="${id}">Copy pack link</button></div>`;document.title=`${pack.title} — HALLWENG`;return true;}
   function impactData(){const records=state.progress;const academicOnly=obj=>Object.fromEntries(Object.entries(obj).filter(([id])=>measured(topicById(id))));return {schemaVersion:4,concepts:concepts(),topicsVisited:records.visited.filter(id=>measured(topicById(id))).length,bestQuiz:academicOnly(records.bestQuiz),levels:academicOnly(records.levels),mastery:{best:academicOnly(records.mastery.best),cleared:Object.fromEntries(Object.entries(academicOnly(records.mastery.items)).map(([id,items])=>[id,{attempted:Object.keys(items).length,cleared:Object.values(items).filter(r=>r.cleared).length}]))},rootCauses:academicOnly(records.rootCauses),activity:records.activity,bookmarkCounts:Object.fromEntries(BOOKMARK_TYPES.map(k=>[k,bookmarks[k].length]))};}
   function renderTrust(){
     restoreConnectionLine();state.currentId=null;activePack=null;readerMode='full';$('reader').classList.remove('quick-review');$('reader').dataset.readerMode='full';++bookletRequest;bookletAbort?.abort();$('study-layout').dataset.page='home';document.title='Trust & adoption — HALLWENG';
-    $('reader').innerHTML=`<div class="trust-page"><button type="button" data-home class="pillar-back">← Back to Hello there :)</button><p class="eyebrow">HALLWENG / TRUST & GOVERNANCE</p><h1>Trust Charter</h1><div class="summary"><strong>Free forever · No login · No ads · No personal data collection by the app · Openly licensed educational content where indicated.</strong><p>Progress stays in this browser unless you export or share it. GitHub Pages and external library hosts may process ordinary network requests. No analytics integration is enabled. UI branding does not change original authorship or license obligations.</p></div><h2>Accessibility & control</h2><label class="check-label"><input type="checkbox" id="low-data" ${lowData?'checked':''}> Low-data / reduced visual effects mode</label><p class="when">Text-first lessons; PDFs are checked only when Book mode is selected. This is not an offline PWA.</p><button type="button" data-clear-local>Clear my HALLWENG data</button><h2>Local impact & portfolio</h2><p>Export Academic and English mastery, root-cause counts and activity without account data. English includes practice. Other Skills and Business lessons are reading-only.</p><button type="button" data-info="portfolio">Open Impact Ledger →</button><h2>School adoption & study packs</h2><p>Use curated topic links, printable reviewers and available companion PDFs. Confirm alignment with your own syllabus. Content retains the license declared in each topic; preserve attribution when redistributing. Report corrections with topic ID and section. Review changes through GitHub pull requests, update verification metadata, and validate schema and answer keys before publishing.</p>${Object.entries(PACKS).map(([id,p])=>`<button class="queue-topic" type="button" data-pack="${id}"><span>${esc(p.title)}</span>→</button>`).join('')}<h2>V2 gate</h2><p>Offline PWA/APK, community contributions and expanded tracks are deferred. Evaluate actual learning outcomes, content accuracy and device performance before expanding.</p><p class="when">Public Markdown and repository URLs can identify their author. The UI mask does not anonymize Git history or original content files.</p></div>`;
+    $('reader').innerHTML=`<div class="trust-page"><button type="button" data-home class="pillar-back">← Back to home</button><p class="eyebrow">HALLWENG / TRUST & GOVERNANCE</p><h1>Trust Charter</h1><div class="summary"><strong>Free forever · No login · No ads · No personal data collection by the app · Openly licensed educational content where indicated.</strong><p>Progress stays in this browser unless you export or share it. GitHub Pages and external library hosts may process ordinary network requests. No analytics integration is enabled. UI branding does not change original authorship or license obligations.</p></div><h2>Accessibility & control</h2><label class="check-label"><input type="checkbox" id="low-data" ${lowData?'checked':''}> Low-data / reduced visual effects mode</label><p class="when">Text-first lessons; PDFs are checked only when Book mode is selected. This is not an offline PWA.</p><button type="button" data-clear-local>Clear my HALLWENG data</button><h2>Local impact & portfolio</h2><p>Export Academic and English mastery, root-cause counts and activity without account data. English includes practice. Other Skills and Business lessons are reading-only.</p><button type="button" data-info="portfolio">Open Impact Ledger →</button><h2>School adoption & study packs</h2><p>Use curated topic links, printable reviewers and available companion PDFs. Confirm alignment with your own syllabus. Content retains the license declared in each topic; preserve attribution when redistributing. Report corrections with topic ID and section. Review changes through GitHub pull requests, update verification metadata, and validate schema and answer keys before publishing.</p>${Object.entries(PACKS).map(([id,p])=>`<button class="queue-topic" type="button" data-pack="${id}"><span>${esc(p.title)}</span>→</button>`).join('')}<h2>V2 gate</h2><p>Offline PWA/APK, community contributions and expanded tracks are deferred. Evaluate actual learning outcomes, content accuracy and device performance before expanding.</p><p class="when">Public Markdown and repository URLs can identify their author. Shared links contain this site’s public address. Earlier revisions remain in Git history.</p></div>`;
   }
   function renderPortfolio(){
     restoreConnectionLine();state.currentId=null;activePack=null;readerMode='full';$('reader').classList.remove('quick-review');$('reader').dataset.readerMode='full';++bookletRequest;bookletAbort?.abort();$('study-layout').dataset.page='home';document.title='Impact Ledger — HALLWENG';const d=impactData();
@@ -725,7 +736,7 @@
   function openInfo(view,{updateHash=true}={}){
     cancelNavigation();if(!['trust','portfolio'].includes(view))return;restoreConnectionLine();if(mobile.matches)closeDrawer(false);baseView=view;panelView='menu';openBook=null;bookFilter='';if(updateHash){const u=new URL(location.href);u.hash=`view=${view}`;history.pushState(null,'',u);}if(view==='trust')renderTrust();else renderPortfolio();renderSidebar();renderResume();resetScroll();$('reader').focus({preventScroll:true});}
   function clearLocal(){if(!window.confirm('Clear HALLWENG progress, bookmarks, study levels and preferences on this browser? This cannot be undone. Export first if you want a backup.'))return;clearTimeout(pendingWrite);pendingWrite=0;for(const k of [backupKey,'p001_progress','p001_bookmarks','p001_theme','p001_student_context','p001_active_pillar','p001_visited','p001_low_data'])try{localStorage.removeItem(k);}catch(_){}state.progress=normalizeProgress({});bookmarks=normalizeBookmarks({});context=CONTEXTS[1];activePillar='academics';lowData=false;document.documentElement.dataset.lowData='false';$('student-context').value=context;setTheme('white',false);goHome();notify('Local HALLWENG data cleared.');}
-  function copyStudyPack(){const ids=[...$('reader').querySelectorAll('[data-pack-topic]:checked')].map(x=>x.dataset.packTopic).filter(id=>topicById(id));if(!ids.length){notify('Select at least one topic.');return;}const include=$('pack-progress')?.checked;const p={version:1,brand:'HALLWENG',site:canonicalUrl(),topics:ids.map(id=>({id,url:topicUrl(id)})),bookmarks:{topics:bookmarks.topics.filter(id=>ids.includes(id)),formulas:bookmarks.formulas.filter(x=>ids.includes(x.topicId)&&list(topicById(x.topicId)?.meta.formulas).some(f=>text(f.name)===x.name&&text(f.expr)===x.expr)).map(x=>({topicId:x.topicId,name:x.name})),terms:bookmarks.terms.filter(x=>ids.includes(x.topicId)&&list(topicById(x.topicId)?.meta.key_terms).some(k=>text(k.term)===x.term)),questions:bookmarks.questions.filter(x=>ids.includes(x.topicId)&&assessmentBank(topicById(x.topicId)).some(q=>q.id===x.questionId)).map(x=>({topicId:x.topicId,questionId:x.questionId}))},...(include?{bestQuiz:Object.fromEntries(ids.filter(id=>measured(topicById(id))&&own(state.progress.bestQuiz,id)).map(id=>[id,state.progress.bestQuiz[id]]))}:{})};copyText(mask(JSON.stringify(p)),'Study Pack Code copied.');}
+  function copyStudyPack(){const ids=[...$('reader').querySelectorAll('[data-pack-topic]:checked')].map(x=>x.dataset.packTopic).filter(id=>topicById(id));if(!ids.length){notify('Select at least one topic.');return;}const include=$('pack-progress')?.checked;const p={version:1,brand:'HALLWENG',site:canonicalUrl(),topics:ids.map(id=>({id,url:topicUrl(id)})),bookmarks:{topics:bookmarks.topics.filter(id=>ids.includes(id)),formulas:bookmarks.formulas.filter(x=>ids.includes(x.topicId)&&list(topicById(x.topicId)?.meta.formulas).some(f=>text(f.name)===x.name&&text(f.expr)===x.expr)).map(x=>({topicId:x.topicId,name:x.name})),terms:bookmarks.terms.filter(x=>ids.includes(x.topicId)&&list(topicById(x.topicId)?.meta.key_terms).some(k=>text(k.term)===x.term)),questions:bookmarks.questions.filter(x=>ids.includes(x.topicId)&&assessmentBank(topicById(x.topicId)).some(q=>q.id===x.questionId)).map(x=>({topicId:x.topicId,questionId:x.questionId}))},...(include?{bestQuiz:Object.fromEntries(ids.filter(id=>measured(topicById(id))&&own(state.progress.bestQuiz,id)).map(id=>[id,state.progress.bestQuiz[id]]))}:{})};copyText(JSON.stringify(p),'Study Pack Code copied.');}
 
   // Assessment adapter: no network, no generated numerical answer keys. IDs are
   // deterministic across reloads; authored IDs are retained for old bookmarks.
@@ -1137,9 +1148,9 @@
     cleanAssessmentState(state.progress);
     const questionCount=bookmarks.questions.length;
     bookmarks.questions=bookmarks.questions.filter(item=>!isReadingOnlyId(item.topicId));
-    if(questionCount!==bookmarks.questions.length)storage.set(BOOKMARK_KEY,mask(JSON.stringify(bookmarks)));
+    if(questionCount!==bookmarks.questions.length)storage.set(BOOKMARK_KEY,JSON.stringify(bookmarks));
     state.progress.bookmarks = normalizeBookmarks(bookmarks);
-    const raw = mask(JSON.stringify(state.progress));
+    const raw = JSON.stringify(state.progress);
     // Keep the previous readable snapshot if this one exceeds the import budget.
     const saved = new TextEncoder().encode(raw).length <= 3000000 && storage.set('p001_progress', raw);
     if (!saved) notify('Progress is available for this session only. Export a copy before leaving.');
@@ -1152,7 +1163,7 @@
     box.classList.toggle('hidden', !message);
     if (!message) return;
     const p = document.createElement('div');
-    p.textContent = mask(message);
+    p.textContent = message;
     box.append(p);
     if (failed.length) {
       const details = document.createElement('details');
@@ -1162,7 +1173,7 @@
       const ul = document.createElement('ul');
       for (const entry of failed) {
         const li = document.createElement('li');
-        li.textContent = mask(`${entry.path}: ${entry.reason}`);
+        li.textContent = `${entry.path}: ${entry.reason}`;
         ul.append(li);
       }
       details.append(ul);
@@ -1182,7 +1193,7 @@
     }
   }
 
-  const manifestHash='df7b7988d7b4afa31538d917f97c6aff925efb1bdc34be41a5b58d94f9b9e738';
+  const manifestHash='764af2561ebd04223fbaa6bd42e14f21b2c6c312dda4566c5c6c3427d9873c9b';
   const catalog=new Map(), transfers=new Map();
   let worker, serial=0, navigation=0, faults=0;
   function sendJob(entry,pdf=false) {
@@ -1238,13 +1249,13 @@
   const GuidedCases = (() => {
     const bindings = new Map([
       ["math-functions", {subject: "Mathematics", model: "printCost", revision: 1,
-        lessonSha256: "5b75c0cf3bd2d4367312120306c4d27602ed6a5f6447b42799e118826fce2c7e",
+        lessonSha256: "dba3ee779eade9df1a83c19c08fda74fd3554bb7d8c6ea22cc1b3fddc6ee6b6d",
         path: "guided-cases/math-functions.json",
-        sha256: "ac79a89349347ccb66012b9f5e8f76fa8984b58052185eb406a6a94383ce2cad"}],
+        sha256: "ed293628fc9a55e538582e1f7cfec529ca355ed055f3d15d9bf080ed4ebefb8d"}],
       ["production-planning", {subject: "Industrial Engineering", model: "linePace", revision: 1,
-        lessonSha256: "b25cc2e60fd76f48b306bbd557925e3053d24a428ef66d92a948372a8d47aabc",
+        lessonSha256: "b61db77e31282ff4a5a31003da9934bea880c9f4ca1e54d4b52531a5c059ed81",
         path: "guided-cases/production-planning.json",
-        sha256: "6b70f46f265bbb58951e2d0a9cd3af2c03ed31e10e31083e8525202ac13f5c56"}],
+        sha256: "85f07ad9ea35c1be57eda992454f84ccf8566b69a5ec4746c7aaad78551c2f5e"}],
       ["business-turn-ideas-alive-unit-economics-and-pilot-launch", {subject: "Business", model: "lunchMargin", revision: 1,
         lessonSha256: "61398e81c9f2cc4a01844ec8132e55c24087a1feb88f30113a92645b6e86c038",
         path: "guided-cases/business-turn-ideas-alive-unit-economics-and-pilot-launch.json",
@@ -1589,12 +1600,12 @@
   }
   function applyImport(imported,rollback=false){
     if(!flushProgress())throw Error('Unsaved local changes');
-    const old=mask(JSON.stringify({...state.progress,bookmarks}));
+    const old=JSON.stringify({...state.progress,bookmarks});
     if(!rollback&&new TextEncoder().encode(old).length>3000000)throw Error('Snapshot exceeds the recovery budget');
     const next=normalizeBookmarks(imported.bookmarks??bookmarks);
     next.questions=next.questions.filter(x=>!isReadingOnlyId(x.topicId));
     const clean=cleanAssessmentState({...imported,bookmarks:next});
-    storeImport(storage,mask(JSON.stringify(clean)),next,old,rollback);
+    storeImport(storage,JSON.stringify(clean),next,old,rollback);
     state.progress=clean;bookmarks=next;syncBookmarkButtons();renderSidebar();renderResume();
     if(baseView==='portfolio')renderPortfolio();
   }
@@ -1964,7 +1975,7 @@
     }
     if (!academic) {
       const info=PILLAR_INFO[activePillar];
-      nav.innerHTML=`<button type="button" class="back-shelf" data-home>← Back to Hello there :)</button><p class="workspace-hint">${esc(info.focus)} · Reading library</p><section class="workspace-sidebar-plan" aria-label="Published lessons">${readingLibrary(activePillar,true)}</section>`;
+      nav.innerHTML=`<button type="button" class="back-shelf" data-home>← Back to home</button><p class="workspace-hint">${esc(info.focus)} · Reading library</p><section class="workspace-sidebar-plan" aria-label="Published lessons">${readingLibrary(activePillar,true)}</section>`;
       renderMenu(nav);return;
     }
     const groups = groupedTopics();
@@ -2103,7 +2114,7 @@
   }
 
   function pillarButtons() {
-    const previews = {academics:['Students · Courses · Entrance prep','81 topics · Bookshelf · Quizzes'],skills:['Freelancers · Practical capability','Freelancing foundations · Client workflow'],business:['Aspiring Entrepreneurs · Gold Standard','Validation · Pricing · Operations']};
+    const previews = {academics:['Students · Courses · Entrance prep','81 topics · Bookshelf · Quizzes'],skills:['Freelancers · Practical capability','English practice · Communication · Practical skills'],business:['Entrepreneurship and business decisions','Validation · Pricing · Operations']};
     return `<nav class="pillar-access" aria-label="Learning pillars">${pillars.map(id => {
       const info = PILLAR_INFO[id]; const [audience,preview] = previews[id];
       return `<div class="pillar-choice"><button type="button" class="pillar-button" data-pillar="${id}" aria-label="${esc(info.title+' — '+audience)}"${!workspacePillar() && id==='academics'?' id="start-first"':''}${workspacePillar()===id?' aria-current="page"':''}>${info.icon}<strong>${esc(info.title)}</strong><span class="pillar-arrow" aria-hidden="true">→</span></button><span class="pillar-preview">${esc(preview)}</span></div>`;
@@ -2119,11 +2130,10 @@
     $('study-layout').dataset.page = info ? 'pillar' : 'home';
     document.title = info ? `${info.title} — HALLWENG` : 'HALLWENG — Academics · Skills · Business';
     if (!info) {
-      // The base route deliberately contains only the greeting and pillar controls.
       // Keep the live landing DOM when asynchronous topic loading completes.
       // This preserves keyboard focus and avoids replaying the entrance animation.
       if (!$('reader').querySelector('.minimal-landing .pillar-button:not(:disabled)')) {
-        $('reader').innerHTML = `<div class="empty-state welcome-hub pillar-hub minimal-landing"><h1>Hello there :)</h1><p class="pillar-prompt">What are we building today?</p>${pillarButtons(true)}</div>`;
+        $('reader').innerHTML = `<div class="empty-state welcome-hub pillar-hub minimal-landing"><h1>Learn with HALLWENG</h1><p class="pillar-prompt">Free review lessons, practice and printable guides for academics, practical skills and business.</p>${pillarButtons(true)}<button type="button" class="primary-btn landing-search" data-find-lesson>Find a lesson</button></div>`;
       }
     } else {
       const academicCount = state.topics.filter(t => pillarOf(t)==='academics' && topicRelevant(t)).length;
@@ -2132,7 +2142,7 @@
       const workspace = workspacePillar() === 'academics'
         ? `<section class="pillar-workspace academic-workspace"><p class="eyebrow">YOUR STUDY LEVEL</p><label class="sr-only" for="home-context">Choose study level</label><select id="home-context">${CONTEXTS.map(c=>`<option${c===context?' selected':''}>${esc(c)}</option>`).join('')}</select><p class="when">${academicCount} of ${academicTotal} loaded academic topics available at this level.</p><button type="button" id="home-shelf" class="primary-btn">Open Bookshelf →</button></section>`
         : `<section class="pillar-workspace"><p class="eyebrow">READING LIBRARY</p><p class="muted">${workspacePillar()==='skills'?'Read practical guides. English also offers quizzes and review.':'Read practical guides without grades or scores.'}</p>${readingLibrary(workspacePillar())}</section>`;
-      $('reader').innerHTML = `<div class="empty-state welcome-hub pillar-hub pillar-workspace-page"><button type="button" class="pillar-back" data-home>← Back to Hello there :)</button><p class="eyebrow">HALLWENG / ${esc(info.title.toUpperCase())}</p><h1>${esc(info.title)}</h1><p class="pillar-prompt">${esc(info.focus)}</p>${pillarButtons()}<p class="intro">${esc(info.description)}</p>${workspace}</div>`;
+      $('reader').innerHTML = `<div class="empty-state welcome-hub pillar-hub pillar-workspace-page"><button type="button" class="pillar-back" data-home>← Back to home</button><p class="eyebrow">HALLWENG / ${esc(info.title.toUpperCase())}</p><h1>${esc(info.title)}</h1><p class="pillar-prompt">${esc(info.focus)}</p>${pillarButtons()}<p class="intro">${esc(info.description)}</p>${workspace}</div>`;
     }
     storage.set('p001_visited', 'true');
     renderSidebar(); renderResume(); if(scroll) resetScroll();
@@ -2272,7 +2282,7 @@
       setupRecallExtension();
       recallTokens = [];
       const template = document.createElement('template');
-      template.innerHTML = window.marked.parse(mask(body || ''), { gfm: true, async: false });
+      template.innerHTML = window.marked.parse(body || '', { gfm: true, async: false });
       const allowed = new Set('A P H1 H2 H3 H4 H5 H6 UL OL LI STRONG EM B I DEL S BLOCKQUOTE PRE CODE HR BR TABLE THEAD TBODY TFOOT TR TH TD IMG SPAN DIV SUP SUB KBD MARK DL DT DD INPUT'.split(' '));
       const drop = new Set('SCRIPT STYLE IFRAME OBJECT EMBED SVG MATH LINK META BASE FORM TEXTAREA SELECT BUTTON TEMPLATE NOSCRIPT'.split(' '));
       const safeUrl = (value, image = false) => {
@@ -2410,11 +2420,12 @@
       return `<div class="problem-card" data-problem="${esc(p.id || index + 1)}" data-problem-index="${index}"><div class="card-kicker"><span>Worked problem ${String(index + 1).padStart(2, '0')}</span><span>${steps.length} ${steps.length === 1 ? 'step' : 'steps'}</span></div><h3>${esc(p.problem)}</h3><dl class="problem-data"><dt>Given</dt><dd>${esc(p.given) || '—'}</dd><dt>Required</dt><dd>${esc(p.required) || '—'}</dd></dl><div class="steps-wrap" id="steps-${index}">${steps.map((s, i) => `<div class="step-item" data-step="${i}"><strong>Step ${i + 1}</strong>${esc(s)}</div>`).join('')}</div><div class="step-actions"><button type="button" class="reveal-next" aria-controls="steps-${index} answer-${index}">${steps.length ? 'Reveal Next Step' : 'Reveal Answer'} <span aria-hidden="true">→</span></button><button type="button" class="expand-steps" aria-controls="steps-${index} answer-${index}">Expand All Steps</button><button type="button" class="copy-solution">Copy solution</button><span class="when step-count" aria-live="polite">${steps.length ? `0 of ${steps.length} steps` : 'Solution available'}</span></div><div id="answer-${index}" class="problem-answer hidden" aria-live="polite"><p><strong>Final answer</strong><br>${esc(p.answer)}</p>${text(p.common_mistakes) ? `<p class="mistake-note"><strong>Common mistakes:</strong> ${esc(p.common_mistakes)}</p>` : ''}</div></div>`;
     }).join('');
     const meta = [m.last_verified ? `Last verified: ${text(m.last_verified)}` : 'Last verified: Not specified', m.verified_by ? 'Verified by: HALLWENG' : 'Verifier not specified', `License: ${text(m.license) || 'Not specified'}`];
+    const modeOptions = [['full','Full Reader'],['quick','Quick Review'],['flip','Flip Cards'],['cram','Cram Mode'],['book','Book']];
     const prereqs = list(m.prerequisites).map(id => topicById(id)).filter(Boolean);
     $('reader').classList.toggle('quick-review', quickReview);
     const sections = [['overview-section','Overview'], ...(terms?[['terms-section','Key Terms']]:[]), ...(formulas?[['formulas-section','Formulas']]:[]), ...(problems?[['worked-section','Worked Problems']]:[])];
     $('reader').innerHTML = `<header class="topic-heading"><div class="meta topic-meta-strip"><span id="topic-network-slot"></span><span class="subject-crumb">${esc(m.subject)} / Study notes</span><span class="verification-meta">${meta.map(esc).join(' · ')}</span></div><div class="bookmark-card-heading topic-title-row"><h1>${esc(m.title)}</h1><div class="title-bookmark">${bookmarkButton('topics', m.id)}</div></div></header>
-      <div class="reader-actions study-toolbar"><div class="reader-modes" role="group" aria-label="Study mode">${[['full','Full Reader'],['quick','Quick Review'],['flip','Flip Cards'],['cram','Cram Mode'],['book','Book']].map(([id,label])=>`<button type="button" data-mode="${id}" aria-pressed="${readerMode===id}">${label}</button>`).join('')}</div><div class="reader-utilities">${measured(topic)?`<button type="button" id="jump-quiz" title="Go to Quiz">${actionIcons.quiz}<span class="action-long">Go to Quiz</span><span class="action-short">Quiz</span></button><button type="button" data-assessment="practice" title="Practice Problems">${actionIcons.shelf}<span class="action-long">Practice Problems</span><span class="action-short">Practice</span></button><button type="button" data-assessment="spot" title="Spot the Mistake">${actionIcons.review}<span class="action-long">Spot the Mistake</span><span class="action-short">Mistake</span></button>`:''}<button type="button" id="print-trigger" aria-haspopup="dialog" title="Print / Save PDF">${actionIcons.print}<span class="action-long">Print / Save PDF</span><span class="action-short">Print</span></button><div class="mobile-topic-bookmark">${bookmarkButton('topics', m.id)}</div></div></div>
+      <div class="reader-actions study-toolbar"><div class="reader-modes" role="group" aria-label="Study mode">${modeOptions.map(([id,label])=>`<button type="button" data-mode="${id}" aria-pressed="${readerMode===id}">${label}</button>`).join('')}</div><label class="mobile-mode-label" for="mobile-reader-mode">Reader mode <select id="mobile-reader-mode">${modeOptions.map(([id,label])=>`<option value="${id}"${readerMode===id?' selected':''}>${label}</option>`).join('')}</select></label><div class="reader-utilities">${measured(topic)?`<button type="button" id="jump-quiz" title="Go to Quiz">${actionIcons.quiz}<span class="action-long">Go to Quiz</span><span class="action-short">Quiz</span></button>`:''}<details class="reader-more"><summary>More tools</summary><div class="reader-more-actions">${measured(topic)?`<button type="button" data-assessment="practice" title="Practice Problems">${actionIcons.shelf}<span class="action-long">Practice Problems</span><span class="action-short">Practice</span></button><button type="button" data-assessment="spot" title="Spot the Mistake">${actionIcons.review}<span class="action-long">Spot the Mistake</span><span class="action-short">Mistake</span></button>`:''}<button type="button" id="print-trigger" aria-haspopup="dialog" title="Print / Save PDF">${actionIcons.print}<span class="action-long">Print / Save PDF</span><span class="action-short">Print</span></button></div></details><div class="mobile-topic-bookmark">${bookmarkButton('topics', m.id)}</div></div></div>
       <nav class="topic-anchors" aria-label="In this topic">${sections.map(([id,label])=>`<button type="button" data-section="${id}">${label}</button>`).join('')}</nav>
       <div id="overview-section" class="summary"><span class="eyebrow">THE BIG IDEA</span><p>${text(m.summary) ? esc(m.summary) : 'Read the topic notes and reference material.'}</p></div>
       ${section('Learning objectives', objectives ? `<ul>${objectives}</ul>` : '', 'data-full-only')}
@@ -2424,13 +2435,13 @@
       ${!terms && !formulas ? '<p class="sheet-empty">No formulas or key terms are listed for this topic.</p>' : ''}
       <div class="body-content" data-full-only></div>
       ${section('Step-by-step worked problems', problems ? `<button type="button" id="expand-all-problems">Expand All Steps in All Problems</button>${problems}` : '', 'id="worked-section"')}
-      <div id="alternate-reader" class="hidden"></div><button type="button" class="report-topic" data-report-topic>Report an error / Suggest correction</button><p class="print-only print-canonical">HALLWENG · <a href="${esc(topicUrl(m.id))}">#topic=${esc(m.id)} </a> · ${esc(m.license||'License not specified')}</p><section class="print-only" id="print-full-quiz">${printAuthoredQuiz(topic)}</section>`;
+      <div id="alternate-reader" class="hidden"></div><button type="button" class="report-topic" data-report-topic>Report an error / Suggest correction</button><p class="print-only print-canonical">HALLWENG · #topic=${esc(m.id)} · ${esc(m.license||'License not specified')}</p><section class="print-only" id="print-full-quiz">${printAuthoredQuiz(topic)}</section>`;
     $('topic-network-slot').replaceWith($('connection-line'));
     updateNetwork();
     try { $('reader').querySelector('.body-content').append(renderMarkdown(topic.body)); }
     catch (error) {
       console.warn('HALLWENG: Markdown rendering failed', error);
-      const p = document.createElement('p'); p.textContent = mask(topic.body); p.style.whiteSpace = 'pre-wrap';
+      const p = document.createElement('p'); p.textContent = topic.body; p.style.whiteSpace = 'pre-wrap';
       $('reader').querySelector('.body-content').append(p);
       notify('Markdown formatting was unavailable. Plain text is shown instead.');
     }
@@ -2470,6 +2481,7 @@
       if (mode === 'full') GuidedCases.mount(topic);
     }
     $('reader').dataset.readerMode=mode;$('reader').classList.toggle('quick-review',quickReview);
+    $('mobile-reader-mode').value=mode;
     for(const b of $('reader').querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
     const alternate=$('alternate-reader');alternate.classList.toggle('hidden',['full','quick'].includes(mode));
     if(mode==='flip'){flipIndex=0;renderFlip(topic);}else if(mode==='cram')renderCramReader(topic);else if(mode==='book')bookModePanel(topic);else alternate.replaceChildren();
@@ -2502,7 +2514,7 @@
   function focusQuiz() { const topic=topicById(state.currentId); if(topic) openAssessment(topic,'quiz'); }
 
   function renderSearch(query) {
-    const normalized = query.trim().toLowerCase();
+    const normalized = CatalogSearch.normalize(query);
     const tokens = normalized.split(/\s+/).filter(Boolean);
     searchHits=rankTopics(state.topics,normalized,tokens);
     const pillarHits = pillars.filter(id => !tokens.length || tokens.every(t=>`${PILLAR_INFO[id].title} ${PILLAR_INFO[id].focus} ${PILLAR_INFO[id].description} ${PILLAR_INFO[id].planned.join(' ')}`.toLowerCase().includes(t))).map(id=>({pillar:id,topic:{meta:{title:PILLAR_INFO[id].title,subject:'Workspace'}},snippet:PILLAR_INFO[id].description}));
@@ -2604,7 +2616,6 @@
   }
 
   async function copyText(value, message) {
-    value=mask(value);
     try {
       if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
       await navigator.clipboard.writeText(value);
@@ -2694,6 +2705,9 @@
     $('reader').addEventListener('focusout', e => {
       e.target.closest('.pillar-button')?.classList.remove('pillar-key-pressed');
     });
+    $('reader').addEventListener('change', e => {
+      if (e.target.id === 'mobile-reader-mode') setReaderMode(e.target.value);
+    });
     $('reader').addEventListener('click', e => {
       const pillar = e.target.closest('.pillar-button[data-pillar]');
       const pill = e.target.closest('.recall-pill');
@@ -2705,11 +2719,12 @@
       const expand = e.target.closest('.expand-steps');
       const copy = e.target.closest('.copy-solution');
       if(e.target.closest('[data-info]'))openInfo(e.target.closest('[data-info]').dataset.info);
+      else if(e.target.closest('[data-find-lesson]'))openSearch();
       else if(e.target.closest('[data-clear-local]'))clearLocal();
       else if(e.target.closest('[data-pack]'))openPack(e.target.closest('[data-pack]').dataset.pack);
       else if(e.target.closest('[data-copy-pack]'))copyText(`${canonicalUrl()}#pack=${e.target.closest('[data-copy-pack]').dataset.copyPack}`,'Study pack link copied.');
-      else if(e.target.closest('[data-impact-copy]'))copyText(mask(JSON.stringify(impactData(),null,2)),'Impact Ledger copied.');
-      else if(e.target.closest('[data-impact-download]')){const u=URL.createObjectURL(new Blob([mask(JSON.stringify(impactData(),null,2))],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='hallweng-impact.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+      else if(e.target.closest('[data-impact-copy]'))copyText(JSON.stringify(impactData(),null,2),'Impact Ledger copied.');
+      else if(e.target.closest('[data-impact-download]')){const u=URL.createObjectURL(new Blob([JSON.stringify(impactData(),null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='hallweng-impact.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
       else if(e.target.closest('[data-study-pack-copy]'))copyStudyPack();
       else if(e.target.closest('[data-report-topic]')){const t=topicById(state.currentId);if(t)copyText(`HALLWENG correction report\nTopic: ${t.meta.id}\nSection: [specify]\nIssue: [describe]\nSuggested correction and evidence: [optional]\n${topicUrl(t.meta.id)}`,'Correction report template copied.');}
       else if(e.target.closest('[data-assessment]')) {const topic=topicById(state.currentId); if(topic)openAssessment(topic,e.target.closest('[data-assessment]').dataset.assessment);}
@@ -2937,8 +2952,6 @@
   }
 
   function init() {
-    if(performance.getEntriesByType('navigation')[0]?.type==='reload' && location.hash)
-      history.replaceState(null,'',location.pathname+location.search);
     window.addEventListener('pagehide',flushProgress);
     document.addEventListener('visibilitychange',()=>{if(document.hidden)flushProgress();});
     $('exam-close').onclick=exitExam;
@@ -2950,7 +2963,6 @@
 
 
     document.documentElement.dataset.lowData=String(lowData);
-    $('canonical-link').href=canonicalUrl();
     bindEvents();
     window.addEventListener('error',event=>{if(event.error){faults++;$('loading-hw')?.classList.add('hidden');notify('A tool encountered an error. Return home or reload; saved data has not been cleared.');}});
     window.addEventListener('unhandledrejection',()=>{faults++;$('loading-hw')?.classList.add('hidden');notify('A request could not finish. Try again when connected.');});

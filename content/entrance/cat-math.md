@@ -11,9 +11,6 @@ formulas:
 - name: Part to whole
   expr: R = 100 × x/(x+y)
   when: Find the percentage selected from the combined pool. x = selected candidates. y = remaining candidates.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Complement
   definition: Members of the specified universe outside a selected set.
@@ -72,7 +69,7 @@ quiz:
   concept: Entrance Mathematics
 - id: model-1
   difficulty: easy
-  question: Find the percentage selected from the combined pool. x = selected candidates. y = remaining candidates. Use x = 2 and y = 6. Give the number only, rounded to three
+  question: Find the percentage selected from the combined pool. x = selected candidates. y = remaining candidates. Use x = 2 and y = 6. Choose the best answer. Round to three
     decimal places if needed.
   answer: C
   explanation: Part to whole. R = 100 × x/(x+y). 100 × 2/(2+6) = 25
@@ -85,7 +82,7 @@ quiz:
   - D. 75
 - id: model-2
   difficulty: easy
-  question: Find the percentage selected from the combined pool. x = selected candidates. y = remaining candidates. Use x = 8 and y = 7. Give the number only, rounded to three
+  question: Find the percentage selected from the combined pool. x = selected candidates. y = remaining candidates. Use x = 8 and y = 7. Choose the best answer. Round to three
     decimal places if needed.
   answer: A
   explanation: Part to whole. R = 100 × x/(x+y). 100 × 8/(8+7) = 53.333
@@ -98,7 +95,7 @@ quiz:
   - D. 56.333
 - id: model-3
   difficulty: easy
-  question: Find the percentage selected from the combined pool. x = selected candidates. y = remaining candidates. Use x = 2 and y = 7. Give the number only, rounded to three
+  question: Find the percentage selected from the combined pool. x = selected candidates. y = remaining candidates. Use x = 2 and y = 7. Choose the best answer. Round to three
     decimal places if needed.
   answer: A
   explanation: Part to whole. R = 100 × x/(x+y). 100 × 2/(2+7) = 22.222
@@ -111,7 +108,7 @@ quiz:
   - D. 36.364
 - id: model-4
   difficulty: easy
-  question: Find the percentage selected from the combined pool. x = selected candidates. y = remaining candidates. Use x = 5 and y = 4. Give the number only, rounded to three
+  question: Find the percentage selected from the combined pool. x = selected candidates. y = remaining candidates. Use x = 5 and y = 4. Choose the best answer. Round to three
     decimal places if needed.
   answer: A
   explanation: Part to whole. R = 100 × x/(x+y). 100 × 5/(5+4) = 55.556
@@ -124,7 +121,7 @@ quiz:
   - D. 63.636
 - id: model-5
   difficulty: easy
-  question: Find the percentage selected from the combined pool. x = selected candidates. y = remaining candidates. Use x = 7 and y = 8. Give the number only, rounded to three
+  question: Find the percentage selected from the combined pool. x = selected candidates. y = remaining candidates. Use x = 7 and y = 8. Choose the best answer. Round to three
     decimal places if needed.
   answer: C
   explanation: Part to whole. R = 100 × x/(x+y). 100 × 7/(7+8) = 46.667
@@ -137,7 +134,7 @@ quiz:
   - D. 56
 - id: model-6
   difficulty: easy
-  question: Find the percentage selected from the combined pool. x = selected candidates. y = remaining candidates. Use x = 5 and y = 3. Give the number only, rounded to three
+  question: Find the percentage selected from the combined pool. x = selected candidates. y = remaining candidates. Use x = 5 and y = 3. Choose the best answer. Round to three
     decimal places if needed.
   answer: D
   explanation: Part to whole. R = 100 × x/(x+y). 100 × 5/(5+3) = 62.5
@@ -150,7 +147,7 @@ quiz:
   - D. 62.5
 - id: model-7
   difficulty: easy
-  question: Find the percentage selected from the combined pool. x = selected candidates. y = remaining candidates. Use x = 8 and y = 6. Give the number only, rounded to three
+  question: Find the percentage selected from the combined pool. x = selected candidates. y = remaining candidates. Use x = 8 and y = 6. Choose the best answer. Round to three
     decimal places if needed.
   answer: C
   explanation: Part to whole. R = 100 × x/(x+y). 100 × 8/(8+6) = 57.143
@@ -163,7 +160,7 @@ quiz:
   - D. 60.143
 - id: model-8
   difficulty: easy
-  question: Find the percentage selected from the combined pool. x = selected candidates. y = remaining candidates. Use x = 8 and y = 9. Give the number only, rounded to three
+  question: Find the percentage selected from the combined pool. x = selected candidates. y = remaining candidates. Use x = 8 and y = 9. Choose the best answer. Round to three
     decimal places if needed.
   answer: B
   explanation: Part to whole. R = 100 × x/(x+y). 100 × 8/(8+9) = 47.059
@@ -176,7 +173,7 @@ quiz:
   - D. 52.941
 - id: model-9
   difficulty: easy
-  question: Find the percentage selected from the combined pool. x = selected candidates. y = remaining candidates. Use x = 3 and y = 7. Give the number only, rounded to three
+  question: Find the percentage selected from the combined pool. x = selected candidates. y = remaining candidates. Use x = 3 and y = 7. Choose the best answer. Round to three
     decimal places if needed.
   answer: C
   explanation: Part to whole. R = 100 × x/(x+y). 100 × 3/(3+7) = 30
@@ -189,7 +186,7 @@ quiz:
   - D. 41.667
 - id: model-10
   difficulty: easy
-  question: Find the percentage selected from the combined pool. x = selected candidates. y = remaining candidates. Use x = 5 and y = 9. Give the number only, rounded to three
+  question: Find the percentage selected from the combined pool. x = selected candidates. y = remaining candidates. Use x = 5 and y = 9. Choose the best answer. Round to three
     decimal places if needed.
   answer: C
   explanation: Part to whole. R = 100 × x/(x+y). 100 × 5/(5+9) = 35.714
@@ -203,7 +200,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the percentage selected from the combined pool. x = selected candidates. y = remaining candidates. The recorded y is 9. The original x of 5 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Part to whole. R = 100 × x/(x+y). Correct x to 5 − 2 = 3. Then 100 × 3/(3+9) = 25.
   concept: Part to whole
@@ -216,7 +213,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the percentage selected from the combined pool. x = selected candidates. y = remaining candidates. The recorded y is 2. The original x of 7 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Part to whole. R = 100 × x/(x+y). Correct x to 7 − 2 = 5. Then 100 × 5/(5+2) = 71.429.
   concept: Part to whole
@@ -229,7 +226,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the percentage selected from the combined pool. x = selected candidates. y = remaining candidates. The recorded y is 1. The original x of 11 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Part to whole. R = 100 × x/(x+y). Correct x to 11 − 2 = 9. Then 100 × 9/(9+1) = 90.
   concept: Part to whole
@@ -242,7 +239,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the percentage selected from the combined pool. x = selected candidates. y = remaining candidates. The recorded y is 4. The original x of 10 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Part to whole. R = 100 × x/(x+y). Correct x to 10 − 2 = 8. Then 100 × 8/(8+4) = 66.667.
   concept: Part to whole
@@ -255,7 +252,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the percentage selected from the combined pool. x = selected candidates. y = remaining candidates. The recorded y is 8. The original x of 11 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Part to whole. R = 100 × x/(x+y). Correct x to 11 − 2 = 9. Then 100 × 9/(9+8) = 52.941.
   concept: Part to whole
@@ -268,7 +265,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the percentage selected from the combined pool. x = selected candidates. y = remaining candidates. The recorded y is 2. The original x of 4 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Part to whole. R = 100 × x/(x+y). Correct x to 4 − 2 = 2. Then 100 × 2/(2+2) = 50.
   concept: Part to whole
@@ -281,7 +278,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the percentage selected from the combined pool. x = selected candidates. y = remaining candidates. The recorded y is 6. The original x of 9 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Part to whole. R = 100 × x/(x+y). Correct x to 9 − 2 = 7. Then 100 × 7/(7+6) = 53.846.
   concept: Part to whole
@@ -294,7 +291,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the percentage selected from the combined pool. x = selected candidates. y = remaining candidates. The recorded y is 8. The original x of 10 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Part to whole. R = 100 × x/(x+y). Correct x to 10 − 2 = 8. Then 100 × 8/(8+8) = 50.
   concept: Part to whole
@@ -307,7 +304,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the percentage selected from the combined pool. x = selected candidates. y = remaining candidates. The recorded y is 1. The original x of 8 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Part to whole. R = 100 × x/(x+y). Correct x to 8 − 2 = 6. Then 100 × 6/(6+1) = 85.714.
   concept: Part to whole
@@ -320,7 +317,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the percentage selected from the combined pool. x = selected candidates. y = remaining candidates. The recorded y is 2. The original x of 5 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Part to whole. R = 100 × x/(x+y). Correct x to 5 − 2 = 3. Then 100 × 3/(3+2) = 60.
   concept: Part to whole
@@ -333,7 +330,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the percentage selected from the combined pool. x = selected candidates. y = remaining candidates. The recorded y is 3. The original x of 4 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Part to whole. R = 100 × x/(x+y). Correct x to 4 − 2 = 2. Then 100 × 2/(2+3) = 40.
   concept: Part to whole
@@ -346,7 +343,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the percentage selected from the combined pool. x = selected candidates. y = remaining candidates. The recorded y is 4. The original x of 5 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Part to whole. R = 100 × x/(x+y). Correct x to 5 − 2 = 3. Then 100 × 3/(3+4) = 42.857.
   concept: Part to whole
@@ -359,7 +356,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the percentage selected from the combined pool. x = selected candidates. y = remaining candidates. The recorded y is 4. The original x of 11 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Part to whole. R = 100 × x/(x+y). Correct x to 11 − 2 = 9. Then 100 × 9/(9+4) = 69.231.
   concept: Part to whole
@@ -372,7 +369,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the percentage selected from the combined pool. x = selected candidates. y = remaining candidates. The recorded y is 1. The original x of 9 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Part to whole. R = 100 × x/(x+y). Correct x to 9 − 2 = 7. Then 100 × 7/(7+1) = 87.5.
   concept: Part to whole
@@ -385,7 +382,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the percentage selected from the combined pool. x = selected candidates. y = remaining candidates. The recorded y is 2. The original x of 11 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Part to whole. R = 100 × x/(x+y). Correct x to 11 − 2 = 9. Then 100 × 9/(9+2) = 81.818.
   concept: Part to whole
@@ -398,7 +395,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the percentage selected from the combined pool. x = selected candidates. y = remaining candidates. The recorded y is 5. The original x of 8 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Part to whole. R = 100 × x/(x+y). Correct x to 8 − 2 = 6. Then 100 × 6/(6+5) = 54.545.
   concept: Part to whole
@@ -411,7 +408,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the percentage selected from the combined pool. x = selected candidates. y = remaining candidates. The recorded y is 4. The original x of 4 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Part to whole. R = 100 × x/(x+y). Correct x to 4 − 2 = 2. Then 100 × 2/(2+4) = 33.333.
   concept: Part to whole
@@ -424,7 +421,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the percentage selected from the combined pool. x = selected candidates. y = remaining candidates. The recorded y is 2. The original x of 8 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Part to whole. R = 100 × x/(x+y). Correct x to 8 − 2 = 6. Then 100 × 6/(6+2) = 75.
   concept: Part to whole
@@ -437,7 +434,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the percentage selected from the combined pool. x = selected candidates. y = remaining candidates. The recorded y is 1. The original x of 5 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Part to whole. R = 100 × x/(x+y). Correct x to 5 − 2 = 3. Then 100 × 3/(3+1) = 75.
   concept: Part to whole
@@ -450,7 +447,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the percentage selected from the combined pool. x = selected candidates. y = remaining candidates. The recorded y is 4. The original x of 3 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Part to whole. R = 100 × x/(x+y). Correct x to 3 − 2 = 1. Then 100 × 1/(1+4) = 20.
   concept: Part to whole
@@ -808,8 +805,6 @@ A change from 20% to 25% is five percentage points. Dividing that five-point inc
 ## Part to whole · complement
 
 {{Complement|Members of the specified universe outside a selected set}}. Find the percentage selected from the combined pool. x = selected candidates. y = remaining candidates.
-
-With x = 6 and y = 3, the calculation gives `100 × 6/(6+3) = 66.667`. Hold y at 3 and raise x to 7. The result becomes `100 × 7/(7+3) = 70`. The change attributable to this one input under the stated model is **3.333**.
 
 If groups overlap, addition double counts shared members. Check disjointness before computing a total.
 

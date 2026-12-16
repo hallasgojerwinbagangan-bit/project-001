@@ -11,9 +11,6 @@ formulas:
 - name: Affine cost
   expr: R = 3 × x+y
   when: Find the total in pesos at three pesos per page plus setup. x = billable pages. y = setup fee in pesos.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Marginal cost
   definition: Extra spending caused by one additional page.
@@ -73,7 +70,7 @@ quiz:
   concept: General Mathematics
 - id: model-1
   difficulty: easy
-  question: Find the total in pesos at three pesos per page plus setup. x = billable pages. y = setup fee in pesos. Use x = 4 and y = 9. Give the number only, rounded to three
+  question: Find the total in pesos at three pesos per page plus setup. x = billable pages. y = setup fee in pesos. Use x = 4 and y = 9. Choose the best answer. Round to three
     decimal places if needed.
   answer: A
   explanation: Affine cost. R = 3 × x+y. 3 × 4+9 = 21
@@ -86,7 +83,7 @@ quiz:
   - D. 20
 - id: model-2
   difficulty: easy
-  question: Find the total in pesos at three pesos per page plus setup. x = billable pages. y = setup fee in pesos. Use x = 5 and y = 2. Give the number only, rounded to three
+  question: Find the total in pesos at three pesos per page plus setup. x = billable pages. y = setup fee in pesos. Use x = 5 and y = 2. Choose the best answer. Round to three
     decimal places if needed.
   answer: B
   explanation: Affine cost. R = 3 × x+y. 3 × 5+2 = 17
@@ -99,7 +96,7 @@ quiz:
   - D. 20
 - id: model-3
   difficulty: easy
-  question: Find the total in pesos at three pesos per page plus setup. x = billable pages. y = setup fee in pesos. Use x = 5 and y = 5. Give the number only, rounded to three
+  question: Find the total in pesos at three pesos per page plus setup. x = billable pages. y = setup fee in pesos. Use x = 5 and y = 5. Choose the best answer. Round to three
     decimal places if needed.
   answer: D
   explanation: Affine cost. R = 3 × x+y. 3 × 5+5 = 20
@@ -112,7 +109,7 @@ quiz:
   - D. 20
 - id: model-4
   difficulty: easy
-  question: Find the total in pesos at three pesos per page plus setup. x = billable pages. y = setup fee in pesos. Use x = 1 and y = 2. Give the number only, rounded to three
+  question: Find the total in pesos at three pesos per page plus setup. x = billable pages. y = setup fee in pesos. Use x = 1 and y = 2. Choose the best answer. Round to three
     decimal places if needed.
   answer: D
   explanation: Affine cost. R = 3 × x+y. 3 × 1+2 = 5
@@ -125,7 +122,7 @@ quiz:
   - D. 5
 - id: model-5
   difficulty: easy
-  question: Find the total in pesos at three pesos per page plus setup. x = billable pages. y = setup fee in pesos. Use x = 3 and y = 4. Give the number only, rounded to three
+  question: Find the total in pesos at three pesos per page plus setup. x = billable pages. y = setup fee in pesos. Use x = 3 and y = 4. Choose the best answer. Round to three
     decimal places if needed.
   answer: A
   explanation: Affine cost. R = 3 × x+y. 3 × 3+4 = 13
@@ -138,7 +135,7 @@ quiz:
   - D. 17
 - id: model-6
   difficulty: easy
-  question: Find the total in pesos at three pesos per page plus setup. x = billable pages. y = setup fee in pesos. Use x = 1 and y = 1. Give the number only, rounded to three
+  question: Find the total in pesos at three pesos per page plus setup. x = billable pages. y = setup fee in pesos. Use x = 1 and y = 1. Choose the best answer. Round to three
     decimal places if needed.
   answer: B
   explanation: Affine cost. R = 3 × x+y. 3 × 1+1 = 4
@@ -151,7 +148,7 @@ quiz:
   - D. 2
 - id: model-7
   difficulty: easy
-  question: Find the total in pesos at three pesos per page plus setup. x = billable pages. y = setup fee in pesos. Use x = 7 and y = 6. Give the number only, rounded to three
+  question: Find the total in pesos at three pesos per page plus setup. x = billable pages. y = setup fee in pesos. Use x = 7 and y = 6. Choose the best answer. Round to three
     decimal places if needed.
   answer: B
   explanation: Affine cost. R = 3 × x+y. 3 × 7+6 = 27
@@ -164,7 +161,7 @@ quiz:
   - D. 13
 - id: model-8
   difficulty: easy
-  question: Find the total in pesos at three pesos per page plus setup. x = billable pages. y = setup fee in pesos. Use x = 8 and y = 5. Give the number only, rounded to three
+  question: Find the total in pesos at three pesos per page plus setup. x = billable pages. y = setup fee in pesos. Use x = 8 and y = 5. Choose the best answer. Round to three
     decimal places if needed.
   answer: D
   explanation: Affine cost. R = 3 × x+y. 3 × 8+5 = 29
@@ -177,7 +174,7 @@ quiz:
   - D. 29
 - id: model-9
   difficulty: easy
-  question: Find the total in pesos at three pesos per page plus setup. x = billable pages. y = setup fee in pesos. Use x = 9 and y = 1. Give the number only, rounded to three
+  question: Find the total in pesos at three pesos per page plus setup. x = billable pages. y = setup fee in pesos. Use x = 9 and y = 1. Choose the best answer. Round to three
     decimal places if needed.
   answer: C
   explanation: Affine cost. R = 3 × x+y. 3 × 9+1 = 28
@@ -190,7 +187,7 @@ quiz:
   - D. 30
 - id: model-10
   difficulty: easy
-  question: Find the total in pesos at three pesos per page plus setup. x = billable pages. y = setup fee in pesos. Use x = 6 and y = 7. Give the number only, rounded to three
+  question: Find the total in pesos at three pesos per page plus setup. x = billable pages. y = setup fee in pesos. Use x = 6 and y = 7. Choose the best answer. Round to three
     decimal places if needed.
   answer: B
   explanation: Affine cost. R = 3 × x+y. 3 × 6+7 = 25
@@ -204,7 +201,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the total in pesos at three pesos per page plus setup. x = billable pages. y = setup fee in pesos. The recorded y is 5. The original x of 9 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Affine cost. R = 3 × x+y. Correct x to 9 − 2 = 7. Then 3 × 7+5 = 26.
   concept: Affine cost
@@ -217,7 +214,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the total in pesos at three pesos per page plus setup. x = billable pages. y = setup fee in pesos. The recorded y is 8. The original x of 3 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Affine cost. R = 3 × x+y. Correct x to 3 − 2 = 1. Then 3 × 1+8 = 11.
   concept: Affine cost
@@ -230,7 +227,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the total in pesos at three pesos per page plus setup. x = billable pages. y = setup fee in pesos. The recorded y is 4. The original x of 9 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Affine cost. R = 3 × x+y. Correct x to 9 − 2 = 7. Then 3 × 7+4 = 25.
   concept: Affine cost
@@ -243,7 +240,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the total in pesos at three pesos per page plus setup. x = billable pages. y = setup fee in pesos. The recorded y is 2. The original x of 11 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Affine cost. R = 3 × x+y. Correct x to 11 − 2 = 9. Then 3 × 9+2 = 29.
   concept: Affine cost
@@ -256,7 +253,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the total in pesos at three pesos per page plus setup. x = billable pages. y = setup fee in pesos. The recorded y is 7. The original x of 7 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Affine cost. R = 3 × x+y. Correct x to 7 − 2 = 5. Then 3 × 5+7 = 22.
   concept: Affine cost
@@ -269,7 +266,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the total in pesos at three pesos per page plus setup. x = billable pages. y = setup fee in pesos. The recorded y is 8. The original x of 4 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Affine cost. R = 3 × x+y. Correct x to 4 − 2 = 2. Then 3 × 2+8 = 14.
   concept: Affine cost
@@ -282,7 +279,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the total in pesos at three pesos per page plus setup. x = billable pages. y = setup fee in pesos. The recorded y is 9. The original x of 9 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Affine cost. R = 3 × x+y. Correct x to 9 − 2 = 7. Then 3 × 7+9 = 30.
   concept: Affine cost
@@ -295,7 +292,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the total in pesos at three pesos per page plus setup. x = billable pages. y = setup fee in pesos. The recorded y is 7. The original x of 5 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Affine cost. R = 3 × x+y. Correct x to 5 − 2 = 3. Then 3 × 3+7 = 16.
   concept: Affine cost
@@ -308,7 +305,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the total in pesos at three pesos per page plus setup. x = billable pages. y = setup fee in pesos. The recorded y is 3. The original x of 8 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Affine cost. R = 3 × x+y. Correct x to 8 − 2 = 6. Then 3 × 6+3 = 21.
   concept: Affine cost
@@ -321,7 +318,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the total in pesos at three pesos per page plus setup. x = billable pages. y = setup fee in pesos. The recorded y is 7. The original x of 3 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Affine cost. R = 3 × x+y. Correct x to 3 − 2 = 1. Then 3 × 1+7 = 10.
   concept: Affine cost
@@ -334,7 +331,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the total in pesos at three pesos per page plus setup. x = billable pages. y = setup fee in pesos. The recorded y is 3. The original x of 9 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Affine cost. R = 3 × x+y. Correct x to 9 − 2 = 7. Then 3 × 7+3 = 24.
   concept: Affine cost
@@ -347,7 +344,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the total in pesos at three pesos per page plus setup. x = billable pages. y = setup fee in pesos. The recorded y is 9. The original x of 3 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Affine cost. R = 3 × x+y. Correct x to 3 − 2 = 1. Then 3 × 1+9 = 12.
   concept: Affine cost
@@ -360,7 +357,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the total in pesos at three pesos per page plus setup. x = billable pages. y = setup fee in pesos. The recorded y is 2. The original x of 8 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Affine cost. R = 3 × x+y. Correct x to 8 − 2 = 6. Then 3 × 6+2 = 20.
   concept: Affine cost
@@ -373,7 +370,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the total in pesos at three pesos per page plus setup. x = billable pages. y = setup fee in pesos. The recorded y is 2. The original x of 9 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Affine cost. R = 3 × x+y. Correct x to 9 − 2 = 7. Then 3 × 7+2 = 23.
   concept: Affine cost
@@ -386,7 +383,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the total in pesos at three pesos per page plus setup. x = billable pages. y = setup fee in pesos. The recorded y is 1. The original x of 5 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Affine cost. R = 3 × x+y. Correct x to 5 − 2 = 3. Then 3 × 3+1 = 10.
   concept: Affine cost
@@ -399,7 +396,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the total in pesos at three pesos per page plus setup. x = billable pages. y = setup fee in pesos. The recorded y is 4. The original x of 3 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Affine cost. R = 3 × x+y. Correct x to 3 − 2 = 1. Then 3 × 1+4 = 7.
   concept: Affine cost
@@ -412,7 +409,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the total in pesos at three pesos per page plus setup. x = billable pages. y = setup fee in pesos. The recorded y is 8. The original x of 10 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Affine cost. R = 3 × x+y. Correct x to 10 − 2 = 8. Then 3 × 8+8 = 32.
   concept: Affine cost
@@ -425,7 +422,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the total in pesos at three pesos per page plus setup. x = billable pages. y = setup fee in pesos. The recorded y is 5. The original x of 6 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Affine cost. R = 3 × x+y. Correct x to 6 − 2 = 4. Then 3 × 4+5 = 17.
   concept: Affine cost
@@ -438,7 +435,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the total in pesos at three pesos per page plus setup. x = billable pages. y = setup fee in pesos. The recorded y is 7. The original x of 4 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Affine cost. R = 3 × x+y. Correct x to 4 − 2 = 2. Then 3 × 2+7 = 13.
   concept: Affine cost
@@ -451,7 +448,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the total in pesos at three pesos per page plus setup. x = billable pages. y = setup fee in pesos. The recorded y is 1. The original x of 10 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Affine cost. R = 3 × x+y. Correct x to 10 − 2 = 8. Then 3 × 8+1 = 25.
   concept: Affine cost
@@ -809,8 +806,6 @@ At the intersection of two cost lines both quotes are equal. On either side, the
 ## Affine cost · marginal cost
 
 {{Marginal cost|Extra spending caused by one additional page}}. Find the total in pesos at three pesos per page plus setup. x = billable pages. y = setup fee in pesos.
-
-With x = 6 and y = 3, the calculation gives `3 × 6+3 = 21`. Hold y at 3 and raise x to 7. The result becomes `3 × 7+3 = 24`. The change attributable to this one input under the stated model is **3**.
 
 Average price per page also includes a share of setup. It falls as a fixed fee is spread over more pages.
 

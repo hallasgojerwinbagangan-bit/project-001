@@ -2,9 +2,7 @@
 id: physics-work-energy-power
 subject: Physics
 title: Work, Energy, and Power
-summary: Compute work done by constant forces, apply kinetic and potential energy to conservation-of-energy problems, and calculate mechanical power and efficiency. Only the
-  component along displacement transfers energy by translation. For an aligned force the component is the whole magnitude. Use this model to find the work by that parallel
-  force in J.
+summary: Use work and energy to solve motion problems. Distinguish average power from instantaneous power and identify what limits mechanical efficiency.
 objectives:
 - Calculate work done by a force using force, displacement, and the angle between them.
 - Apply the work-energy theorem and conservation of mechanical energy to solve motion problems.
@@ -28,17 +26,14 @@ formulas:
   expr: PE = m * g * h
   when: Use to find stored energy relative to a reference height h near Earth's surface.
 - name: Average power
-  expr: P = W / t = F * v_avg
-  when: Use to find the rate of doing work or energy transfer over time.
+  expr: P_avg = W / Δt
+  when: Divide work by elapsed time. For a constant force parallel to the motion, multiply force by average velocity along the force.
 - name: Mechanical efficiency
   expr: efficiency = (useful output energy / total input energy) * 100%
   when: Use to express how much input energy becomes useful work rather than losses such as heat or friction.
 - name: Parallel work
   expr: R = x × y
   when: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Work
   definition: The energy transferred when a force acts through a displacement; measured in joules (J).
@@ -141,7 +136,7 @@ quiz:
     '
 - id: model-1
   difficulty: easy
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. Use x = 2 and y = 2. Give the number only, rounded to
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. Use x = 2 and y = 2. Choose the best answer. Round to
     three decimal places if needed.
   answer: C
   explanation: Parallel work. R = x × y. 2 × 2 = 4
@@ -154,7 +149,7 @@ quiz:
   - D. 7
 - id: model-2
   difficulty: easy
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. Use x = 2 and y = 6. Give the number only, rounded to
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. Use x = 2 and y = 6. Choose the best answer. Round to
     three decimal places if needed.
   answer: A
   explanation: Parallel work. R = x × y. 2 × 6 = 12
@@ -167,7 +162,7 @@ quiz:
   - D. 24
 - id: model-3
   difficulty: easy
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. Use x = 4 and y = 9. Give the number only, rounded to
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. Use x = 4 and y = 9. Choose the best answer. Round to
     three decimal places if needed.
   answer: A
   explanation: Parallel work. R = x × y. 4 × 9 = 36
@@ -180,7 +175,7 @@ quiz:
   - D. 38
 - id: model-4
   difficulty: easy
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. Use x = 5 and y = 7. Give the number only, rounded to
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. Use x = 5 and y = 7. Choose the best answer. Round to
     three decimal places if needed.
   answer: C
   explanation: Parallel work. R = x × y. 5 × 7 = 35
@@ -193,7 +188,7 @@ quiz:
   - D. 39
 - id: model-5
   difficulty: easy
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. Use x = 9 and y = 2. Give the number only, rounded to
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. Use x = 9 and y = 2. Choose the best answer. Round to
     three decimal places if needed.
   answer: C
   explanation: Parallel work. R = x × y. 9 × 2 = 18
@@ -206,7 +201,7 @@ quiz:
   - D. 19
 - id: model-6
   difficulty: easy
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. Use x = 9 and y = 8. Give the number only, rounded to
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. Use x = 9 and y = 8. Choose the best answer. Round to
     three decimal places if needed.
   answer: D
   explanation: Parallel work. R = x × y. 9 × 8 = 72
@@ -219,7 +214,7 @@ quiz:
   - D. 72
 - id: model-7
   difficulty: easy
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. Use x = 3 and y = 7. Give the number only, rounded to
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. Use x = 3 and y = 7. Choose the best answer. Round to
     three decimal places if needed.
   answer: D
   explanation: Parallel work. R = x × y. 3 × 7 = 21
@@ -232,7 +227,7 @@ quiz:
   - D. 21
 - id: model-8
   difficulty: easy
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. Use x = 2 and y = 9. Give the number only, rounded to
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. Use x = 2 and y = 9. Choose the best answer. Round to
     three decimal places if needed.
   answer: C
   explanation: Parallel work. R = x × y. 2 × 9 = 18
@@ -245,7 +240,7 @@ quiz:
   - D. 21
 - id: model-9
   difficulty: easy
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. Use x = 9 and y = 9. Give the number only, rounded to
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. Use x = 9 and y = 9. Choose the best answer. Round to
     three decimal places if needed.
   answer: B
   explanation: Parallel work. R = x × y. 9 × 9 = 81
@@ -258,7 +253,7 @@ quiz:
   - D. 18
 - id: model-10
   difficulty: easy
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. Use x = 5 and y = 2. Give the number only, rounded to
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. Use x = 5 and y = 2. Choose the best answer. Round to
     three decimal places if needed.
   answer: C
   explanation: Parallel work. R = x × y. 5 × 2 = 10
@@ -272,7 +267,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 7. The original x of 4 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Parallel work. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 7 = 14.
   concept: Parallel work
@@ -285,7 +280,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 8. The original x of 8 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Parallel work. R = x × y. Correct x to 8 − 2 = 6. Then 6 × 8 = 48.
   concept: Parallel work
@@ -298,7 +293,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 6. The original x of 3 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Parallel work. R = x × y. Correct x to 3 − 2 = 1. Then 1 × 6 = 6.
   concept: Parallel work
@@ -311,7 +306,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 8. The original x of 3 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Parallel work. R = x × y. Correct x to 3 − 2 = 1. Then 1 × 8 = 8.
   concept: Parallel work
@@ -324,7 +319,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 6. The original x of 6 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Parallel work. R = x × y. Correct x to 6 − 2 = 4. Then 4 × 6 = 24.
   concept: Parallel work
@@ -337,7 +332,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 1. The original x of 7 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Parallel work. R = x × y. Correct x to 7 − 2 = 5. Then 5 × 1 = 5.
   concept: Parallel work
@@ -350,7 +345,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 7. The original x of 10 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Parallel work. R = x × y. Correct x to 10 − 2 = 8. Then 8 × 7 = 56.
   concept: Parallel work
@@ -363,7 +358,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 6. The original x of 5 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Parallel work. R = x × y. Correct x to 5 − 2 = 3. Then 3 × 6 = 18.
   concept: Parallel work
@@ -376,7 +371,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 1. The original x of 6 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Parallel work. R = x × y. Correct x to 6 − 2 = 4. Then 4 × 1 = 4.
   concept: Parallel work
@@ -389,7 +384,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 2. The original x of 3 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Parallel work. R = x × y. Correct x to 3 − 2 = 1. Then 1 × 2 = 2.
   concept: Parallel work
@@ -402,7 +397,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 2. The original x of 6 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Parallel work. R = x × y. Correct x to 6 − 2 = 4. Then 4 × 2 = 8.
   concept: Parallel work
@@ -415,7 +410,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 4. The original x of 5 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Parallel work. R = x × y. Correct x to 5 − 2 = 3. Then 3 × 4 = 12.
   concept: Parallel work
@@ -428,7 +423,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 3. The original x of 6 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Parallel work. R = x × y. Correct x to 6 − 2 = 4. Then 4 × 3 = 12.
   concept: Parallel work
@@ -441,7 +436,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 9. The original x of 8 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Parallel work. R = x × y. Correct x to 8 − 2 = 6. Then 6 × 9 = 54.
   concept: Parallel work
@@ -454,7 +449,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 7. The original x of 11 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Parallel work. R = x × y. Correct x to 11 − 2 = 9. Then 9 × 7 = 63.
   concept: Parallel work
@@ -467,7 +462,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 3. The original x of 5 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Parallel work. R = x × y. Correct x to 5 − 2 = 3. Then 3 × 3 = 9.
   concept: Parallel work
@@ -480,7 +475,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 8. The original x of 9 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Parallel work. R = x × y. Correct x to 9 − 2 = 7. Then 7 × 8 = 56.
   concept: Parallel work
@@ -493,7 +488,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 2. The original x of 8 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Parallel work. R = x × y. Correct x to 8 − 2 = 6. Then 6 × 2 = 12.
   concept: Parallel work
@@ -506,7 +501,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 1. The original x of 4 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Parallel work. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 1 = 2.
   concept: Parallel work
@@ -519,7 +514,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 6. The original x of 10 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Parallel work. R = x × y. Correct x to 10 − 2 = 8. Then 8 × 6 = 48.
   concept: Parallel work
@@ -927,7 +922,7 @@ Work, energy, and power connect forces to practical engineering cost and perform
 
 {{Potential energy|stored energy an object has due to its position or configuration, such as height above a reference level}} in a uniform gravitational field near Earth is `PE = m * g * h`, where `h` is measured from any chosen reference level. {{Conservative force|a force such as gravity or an ideal spring force whose work depends only on endpoints, not path}} allows total mechanical energy `E = KE + PE` to stay constant when no external non-conservative forces (like friction or applied motors) act.
 
-The work-energy theorem says the net work done on an object equals its change in kinetic energy: `W_net = Delta KE`. When friction is present, it removes mechanical energy as heat: `KE_initial + PE_initial - W_friction = KE_final + PE_final`.
+The work-energy theorem says the net work done on an object equals its change in kinetic energy: `W_net = Delta KE`. For friction doing negative work, use its signed work: `KE_initial + PE_initial + W_friction = KE_final + PE_final`.
 
 {{Power|the rate at which work is done or energy is transferred, measured in watts (W = J/s)}} is `P = W / t`. For a constant force pushing at speed `v`, `P = F * v`. In engineering systems, efficiency compares useful output to total input: `efficiency = (useful output / total input) * 100%`. Always convert mixed time units (per minute to per second) before computing power.
 
@@ -936,7 +931,7 @@ The work-energy theorem says the net work done on an object equals its change in
 - **Work:** `W = F * d * cos(theta)` — use for constant force over displacement at angle theta.
 - **Kinetic energy:** `KE = (1/2) * m * v^2` — use for energy of motion.
 - **Gravitational potential energy:** `PE = m * g * h` — use for height-based stored energy near Earth.
-- **Average power:** `P = W / t = F * v_avg` — use for work rate or constant-force moving power.
+- **Average power:** `P_avg = W / Δt` — divide work by elapsed time. Instantaneous power is the dot product of force and velocity.
 - **Efficiency:** `efficiency = (useful output energy / total input energy) * 100%` — use to quantify losses in motors and machines.
 
 ## Follow the energy through a horizontal transfer

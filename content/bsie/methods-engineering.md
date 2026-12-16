@@ -11,9 +11,6 @@ formulas:
 - name: Standard time
   expr: R = 100 × x/(100-y)
   when: Find the standard minutes per unit. x = normal minutes per unit. y = allowance as a percentage of standard time.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Normal time
   definition: Observed task time adjusted for the selected performance rating.
@@ -73,7 +70,7 @@ quiz:
   concept: Methods Engineering
 - id: model-1
   difficulty: easy
-  question: Find the standard minutes per unit. x = normal minutes per unit. y = allowance as a percentage of standard time. Use x = 3 and y = 3. Give the number only, rounded
+  question: Find the standard minutes per unit. x = normal minutes per unit. y = allowance as a percentage of standard time. Use x = 3 and y = 3. Choose the best answer. Round
     to three decimal places if needed.
   answer: B
   explanation: Standard time. R = 100 × x/(100-y). 100 × 3/(100-3) = 3.093
@@ -86,7 +83,7 @@ quiz:
   - D. 5.155
 - id: model-2
   difficulty: easy
-  question: Find the standard minutes per unit. x = normal minutes per unit. y = allowance as a percentage of standard time. Use x = 5 and y = 2. Give the number only, rounded
+  question: Find the standard minutes per unit. x = normal minutes per unit. y = allowance as a percentage of standard time. Use x = 5 and y = 2. Choose the best answer. Round
     to three decimal places if needed.
   answer: C
   explanation: Standard time. R = 100 × x/(100-y). 100 × 5/(100-2) = 5.102
@@ -99,7 +96,7 @@ quiz:
   - D. 8.102
 - id: model-3
   difficulty: easy
-  question: Find the standard minutes per unit. x = normal minutes per unit. y = allowance as a percentage of standard time. Use x = 4 and y = 8. Give the number only, rounded
+  question: Find the standard minutes per unit. x = normal minutes per unit. y = allowance as a percentage of standard time. Use x = 4 and y = 8. Choose the best answer. Round
     to three decimal places if needed.
   answer: B
   explanation: Standard time. R = 100 × x/(100-y). 100 × 4/(100-8) = 4.348
@@ -112,7 +109,7 @@ quiz:
   - D. 32
 - id: model-4
   difficulty: easy
-  question: Find the standard minutes per unit. x = normal minutes per unit. y = allowance as a percentage of standard time. Use x = 4 and y = 2. Give the number only, rounded
+  question: Find the standard minutes per unit. x = normal minutes per unit. y = allowance as a percentage of standard time. Use x = 4 and y = 2. Choose the best answer. Round
     to three decimal places if needed.
   answer: B
   explanation: Standard time. R = 100 × x/(100-y). 100 × 4/(100-2) = 4.082
@@ -125,7 +122,7 @@ quiz:
   - D. 3.082
 - id: model-5
   difficulty: easy
-  question: Find the standard minutes per unit. x = normal minutes per unit. y = allowance as a percentage of standard time. Use x = 6 and y = 5. Give the number only, rounded
+  question: Find the standard minutes per unit. x = normal minutes per unit. y = allowance as a percentage of standard time. Use x = 6 and y = 5. Choose the best answer. Round
     to three decimal places if needed.
   answer: B
   explanation: Standard time. R = 100 × x/(100-y). 100 × 6/(100-5) = 6.316
@@ -138,7 +135,7 @@ quiz:
   - D. 5.316
 - id: model-6
   difficulty: easy
-  question: Find the standard minutes per unit. x = normal minutes per unit. y = allowance as a percentage of standard time. Use x = 1 and y = 4. Give the number only, rounded
+  question: Find the standard minutes per unit. x = normal minutes per unit. y = allowance as a percentage of standard time. Use x = 1 and y = 4. Choose the best answer. Round
     to three decimal places if needed.
   answer: D
   explanation: Standard time. R = 100 × x/(100-y). 100 × 1/(100-4) = 1.042
@@ -151,7 +148,7 @@ quiz:
   - D. 1.042
 - id: model-7
   difficulty: easy
-  question: Find the standard minutes per unit. x = normal minutes per unit. y = allowance as a percentage of standard time. Use x = 1 and y = 8. Give the number only, rounded
+  question: Find the standard minutes per unit. x = normal minutes per unit. y = allowance as a percentage of standard time. Use x = 1 and y = 8. Choose the best answer. Round
     to three decimal places if needed.
   answer: A
   explanation: Standard time. R = 100 × x/(100-y). 100 × 1/(100-8) = 1.087
@@ -164,7 +161,7 @@ quiz:
   - D. 8.081
 - id: model-8
   difficulty: easy
-  question: Find the standard minutes per unit. x = normal minutes per unit. y = allowance as a percentage of standard time. Use x = 2 and y = 1. Give the number only, rounded
+  question: Find the standard minutes per unit. x = normal minutes per unit. y = allowance as a percentage of standard time. Use x = 2 and y = 1. Choose the best answer. Round
     to three decimal places if needed.
   answer: C
   explanation: Standard time. R = 100 × x/(100-y). 100 × 2/(100-1) = 2.02
@@ -177,7 +174,7 @@ quiz:
   - D. 5.02
 - id: model-9
   difficulty: easy
-  question: Find the standard minutes per unit. x = normal minutes per unit. y = allowance as a percentage of standard time. Use x = 5 and y = 3. Give the number only, rounded
+  question: Find the standard minutes per unit. x = normal minutes per unit. y = allowance as a percentage of standard time. Use x = 5 and y = 3. Choose the best answer. Round
     to three decimal places if needed.
   answer: A
   explanation: Standard time. R = 100 × x/(100-y). 100 × 5/(100-3) = 5.155
@@ -190,7 +187,7 @@ quiz:
   - D. 7.216
 - id: model-10
   difficulty: easy
-  question: Find the standard minutes per unit. x = normal minutes per unit. y = allowance as a percentage of standard time. Use x = 9 and y = 6. Give the number only, rounded
+  question: Find the standard minutes per unit. x = normal minutes per unit. y = allowance as a percentage of standard time. Use x = 9 and y = 6. Choose the best answer. Round
     to three decimal places if needed.
   answer: D
   explanation: Standard time. R = 100 × x/(100-y). 100 × 9/(100-6) = 9.574
@@ -204,7 +201,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the standard minutes per unit. x = normal minutes per unit. y = allowance as a percentage of standard time. The recorded y is 1. The original x of 6 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Standard time. R = 100 × x/(100-y). Correct x to 6 − 2 = 4. Then 100 × 4/(100-1) = 4.04.
   concept: Standard time
@@ -217,7 +214,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the standard minutes per unit. x = normal minutes per unit. y = allowance as a percentage of standard time. The recorded y is 3. The original x of 6 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Standard time. R = 100 × x/(100-y). Correct x to 6 − 2 = 4. Then 100 × 4/(100-3) = 4.124.
   concept: Standard time
@@ -230,7 +227,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the standard minutes per unit. x = normal minutes per unit. y = allowance as a percentage of standard time. The recorded y is 1. The original x of 7 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Standard time. R = 100 × x/(100-y). Correct x to 7 − 2 = 5. Then 100 × 5/(100-1) = 5.051.
   concept: Standard time
@@ -243,7 +240,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the standard minutes per unit. x = normal minutes per unit. y = allowance as a percentage of standard time. The recorded y is 9. The original x of 3 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Standard time. R = 100 × x/(100-y). Correct x to 3 − 2 = 1. Then 100 × 1/(100-9) = 1.099.
   concept: Standard time
@@ -256,7 +253,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the standard minutes per unit. x = normal minutes per unit. y = allowance as a percentage of standard time. The recorded y is 9. The original x of 10 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Standard time. R = 100 × x/(100-y). Correct x to 10 − 2 = 8. Then 100 × 8/(100-9) = 8.791.
   concept: Standard time
@@ -269,7 +266,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the standard minutes per unit. x = normal minutes per unit. y = allowance as a percentage of standard time. The recorded y is 5. The original x of 5 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Standard time. R = 100 × x/(100-y). Correct x to 5 − 2 = 3. Then 100 × 3/(100-5) = 3.158.
   concept: Standard time
@@ -282,7 +279,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the standard minutes per unit. x = normal minutes per unit. y = allowance as a percentage of standard time. The recorded y is 9. The original x of 8 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Standard time. R = 100 × x/(100-y). Correct x to 8 − 2 = 6. Then 100 × 6/(100-9) = 6.593.
   concept: Standard time
@@ -295,7 +292,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the standard minutes per unit. x = normal minutes per unit. y = allowance as a percentage of standard time. The recorded y is 6. The original x of 3 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Standard time. R = 100 × x/(100-y). Correct x to 3 − 2 = 1. Then 100 × 1/(100-6) = 1.064.
   concept: Standard time
@@ -308,7 +305,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the standard minutes per unit. x = normal minutes per unit. y = allowance as a percentage of standard time. The recorded y is 1. The original x of 9 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Standard time. R = 100 × x/(100-y). Correct x to 9 − 2 = 7. Then 100 × 7/(100-1) = 7.071.
   concept: Standard time
@@ -321,7 +318,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the standard minutes per unit. x = normal minutes per unit. y = allowance as a percentage of standard time. The recorded y is 2. The original x of 5 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Standard time. R = 100 × x/(100-y). Correct x to 5 − 2 = 3. Then 100 × 3/(100-2) = 3.061.
   concept: Standard time
@@ -334,7 +331,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the standard minutes per unit. x = normal minutes per unit. y = allowance as a percentage of standard time. The recorded y is 3. The original x of 11 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Standard time. R = 100 × x/(100-y). Correct x to 11 − 2 = 9. Then 100 × 9/(100-3) = 9.278.
   concept: Standard time
@@ -347,7 +344,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the standard minutes per unit. x = normal minutes per unit. y = allowance as a percentage of standard time. The recorded y is 6. The original x of 6 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Standard time. R = 100 × x/(100-y). Correct x to 6 − 2 = 4. Then 100 × 4/(100-6) = 4.255.
   concept: Standard time
@@ -360,7 +357,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the standard minutes per unit. x = normal minutes per unit. y = allowance as a percentage of standard time. The recorded y is 1. The original x of 10 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Standard time. R = 100 × x/(100-y). Correct x to 10 − 2 = 8. Then 100 × 8/(100-1) = 8.081.
   concept: Standard time
@@ -373,7 +370,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the standard minutes per unit. x = normal minutes per unit. y = allowance as a percentage of standard time. The recorded y is 1. The original x of 3 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Standard time. R = 100 × x/(100-y). Correct x to 3 − 2 = 1. Then 100 × 1/(100-1) = 1.01.
   concept: Standard time
@@ -386,7 +383,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the standard minutes per unit. x = normal minutes per unit. y = allowance as a percentage of standard time. The recorded y is 8. The original x of 11 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Standard time. R = 100 × x/(100-y). Correct x to 11 − 2 = 9. Then 100 × 9/(100-8) = 9.783.
   concept: Standard time
@@ -399,7 +396,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the standard minutes per unit. x = normal minutes per unit. y = allowance as a percentage of standard time. The recorded y is 9. The original x of 9 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Standard time. R = 100 × x/(100-y). Correct x to 9 − 2 = 7. Then 100 × 7/(100-9) = 7.692.
   concept: Standard time
@@ -412,7 +409,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the standard minutes per unit. x = normal minutes per unit. y = allowance as a percentage of standard time. The recorded y is 3. The original x of 8 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Standard time. R = 100 × x/(100-y). Correct x to 8 − 2 = 6. Then 100 × 6/(100-3) = 6.186.
   concept: Standard time
@@ -425,7 +422,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the standard minutes per unit. x = normal minutes per unit. y = allowance as a percentage of standard time. The recorded y is 4. The original x of 9 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Standard time. R = 100 × x/(100-y). Correct x to 9 − 2 = 7. Then 100 × 7/(100-4) = 7.292.
   concept: Standard time
@@ -438,7 +435,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the standard minutes per unit. x = normal minutes per unit. y = allowance as a percentage of standard time. The recorded y is 2. The original x of 10 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Standard time. R = 100 × x/(100-y). Correct x to 10 − 2 = 8. Then 100 × 8/(100-2) = 8.163.
   concept: Standard time
@@ -451,7 +448,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the standard minutes per unit. x = normal minutes per unit. y = allowance as a percentage of standard time. The recorded y is 2. The original x of 3 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Standard time. R = 100 × x/(100-y). Correct x to 3 − 2 = 1. Then 100 × 1/(100-2) = 1.02.
   concept: Standard time
@@ -810,8 +807,6 @@ Multiply observed time by a rating written as a decimal. For an allowance a expr
 ## Standard time · normal time
 
 {{Normal time|Observed task time adjusted for the selected performance rating}}. Find the standard minutes per unit. x = normal minutes per unit. y = allowance as a percentage of standard time.
-
-With x = 6 and y = 3, the calculation gives `100 × 6/(100-3) = 6.186`. Hold y at 3 and raise x to 7. The result becomes `100 × 7/(100-3) = 7.216`. The change attributable to this one input under the stated model is **1.031**.
 
 An allowance quoted as a fraction of normal time uses multiplication by one plus the fraction. Check the denominator first.
 

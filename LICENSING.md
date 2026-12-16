@@ -1,9 +1,11 @@
 # Project 001 — Content Licensing Policy
 Version 0.1 · Effective 2026-12-14
 
-1. Original content authored for Project 001 by Jerwin B. Hallasgo
-   is licensed under Creative Commons Attribution-NonCommercial-
-   ShareAlike 4.0 (CC BY-NC-SA 4.0).
+1. Original Project 001 material is credited to HALLWENG and licensed under
+   [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+   Retain the license notice and identify adaptations. Third-party credits
+   appear in the lesson sources. Local dependencies carry their own notices
+   in the vendor directory.
 
 2. Third-party content may be included only if it is public
    domain, CC0, CC BY, or CC BY-SA, and must carry attribution

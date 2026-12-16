@@ -2,9 +2,7 @@
 id: physics-newtons-laws-fbd
 subject: Physics
 title: Newton's Laws and Free-Body Diagrams
-summary: Construct free-body diagrams, apply Newton's three laws of motion, and solve for net force, acceleration, normal force, tension, and kinetic friction in one- and two-dimensional
-  systems. Mass measures how strongly an object resists acceleration. The net external force produces the change in velocity. Use this model to find the net rightward force
-  in N.
+summary: Draw a free-body diagram, choose axes, and apply Newton’s laws to net force, acceleration, normal force and friction.
 objectives:
 - Draw accurate free-body diagrams showing all forces acting on an isolated object.
 - Apply F_net = m*a in both horizontal and vertical directions.
@@ -28,13 +26,10 @@ formulas:
   when: Use when an object slides across a surface with normal force N and coefficient of kinetic friction mu_k.
 - name: Normal force on a horizontal surface with vertical acceleration
   expr: N = m * (g + a_y)
-  when: Use for an object in an elevator or lift accelerating vertically (a_y positive upward).
-- name: Translational dynamics
+  when: Use while contact with the horizontal surface remains and weight and the normal force are the only vertical forces. Take upward as positive.
+- name: Example net force along one axis
   expr: R = x × y
   when: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s².
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Inertia
   definition: The tendency of an object to resist changes in its state of motion, measured by its mass.
@@ -136,7 +131,7 @@ quiz:
     '
 - id: model-1
   difficulty: easy
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². Use x = 5 and y = 8. Give the number only, rounded to three decimal places
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². Use x = 5 and y = 8. Choose the best answer. Round to three decimal places
     if needed.
   answer: D
   explanation: Translational dynamics. R = x × y. 5 × 8 = 40
@@ -149,7 +144,7 @@ quiz:
   - D. 40
 - id: model-2
   difficulty: easy
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². Use x = 6 and y = 5. Give the number only, rounded to three decimal places
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². Use x = 6 and y = 5. Choose the best answer. Round to three decimal places
     if needed.
   answer: D
   explanation: Translational dynamics. R = x × y. 6 × 5 = 30
@@ -162,7 +157,7 @@ quiz:
   - D. 30
 - id: model-3
   difficulty: easy
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². Use x = 9 and y = 8. Give the number only, rounded to three decimal places
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². Use x = 9 and y = 8. Choose the best answer. Round to three decimal places
     if needed.
   answer: D
   explanation: Translational dynamics. R = x × y. 9 × 8 = 72
@@ -175,7 +170,7 @@ quiz:
   - D. 72
 - id: model-4
   difficulty: easy
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². Use x = 7 and y = 9. Give the number only, rounded to three decimal places
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². Use x = 7 and y = 9. Choose the best answer. Round to three decimal places
     if needed.
   answer: A
   explanation: Translational dynamics. R = x × y. 7 × 9 = 63
@@ -188,7 +183,7 @@ quiz:
   - D. 16
 - id: model-5
   difficulty: easy
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². Use x = 4 and y = 2. Give the number only, rounded to three decimal places
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². Use x = 4 and y = 2. Choose the best answer. Round to three decimal places
     if needed.
   answer: C
   explanation: Translational dynamics. R = x × y. 4 × 2 = 8
@@ -201,7 +196,7 @@ quiz:
   - D. 6
 - id: model-6
   difficulty: easy
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². Use x = 7 and y = 8. Give the number only, rounded to three decimal places
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². Use x = 7 and y = 8. Choose the best answer. Round to three decimal places
     if needed.
   answer: C
   explanation: Translational dynamics. R = x × y. 7 × 8 = 56
@@ -214,7 +209,7 @@ quiz:
   - D. 15
 - id: model-7
   difficulty: easy
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². Use x = 3 and y = 9. Give the number only, rounded to three decimal places
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². Use x = 3 and y = 9. Choose the best answer. Round to three decimal places
     if needed.
   answer: C
   explanation: Translational dynamics. R = x × y. 3 × 9 = 27
@@ -227,7 +222,7 @@ quiz:
   - D. 12
 - id: model-8
   difficulty: easy
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². Use x = 8 and y = 2. Give the number only, rounded to three decimal places
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². Use x = 8 and y = 2. Choose the best answer. Round to three decimal places
     if needed.
   answer: C
   explanation: Translational dynamics. R = x × y. 8 × 2 = 16
@@ -240,7 +235,7 @@ quiz:
   - D. 10
 - id: model-9
   difficulty: easy
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². Use x = 7 and y = 4. Give the number only, rounded to three decimal places
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². Use x = 7 and y = 4. Choose the best answer. Round to three decimal places
     if needed.
   answer: D
   explanation: Translational dynamics. R = x × y. 7 × 4 = 28
@@ -253,7 +248,7 @@ quiz:
   - D. 28
 - id: model-10
   difficulty: easy
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². Use x = 4 and y = 3. Give the number only, rounded to three decimal places
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². Use x = 4 and y = 3. Choose the best answer. Round to three decimal places
     if needed.
   answer: A
   explanation: Translational dynamics. R = x × y. 4 × 3 = 12
@@ -267,7 +262,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 3. The original x of 10 was two units too high. Use the
-    corrected x. Give the number only, rounded to three decimal places if needed.
+    corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Translational dynamics. R = x × y. Correct x to 10 − 2 = 8. Then 8 × 3 = 24.
   concept: Translational dynamics
@@ -280,7 +275,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 9. The original x of 11 was two units too high. Use the
-    corrected x. Give the number only, rounded to three decimal places if needed.
+    corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Translational dynamics. R = x × y. Correct x to 11 − 2 = 9. Then 9 × 9 = 81.
   concept: Translational dynamics
@@ -293,7 +288,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 3. The original x of 4 was two units too high. Use the
-    corrected x. Give the number only, rounded to three decimal places if needed.
+    corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Translational dynamics. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 3 = 6.
   concept: Translational dynamics
@@ -306,7 +301,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 6. The original x of 4 was two units too high. Use the
-    corrected x. Give the number only, rounded to three decimal places if needed.
+    corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Translational dynamics. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 6 = 12.
   concept: Translational dynamics
@@ -319,7 +314,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 5. The original x of 9 was two units too high. Use the
-    corrected x. Give the number only, rounded to three decimal places if needed.
+    corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Translational dynamics. R = x × y. Correct x to 9 − 2 = 7. Then 7 × 5 = 35.
   concept: Translational dynamics
@@ -332,7 +327,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 2. The original x of 11 was two units too high. Use the
-    corrected x. Give the number only, rounded to three decimal places if needed.
+    corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Translational dynamics. R = x × y. Correct x to 11 − 2 = 9. Then 9 × 2 = 18.
   concept: Translational dynamics
@@ -345,7 +340,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 4. The original x of 4 was two units too high. Use the
-    corrected x. Give the number only, rounded to three decimal places if needed.
+    corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Translational dynamics. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 4 = 8.
   concept: Translational dynamics
@@ -358,7 +353,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 1. The original x of 5 was two units too high. Use the
-    corrected x. Give the number only, rounded to three decimal places if needed.
+    corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Translational dynamics. R = x × y. Correct x to 5 − 2 = 3. Then 3 × 1 = 3.
   concept: Translational dynamics
@@ -371,7 +366,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 4. The original x of 11 was two units too high. Use the
-    corrected x. Give the number only, rounded to three decimal places if needed.
+    corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Translational dynamics. R = x × y. Correct x to 11 − 2 = 9. Then 9 × 4 = 36.
   concept: Translational dynamics
@@ -384,7 +379,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 3. The original x of 5 was two units too high. Use the
-    corrected x. Give the number only, rounded to three decimal places if needed.
+    corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Translational dynamics. R = x × y. Correct x to 5 − 2 = 3. Then 3 × 3 = 9.
   concept: Translational dynamics
@@ -397,7 +392,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 6. The original x of 11 was two units too high. Use the
-    corrected x. Give the number only, rounded to three decimal places if needed.
+    corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Translational dynamics. R = x × y. Correct x to 11 − 2 = 9. Then 9 × 6 = 54.
   concept: Translational dynamics
@@ -410,7 +405,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 1. The original x of 6 was two units too high. Use the
-    corrected x. Give the number only, rounded to three decimal places if needed.
+    corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Translational dynamics. R = x × y. Correct x to 6 − 2 = 4. Then 4 × 1 = 4.
   concept: Translational dynamics
@@ -423,7 +418,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 7. The original x of 8 was two units too high. Use the
-    corrected x. Give the number only, rounded to three decimal places if needed.
+    corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Translational dynamics. R = x × y. Correct x to 8 − 2 = 6. Then 6 × 7 = 42.
   concept: Translational dynamics
@@ -436,7 +431,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 7. The original x of 10 was two units too high. Use the
-    corrected x. Give the number only, rounded to three decimal places if needed.
+    corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Translational dynamics. R = x × y. Correct x to 10 − 2 = 8. Then 8 × 7 = 56.
   concept: Translational dynamics
@@ -449,7 +444,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 4. The original x of 5 was two units too high. Use the
-    corrected x. Give the number only, rounded to three decimal places if needed.
+    corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Translational dynamics. R = x × y. Correct x to 5 − 2 = 3. Then 3 × 4 = 12.
   concept: Translational dynamics
@@ -462,7 +457,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 1. The original x of 11 was two units too high. Use the
-    corrected x. Give the number only, rounded to three decimal places if needed.
+    corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Translational dynamics. R = x × y. Correct x to 11 − 2 = 9. Then 9 × 1 = 9.
   concept: Translational dynamics
@@ -475,7 +470,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 5. The original x of 6 was two units too high. Use the
-    corrected x. Give the number only, rounded to three decimal places if needed.
+    corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Translational dynamics. R = x × y. Correct x to 6 − 2 = 4. Then 4 × 5 = 20.
   concept: Translational dynamics
@@ -488,7 +483,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 3. The original x of 7 was two units too high. Use the
-    corrected x. Give the number only, rounded to three decimal places if needed.
+    corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Translational dynamics. R = x × y. Correct x to 7 − 2 = 5. Then 5 × 3 = 15.
   concept: Translational dynamics
@@ -501,7 +496,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 7. The original x of 9 was two units too high. Use the
-    corrected x. Give the number only, rounded to three decimal places if needed.
+    corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Translational dynamics. R = x × y. Correct x to 9 − 2 = 7. Then 7 × 7 = 49.
   concept: Translational dynamics
@@ -514,7 +509,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 2. The original x of 7 was two units too high. Use the
-    corrected x. Give the number only, rounded to three decimal places if needed.
+    corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Translational dynamics. R = x × y. Correct x to 7 − 2 = 5. Then 5 × 2 = 10.
   concept: Translational dynamics

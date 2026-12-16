@@ -2,8 +2,7 @@
 id: physics-momentum-collisions
 subject: Physics
 title: Momentum and Collisions
-summary: Calculate linear momentum and impulse, apply conservation of momentum to isolated systems, and distinguish elastic from inelastic collisions. The area under a force
-  versus time graph measures momentum change. A constant force makes that area rectangular. Use this model to find the eastward impulse in N s.
+summary: Track signed momentum through a collision, relate impulse to force and contact time, and check when total momentum is conserved.
 objectives:
 - Compute linear momentum and impulse using vector signs consistently.
 - Apply the impulse-momentum theorem to find average impact forces over a collision time.
@@ -32,9 +31,6 @@ formulas:
 - name: Force impulse
   expr: R = x × y
   when: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Linear momentum
   definition: The product of an object's mass and velocity, measuring how hard it is to stop in a given time.
@@ -138,7 +134,7 @@ quiz:
     '
 - id: model-1
   difficulty: easy
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. Use x = 6 and y = 5. Give the number only, rounded to three decimal
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. Use x = 6 and y = 5. Choose the best answer. Round to three decimal
     places if needed.
   answer: A
   explanation: Force impulse. R = x × y. 6 × 5 = 30
@@ -151,7 +147,7 @@ quiz:
   - D. 40
 - id: model-2
   difficulty: easy
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. Use x = 1 and y = 7. Give the number only, rounded to three decimal
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. Use x = 1 and y = 7. Choose the best answer. Round to three decimal
     places if needed.
   answer: A
   explanation: Force impulse. R = x × y. 1 × 7 = 7
@@ -164,7 +160,7 @@ quiz:
   - D. 11
 - id: model-3
   difficulty: easy
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. Use x = 6 and y = 1. Give the number only, rounded to three decimal
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. Use x = 6 and y = 1. Choose the best answer. Round to three decimal
     places if needed.
   answer: B
   explanation: Force impulse. R = x × y. 6 × 1 = 6
@@ -177,7 +173,7 @@ quiz:
   - D. 8
 - id: model-4
   difficulty: easy
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. Use x = 1 and y = 2. Give the number only, rounded to three decimal
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. Use x = 1 and y = 2. Choose the best answer. Round to three decimal
     places if needed.
   answer: B
   explanation: Force impulse. R = x × y. 1 × 2 = 2
@@ -190,7 +186,7 @@ quiz:
   - D. 4
 - id: model-5
   difficulty: easy
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. Use x = 4 and y = 4. Give the number only, rounded to three decimal
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. Use x = 4 and y = 4. Choose the best answer. Round to three decimal
     places if needed.
   answer: D
   explanation: Force impulse. R = x × y. 4 × 4 = 16
@@ -203,7 +199,7 @@ quiz:
   - D. 16
 - id: model-6
   difficulty: easy
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. Use x = 8 and y = 9. Give the number only, rounded to three decimal
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. Use x = 8 and y = 9. Choose the best answer. Round to three decimal
     places if needed.
   answer: A
   explanation: Force impulse. R = x × y. 8 × 9 = 72
@@ -216,7 +212,7 @@ quiz:
   - D. 71
 - id: model-7
   difficulty: easy
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. Use x = 3 and y = 2. Give the number only, rounded to three decimal
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. Use x = 3 and y = 2. Choose the best answer. Round to three decimal
     places if needed.
   answer: B
   explanation: Force impulse. R = x × y. 3 × 2 = 6
@@ -229,7 +225,7 @@ quiz:
   - D. 7
 - id: model-8
   difficulty: easy
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. Use x = 8 and y = 7. Give the number only, rounded to three decimal
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. Use x = 8 and y = 7. Choose the best answer. Round to three decimal
     places if needed.
   answer: B
   explanation: Force impulse. R = x × y. 8 × 7 = 56
@@ -242,7 +238,7 @@ quiz:
   - D. 55
 - id: model-9
   difficulty: easy
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. Use x = 9 and y = 2. Give the number only, rounded to three decimal
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. Use x = 9 and y = 2. Choose the best answer. Round to three decimal
     places if needed.
   answer: A
   explanation: Force impulse. R = x × y. 9 × 2 = 18
@@ -255,7 +251,7 @@ quiz:
   - D. 11
 - id: model-10
   difficulty: easy
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. Use x = 9 and y = 4. Give the number only, rounded to three decimal
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. Use x = 9 and y = 4. Choose the best answer. Round to three decimal
     places if needed.
   answer: B
   explanation: Force impulse. R = x × y. 9 × 4 = 36
@@ -269,7 +265,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 4. The original x of 10 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Force impulse. R = x × y. Correct x to 10 − 2 = 8. Then 8 × 4 = 32.
   concept: Force impulse
@@ -282,7 +278,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 8. The original x of 4 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Force impulse. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 8 = 16.
   concept: Force impulse
@@ -295,7 +291,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 2. The original x of 4 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Force impulse. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 2 = 4.
   concept: Force impulse
@@ -308,7 +304,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 1. The original x of 4 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Force impulse. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 1 = 2.
   concept: Force impulse
@@ -321,7 +317,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 3. The original x of 4 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Force impulse. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 3 = 6.
   concept: Force impulse
@@ -334,7 +330,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 8. The original x of 9 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Force impulse. R = x × y. Correct x to 9 − 2 = 7. Then 7 × 8 = 56.
   concept: Force impulse
@@ -347,7 +343,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 9. The original x of 3 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Force impulse. R = x × y. Correct x to 3 − 2 = 1. Then 1 × 9 = 9.
   concept: Force impulse
@@ -360,7 +356,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 2. The original x of 8 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Force impulse. R = x × y. Correct x to 8 − 2 = 6. Then 6 × 2 = 12.
   concept: Force impulse
@@ -373,7 +369,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 2. The original x of 7 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Force impulse. R = x × y. Correct x to 7 − 2 = 5. Then 5 × 2 = 10.
   concept: Force impulse
@@ -386,7 +382,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 5. The original x of 10 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Force impulse. R = x × y. Correct x to 10 − 2 = 8. Then 8 × 5 = 40.
   concept: Force impulse
@@ -399,7 +395,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 5. The original x of 11 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Force impulse. R = x × y. Correct x to 11 − 2 = 9. Then 9 × 5 = 45.
   concept: Force impulse
@@ -412,7 +408,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 5. The original x of 7 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Force impulse. R = x × y. Correct x to 7 − 2 = 5. Then 5 × 5 = 25.
   concept: Force impulse
@@ -425,7 +421,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 6. The original x of 11 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Force impulse. R = x × y. Correct x to 11 − 2 = 9. Then 9 × 6 = 54.
   concept: Force impulse
@@ -438,7 +434,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 9. The original x of 9 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Force impulse. R = x × y. Correct x to 9 − 2 = 7. Then 7 × 9 = 63.
   concept: Force impulse
@@ -451,7 +447,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 6. The original x of 5 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Force impulse. R = x × y. Correct x to 5 − 2 = 3. Then 3 × 6 = 18.
   concept: Force impulse
@@ -464,7 +460,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 7. The original x of 6 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Force impulse. R = x × y. Correct x to 6 − 2 = 4. Then 4 × 7 = 28.
   concept: Force impulse
@@ -477,7 +473,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 4. The original x of 4 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Force impulse. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 4 = 8.
   concept: Force impulse
@@ -490,7 +486,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 9. The original x of 8 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Force impulse. R = x × y. Correct x to 8 − 2 = 6. Then 6 × 9 = 54.
   concept: Force impulse
@@ -503,7 +499,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 7. The original x of 5 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Force impulse. R = x × y. Correct x to 5 − 2 = 3. Then 3 × 7 = 21.
   concept: Force impulse
@@ -516,7 +512,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 7. The original x of 11 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Force impulse. R = x × y. Correct x to 11 − 2 = 9. Then 9 × 7 = 63.
   concept: Force impulse

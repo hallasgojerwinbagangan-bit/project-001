@@ -12,9 +12,6 @@ formulas:
 - name: Nested loop count
   expr: R = x × y
   when: Find the number of inner body executions with no early exits. x = outer loop trips. y = inner loop trips per outer iteration.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Iteration
   definition: One execution of a loop body.
@@ -75,8 +72,8 @@ quiz:
   concept: Computer Programming
 - id: model-1
   difficulty: easy
-  question: Find the number of inner body executions with no early exits. x = outer loop trips. y = inner loop trips per outer iteration. Use x = 6 and y = 8. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the number of inner body executions with no early exits. x = outer loop trips. y = inner loop trips per outer iteration. Use x = 6 and y = 8. Choose the best
+    answer. Round to three decimal places if needed.
   answer: A
   explanation: Nested loop count. R = x × y. 6 × 8 = 48
   concept: Nested loop count
@@ -88,8 +85,8 @@ quiz:
   - D. 49
 - id: model-2
   difficulty: easy
-  question: Find the number of inner body executions with no early exits. x = outer loop trips. y = inner loop trips per outer iteration. Use x = 9 and y = 7. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the number of inner body executions with no early exits. x = outer loop trips. y = inner loop trips per outer iteration. Use x = 9 and y = 7. Choose the best
+    answer. Round to three decimal places if needed.
   answer: D
   explanation: Nested loop count. R = x × y. 9 × 7 = 63
   concept: Nested loop count
@@ -101,8 +98,8 @@ quiz:
   - D. 63
 - id: model-3
   difficulty: easy
-  question: Find the number of inner body executions with no early exits. x = outer loop trips. y = inner loop trips per outer iteration. Use x = 5 and y = 9. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the number of inner body executions with no early exits. x = outer loop trips. y = inner loop trips per outer iteration. Use x = 5 and y = 9. Choose the best
+    answer. Round to three decimal places if needed.
   answer: D
   explanation: Nested loop count. R = x × y. 5 × 9 = 45
   concept: Nested loop count
@@ -114,8 +111,8 @@ quiz:
   - D. 45
 - id: model-4
   difficulty: easy
-  question: Find the number of inner body executions with no early exits. x = outer loop trips. y = inner loop trips per outer iteration. Use x = 5 and y = 3. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the number of inner body executions with no early exits. x = outer loop trips. y = inner loop trips per outer iteration. Use x = 5 and y = 3. Choose the best
+    answer. Round to three decimal places if needed.
   answer: A
   explanation: Nested loop count. R = x × y. 5 × 3 = 15
   concept: Nested loop count
@@ -127,8 +124,8 @@ quiz:
   - D. 16
 - id: model-5
   difficulty: easy
-  question: Find the number of inner body executions with no early exits. x = outer loop trips. y = inner loop trips per outer iteration. Use x = 8 and y = 3. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the number of inner body executions with no early exits. x = outer loop trips. y = inner loop trips per outer iteration. Use x = 8 and y = 3. Choose the best
+    answer. Round to three decimal places if needed.
   answer: D
   explanation: Nested loop count. R = x × y. 8 × 3 = 24
   concept: Nested loop count
@@ -140,8 +137,8 @@ quiz:
   - D. 24
 - id: model-6
   difficulty: easy
-  question: Find the number of inner body executions with no early exits. x = outer loop trips. y = inner loop trips per outer iteration. Use x = 3 and y = 4. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the number of inner body executions with no early exits. x = outer loop trips. y = inner loop trips per outer iteration. Use x = 3 and y = 4. Choose the best
+    answer. Round to three decimal places if needed.
   answer: D
   explanation: Nested loop count. R = x × y. 3 × 4 = 12
   concept: Nested loop count
@@ -153,8 +150,8 @@ quiz:
   - D. 12
 - id: model-7
   difficulty: easy
-  question: Find the number of inner body executions with no early exits. x = outer loop trips. y = inner loop trips per outer iteration. Use x = 3 and y = 8. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the number of inner body executions with no early exits. x = outer loop trips. y = inner loop trips per outer iteration. Use x = 3 and y = 8. Choose the best
+    answer. Round to three decimal places if needed.
   answer: A
   explanation: Nested loop count. R = x × y. 3 × 8 = 24
   concept: Nested loop count
@@ -166,8 +163,8 @@ quiz:
   - D. 25
 - id: model-8
   difficulty: easy
-  question: Find the number of inner body executions with no early exits. x = outer loop trips. y = inner loop trips per outer iteration. Use x = 5 and y = 4. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the number of inner body executions with no early exits. x = outer loop trips. y = inner loop trips per outer iteration. Use x = 5 and y = 4. Choose the best
+    answer. Round to three decimal places if needed.
   answer: D
   explanation: Nested loop count. R = x × y. 5 × 4 = 20
   concept: Nested loop count
@@ -179,8 +176,8 @@ quiz:
   - D. 20
 - id: model-9
   difficulty: easy
-  question: Find the number of inner body executions with no early exits. x = outer loop trips. y = inner loop trips per outer iteration. Use x = 2 and y = 4. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the number of inner body executions with no early exits. x = outer loop trips. y = inner loop trips per outer iteration. Use x = 2 and y = 4. Choose the best
+    answer. Round to three decimal places if needed.
   answer: B
   explanation: Nested loop count. R = x × y. 2 × 4 = 8
   concept: Nested loop count
@@ -192,8 +189,8 @@ quiz:
   - D. 10
 - id: model-10
   difficulty: easy
-  question: Find the number of inner body executions with no early exits. x = outer loop trips. y = inner loop trips per outer iteration. Use x = 8 and y = 1. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the number of inner body executions with no early exits. x = outer loop trips. y = inner loop trips per outer iteration. Use x = 8 and y = 1. Choose the best
+    answer. Round to three decimal places if needed.
   answer: D
   explanation: Nested loop count. R = x × y. 8 × 1 = 8
   concept: Nested loop count
@@ -206,7 +203,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the number of inner body executions with no early exits. x = outer loop trips. y = inner loop trips per outer iteration. The recorded y is 2. The original
-    x of 4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Nested loop count. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 2 = 4.
   concept: Nested loop count
@@ -219,7 +216,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the number of inner body executions with no early exits. x = outer loop trips. y = inner loop trips per outer iteration. The recorded y is 1. The original
-    x of 4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Nested loop count. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 1 = 2.
   concept: Nested loop count
@@ -232,7 +229,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the number of inner body executions with no early exits. x = outer loop trips. y = inner loop trips per outer iteration. The recorded y is 9. The original
-    x of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 10 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Nested loop count. R = x × y. Correct x to 10 − 2 = 8. Then 8 × 9 = 72.
   concept: Nested loop count
@@ -245,7 +242,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the number of inner body executions with no early exits. x = outer loop trips. y = inner loop trips per outer iteration. The recorded y is 8. The original
-    x of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 10 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Nested loop count. R = x × y. Correct x to 10 − 2 = 8. Then 8 × 8 = 64.
   concept: Nested loop count
@@ -258,7 +255,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the number of inner body executions with no early exits. x = outer loop trips. y = inner loop trips per outer iteration. The recorded y is 8. The original
-    x of 6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 6 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Nested loop count. R = x × y. Correct x to 6 − 2 = 4. Then 4 × 8 = 32.
   concept: Nested loop count
@@ -271,7 +268,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the number of inner body executions with no early exits. x = outer loop trips. y = inner loop trips per outer iteration. The recorded y is 2. The original
-    x of 3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 3 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Nested loop count. R = x × y. Correct x to 3 − 2 = 1. Then 1 × 2 = 2.
   concept: Nested loop count
@@ -284,7 +281,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the number of inner body executions with no early exits. x = outer loop trips. y = inner loop trips per outer iteration. The recorded y is 2. The original
-    x of 5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 5 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Nested loop count. R = x × y. Correct x to 5 − 2 = 3. Then 3 × 2 = 6.
   concept: Nested loop count
@@ -297,7 +294,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the number of inner body executions with no early exits. x = outer loop trips. y = inner loop trips per outer iteration. The recorded y is 3. The original
-    x of 4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Nested loop count. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 3 = 6.
   concept: Nested loop count
@@ -310,7 +307,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the number of inner body executions with no early exits. x = outer loop trips. y = inner loop trips per outer iteration. The recorded y is 7. The original
-    x of 6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 6 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Nested loop count. R = x × y. Correct x to 6 − 2 = 4. Then 4 × 7 = 28.
   concept: Nested loop count
@@ -323,7 +320,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the number of inner body executions with no early exits. x = outer loop trips. y = inner loop trips per outer iteration. The recorded y is 6. The original
-    x of 5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 5 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Nested loop count. R = x × y. Correct x to 5 − 2 = 3. Then 3 × 6 = 18.
   concept: Nested loop count
@@ -336,7 +333,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the number of inner body executions with no early exits. x = outer loop trips. y = inner loop trips per outer iteration. The recorded y is 4. The original
-    x of 6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 6 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Nested loop count. R = x × y. Correct x to 6 − 2 = 4. Then 4 × 4 = 16.
   concept: Nested loop count
@@ -349,7 +346,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the number of inner body executions with no early exits. x = outer loop trips. y = inner loop trips per outer iteration. The recorded y is 1. The original
-    x of 3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 3 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Nested loop count. R = x × y. Correct x to 3 − 2 = 1. Then 1 × 1 = 1.
   concept: Nested loop count
@@ -362,7 +359,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the number of inner body executions with no early exits. x = outer loop trips. y = inner loop trips per outer iteration. The recorded y is 9. The original
-    x of 3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 3 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Nested loop count. R = x × y. Correct x to 3 − 2 = 1. Then 1 × 9 = 9.
   concept: Nested loop count
@@ -375,7 +372,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the number of inner body executions with no early exits. x = outer loop trips. y = inner loop trips per outer iteration. The recorded y is 6. The original
-    x of 8 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 8 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Nested loop count. R = x × y. Correct x to 8 − 2 = 6. Then 6 × 6 = 36.
   concept: Nested loop count
@@ -388,7 +385,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the number of inner body executions with no early exits. x = outer loop trips. y = inner loop trips per outer iteration. The recorded y is 4. The original
-    x of 11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 11 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Nested loop count. R = x × y. Correct x to 11 − 2 = 9. Then 9 × 4 = 36.
   concept: Nested loop count
@@ -401,7 +398,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the number of inner body executions with no early exits. x = outer loop trips. y = inner loop trips per outer iteration. The recorded y is 7. The original
-    x of 7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 7 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Nested loop count. R = x × y. Correct x to 7 − 2 = 5. Then 5 × 7 = 35.
   concept: Nested loop count
@@ -414,7 +411,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the number of inner body executions with no early exits. x = outer loop trips. y = inner loop trips per outer iteration. The recorded y is 7. The original
-    x of 4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Nested loop count. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 7 = 14.
   concept: Nested loop count
@@ -427,7 +424,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the number of inner body executions with no early exits. x = outer loop trips. y = inner loop trips per outer iteration. The recorded y is 1. The original
-    x of 5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 5 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Nested loop count. R = x × y. Correct x to 5 − 2 = 3. Then 3 × 1 = 3.
   concept: Nested loop count
@@ -440,7 +437,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the number of inner body executions with no early exits. x = outer loop trips. y = inner loop trips per outer iteration. The recorded y is 2. The original
-    x of 11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 11 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Nested loop count. R = x × y. Correct x to 11 − 2 = 9. Then 9 × 2 = 18.
   concept: Nested loop count
@@ -453,7 +450,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the number of inner body executions with no early exits. x = outer loop trips. y = inner loop trips per outer iteration. The recorded y is 5. The original
-    x of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 10 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Nested loop count. R = x × y. Correct x to 10 − 2 = 8. Then 8 × 5 = 40.
   concept: Nested loop count
@@ -812,8 +809,6 @@ Trace a running sum beginning at zero. After processing k items, the sum should 
 ## Nested loop count · iteration
 
 {{Iteration|One execution of a loop body}}. Find the number of inner body executions with no early exits. x = outer loop trips. y = inner loop trips per outer iteration.
-
-With x = 6 and y = 3, the calculation gives `6 × 3 = 18`. Hold y at 3 and raise x to 7. The result becomes `7 × 3 = 21`. The change attributable to this one input under the stated model is **3**.
 
 If the inner bound depends on the row, add each row length instead of multiplying by a constant.
 

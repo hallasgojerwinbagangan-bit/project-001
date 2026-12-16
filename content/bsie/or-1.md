@@ -9,12 +9,9 @@ objectives:
 - Compare feasible vertices and identify the resource limiting a proposed production mix.
 - Calculate the labor hours consumed if A takes three hours and B takes two.
 formulas:
-- name: Resource constraint
+- name: Labour hours used in the example
   expr: R = 3 × x+2 × y
   when: Find the labor hours consumed if A takes three hours and B takes two. x = units of product A. y = units of product B.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Slack
   definition: Unused quantity under a less-than-or-equal resource constraint.
@@ -76,8 +73,8 @@ quiz:
   concept: Operations Research 1
 - id: model-1
   difficulty: easy
-  question: Find the labor hours consumed if A takes three hours and B takes two. x = units of product A. y = units of product B. Use x = 6 and y = 8. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the labor hours consumed if A takes three hours and B takes two. x = units of product A. y = units of product B. Use x = 6 and y = 8. Choose the best answer.
+    Round to three decimal places if needed.
   answer: D
   explanation: Resource constraint. R = 3 × x+2 × y. 3 × 6+2 × 8 = 34
   concept: Resource constraint
@@ -89,8 +86,8 @@ quiz:
   - D. 34
 - id: model-2
   difficulty: easy
-  question: Find the labor hours consumed if A takes three hours and B takes two. x = units of product A. y = units of product B. Use x = 4 and y = 4. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the labor hours consumed if A takes three hours and B takes two. x = units of product A. y = units of product B. Use x = 4 and y = 4. Choose the best answer.
+    Round to three decimal places if needed.
   answer: B
   explanation: Resource constraint. R = 3 × x+2 × y. 3 × 4+2 × 4 = 20
   concept: Resource constraint
@@ -102,8 +99,8 @@ quiz:
   - D. 8
 - id: model-3
   difficulty: easy
-  question: Find the labor hours consumed if A takes three hours and B takes two. x = units of product A. y = units of product B. Use x = 7 and y = 6. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the labor hours consumed if A takes three hours and B takes two. x = units of product A. y = units of product B. Use x = 7 and y = 6. Choose the best answer.
+    Round to three decimal places if needed.
   answer: D
   explanation: Resource constraint. R = 3 × x+2 × y. 3 × 7+2 × 6 = 33
   concept: Resource constraint
@@ -115,8 +112,8 @@ quiz:
   - D. 33
 - id: model-4
   difficulty: easy
-  question: Find the labor hours consumed if A takes three hours and B takes two. x = units of product A. y = units of product B. Use x = 5 and y = 8. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the labor hours consumed if A takes three hours and B takes two. x = units of product A. y = units of product B. Use x = 5 and y = 8. Choose the best answer.
+    Round to three decimal places if needed.
   answer: D
   explanation: Resource constraint. R = 3 × x+2 × y. 3 × 5+2 × 8 = 31
   concept: Resource constraint
@@ -128,8 +125,8 @@ quiz:
   - D. 31
 - id: model-5
   difficulty: easy
-  question: Find the labor hours consumed if A takes three hours and B takes two. x = units of product A. y = units of product B. Use x = 9 and y = 5. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the labor hours consumed if A takes three hours and B takes two. x = units of product A. y = units of product B. Use x = 9 and y = 5. Choose the best answer.
+    Round to three decimal places if needed.
   answer: B
   explanation: Resource constraint. R = 3 × x+2 × y. 3 × 9+2 × 5 = 37
   concept: Resource constraint
@@ -141,8 +138,8 @@ quiz:
   - D. 45
 - id: model-6
   difficulty: easy
-  question: Find the labor hours consumed if A takes three hours and B takes two. x = units of product A. y = units of product B. Use x = 5 and y = 5. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the labor hours consumed if A takes three hours and B takes two. x = units of product A. y = units of product B. Use x = 5 and y = 5. Choose the best answer.
+    Round to three decimal places if needed.
   answer: D
   explanation: Resource constraint. R = 3 × x+2 × y. 3 × 5+2 × 5 = 25
   concept: Resource constraint
@@ -154,8 +151,8 @@ quiz:
   - D. 25
 - id: model-7
   difficulty: easy
-  question: Find the labor hours consumed if A takes three hours and B takes two. x = units of product A. y = units of product B. Use x = 4 and y = 7. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the labor hours consumed if A takes three hours and B takes two. x = units of product A. y = units of product B. Use x = 4 and y = 7. Choose the best answer.
+    Round to three decimal places if needed.
   answer: D
   explanation: Resource constraint. R = 3 × x+2 × y. 3 × 4+2 × 7 = 26
   concept: Resource constraint
@@ -167,8 +164,8 @@ quiz:
   - D. 26
 - id: model-8
   difficulty: easy
-  question: Find the labor hours consumed if A takes three hours and B takes two. x = units of product A. y = units of product B. Use x = 1 and y = 4. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the labor hours consumed if A takes three hours and B takes two. x = units of product A. y = units of product B. Use x = 1 and y = 4. Choose the best answer.
+    Round to three decimal places if needed.
   answer: C
   explanation: Resource constraint. R = 3 × x+2 × y. 3 × 1+2 × 4 = 11
   concept: Resource constraint
@@ -180,8 +177,8 @@ quiz:
   - D. 14
 - id: model-9
   difficulty: easy
-  question: Find the labor hours consumed if A takes three hours and B takes two. x = units of product A. y = units of product B. Use x = 9 and y = 2. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the labor hours consumed if A takes three hours and B takes two. x = units of product A. y = units of product B. Use x = 9 and y = 2. Choose the best answer.
+    Round to three decimal places if needed.
   answer: B
   explanation: Resource constraint. R = 3 × x+2 × y. 3 × 9+2 × 2 = 31
   concept: Resource constraint
@@ -193,8 +190,8 @@ quiz:
   - D. 34
 - id: model-10
   difficulty: easy
-  question: Find the labor hours consumed if A takes three hours and B takes two. x = units of product A. y = units of product B. Use x = 7 and y = 1. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the labor hours consumed if A takes three hours and B takes two. x = units of product A. y = units of product B. Use x = 7 and y = 1. Choose the best answer.
+    Round to three decimal places if needed.
   answer: C
   explanation: Resource constraint. R = 3 × x+2 × y. 3 × 7+2 × 1 = 23
   concept: Resource constraint
@@ -207,7 +204,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the labor hours consumed if A takes three hours and B takes two. x = units of product A. y = units of product B. The recorded y is 1. The original x of 4 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Resource constraint. R = 3 × x+2 × y. Correct x to 4 − 2 = 2. Then 3 × 2+2 × 1 = 8.
   concept: Resource constraint
@@ -220,7 +217,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the labor hours consumed if A takes three hours and B takes two. x = units of product A. y = units of product B. The recorded y is 2. The original x of 3 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Resource constraint. R = 3 × x+2 × y. Correct x to 3 − 2 = 1. Then 3 × 1+2 × 2 = 7.
   concept: Resource constraint
@@ -233,7 +230,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the labor hours consumed if A takes three hours and B takes two. x = units of product A. y = units of product B. The recorded y is 7. The original x of 10
-    was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Resource constraint. R = 3 × x+2 × y. Correct x to 10 − 2 = 8. Then 3 × 8+2 × 7 = 38.
   concept: Resource constraint
@@ -246,7 +243,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the labor hours consumed if A takes three hours and B takes two. x = units of product A. y = units of product B. The recorded y is 1. The original x of 10
-    was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Resource constraint. R = 3 × x+2 × y. Correct x to 10 − 2 = 8. Then 3 × 8+2 × 1 = 26.
   concept: Resource constraint
@@ -259,7 +256,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the labor hours consumed if A takes three hours and B takes two. x = units of product A. y = units of product B. The recorded y is 4. The original x of 9 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Resource constraint. R = 3 × x+2 × y. Correct x to 9 − 2 = 7. Then 3 × 7+2 × 4 = 29.
   concept: Resource constraint
@@ -272,7 +269,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the labor hours consumed if A takes three hours and B takes two. x = units of product A. y = units of product B. The recorded y is 8. The original x of 4 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Resource constraint. R = 3 × x+2 × y. Correct x to 4 − 2 = 2. Then 3 × 2+2 × 8 = 22.
   concept: Resource constraint
@@ -285,7 +282,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the labor hours consumed if A takes three hours and B takes two. x = units of product A. y = units of product B. The recorded y is 6. The original x of 6 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Resource constraint. R = 3 × x+2 × y. Correct x to 6 − 2 = 4. Then 3 × 4+2 × 6 = 24.
   concept: Resource constraint
@@ -298,7 +295,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the labor hours consumed if A takes three hours and B takes two. x = units of product A. y = units of product B. The recorded y is 3. The original x of 4 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Resource constraint. R = 3 × x+2 × y. Correct x to 4 − 2 = 2. Then 3 × 2+2 × 3 = 12.
   concept: Resource constraint
@@ -311,7 +308,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the labor hours consumed if A takes three hours and B takes two. x = units of product A. y = units of product B. The recorded y is 5. The original x of 10
-    was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Resource constraint. R = 3 × x+2 × y. Correct x to 10 − 2 = 8. Then 3 × 8+2 × 5 = 34.
   concept: Resource constraint
@@ -324,7 +321,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the labor hours consumed if A takes three hours and B takes two. x = units of product A. y = units of product B. The recorded y is 7. The original x of 9 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Resource constraint. R = 3 × x+2 × y. Correct x to 9 − 2 = 7. Then 3 × 7+2 × 7 = 35.
   concept: Resource constraint
@@ -337,7 +334,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the labor hours consumed if A takes three hours and B takes two. x = units of product A. y = units of product B. The recorded y is 2. The original x of 6 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Resource constraint. R = 3 × x+2 × y. Correct x to 6 − 2 = 4. Then 3 × 4+2 × 2 = 16.
   concept: Resource constraint
@@ -350,7 +347,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the labor hours consumed if A takes three hours and B takes two. x = units of product A. y = units of product B. The recorded y is 9. The original x of 6 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Resource constraint. R = 3 × x+2 × y. Correct x to 6 − 2 = 4. Then 3 × 4+2 × 9 = 30.
   concept: Resource constraint
@@ -363,7 +360,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the labor hours consumed if A takes three hours and B takes two. x = units of product A. y = units of product B. The recorded y is 4. The original x of 10
-    was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Resource constraint. R = 3 × x+2 × y. Correct x to 10 − 2 = 8. Then 3 × 8+2 × 4 = 32.
   concept: Resource constraint
@@ -376,7 +373,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the labor hours consumed if A takes three hours and B takes two. x = units of product A. y = units of product B. The recorded y is 8. The original x of 5 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Resource constraint. R = 3 × x+2 × y. Correct x to 5 − 2 = 3. Then 3 × 3+2 × 8 = 25.
   concept: Resource constraint
@@ -389,7 +386,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the labor hours consumed if A takes three hours and B takes two. x = units of product A. y = units of product B. The recorded y is 9. The original x of 10
-    was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Resource constraint. R = 3 × x+2 × y. Correct x to 10 − 2 = 8. Then 3 × 8+2 × 9 = 42.
   concept: Resource constraint
@@ -402,7 +399,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the labor hours consumed if A takes three hours and B takes two. x = units of product A. y = units of product B. The recorded y is 6. The original x of 5 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Resource constraint. R = 3 × x+2 × y. Correct x to 5 − 2 = 3. Then 3 × 3+2 × 6 = 21.
   concept: Resource constraint
@@ -415,7 +412,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the labor hours consumed if A takes three hours and B takes two. x = units of product A. y = units of product B. The recorded y is 6. The original x of 10
-    was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Resource constraint. R = 3 × x+2 × y. Correct x to 10 − 2 = 8. Then 3 × 8+2 × 6 = 36.
   concept: Resource constraint
@@ -428,7 +425,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the labor hours consumed if A takes three hours and B takes two. x = units of product A. y = units of product B. The recorded y is 9. The original x of 4 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Resource constraint. R = 3 × x+2 × y. Correct x to 4 − 2 = 2. Then 3 × 2+2 × 9 = 24.
   concept: Resource constraint
@@ -441,7 +438,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the labor hours consumed if A takes three hours and B takes two. x = units of product A. y = units of product B. The recorded y is 9. The original x of 9 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Resource constraint. R = 3 × x+2 × y. Correct x to 9 − 2 = 7. Then 3 × 7+2 × 9 = 39.
   concept: Resource constraint
@@ -454,7 +451,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the labor hours consumed if A takes three hours and B takes two. x = units of product A. y = units of product B. The recorded y is 6. The original x of 7 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Resource constraint. R = 3 × x+2 × y. Correct x to 7 − 2 = 5. Then 3 × 5+2 × 6 = 27.
   concept: Resource constraint
@@ -813,8 +810,6 @@ For a bounded nonempty linear feasible polygon a linear objective attains an opt
 ## Resource constraint · slack
 
 {{Slack|Unused quantity under a less-than-or-equal resource constraint}}. Find the labor hours consumed if A takes three hours and B takes two. x = units of product A. y = units of product B.
-
-With x = 6 and y = 3, the calculation gives `3 × 6+2 × 3 = 24`. Hold y at 3 and raise x to 7. The result becomes `3 × 7+2 × 3 = 27`. The change attributable to this one input under the stated model is **3**.
 
 A feasible point need not maximize profit. For integer quantities, rounding a continuous solution can violate capacity.
 

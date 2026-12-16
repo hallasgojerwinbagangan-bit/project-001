@@ -10,10 +10,7 @@ objectives:
 formulas:
 - name: Scale conversion
   expr: R = 10 × x × y
-  when: Find the represented length in mm. x = paper length in cm. y = scale denominator for a 1 to drawing.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
+  when: Find the represented length in mm. x = paper length in cm. y = scale denominator at 1:y.
 key_terms:
 - term: Scale ratio
   definition: Drawing length divided by corresponding actual length.
@@ -73,7 +70,7 @@ quiz:
   concept: Industrial Arts
 - id: model-1
   difficulty: easy
-  question: Find the represented length in mm. x = paper length in cm. y = scale denominator for a 1 to drawing. Use x = 5 and y = 4. Give the number only, rounded to three
+  question: Find the represented length in mm. x = paper length in cm. y = scale denominator for a 1 to drawing. Use x = 5 and y = 4. Choose the best answer. Round to three
     decimal places if needed.
   answer: D
   explanation: Scale conversion. R = 10 × x × y. 10 × 5 × 4 = 200
@@ -86,7 +83,7 @@ quiz:
   - D. 200
 - id: model-2
   difficulty: easy
-  question: Find the represented length in mm. x = paper length in cm. y = scale denominator for a 1 to drawing. Use x = 2 and y = 1. Give the number only, rounded to three
+  question: Find the represented length in mm. x = paper length in cm. y = scale denominator for a 1 to drawing. Use x = 2 and y = 1. Choose the best answer. Round to three
     decimal places if needed.
   answer: A
   explanation: Scale conversion. R = 10 × x × y. 10 × 2 × 1 = 20
@@ -99,7 +96,7 @@ quiz:
   - D. 2
 - id: model-3
   difficulty: easy
-  question: Find the represented length in mm. x = paper length in cm. y = scale denominator for a 1 to drawing. Use x = 5 and y = 1. Give the number only, rounded to three
+  question: Find the represented length in mm. x = paper length in cm. y = scale denominator for a 1 to drawing. Use x = 5 and y = 1. Choose the best answer. Round to three
     decimal places if needed.
   answer: B
   explanation: Scale conversion. R = 10 × x × y. 10 × 5 × 1 = 50
@@ -112,7 +109,7 @@ quiz:
   - D. 5
 - id: model-4
   difficulty: easy
-  question: Find the represented length in mm. x = paper length in cm. y = scale denominator for a 1 to drawing. Use x = 5 and y = 7. Give the number only, rounded to three
+  question: Find the represented length in mm. x = paper length in cm. y = scale denominator for a 1 to drawing. Use x = 5 and y = 7. Choose the best answer. Round to three
     decimal places if needed.
   answer: D
   explanation: Scale conversion. R = 10 × x × y. 10 × 5 × 7 = 350
@@ -125,7 +122,7 @@ quiz:
   - D. 350
 - id: model-5
   difficulty: easy
-  question: Find the represented length in mm. x = paper length in cm. y = scale denominator for a 1 to drawing. Use x = 3 and y = 3. Give the number only, rounded to three
+  question: Find the represented length in mm. x = paper length in cm. y = scale denominator for a 1 to drawing. Use x = 3 and y = 3. Choose the best answer. Round to three
     decimal places if needed.
   answer: B
   explanation: Scale conversion. R = 10 × x × y. 10 × 3 × 3 = 90
@@ -138,7 +135,7 @@ quiz:
   - D. 91
 - id: model-6
   difficulty: easy
-  question: Find the represented length in mm. x = paper length in cm. y = scale denominator for a 1 to drawing. Use x = 2 and y = 3. Give the number only, rounded to three
+  question: Find the represented length in mm. x = paper length in cm. y = scale denominator for a 1 to drawing. Use x = 2 and y = 3. Choose the best answer. Round to three
     decimal places if needed.
   answer: D
   explanation: Scale conversion. R = 10 × x × y. 10 × 2 × 3 = 60
@@ -151,7 +148,7 @@ quiz:
   - D. 60
 - id: model-7
   difficulty: easy
-  question: Find the represented length in mm. x = paper length in cm. y = scale denominator for a 1 to drawing. Use x = 5 and y = 6. Give the number only, rounded to three
+  question: Find the represented length in mm. x = paper length in cm. y = scale denominator for a 1 to drawing. Use x = 5 and y = 6. Choose the best answer. Round to three
     decimal places if needed.
   answer: B
   explanation: Scale conversion. R = 10 × x × y. 10 × 5 × 6 = 300
@@ -164,7 +161,7 @@ quiz:
   - D. 304
 - id: model-8
   difficulty: easy
-  question: Find the represented length in mm. x = paper length in cm. y = scale denominator for a 1 to drawing. Use x = 9 and y = 1. Give the number only, rounded to three
+  question: Find the represented length in mm. x = paper length in cm. y = scale denominator for a 1 to drawing. Use x = 9 and y = 1. Choose the best answer. Round to three
     decimal places if needed.
   answer: B
   explanation: Scale conversion. R = 10 × x × y. 10 × 9 × 1 = 90
@@ -177,7 +174,7 @@ quiz:
   - D. 10
 - id: model-9
   difficulty: easy
-  question: Find the represented length in mm. x = paper length in cm. y = scale denominator for a 1 to drawing. Use x = 8 and y = 6. Give the number only, rounded to three
+  question: Find the represented length in mm. x = paper length in cm. y = scale denominator for a 1 to drawing. Use x = 8 and y = 6. Choose the best answer. Round to three
     decimal places if needed.
   answer: B
   explanation: Scale conversion. R = 10 × x × y. 10 × 8 × 6 = 480
@@ -190,7 +187,7 @@ quiz:
   - D. 48
 - id: model-10
   difficulty: easy
-  question: Find the represented length in mm. x = paper length in cm. y = scale denominator for a 1 to drawing. Use x = 9 and y = 7. Give the number only, rounded to three
+  question: Find the represented length in mm. x = paper length in cm. y = scale denominator for a 1 to drawing. Use x = 9 and y = 7. Choose the best answer. Round to three
     decimal places if needed.
   answer: D
   explanation: Scale conversion. R = 10 × x × y. 10 × 9 × 7 = 630
@@ -204,7 +201,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the represented length in mm. x = paper length in cm. y = scale denominator for a 1 to drawing. The recorded y is 9. The original x of 3 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Scale conversion. R = 10 × x × y. Correct x to 3 − 2 = 1. Then 10 × 1 × 9 = 90.
   concept: Scale conversion
@@ -217,7 +214,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the represented length in mm. x = paper length in cm. y = scale denominator for a 1 to drawing. The recorded y is 3. The original x of 7 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Scale conversion. R = 10 × x × y. Correct x to 7 − 2 = 5. Then 10 × 5 × 3 = 150.
   concept: Scale conversion
@@ -230,7 +227,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the represented length in mm. x = paper length in cm. y = scale denominator for a 1 to drawing. The recorded y is 8. The original x of 8 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Scale conversion. R = 10 × x × y. Correct x to 8 − 2 = 6. Then 10 × 6 × 8 = 480.
   concept: Scale conversion
@@ -243,7 +240,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the represented length in mm. x = paper length in cm. y = scale denominator for a 1 to drawing. The recorded y is 2. The original x of 5 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Scale conversion. R = 10 × x × y. Correct x to 5 − 2 = 3. Then 10 × 3 × 2 = 60.
   concept: Scale conversion
@@ -256,7 +253,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the represented length in mm. x = paper length in cm. y = scale denominator for a 1 to drawing. The recorded y is 1. The original x of 6 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Scale conversion. R = 10 × x × y. Correct x to 6 − 2 = 4. Then 10 × 4 × 1 = 40.
   concept: Scale conversion
@@ -269,7 +266,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the represented length in mm. x = paper length in cm. y = scale denominator for a 1 to drawing. The recorded y is 7. The original x of 4 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Scale conversion. R = 10 × x × y. Correct x to 4 − 2 = 2. Then 10 × 2 × 7 = 140.
   concept: Scale conversion
@@ -282,7 +279,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the represented length in mm. x = paper length in cm. y = scale denominator for a 1 to drawing. The recorded y is 2. The original x of 10 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Scale conversion. R = 10 × x × y. Correct x to 10 − 2 = 8. Then 10 × 8 × 2 = 160.
   concept: Scale conversion
@@ -295,7 +292,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the represented length in mm. x = paper length in cm. y = scale denominator for a 1 to drawing. The recorded y is 2. The original x of 3 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Scale conversion. R = 10 × x × y. Correct x to 3 − 2 = 1. Then 10 × 1 × 2 = 20.
   concept: Scale conversion
@@ -308,7 +305,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the represented length in mm. x = paper length in cm. y = scale denominator for a 1 to drawing. The recorded y is 7. The original x of 6 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Scale conversion. R = 10 × x × y. Correct x to 6 − 2 = 4. Then 10 × 4 × 7 = 280.
   concept: Scale conversion
@@ -321,7 +318,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the represented length in mm. x = paper length in cm. y = scale denominator for a 1 to drawing. The recorded y is 7. The original x of 10 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Scale conversion. R = 10 × x × y. Correct x to 10 − 2 = 8. Then 10 × 8 × 7 = 560.
   concept: Scale conversion
@@ -334,7 +331,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the represented length in mm. x = paper length in cm. y = scale denominator for a 1 to drawing. The recorded y is 3. The original x of 6 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Scale conversion. R = 10 × x × y. Correct x to 6 − 2 = 4. Then 10 × 4 × 3 = 120.
   concept: Scale conversion
@@ -347,7 +344,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the represented length in mm. x = paper length in cm. y = scale denominator for a 1 to drawing. The recorded y is 1. The original x of 8 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Scale conversion. R = 10 × x × y. Correct x to 8 − 2 = 6. Then 10 × 6 × 1 = 60.
   concept: Scale conversion
@@ -360,7 +357,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the represented length in mm. x = paper length in cm. y = scale denominator for a 1 to drawing. The recorded y is 8. The original x of 10 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Scale conversion. R = 10 × x × y. Correct x to 10 − 2 = 8. Then 10 × 8 × 8 = 640.
   concept: Scale conversion
@@ -373,7 +370,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the represented length in mm. x = paper length in cm. y = scale denominator for a 1 to drawing. The recorded y is 9. The original x of 7 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Scale conversion. R = 10 × x × y. Correct x to 7 − 2 = 5. Then 10 × 5 × 9 = 450.
   concept: Scale conversion
@@ -386,7 +383,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the represented length in mm. x = paper length in cm. y = scale denominator for a 1 to drawing. The recorded y is 2. The original x of 4 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Scale conversion. R = 10 × x × y. Correct x to 4 − 2 = 2. Then 10 × 2 × 2 = 40.
   concept: Scale conversion
@@ -399,7 +396,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the represented length in mm. x = paper length in cm. y = scale denominator for a 1 to drawing. The recorded y is 7. The original x of 3 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Scale conversion. R = 10 × x × y. Correct x to 3 − 2 = 1. Then 10 × 1 × 7 = 70.
   concept: Scale conversion
@@ -412,7 +409,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the represented length in mm. x = paper length in cm. y = scale denominator for a 1 to drawing. The recorded y is 7. The original x of 9 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Scale conversion. R = 10 × x × y. Correct x to 9 − 2 = 7. Then 10 × 7 × 7 = 490.
   concept: Scale conversion
@@ -425,7 +422,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the represented length in mm. x = paper length in cm. y = scale denominator for a 1 to drawing. The recorded y is 8. The original x of 5 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Scale conversion. R = 10 × x × y. Correct x to 5 − 2 = 3. Then 10 × 3 × 8 = 240.
   concept: Scale conversion
@@ -438,7 +435,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the represented length in mm. x = paper length in cm. y = scale denominator for a 1 to drawing. The recorded y is 5. The original x of 9 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Scale conversion. R = 10 × x × y. Correct x to 9 − 2 = 7. Then 10 × 7 × 5 = 350.
   concept: Scale conversion
@@ -451,7 +448,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the represented length in mm. x = paper length in cm. y = scale denominator for a 1 to drawing. The recorded y is 1. The original x of 3 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Scale conversion. R = 10 × x × y. Correct x to 3 − 2 = 1. Then 10 × 1 × 1 = 10.
   concept: Scale conversion
@@ -809,9 +806,7 @@ A 1 to 5 drawing maps one drawing unit to five object units. A separately resize
 
 ## Scale conversion · scale ratio
 
-{{Scale ratio|Drawing length divided by corresponding actual length}}. Find the represented length in mm. x = paper length in cm. y = scale denominator for a 1 to drawing.
-
-With x = 6 and y = 3, the calculation gives `10 × 6 × 3 = 180`. Hold y at 3 and raise x to 7. The result becomes `10 × 7 × 3 = 210`. The change attributable to this one input under the stated model is **30**.
+{{Scale ratio|Drawing length divided by corresponding actual length}}. Find the represented length in mm. x = paper length in cm. y = scale denominator at 1:y.
 
 A reproduced drawing may have been resized. Given dimensions take precedence over ruler estimates.
 

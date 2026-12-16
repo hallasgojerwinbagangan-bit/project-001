@@ -7,10 +7,7 @@ summary: Literary techniques can organize factual experience. Readers need to kn
 objectives:
 - Revise a remembered scene without inventing a precise quotation or date.
 - Inventory evidence, then distinguish memory from record, then disclose uncertainty.
-formulas:
-- name: When two memories place the rain on different days
-  expr: Inventory evidence → distinguish memory from record → disclose uncertainty
-  when: Revise a remembered scene without inventing a precise quotation or date.
+formulas: []
 key_terms:
 - term: Documentary evidence
   definition: Contemporaneous record supporting a detail.
@@ -849,3 +846,9 @@ Compare “A scene combines three witnesses’ timelines” and “An author’s
 An exact quotation suggests access to exact words. Paraphrase uncertain speech and identify its basis.
 
 Make two columns for the move, one for dated records and one for remembered sensory details. A rental date belongs in the first column. The smell of damp cardboard may belong in the second. Neither column deserves automatic priority for every question. The receipt is stronger evidence for the date, while the remembered detail can communicate the experience if its source remains clear.
+
+## Method checklist
+
+Revise a remembered scene without inventing a precise quotation or date.
+
+Inventory evidence → distinguish memory from record → disclose uncertainty.

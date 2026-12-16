@@ -11,9 +11,6 @@ formulas:
 - name: Conditional proportion
   expr: R = x/(x+y)
   when: Find the probability of passing given commuter status. x = passed students among commuters. y = failed students among commuters.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Condition
   definition: Event restricting which outcomes count in the denominator.
@@ -73,8 +70,8 @@ quiz:
   concept: Statistics and Probability
 - id: model-1
   difficulty: easy
-  question: Find the probability of passing given commuter status. x = passed students among commuters. y = failed students among commuters. Use x = 8 and y = 2. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the probability of passing given commuter status. x = passed students among commuters. y = failed students among commuters. Use x = 8 and y = 2. Choose the
+    best answer. Round to three decimal places if needed.
   answer: C
   explanation: Conditional proportion. R = x/(x+y). 8/(8+2) = 0.8
   concept: Conditional proportion
@@ -86,8 +83,8 @@ quiz:
   - D. 16
 - id: model-2
   difficulty: easy
-  question: Find the probability of passing given commuter status. x = passed students among commuters. y = failed students among commuters. Use x = 1 and y = 3. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the probability of passing given commuter status. x = passed students among commuters. y = failed students among commuters. Use x = 1 and y = 3. Choose the
+    best answer. Round to three decimal places if needed.
   answer: D
   explanation: Conditional proportion. R = x/(x+y). 1/(1+3) = 0.25
   concept: Conditional proportion
@@ -99,8 +96,8 @@ quiz:
   - D. 0.25
 - id: model-3
   difficulty: easy
-  question: Find the probability of passing given commuter status. x = passed students among commuters. y = failed students among commuters. Use x = 9 and y = 5. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the probability of passing given commuter status. x = passed students among commuters. y = failed students among commuters. Use x = 9 and y = 5. Choose the
+    best answer. Round to three decimal places if needed.
   answer: D
   explanation: Conditional proportion. R = x/(x+y). 9/(9+5) = 0.643
   concept: Conditional proportion
@@ -112,8 +109,8 @@ quiz:
   - D. 0.643
 - id: model-4
   difficulty: easy
-  question: Find the probability of passing given commuter status. x = passed students among commuters. y = failed students among commuters. Use x = 2 and y = 2. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the probability of passing given commuter status. x = passed students among commuters. y = failed students among commuters. Use x = 2 and y = 2. Choose the
+    best answer. Round to three decimal places if needed.
   answer: B
   explanation: Conditional proportion. R = x/(x+y). 2/(2+2) = 0.5
   concept: Conditional proportion
@@ -125,8 +122,8 @@ quiz:
   - D. 2.5
 - id: model-5
   difficulty: easy
-  question: Find the probability of passing given commuter status. x = passed students among commuters. y = failed students among commuters. Use x = 9 and y = 4. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the probability of passing given commuter status. x = passed students among commuters. y = failed students among commuters. Use x = 9 and y = 4. Choose the
+    best answer. Round to three decimal places if needed.
   answer: D
   explanation: Conditional proportion. R = x/(x+y). 9/(9+4) = 0.692
   concept: Conditional proportion
@@ -138,8 +135,8 @@ quiz:
   - D. 0.692
 - id: model-6
   difficulty: easy
-  question: Find the probability of passing given commuter status. x = passed students among commuters. y = failed students among commuters. Use x = 1 and y = 2. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the probability of passing given commuter status. x = passed students among commuters. y = failed students among commuters. Use x = 1 and y = 2. Choose the
+    best answer. Round to three decimal places if needed.
   answer: C
   explanation: Conditional proportion. R = x/(x+y). 1/(1+2) = 0.333
   concept: Conditional proportion
@@ -151,8 +148,8 @@ quiz:
   - D. 0.6
 - id: model-7
   difficulty: easy
-  question: Find the probability of passing given commuter status. x = passed students among commuters. y = failed students among commuters. Use x = 9 and y = 2. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the probability of passing given commuter status. x = passed students among commuters. y = failed students among commuters. Use x = 9 and y = 2. Choose the
+    best answer. Round to three decimal places if needed.
   answer: A
   explanation: Conditional proportion. R = x/(x+y). 9/(9+2) = 0.818
   concept: Conditional proportion
@@ -164,8 +161,8 @@ quiz:
   - D. 11
 - id: model-8
   difficulty: easy
-  question: Find the probability of passing given commuter status. x = passed students among commuters. y = failed students among commuters. Use x = 6 and y = 5. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the probability of passing given commuter status. x = passed students among commuters. y = failed students among commuters. Use x = 6 and y = 5. Choose the
+    best answer. Round to three decimal places if needed.
   answer: B
   explanation: Conditional proportion. R = x/(x+y). 6/(6+5) = 0.545
   concept: Conditional proportion
@@ -177,8 +174,8 @@ quiz:
   - D. 0.455
 - id: model-9
   difficulty: easy
-  question: Find the probability of passing given commuter status. x = passed students among commuters. y = failed students among commuters. Use x = 1 and y = 8. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the probability of passing given commuter status. x = passed students among commuters. y = failed students among commuters. Use x = 1 and y = 8. Choose the
+    best answer. Round to three decimal places if needed.
   answer: A
   explanation: Conditional proportion. R = x/(x+y). 1/(1+8) = 0.111
   concept: Conditional proportion
@@ -190,8 +187,8 @@ quiz:
   - D. 4.111
 - id: model-10
   difficulty: easy
-  question: Find the probability of passing given commuter status. x = passed students among commuters. y = failed students among commuters. Use x = 8 and y = 9. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the probability of passing given commuter status. x = passed students among commuters. y = failed students among commuters. Use x = 8 and y = 9. Choose the
+    best answer. Round to three decimal places if needed.
   answer: B
   explanation: Conditional proportion. R = x/(x+y). 8/(8+9) = 0.471
   concept: Conditional proportion
@@ -204,7 +201,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the probability of passing given commuter status. x = passed students among commuters. y = failed students among commuters. The recorded y is 6. The original
-    x of 9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Conditional proportion. R = x/(x+y). Correct x to 9 − 2 = 7. Then 7/(7+6) = 0.538.
   concept: Conditional proportion
@@ -217,7 +214,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the probability of passing given commuter status. x = passed students among commuters. y = failed students among commuters. The recorded y is 3. The original
-    x of 5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 5 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Conditional proportion. R = x/(x+y). Correct x to 5 − 2 = 3. Then 3/(3+3) = 0.5.
   concept: Conditional proportion
@@ -230,7 +227,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the probability of passing given commuter status. x = passed students among commuters. y = failed students among commuters. The recorded y is 5. The original
-    x of 7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 7 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Conditional proportion. R = x/(x+y). Correct x to 7 − 2 = 5. Then 5/(5+5) = 0.5.
   concept: Conditional proportion
@@ -243,7 +240,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the probability of passing given commuter status. x = passed students among commuters. y = failed students among commuters. The recorded y is 9. The original
-    x of 9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Conditional proportion. R = x/(x+y). Correct x to 9 − 2 = 7. Then 7/(7+9) = 0.438.
   concept: Conditional proportion
@@ -256,7 +253,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the probability of passing given commuter status. x = passed students among commuters. y = failed students among commuters. The recorded y is 3. The original
-    x of 6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 6 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Conditional proportion. R = x/(x+y). Correct x to 6 − 2 = 4. Then 4/(4+3) = 0.571.
   concept: Conditional proportion
@@ -269,7 +266,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the probability of passing given commuter status. x = passed students among commuters. y = failed students among commuters. The recorded y is 6. The original
-    x of 11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 11 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Conditional proportion. R = x/(x+y). Correct x to 11 − 2 = 9. Then 9/(9+6) = 0.6.
   concept: Conditional proportion
@@ -282,7 +279,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the probability of passing given commuter status. x = passed students among commuters. y = failed students among commuters. The recorded y is 9. The original
-    x of 7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 7 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Conditional proportion. R = x/(x+y). Correct x to 7 − 2 = 5. Then 5/(5+9) = 0.357.
   concept: Conditional proportion
@@ -295,7 +292,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the probability of passing given commuter status. x = passed students among commuters. y = failed students among commuters. The recorded y is 9. The original
-    x of 3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 3 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Conditional proportion. R = x/(x+y). Correct x to 3 − 2 = 1. Then 1/(1+9) = 0.1.
   concept: Conditional proportion
@@ -308,7 +305,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the probability of passing given commuter status. x = passed students among commuters. y = failed students among commuters. The recorded y is 9. The original
-    x of 5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 5 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Conditional proportion. R = x/(x+y). Correct x to 5 − 2 = 3. Then 3/(3+9) = 0.25.
   concept: Conditional proportion
@@ -321,7 +318,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the probability of passing given commuter status. x = passed students among commuters. y = failed students among commuters. The recorded y is 3. The original
-    x of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 10 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Conditional proportion. R = x/(x+y). Correct x to 10 − 2 = 8. Then 8/(8+3) = 0.727.
   concept: Conditional proportion
@@ -334,7 +331,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the probability of passing given commuter status. x = passed students among commuters. y = failed students among commuters. The recorded y is 4. The original
-    x of 4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Conditional proportion. R = x/(x+y). Correct x to 4 − 2 = 2. Then 2/(2+4) = 0.333.
   concept: Conditional proportion
@@ -347,7 +344,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the probability of passing given commuter status. x = passed students among commuters. y = failed students among commuters. The recorded y is 8. The original
-    x of 7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 7 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Conditional proportion. R = x/(x+y). Correct x to 7 − 2 = 5. Then 5/(5+8) = 0.385.
   concept: Conditional proportion
@@ -360,7 +357,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the probability of passing given commuter status. x = passed students among commuters. y = failed students among commuters. The recorded y is 6. The original
-    x of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 10 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Conditional proportion. R = x/(x+y). Correct x to 10 − 2 = 8. Then 8/(8+6) = 0.571.
   concept: Conditional proportion
@@ -373,7 +370,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the probability of passing given commuter status. x = passed students among commuters. y = failed students among commuters. The recorded y is 2. The original
-    x of 5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 5 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Conditional proportion. R = x/(x+y). Correct x to 5 − 2 = 3. Then 3/(3+2) = 0.6.
   concept: Conditional proportion
@@ -386,7 +383,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the probability of passing given commuter status. x = passed students among commuters. y = failed students among commuters. The recorded y is 4. The original
-    x of 9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Conditional proportion. R = x/(x+y). Correct x to 9 − 2 = 7. Then 7/(7+4) = 0.636.
   concept: Conditional proportion
@@ -399,7 +396,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the probability of passing given commuter status. x = passed students among commuters. y = failed students among commuters. The recorded y is 4. The original
-    x of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 10 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Conditional proportion. R = x/(x+y). Correct x to 10 − 2 = 8. Then 8/(8+4) = 0.667.
   concept: Conditional proportion
@@ -412,7 +409,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the probability of passing given commuter status. x = passed students among commuters. y = failed students among commuters. The recorded y is 1. The original
-    x of 3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 3 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Conditional proportion. R = x/(x+y). Correct x to 3 − 2 = 1. Then 1/(1+1) = 0.5.
   concept: Conditional proportion
@@ -425,7 +422,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the probability of passing given commuter status. x = passed students among commuters. y = failed students among commuters. The recorded y is 4. The original
-    x of 7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 7 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Conditional proportion. R = x/(x+y). Correct x to 7 − 2 = 5. Then 5/(5+4) = 0.556.
   concept: Conditional proportion
@@ -438,7 +435,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the probability of passing given commuter status. x = passed students among commuters. y = failed students among commuters. The recorded y is 8. The original
-    x of 11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 11 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Conditional proportion. R = x/(x+y). Correct x to 11 − 2 = 9. Then 9/(9+8) = 0.529.
   concept: Conditional proportion
@@ -451,7 +448,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the probability of passing given commuter status. x = passed students among commuters. y = failed students among commuters. The recorded y is 9. The original
-    x of 8 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 8 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Conditional proportion. R = x/(x+y). Correct x to 8 − 2 = 6. Then 6/(6+9) = 0.4.
   concept: Conditional proportion
@@ -809,8 +806,6 @@ For events A and B with P(B) positive, P(A given B) = P(A and B)/P(B). If the co
 ## Conditional proportion · condition
 
 {{Condition|Event restricting which outcomes count in the denominator}}. Find the probability of passing given commuter status. x = passed students among commuters. y = failed students among commuters.
-
-With x = 6 and y = 3, the calculation gives `6/(6+3) = 0.667`. Hold y at 3 and raise x to 7. The result becomes `7/(7+3) = 0.7`. The change attributable to this one input under the stated model is **0.033**.
 
 Dividing by all students answers a joint probability question. Reversing the condition changes the denominator.
 

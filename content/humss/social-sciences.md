@@ -3,15 +3,11 @@ id: social-sciences
 title: Disciplines in Social Sciences · Choosing a lens
 subject: HUMSS
 pillar: academics
-summary: Different disciplines can study the same commute. Select a lens from the question and type of explanation sought, then identify evidence that could challenge that
-  explanation.
+summary: Compare economic, sociological, psychological and anthropological explanations for an underused study room. Choose evidence that can distinguish competing explanations.
 objectives:
 - Choose evidence capable of distinguishing a price explanation from a social explanation.
 - Choose a unit of analysis, then propose a mechanism, then select evidence.
-formulas:
-- name: Four explanations for a vacant study room
-  expr: Choose a unit of analysis → propose a mechanism → select evidence
-  when: Choose evidence capable of distinguishing a price explanation from a social explanation.
+formulas: []
 key_terms:
 - term: Economics
   definition: Study of choices under scarcity and incentives.
@@ -862,3 +858,9 @@ Compare “Field notes interpret local meanings of shared meals” and “A lab 
 A questionnaire is a method available to many disciplines. It does not determine the discipline by itself.
 
 Imagine students report that a particular café allows conversation while the study room requires silence. A group needing to rehearse may rationally choose the café even when its drinks are expensive. Compare individual study visits with group rehearsals before attributing the choice to a universal preference. Interviews can identify the rule, while observations help establish when it matters.
+
+## Method checklist
+
+Choose evidence capable of distinguishing a price explanation from a social explanation.
+
+Choose a unit of analysis → propose a mechanism → select evidence.

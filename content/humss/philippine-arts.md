@@ -7,10 +7,7 @@ summary: A mural at a transport terminal has a material surface, a location and 
 objectives:
 - Relate the formal structure of a fictional Philippine mural to audience movement.
 - Describe a feature, then relate it to its site, then justify interpretation.
-formulas:
-- name: A mural changes when the route changes
-  expr: Describe a feature → relate it to its site → justify interpretation
-  when: Relate the formal structure of a fictional Philippine mural to audience movement.
+formulas: []
 key_terms:
 - term: Medium
   definition: Material or channel an artist works through.
@@ -852,3 +849,9 @@ Compare “The same red triangle appears at every corner” and “Families supp
 Symbols can carry different meanings across communities. Explain whose account supports a proposed reading.
 
 Imagine the same image reproduced on a postcard. The basket motif survives and the colors may remain recognizable. The experience of moving alongside the figures has disappeared. A comparison of the two formats can therefore support a claim about the importance of the location. Describe what a viewer can actually perceive before assigning a social meaning to the change.
+
+## Method checklist
+
+Relate the formal structure of a fictional Philippine mural to audience movement.
+
+Describe a feature → relate it to its site → justify interpretation.

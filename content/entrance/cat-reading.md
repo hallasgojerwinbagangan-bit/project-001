@@ -8,10 +8,7 @@ summary: Consider this passage. A library opened earlier during exam week. Morni
 objectives:
 - Eliminate answers that change the population, unit or causal strength of a short passage.
 - Underline the measured unit, then identify the comparison, then reject stronger claims.
-formulas:
-- name: The tempting conclusion about shorter lines
-  expr: Underline the measured unit → identify the comparison → reject stronger claims
-  when: Eliminate answers that change the population, unit or causal strength of a short passage.
+formulas: []
 key_terms:
 - term: Explicit detail
   definition: Information stated directly in the passage.
@@ -881,3 +878,9 @@ Consider “Morning visits increased during exam week” alongside “The two me
 Compare “Exam stress alone produced the observed rise” and “All public services will experience the same increase”. The first illustrates unsupported cause and the second illustrates scope error.
 
 Exam week is a competing explanation. Unchanged totals do not establish that exactly the same people returned.
+
+## Method checklist
+
+Eliminate answers that change the population, unit or causal strength of a short passage.
+
+Underline the measured unit → identify the comparison → reject stronger claims.

@@ -7,10 +7,7 @@ summary: A speaker can transmit accurate words and still leave listeners uncerta
 objectives:
 - Use a receiver’s restatement to locate the source of a communication failure.
 - Specify purpose, then observe response, then clarify the gap.
-formulas:
-- name: The meeting notice that everyone understood differently
-  expr: Specify purpose → observe response → clarify the gap
-  when: Use a receiver’s restatement to locate the source of a communication failure.
+formulas: []
 key_terms:
 - term: Feedback
   definition: A listener response revealing interpretation.
@@ -855,3 +852,9 @@ Compare “The buyer and seller assign different meanings to reasonable” and �
 Repeating the same sentence more loudly leaves an ambiguous date ambiguous. Replace relative dates with a named day and ask for confirmation.
 
 A useful reply would be “I’ll be at the library entrance on Tuesday at one. Is that the gate facing the covered walk?” The response supplies a location, a time and a specific point of uncertainty. The coordinator can now correct the place while preserving the agreed time. With a large group, send the correction to everyone who received the original notice.
+
+## Method checklist
+
+Use a receiver’s restatement to locate the source of a communication failure.
+
+Specify purpose → observe response → clarify the gap.

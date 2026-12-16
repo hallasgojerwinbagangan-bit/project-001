@@ -17,10 +17,7 @@ sources:
 order: 3
 capabilities:
   assessments: true
-formulas:
-- name: Scope of a comparison
-  expr: Group → observation window → measure → defensible claim
-  when: Before shortening a research finding, check which groups and dates the comparison actually covers.
+formulas: []
 key_terms:
 - term: Paraphrase
   definition: A restatement that changes the wording and structure while retaining the source’s meaning, level of certainty and relevant qualifications. Attribution is still
@@ -51,9 +48,10 @@ quiz:
   concept: Reading and writing for comprehension
 - id: case-mc-6
   difficulty: easy
-  question: Which lesson concept best fits this detail? “Although the trial required extra staff, the results were encouraging”
+  question: Although the trial required extra staff, the queue became shorter. Examine the opening clause. Identify the role of the part under discussion. Choose one lesson
+    term.
   answer: B
-  explanation: The defining feature of concession is the following. Acknowledgment of a competing consideration.
+  explanation: The opening clause acknowledges a cost that complicates the benefit.
   concept: Concession
   variant: true
   choices:
@@ -63,17 +61,18 @@ quiz:
   - D. Supporting detail
 - id: case-id-6
   difficulty: medium
-  question: Name the lesson concept illustrated by “Although the trial required extra staff, the results were encouraging”. Use the reference term.
+  question: Although the trial required extra staff, the queue became shorter. Examine the opening clause. Identify the role of the part under discussion. Give one lesson term.
   answer: Concession
-  explanation: The defining feature of concession is the following. Acknowledgment of a competing consideration.
+  explanation: The opening clause acknowledges a cost that complicates the benefit.
   concept: Concession
   variant: true
   type: identification
 - id: case-mc-11
   difficulty: easy
-  question: Which lesson concept best fits this detail? “A single favorable review proves the service can never fail”
+  question: One visitor gave a favourable review. The manager said the service could never fail. Consider the manager’s claim. Identify the role of the part under discussion.
+    Choose one lesson term.
   answer: A
-  explanation: The defining feature of overstatement is the following. Claim stronger than the available evidence.
+  explanation: One favourable observation cannot rule out every future failure.
   concept: Overstatement
   variant: true
   choices:
@@ -83,17 +82,19 @@ quiz:
   - D. Main idea
 - id: case-id-11
   difficulty: medium
-  question: Name the lesson concept illustrated by “A single favorable review proves the service can never fail”. Use the reference term.
+  question: One visitor gave a favourable review. The manager said the service could never fail. Consider the manager’s claim. Identify the role of the part under discussion.
+    Give one lesson term.
   answer: Overstatement
-  explanation: The defining feature of overstatement is the following. Claim stronger than the available evidence.
+  explanation: One favourable observation cannot rule out every future failure.
   concept: Overstatement
   variant: true
   type: identification
 - id: case-mc-4
   difficulty: easy
-  question: Which lesson concept best fits this detail? “A specific example records a two-minute wait for one visitor”
+  question: Some appointments started faster. One log records a two-minute wait. Examine the second sentence. Identify the role of the part under discussion. Choose one lesson
+    term.
   answer: D
-  explanation: The defining feature of supporting detail is the following. Specific observation illustrating a broader point.
+  explanation: The log gives one observation supporting the broader claim.
   concept: Supporting detail
   variant: true
   choices:
@@ -103,17 +104,19 @@ quiz:
   - D. Supporting detail
 - id: case-id-4
   difficulty: medium
-  question: Name the lesson concept illustrated by “A specific example records a two-minute wait for one visitor”. Use the reference term.
+  question: Some appointments started faster. One log records a two-minute wait. Examine the second sentence. Identify the role of the part under discussion. Give one lesson
+    term.
   answer: Supporting detail
-  explanation: The defining feature of supporting detail is the following. Specific observation illustrating a broader point.
+  explanation: The log gives one observation supporting the broader claim.
   concept: Supporting detail
   variant: true
   type: identification
 - id: case-mc-1
   difficulty: easy
-  question: Which lesson concept best fits this detail? “The passage principally argues that reliable transport improves access”
+  question: Reliable transport gave more trainees access to evening classes. One later bus served trainees leaving work at six. Examine the first sentence. Identify the role
+    of the part under discussion. Choose one lesson term.
   answer: B
-  explanation: The defining feature of main idea is the following. Central point organizing supporting details.
+  explanation: The claim about access is central. The later bus supports it.
   concept: Main idea
   variant: true
   choices:
@@ -123,17 +126,19 @@ quiz:
   - D. Supporting detail
 - id: case-id-1
   difficulty: medium
-  question: Name the lesson concept illustrated by “The passage principally argues that reliable transport improves access”. Use the reference term.
+  question: Reliable transport gave more trainees access to evening classes. One later bus served trainees leaving work at six. Examine the first sentence. Identify the role
+    of the part under discussion. Give one lesson term.
   answer: Main idea
-  explanation: The defining feature of main idea is the following. Central point organizing supporting details.
+  explanation: The claim about access is central. The later bus supports it.
   concept: Main idea
   variant: true
   type: identification
 - id: case-mc-9
   difficulty: easy
-  question: Which lesson concept best fits this detail? “One successful trial proves that every school will benefit”
+  question: After one school reduced waiting times, a report claimed every school would benefit. Consider the conclusion. Identify the role of the part under discussion. Choose
+    one lesson term.
   answer: A
-  explanation: The defining feature of overstatement is the following. Claim stronger than the available evidence.
+  explanation: Every school goes beyond the single site studied.
   concept: Overstatement
   variant: true
   choices:
@@ -143,17 +148,19 @@ quiz:
   - D. Main idea
 - id: case-id-9
   difficulty: medium
-  question: Name the lesson concept illustrated by “One successful trial proves that every school will benefit”. Use the reference term.
+  question: After one school reduced waiting times, a report claimed every school would benefit. Consider the conclusion. Identify the role of the part under discussion. Give
+    one lesson term.
   answer: Overstatement
-  explanation: The defining feature of overstatement is the following. Claim stronger than the available evidence.
+  explanation: Every school goes beyond the single site studied.
   concept: Overstatement
   variant: true
   type: identification
 - id: case-mc-10
   difficulty: easy
-  question: Which lesson concept best fits this detail? “One observation guarantees identical results for all schools”
+  question: One class finished the form faster. The report guaranteed the same outcome for all schools. Consider the prediction. Identify the role of the part under discussion.
+    Choose one lesson term.
   answer: A
-  explanation: The defining feature of overstatement is the following. Claim stronger than the available evidence.
+  explanation: One class cannot establish results for all schools.
   concept: Overstatement
   variant: true
   choices:
@@ -163,9 +170,10 @@ quiz:
   - D. Main idea
 - id: case-mc-2
   difficulty: easy
-  question: Which lesson concept best fits this detail? “The author’s central point concerns the benefits of early registration”
+  question: Early registration reduced delays. The advance list let staff check documents before the first day. Examine the first sentence. Identify the role of the part under
+    discussion. Choose one lesson term.
   answer: A
-  explanation: The defining feature of main idea is the following. Central point organizing supporting details.
+  explanation: The first sentence states the main result. The second gives a reason.
   concept: Main idea
   variant: true
   choices:
@@ -175,9 +183,9 @@ quiz:
   - D. Overstatement
 - id: case-mc-7
   difficulty: easy
-  question: Which lesson concept best fits this detail? “Granted, the longer hours also raised costs”
+  question: Longer hours helped commuters. Granted, they also raised costs. Examine the second sentence. Identify the role of the part under discussion. Choose one lesson term.
   answer: C
-  explanation: The defining feature of concession is the following. Acknowledgment of a competing consideration.
+  explanation: Granted acknowledges a competing consideration.
   concept: Concession
   variant: true
   choices:
@@ -187,9 +195,10 @@ quiz:
   - D. Supporting detail
 - id: case-mc-3
   difficulty: easy
-  question: Which lesson concept best fits this detail? “One student waited five minutes instead of twenty”
+  question: The new queue reduced some waits. One student waited five minutes rather than twenty. Examine the second sentence. Identify the role of the part under discussion.
+    Choose one lesson term.
   answer: B
-  explanation: The defining feature of supporting detail is the following. Specific observation illustrating a broader point.
+  explanation: One student’s observed wait illustrates the broader finding.
   concept: Supporting detail
   variant: true
   choices:
@@ -199,9 +208,10 @@ quiz:
   - D. Overstatement
 - id: case-mc-8
   difficulty: easy
-  question: Which lesson concept best fits this detail? “Even though attendance dipped initially, the program recovered”
+  question: Even though attendance dipped at first, the programme recovered by Friday. Examine the opening clause. Identify the role of the part under discussion. Choose one
+    lesson term.
   answer: C
-  explanation: The defining feature of concession is the following. Acknowledgment of a competing consideration.
+  explanation: The opening clause concedes an initial decline.
   concept: Concession
   variant: true
   choices:
@@ -211,9 +221,10 @@ quiz:
   - D. Supporting detail
 - id: case-mc-0
   difficulty: easy
-  question: Which lesson concept best fits this detail? “The paragraph argues that shorter queues improved access”
+  question: Shorter queues made enrolment easier. Students missed less class while waiting. Examine the first sentence. Identify the role of the part under discussion. Choose
+    one lesson term.
   answer: C
-  explanation: The defining feature of main idea is the following. Central point organizing supporting details.
+  explanation: The first sentence states the overall claim. The missed class time supports it.
   concept: Main idea
   variant: true
   choices:
@@ -223,9 +234,10 @@ quiz:
   - D. Concession
 - id: case-mc-5
   difficulty: easy
-  question: Which lesson concept best fits this detail? “One entry shows a student completing the form in four minutes”
+  question: The revised form was easier to complete. One entry records a student finishing in four minutes. Examine the second sentence. Identify the role of the part under
+    discussion. Choose one lesson term.
   answer: C
-  explanation: The defining feature of supporting detail is the following. Specific observation illustrating a broader point.
+  explanation: The completion time is evidence for the claim. It gives no average by itself.
   concept: Supporting detail
   variant: true
   choices:
@@ -235,11 +247,10 @@ quiz:
   - D. Overstatement
 - id: contrast-11-5
   difficulty: medium
-  question: Classify both details in order. First, “A single favorable review proves the service can never fail” Second, “One entry shows a student completing the form in four
-    minutes”
+  question: 'A: One visitor gave a favourable review. The manager said the service could never fail. Consider the manager’s claim. B: The revised form was easier to complete.
+    One entry records a student finishing in four minutes. Examine the second sentence. Give the lesson term for A and then B, separated by a slash.'
   answer: C
-  explanation: The defining feature of overstatement is the following. Claim stronger than the available evidence. The defining feature of supporting detail is the following.
-    Specific observation illustrating a broader point.
+  explanation: 'A: One favourable observation cannot rule out every future failure. B: The completion time is evidence for the claim. It gives no average by itself.'
   concept: Overstatement
   variant: true
   choices:
@@ -249,10 +260,10 @@ quiz:
   - D. Main idea / Concession
 - id: contrast-8-3
   difficulty: medium
-  question: Classify both details in order. First, “Even though attendance dipped initially, the program recovered” Second, “One student waited five minutes instead of twenty”
+  question: 'A: Even though attendance dipped at first, the programme recovered by Friday. Examine the opening clause. B: The new queue reduced some waits. One student waited
+    five minutes rather than twenty. Examine the second sentence. Give the lesson term for A and then B, separated by a slash.'
   answer: B
-  explanation: The defining feature of concession is the following. Acknowledgment of a competing consideration. The defining feature of supporting detail is the following.
-    Specific observation illustrating a broader point.
+  explanation: 'A: The opening clause concedes an initial decline. B: One student’s observed wait illustrates the broader finding.'
   concept: Concession
   variant: true
   choices:
@@ -262,11 +273,10 @@ quiz:
   - D. Main idea / Supporting detail
 - id: contrast-10-8
   difficulty: medium
-  question: Classify both details in order. First, “One observation guarantees identical results for all schools” Second, “Even though attendance dipped initially, the program
-    recovered”
+  question: 'A: One class finished the form faster. The report guaranteed the same outcome for all schools. Consider the prediction. B: Even though attendance dipped at first,
+    the programme recovered by Friday. Examine the opening clause. Give the lesson term for A and then B, separated by a slash.'
   answer: A
-  explanation: The defining feature of overstatement is the following. Claim stronger than the available evidence. The defining feature of concession is the following. Acknowledgment
-    of a competing consideration.
+  explanation: 'A: One class cannot establish results for all schools. B: The opening clause concedes an initial decline.'
   concept: Overstatement
   variant: true
   choices:
@@ -276,11 +286,10 @@ quiz:
   - D. Concession / Main idea
 - id: contrast-5-9
   difficulty: medium
-  question: Classify both details in order. First, “One entry shows a student completing the form in four minutes” Second, “One successful trial proves that every school will
-    benefit”
+  question: 'A: The revised form was easier to complete. One entry records a student finishing in four minutes. Examine the second sentence. B: After one school reduced waiting
+    times, a report claimed every school would benefit. Consider the conclusion. Give the lesson term for A and then B, separated by a slash.'
   answer: D
-  explanation: The defining feature of supporting detail is the following. Specific observation illustrating a broader point. The defining feature of overstatement is the following.
-    Claim stronger than the available evidence.
+  explanation: 'A: The completion time is evidence for the claim. It gives no average by itself. B: Every school goes beyond the single site studied.'
   concept: Supporting detail
   variant: true
   choices:
@@ -290,11 +299,10 @@ quiz:
   - D. Supporting detail / Overstatement
 - id: contrast-2-8
   difficulty: medium
-  question: Classify both details in order. First, “The author’s central point concerns the benefits of early registration” Second, “Even though attendance dipped initially,
-    the program recovered”
+  question: 'A: Early registration reduced delays. The advance list let staff check documents before the first day. Examine the first sentence. B: Even though attendance dipped
+    at first, the programme recovered by Friday. Examine the opening clause. Give the lesson term for A and then B, separated by a slash.'
   answer: A
-  explanation: The defining feature of main idea is the following. Central point organizing supporting details. The defining feature of concession is the following. Acknowledgment
-    of a competing consideration.
+  explanation: 'A: The first sentence states the main result. The second gives a reason. B: The opening clause concedes an initial decline.'
   concept: Main idea
   variant: true
   choices:
@@ -304,10 +312,10 @@ quiz:
   - D. Concession / Overstatement
 - id: contrast-0-9
   difficulty: medium
-  question: Classify both details in order. First, “The paragraph argues that shorter queues improved access” Second, “One successful trial proves that every school will benefit”
+  question: 'A: Shorter queues made enrolment easier. Students missed less class while waiting. Examine the first sentence. B: After one school reduced waiting times, a report
+    claimed every school would benefit. Consider the conclusion. Give the lesson term for A and then B, separated by a slash.'
   answer: B
-  explanation: The defining feature of main idea is the following. Central point organizing supporting details. The defining feature of overstatement is the following. Claim
-    stronger than the available evidence.
+  explanation: 'A: The first sentence states the overall claim. The missed class time supports it. B: Every school goes beyond the single site studied.'
   concept: Main idea
   variant: true
   choices:
@@ -317,11 +325,10 @@ quiz:
   - D. Overstatement / Concession
 - id: contrast-1-6
   difficulty: medium
-  question: Classify both details in order. First, “The passage principally argues that reliable transport improves access” Second, “Although the trial required extra staff,
-    the results were encouraging”
+  question: 'A: Reliable transport gave more trainees access to evening classes. One later bus served trainees leaving work at six. Examine the first sentence. B: Although
+    the trial required extra staff, the queue became shorter. Examine the opening clause. Give the lesson term for A and then B, separated by a slash.'
   answer: D
-  explanation: The defining feature of main idea is the following. Central point organizing supporting details. The defining feature of concession is the following. Acknowledgment
-    of a competing consideration.
+  explanation: 'A: The claim about access is central. The later bus supports it. B: The opening clause acknowledges a cost that complicates the benefit.'
   concept: Main idea
   variant: true
   choices:
@@ -331,11 +338,10 @@ quiz:
   - D. Main idea / Concession
 - id: contrast-0-10
   difficulty: medium
-  question: Classify both details in order. First, “The paragraph argues that shorter queues improved access” Second, “One observation guarantees identical results for all
-    schools”
+  question: 'A: Shorter queues made enrolment easier. Students missed less class while waiting. Examine the first sentence. B: One class finished the form faster. The report
+    guaranteed the same outcome for all schools. Consider the prediction. Give the lesson term for A and then B, separated by a slash.'
   answer: C
-  explanation: The defining feature of main idea is the following. Central point organizing supporting details. The defining feature of overstatement is the following. Claim
-    stronger than the available evidence.
+  explanation: 'A: The first sentence states the overall claim. The missed class time supports it. B: One class cannot establish results for all schools.'
   concept: Main idea
   variant: true
   choices:
@@ -345,11 +351,10 @@ quiz:
   - D. Main idea / Concession
 - id: contrast-2-5
   difficulty: medium
-  question: Classify both details in order. First, “The author’s central point concerns the benefits of early registration” Second, “One entry shows a student completing the
-    form in four minutes”
+  question: 'A: Early registration reduced delays. The advance list let staff check documents before the first day. Examine the first sentence. B: The revised form was easier
+    to complete. One entry records a student finishing in four minutes. Examine the second sentence. Give the lesson term for A and then B, separated by a slash.'
   answer: D
-  explanation: The defining feature of main idea is the following. Central point organizing supporting details. The defining feature of supporting detail is the following.
-    Specific observation illustrating a broader point.
+  explanation: 'A: The first sentence states the main result. The second gives a reason. B: The completion time is evidence for the claim. It gives no average by itself.'
   concept: Main idea
   variant: true
   choices:
@@ -359,11 +364,10 @@ quiz:
   - D. Main idea / Supporting detail
 - id: contrast-9-2
   difficulty: medium
-  question: Classify both details in order. First, “One successful trial proves that every school will benefit” Second, “The author’s central point concerns the benefits of
-    early registration”
+  question: 'A: After one school reduced waiting times, a report claimed every school would benefit. Consider the conclusion. B: Early registration reduced delays. The advance
+    list let staff check documents before the first day. Examine the first sentence. Give the lesson term for A and then B, separated by a slash.'
   answer: D
-  explanation: The defining feature of overstatement is the following. Claim stronger than the available evidence. The defining feature of main idea is the following. Central
-    point organizing supporting details.
+  explanation: 'A: Every school goes beyond the single site studied. B: The first sentence states the main result. The second gives a reason.'
   concept: Overstatement
   variant: true
   choices:
@@ -373,11 +377,10 @@ quiz:
   - D. Overstatement / Main idea
 - id: contrast-9-4
   difficulty: medium
-  question: Classify both details in order. First, “One successful trial proves that every school will benefit” Second, “A specific example records a two-minute wait for one
-    visitor”
+  question: 'A: After one school reduced waiting times, a report claimed every school would benefit. Consider the conclusion. B: Some appointments started faster. One log records
+    a two-minute wait. Examine the second sentence. Give the lesson term for A and then B, separated by a slash.'
   answer: D
-  explanation: The defining feature of overstatement is the following. Claim stronger than the available evidence. The defining feature of supporting detail is the following.
-    Specific observation illustrating a broader point.
+  explanation: 'A: Every school goes beyond the single site studied. B: The log gives one observation supporting the broader claim.'
   concept: Overstatement
   variant: true
   choices:
@@ -387,11 +390,10 @@ quiz:
   - D. Overstatement / Supporting detail
 - id: contrast-1-11
   difficulty: medium
-  question: Classify both details in order. First, “The passage principally argues that reliable transport improves access” Second, “A single favorable review proves the service
-    can never fail”
+  question: 'A: Reliable transport gave more trainees access to evening classes. One later bus served trainees leaving work at six. Examine the first sentence. B: One visitor
+    gave a favourable review. The manager said the service could never fail. Consider the manager’s claim. Give the lesson term for A and then B, separated by a slash.'
   answer: C
-  explanation: The defining feature of main idea is the following. Central point organizing supporting details. The defining feature of overstatement is the following. Claim
-    stronger than the available evidence.
+  explanation: 'A: The claim about access is central. The later bus supports it. B: One favourable observation cannot rule out every future failure.'
   concept: Main idea
   variant: true
   choices:
@@ -401,10 +403,10 @@ quiz:
   - D. Main idea / Concession
 - id: contrast-4-7
   difficulty: medium
-  question: Classify both details in order. First, “A specific example records a two-minute wait for one visitor” Second, “Granted, the longer hours also raised costs”
+  question: 'A: Some appointments started faster. One log records a two-minute wait. Examine the second sentence. B: Longer hours helped commuters. Granted, they also raised
+    costs. Examine the second sentence. Give the lesson term for A and then B, separated by a slash.'
   answer: B
-  explanation: The defining feature of supporting detail is the following. Specific observation illustrating a broader point. The defining feature of concession is the following.
-    Acknowledgment of a competing consideration.
+  explanation: 'A: The log gives one observation supporting the broader claim. B: Granted acknowledges a competing consideration.'
   concept: Supporting detail
   variant: true
   choices:
@@ -414,11 +416,10 @@ quiz:
   - D. Concession / Main idea
 - id: contrast-6-5
   difficulty: medium
-  question: Classify both details in order. First, “Although the trial required extra staff, the results were encouraging” Second, “One entry shows a student completing the
-    form in four minutes”
+  question: 'A: Although the trial required extra staff, the queue became shorter. Examine the opening clause. B: The revised form was easier to complete. One entry records
+    a student finishing in four minutes. Examine the second sentence. Give the lesson term for A and then B, separated by a slash.'
   answer: A
-  explanation: The defining feature of concession is the following. Acknowledgment of a competing consideration. The defining feature of supporting detail is the following.
-    Specific observation illustrating a broader point.
+  explanation: 'A: The opening clause acknowledges a cost that complicates the benefit. B: The completion time is evidence for the claim. It gives no average by itself.'
   concept: Concession
   variant: true
   choices:
@@ -428,10 +429,10 @@ quiz:
   - D. Supporting detail / Concession
 - id: contrast-9-3
   difficulty: medium
-  question: Classify both details in order. First, “One successful trial proves that every school will benefit” Second, “One student waited five minutes instead of twenty”
+  question: 'A: After one school reduced waiting times, a report claimed every school would benefit. Consider the conclusion. B: The new queue reduced some waits. One student
+    waited five minutes rather than twenty. Examine the second sentence. Give the lesson term for A and then B, separated by a slash.'
   answer: A
-  explanation: The defining feature of overstatement is the following. Claim stronger than the available evidence. The defining feature of supporting detail is the following.
-    Specific observation illustrating a broader point.
+  explanation: 'A: Every school goes beyond the single site studied. B: One student’s observed wait illustrates the broader finding.'
   concept: Overstatement
   variant: true
   choices:
@@ -441,11 +442,10 @@ quiz:
   - D. Supporting detail / Main idea
 - id: contrast-0-8
   difficulty: medium
-  question: Classify both details in order. First, “The paragraph argues that shorter queues improved access” Second, “Even though attendance dipped initially, the program
-    recovered”
+  question: 'A: Shorter queues made enrolment easier. Students missed less class while waiting. Examine the first sentence. B: Even though attendance dipped at first, the programme
+    recovered by Friday. Examine the opening clause. Give the lesson term for A and then B, separated by a slash.'
   answer: A
-  explanation: The defining feature of main idea is the following. Central point organizing supporting details. The defining feature of concession is the following. Acknowledgment
-    of a competing consideration.
+  explanation: 'A: The first sentence states the overall claim. The missed class time supports it. B: The opening clause concedes an initial decline.'
   concept: Main idea
   variant: true
   choices:
@@ -455,11 +455,10 @@ quiz:
   - D. Main idea / Supporting detail
 - id: contrast-6-11
   difficulty: medium
-  question: Classify both details in order. First, “Although the trial required extra staff, the results were encouraging” Second, “A single favorable review proves the service
-    can never fail”
+  question: 'A: Although the trial required extra staff, the queue became shorter. Examine the opening clause. B: One visitor gave a favourable review. The manager said the
+    service could never fail. Consider the manager’s claim. Give the lesson term for A and then B, separated by a slash.'
   answer: B
-  explanation: The defining feature of concession is the following. Acknowledgment of a competing consideration. The defining feature of overstatement is the following. Claim
-    stronger than the available evidence.
+  explanation: 'A: The opening clause acknowledges a cost that complicates the benefit. B: One favourable observation cannot rule out every future failure.'
   concept: Concession
   variant: true
   choices:
@@ -469,11 +468,10 @@ quiz:
   - D. Supporting detail / Main idea
 - id: contrast-6-0
   difficulty: medium
-  question: Classify both details in order. First, “Although the trial required extra staff, the results were encouraging” Second, “The paragraph argues that shorter queues
-    improved access”
+  question: 'A: Although the trial required extra staff, the queue became shorter. Examine the opening clause. B: Shorter queues made enrolment easier. Students missed less
+    class while waiting. Examine the first sentence. Give the lesson term for A and then B, separated by a slash.'
   answer: D
-  explanation: The defining feature of concession is the following. Acknowledgment of a competing consideration. The defining feature of main idea is the following. Central
-    point organizing supporting details.
+  explanation: 'A: The opening clause acknowledges a cost that complicates the benefit. B: The first sentence states the overall claim. The missed class time supports it.'
   concept: Concession
   variant: true
   choices:
@@ -483,10 +481,10 @@ quiz:
   - D. Concession / Main idea
 - id: contrast-10-7
   difficulty: medium
-  question: Classify both details in order. First, “One observation guarantees identical results for all schools” Second, “Granted, the longer hours also raised costs”
+  question: 'A: One class finished the form faster. The report guaranteed the same outcome for all schools. Consider the prediction. B: Longer hours helped commuters. Granted,
+    they also raised costs. Examine the second sentence. Give the lesson term for A and then B, separated by a slash.'
   answer: A
-  explanation: The defining feature of overstatement is the following. Claim stronger than the available evidence. The defining feature of concession is the following. Acknowledgment
-    of a competing consideration.
+  explanation: 'A: One class cannot establish results for all schools. B: Granted acknowledges a competing consideration.'
   concept: Overstatement
   variant: true
   choices:
@@ -496,11 +494,10 @@ quiz:
   - D. Overstatement / Main idea
 - id: contrast-11-2
   difficulty: medium
-  question: Classify both details in order. First, “A single favorable review proves the service can never fail” Second, “The author’s central point concerns the benefits of
-    early registration”
+  question: 'A: One visitor gave a favourable review. The manager said the service could never fail. Consider the manager’s claim. B: Early registration reduced delays. The
+    advance list let staff check documents before the first day. Examine the first sentence. Give the lesson term for A and then B, separated by a slash.'
   answer: D
-  explanation: The defining feature of overstatement is the following. Claim stronger than the available evidence. The defining feature of main idea is the following. Central
-    point organizing supporting details.
+  explanation: 'A: One favourable observation cannot rule out every future failure. B: The first sentence states the main result. The second gives a reason.'
   concept: Overstatement
   variant: true
   choices:
@@ -510,301 +507,273 @@ quiz:
   - D. Overstatement / Main idea
 - id: contrast-6-2
   difficulty: hard
-  question: Classify both details in order. First, “Although the trial required extra staff, the results were encouraging” Second, “The author’s central point concerns the
-    benefits of early registration” Use two reference terms separated by / . Choose from Main idea, Supporting detail, Concession, Overstatement.
+  question: 'A: Although the trial required extra staff, the queue became shorter. Examine the opening clause. B: Early registration reduced delays. The advance list let staff
+    check documents before the first day. Examine the first sentence. Give the lesson term for A and then B, separated by a slash.'
   answer: Concession / Main idea
-  explanation: The defining feature of concession is the following. Acknowledgment of a competing consideration. The defining feature of main idea is the following. Central
-    point organizing supporting details.
+  explanation: 'A: The opening clause acknowledges a cost that complicates the benefit. B: The first sentence states the main result. The second gives a reason.'
   concept: Concession
   variant: true
   type: identification
 - id: contrast-6-3
   difficulty: hard
-  question: Classify both details in order. First, “Although the trial required extra staff, the results were encouraging” Second, “One student waited five minutes instead
-    of twenty” Use two reference terms separated by / . Choose from Main idea, Supporting detail, Concession, Overstatement.
+  question: 'A: Although the trial required extra staff, the queue became shorter. Examine the opening clause. B: The new queue reduced some waits. One student waited five
+    minutes rather than twenty. Examine the second sentence. Give the lesson term for A and then B, separated by a slash.'
   answer: Concession / Supporting detail
-  explanation: The defining feature of concession is the following. Acknowledgment of a competing consideration. The defining feature of supporting detail is the following.
-    Specific observation illustrating a broader point.
+  explanation: 'A: The opening clause acknowledges a cost that complicates the benefit. B: One student’s observed wait illustrates the broader finding.'
   concept: Concession
   variant: true
   type: identification
 - id: contrast-7-9
   difficulty: hard
-  question: Classify both details in order. First, “Granted, the longer hours also raised costs” Second, “One successful trial proves that every school will benefit” Use two
-    reference terms separated by / . Choose from Main idea, Supporting detail, Concession, Overstatement.
+  question: 'A: Longer hours helped commuters. Granted, they also raised costs. Examine the second sentence. B: After one school reduced waiting times, a report claimed every
+    school would benefit. Consider the conclusion. Give the lesson term for A and then B, separated by a slash.'
   answer: Concession / Overstatement
-  explanation: The defining feature of concession is the following. Acknowledgment of a competing consideration. The defining feature of overstatement is the following. Claim
-    stronger than the available evidence.
+  explanation: 'A: Granted acknowledges a competing consideration. B: Every school goes beyond the single site studied.'
   concept: Concession
   variant: true
   type: identification
 - id: contrast-6-9
   difficulty: hard
-  question: Classify both details in order. First, “Although the trial required extra staff, the results were encouraging” Second, “One successful trial proves that every school
-    will benefit” Use two reference terms separated by / . Choose from Main idea, Supporting detail, Concession, Overstatement.
+  question: 'A: Although the trial required extra staff, the queue became shorter. Examine the opening clause. B: After one school reduced waiting times, a report claimed every
+    school would benefit. Consider the conclusion. Give the lesson term for A and then B, separated by a slash.'
   answer: Concession / Overstatement
-  explanation: The defining feature of concession is the following. Acknowledgment of a competing consideration. The defining feature of overstatement is the following. Claim
-    stronger than the available evidence.
+  explanation: 'A: The opening clause acknowledges a cost that complicates the benefit. B: Every school goes beyond the single site studied.'
   concept: Concession
   variant: true
   type: identification
 - id: contrast-0-7
   difficulty: hard
-  question: Classify both details in order. First, “The paragraph argues that shorter queues improved access” Second, “Granted, the longer hours also raised costs” Use two
-    reference terms separated by / . Choose from Main idea, Supporting detail, Concession, Overstatement.
+  question: 'A: Shorter queues made enrolment easier. Students missed less class while waiting. Examine the first sentence. B: Longer hours helped commuters. Granted, they
+    also raised costs. Examine the second sentence. Give the lesson term for A and then B, separated by a slash.'
   answer: Main idea / Concession
-  explanation: The defining feature of main idea is the following. Central point organizing supporting details. The defining feature of concession is the following. Acknowledgment
-    of a competing consideration.
+  explanation: 'A: The first sentence states the overall claim. The missed class time supports it. B: Granted acknowledges a competing consideration.'
   concept: Main idea
   variant: true
   type: identification
 - id: contrast-5-1
   difficulty: hard
-  question: Classify both details in order. First, “One entry shows a student completing the form in four minutes” Second, “The passage principally argues that reliable transport
-    improves access” Use two reference terms separated by / . Choose from Main idea, Supporting detail, Concession, Overstatement.
+  question: 'A: The revised form was easier to complete. One entry records a student finishing in four minutes. Examine the second sentence. B: Reliable transport gave more
+    trainees access to evening classes. One later bus served trainees leaving work at six. Examine the first sentence. Give the lesson term for A and then B, separated by a
+    slash.'
   answer: Supporting detail / Main idea
-  explanation: The defining feature of supporting detail is the following. Specific observation illustrating a broader point. The defining feature of main idea is the following.
-    Central point organizing supporting details.
+  explanation: 'A: The completion time is evidence for the claim. It gives no average by itself. B: The claim about access is central. The later bus supports it.'
   concept: Supporting detail
   variant: true
   type: identification
 - id: contrast-0-3
   difficulty: hard
-  question: Classify both details in order. First, “The paragraph argues that shorter queues improved access” Second, “One student waited five minutes instead of twenty” Use
-    two reference terms separated by / . Choose from Main idea, Supporting detail, Concession, Overstatement.
+  question: 'A: Shorter queues made enrolment easier. Students missed less class while waiting. Examine the first sentence. B: The new queue reduced some waits. One student
+    waited five minutes rather than twenty. Examine the second sentence. Give the lesson term for A and then B, separated by a slash.'
   answer: Main idea / Supporting detail
-  explanation: The defining feature of main idea is the following. Central point organizing supporting details. The defining feature of supporting detail is the following.
-    Specific observation illustrating a broader point.
+  explanation: 'A: The first sentence states the overall claim. The missed class time supports it. B: One student’s observed wait illustrates the broader finding.'
   concept: Main idea
   variant: true
   type: identification
 - id: contrast-1-4
   difficulty: hard
-  question: Classify both details in order. First, “The passage principally argues that reliable transport improves access” Second, “A specific example records a two-minute
-    wait for one visitor” Use two reference terms separated by / . Choose from Main idea, Supporting detail, Concession, Overstatement.
+  question: 'A: Reliable transport gave more trainees access to evening classes. One later bus served trainees leaving work at six. Examine the first sentence. B: Some appointments
+    started faster. One log records a two-minute wait. Examine the second sentence. Give the lesson term for A and then B, separated by a slash.'
   answer: Main idea / Supporting detail
-  explanation: The defining feature of main idea is the following. Central point organizing supporting details. The defining feature of supporting detail is the following.
-    Specific observation illustrating a broader point.
+  explanation: 'A: The claim about access is central. The later bus supports it. B: The log gives one observation supporting the broader claim.'
   concept: Main idea
   variant: true
   type: identification
 - id: contrast-10-2
   difficulty: hard
-  question: Classify both details in order. First, “One observation guarantees identical results for all schools” Second, “The author’s central point concerns the benefits
-    of early registration” Use two reference terms separated by / . Choose from Main idea, Supporting detail, Concession, Overstatement.
+  question: 'A: One class finished the form faster. The report guaranteed the same outcome for all schools. Consider the prediction. B: Early registration reduced delays. The
+    advance list let staff check documents before the first day. Examine the first sentence. Give the lesson term for A and then B, separated by a slash.'
   answer: Overstatement / Main idea
-  explanation: The defining feature of overstatement is the following. Claim stronger than the available evidence. The defining feature of main idea is the following. Central
-    point organizing supporting details.
+  explanation: 'A: One class cannot establish results for all schools. B: The first sentence states the main result. The second gives a reason.'
   concept: Overstatement
   variant: true
   type: identification
 - id: contrast-4-11
   difficulty: hard
-  question: Classify both details in order. First, “A specific example records a two-minute wait for one visitor” Second, “A single favorable review proves the service can
-    never fail” Use two reference terms separated by / . Choose from Main idea, Supporting detail, Concession, Overstatement.
+  question: 'A: Some appointments started faster. One log records a two-minute wait. Examine the second sentence. B: One visitor gave a favourable review. The manager said
+    the service could never fail. Consider the manager’s claim. Give the lesson term for A and then B, separated by a slash.'
   answer: Supporting detail / Overstatement
-  explanation: The defining feature of supporting detail is the following. Specific observation illustrating a broader point. The defining feature of overstatement is the following.
-    Claim stronger than the available evidence.
+  explanation: 'A: The log gives one observation supporting the broader claim. B: One favourable observation cannot rule out every future failure.'
   concept: Supporting detail
   variant: true
   type: identification
 - id: contrast-8-11
   difficulty: hard
-  question: Classify both details in order. First, “Even though attendance dipped initially, the program recovered” Second, “A single favorable review proves the service can
-    never fail” Use two reference terms separated by / . Choose from Main idea, Supporting detail, Concession, Overstatement.
+  question: 'A: Even though attendance dipped at first, the programme recovered by Friday. Examine the opening clause. B: One visitor gave a favourable review. The manager
+    said the service could never fail. Consider the manager’s claim. Give the lesson term for A and then B, separated by a slash.'
   answer: Concession / Overstatement
-  explanation: The defining feature of concession is the following. Acknowledgment of a competing consideration. The defining feature of overstatement is the following. Claim
-    stronger than the available evidence.
+  explanation: 'A: The opening clause concedes an initial decline. B: One favourable observation cannot rule out every future failure.'
   concept: Concession
   variant: true
   type: identification
 - id: contrast-11-3
   difficulty: hard
-  question: Classify both details in order. First, “A single favorable review proves the service can never fail” Second, “One student waited five minutes instead of twenty”
-    Use two reference terms separated by / . Choose from Main idea, Supporting detail, Concession, Overstatement.
+  question: 'A: One visitor gave a favourable review. The manager said the service could never fail. Consider the manager’s claim. B: The new queue reduced some waits. One
+    student waited five minutes rather than twenty. Examine the second sentence. Give the lesson term for A and then B, separated by a slash.'
   answer: Overstatement / Supporting detail
-  explanation: The defining feature of overstatement is the following. Claim stronger than the available evidence. The defining feature of supporting detail is the following.
-    Specific observation illustrating a broader point.
+  explanation: 'A: One favourable observation cannot rule out every future failure. B: One student’s observed wait illustrates the broader finding.'
   concept: Overstatement
   variant: true
   type: identification
 - id: contrast-10-3
   difficulty: hard
-  question: Classify both details in order. First, “One observation guarantees identical results for all schools” Second, “One student waited five minutes instead of twenty”
-    Use two reference terms separated by / . Choose from Main idea, Supporting detail, Concession, Overstatement.
+  question: 'A: One class finished the form faster. The report guaranteed the same outcome for all schools. Consider the prediction. B: The new queue reduced some waits. One
+    student waited five minutes rather than twenty. Examine the second sentence. Give the lesson term for A and then B, separated by a slash.'
   answer: Overstatement / Supporting detail
-  explanation: The defining feature of overstatement is the following. Claim stronger than the available evidence. The defining feature of supporting detail is the following.
-    Specific observation illustrating a broader point.
+  explanation: 'A: One class cannot establish results for all schools. B: One student’s observed wait illustrates the broader finding.'
   concept: Overstatement
   variant: true
   type: identification
 - id: contrast-0-4
   difficulty: hard
-  question: Classify both details in order. First, “The paragraph argues that shorter queues improved access” Second, “A specific example records a two-minute wait for one
-    visitor” Use two reference terms separated by / . Choose from Main idea, Supporting detail, Concession, Overstatement.
+  question: 'A: Shorter queues made enrolment easier. Students missed less class while waiting. Examine the first sentence. B: Some appointments started faster. One log records
+    a two-minute wait. Examine the second sentence. Give the lesson term for A and then B, separated by a slash.'
   answer: Main idea / Supporting detail
-  explanation: The defining feature of main idea is the following. Central point organizing supporting details. The defining feature of supporting detail is the following.
-    Specific observation illustrating a broader point.
+  explanation: 'A: The first sentence states the overall claim. The missed class time supports it. B: The log gives one observation supporting the broader claim.'
   concept: Main idea
   variant: true
   type: identification
 - id: contrast-10-5
   difficulty: hard
-  question: Classify both details in order. First, “One observation guarantees identical results for all schools” Second, “One entry shows a student completing the form in
-    four minutes” Use two reference terms separated by / . Choose from Main idea, Supporting detail, Concession, Overstatement.
+  question: 'A: One class finished the form faster. The report guaranteed the same outcome for all schools. Consider the prediction. B: The revised form was easier to complete.
+    One entry records a student finishing in four minutes. Examine the second sentence. Give the lesson term for A and then B, separated by a slash.'
   answer: Overstatement / Supporting detail
-  explanation: The defining feature of overstatement is the following. Claim stronger than the available evidence. The defining feature of supporting detail is the following.
-    Specific observation illustrating a broader point.
+  explanation: 'A: One class cannot establish results for all schools. B: The completion time is evidence for the claim. It gives no average by itself.'
   concept: Overstatement
   variant: true
   type: identification
 - id: contrast-4-2
   difficulty: hard
-  question: Classify both details in order. First, “A specific example records a two-minute wait for one visitor” Second, “The author’s central point concerns the benefits
-    of early registration” Use two reference terms separated by / . Choose from Main idea, Supporting detail, Concession, Overstatement.
+  question: 'A: Some appointments started faster. One log records a two-minute wait. Examine the second sentence. B: Early registration reduced delays. The advance list let
+    staff check documents before the first day. Examine the first sentence. Give the lesson term for A and then B, separated by a slash.'
   answer: Supporting detail / Main idea
-  explanation: The defining feature of supporting detail is the following. Specific observation illustrating a broader point. The defining feature of main idea is the following.
-    Central point organizing supporting details.
+  explanation: 'A: The log gives one observation supporting the broader claim. B: The first sentence states the main result. The second gives a reason.'
   concept: Supporting detail
   variant: true
   type: identification
 - id: contrast-10-6
   difficulty: hard
-  question: Classify both details in order. First, “One observation guarantees identical results for all schools” Second, “Although the trial required extra staff, the results
-    were encouraging” Use two reference terms separated by / . Choose from Main idea, Supporting detail, Concession, Overstatement.
+  question: 'A: One class finished the form faster. The report guaranteed the same outcome for all schools. Consider the prediction. B: Although the trial required extra staff,
+    the queue became shorter. Examine the opening clause. Give the lesson term for A and then B, separated by a slash.'
   answer: Overstatement / Concession
-  explanation: The defining feature of overstatement is the following. Claim stronger than the available evidence. The defining feature of concession is the following. Acknowledgment
-    of a competing consideration.
+  explanation: 'A: One class cannot establish results for all schools. B: The opening clause acknowledges a cost that complicates the benefit.'
   concept: Overstatement
   variant: true
   type: identification
 - id: contrast-4-8
   difficulty: hard
-  question: Classify both details in order. First, “A specific example records a two-minute wait for one visitor” Second, “Even though attendance dipped initially, the program
-    recovered” Use two reference terms separated by / . Choose from Main idea, Supporting detail, Concession, Overstatement.
+  question: 'A: Some appointments started faster. One log records a two-minute wait. Examine the second sentence. B: Even though attendance dipped at first, the programme recovered
+    by Friday. Examine the opening clause. Give the lesson term for A and then B, separated by a slash.'
   answer: Supporting detail / Concession
-  explanation: The defining feature of supporting detail is the following. Specific observation illustrating a broader point. The defining feature of concession is the following.
-    Acknowledgment of a competing consideration.
+  explanation: 'A: The log gives one observation supporting the broader claim. B: The opening clause concedes an initial decline.'
   concept: Supporting detail
   variant: true
   type: identification
 - id: contrast-7-1
   difficulty: hard
-  question: Classify both details in order. First, “Granted, the longer hours also raised costs” Second, “The passage principally argues that reliable transport improves access”
-    Use two reference terms separated by / . Choose from Main idea, Supporting detail, Concession, Overstatement.
+  question: 'A: Longer hours helped commuters. Granted, they also raised costs. Examine the second sentence. B: Reliable transport gave more trainees access to evening classes.
+    One later bus served trainees leaving work at six. Examine the first sentence. Give the lesson term for A and then B, separated by a slash.'
   answer: Concession / Main idea
-  explanation: The defining feature of concession is the following. Acknowledgment of a competing consideration. The defining feature of main idea is the following. Central
-    point organizing supporting details.
+  explanation: 'A: Granted acknowledges a competing consideration. B: The claim about access is central. The later bus supports it.'
   concept: Concession
   variant: true
   type: identification
 - id: contrast-8-9
   difficulty: hard
-  question: Classify both details in order. First, “Even though attendance dipped initially, the program recovered” Second, “One successful trial proves that every school will
-    benefit” Use two reference terms separated by / . Choose from Main idea, Supporting detail, Concession, Overstatement.
+  question: 'A: Even though attendance dipped at first, the programme recovered by Friday. Examine the opening clause. B: After one school reduced waiting times, a report claimed
+    every school would benefit. Consider the conclusion. Give the lesson term for A and then B, separated by a slash.'
   answer: Concession / Overstatement
-  explanation: The defining feature of concession is the following. Acknowledgment of a competing consideration. The defining feature of overstatement is the following. Claim
-    stronger than the available evidence.
+  explanation: 'A: The opening clause concedes an initial decline. B: Every school goes beyond the single site studied.'
   concept: Concession
   variant: true
   type: identification
 - id: contrast-2-7
   difficulty: hard
-  question: Classify both details in order. First, “The author’s central point concerns the benefits of early registration” Second, “Granted, the longer hours also raised costs”
-    Use two reference terms separated by / . Choose from Main idea, Supporting detail, Concession, Overstatement.
+  question: 'A: Early registration reduced delays. The advance list let staff check documents before the first day. Examine the first sentence. B: Longer hours helped commuters.
+    Granted, they also raised costs. Examine the second sentence. Give the lesson term for A and then B, separated by a slash.'
   answer: Main idea / Concession
-  explanation: The defining feature of main idea is the following. Central point organizing supporting details. The defining feature of concession is the following. Acknowledgment
-    of a competing consideration.
+  explanation: 'A: The first sentence states the main result. The second gives a reason. B: Granted acknowledges a competing consideration.'
   concept: Main idea
   variant: true
   type: identification
 - id: contrast-7-3
   difficulty: hard
-  question: Classify both details in order. First, “Granted, the longer hours also raised costs” Second, “One student waited five minutes instead of twenty” Use two reference
-    terms separated by / . Choose from Main idea, Supporting detail, Concession, Overstatement.
+  question: 'A: Longer hours helped commuters. Granted, they also raised costs. Examine the second sentence. B: The new queue reduced some waits. One student waited five minutes
+    rather than twenty. Examine the second sentence. Give the lesson term for A and then B, separated by a slash.'
   answer: Concession / Supporting detail
-  explanation: The defining feature of concession is the following. Acknowledgment of a competing consideration. The defining feature of supporting detail is the following.
-    Specific observation illustrating a broader point.
+  explanation: 'A: Granted acknowledges a competing consideration. B: One student’s observed wait illustrates the broader finding.'
   concept: Concession
   variant: true
   type: identification
 - id: contrast-10-1
   difficulty: hard
-  question: Classify both details in order. First, “One observation guarantees identical results for all schools” Second, “The passage principally argues that reliable transport
-    improves access” Use two reference terms separated by / . Choose from Main idea, Supporting detail, Concession, Overstatement.
+  question: 'A: One class finished the form faster. The report guaranteed the same outcome for all schools. Consider the prediction. B: Reliable transport gave more trainees
+    access to evening classes. One later bus served trainees leaving work at six. Examine the first sentence. Give the lesson term for A and then B, separated by a slash.'
   answer: Overstatement / Main idea
-  explanation: The defining feature of overstatement is the following. Claim stronger than the available evidence. The defining feature of main idea is the following. Central
-    point organizing supporting details.
+  explanation: 'A: One class cannot establish results for all schools. B: The claim about access is central. The later bus supports it.'
   concept: Overstatement
   variant: true
   type: identification
 - id: contrast-5-8
   difficulty: hard
-  question: Classify both details in order. First, “One entry shows a student completing the form in four minutes” Second, “Even though attendance dipped initially, the program
-    recovered” Use two reference terms separated by / . Choose from Main idea, Supporting detail, Concession, Overstatement.
+  question: 'A: The revised form was easier to complete. One entry records a student finishing in four minutes. Examine the second sentence. B: Even though attendance dipped
+    at first, the programme recovered by Friday. Examine the opening clause. Give the lesson term for A and then B, separated by a slash.'
   answer: Supporting detail / Concession
-  explanation: The defining feature of supporting detail is the following. Specific observation illustrating a broader point. The defining feature of concession is the following.
-    Acknowledgment of a competing consideration.
+  explanation: 'A: The completion time is evidence for the claim. It gives no average by itself. B: The opening clause concedes an initial decline.'
   concept: Supporting detail
   variant: true
   type: identification
 - id: contrast-3-2
   difficulty: hard
-  question: Classify both details in order. First, “One student waited five minutes instead of twenty” Second, “The author’s central point concerns the benefits of early registration”
-    Use two reference terms separated by / . Choose from Main idea, Supporting detail, Concession, Overstatement.
+  question: 'A: The new queue reduced some waits. One student waited five minutes rather than twenty. Examine the second sentence. B: Early registration reduced delays. The
+    advance list let staff check documents before the first day. Examine the first sentence. Give the lesson term for A and then B, separated by a slash.'
   answer: Supporting detail / Main idea
-  explanation: The defining feature of supporting detail is the following. Specific observation illustrating a broader point. The defining feature of main idea is the following.
-    Central point organizing supporting details.
+  explanation: 'A: One student’s observed wait illustrates the broader finding. B: The first sentence states the main result. The second gives a reason.'
   concept: Supporting detail
   variant: true
   type: identification
 - id: contrast-4-6
   difficulty: hard
-  question: Classify both details in order. First, “A specific example records a two-minute wait for one visitor” Second, “Although the trial required extra staff, the results
-    were encouraging” Use two reference terms separated by / . Choose from Main idea, Supporting detail, Concession, Overstatement.
+  question: 'A: Some appointments started faster. One log records a two-minute wait. Examine the second sentence. B: Although the trial required extra staff, the queue became
+    shorter. Examine the opening clause. Give the lesson term for A and then B, separated by a slash.'
   answer: Supporting detail / Concession
-  explanation: The defining feature of supporting detail is the following. Specific observation illustrating a broader point. The defining feature of concession is the following.
-    Acknowledgment of a competing consideration.
+  explanation: 'A: The log gives one observation supporting the broader claim. B: The opening clause acknowledges a cost that complicates the benefit.'
   concept: Supporting detail
   variant: true
   type: identification
 - id: contrast-7-11
   difficulty: hard
-  question: Classify both details in order. First, “Granted, the longer hours also raised costs” Second, “A single favorable review proves the service can never fail” Use two
-    reference terms separated by / . Choose from Main idea, Supporting detail, Concession, Overstatement.
+  question: 'A: Longer hours helped commuters. Granted, they also raised costs. Examine the second sentence. B: One visitor gave a favourable review. The manager said the service
+    could never fail. Consider the manager’s claim. Give the lesson term for A and then B, separated by a slash.'
   answer: Concession / Overstatement
-  explanation: The defining feature of concession is the following. Acknowledgment of a competing consideration. The defining feature of overstatement is the following. Claim
-    stronger than the available evidence.
+  explanation: 'A: Granted acknowledges a competing consideration. B: One favourable observation cannot rule out every future failure.'
   concept: Concession
   variant: true
   type: identification
 - id: contrast-5-0
   difficulty: hard
-  question: Classify both details in order. First, “One entry shows a student completing the form in four minutes” Second, “The paragraph argues that shorter queues improved
-    access” Use two reference terms separated by / . Choose from Main idea, Supporting detail, Concession, Overstatement.
+  question: 'A: The revised form was easier to complete. One entry records a student finishing in four minutes. Examine the second sentence. B: Shorter queues made enrolment
+    easier. Students missed less class while waiting. Examine the first sentence. Give the lesson term for A and then B, separated by a slash.'
   answer: Supporting detail / Main idea
-  explanation: The defining feature of supporting detail is the following. Specific observation illustrating a broader point. The defining feature of main idea is the following.
-    Central point organizing supporting details.
+  explanation: 'A: The completion time is evidence for the claim. It gives no average by itself. B: The first sentence states the overall claim. The missed class time supports
+    it.'
   concept: Supporting detail
   variant: true
   type: identification
 - id: contrast-1-8
   difficulty: hard
-  question: Classify both details in order. First, “The passage principally argues that reliable transport improves access” Second, “Even though attendance dipped initially,
-    the program recovered” Use two reference terms separated by / . Choose from Main idea, Supporting detail, Concession, Overstatement.
+  question: 'A: Reliable transport gave more trainees access to evening classes. One later bus served trainees leaving work at six. Examine the first sentence. B: Even though
+    attendance dipped at first, the programme recovered by Friday. Examine the opening clause. Give the lesson term for A and then B, separated by a slash.'
   answer: Main idea / Concession
-  explanation: The defining feature of main idea is the following. Central point organizing supporting details. The defining feature of concession is the following. Acknowledgment
-    of a competing consideration.
+  explanation: 'A: The claim about access is central. The later bus supports it. B: The opening clause concedes an initial decline.'
   concept: Main idea
   variant: true
   type: identification
 - id: contrast-1-9
   difficulty: hard
-  question: Classify both details in order. First, “The passage principally argues that reliable transport improves access” Second, “One successful trial proves that every
-    school will benefit” Use two reference terms separated by / . Choose from Main idea, Supporting detail, Concession, Overstatement.
+  question: 'A: Reliable transport gave more trainees access to evening classes. One later bus served trainees leaving work at six. Examine the first sentence. B: After one
+    school reduced waiting times, a report claimed every school would benefit. Consider the conclusion. Give the lesson term for A and then B, separated by a slash.'
   answer: Main idea / Overstatement
-  explanation: The defining feature of main idea is the following. Central point organizing supporting details. The defining feature of overstatement is the following. Claim
-    stronger than the available evidence.
+  explanation: 'A: The claim about access is central. The later bus supports it. B: Every school goes beyond the single site studied.'
   concept: Main idea
   variant: true
   type: identification
@@ -926,3 +895,9 @@ Write a memo with the decision in the opening sentence. Recommend a limited exte
 Read the memo once as a skeptical classmate. Circle every use of all, always, proves, caused and guaranteed. For each one, point to the passage that supports that exact strength of language. Replace an unsupported claim with a narrower one or remove it. Then check that the action remains clear enough for a reader to carry out.
 
 The same process works on an entrance reading passage with no numerical data. Identify what the author accepts, what remains uncertain and what the author recommends. A good summary gives readers a reliable basis for a decision even when they never see the original paragraph.
+
+## Reading strategy
+
+Before shortening a research finding, check which groups and dates the comparison actually covers.
+
+Group → observation window → measure → defensible claim.

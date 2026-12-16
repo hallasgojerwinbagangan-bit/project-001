@@ -11,9 +11,6 @@ formulas:
 - name: Activity count
   expr: R = x × y
   when: Find the repetitions during a steady task period. x = repetitions per minute. y = observed minutes.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Task cycle
   definition: Sequence returning a process to its defined starting point.
@@ -73,7 +70,7 @@ quiz:
   concept: Ergonomics
 - id: model-1
   difficulty: easy
-  question: Find the repetitions during a steady task period. x = repetitions per minute. y = observed minutes. Use x = 8 and y = 9. Give the number only, rounded to three
+  question: Find the repetitions during a steady task period. x = repetitions per minute. y = observed minutes. Use x = 8 and y = 9. Choose the best answer. Round to three
     decimal places if needed.
   answer: B
   explanation: Activity count. R = x × y. 8 × 9 = 72
@@ -86,7 +83,7 @@ quiz:
   - D. 90
 - id: model-2
   difficulty: easy
-  question: Find the repetitions during a steady task period. x = repetitions per minute. y = observed minutes. Use x = 9 and y = 8. Give the number only, rounded to three
+  question: Find the repetitions during a steady task period. x = repetitions per minute. y = observed minutes. Use x = 9 and y = 8. Choose the best answer. Round to three
     decimal places if needed.
   answer: A
   explanation: Activity count. R = x × y. 9 × 8 = 72
@@ -99,7 +96,7 @@ quiz:
   - D. 71
 - id: model-3
   difficulty: easy
-  question: Find the repetitions during a steady task period. x = repetitions per minute. y = observed minutes. Use x = 5 and y = 2. Give the number only, rounded to three
+  question: Find the repetitions during a steady task period. x = repetitions per minute. y = observed minutes. Use x = 5 and y = 2. Choose the best answer. Round to three
     decimal places if needed.
   answer: B
   explanation: Activity count. R = x × y. 5 × 2 = 10
@@ -112,7 +109,7 @@ quiz:
   - D. 14
 - id: model-4
   difficulty: easy
-  question: Find the repetitions during a steady task period. x = repetitions per minute. y = observed minutes. Use x = 8 and y = 6. Give the number only, rounded to three
+  question: Find the repetitions during a steady task period. x = repetitions per minute. y = observed minutes. Use x = 8 and y = 6. Choose the best answer. Round to three
     decimal places if needed.
   answer: C
   explanation: Activity count. R = x × y. 8 × 6 = 48
@@ -125,7 +122,7 @@ quiz:
   - D. 52
 - id: model-5
   difficulty: easy
-  question: Find the repetitions during a steady task period. x = repetitions per minute. y = observed minutes. Use x = 1 and y = 5. Give the number only, rounded to three
+  question: Find the repetitions during a steady task period. x = repetitions per minute. y = observed minutes. Use x = 1 and y = 5. Choose the best answer. Round to three
     decimal places if needed.
   answer: B
   explanation: Activity count. R = x × y. 1 × 5 = 5
@@ -138,7 +135,7 @@ quiz:
   - D. 8
 - id: model-6
   difficulty: easy
-  question: Find the repetitions during a steady task period. x = repetitions per minute. y = observed minutes. Use x = 9 and y = 6. Give the number only, rounded to three
+  question: Find the repetitions during a steady task period. x = repetitions per minute. y = observed minutes. Use x = 9 and y = 6. Choose the best answer. Round to three
     decimal places if needed.
   answer: A
   explanation: Activity count. R = x × y. 9 × 6 = 54
@@ -151,7 +148,7 @@ quiz:
   - D. 53
 - id: model-7
   difficulty: easy
-  question: Find the repetitions during a steady task period. x = repetitions per minute. y = observed minutes. Use x = 1 and y = 6. Give the number only, rounded to three
+  question: Find the repetitions during a steady task period. x = repetitions per minute. y = observed minutes. Use x = 1 and y = 6. Choose the best answer. Round to three
     decimal places if needed.
   answer: A
   explanation: Activity count. R = x × y. 1 × 6 = 6
@@ -164,7 +161,7 @@ quiz:
   - D. 5
 - id: model-8
   difficulty: easy
-  question: Find the repetitions during a steady task period. x = repetitions per minute. y = observed minutes. Use x = 8 and y = 7. Give the number only, rounded to three
+  question: Find the repetitions during a steady task period. x = repetitions per minute. y = observed minutes. Use x = 8 and y = 7. Choose the best answer. Round to three
     decimal places if needed.
   answer: B
   explanation: Activity count. R = x × y. 8 × 7 = 56
@@ -177,7 +174,7 @@ quiz:
   - D. 60
 - id: model-9
   difficulty: easy
-  question: Find the repetitions during a steady task period. x = repetitions per minute. y = observed minutes. Use x = 2 and y = 7. Give the number only, rounded to three
+  question: Find the repetitions during a steady task period. x = repetitions per minute. y = observed minutes. Use x = 2 and y = 7. Choose the best answer. Round to three
     decimal places if needed.
   answer: C
   explanation: Activity count. R = x × y. 2 × 7 = 14
@@ -190,7 +187,7 @@ quiz:
   - D. 9
 - id: model-10
   difficulty: easy
-  question: Find the repetitions during a steady task period. x = repetitions per minute. y = observed minutes. Use x = 6 and y = 8. Give the number only, rounded to three
+  question: Find the repetitions during a steady task period. x = repetitions per minute. y = observed minutes. Use x = 6 and y = 8. Choose the best answer. Round to three
     decimal places if needed.
   answer: D
   explanation: Activity count. R = x × y. 6 × 8 = 48
@@ -204,7 +201,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the repetitions during a steady task period. x = repetitions per minute. y = observed minutes. The recorded y is 4. The original x of 4 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Activity count. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 4 = 8.
   concept: Activity count
@@ -217,7 +214,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the repetitions during a steady task period. x = repetitions per minute. y = observed minutes. The recorded y is 5. The original x of 6 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Activity count. R = x × y. Correct x to 6 − 2 = 4. Then 4 × 5 = 20.
   concept: Activity count
@@ -230,7 +227,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the repetitions during a steady task period. x = repetitions per minute. y = observed minutes. The recorded y is 7. The original x of 8 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Activity count. R = x × y. Correct x to 8 − 2 = 6. Then 6 × 7 = 42.
   concept: Activity count
@@ -243,7 +240,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the repetitions during a steady task period. x = repetitions per minute. y = observed minutes. The recorded y is 9. The original x of 4 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Activity count. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 9 = 18.
   concept: Activity count
@@ -256,7 +253,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the repetitions during a steady task period. x = repetitions per minute. y = observed minutes. The recorded y is 9. The original x of 7 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Activity count. R = x × y. Correct x to 7 − 2 = 5. Then 5 × 9 = 45.
   concept: Activity count
@@ -269,7 +266,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the repetitions during a steady task period. x = repetitions per minute. y = observed minutes. The recorded y is 2. The original x of 5 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Activity count. R = x × y. Correct x to 5 − 2 = 3. Then 3 × 2 = 6.
   concept: Activity count
@@ -282,7 +279,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the repetitions during a steady task period. x = repetitions per minute. y = observed minutes. The recorded y is 4. The original x of 10 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Activity count. R = x × y. Correct x to 10 − 2 = 8. Then 8 × 4 = 32.
   concept: Activity count
@@ -295,7 +292,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the repetitions during a steady task period. x = repetitions per minute. y = observed minutes. The recorded y is 1. The original x of 5 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Activity count. R = x × y. Correct x to 5 − 2 = 3. Then 3 × 1 = 3.
   concept: Activity count
@@ -308,7 +305,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the repetitions during a steady task period. x = repetitions per minute. y = observed minutes. The recorded y is 6. The original x of 5 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Activity count. R = x × y. Correct x to 5 − 2 = 3. Then 3 × 6 = 18.
   concept: Activity count
@@ -321,7 +318,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the repetitions during a steady task period. x = repetitions per minute. y = observed minutes. The recorded y is 6. The original x of 9 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Activity count. R = x × y. Correct x to 9 − 2 = 7. Then 7 × 6 = 42.
   concept: Activity count
@@ -334,7 +331,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the repetitions during a steady task period. x = repetitions per minute. y = observed minutes. The recorded y is 7. The original x of 11 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Activity count. R = x × y. Correct x to 11 − 2 = 9. Then 9 × 7 = 63.
   concept: Activity count
@@ -347,7 +344,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the repetitions during a steady task period. x = repetitions per minute. y = observed minutes. The recorded y is 9. The original x of 3 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Activity count. R = x × y. Correct x to 3 − 2 = 1. Then 1 × 9 = 9.
   concept: Activity count
@@ -360,7 +357,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the repetitions during a steady task period. x = repetitions per minute. y = observed minutes. The recorded y is 3. The original x of 4 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Activity count. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 3 = 6.
   concept: Activity count
@@ -373,7 +370,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the repetitions during a steady task period. x = repetitions per minute. y = observed minutes. The recorded y is 8. The original x of 9 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Activity count. R = x × y. Correct x to 9 − 2 = 7. Then 7 × 8 = 56.
   concept: Activity count
@@ -386,7 +383,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the repetitions during a steady task period. x = repetitions per minute. y = observed minutes. The recorded y is 3. The original x of 3 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Activity count. R = x × y. Correct x to 3 − 2 = 1. Then 1 × 3 = 3.
   concept: Activity count
@@ -399,7 +396,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the repetitions during a steady task period. x = repetitions per minute. y = observed minutes. The recorded y is 3. The original x of 9 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Activity count. R = x × y. Correct x to 9 − 2 = 7. Then 7 × 3 = 21.
   concept: Activity count
@@ -412,7 +409,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the repetitions during a steady task period. x = repetitions per minute. y = observed minutes. The recorded y is 6. The original x of 4 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Activity count. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 6 = 12.
   concept: Activity count
@@ -425,7 +422,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the repetitions during a steady task period. x = repetitions per minute. y = observed minutes. The recorded y is 2. The original x of 11 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Activity count. R = x × y. Correct x to 11 − 2 = 9. Then 9 × 2 = 18.
   concept: Activity count
@@ -438,7 +435,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the repetitions during a steady task period. x = repetitions per minute. y = observed minutes. The recorded y is 7. The original x of 7 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Activity count. R = x × y. Correct x to 7 − 2 = 5. Then 5 × 7 = 35.
   concept: Activity count
@@ -451,7 +448,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the repetitions during a steady task period. x = repetitions per minute. y = observed minutes. The recorded y is 2. The original x of 8 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Activity count. R = x × y. Correct x to 8 − 2 = 6. Then 6 × 2 = 12.
   concept: Activity count
@@ -810,8 +807,6 @@ Create a task timeline and separate active periods from pauses. An average rate 
 ## Activity count · task cycle
 
 {{Task cycle|Sequence returning a process to its defined starting point}}. Find the repetitions during a steady task period. x = repetitions per minute. y = observed minutes.
-
-With x = 6 and y = 3, the calculation gives `6 × 3 = 18`. Hold y at 3 and raise x to 7. The result becomes `7 × 3 = 21`. The change attributable to this one input under the stated model is **3**.
 
 A repetition count alone cannot establish safety. Force, posture, recovery and worker variability matter.
 

@@ -11,9 +11,6 @@ formulas:
 - name: Standard portion cost
   expr: R = 10 × x/y
   when: Find the ingredient cost in pesos per saleable portion. x = batch ingredient cost in tens of pesos. y = saleable portions.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Saleable yield
   definition: Output meeting the defined portion and quality standard.
@@ -75,8 +72,8 @@ quiz:
   concept: Home Economics
 - id: model-1
   difficulty: easy
-  question: Find the ingredient cost in pesos per saleable portion. x = batch ingredient cost in tens of pesos. y = saleable portions. Use x = 6 and y = 3. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the ingredient cost in pesos per saleable portion. x = batch ingredient cost in tens of pesos. y = saleable portions. Use x = 6 and y = 3. Choose the best
+    answer. Round to three decimal places if needed.
   answer: C
   explanation: Standard portion cost. R = 10 × x/y. 10 × 6/3 = 20
   concept: Standard portion cost
@@ -88,8 +85,8 @@ quiz:
   - D. 26.667
 - id: model-2
   difficulty: easy
-  question: Find the ingredient cost in pesos per saleable portion. x = batch ingredient cost in tens of pesos. y = saleable portions. Use x = 2 and y = 6. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the ingredient cost in pesos per saleable portion. x = batch ingredient cost in tens of pesos. y = saleable portions. Use x = 2 and y = 6. Choose the best
+    answer. Round to three decimal places if needed.
   answer: C
   explanation: Standard portion cost. R = 10 × x/y. 10 × 2/6 = 3.333
   concept: Standard portion cost
@@ -101,8 +98,8 @@ quiz:
   - D. 30
 - id: model-3
   difficulty: easy
-  question: Find the ingredient cost in pesos per saleable portion. x = batch ingredient cost in tens of pesos. y = saleable portions. Use x = 4 and y = 1. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the ingredient cost in pesos per saleable portion. x = batch ingredient cost in tens of pesos. y = saleable portions. Use x = 4 and y = 1. Choose the best
+    answer. Round to three decimal places if needed.
   answer: C
   explanation: Standard portion cost. R = 10 × x/y. 10 × 4/1 = 40
   concept: Standard portion cost
@@ -114,8 +111,8 @@ quiz:
   - D. 4
 - id: model-4
   difficulty: easy
-  question: Find the ingredient cost in pesos per saleable portion. x = batch ingredient cost in tens of pesos. y = saleable portions. Use x = 7 and y = 6. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the ingredient cost in pesos per saleable portion. x = batch ingredient cost in tens of pesos. y = saleable portions. Use x = 7 and y = 6. Choose the best
+    answer. Round to three decimal places if needed.
   answer: A
   explanation: Standard portion cost. R = 10 × x/y. 10 × 7/6 = 11.667
   concept: Standard portion cost
@@ -127,8 +124,8 @@ quiz:
   - D. 42
 - id: model-5
   difficulty: easy
-  question: Find the ingredient cost in pesos per saleable portion. x = batch ingredient cost in tens of pesos. y = saleable portions. Use x = 2 and y = 8. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the ingredient cost in pesos per saleable portion. x = batch ingredient cost in tens of pesos. y = saleable portions. Use x = 2 and y = 8. Choose the best
+    answer. Round to three decimal places if needed.
   answer: C
   explanation: Standard portion cost. R = 10 × x/y. 10 × 2/8 = 2.5
   concept: Standard portion cost
@@ -140,8 +137,8 @@ quiz:
   - D. 3.5
 - id: model-6
   difficulty: easy
-  question: Find the ingredient cost in pesos per saleable portion. x = batch ingredient cost in tens of pesos. y = saleable portions. Use x = 2 and y = 2. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the ingredient cost in pesos per saleable portion. x = batch ingredient cost in tens of pesos. y = saleable portions. Use x = 2 and y = 2. Choose the best
+    answer. Round to three decimal places if needed.
   answer: A
   explanation: Standard portion cost. R = 10 × x/y. 10 × 2/2 = 10
   concept: Standard portion cost
@@ -153,8 +150,8 @@ quiz:
   - D. 12
 - id: model-7
   difficulty: easy
-  question: Find the ingredient cost in pesos per saleable portion. x = batch ingredient cost in tens of pesos. y = saleable portions. Use x = 3 and y = 9. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the ingredient cost in pesos per saleable portion. x = batch ingredient cost in tens of pesos. y = saleable portions. Use x = 3 and y = 9. Choose the best
+    answer. Round to three decimal places if needed.
   answer: D
   explanation: Standard portion cost. R = 10 × x/y. 10 × 3/9 = 3.333
   concept: Standard portion cost
@@ -166,8 +163,8 @@ quiz:
   - D. 3.333
 - id: model-8
   difficulty: easy
-  question: Find the ingredient cost in pesos per saleable portion. x = batch ingredient cost in tens of pesos. y = saleable portions. Use x = 3 and y = 3. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the ingredient cost in pesos per saleable portion. x = batch ingredient cost in tens of pesos. y = saleable portions. Use x = 3 and y = 3. Choose the best
+    answer. Round to three decimal places if needed.
   answer: D
   explanation: Standard portion cost. R = 10 × x/y. 10 × 3/3 = 10
   concept: Standard portion cost
@@ -179,8 +176,8 @@ quiz:
   - D. 10
 - id: model-9
   difficulty: easy
-  question: Find the ingredient cost in pesos per saleable portion. x = batch ingredient cost in tens of pesos. y = saleable portions. Use x = 5 and y = 1. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the ingredient cost in pesos per saleable portion. x = batch ingredient cost in tens of pesos. y = saleable portions. Use x = 5 and y = 1. Choose the best
+    answer. Round to three decimal places if needed.
   answer: C
   explanation: Standard portion cost. R = 10 × x/y. 10 × 5/1 = 50
   concept: Standard portion cost
@@ -192,8 +189,8 @@ quiz:
   - D. 6
 - id: model-10
   difficulty: easy
-  question: Find the ingredient cost in pesos per saleable portion. x = batch ingredient cost in tens of pesos. y = saleable portions. Use x = 1 and y = 6. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the ingredient cost in pesos per saleable portion. x = batch ingredient cost in tens of pesos. y = saleable portions. Use x = 1 and y = 6. Choose the best
+    answer. Round to three decimal places if needed.
   answer: D
   explanation: Standard portion cost. R = 10 × x/y. 10 × 1/6 = 1.667
   concept: Standard portion cost
@@ -206,7 +203,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the ingredient cost in pesos per saleable portion. x = batch ingredient cost in tens of pesos. y = saleable portions. The recorded y is 2. The original x of
-    5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    5 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Standard portion cost. R = 10 × x/y. Correct x to 5 − 2 = 3. Then 10 × 3/2 = 15.
   concept: Standard portion cost
@@ -219,7 +216,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the ingredient cost in pesos per saleable portion. x = batch ingredient cost in tens of pesos. y = saleable portions. The recorded y is 9. The original x of
-    10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    10 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Standard portion cost. R = 10 × x/y. Correct x to 10 − 2 = 8. Then 10 × 8/9 = 8.889.
   concept: Standard portion cost
@@ -232,7 +229,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the ingredient cost in pesos per saleable portion. x = batch ingredient cost in tens of pesos. y = saleable portions. The recorded y is 8. The original x of
-    11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    11 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Standard portion cost. R = 10 × x/y. Correct x to 11 − 2 = 9. Then 10 × 9/8 = 11.25.
   concept: Standard portion cost
@@ -245,7 +242,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the ingredient cost in pesos per saleable portion. x = batch ingredient cost in tens of pesos. y = saleable portions. The recorded y is 6. The original x of
-    6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    6 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Standard portion cost. R = 10 × x/y. Correct x to 6 − 2 = 4. Then 10 × 4/6 = 6.667.
   concept: Standard portion cost
@@ -258,7 +255,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the ingredient cost in pesos per saleable portion. x = batch ingredient cost in tens of pesos. y = saleable portions. The recorded y is 3. The original x of
-    7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    7 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Standard portion cost. R = 10 × x/y. Correct x to 7 − 2 = 5. Then 10 × 5/3 = 16.667.
   concept: Standard portion cost
@@ -271,7 +268,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the ingredient cost in pesos per saleable portion. x = batch ingredient cost in tens of pesos. y = saleable portions. The recorded y is 9. The original x of
-    3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    3 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Standard portion cost. R = 10 × x/y. Correct x to 3 − 2 = 1. Then 10 × 1/9 = 1.111.
   concept: Standard portion cost
@@ -284,7 +281,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the ingredient cost in pesos per saleable portion. x = batch ingredient cost in tens of pesos. y = saleable portions. The recorded y is 1. The original x of
-    11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    11 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Standard portion cost. R = 10 × x/y. Correct x to 11 − 2 = 9. Then 10 × 9/1 = 90.
   concept: Standard portion cost
@@ -297,7 +294,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the ingredient cost in pesos per saleable portion. x = batch ingredient cost in tens of pesos. y = saleable portions. The recorded y is 6. The original x of
-    11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    11 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Standard portion cost. R = 10 × x/y. Correct x to 11 − 2 = 9. Then 10 × 9/6 = 15.
   concept: Standard portion cost
@@ -310,7 +307,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the ingredient cost in pesos per saleable portion. x = batch ingredient cost in tens of pesos. y = saleable portions. The recorded y is 9. The original x of
-    9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Standard portion cost. R = 10 × x/y. Correct x to 9 − 2 = 7. Then 10 × 7/9 = 7.778.
   concept: Standard portion cost
@@ -323,7 +320,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the ingredient cost in pesos per saleable portion. x = batch ingredient cost in tens of pesos. y = saleable portions. The recorded y is 7. The original x of
-    11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    11 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Standard portion cost. R = 10 × x/y. Correct x to 11 − 2 = 9. Then 10 × 9/7 = 12.857.
   concept: Standard portion cost
@@ -336,7 +333,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the ingredient cost in pesos per saleable portion. x = batch ingredient cost in tens of pesos. y = saleable portions. The recorded y is 5. The original x of
-    9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Standard portion cost. R = 10 × x/y. Correct x to 9 − 2 = 7. Then 10 × 7/5 = 14.
   concept: Standard portion cost
@@ -349,7 +346,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the ingredient cost in pesos per saleable portion. x = batch ingredient cost in tens of pesos. y = saleable portions. The recorded y is 1. The original x of
-    9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Standard portion cost. R = 10 × x/y. Correct x to 9 − 2 = 7. Then 10 × 7/1 = 70.
   concept: Standard portion cost
@@ -362,7 +359,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the ingredient cost in pesos per saleable portion. x = batch ingredient cost in tens of pesos. y = saleable portions. The recorded y is 9. The original x of
-    4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Standard portion cost. R = 10 × x/y. Correct x to 4 − 2 = 2. Then 10 × 2/9 = 2.222.
   concept: Standard portion cost
@@ -375,7 +372,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the ingredient cost in pesos per saleable portion. x = batch ingredient cost in tens of pesos. y = saleable portions. The recorded y is 2. The original x of
-    3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    3 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Standard portion cost. R = 10 × x/y. Correct x to 3 − 2 = 1. Then 10 × 1/2 = 5.
   concept: Standard portion cost
@@ -388,7 +385,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the ingredient cost in pesos per saleable portion. x = batch ingredient cost in tens of pesos. y = saleable portions. The recorded y is 5. The original x of
-    5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    5 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Standard portion cost. R = 10 × x/y. Correct x to 5 − 2 = 3. Then 10 × 3/5 = 6.
   concept: Standard portion cost
@@ -401,7 +398,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the ingredient cost in pesos per saleable portion. x = batch ingredient cost in tens of pesos. y = saleable portions. The recorded y is 1. The original x of
-    8 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    8 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Standard portion cost. R = 10 × x/y. Correct x to 8 − 2 = 6. Then 10 × 6/1 = 60.
   concept: Standard portion cost
@@ -414,7 +411,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the ingredient cost in pesos per saleable portion. x = batch ingredient cost in tens of pesos. y = saleable portions. The recorded y is 7. The original x of
-    10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    10 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Standard portion cost. R = 10 × x/y. Correct x to 10 − 2 = 8. Then 10 × 8/7 = 11.429.
   concept: Standard portion cost
@@ -427,7 +424,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the ingredient cost in pesos per saleable portion. x = batch ingredient cost in tens of pesos. y = saleable portions. The recorded y is 9. The original x of
-    11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    11 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Standard portion cost. R = 10 × x/y. Correct x to 11 − 2 = 9. Then 10 × 9/9 = 10.
   concept: Standard portion cost
@@ -440,7 +437,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the ingredient cost in pesos per saleable portion. x = batch ingredient cost in tens of pesos. y = saleable portions. The recorded y is 9. The original x of
-    8 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    8 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Standard portion cost. R = 10 × x/y. Correct x to 8 − 2 = 6. Then 10 × 6/9 = 6.667.
   concept: Standard portion cost
@@ -453,7 +450,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the ingredient cost in pesos per saleable portion. x = batch ingredient cost in tens of pesos. y = saleable portions. The recorded y is 8. The original x of
-    8 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    8 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Standard portion cost. R = 10 × x/y. Correct x to 8 − 2 = 6. Then 10 × 6/8 = 7.5.
   concept: Standard portion cost
@@ -811,8 +808,6 @@ For cost C and target margin m written as a decimal below one, price P satisfies
 ## Standard portion cost · saleable yield
 
 {{Saleable yield|Output meeting the defined portion and quality standard}}. Find the ingredient cost in pesos per saleable portion. x = batch ingredient cost in tens of pesos. y = saleable portions.
-
-With x = 6 and y = 3, the calculation gives `10 × 6/3 = 20`. Hold y at 3 and raise x to 7. The result becomes `10 × 7/3 = 23.333`. The change attributable to this one input under the stated model is **3.333**.
 
 Ingredient cost excludes overhead and labor. Do not label it the final selling price.
 

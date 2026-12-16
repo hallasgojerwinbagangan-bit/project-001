@@ -12,9 +12,6 @@ formulas:
 - name: Definite integral
   expr: R = x^2+x × y
   when: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. x = ending time in min. y = starting rate in L/min.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Accumulation
   definition: Integral of a signed rate over an interval.
@@ -74,8 +71,8 @@ quiz:
   concept: Calculus 2
 - id: model-1
   difficulty: easy
-  question: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. x = ending time in min. y = starting rate in L/min. Use x = 1 and y = 3. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. x = ending time in min. y = starting rate in L/min. Use x = 1 and y = 3. Choose the
+    best answer. Round to three decimal places if needed.
   answer: C
   explanation: Definite integral. R = x^2+x × y. 1^2+1 × 3 = 4
   concept: Definite integral
@@ -87,8 +84,8 @@ quiz:
   - D. 12
 - id: model-2
   difficulty: easy
-  question: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. x = ending time in min. y = starting rate in L/min. Use x = 4 and y = 8. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. x = ending time in min. y = starting rate in L/min. Use x = 4 and y = 8. Choose the
+    best answer. Round to three decimal places if needed.
   answer: C
   explanation: Definite integral. R = x^2+x × y. 4^2+4 × 8 = 48
   concept: Definite integral
@@ -100,8 +97,8 @@ quiz:
   - D. 52
 - id: model-3
   difficulty: easy
-  question: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. x = ending time in min. y = starting rate in L/min. Use x = 6 and y = 4. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. x = ending time in min. y = starting rate in L/min. Use x = 6 and y = 4. Choose the
+    best answer. Round to three decimal places if needed.
   answer: B
   explanation: Definite integral. R = x^2+x × y. 6^2+6 × 4 = 60
   concept: Definite integral
@@ -113,8 +110,8 @@ quiz:
   - D. 63
 - id: model-4
   difficulty: easy
-  question: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. x = ending time in min. y = starting rate in L/min. Use x = 6 and y = 6. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. x = ending time in min. y = starting rate in L/min. Use x = 6 and y = 6. Choose the
+    best answer. Round to three decimal places if needed.
   answer: C
   explanation: Definite integral. R = x^2+x × y. 6^2+6 × 6 = 72
   concept: Definite integral
@@ -126,8 +123,8 @@ quiz:
   - D. 112
 - id: model-5
   difficulty: easy
-  question: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. x = ending time in min. y = starting rate in L/min. Use x = 5 and y = 1. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. x = ending time in min. y = starting rate in L/min. Use x = 5 and y = 1. Choose the
+    best answer. Round to three decimal places if needed.
   answer: D
   explanation: Definite integral. R = x^2+x × y. 5^2+5 × 1 = 30
   concept: Definite integral
@@ -139,8 +136,8 @@ quiz:
   - D. 30
 - id: model-6
   difficulty: easy
-  question: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. x = ending time in min. y = starting rate in L/min. Use x = 4 and y = 7. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. x = ending time in min. y = starting rate in L/min. Use x = 4 and y = 7. Choose the
+    best answer. Round to three decimal places if needed.
   answer: C
   explanation: Definite integral. R = x^2+x × y. 4^2+4 × 7 = 44
   concept: Definite integral
@@ -152,8 +149,8 @@ quiz:
   - D. 28
 - id: model-7
   difficulty: easy
-  question: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. x = ending time in min. y = starting rate in L/min. Use x = 5 and y = 7. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. x = ending time in min. y = starting rate in L/min. Use x = 5 and y = 7. Choose the
+    best answer. Round to three decimal places if needed.
   answer: B
   explanation: Definite integral. R = x^2+x × y. 5^2+5 × 7 = 60
   concept: Definite integral
@@ -165,8 +162,8 @@ quiz:
   - D. 64
 - id: model-8
   difficulty: easy
-  question: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. x = ending time in min. y = starting rate in L/min. Use x = 8 and y = 1. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. x = ending time in min. y = starting rate in L/min. Use x = 8 and y = 1. Choose the
+    best answer. Round to three decimal places if needed.
   answer: A
   explanation: Definite integral. R = x^2+x × y. 8^2+8 × 1 = 72
   concept: Definite integral
@@ -178,8 +175,8 @@ quiz:
   - D. 74
 - id: model-9
   difficulty: easy
-  question: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. x = ending time in min. y = starting rate in L/min. Use x = 9 and y = 4. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. x = ending time in min. y = starting rate in L/min. Use x = 9 and y = 4. Choose the
+    best answer. Round to three decimal places if needed.
   answer: B
   explanation: Definite integral. R = x^2+x × y. 9^2+9 × 4 = 117
   concept: Definite integral
@@ -191,8 +188,8 @@ quiz:
   - D. 121
 - id: model-10
   difficulty: easy
-  question: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. x = ending time in min. y = starting rate in L/min. Use x = 7 and y = 7. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. x = ending time in min. y = starting rate in L/min. Use x = 7 and y = 7. Choose the
+    best answer. Round to three decimal places if needed.
   answer: D
   explanation: Definite integral. R = x^2+x × y. 7^2+7 × 7 = 98
   concept: Definite integral
@@ -205,7 +202,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. x = ending time in min. y = starting rate in L/min. The recorded y is 6. The original
-    x of 11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 11 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Definite integral. R = x^2+x × y. Correct x to 11 − 2 = 9. Then 9^2+9 × 6 = 135.
   concept: Definite integral
@@ -218,7 +215,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. x = ending time in min. y = starting rate in L/min. The recorded y is 3. The original
-    x of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 10 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Definite integral. R = x^2+x × y. Correct x to 10 − 2 = 8. Then 8^2+8 × 3 = 88.
   concept: Definite integral
@@ -231,7 +228,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. x = ending time in min. y = starting rate in L/min. The recorded y is 8. The original
-    x of 4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Definite integral. R = x^2+x × y. Correct x to 4 − 2 = 2. Then 2^2+2 × 8 = 20.
   concept: Definite integral
@@ -244,7 +241,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. x = ending time in min. y = starting rate in L/min. The recorded y is 2. The original
-    x of 11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 11 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Definite integral. R = x^2+x × y. Correct x to 11 − 2 = 9. Then 9^2+9 × 2 = 99.
   concept: Definite integral
@@ -257,7 +254,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. x = ending time in min. y = starting rate in L/min. The recorded y is 1. The original
-    x of 4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Definite integral. R = x^2+x × y. Correct x to 4 − 2 = 2. Then 2^2+2 × 1 = 6.
   concept: Definite integral
@@ -270,7 +267,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. x = ending time in min. y = starting rate in L/min. The recorded y is 5. The original
-    x of 3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 3 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Definite integral. R = x^2+x × y. Correct x to 3 − 2 = 1. Then 1^2+1 × 5 = 6.
   concept: Definite integral
@@ -283,7 +280,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. x = ending time in min. y = starting rate in L/min. The recorded y is 1. The original
-    x of 5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 5 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Definite integral. R = x^2+x × y. Correct x to 5 − 2 = 3. Then 3^2+3 × 1 = 12.
   concept: Definite integral
@@ -296,7 +293,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. x = ending time in min. y = starting rate in L/min. The recorded y is 4. The original
-    x of 6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 6 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Definite integral. R = x^2+x × y. Correct x to 6 − 2 = 4. Then 4^2+4 × 4 = 32.
   concept: Definite integral
@@ -309,7 +306,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. x = ending time in min. y = starting rate in L/min. The recorded y is 1. The original
-    x of 9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Definite integral. R = x^2+x × y. Correct x to 9 − 2 = 7. Then 7^2+7 × 1 = 56.
   concept: Definite integral
@@ -322,7 +319,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. x = ending time in min. y = starting rate in L/min. The recorded y is 6. The original
-    x of 4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Definite integral. R = x^2+x × y. Correct x to 4 − 2 = 2. Then 2^2+2 × 6 = 16.
   concept: Definite integral
@@ -335,7 +332,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. x = ending time in min. y = starting rate in L/min. The recorded y is 5. The original
-    x of 6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 6 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Definite integral. R = x^2+x × y. Correct x to 6 − 2 = 4. Then 4^2+4 × 5 = 36.
   concept: Definite integral
@@ -348,7 +345,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. x = ending time in min. y = starting rate in L/min. The recorded y is 2. The original
-    x of 3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 3 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Definite integral. R = x^2+x × y. Correct x to 3 − 2 = 1. Then 1^2+1 × 2 = 3.
   concept: Definite integral
@@ -361,7 +358,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. x = ending time in min. y = starting rate in L/min. The recorded y is 2. The original
-    x of 9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Definite integral. R = x^2+x × y. Correct x to 9 − 2 = 7. Then 7^2+7 × 2 = 63.
   concept: Definite integral
@@ -374,7 +371,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. x = ending time in min. y = starting rate in L/min. The recorded y is 4. The original
-    x of 3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 3 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Definite integral. R = x^2+x × y. Correct x to 3 − 2 = 1. Then 1^2+1 × 4 = 5.
   concept: Definite integral
@@ -387,7 +384,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. x = ending time in min. y = starting rate in L/min. The recorded y is 4. The original
-    x of 9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Definite integral. R = x^2+x × y. Correct x to 9 − 2 = 7. Then 7^2+7 × 4 = 77.
   concept: Definite integral
@@ -400,7 +397,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. x = ending time in min. y = starting rate in L/min. The recorded y is 2. The original
-    x of 6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 6 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Definite integral. R = x^2+x × y. Correct x to 6 − 2 = 4. Then 4^2+4 × 2 = 24.
   concept: Definite integral
@@ -413,7 +410,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. x = ending time in min. y = starting rate in L/min. The recorded y is 7. The original
-    x of 5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 5 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Definite integral. R = x^2+x × y. Correct x to 5 − 2 = 3. Then 3^2+3 × 7 = 30.
   concept: Definite integral
@@ -426,7 +423,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. x = ending time in min. y = starting rate in L/min. The recorded y is 1. The original
-    x of 6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 6 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Definite integral. R = x^2+x × y. Correct x to 6 − 2 = 4. Then 4^2+4 × 1 = 20.
   concept: Definite integral
@@ -439,7 +436,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. x = ending time in min. y = starting rate in L/min. The recorded y is 3. The original
-    x of 9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Definite integral. R = x^2+x × y. Correct x to 9 − 2 = 7. Then 7^2+7 × 3 = 70.
   concept: Definite integral
@@ -452,7 +449,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. x = ending time in min. y = starting rate in L/min. The recorded y is 4. The original
-    x of 4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Definite integral. R = x^2+x × y. Correct x to 4 − 2 = 2. Then 2^2+2 × 4 = 12.
   concept: Definite integral
@@ -811,8 +808,6 @@ For continuous f and F with F′=f, the definite integral on [a,b] is F(b)−F(a
 ## Definite integral · accumulation
 
 {{Accumulation|Integral of a signed rate over an interval}}. Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. x = ending time in min. y = starting rate in L/min.
-
-With x = 6 and y = 3, the calculation gives `6^2+6 × 3 = 54`. Hold y at 3 and raise x to 7. The result becomes `7^2+7 × 3 = 70`. The change attributable to this one input under the stated model is **16**.
 
 A zero starting time removes the lower term here. Other intervals require both endpoints.
 

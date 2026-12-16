@@ -11,9 +11,6 @@ formulas:
 - name: Contribution model
   expr: R = 100 × x/y
   when: Find the theoretical break-even volume in units before rounding. x = fixed cost in hundreds of pesos. y = positive contribution in pesos per unit.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Contribution margin
   definition: Selling price per unit less variable cost per unit.
@@ -55,7 +52,7 @@ quiz:
 - id: model-1
   difficulty: easy
   question: Find the theoretical break-even volume in units before rounding. x = fixed cost in hundreds of pesos. y = positive contribution in pesos per unit. Use x = 9 and
-    y = 7. Give the number only, rounded to three decimal places if needed.
+    y = 7. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Contribution model. R = 100 × x/y. 100 × 9/7 = 128.571
   concept: Contribution model
@@ -68,7 +65,7 @@ quiz:
 - id: model-2
   difficulty: easy
   question: Find the theoretical break-even volume in units before rounding. x = fixed cost in hundreds of pesos. y = positive contribution in pesos per unit. Use x = 2 and
-    y = 7. Give the number only, rounded to three decimal places if needed.
+    y = 7. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Contribution model. R = 100 × x/y. 100 × 2/7 = 28.571
   concept: Contribution model
@@ -81,7 +78,7 @@ quiz:
 - id: model-3
   difficulty: easy
   question: Find the theoretical break-even volume in units before rounding. x = fixed cost in hundreds of pesos. y = positive contribution in pesos per unit. Use x = 8 and
-    y = 7. Give the number only, rounded to three decimal places if needed.
+    y = 7. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Contribution model. R = 100 × x/y. 100 × 8/7 = 114.286
   concept: Contribution model
@@ -94,7 +91,7 @@ quiz:
 - id: model-4
   difficulty: easy
   question: Find the theoretical break-even volume in units before rounding. x = fixed cost in hundreds of pesos. y = positive contribution in pesos per unit. Use x = 9 and
-    y = 6. Give the number only, rounded to three decimal places if needed.
+    y = 6. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Contribution model. R = 100 × x/y. 100 × 9/6 = 150
   concept: Contribution model
@@ -107,7 +104,7 @@ quiz:
 - id: model-5
   difficulty: easy
   question: Find the theoretical break-even volume in units before rounding. x = fixed cost in hundreds of pesos. y = positive contribution in pesos per unit. Use x = 4 and
-    y = 8. Give the number only, rounded to three decimal places if needed.
+    y = 8. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Contribution model. R = 100 × x/y. 100 × 4/8 = 50
   concept: Contribution model
@@ -120,7 +117,7 @@ quiz:
 - id: model-6
   difficulty: easy
   question: Find the theoretical break-even volume in units before rounding. x = fixed cost in hundreds of pesos. y = positive contribution in pesos per unit. Use x = 9 and
-    y = 9. Give the number only, rounded to three decimal places if needed.
+    y = 9. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Contribution model. R = 100 × x/y. 100 × 9/9 = 100
   concept: Contribution model
@@ -133,7 +130,7 @@ quiz:
 - id: model-7
   difficulty: easy
   question: Find the theoretical break-even volume in units before rounding. x = fixed cost in hundreds of pesos. y = positive contribution in pesos per unit. Use x = 7 and
-    y = 3. Give the number only, rounded to three decimal places if needed.
+    y = 3. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Contribution model. R = 100 × x/y. 100 × 7/3 = 233.333
   concept: Contribution model
@@ -146,7 +143,7 @@ quiz:
 - id: model-8
   difficulty: easy
   question: Find the theoretical break-even volume in units before rounding. x = fixed cost in hundreds of pesos. y = positive contribution in pesos per unit. Use x = 3 and
-    y = 9. Give the number only, rounded to three decimal places if needed.
+    y = 9. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Contribution model. R = 100 × x/y. 100 × 3/9 = 33.333
   concept: Contribution model
@@ -159,7 +156,7 @@ quiz:
 - id: model-9
   difficulty: easy
   question: Find the theoretical break-even volume in units before rounding. x = fixed cost in hundreds of pesos. y = positive contribution in pesos per unit. Use x = 2 and
-    y = 4. Give the number only, rounded to three decimal places if needed.
+    y = 4. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Contribution model. R = 100 × x/y. 100 × 2/4 = 50
   concept: Contribution model
@@ -172,7 +169,7 @@ quiz:
 - id: model-10
   difficulty: easy
   question: Find the theoretical break-even volume in units before rounding. x = fixed cost in hundreds of pesos. y = positive contribution in pesos per unit. Use x = 3 and
-    y = 6. Give the number only, rounded to three decimal places if needed.
+    y = 6. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Contribution model. R = 100 × x/y. 100 × 3/6 = 50
   concept: Contribution model
@@ -185,7 +182,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the theoretical break-even volume in units before rounding. x = fixed cost in hundreds of pesos. y = positive contribution in pesos per unit. The recorded
-    y is 4. The original x of 11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 4. The original x of 11 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Contribution model. R = 100 × x/y. Correct x to 11 − 2 = 9. Then 100 × 9/4 = 225.
   concept: Contribution model
@@ -198,7 +195,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the theoretical break-even volume in units before rounding. x = fixed cost in hundreds of pesos. y = positive contribution in pesos per unit. The recorded
-    y is 4. The original x of 6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 4. The original x of 6 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Contribution model. R = 100 × x/y. Correct x to 6 − 2 = 4. Then 100 × 4/4 = 100.
   concept: Contribution model
@@ -211,7 +208,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the theoretical break-even volume in units before rounding. x = fixed cost in hundreds of pesos. y = positive contribution in pesos per unit. The recorded
-    y is 7. The original x of 8 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 7. The original x of 8 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Contribution model. R = 100 × x/y. Correct x to 8 − 2 = 6. Then 100 × 6/7 = 85.714.
   concept: Contribution model
@@ -224,7 +221,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the theoretical break-even volume in units before rounding. x = fixed cost in hundreds of pesos. y = positive contribution in pesos per unit. The recorded
-    y is 1. The original x of 4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 1. The original x of 4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Contribution model. R = 100 × x/y. Correct x to 4 − 2 = 2. Then 100 × 2/1 = 200.
   concept: Contribution model
@@ -237,7 +234,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the theoretical break-even volume in units before rounding. x = fixed cost in hundreds of pesos. y = positive contribution in pesos per unit. The recorded
-    y is 3. The original x of 11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 3. The original x of 11 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Contribution model. R = 100 × x/y. Correct x to 11 − 2 = 9. Then 100 × 9/3 = 300.
   concept: Contribution model
@@ -250,7 +247,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the theoretical break-even volume in units before rounding. x = fixed cost in hundreds of pesos. y = positive contribution in pesos per unit. The recorded
-    y is 1. The original x of 11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 1. The original x of 11 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Contribution model. R = 100 × x/y. Correct x to 11 − 2 = 9. Then 100 × 9/1 = 900.
   concept: Contribution model
@@ -263,7 +260,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the theoretical break-even volume in units before rounding. x = fixed cost in hundreds of pesos. y = positive contribution in pesos per unit. The recorded
-    y is 4. The original x of 3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 4. The original x of 3 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Contribution model. R = 100 × x/y. Correct x to 3 − 2 = 1. Then 100 × 1/4 = 25.
   concept: Contribution model
@@ -276,7 +273,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the theoretical break-even volume in units before rounding. x = fixed cost in hundreds of pesos. y = positive contribution in pesos per unit. The recorded
-    y is 1. The original x of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 1. The original x of 10 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Contribution model. R = 100 × x/y. Correct x to 10 − 2 = 8. Then 100 × 8/1 = 800.
   concept: Contribution model
@@ -289,7 +286,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the theoretical break-even volume in units before rounding. x = fixed cost in hundreds of pesos. y = positive contribution in pesos per unit. The recorded
-    y is 7. The original x of 5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 7. The original x of 5 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Contribution model. R = 100 × x/y. Correct x to 5 − 2 = 3. Then 100 × 3/7 = 42.857.
   concept: Contribution model
@@ -302,7 +299,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the theoretical break-even volume in units before rounding. x = fixed cost in hundreds of pesos. y = positive contribution in pesos per unit. The recorded
-    y is 8. The original x of 9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 8. The original x of 9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Contribution model. R = 100 × x/y. Correct x to 9 − 2 = 7. Then 100 × 7/8 = 87.5.
   concept: Contribution model
@@ -315,7 +312,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the theoretical break-even volume in units before rounding. x = fixed cost in hundreds of pesos. y = positive contribution in pesos per unit. The recorded
-    y is 2. The original x of 11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 2. The original x of 11 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Contribution model. R = 100 × x/y. Correct x to 11 − 2 = 9. Then 100 × 9/2 = 450.
   concept: Contribution model
@@ -328,7 +325,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the theoretical break-even volume in units before rounding. x = fixed cost in hundreds of pesos. y = positive contribution in pesos per unit. The recorded
-    y is 3. The original x of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 3. The original x of 10 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Contribution model. R = 100 × x/y. Correct x to 10 − 2 = 8. Then 100 × 8/3 = 266.667.
   concept: Contribution model
@@ -341,7 +338,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the theoretical break-even volume in units before rounding. x = fixed cost in hundreds of pesos. y = positive contribution in pesos per unit. The recorded
-    y is 1. The original x of 6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 1. The original x of 6 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Contribution model. R = 100 × x/y. Correct x to 6 − 2 = 4. Then 100 × 4/1 = 400.
   concept: Contribution model
@@ -354,7 +351,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the theoretical break-even volume in units before rounding. x = fixed cost in hundreds of pesos. y = positive contribution in pesos per unit. The recorded
-    y is 5. The original x of 8 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 5. The original x of 8 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Contribution model. R = 100 × x/y. Correct x to 8 − 2 = 6. Then 100 × 6/5 = 120.
   concept: Contribution model
@@ -367,7 +364,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the theoretical break-even volume in units before rounding. x = fixed cost in hundreds of pesos. y = positive contribution in pesos per unit. The recorded
-    y is 8. The original x of 8 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 8. The original x of 8 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Contribution model. R = 100 × x/y. Correct x to 8 − 2 = 6. Then 100 × 6/8 = 75.
   concept: Contribution model
@@ -380,7 +377,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the theoretical break-even volume in units before rounding. x = fixed cost in hundreds of pesos. y = positive contribution in pesos per unit. The recorded
-    y is 5. The original x of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 5. The original x of 10 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Contribution model. R = 100 × x/y. Correct x to 10 − 2 = 8. Then 100 × 8/5 = 160.
   concept: Contribution model
@@ -393,7 +390,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the theoretical break-even volume in units before rounding. x = fixed cost in hundreds of pesos. y = positive contribution in pesos per unit. The recorded
-    y is 8. The original x of 4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 8. The original x of 4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Contribution model. R = 100 × x/y. Correct x to 4 − 2 = 2. Then 100 × 2/8 = 25.
   concept: Contribution model
@@ -406,7 +403,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the theoretical break-even volume in units before rounding. x = fixed cost in hundreds of pesos. y = positive contribution in pesos per unit. The recorded
-    y is 1. The original x of 9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 1. The original x of 9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Contribution model. R = 100 × x/y. Correct x to 9 − 2 = 7. Then 100 × 7/1 = 700.
   concept: Contribution model
@@ -419,7 +416,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the theoretical break-even volume in units before rounding. x = fixed cost in hundreds of pesos. y = positive contribution in pesos per unit. The recorded
-    y is 2. The original x of 4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 2. The original x of 4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Contribution model. R = 100 × x/y. Correct x to 4 − 2 = 2. Then 100 × 2/2 = 100.
   concept: Contribution model
@@ -432,7 +429,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the theoretical break-even volume in units before rounding. x = fixed cost in hundreds of pesos. y = positive contribution in pesos per unit. The recorded
-    y is 8. The original x of 11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 8. The original x of 11 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Contribution model. R = 100 × x/y. Correct x to 11 − 2 = 9. Then 100 × 9/8 = 112.5.
   concept: Contribution model
@@ -788,8 +785,6 @@ At thirty-eight units contribution is ₱684, leaving a ₱16 shortfall. At thir
 ## Contribution model · contribution margin
 
 {{Contribution margin|Selling price per unit less variable cost per unit}}. Find the theoretical break-even volume in units before rounding. x = fixed cost in hundreds of pesos. y = positive contribution in pesos per unit.
-
-With x = 6 and y = 3, the calculation gives `100 × 6/3 = 200`. Hold y at 3 and raise x to 7. The result becomes `100 × 7/3 = 233.333`. The change attributable to this one input under the stated model is **33.333**.
 
 When units are indivisible round upward for the first volume without loss. A zero contribution cannot recover a positive fixed cost.
 

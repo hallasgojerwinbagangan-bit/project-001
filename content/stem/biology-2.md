@@ -11,9 +11,6 @@ formulas:
 - name: Gene counting
   expr: R = x/(20 × y)
   when: Find the allele A frequency given x total copies across all groups. x = total copies of allele A in the sample. y = number of groups of ten organisms.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Allele
   definition: One of the sequence alternatives at a genetic locus.
@@ -74,7 +71,7 @@ quiz:
 - id: model-1
   difficulty: easy
   question: Find the allele A frequency given x total copies across all groups. x = total copies of allele A in the sample. y = number of groups of ten organisms. Use x = 1
-    and y = 3. Give the number only, rounded to three decimal places if needed.
+    and y = 3. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Gene counting. R = x/(20 × y). 1/(20 × 3) = 0.017
   concept: Gene counting
@@ -87,7 +84,7 @@ quiz:
 - id: model-2
   difficulty: easy
   question: Find the allele A frequency given x total copies across all groups. x = total copies of allele A in the sample. y = number of groups of ten organisms. Use x = 6
-    and y = 2. Give the number only, rounded to three decimal places if needed.
+    and y = 2. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Gene counting. R = x/(20 × y). 6/(20 × 2) = 0.15
   concept: Gene counting
@@ -100,7 +97,7 @@ quiz:
 - id: model-3
   difficulty: easy
   question: Find the allele A frequency given x total copies across all groups. x = total copies of allele A in the sample. y = number of groups of ten organisms. Use x = 8
-    and y = 9. Give the number only, rounded to three decimal places if needed.
+    and y = 9. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Gene counting. R = x/(20 × y). 8/(20 × 9) = 0.044
   concept: Gene counting
@@ -113,7 +110,7 @@ quiz:
 - id: model-4
   difficulty: easy
   question: Find the allele A frequency given x total copies across all groups. x = total copies of allele A in the sample. y = number of groups of ten organisms. Use x = 8
-    and y = 2. Give the number only, rounded to three decimal places if needed.
+    and y = 2. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Gene counting. R = x/(20 × y). 8/(20 × 2) = 0.2
   concept: Gene counting
@@ -126,7 +123,7 @@ quiz:
 - id: model-5
   difficulty: easy
   question: Find the allele A frequency given x total copies across all groups. x = total copies of allele A in the sample. y = number of groups of ten organisms. Use x = 3
-    and y = 8. Give the number only, rounded to three decimal places if needed.
+    and y = 8. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Gene counting. R = x/(20 × y). 3/(20 × 8) = 0.019
   concept: Gene counting
@@ -139,7 +136,7 @@ quiz:
 - id: model-6
   difficulty: easy
   question: Find the allele A frequency given x total copies across all groups. x = total copies of allele A in the sample. y = number of groups of ten organisms. Use x = 3
-    and y = 3. Give the number only, rounded to three decimal places if needed.
+    and y = 3. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Gene counting. R = x/(20 × y). 3/(20 × 3) = 0.05
   concept: Gene counting
@@ -152,7 +149,7 @@ quiz:
 - id: model-7
   difficulty: easy
   question: Find the allele A frequency given x total copies across all groups. x = total copies of allele A in the sample. y = number of groups of ten organisms. Use x = 6
-    and y = 4. Give the number only, rounded to three decimal places if needed.
+    and y = 4. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Gene counting. R = x/(20 × y). 6/(20 × 4) = 0.075
   concept: Gene counting
@@ -165,7 +162,7 @@ quiz:
 - id: model-8
   difficulty: easy
   question: Find the allele A frequency given x total copies across all groups. x = total copies of allele A in the sample. y = number of groups of ten organisms. Use x = 1
-    and y = 2. Give the number only, rounded to three decimal places if needed.
+    and y = 2. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Gene counting. R = x/(20 × y). 1/(20 × 2) = 0.025
   concept: Gene counting
@@ -178,7 +175,7 @@ quiz:
 - id: model-9
   difficulty: easy
   question: Find the allele A frequency given x total copies across all groups. x = total copies of allele A in the sample. y = number of groups of ten organisms. Use x = 3
-    and y = 1. Give the number only, rounded to three decimal places if needed.
+    and y = 1. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Gene counting. R = x/(20 × y). 3/(20 × 1) = 0.15
   concept: Gene counting
@@ -191,7 +188,7 @@ quiz:
 - id: model-10
   difficulty: easy
   question: Find the allele A frequency given x total copies across all groups. x = total copies of allele A in the sample. y = number of groups of ten organisms. Use x = 6
-    and y = 1. Give the number only, rounded to three decimal places if needed.
+    and y = 1. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Gene counting. R = x/(20 × y). 6/(20 × 1) = 0.3
   concept: Gene counting
@@ -204,7 +201,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the allele A frequency given x total copies across all groups. x = total copies of allele A in the sample. y = number of groups of ten organisms. The recorded
-    y is 7. The original x of 7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 7. The original x of 7 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Gene counting. R = x/(20 × y). Correct x to 7 − 2 = 5. Then 5/(20 × 7) = 0.036.
   concept: Gene counting
@@ -217,7 +214,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the allele A frequency given x total copies across all groups. x = total copies of allele A in the sample. y = number of groups of ten organisms. The recorded
-    y is 8. The original x of 4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 8. The original x of 4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Gene counting. R = x/(20 × y). Correct x to 4 − 2 = 2. Then 2/(20 × 8) = 0.013.
   concept: Gene counting
@@ -230,7 +227,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the allele A frequency given x total copies across all groups. x = total copies of allele A in the sample. y = number of groups of ten organisms. The recorded
-    y is 6. The original x of 7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 6. The original x of 7 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Gene counting. R = x/(20 × y). Correct x to 7 − 2 = 5. Then 5/(20 × 6) = 0.042.
   concept: Gene counting
@@ -243,7 +240,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the allele A frequency given x total copies across all groups. x = total copies of allele A in the sample. y = number of groups of ten organisms. The recorded
-    y is 4. The original x of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 4. The original x of 10 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Gene counting. R = x/(20 × y). Correct x to 10 − 2 = 8. Then 8/(20 × 4) = 0.1.
   concept: Gene counting
@@ -256,7 +253,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the allele A frequency given x total copies across all groups. x = total copies of allele A in the sample. y = number of groups of ten organisms. The recorded
-    y is 6. The original x of 5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 6. The original x of 5 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Gene counting. R = x/(20 × y). Correct x to 5 − 2 = 3. Then 3/(20 × 6) = 0.025.
   concept: Gene counting
@@ -269,7 +266,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the allele A frequency given x total copies across all groups. x = total copies of allele A in the sample. y = number of groups of ten organisms. The recorded
-    y is 4. The original x of 3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 4. The original x of 3 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Gene counting. R = x/(20 × y). Correct x to 3 − 2 = 1. Then 1/(20 × 4) = 0.013.
   concept: Gene counting
@@ -282,7 +279,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the allele A frequency given x total copies across all groups. x = total copies of allele A in the sample. y = number of groups of ten organisms. The recorded
-    y is 3. The original x of 8 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 3. The original x of 8 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Gene counting. R = x/(20 × y). Correct x to 8 − 2 = 6. Then 6/(20 × 3) = 0.1.
   concept: Gene counting
@@ -295,7 +292,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the allele A frequency given x total copies across all groups. x = total copies of allele A in the sample. y = number of groups of ten organisms. The recorded
-    y is 9. The original x of 5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 9. The original x of 5 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Gene counting. R = x/(20 × y). Correct x to 5 − 2 = 3. Then 3/(20 × 9) = 0.017.
   concept: Gene counting
@@ -308,7 +305,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the allele A frequency given x total copies across all groups. x = total copies of allele A in the sample. y = number of groups of ten organisms. The recorded
-    y is 7. The original x of 6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 7. The original x of 6 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Gene counting. R = x/(20 × y). Correct x to 6 − 2 = 4. Then 4/(20 × 7) = 0.029.
   concept: Gene counting
@@ -321,7 +318,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the allele A frequency given x total copies across all groups. x = total copies of allele A in the sample. y = number of groups of ten organisms. The recorded
-    y is 1. The original x of 6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 1. The original x of 6 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Gene counting. R = x/(20 × y). Correct x to 6 − 2 = 4. Then 4/(20 × 1) = 0.2.
   concept: Gene counting
@@ -334,7 +331,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the allele A frequency given x total copies across all groups. x = total copies of allele A in the sample. y = number of groups of ten organisms. The recorded
-    y is 4. The original x of 7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 4. The original x of 7 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Gene counting. R = x/(20 × y). Correct x to 7 − 2 = 5. Then 5/(20 × 4) = 0.062.
   concept: Gene counting
@@ -347,7 +344,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the allele A frequency given x total copies across all groups. x = total copies of allele A in the sample. y = number of groups of ten organisms. The recorded
-    y is 4. The original x of 11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 4. The original x of 11 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Gene counting. R = x/(20 × y). Correct x to 11 − 2 = 9. Then 9/(20 × 4) = 0.113.
   concept: Gene counting
@@ -360,7 +357,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the allele A frequency given x total copies across all groups. x = total copies of allele A in the sample. y = number of groups of ten organisms. The recorded
-    y is 5. The original x of 11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 5. The original x of 11 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Gene counting. R = x/(20 × y). Correct x to 11 − 2 = 9. Then 9/(20 × 5) = 0.09.
   concept: Gene counting
@@ -373,7 +370,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the allele A frequency given x total copies across all groups. x = total copies of allele A in the sample. y = number of groups of ten organisms. The recorded
-    y is 5. The original x of 5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 5. The original x of 5 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Gene counting. R = x/(20 × y). Correct x to 5 − 2 = 3. Then 3/(20 × 5) = 0.03.
   concept: Gene counting
@@ -386,7 +383,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the allele A frequency given x total copies across all groups. x = total copies of allele A in the sample. y = number of groups of ten organisms. The recorded
-    y is 5. The original x of 3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 5. The original x of 3 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Gene counting. R = x/(20 × y). Correct x to 3 − 2 = 1. Then 1/(20 × 5) = 0.01.
   concept: Gene counting
@@ -399,7 +396,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the allele A frequency given x total copies across all groups. x = total copies of allele A in the sample. y = number of groups of ten organisms. The recorded
-    y is 3. The original x of 4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 3. The original x of 4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Gene counting. R = x/(20 × y). Correct x to 4 − 2 = 2. Then 2/(20 × 3) = 0.033.
   concept: Gene counting
@@ -412,7 +409,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the allele A frequency given x total copies across all groups. x = total copies of allele A in the sample. y = number of groups of ten organisms. The recorded
-    y is 5. The original x of 7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 5. The original x of 7 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Gene counting. R = x/(20 × y). Correct x to 7 − 2 = 5. Then 5/(20 × 5) = 0.05.
   concept: Gene counting
@@ -425,7 +422,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the allele A frequency given x total copies across all groups. x = total copies of allele A in the sample. y = number of groups of ten organisms. The recorded
-    y is 7. The original x of 9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 7. The original x of 9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Gene counting. R = x/(20 × y). Correct x to 9 − 2 = 7. Then 7/(20 × 7) = 0.05.
   concept: Gene counting
@@ -438,7 +435,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the allele A frequency given x total copies across all groups. x = total copies of allele A in the sample. y = number of groups of ten organisms. The recorded
-    y is 3. The original x of 11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 3. The original x of 11 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Gene counting. R = x/(20 × y). Correct x to 11 − 2 = 9. Then 9/(20 × 3) = 0.15.
   concept: Gene counting
@@ -451,7 +448,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the allele A frequency given x total copies across all groups. x = total copies of allele A in the sample. y = number of groups of ten organisms. The recorded
-    y is 5. The original x of 9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 5. The original x of 9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Gene counting. R = x/(20 × y). Correct x to 9 − 2 = 7. Then 7/(20 × 5) = 0.07.
   concept: Gene counting
@@ -809,8 +806,6 @@ In a sample with genotype counts AA, Aa and aa, count A twice for each AA and on
 ## Gene counting · allele
 
 {{Allele|One of the sequence alternatives at a genetic locus}}. Find the allele A frequency given x total copies across all groups. x = total copies of allele A in the sample. y = number of groups of ten organisms.
-
-With x = 6 and y = 3, the calculation gives `6/(20 × 3) = 0.1`. Hold y at 3 and raise x to 7. The result becomes `7/(20 × 3) = 0.117`. The change attributable to this one input under the stated model is **0.017**.
 
 Heterozygotes contribute one A copy each. A frequency alone cannot establish random mating.
 

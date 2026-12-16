@@ -7,10 +7,7 @@ summary: A surge in posts can reflect repeated sharing within one group. Examine
 objectives:
 - Trace information through a small network and separate repeated views from unique reach.
 - Define nodes and ties, then trace paths, then compare activity across time.
-formulas:
-- name: One message crossing two student groups
-  expr: Define nodes and ties → trace paths → compare activity across time
-  when: Trace information through a small network and separate repeated views from unique reach.
+formulas: []
 key_terms:
 - term: Node
   definition: Entity represented in a network.
@@ -849,3 +846,9 @@ Compare “Removing the sole connecting link separates two networks” and “Th
 A highly connected account can be visible without having persuaded anyone. Exposure and adoption require different evidence.
 
 For a second calculation, count C’s direct neighbors before the additional link is introduced. They are A, B and D, giving degree three. A has degree two. C’s importance in this example comes partly from connecting otherwise separated groups. In a larger network a person with many connections inside one group may contribute little to movement between groups.
+
+## Method checklist
+
+Trace information through a small network and separate repeated views from unique reach.
+
+Define nodes and ties → trace paths → compare activity across time.

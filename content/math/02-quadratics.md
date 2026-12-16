@@ -2,8 +2,8 @@
 id: math-quadratics
 subject: Mathematics
 title: Quadratic Equations and Inequalities
-summary: Solve quadratic equations by factoring, completing the square, and the quadratic formula, and analyze the discriminant and quadratic inequalities. The square measures
-  displacement from the axis. Reversing the sign of the displacement leaves the height unchanged. Use this model to find the height on the parabola f(t)=t²+y at t=x.
+summary: Solve quadratic equations and use roots, the vertex and the discriminant to interpret parabolas. Compare feasible booth dimensions and find which choice gives the
+  most area.
 objectives:
 - Solve quadratic equations using factoring, square roots, and the quadratic formula.
 - Use the discriminant to determine the number and type of real roots.
@@ -25,12 +25,9 @@ formulas:
 - name: Vertex x-coordinate
   expr: x = -b / (2a)
   when: Use to find the line of symmetry or minimum/maximum point of a parabola.
-- name: Vertex form
+- name: Height relative to the vertex of the example parabola
   expr: R = x^2+y
   when: Find the height on the parabola f(t)=t²+y at t=x. x = horizontal distance from the vertex. y = vertex height.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Quadratic equation
   definition: An equation of the form ax^2 + bx + c = 0 where a is not zero.
@@ -129,7 +126,7 @@ quiz:
     '
 - id: model-1
   difficulty: easy
-  question: Find the height on the parabola f(t)=t²+y at t=x. x = horizontal distance from the vertex. y = vertex height. Use x = 2 and y = 6. Give the number only, rounded
+  question: Find the height on the parabola f(t)=t²+y at t=x. x = horizontal distance from the vertex. y = vertex height. Use x = 2 and y = 6. Choose the best answer. Round
     to three decimal places if needed.
   answer: C
   explanation: Vertex form. R = x^2+y. 2^2+6 = 10
@@ -142,7 +139,7 @@ quiz:
   - D. 22
 - id: model-2
   difficulty: easy
-  question: Find the height on the parabola f(t)=t²+y at t=x. x = horizontal distance from the vertex. y = vertex height. Use x = 4 and y = 4. Give the number only, rounded
+  question: Find the height on the parabola f(t)=t²+y at t=x. x = horizontal distance from the vertex. y = vertex height. Use x = 4 and y = 4. Choose the best answer. Round
     to three decimal places if needed.
   answer: A
   explanation: Vertex form. R = x^2+y. 4^2+4 = 20
@@ -155,7 +152,7 @@ quiz:
   - D. 22
 - id: model-3
   difficulty: easy
-  question: Find the height on the parabola f(t)=t²+y at t=x. x = horizontal distance from the vertex. y = vertex height. Use x = 1 and y = 6. Give the number only, rounded
+  question: Find the height on the parabola f(t)=t²+y at t=x. x = horizontal distance from the vertex. y = vertex height. Use x = 1 and y = 6. Choose the best answer. Round
     to three decimal places if needed.
   answer: A
   explanation: Vertex form. R = x^2+y. 1^2+6 = 7
@@ -168,7 +165,7 @@ quiz:
   - D. 8
 - id: model-4
   difficulty: easy
-  question: Find the height on the parabola f(t)=t²+y at t=x. x = horizontal distance from the vertex. y = vertex height. Use x = 2 and y = 4. Give the number only, rounded
+  question: Find the height on the parabola f(t)=t²+y at t=x. x = horizontal distance from the vertex. y = vertex height. Use x = 2 and y = 4. Choose the best answer. Round
     to three decimal places if needed.
   answer: A
   explanation: Vertex form. R = x^2+y. 2^2+4 = 8
@@ -181,7 +178,7 @@ quiz:
   - D. 18
 - id: model-5
   difficulty: easy
-  question: Find the height on the parabola f(t)=t²+y at t=x. x = horizontal distance from the vertex. y = vertex height. Use x = 6 and y = 4. Give the number only, rounded
+  question: Find the height on the parabola f(t)=t²+y at t=x. x = horizontal distance from the vertex. y = vertex height. Use x = 6 and y = 4. Choose the best answer. Round
     to three decimal places if needed.
   answer: B
   explanation: Vertex form. R = x^2+y. 6^2+4 = 40
@@ -194,7 +191,7 @@ quiz:
   - D. 41
 - id: model-6
   difficulty: easy
-  question: Find the height on the parabola f(t)=t²+y at t=x. x = horizontal distance from the vertex. y = vertex height. Use x = 4 and y = 5. Give the number only, rounded
+  question: Find the height on the parabola f(t)=t²+y at t=x. x = horizontal distance from the vertex. y = vertex height. Use x = 4 and y = 5. Choose the best answer. Round
     to three decimal places if needed.
   answer: A
   explanation: Vertex form. R = x^2+y. 4^2+5 = 21
@@ -207,7 +204,7 @@ quiz:
   - D. 9
 - id: model-7
   difficulty: easy
-  question: Find the height on the parabola f(t)=t²+y at t=x. x = horizontal distance from the vertex. y = vertex height. Use x = 2 and y = 7. Give the number only, rounded
+  question: Find the height on the parabola f(t)=t²+y at t=x. x = horizontal distance from the vertex. y = vertex height. Use x = 2 and y = 7. Choose the best answer. Round
     to three decimal places if needed.
   answer: D
   explanation: Vertex form. R = x^2+y. 2^2+7 = 11
@@ -220,7 +217,7 @@ quiz:
   - D. 11
 - id: model-8
   difficulty: easy
-  question: Find the height on the parabola f(t)=t²+y at t=x. x = horizontal distance from the vertex. y = vertex height. Use x = 2 and y = 2. Give the number only, rounded
+  question: Find the height on the parabola f(t)=t²+y at t=x. x = horizontal distance from the vertex. y = vertex height. Use x = 2 and y = 2. Choose the best answer. Round
     to three decimal places if needed.
   answer: B
   explanation: Vertex form. R = x^2+y. 2^2+2 = 6
@@ -233,7 +230,7 @@ quiz:
   - D. 10
 - id: model-9
   difficulty: easy
-  question: Find the height on the parabola f(t)=t²+y at t=x. x = horizontal distance from the vertex. y = vertex height. Use x = 5 and y = 3. Give the number only, rounded
+  question: Find the height on the parabola f(t)=t²+y at t=x. x = horizontal distance from the vertex. y = vertex height. Use x = 5 and y = 3. Choose the best answer. Round
     to three decimal places if needed.
   answer: A
   explanation: Vertex form. R = x^2+y. 5^2+3 = 28
@@ -246,7 +243,7 @@ quiz:
   - D. 14
 - id: model-10
   difficulty: easy
-  question: Find the height on the parabola f(t)=t²+y at t=x. x = horizontal distance from the vertex. y = vertex height. Use x = 2 and y = 9. Give the number only, rounded
+  question: Find the height on the parabola f(t)=t²+y at t=x. x = horizontal distance from the vertex. y = vertex height. Use x = 2 and y = 9. Choose the best answer. Round
     to three decimal places if needed.
   answer: A
   explanation: Vertex form. R = x^2+y. 2^2+9 = 13
@@ -260,7 +257,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the height on the parabola f(t)=t²+y at t=x. x = horizontal distance from the vertex. y = vertex height. The recorded y is 8. The original x of 5 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Vertex form. R = x^2+y. Correct x to 5 − 2 = 3. Then 3^2+8 = 17.
   concept: Vertex form
@@ -273,7 +270,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the height on the parabola f(t)=t²+y at t=x. x = horizontal distance from the vertex. y = vertex height. The recorded y is 2. The original x of 8 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Vertex form. R = x^2+y. Correct x to 8 − 2 = 6. Then 6^2+2 = 38.
   concept: Vertex form
@@ -286,7 +283,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the height on the parabola f(t)=t²+y at t=x. x = horizontal distance from the vertex. y = vertex height. The recorded y is 4. The original x of 3 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Vertex form. R = x^2+y. Correct x to 3 − 2 = 1. Then 1^2+4 = 5.
   concept: Vertex form
@@ -299,7 +296,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the height on the parabola f(t)=t²+y at t=x. x = horizontal distance from the vertex. y = vertex height. The recorded y is 8. The original x of 4 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Vertex form. R = x^2+y. Correct x to 4 − 2 = 2. Then 2^2+8 = 12.
   concept: Vertex form
@@ -312,7 +309,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the height on the parabola f(t)=t²+y at t=x. x = horizontal distance from the vertex. y = vertex height. The recorded y is 6. The original x of 7 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Vertex form. R = x^2+y. Correct x to 7 − 2 = 5. Then 5^2+6 = 31.
   concept: Vertex form
@@ -325,7 +322,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the height on the parabola f(t)=t²+y at t=x. x = horizontal distance from the vertex. y = vertex height. The recorded y is 2. The original x of 9 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Vertex form. R = x^2+y. Correct x to 9 − 2 = 7. Then 7^2+2 = 51.
   concept: Vertex form
@@ -338,7 +335,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the height on the parabola f(t)=t²+y at t=x. x = horizontal distance from the vertex. y = vertex height. The recorded y is 1. The original x of 9 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Vertex form. R = x^2+y. Correct x to 9 − 2 = 7. Then 7^2+1 = 50.
   concept: Vertex form
@@ -351,7 +348,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the height on the parabola f(t)=t²+y at t=x. x = horizontal distance from the vertex. y = vertex height. The recorded y is 9. The original x of 3 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Vertex form. R = x^2+y. Correct x to 3 − 2 = 1. Then 1^2+9 = 10.
   concept: Vertex form
@@ -364,7 +361,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the height on the parabola f(t)=t²+y at t=x. x = horizontal distance from the vertex. y = vertex height. The recorded y is 3. The original x of 11 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Vertex form. R = x^2+y. Correct x to 11 − 2 = 9. Then 9^2+3 = 84.
   concept: Vertex form
@@ -377,7 +374,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the height on the parabola f(t)=t²+y at t=x. x = horizontal distance from the vertex. y = vertex height. The recorded y is 5. The original x of 11 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Vertex form. R = x^2+y. Correct x to 11 − 2 = 9. Then 9^2+5 = 86.
   concept: Vertex form
@@ -390,7 +387,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the height on the parabola f(t)=t²+y at t=x. x = horizontal distance from the vertex. y = vertex height. The recorded y is 1. The original x of 11 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Vertex form. R = x^2+y. Correct x to 11 − 2 = 9. Then 9^2+1 = 82.
   concept: Vertex form
@@ -403,7 +400,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the height on the parabola f(t)=t²+y at t=x. x = horizontal distance from the vertex. y = vertex height. The recorded y is 4. The original x of 5 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Vertex form. R = x^2+y. Correct x to 5 − 2 = 3. Then 3^2+4 = 13.
   concept: Vertex form
@@ -416,7 +413,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the height on the parabola f(t)=t²+y at t=x. x = horizontal distance from the vertex. y = vertex height. The recorded y is 3. The original x of 10 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Vertex form. R = x^2+y. Correct x to 10 − 2 = 8. Then 8^2+3 = 67.
   concept: Vertex form
@@ -429,7 +426,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the height on the parabola f(t)=t²+y at t=x. x = horizontal distance from the vertex. y = vertex height. The recorded y is 5. The original x of 10 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Vertex form. R = x^2+y. Correct x to 10 − 2 = 8. Then 8^2+5 = 69.
   concept: Vertex form
@@ -442,7 +439,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the height on the parabola f(t)=t²+y at t=x. x = horizontal distance from the vertex. y = vertex height. The recorded y is 5. The original x of 5 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Vertex form. R = x^2+y. Correct x to 5 − 2 = 3. Then 3^2+5 = 14.
   concept: Vertex form
@@ -455,7 +452,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the height on the parabola f(t)=t²+y at t=x. x = horizontal distance from the vertex. y = vertex height. The recorded y is 1. The original x of 3 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Vertex form. R = x^2+y. Correct x to 3 − 2 = 1. Then 1^2+1 = 2.
   concept: Vertex form
@@ -468,7 +465,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the height on the parabola f(t)=t²+y at t=x. x = horizontal distance from the vertex. y = vertex height. The recorded y is 9. The original x of 8 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Vertex form. R = x^2+y. Correct x to 8 − 2 = 6. Then 6^2+9 = 45.
   concept: Vertex form
@@ -481,7 +478,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the height on the parabola f(t)=t²+y at t=x. x = horizontal distance from the vertex. y = vertex height. The recorded y is 8. The original x of 11 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Vertex form. R = x^2+y. Correct x to 11 − 2 = 9. Then 9^2+8 = 89.
   concept: Vertex form
@@ -494,7 +491,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the height on the parabola f(t)=t²+y at t=x. x = horizontal distance from the vertex. y = vertex height. The recorded y is 9. The original x of 6 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Vertex form. R = x^2+y. Correct x to 6 − 2 = 4. Then 4^2+9 = 25.
   concept: Vertex form
@@ -507,7 +504,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the height on the parabola f(t)=t²+y at t=x. x = horizontal distance from the vertex. y = vertex height. The recorded y is 7. The original x of 3 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Vertex form. R = x^2+y. Correct x to 3 − 2 = 1. Then 1^2+7 = 8.
   concept: Vertex form

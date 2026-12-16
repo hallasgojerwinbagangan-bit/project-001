@@ -8,10 +8,7 @@ summary: A story told through posts or messages leaves gaps between updates. Dis
 objectives:
 - Distinguish the narrator’s interpretation from evidence available to the reader.
 - Identify voice, then mark what is withheld, then test an inference against the text.
-formulas:
-- name: The unread message at the end of the story
-  expr: Identify voice → mark what is withheld → test an inference against the text
-  when: Distinguish the narrator’s interpretation from evidence available to the reader.
+formulas: []
 key_terms:
 - term: Focalization
   definition: Perspective limiting what a narrative can reveal.
@@ -863,3 +860,9 @@ Compare “A poem rewrites the opening of a familiar epic” and “The story op
 A first-person narrator can be fictional. Do not attribute the speaker’s beliefs to the author without evidence.
 
 Suppose the first sentence instead reads “By midnight I suspected she had ignored me.” The new verb marks uncertainty. The final event now resolves a doubt instead of exposing confident misjudgment. A close reading should identify the exact changed word and explain its consequence for the reader’s trust. The events themselves need no alteration for the narrative effect to change.
+
+## Method checklist
+
+Distinguish the narrator’s interpretation from evidence available to the reader.
+
+Identify voice → mark what is withheld → test an inference against the text.

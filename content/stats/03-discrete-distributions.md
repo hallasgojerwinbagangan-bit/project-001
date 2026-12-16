@@ -2,9 +2,7 @@
 id: stats-discrete-distributions
 subject: Statistics and Probability
 title: Discrete Distributions - Binomial and Poisson
-summary: Identify binomial and Poisson experiments, compute exact and cumulative probabilities, and interpret their means and variances. Each of the ten tickets is equally
-  likely. The sum of their prizes divided by ten gives the long-run average payout. Use this model to find the expected gross payout in pesos per uniform draw with losing payout
-  zero.
+summary: Choose between binomial and Poisson models by checking what is fixed and what is counted. Calculate probabilities and interpret expected values over repeated trials.
 objectives:
 - Recognize the conditions that define a binomial experiment and a Poisson process.
 - Compute exact probabilities using the binomial and Poisson formulas.
@@ -32,9 +30,6 @@ formulas:
 - name: Weighted outcome
   expr: R = x × y/10
   when: Find the expected gross payout in pesos per uniform draw with losing payout zero. x = number of winning tickets among ten. y = gross prize in pesos.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Binomial distribution
   definition: A discrete probability distribution counting the number of successes in n independent trials, each with two outcomes and constant probability p.
@@ -135,7 +130,7 @@ quiz:
 - id: model-1
   difficulty: easy
   question: Find the expected gross payout in pesos per uniform draw with losing payout zero. x = number of winning tickets among ten. y = gross prize in pesos. Use x = 9 and
-    y = 9. Give the number only, rounded to three decimal places if needed.
+    y = 9. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Weighted outcome. R = x × y/10. 9 × 9/10 = 8.1
   concept: Weighted outcome
@@ -148,7 +143,7 @@ quiz:
 - id: model-2
   difficulty: easy
   question: Find the expected gross payout in pesos per uniform draw with losing payout zero. x = number of winning tickets among ten. y = gross prize in pesos. Use x = 8 and
-    y = 5. Give the number only, rounded to three decimal places if needed.
+    y = 5. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Weighted outcome. R = x × y/10. 8 × 5/10 = 4
   concept: Weighted outcome
@@ -161,7 +156,7 @@ quiz:
 - id: model-3
   difficulty: easy
   question: Find the expected gross payout in pesos per uniform draw with losing payout zero. x = number of winning tickets among ten. y = gross prize in pesos. Use x = 8 and
-    y = 6. Give the number only, rounded to three decimal places if needed.
+    y = 6. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Weighted outcome. R = x × y/10. 8 × 6/10 = 4.8
   concept: Weighted outcome
@@ -174,7 +169,7 @@ quiz:
 - id: model-4
   difficulty: easy
   question: Find the expected gross payout in pesos per uniform draw with losing payout zero. x = number of winning tickets among ten. y = gross prize in pesos. Use x = 3 and
-    y = 6. Give the number only, rounded to three decimal places if needed.
+    y = 6. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Weighted outcome. R = x × y/10. 3 × 6/10 = 1.8
   concept: Weighted outcome
@@ -187,7 +182,7 @@ quiz:
 - id: model-5
   difficulty: easy
   question: Find the expected gross payout in pesos per uniform draw with losing payout zero. x = number of winning tickets among ten. y = gross prize in pesos. Use x = 5 and
-    y = 5. Give the number only, rounded to three decimal places if needed.
+    y = 5. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Weighted outcome. R = x × y/10. 5 × 5/10 = 2.5
   concept: Weighted outcome
@@ -200,7 +195,7 @@ quiz:
 - id: model-6
   difficulty: easy
   question: Find the expected gross payout in pesos per uniform draw with losing payout zero. x = number of winning tickets among ten. y = gross prize in pesos. Use x = 7 and
-    y = 2. Give the number only, rounded to three decimal places if needed.
+    y = 2. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Weighted outcome. R = x × y/10. 7 × 2/10 = 1.4
   concept: Weighted outcome
@@ -213,7 +208,7 @@ quiz:
 - id: model-7
   difficulty: easy
   question: Find the expected gross payout in pesos per uniform draw with losing payout zero. x = number of winning tickets among ten. y = gross prize in pesos. Use x = 1 and
-    y = 7. Give the number only, rounded to three decimal places if needed.
+    y = 7. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Weighted outcome. R = x × y/10. 1 × 7/10 = 0.7
   concept: Weighted outcome
@@ -226,7 +221,7 @@ quiz:
 - id: model-8
   difficulty: easy
   question: Find the expected gross payout in pesos per uniform draw with losing payout zero. x = number of winning tickets among ten. y = gross prize in pesos. Use x = 9 and
-    y = 1. Give the number only, rounded to three decimal places if needed.
+    y = 1. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Weighted outcome. R = x × y/10. 9 × 1/10 = 0.9
   concept: Weighted outcome
@@ -239,7 +234,7 @@ quiz:
 - id: model-9
   difficulty: easy
   question: Find the expected gross payout in pesos per uniform draw with losing payout zero. x = number of winning tickets among ten. y = gross prize in pesos. Use x = 2 and
-    y = 3. Give the number only, rounded to three decimal places if needed.
+    y = 3. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Weighted outcome. R = x × y/10. 2 × 3/10 = 0.6
   concept: Weighted outcome
@@ -252,7 +247,7 @@ quiz:
 - id: model-10
   difficulty: easy
   question: Find the expected gross payout in pesos per uniform draw with losing payout zero. x = number of winning tickets among ten. y = gross prize in pesos. Use x = 4 and
-    y = 7. Give the number only, rounded to three decimal places if needed.
+    y = 7. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Weighted outcome. R = x × y/10. 4 × 7/10 = 2.8
   concept: Weighted outcome
@@ -265,7 +260,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the expected gross payout in pesos per uniform draw with losing payout zero. x = number of winning tickets among ten. y = gross prize in pesos. The recorded
-    y is 8. The original x of 4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 8. The original x of 4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Weighted outcome. R = x × y/10. Correct x to 4 − 2 = 2. Then 2 × 8/10 = 1.6.
   concept: Weighted outcome
@@ -278,7 +273,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the expected gross payout in pesos per uniform draw with losing payout zero. x = number of winning tickets among ten. y = gross prize in pesos. The recorded
-    y is 8. The original x of 9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 8. The original x of 9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Weighted outcome. R = x × y/10. Correct x to 9 − 2 = 7. Then 7 × 8/10 = 5.6.
   concept: Weighted outcome
@@ -291,7 +286,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the expected gross payout in pesos per uniform draw with losing payout zero. x = number of winning tickets among ten. y = gross prize in pesos. The recorded
-    y is 9. The original x of 6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 9. The original x of 6 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Weighted outcome. R = x × y/10. Correct x to 6 − 2 = 4. Then 4 × 9/10 = 3.6.
   concept: Weighted outcome
@@ -304,7 +299,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the expected gross payout in pesos per uniform draw with losing payout zero. x = number of winning tickets among ten. y = gross prize in pesos. The recorded
-    y is 5. The original x of 11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 5. The original x of 11 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Weighted outcome. R = x × y/10. Correct x to 11 − 2 = 9. Then 9 × 5/10 = 4.5.
   concept: Weighted outcome
@@ -317,7 +312,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the expected gross payout in pesos per uniform draw with losing payout zero. x = number of winning tickets among ten. y = gross prize in pesos. The recorded
-    y is 4. The original x of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 4. The original x of 10 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Weighted outcome. R = x × y/10. Correct x to 10 − 2 = 8. Then 8 × 4/10 = 3.2.
   concept: Weighted outcome
@@ -330,7 +325,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the expected gross payout in pesos per uniform draw with losing payout zero. x = number of winning tickets among ten. y = gross prize in pesos. The recorded
-    y is 3. The original x of 6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 3. The original x of 6 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Weighted outcome. R = x × y/10. Correct x to 6 − 2 = 4. Then 4 × 3/10 = 1.2.
   concept: Weighted outcome
@@ -343,7 +338,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the expected gross payout in pesos per uniform draw with losing payout zero. x = number of winning tickets among ten. y = gross prize in pesos. The recorded
-    y is 5. The original x of 9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 5. The original x of 9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Weighted outcome. R = x × y/10. Correct x to 9 − 2 = 7. Then 7 × 5/10 = 3.5.
   concept: Weighted outcome
@@ -356,7 +351,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the expected gross payout in pesos per uniform draw with losing payout zero. x = number of winning tickets among ten. y = gross prize in pesos. The recorded
-    y is 1. The original x of 6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 1. The original x of 6 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Weighted outcome. R = x × y/10. Correct x to 6 − 2 = 4. Then 4 × 1/10 = 0.4.
   concept: Weighted outcome
@@ -369,7 +364,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the expected gross payout in pesos per uniform draw with losing payout zero. x = number of winning tickets among ten. y = gross prize in pesos. The recorded
-    y is 7. The original x of 4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 7. The original x of 4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Weighted outcome. R = x × y/10. Correct x to 4 − 2 = 2. Then 2 × 7/10 = 1.4.
   concept: Weighted outcome
@@ -382,7 +377,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the expected gross payout in pesos per uniform draw with losing payout zero. x = number of winning tickets among ten. y = gross prize in pesos. The recorded
-    y is 7. The original x of 11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 7. The original x of 11 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Weighted outcome. R = x × y/10. Correct x to 11 − 2 = 9. Then 9 × 7/10 = 6.3.
   concept: Weighted outcome
@@ -395,7 +390,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the expected gross payout in pesos per uniform draw with losing payout zero. x = number of winning tickets among ten. y = gross prize in pesos. The recorded
-    y is 1. The original x of 8 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 1. The original x of 8 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Weighted outcome. R = x × y/10. Correct x to 8 − 2 = 6. Then 6 × 1/10 = 0.6.
   concept: Weighted outcome
@@ -408,7 +403,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the expected gross payout in pesos per uniform draw with losing payout zero. x = number of winning tickets among ten. y = gross prize in pesos. The recorded
-    y is 9. The original x of 3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 9. The original x of 3 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Weighted outcome. R = x × y/10. Correct x to 3 − 2 = 1. Then 1 × 9/10 = 0.9.
   concept: Weighted outcome
@@ -421,7 +416,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the expected gross payout in pesos per uniform draw with losing payout zero. x = number of winning tickets among ten. y = gross prize in pesos. The recorded
-    y is 7. The original x of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 7. The original x of 10 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Weighted outcome. R = x × y/10. Correct x to 10 − 2 = 8. Then 8 × 7/10 = 5.6.
   concept: Weighted outcome
@@ -434,7 +429,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the expected gross payout in pesos per uniform draw with losing payout zero. x = number of winning tickets among ten. y = gross prize in pesos. The recorded
-    y is 4. The original x of 7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 4. The original x of 7 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Weighted outcome. R = x × y/10. Correct x to 7 − 2 = 5. Then 5 × 4/10 = 2.
   concept: Weighted outcome
@@ -447,7 +442,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the expected gross payout in pesos per uniform draw with losing payout zero. x = number of winning tickets among ten. y = gross prize in pesos. The recorded
-    y is 3. The original x of 7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 3. The original x of 7 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Weighted outcome. R = x × y/10. Correct x to 7 − 2 = 5. Then 5 × 3/10 = 1.5.
   concept: Weighted outcome
@@ -460,7 +455,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the expected gross payout in pesos per uniform draw with losing payout zero. x = number of winning tickets among ten. y = gross prize in pesos. The recorded
-    y is 8. The original x of 11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 8. The original x of 11 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Weighted outcome. R = x × y/10. Correct x to 11 − 2 = 9. Then 9 × 8/10 = 7.2.
   concept: Weighted outcome
@@ -473,7 +468,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the expected gross payout in pesos per uniform draw with losing payout zero. x = number of winning tickets among ten. y = gross prize in pesos. The recorded
-    y is 2. The original x of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 2. The original x of 10 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Weighted outcome. R = x × y/10. Correct x to 10 − 2 = 8. Then 8 × 2/10 = 1.6.
   concept: Weighted outcome
@@ -486,7 +481,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the expected gross payout in pesos per uniform draw with losing payout zero. x = number of winning tickets among ten. y = gross prize in pesos. The recorded
-    y is 9. The original x of 4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 9. The original x of 4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Weighted outcome. R = x × y/10. Correct x to 4 − 2 = 2. Then 2 × 9/10 = 1.8.
   concept: Weighted outcome
@@ -499,7 +494,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the expected gross payout in pesos per uniform draw with losing payout zero. x = number of winning tickets among ten. y = gross prize in pesos. The recorded
-    y is 1. The original x of 5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 1. The original x of 5 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Weighted outcome. R = x × y/10. Correct x to 5 − 2 = 3. Then 3 × 1/10 = 0.3.
   concept: Weighted outcome
@@ -512,7 +507,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the expected gross payout in pesos per uniform draw with losing payout zero. x = number of winning tickets among ten. y = gross prize in pesos. The recorded
-    y is 9. The original x of 7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 9. The original x of 7 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Weighted outcome. R = x × y/10. Correct x to 7 − 2 = 5. Then 5 × 9/10 = 4.5.
   concept: Weighted outcome

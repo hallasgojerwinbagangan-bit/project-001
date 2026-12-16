@@ -2,8 +2,8 @@
 id: math-functions
 subject: Mathematics
 title: Functions and Their Graphs
-summary: Define functions, identify domain and range, compose functions, and interpret common graph shapes. A fixed slope of two means that one more unit of input always adds
-  two to the output. The vertical intercept tells you where counting starts. Use this model to find the value at x of f(t)=2t+y.
+summary: Identify the domain and range of a function, read a graph, and compose or invert rules. Use a printing price with a setup fee to explain why doubling the number of
+  pages does not double the cost.
 objectives:
 - Determine the domain and range of algebraic functions.
 - Evaluate and compose functions using inside-out substitution.
@@ -21,12 +21,9 @@ formulas:
 - name: Difference quotient
   expr: (f(x + h) - f(x)) / h
   when: Use to find the average rate of change or as the first step in computing a derivative.
-- name: Function value
+- name: Value of the example linear function
   expr: R = 2 × x+y
   when: Find the value at x of f(t)=2t+y. x = input. y = fixed offset.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Function
   definition: A relation that assigns exactly one output value to each valid input value.
@@ -125,7 +122,7 @@ quiz:
     '
 - id: model-1
   difficulty: easy
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. Use x = 1 and y = 6. Give the number only, rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. Use x = 1 and y = 6. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Function value. R = 2 × x+y. 2 × 1+6 = 8
   concept: Function value
@@ -137,7 +134,7 @@ quiz:
   - D. 6
 - id: model-2
   difficulty: easy
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. Use x = 6 and y = 6. Give the number only, rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. Use x = 6 and y = 6. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Function value. R = 2 × x+y. 2 × 6+6 = 18
   concept: Function value
@@ -149,7 +146,7 @@ quiz:
   - D. 18
 - id: model-3
   difficulty: easy
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. Use x = 5 and y = 8. Give the number only, rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. Use x = 5 and y = 8. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Function value. R = 2 × x+y. 2 × 5+8 = 18
   concept: Function value
@@ -161,7 +158,7 @@ quiz:
   - D. 20
 - id: model-4
   difficulty: easy
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. Use x = 4 and y = 3. Give the number only, rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. Use x = 4 and y = 3. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Function value. R = 2 × x+y. 2 × 4+3 = 11
   concept: Function value
@@ -173,7 +170,7 @@ quiz:
   - D. 13
 - id: model-5
   difficulty: easy
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. Use x = 4 and y = 5. Give the number only, rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. Use x = 4 and y = 5. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Function value. R = 2 × x+y. 2 × 4+5 = 13
   concept: Function value
@@ -185,7 +182,7 @@ quiz:
   - D. 13
 - id: model-6
   difficulty: easy
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. Use x = 8 and y = 4. Give the number only, rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. Use x = 8 and y = 4. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Function value. R = 2 × x+y. 2 × 8+4 = 20
   concept: Function value
@@ -197,7 +194,7 @@ quiz:
   - D. 24
 - id: model-7
   difficulty: easy
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. Use x = 6 and y = 7. Give the number only, rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. Use x = 6 and y = 7. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Function value. R = 2 × x+y. 2 × 6+7 = 19
   concept: Function value
@@ -209,7 +206,7 @@ quiz:
   - D. 18
 - id: model-8
   difficulty: easy
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. Use x = 2 and y = 8. Give the number only, rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. Use x = 2 and y = 8. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Function value. R = 2 × x+y. 2 × 2+8 = 12
   concept: Function value
@@ -221,7 +218,7 @@ quiz:
   - D. 10
 - id: model-9
   difficulty: easy
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. Use x = 7 and y = 8. Give the number only, rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. Use x = 7 and y = 8. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Function value. R = 2 × x+y. 2 × 7+8 = 22
   concept: Function value
@@ -233,7 +230,7 @@ quiz:
   - D. 15
 - id: model-10
   difficulty: easy
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. Use x = 6 and y = 5. Give the number only, rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. Use x = 6 and y = 5. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Function value. R = 2 × x+y. 2 × 6+5 = 17
   concept: Function value
@@ -245,8 +242,8 @@ quiz:
   - D. 17
 - id: model-11
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 9. The original x of 9 was two units too high. Use the corrected x. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 9. The original x of 9 was two units too high. Use the corrected x. Choose the
+    best answer. Round to three decimal places if needed.
   answer: D
   explanation: Function value. R = 2 × x+y. Correct x to 9 − 2 = 7. Then 2 × 7+9 = 23.
   concept: Function value
@@ -258,8 +255,8 @@ quiz:
   - D. 23
 - id: model-12
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 7. The original x of 5 was two units too high. Use the corrected x. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 7. The original x of 5 was two units too high. Use the corrected x. Choose the
+    best answer. Round to three decimal places if needed.
   answer: B
   explanation: Function value. R = 2 × x+y. Correct x to 5 − 2 = 3. Then 2 × 3+7 = 13.
   concept: Function value
@@ -271,8 +268,8 @@ quiz:
   - D. 15
 - id: model-13
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 8. The original x of 10 was two units too high. Use the corrected x. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 8. The original x of 10 was two units too high. Use the corrected x. Choose the
+    best answer. Round to three decimal places if needed.
   answer: B
   explanation: Function value. R = 2 × x+y. Correct x to 10 − 2 = 8. Then 2 × 8+8 = 24.
   concept: Function value
@@ -284,8 +281,8 @@ quiz:
   - D. 25
 - id: model-14
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 1. The original x of 4 was two units too high. Use the corrected x. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 1. The original x of 4 was two units too high. Use the corrected x. Choose the
+    best answer. Round to three decimal places if needed.
   answer: C
   explanation: Function value. R = 2 × x+y. Correct x to 4 − 2 = 2. Then 2 × 2+1 = 5.
   concept: Function value
@@ -297,8 +294,8 @@ quiz:
   - D. 2
 - id: model-15
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 6. The original x of 4 was two units too high. Use the corrected x. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 6. The original x of 4 was two units too high. Use the corrected x. Choose the
+    best answer. Round to three decimal places if needed.
   answer: D
   explanation: Function value. R = 2 × x+y. Correct x to 4 − 2 = 2. Then 2 × 2+6 = 10.
   concept: Function value
@@ -310,8 +307,8 @@ quiz:
   - D. 10
 - id: model-16
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 9. The original x of 10 was two units too high. Use the corrected x. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 9. The original x of 10 was two units too high. Use the corrected x. Choose the
+    best answer. Round to three decimal places if needed.
   answer: B
   explanation: Function value. R = 2 × x+y. Correct x to 10 − 2 = 8. Then 2 × 8+9 = 25.
   concept: Function value
@@ -323,8 +320,8 @@ quiz:
   - D. 72
 - id: model-17
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 6. The original x of 9 was two units too high. Use the corrected x. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 6. The original x of 9 was two units too high. Use the corrected x. Choose the
+    best answer. Round to three decimal places if needed.
   answer: C
   explanation: Function value. R = 2 × x+y. Correct x to 9 − 2 = 7. Then 2 × 7+6 = 20.
   concept: Function value
@@ -336,8 +333,8 @@ quiz:
   - D. 19
 - id: model-18
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 9. The original x of 7 was two units too high. Use the corrected x. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 9. The original x of 7 was two units too high. Use the corrected x. Choose the
+    best answer. Round to three decimal places if needed.
   answer: C
   explanation: Function value. R = 2 × x+y. Correct x to 7 − 2 = 5. Then 2 × 5+9 = 19.
   concept: Function value
@@ -349,8 +346,8 @@ quiz:
   - D. 22
 - id: model-19
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 7. The original x of 6 was two units too high. Use the corrected x. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 7. The original x of 6 was two units too high. Use the corrected x. Choose the
+    best answer. Round to three decimal places if needed.
   answer: B
   explanation: Function value. R = 2 × x+y. Correct x to 6 − 2 = 4. Then 2 × 4+7 = 15.
   concept: Function value
@@ -362,8 +359,8 @@ quiz:
   - D. 28
 - id: model-20
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 2. The original x of 6 was two units too high. Use the corrected x. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 2. The original x of 6 was two units too high. Use the corrected x. Choose the
+    best answer. Round to three decimal places if needed.
   answer: C
   explanation: Function value. R = 2 × x+y. Correct x to 6 − 2 = 4. Then 2 × 4+2 = 10.
   concept: Function value
@@ -375,8 +372,8 @@ quiz:
   - D. 8
 - id: model-21
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 5. The original x of 9 was two units too high. Use the corrected x. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 5. The original x of 9 was two units too high. Use the corrected x. Choose the
+    best answer. Round to three decimal places if needed.
   answer: B
   explanation: Function value. R = 2 × x+y. Correct x to 9 − 2 = 7. Then 2 × 7+5 = 19.
   concept: Function value
@@ -388,8 +385,8 @@ quiz:
   - D. 21
 - id: model-22
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 2. The original x of 10 was two units too high. Use the corrected x. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 2. The original x of 10 was two units too high. Use the corrected x. Choose the
+    best answer. Round to three decimal places if needed.
   answer: C
   explanation: Function value. R = 2 × x+y. Correct x to 10 − 2 = 8. Then 2 × 8+2 = 18.
   concept: Function value
@@ -401,8 +398,8 @@ quiz:
   - D. 17
 - id: model-23
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 9. The original x of 11 was two units too high. Use the corrected x. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 9. The original x of 11 was two units too high. Use the corrected x. Choose the
+    best answer. Round to three decimal places if needed.
   answer: C
   explanation: Function value. R = 2 × x+y. Correct x to 11 − 2 = 9. Then 2 × 9+9 = 27.
   concept: Function value
@@ -414,8 +411,8 @@ quiz:
   - D. 28
 - id: model-24
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 1. The original x of 6 was two units too high. Use the corrected x. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 1. The original x of 6 was two units too high. Use the corrected x. Choose the
+    best answer. Round to three decimal places if needed.
   answer: B
   explanation: Function value. R = 2 × x+y. Correct x to 6 − 2 = 4. Then 2 × 4+1 = 9.
   concept: Function value
@@ -427,8 +424,8 @@ quiz:
   - D. 4
 - id: model-25
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 3. The original x of 10 was two units too high. Use the corrected x. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 3. The original x of 10 was two units too high. Use the corrected x. Choose the
+    best answer. Round to three decimal places if needed.
   answer: D
   explanation: Function value. R = 2 × x+y. Correct x to 10 − 2 = 8. Then 2 × 8+3 = 19.
   concept: Function value
@@ -440,8 +437,8 @@ quiz:
   - D. 19
 - id: model-26
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 6. The original x of 7 was two units too high. Use the corrected x. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 6. The original x of 7 was two units too high. Use the corrected x. Choose the
+    best answer. Round to three decimal places if needed.
   answer: C
   explanation: Function value. R = 2 × x+y. Correct x to 7 − 2 = 5. Then 2 × 5+6 = 16.
   concept: Function value
@@ -453,8 +450,8 @@ quiz:
   - D. 17
 - id: model-27
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 3. The original x of 3 was two units too high. Use the corrected x. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 3. The original x of 3 was two units too high. Use the corrected x. Choose the
+    best answer. Round to three decimal places if needed.
   answer: A
   explanation: Function value. R = 2 × x+y. Correct x to 3 − 2 = 1. Then 2 × 1+3 = 5.
   concept: Function value
@@ -466,8 +463,8 @@ quiz:
   - D. 6
 - id: model-28
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 1. The original x of 3 was two units too high. Use the corrected x. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 1. The original x of 3 was two units too high. Use the corrected x. Choose the
+    best answer. Round to three decimal places if needed.
   answer: D
   explanation: Function value. R = 2 × x+y. Correct x to 3 − 2 = 1. Then 2 × 1+1 = 3.
   concept: Function value
@@ -479,8 +476,8 @@ quiz:
   - D. 3
 - id: model-29
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 7. The original x of 9 was two units too high. Use the corrected x. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 7. The original x of 9 was two units too high. Use the corrected x. Choose the
+    best answer. Round to three decimal places if needed.
   answer: B
   explanation: Function value. R = 2 × x+y. Correct x to 9 − 2 = 7. Then 2 × 7+7 = 21.
   concept: Function value
@@ -492,8 +489,8 @@ quiz:
   - D. 20
 - id: model-30
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 4. The original x of 9 was two units too high. Use the corrected x. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 4. The original x of 9 was two units too high. Use the corrected x. Choose the
+    best answer. Round to three decimal places if needed.
   answer: C
   explanation: Function value. R = 2 × x+y. Correct x to 9 − 2 = 7. Then 2 × 7+4 = 18.
   concept: Function value

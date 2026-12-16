@@ -11,9 +11,6 @@ formulas:
 - name: Scenario inventory
   expr: R = 10 × x × y
   when: Find the exposed occupants assuming ten occupants per building. x = mapped blocks inside a scenario footprint. y = occupied buildings per block.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Exposure
   definition: People or assets situated where a hazard may occur.
@@ -73,7 +70,7 @@ quiz:
 - id: model-1
   difficulty: easy
   question: Find the exposed occupants assuming ten occupants per building. x = mapped blocks inside a scenario footprint. y = occupied buildings per block. Use x = 6 and y
-    = 9. Give the number only, rounded to three decimal places if needed.
+    = 9. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Scenario inventory. R = 10 × x × y. 10 × 6 × 9 = 540
   concept: Scenario inventory
@@ -86,7 +83,7 @@ quiz:
 - id: model-2
   difficulty: easy
   question: Find the exposed occupants assuming ten occupants per building. x = mapped blocks inside a scenario footprint. y = occupied buildings per block. Use x = 1 and y
-    = 1. Give the number only, rounded to three decimal places if needed.
+    = 1. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Scenario inventory. R = 10 × x × y. 10 × 1 × 1 = 10
   concept: Scenario inventory
@@ -99,7 +96,7 @@ quiz:
 - id: model-3
   difficulty: easy
   question: Find the exposed occupants assuming ten occupants per building. x = mapped blocks inside a scenario footprint. y = occupied buildings per block. Use x = 8 and y
-    = 2. Give the number only, rounded to three decimal places if needed.
+    = 2. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Scenario inventory. R = 10 × x × y. 10 × 8 × 2 = 160
   concept: Scenario inventory
@@ -112,7 +109,7 @@ quiz:
 - id: model-4
   difficulty: easy
   question: Find the exposed occupants assuming ten occupants per building. x = mapped blocks inside a scenario footprint. y = occupied buildings per block. Use x = 1 and y
-    = 3. Give the number only, rounded to three decimal places if needed.
+    = 3. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Scenario inventory. R = 10 × x × y. 10 × 1 × 3 = 30
   concept: Scenario inventory
@@ -125,7 +122,7 @@ quiz:
 - id: model-5
   difficulty: easy
   question: Find the exposed occupants assuming ten occupants per building. x = mapped blocks inside a scenario footprint. y = occupied buildings per block. Use x = 3 and y
-    = 2. Give the number only, rounded to three decimal places if needed.
+    = 2. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Scenario inventory. R = 10 × x × y. 10 × 3 × 2 = 60
   concept: Scenario inventory
@@ -138,7 +135,7 @@ quiz:
 - id: model-6
   difficulty: easy
   question: Find the exposed occupants assuming ten occupants per building. x = mapped blocks inside a scenario footprint. y = occupied buildings per block. Use x = 2 and y
-    = 1. Give the number only, rounded to three decimal places if needed.
+    = 1. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Scenario inventory. R = 10 × x × y. 10 × 2 × 1 = 20
   concept: Scenario inventory
@@ -151,7 +148,7 @@ quiz:
 - id: model-7
   difficulty: easy
   question: Find the exposed occupants assuming ten occupants per building. x = mapped blocks inside a scenario footprint. y = occupied buildings per block. Use x = 4 and y
-    = 4. Give the number only, rounded to three decimal places if needed.
+    = 4. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Scenario inventory. R = 10 × x × y. 10 × 4 × 4 = 160
   concept: Scenario inventory
@@ -164,7 +161,7 @@ quiz:
 - id: model-8
   difficulty: easy
   question: Find the exposed occupants assuming ten occupants per building. x = mapped blocks inside a scenario footprint. y = occupied buildings per block. Use x = 7 and y
-    = 5. Give the number only, rounded to three decimal places if needed.
+    = 5. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Scenario inventory. R = 10 × x × y. 10 × 7 × 5 = 350
   concept: Scenario inventory
@@ -177,7 +174,7 @@ quiz:
 - id: model-9
   difficulty: easy
   question: Find the exposed occupants assuming ten occupants per building. x = mapped blocks inside a scenario footprint. y = occupied buildings per block. Use x = 6 and y
-    = 1. Give the number only, rounded to three decimal places if needed.
+    = 1. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Scenario inventory. R = 10 × x × y. 10 × 6 × 1 = 60
   concept: Scenario inventory
@@ -190,7 +187,7 @@ quiz:
 - id: model-10
   difficulty: easy
   question: Find the exposed occupants assuming ten occupants per building. x = mapped blocks inside a scenario footprint. y = occupied buildings per block. Use x = 6 and y
-    = 6. Give the number only, rounded to three decimal places if needed.
+    = 6. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Scenario inventory. R = 10 × x × y. 10 × 6 × 6 = 360
   concept: Scenario inventory
@@ -203,7 +200,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the exposed occupants assuming ten occupants per building. x = mapped blocks inside a scenario footprint. y = occupied buildings per block. The recorded y
-    is 2. The original x of 4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    is 2. The original x of 4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Scenario inventory. R = 10 × x × y. Correct x to 4 − 2 = 2. Then 10 × 2 × 2 = 40.
   concept: Scenario inventory
@@ -216,7 +213,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the exposed occupants assuming ten occupants per building. x = mapped blocks inside a scenario footprint. y = occupied buildings per block. The recorded y
-    is 8. The original x of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    is 8. The original x of 10 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Scenario inventory. R = 10 × x × y. Correct x to 10 − 2 = 8. Then 10 × 8 × 8 = 640.
   concept: Scenario inventory
@@ -229,7 +226,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the exposed occupants assuming ten occupants per building. x = mapped blocks inside a scenario footprint. y = occupied buildings per block. The recorded y
-    is 7. The original x of 3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    is 7. The original x of 3 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Scenario inventory. R = 10 × x × y. Correct x to 3 − 2 = 1. Then 10 × 1 × 7 = 70.
   concept: Scenario inventory
@@ -242,7 +239,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the exposed occupants assuming ten occupants per building. x = mapped blocks inside a scenario footprint. y = occupied buildings per block. The recorded y
-    is 6. The original x of 9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    is 6. The original x of 9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Scenario inventory. R = 10 × x × y. Correct x to 9 − 2 = 7. Then 10 × 7 × 6 = 420.
   concept: Scenario inventory
@@ -255,7 +252,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the exposed occupants assuming ten occupants per building. x = mapped blocks inside a scenario footprint. y = occupied buildings per block. The recorded y
-    is 7. The original x of 11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    is 7. The original x of 11 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Scenario inventory. R = 10 × x × y. Correct x to 11 − 2 = 9. Then 10 × 9 × 7 = 630.
   concept: Scenario inventory
@@ -268,7 +265,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the exposed occupants assuming ten occupants per building. x = mapped blocks inside a scenario footprint. y = occupied buildings per block. The recorded y
-    is 5. The original x of 6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    is 5. The original x of 6 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Scenario inventory. R = 10 × x × y. Correct x to 6 − 2 = 4. Then 10 × 4 × 5 = 200.
   concept: Scenario inventory
@@ -281,7 +278,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the exposed occupants assuming ten occupants per building. x = mapped blocks inside a scenario footprint. y = occupied buildings per block. The recorded y
-    is 7. The original x of 6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    is 7. The original x of 6 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Scenario inventory. R = 10 × x × y. Correct x to 6 − 2 = 4. Then 10 × 4 × 7 = 280.
   concept: Scenario inventory
@@ -294,7 +291,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the exposed occupants assuming ten occupants per building. x = mapped blocks inside a scenario footprint. y = occupied buildings per block. The recorded y
-    is 5. The original x of 4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    is 5. The original x of 4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Scenario inventory. R = 10 × x × y. Correct x to 4 − 2 = 2. Then 10 × 2 × 5 = 100.
   concept: Scenario inventory
@@ -307,7 +304,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the exposed occupants assuming ten occupants per building. x = mapped blocks inside a scenario footprint. y = occupied buildings per block. The recorded y
-    is 4. The original x of 11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    is 4. The original x of 11 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Scenario inventory. R = 10 × x × y. Correct x to 11 − 2 = 9. Then 10 × 9 × 4 = 360.
   concept: Scenario inventory
@@ -320,7 +317,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the exposed occupants assuming ten occupants per building. x = mapped blocks inside a scenario footprint. y = occupied buildings per block. The recorded y
-    is 8. The original x of 11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    is 8. The original x of 11 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Scenario inventory. R = 10 × x × y. Correct x to 11 − 2 = 9. Then 10 × 9 × 8 = 720.
   concept: Scenario inventory
@@ -333,7 +330,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the exposed occupants assuming ten occupants per building. x = mapped blocks inside a scenario footprint. y = occupied buildings per block. The recorded y
-    is 3. The original x of 7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    is 3. The original x of 7 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Scenario inventory. R = 10 × x × y. Correct x to 7 − 2 = 5. Then 10 × 5 × 3 = 150.
   concept: Scenario inventory
@@ -346,7 +343,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the exposed occupants assuming ten occupants per building. x = mapped blocks inside a scenario footprint. y = occupied buildings per block. The recorded y
-    is 9. The original x of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    is 9. The original x of 10 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Scenario inventory. R = 10 × x × y. Correct x to 10 − 2 = 8. Then 10 × 8 × 9 = 720.
   concept: Scenario inventory
@@ -359,7 +356,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the exposed occupants assuming ten occupants per building. x = mapped blocks inside a scenario footprint. y = occupied buildings per block. The recorded y
-    is 9. The original x of 3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    is 9. The original x of 3 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Scenario inventory. R = 10 × x × y. Correct x to 3 − 2 = 1. Then 10 × 1 × 9 = 90.
   concept: Scenario inventory
@@ -372,7 +369,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the exposed occupants assuming ten occupants per building. x = mapped blocks inside a scenario footprint. y = occupied buildings per block. The recorded y
-    is 6. The original x of 7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    is 6. The original x of 7 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Scenario inventory. R = 10 × x × y. Correct x to 7 − 2 = 5. Then 10 × 5 × 6 = 300.
   concept: Scenario inventory
@@ -385,7 +382,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the exposed occupants assuming ten occupants per building. x = mapped blocks inside a scenario footprint. y = occupied buildings per block. The recorded y
-    is 2. The original x of 3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    is 2. The original x of 3 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Scenario inventory. R = 10 × x × y. Correct x to 3 − 2 = 1. Then 10 × 1 × 2 = 20.
   concept: Scenario inventory
@@ -398,7 +395,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the exposed occupants assuming ten occupants per building. x = mapped blocks inside a scenario footprint. y = occupied buildings per block. The recorded y
-    is 7. The original x of 4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    is 7. The original x of 4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Scenario inventory. R = 10 × x × y. Correct x to 4 − 2 = 2. Then 10 × 2 × 7 = 140.
   concept: Scenario inventory
@@ -411,7 +408,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the exposed occupants assuming ten occupants per building. x = mapped blocks inside a scenario footprint. y = occupied buildings per block. The recorded y
-    is 3. The original x of 4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    is 3. The original x of 4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Scenario inventory. R = 10 × x × y. Correct x to 4 − 2 = 2. Then 10 × 2 × 3 = 60.
   concept: Scenario inventory
@@ -424,7 +421,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the exposed occupants assuming ten occupants per building. x = mapped blocks inside a scenario footprint. y = occupied buildings per block. The recorded y
-    is 5. The original x of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    is 5. The original x of 10 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Scenario inventory. R = 10 × x × y. Correct x to 10 − 2 = 8. Then 10 × 8 × 5 = 400.
   concept: Scenario inventory
@@ -437,7 +434,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the exposed occupants assuming ten occupants per building. x = mapped blocks inside a scenario footprint. y = occupied buildings per block. The recorded y
-    is 6. The original x of 6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    is 6. The original x of 6 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Scenario inventory. R = 10 × x × y. Correct x to 6 − 2 = 4. Then 10 × 4 × 6 = 240.
   concept: Scenario inventory
@@ -450,7 +447,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the exposed occupants assuming ten occupants per building. x = mapped blocks inside a scenario footprint. y = occupied buildings per block. The recorded y
-    is 4. The original x of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    is 4. The original x of 10 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Scenario inventory. R = 10 × x × y. Correct x to 10 − 2 = 8. Then 10 × 8 × 4 = 320.
   concept: Scenario inventory
@@ -808,8 +805,6 @@ Contrast a daytime school map with an evening residential map. Building location
 ## Scenario inventory · exposure
 
 {{Exposure|People or assets situated where a hazard may occur}}. Find the exposed occupants assuming ten occupants per building. x = mapped blocks inside a scenario footprint. y = occupied buildings per block.
-
-With x = 6 and y = 3, the calculation gives `10 × 6 × 3 = 180`. Hold y at 3 and raise x to 7. The result becomes `10 × 7 × 3 = 210`. The change attributable to this one input under the stated model is **30**.
 
 An exposed person is not a predicted casualty. Vulnerability, timing and map uncertainty change the interpretation.
 

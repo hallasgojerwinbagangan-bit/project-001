@@ -2,8 +2,7 @@
 id: stats-normal-zscores
 subject: Statistics and Probability
 title: Normal Distribution and Z-scores
-summary: Convert normal variables to standard z-scores, apply the empirical rule, and solve forward and inverse normal probability problems. Dividing a deviation by the spread
-  counts standard deviations. That scale makes results from different tests comparable. Use this model to find the z-score.
+summary: Convert a value to a z-score, read a normal table in the correct direction, and recover the raw value associated with a percentile.
 objectives:
 - Standardize raw scores into z-scores and interpret their relative standing.
 - Apply the 68-95-99.7 empirical rule to estimate probabilities in normal models.
@@ -26,9 +25,6 @@ formulas:
 - name: Standardization
   expr: R = x/y
   when: Find the z-score. x = deviation above the mean in points. y = positive standard deviation in points.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Normal distribution
   definition: A continuous bell-shaped probability distribution symmetric about its mean mu, with spread determined by standard deviation sigma.
@@ -128,7 +124,7 @@ quiz:
     '
 - id: model-1
   difficulty: easy
-  question: Find the z-score. x = deviation above the mean in points. y = positive standard deviation in points. Use x = 7 and y = 9. Give the number only, rounded to three
+  question: Find the z-score. x = deviation above the mean in points. y = positive standard deviation in points. Use x = 7 and y = 9. Choose the best answer. Round to three
     decimal places if needed.
   answer: C
   explanation: Standardization. R = x/y. 7/9 = 0.778
@@ -141,7 +137,7 @@ quiz:
   - D. 1.286
 - id: model-2
   difficulty: easy
-  question: Find the z-score. x = deviation above the mean in points. y = positive standard deviation in points. Use x = 3 and y = 8. Give the number only, rounded to three
+  question: Find the z-score. x = deviation above the mean in points. y = positive standard deviation in points. Use x = 3 and y = 8. Choose the best answer. Round to three
     decimal places if needed.
   answer: B
   explanation: Standardization. R = x/y. 3/8 = 0.375
@@ -154,7 +150,7 @@ quiz:
   - D. 1.375
 - id: model-3
   difficulty: easy
-  question: Find the z-score. x = deviation above the mean in points. y = positive standard deviation in points. Use x = 4 and y = 3. Give the number only, rounded to three
+  question: Find the z-score. x = deviation above the mean in points. y = positive standard deviation in points. Use x = 4 and y = 3. Choose the best answer. Round to three
     decimal places if needed.
   answer: A
   explanation: Standardization. R = x/y. 4/3 = 1.333
@@ -167,7 +163,7 @@ quiz:
   - D. 3.333
 - id: model-4
   difficulty: easy
-  question: Find the z-score. x = deviation above the mean in points. y = positive standard deviation in points. Use x = 7 and y = 8. Give the number only, rounded to three
+  question: Find the z-score. x = deviation above the mean in points. y = positive standard deviation in points. Use x = 7 and y = 8. Choose the best answer. Round to three
     decimal places if needed.
   answer: A
   explanation: Standardization. R = x/y. 7/8 = 0.875
@@ -180,7 +176,7 @@ quiz:
   - D. 2.875
 - id: model-5
   difficulty: easy
-  question: Find the z-score. x = deviation above the mean in points. y = positive standard deviation in points. Use x = 7 and y = 3. Give the number only, rounded to three
+  question: Find the z-score. x = deviation above the mean in points. y = positive standard deviation in points. Use x = 7 and y = 3. Choose the best answer. Round to three
     decimal places if needed.
   answer: B
   explanation: Standardization. R = x/y. 7/3 = 2.333
@@ -193,7 +189,7 @@ quiz:
   - D. 5.333
 - id: model-6
   difficulty: easy
-  question: Find the z-score. x = deviation above the mean in points. y = positive standard deviation in points. Use x = 3 and y = 2. Give the number only, rounded to three
+  question: Find the z-score. x = deviation above the mean in points. y = positive standard deviation in points. Use x = 3 and y = 2. Choose the best answer. Round to three
     decimal places if needed.
   answer: D
   explanation: Standardization. R = x/y. 3/2 = 1.5
@@ -206,7 +202,7 @@ quiz:
   - D. 1.5
 - id: model-7
   difficulty: easy
-  question: Find the z-score. x = deviation above the mean in points. y = positive standard deviation in points. Use x = 1 and y = 2. Give the number only, rounded to three
+  question: Find the z-score. x = deviation above the mean in points. y = positive standard deviation in points. Use x = 1 and y = 2. Choose the best answer. Round to three
     decimal places if needed.
   answer: A
   explanation: Standardization. R = x/y. 1/2 = 0.5
@@ -219,7 +215,7 @@ quiz:
   - D. 1.5
 - id: model-8
   difficulty: easy
-  question: Find the z-score. x = deviation above the mean in points. y = positive standard deviation in points. Use x = 5 and y = 4. Give the number only, rounded to three
+  question: Find the z-score. x = deviation above the mean in points. y = positive standard deviation in points. Use x = 5 and y = 4. Choose the best answer. Round to three
     decimal places if needed.
   answer: D
   explanation: Standardization. R = x/y. 5/4 = 1.25
@@ -232,7 +228,7 @@ quiz:
   - D. 1.25
 - id: model-9
   difficulty: easy
-  question: Find the z-score. x = deviation above the mean in points. y = positive standard deviation in points. Use x = 3 and y = 3. Give the number only, rounded to three
+  question: Find the z-score. x = deviation above the mean in points. y = positive standard deviation in points. Use x = 3 and y = 3. Choose the best answer. Round to three
     decimal places if needed.
   answer: C
   explanation: Standardization. R = x/y. 3/3 = 1
@@ -245,7 +241,7 @@ quiz:
   - D. 0
 - id: model-10
   difficulty: easy
-  question: Find the z-score. x = deviation above the mean in points. y = positive standard deviation in points. Use x = 5 and y = 2. Give the number only, rounded to three
+  question: Find the z-score. x = deviation above the mean in points. y = positive standard deviation in points. Use x = 5 and y = 2. Choose the best answer. Round to three
     decimal places if needed.
   answer: B
   explanation: Standardization. R = x/y. 5/2 = 2.5
@@ -259,7 +255,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the z-score. x = deviation above the mean in points. y = positive standard deviation in points. The recorded y is 8. The original x of 4 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Standardization. R = x/y. Correct x to 4 − 2 = 2. Then 2/8 = 0.25.
   concept: Standardization
@@ -272,7 +268,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the z-score. x = deviation above the mean in points. y = positive standard deviation in points. The recorded y is 8. The original x of 3 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Standardization. R = x/y. Correct x to 3 − 2 = 1. Then 1/8 = 0.125.
   concept: Standardization
@@ -285,7 +281,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the z-score. x = deviation above the mean in points. y = positive standard deviation in points. The recorded y is 7. The original x of 9 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Standardization. R = x/y. Correct x to 9 − 2 = 7. Then 7/7 = 1.
   concept: Standardization
@@ -298,7 +294,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the z-score. x = deviation above the mean in points. y = positive standard deviation in points. The recorded y is 2. The original x of 6 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Standardization. R = x/y. Correct x to 6 − 2 = 4. Then 4/2 = 2.
   concept: Standardization
@@ -311,7 +307,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the z-score. x = deviation above the mean in points. y = positive standard deviation in points. The recorded y is 2. The original x of 8 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Standardization. R = x/y. Correct x to 8 − 2 = 6. Then 6/2 = 3.
   concept: Standardization
@@ -324,7 +320,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the z-score. x = deviation above the mean in points. y = positive standard deviation in points. The recorded y is 7. The original x of 8 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Standardization. R = x/y. Correct x to 8 − 2 = 6. Then 6/7 = 0.857.
   concept: Standardization
@@ -337,7 +333,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the z-score. x = deviation above the mean in points. y = positive standard deviation in points. The recorded y is 6. The original x of 7 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Standardization. R = x/y. Correct x to 7 − 2 = 5. Then 5/6 = 0.833.
   concept: Standardization
@@ -350,7 +346,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the z-score. x = deviation above the mean in points. y = positive standard deviation in points. The recorded y is 8. The original x of 11 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Standardization. R = x/y. Correct x to 11 − 2 = 9. Then 9/8 = 1.125.
   concept: Standardization
@@ -363,7 +359,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the z-score. x = deviation above the mean in points. y = positive standard deviation in points. The recorded y is 4. The original x of 11 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Standardization. R = x/y. Correct x to 11 − 2 = 9. Then 9/4 = 2.25.
   concept: Standardization
@@ -376,7 +372,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the z-score. x = deviation above the mean in points. y = positive standard deviation in points. The recorded y is 6. The original x of 4 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Standardization. R = x/y. Correct x to 4 − 2 = 2. Then 2/6 = 0.333.
   concept: Standardization
@@ -389,7 +385,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the z-score. x = deviation above the mean in points. y = positive standard deviation in points. The recorded y is 4. The original x of 5 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Standardization. R = x/y. Correct x to 5 − 2 = 3. Then 3/4 = 0.75.
   concept: Standardization
@@ -402,7 +398,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the z-score. x = deviation above the mean in points. y = positive standard deviation in points. The recorded y is 4. The original x of 8 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Standardization. R = x/y. Correct x to 8 − 2 = 6. Then 6/4 = 1.5.
   concept: Standardization
@@ -415,7 +411,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the z-score. x = deviation above the mean in points. y = positive standard deviation in points. The recorded y is 8. The original x of 7 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Standardization. R = x/y. Correct x to 7 − 2 = 5. Then 5/8 = 0.625.
   concept: Standardization
@@ -428,7 +424,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the z-score. x = deviation above the mean in points. y = positive standard deviation in points. The recorded y is 1. The original x of 4 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Standardization. R = x/y. Correct x to 4 − 2 = 2. Then 2/1 = 2.
   concept: Standardization
@@ -441,7 +437,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the z-score. x = deviation above the mean in points. y = positive standard deviation in points. The recorded y is 2. The original x of 9 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Standardization. R = x/y. Correct x to 9 − 2 = 7. Then 7/2 = 3.5.
   concept: Standardization
@@ -454,7 +450,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the z-score. x = deviation above the mean in points. y = positive standard deviation in points. The recorded y is 4. The original x of 3 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Standardization. R = x/y. Correct x to 3 − 2 = 1. Then 1/4 = 0.25.
   concept: Standardization
@@ -467,7 +463,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the z-score. x = deviation above the mean in points. y = positive standard deviation in points. The recorded y is 5. The original x of 9 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Standardization. R = x/y. Correct x to 9 − 2 = 7. Then 7/5 = 1.4.
   concept: Standardization
@@ -480,7 +476,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the z-score. x = deviation above the mean in points. y = positive standard deviation in points. The recorded y is 5. The original x of 4 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Standardization. R = x/y. Correct x to 4 − 2 = 2. Then 2/5 = 0.4.
   concept: Standardization
@@ -493,7 +489,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the z-score. x = deviation above the mean in points. y = positive standard deviation in points. The recorded y is 2. The original x of 4 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Standardization. R = x/y. Correct x to 4 − 2 = 2. Then 2/2 = 1.
   concept: Standardization
@@ -506,7 +502,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the z-score. x = deviation above the mean in points. y = positive standard deviation in points. The recorded y is 8. The original x of 6 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Standardization. R = x/y. Correct x to 6 − 2 = 4. Then 4/8 = 0.5.
   concept: Standardization

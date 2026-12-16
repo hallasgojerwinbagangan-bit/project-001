@@ -11,9 +11,6 @@ formulas:
 - name: Rotational power
   expr: R = x × y
   when: Find the mechanical power in W for aligned rotation. x = constant torque in N m. y = angular speed in rad/s.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Angular speed
   definition: Magnitude of the rate of angular displacement.
@@ -72,7 +69,7 @@ quiz:
   concept: Physics for Engineers
 - id: model-1
   difficulty: easy
-  question: Find the mechanical power in W for aligned rotation. x = constant torque in N m. y = angular speed in rad/s. Use x = 6 and y = 8. Give the number only, rounded
+  question: Find the mechanical power in W for aligned rotation. x = constant torque in N m. y = angular speed in rad/s. Use x = 6 and y = 8. Choose the best answer. Round
     to three decimal places if needed.
   answer: C
   explanation: Rotational power. R = x × y. 6 × 8 = 48
@@ -85,7 +82,7 @@ quiz:
   - D. 64
 - id: model-2
   difficulty: easy
-  question: Find the mechanical power in W for aligned rotation. x = constant torque in N m. y = angular speed in rad/s. Use x = 3 and y = 7. Give the number only, rounded
+  question: Find the mechanical power in W for aligned rotation. x = constant torque in N m. y = angular speed in rad/s. Use x = 3 and y = 7. Choose the best answer. Round
     to three decimal places if needed.
   answer: C
   explanation: Rotational power. R = x × y. 3 × 7 = 21
@@ -98,7 +95,7 @@ quiz:
   - D. 10
 - id: model-3
   difficulty: easy
-  question: Find the mechanical power in W for aligned rotation. x = constant torque in N m. y = angular speed in rad/s. Use x = 1 and y = 4. Give the number only, rounded
+  question: Find the mechanical power in W for aligned rotation. x = constant torque in N m. y = angular speed in rad/s. Use x = 1 and y = 4. Choose the best answer. Round
     to three decimal places if needed.
   answer: C
   explanation: Rotational power. R = x × y. 1 × 4 = 4
@@ -111,7 +108,7 @@ quiz:
   - D. 7
 - id: model-4
   difficulty: easy
-  question: Find the mechanical power in W for aligned rotation. x = constant torque in N m. y = angular speed in rad/s. Use x = 7 and y = 4. Give the number only, rounded
+  question: Find the mechanical power in W for aligned rotation. x = constant torque in N m. y = angular speed in rad/s. Use x = 7 and y = 4. Choose the best answer. Round
     to three decimal places if needed.
   answer: B
   explanation: Rotational power. R = x × y. 7 × 4 = 28
@@ -124,7 +121,7 @@ quiz:
   - D. 31
 - id: model-5
   difficulty: easy
-  question: Find the mechanical power in W for aligned rotation. x = constant torque in N m. y = angular speed in rad/s. Use x = 3 and y = 4. Give the number only, rounded
+  question: Find the mechanical power in W for aligned rotation. x = constant torque in N m. y = angular speed in rad/s. Use x = 3 and y = 4. Choose the best answer. Round
     to three decimal places if needed.
   answer: C
   explanation: Rotational power. R = x × y. 3 × 4 = 12
@@ -137,7 +134,7 @@ quiz:
   - D. 15
 - id: model-6
   difficulty: easy
-  question: Find the mechanical power in W for aligned rotation. x = constant torque in N m. y = angular speed in rad/s. Use x = 5 and y = 8. Give the number only, rounded
+  question: Find the mechanical power in W for aligned rotation. x = constant torque in N m. y = angular speed in rad/s. Use x = 5 and y = 8. Choose the best answer. Round
     to three decimal places if needed.
   answer: B
   explanation: Rotational power. R = x × y. 5 × 8 = 40
@@ -150,7 +147,7 @@ quiz:
   - D. 43
 - id: model-7
   difficulty: easy
-  question: Find the mechanical power in W for aligned rotation. x = constant torque in N m. y = angular speed in rad/s. Use x = 6 and y = 3. Give the number only, rounded
+  question: Find the mechanical power in W for aligned rotation. x = constant torque in N m. y = angular speed in rad/s. Use x = 6 and y = 3. Choose the best answer. Round
     to three decimal places if needed.
   answer: A
   explanation: Rotational power. R = x × y. 6 × 3 = 18
@@ -163,7 +160,7 @@ quiz:
   - D. 21
 - id: model-8
   difficulty: easy
-  question: Find the mechanical power in W for aligned rotation. x = constant torque in N m. y = angular speed in rad/s. Use x = 2 and y = 5. Give the number only, rounded
+  question: Find the mechanical power in W for aligned rotation. x = constant torque in N m. y = angular speed in rad/s. Use x = 2 and y = 5. Choose the best answer. Round
     to three decimal places if needed.
   answer: D
   explanation: Rotational power. R = x × y. 2 × 5 = 10
@@ -176,7 +173,7 @@ quiz:
   - D. 10
 - id: model-9
   difficulty: easy
-  question: Find the mechanical power in W for aligned rotation. x = constant torque in N m. y = angular speed in rad/s. Use x = 1 and y = 2. Give the number only, rounded
+  question: Find the mechanical power in W for aligned rotation. x = constant torque in N m. y = angular speed in rad/s. Use x = 1 and y = 2. Choose the best answer. Round
     to three decimal places if needed.
   answer: A
   explanation: Rotational power. R = x × y. 1 × 2 = 2
@@ -189,7 +186,7 @@ quiz:
   - D. 5
 - id: model-10
   difficulty: easy
-  question: Find the mechanical power in W for aligned rotation. x = constant torque in N m. y = angular speed in rad/s. Use x = 8 and y = 1. Give the number only, rounded
+  question: Find the mechanical power in W for aligned rotation. x = constant torque in N m. y = angular speed in rad/s. Use x = 8 and y = 1. Choose the best answer. Round
     to three decimal places if needed.
   answer: C
   explanation: Rotational power. R = x × y. 8 × 1 = 8
@@ -203,7 +200,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the mechanical power in W for aligned rotation. x = constant torque in N m. y = angular speed in rad/s. The recorded y is 2. The original x of 10 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Rotational power. R = x × y. Correct x to 10 − 2 = 8. Then 8 × 2 = 16.
   concept: Rotational power
@@ -216,7 +213,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the mechanical power in W for aligned rotation. x = constant torque in N m. y = angular speed in rad/s. The recorded y is 8. The original x of 11 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Rotational power. R = x × y. Correct x to 11 − 2 = 9. Then 9 × 8 = 72.
   concept: Rotational power
@@ -229,7 +226,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the mechanical power in W for aligned rotation. x = constant torque in N m. y = angular speed in rad/s. The recorded y is 7. The original x of 9 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Rotational power. R = x × y. Correct x to 9 − 2 = 7. Then 7 × 7 = 49.
   concept: Rotational power
@@ -242,7 +239,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the mechanical power in W for aligned rotation. x = constant torque in N m. y = angular speed in rad/s. The recorded y is 8. The original x of 9 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Rotational power. R = x × y. Correct x to 9 − 2 = 7. Then 7 × 8 = 56.
   concept: Rotational power
@@ -255,7 +252,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the mechanical power in W for aligned rotation. x = constant torque in N m. y = angular speed in rad/s. The recorded y is 7. The original x of 3 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Rotational power. R = x × y. Correct x to 3 − 2 = 1. Then 1 × 7 = 7.
   concept: Rotational power
@@ -268,7 +265,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the mechanical power in W for aligned rotation. x = constant torque in N m. y = angular speed in rad/s. The recorded y is 4. The original x of 8 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Rotational power. R = x × y. Correct x to 8 − 2 = 6. Then 6 × 4 = 24.
   concept: Rotational power
@@ -281,7 +278,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the mechanical power in W for aligned rotation. x = constant torque in N m. y = angular speed in rad/s. The recorded y is 7. The original x of 8 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Rotational power. R = x × y. Correct x to 8 − 2 = 6. Then 6 × 7 = 42.
   concept: Rotational power
@@ -294,7 +291,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the mechanical power in W for aligned rotation. x = constant torque in N m. y = angular speed in rad/s. The recorded y is 3. The original x of 11 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Rotational power. R = x × y. Correct x to 11 − 2 = 9. Then 9 × 3 = 27.
   concept: Rotational power
@@ -307,7 +304,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the mechanical power in W for aligned rotation. x = constant torque in N m. y = angular speed in rad/s. The recorded y is 8. The original x of 5 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Rotational power. R = x × y. Correct x to 5 − 2 = 3. Then 3 × 8 = 24.
   concept: Rotational power
@@ -320,7 +317,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the mechanical power in W for aligned rotation. x = constant torque in N m. y = angular speed in rad/s. The recorded y is 9. The original x of 10 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Rotational power. R = x × y. Correct x to 10 − 2 = 8. Then 8 × 9 = 72.
   concept: Rotational power
@@ -333,7 +330,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the mechanical power in W for aligned rotation. x = constant torque in N m. y = angular speed in rad/s. The recorded y is 3. The original x of 9 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Rotational power. R = x × y. Correct x to 9 − 2 = 7. Then 7 × 3 = 21.
   concept: Rotational power
@@ -346,7 +343,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the mechanical power in W for aligned rotation. x = constant torque in N m. y = angular speed in rad/s. The recorded y is 3. The original x of 4 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Rotational power. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 3 = 6.
   concept: Rotational power
@@ -359,7 +356,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the mechanical power in W for aligned rotation. x = constant torque in N m. y = angular speed in rad/s. The recorded y is 3. The original x of 6 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Rotational power. R = x × y. Correct x to 6 − 2 = 4. Then 4 × 3 = 12.
   concept: Rotational power
@@ -372,7 +369,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the mechanical power in W for aligned rotation. x = constant torque in N m. y = angular speed in rad/s. The recorded y is 8. The original x of 4 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Rotational power. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 8 = 16.
   concept: Rotational power
@@ -385,7 +382,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the mechanical power in W for aligned rotation. x = constant torque in N m. y = angular speed in rad/s. The recorded y is 2. The original x of 7 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Rotational power. R = x × y. Correct x to 7 − 2 = 5. Then 5 × 2 = 10.
   concept: Rotational power
@@ -398,7 +395,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the mechanical power in W for aligned rotation. x = constant torque in N m. y = angular speed in rad/s. The recorded y is 1. The original x of 5 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Rotational power. R = x × y. Correct x to 5 − 2 = 3. Then 3 × 1 = 3.
   concept: Rotational power
@@ -411,7 +408,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the mechanical power in W for aligned rotation. x = constant torque in N m. y = angular speed in rad/s. The recorded y is 4. The original x of 7 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Rotational power. R = x × y. Correct x to 7 − 2 = 5. Then 5 × 4 = 20.
   concept: Rotational power
@@ -424,7 +421,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the mechanical power in W for aligned rotation. x = constant torque in N m. y = angular speed in rad/s. The recorded y is 1. The original x of 11 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Rotational power. R = x × y. Correct x to 11 − 2 = 9. Then 9 × 1 = 9.
   concept: Rotational power
@@ -437,7 +434,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the mechanical power in W for aligned rotation. x = constant torque in N m. y = angular speed in rad/s. The recorded y is 4. The original x of 11 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Rotational power. R = x × y. Correct x to 11 − 2 = 9. Then 9 × 4 = 36.
   concept: Rotational power
@@ -450,7 +447,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the mechanical power in W for aligned rotation. x = constant torque in N m. y = angular speed in rad/s. The recorded y is 1. The original x of 8 was two units
-    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Rotational power. R = x × y. Correct x to 8 − 2 = 6. Then 6 × 1 = 6.
   concept: Rotational power
@@ -809,8 +806,6 @@ If speed is specified in revolutions per minute, multiply by 2π/60 for radians 
 ## Rotational power · angular speed
 
 {{Angular speed|Magnitude of the rate of angular displacement}}. Find the mechanical power in W for aligned rotation. x = constant torque in N m. y = angular speed in rad/s.
-
-With x = 6 and y = 3, the calculation gives `6 × 3 = 18`. Hold y at 3 and raise x to 7. The result becomes `7 × 3 = 21`. The change attributable to this one input under the stated model is **3**.
 
 Convert revolutions per minute to radians per second before using this model.
 

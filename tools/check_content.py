@@ -5,6 +5,7 @@ from pathlib import Path
 import fitz
 import yaml
 import jsonschema
+from editorial import check_assets, check_book, check_entry
 
 root = Path(__file__).resolve().parents[1]
 
@@ -57,6 +58,7 @@ def check():
     with (root / "LESSON-AUDIT.csv").open(encoding="utf-8-sig") as stream:
         report = {r["ID"]: r for r in csv.DictReader(stream)}
     require(set(ordered) == set(report), "Audit inventory")
+    check_assets(root, catalog)
     depth = []
     pages = graded = 0
     for e in catalog:
@@ -97,6 +99,7 @@ def check():
         ):
             require(e[k] == m[k], name + " " + k)
         require(e["verified_by"] == "HALLWENG", name + " attribution")
+        check_entry(e, m, body)
         count = words(m, body)
         terms = m["key_terms"]
         require(count == int(report[name]["Words after"]), name + " editorial count")
@@ -139,6 +142,7 @@ def check():
             )
         with fitz.open(root / e["pdf"]) as book:
             require(len(book) > 0, name + " empty booklet")
+            check_book(book, name)
             plain = []
             for page in book:
                 pages += 1
@@ -147,7 +151,7 @@ def check():
                     abs(page.rect.width - 595) < 1 and abs(page.rect.height - 842) < 1,
                     name + " paper size",
                 )
-                require(page.get_images() and "HALLWENG" in plain[-1], name + " footer")
+                require("HALLWENG" in plain[-1], name + " footer")
                 require(
                     all(
                         s["color"] == 0

@@ -12,9 +12,6 @@ formulas:
 - name: Two-step invariant
   expr: R = 2 × x+y
   when: Find the tiles after four steps alternating add x and rotate, starting with addition. x = tiles added per growth step. y = starting tile count.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Invariant
   definition: Feature preserved by a specified transformation.
@@ -78,7 +75,7 @@ quiz:
 - id: model-1
   difficulty: easy
   question: Find the tiles after four steps alternating add x and rotate, starting with addition. x = tiles added per growth step. y = starting tile count. Use x = 1 and y
-    = 7. Give the number only, rounded to three decimal places if needed.
+    = 7. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Two-step invariant. R = 2 × x+y. 2 × 1+7 = 9
   concept: Two-step invariant
@@ -91,7 +88,7 @@ quiz:
 - id: model-2
   difficulty: easy
   question: Find the tiles after four steps alternating add x and rotate, starting with addition. x = tiles added per growth step. y = starting tile count. Use x = 7 and y
-    = 5. Give the number only, rounded to three decimal places if needed.
+    = 5. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Two-step invariant. R = 2 × x+y. 2 × 7+5 = 19
   concept: Two-step invariant
@@ -104,7 +101,7 @@ quiz:
 - id: model-3
   difficulty: easy
   question: Find the tiles after four steps alternating add x and rotate, starting with addition. x = tiles added per growth step. y = starting tile count. Use x = 1 and y
-    = 5. Give the number only, rounded to three decimal places if needed.
+    = 5. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Two-step invariant. R = 2 × x+y. 2 × 1+5 = 7
   concept: Two-step invariant
@@ -117,7 +114,7 @@ quiz:
 - id: model-4
   difficulty: easy
   question: Find the tiles after four steps alternating add x and rotate, starting with addition. x = tiles added per growth step. y = starting tile count. Use x = 6 and y
-    = 1. Give the number only, rounded to three decimal places if needed.
+    = 1. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Two-step invariant. R = 2 × x+y. 2 × 6+1 = 13
   concept: Two-step invariant
@@ -130,7 +127,7 @@ quiz:
 - id: model-5
   difficulty: easy
   question: Find the tiles after four steps alternating add x and rotate, starting with addition. x = tiles added per growth step. y = starting tile count. Use x = 9 and y
-    = 1. Give the number only, rounded to three decimal places if needed.
+    = 1. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Two-step invariant. R = 2 × x+y. 2 × 9+1 = 19
   concept: Two-step invariant
@@ -143,7 +140,7 @@ quiz:
 - id: model-6
   difficulty: easy
   question: Find the tiles after four steps alternating add x and rotate, starting with addition. x = tiles added per growth step. y = starting tile count. Use x = 2 and y
-    = 8. Give the number only, rounded to three decimal places if needed.
+    = 8. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Two-step invariant. R = 2 × x+y. 2 × 2+8 = 12
   concept: Two-step invariant
@@ -156,7 +153,7 @@ quiz:
 - id: model-7
   difficulty: easy
   question: Find the tiles after four steps alternating add x and rotate, starting with addition. x = tiles added per growth step. y = starting tile count. Use x = 6 and y
-    = 7. Give the number only, rounded to three decimal places if needed.
+    = 7. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Two-step invariant. R = 2 × x+y. 2 × 6+7 = 19
   concept: Two-step invariant
@@ -169,7 +166,7 @@ quiz:
 - id: model-8
   difficulty: easy
   question: Find the tiles after four steps alternating add x and rotate, starting with addition. x = tiles added per growth step. y = starting tile count. Use x = 4 and y
-    = 9. Give the number only, rounded to three decimal places if needed.
+    = 9. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Two-step invariant. R = 2 × x+y. 2 × 4+9 = 17
   concept: Two-step invariant
@@ -182,7 +179,7 @@ quiz:
 - id: model-9
   difficulty: easy
   question: Find the tiles after four steps alternating add x and rotate, starting with addition. x = tiles added per growth step. y = starting tile count. Use x = 8 and y
-    = 5. Give the number only, rounded to three decimal places if needed.
+    = 5. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Two-step invariant. R = 2 × x+y. 2 × 8+5 = 21
   concept: Two-step invariant
@@ -195,7 +192,7 @@ quiz:
 - id: model-10
   difficulty: easy
   question: Find the tiles after four steps alternating add x and rotate, starting with addition. x = tiles added per growth step. y = starting tile count. Use x = 8 and y
-    = 6. Give the number only, rounded to three decimal places if needed.
+    = 6. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Two-step invariant. R = 2 × x+y. 2 × 8+6 = 22
   concept: Two-step invariant
@@ -208,7 +205,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the tiles after four steps alternating add x and rotate, starting with addition. x = tiles added per growth step. y = starting tile count. The recorded y is
-    9. The original x of 8 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    9. The original x of 8 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Two-step invariant. R = 2 × x+y. Correct x to 8 − 2 = 6. Then 2 × 6+9 = 21.
   concept: Two-step invariant
@@ -221,7 +218,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the tiles after four steps alternating add x and rotate, starting with addition. x = tiles added per growth step. y = starting tile count. The recorded y is
-    5. The original x of 5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    5. The original x of 5 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Two-step invariant. R = 2 × x+y. Correct x to 5 − 2 = 3. Then 2 × 3+5 = 11.
   concept: Two-step invariant
@@ -234,7 +231,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the tiles after four steps alternating add x and rotate, starting with addition. x = tiles added per growth step. y = starting tile count. The recorded y is
-    5. The original x of 6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    5. The original x of 6 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Two-step invariant. R = 2 × x+y. Correct x to 6 − 2 = 4. Then 2 × 4+5 = 13.
   concept: Two-step invariant
@@ -247,7 +244,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the tiles after four steps alternating add x and rotate, starting with addition. x = tiles added per growth step. y = starting tile count. The recorded y is
-    4. The original x of 11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    4. The original x of 11 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Two-step invariant. R = 2 × x+y. Correct x to 11 − 2 = 9. Then 2 × 9+4 = 22.
   concept: Two-step invariant
@@ -260,7 +257,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the tiles after four steps alternating add x and rotate, starting with addition. x = tiles added per growth step. y = starting tile count. The recorded y is
-    4. The original x of 9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    4. The original x of 9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Two-step invariant. R = 2 × x+y. Correct x to 9 − 2 = 7. Then 2 × 7+4 = 18.
   concept: Two-step invariant
@@ -273,7 +270,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the tiles after four steps alternating add x and rotate, starting with addition. x = tiles added per growth step. y = starting tile count. The recorded y is
-    8. The original x of 9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    8. The original x of 9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Two-step invariant. R = 2 × x+y. Correct x to 9 − 2 = 7. Then 2 × 7+8 = 22.
   concept: Two-step invariant
@@ -286,7 +283,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the tiles after four steps alternating add x and rotate, starting with addition. x = tiles added per growth step. y = starting tile count. The recorded y is
-    2. The original x of 9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    2. The original x of 9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Two-step invariant. R = 2 × x+y. Correct x to 9 − 2 = 7. Then 2 × 7+2 = 16.
   concept: Two-step invariant
@@ -299,7 +296,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the tiles after four steps alternating add x and rotate, starting with addition. x = tiles added per growth step. y = starting tile count. The recorded y is
-    1. The original x of 7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    1. The original x of 7 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Two-step invariant. R = 2 × x+y. Correct x to 7 − 2 = 5. Then 2 × 5+1 = 11.
   concept: Two-step invariant
@@ -312,7 +309,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the tiles after four steps alternating add x and rotate, starting with addition. x = tiles added per growth step. y = starting tile count. The recorded y is
-    8. The original x of 11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    8. The original x of 11 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Two-step invariant. R = 2 × x+y. Correct x to 11 − 2 = 9. Then 2 × 9+8 = 26.
   concept: Two-step invariant
@@ -325,7 +322,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the tiles after four steps alternating add x and rotate, starting with addition. x = tiles added per growth step. y = starting tile count. The recorded y is
-    2. The original x of 5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    2. The original x of 5 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Two-step invariant. R = 2 × x+y. Correct x to 5 − 2 = 3. Then 2 × 3+2 = 8.
   concept: Two-step invariant
@@ -338,7 +335,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the tiles after four steps alternating add x and rotate, starting with addition. x = tiles added per growth step. y = starting tile count. The recorded y is
-    6. The original x of 7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    6. The original x of 7 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Two-step invariant. R = 2 × x+y. Correct x to 7 − 2 = 5. Then 2 × 5+6 = 16.
   concept: Two-step invariant
@@ -351,7 +348,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the tiles after four steps alternating add x and rotate, starting with addition. x = tiles added per growth step. y = starting tile count. The recorded y is
-    1. The original x of 4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    1. The original x of 4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Two-step invariant. R = 2 × x+y. Correct x to 4 − 2 = 2. Then 2 × 2+1 = 5.
   concept: Two-step invariant
@@ -364,7 +361,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the tiles after four steps alternating add x and rotate, starting with addition. x = tiles added per growth step. y = starting tile count. The recorded y is
-    7. The original x of 9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    7. The original x of 9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Two-step invariant. R = 2 × x+y. Correct x to 9 − 2 = 7. Then 2 × 7+7 = 21.
   concept: Two-step invariant
@@ -377,7 +374,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the tiles after four steps alternating add x and rotate, starting with addition. x = tiles added per growth step. y = starting tile count. The recorded y is
-    8. The original x of 6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    8. The original x of 6 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Two-step invariant. R = 2 × x+y. Correct x to 6 − 2 = 4. Then 2 × 4+8 = 16.
   concept: Two-step invariant
@@ -390,7 +387,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the tiles after four steps alternating add x and rotate, starting with addition. x = tiles added per growth step. y = starting tile count. The recorded y is
-    1. The original x of 5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    1. The original x of 5 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Two-step invariant. R = 2 × x+y. Correct x to 5 − 2 = 3. Then 2 × 3+1 = 7.
   concept: Two-step invariant
@@ -403,7 +400,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the tiles after four steps alternating add x and rotate, starting with addition. x = tiles added per growth step. y = starting tile count. The recorded y is
-    2. The original x of 11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    2. The original x of 11 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Two-step invariant. R = 2 × x+y. Correct x to 11 − 2 = 9. Then 2 × 9+2 = 20.
   concept: Two-step invariant
@@ -416,7 +413,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the tiles after four steps alternating add x and rotate, starting with addition. x = tiles added per growth step. y = starting tile count. The recorded y is
-    5. The original x of 8 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    5. The original x of 8 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Two-step invariant. R = 2 × x+y. Correct x to 8 − 2 = 6. Then 2 × 6+5 = 17.
   concept: Two-step invariant
@@ -429,7 +426,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the tiles after four steps alternating add x and rotate, starting with addition. x = tiles added per growth step. y = starting tile count. The recorded y is
-    8. The original x of 3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    8. The original x of 3 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Two-step invariant. R = 2 × x+y. Correct x to 3 − 2 = 1. Then 2 × 1+8 = 10.
   concept: Two-step invariant
@@ -442,7 +439,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the tiles after four steps alternating add x and rotate, starting with addition. x = tiles added per growth step. y = starting tile count. The recorded y is
-    7. The original x of 7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    7. The original x of 7 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Two-step invariant. R = 2 × x+y. Correct x to 7 − 2 = 5. Then 2 × 5+7 = 17.
   concept: Two-step invariant
@@ -455,7 +452,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the tiles after four steps alternating add x and rotate, starting with addition. x = tiles added per growth step. y = starting tile count. The recorded y is
-    1. The original x of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    1. The original x of 10 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Two-step invariant. R = 2 × x+y. Correct x to 10 − 2 = 8. Then 2 × 8+1 = 17.
   concept: Two-step invariant
@@ -813,8 +810,6 @@ Track orientation and count in separate columns. Four quarter-turns restore a di
 ## Two-step invariant · invariant
 
 {{Invariant|Feature preserved by a specified transformation}}. Find the tiles after four steps alternating add x and rotate, starting with addition. x = tiles added per growth step. y = starting tile count.
-
-With x = 6 and y = 3, the calculation gives `2 × 6+3 = 15`. Hold y at 3 and raise x to 7. The result becomes `2 × 7+3 = 17`. The change attributable to this one input under the stated model is **2**.
 
 Finite examples fit many rules. Use the stated transformation constraints and check orientation separately.
 

@@ -11,9 +11,6 @@ formulas:
 - name: Paired contrast
   expr: R = x-y
   when: Find the signed minutes saved for the same job. x = before time in min. y = after time in min.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Matched pair
   definition: Observations linked by a shared experimental unit.
@@ -72,7 +69,7 @@ quiz:
   concept: Statistical Analysis for IE
 - id: model-1
   difficulty: easy
-  question: Find the signed minutes saved for the same job. x = before time in min. y = after time in min. Use x = 9 and y = 5. Give the number only, rounded to three decimal
+  question: Find the signed minutes saved for the same job. x = before time in min. y = after time in min. Use x = 9 and y = 5. Choose the best answer. Round to three decimal
     places if needed.
   answer: C
   explanation: Paired contrast. R = x-y. 9-5 = 4
@@ -85,7 +82,7 @@ quiz:
   - D. 3
 - id: model-2
   difficulty: easy
-  question: Find the signed minutes saved for the same job. x = before time in min. y = after time in min. Use x = 1 and y = 7. Give the number only, rounded to three decimal
+  question: Find the signed minutes saved for the same job. x = before time in min. y = after time in min. Use x = 1 and y = 7. Choose the best answer. Round to three decimal
     places if needed.
   answer: D
   explanation: Paired contrast. R = x-y. 1-7 = -6
@@ -98,7 +95,7 @@ quiz:
   - D. -6
 - id: model-3
   difficulty: easy
-  question: Find the signed minutes saved for the same job. x = before time in min. y = after time in min. Use x = 1 and y = 9. Give the number only, rounded to three decimal
+  question: Find the signed minutes saved for the same job. x = before time in min. y = after time in min. Use x = 1 and y = 9. Choose the best answer. Round to three decimal
     places if needed.
   answer: B
   explanation: Paired contrast. R = x-y. 1-9 = -8
@@ -111,7 +108,7 @@ quiz:
   - D. 9
 - id: model-4
   difficulty: easy
-  question: Find the signed minutes saved for the same job. x = before time in min. y = after time in min. Use x = 6 and y = 5. Give the number only, rounded to three decimal
+  question: Find the signed minutes saved for the same job. x = before time in min. y = after time in min. Use x = 6 and y = 5. Choose the best answer. Round to three decimal
     places if needed.
   answer: A
   explanation: Paired contrast. R = x-y. 6-5 = 1
@@ -124,7 +121,7 @@ quiz:
   - D. 3
 - id: model-5
   difficulty: easy
-  question: Find the signed minutes saved for the same job. x = before time in min. y = after time in min. Use x = 8 and y = 3. Give the number only, rounded to three decimal
+  question: Find the signed minutes saved for the same job. x = before time in min. y = after time in min. Use x = 8 and y = 3. Choose the best answer. Round to three decimal
     places if needed.
   answer: A
   explanation: Paired contrast. R = x-y. 8-3 = 5
@@ -137,7 +134,7 @@ quiz:
   - D. 6
 - id: model-6
   difficulty: easy
-  question: Find the signed minutes saved for the same job. x = before time in min. y = after time in min. Use x = 7 and y = 2. Give the number only, rounded to three decimal
+  question: Find the signed minutes saved for the same job. x = before time in min. y = after time in min. Use x = 7 and y = 2. Choose the best answer. Round to three decimal
     places if needed.
   answer: D
   explanation: Paired contrast. R = x-y. 7-2 = 5
@@ -150,7 +147,7 @@ quiz:
   - D. 5
 - id: model-7
   difficulty: easy
-  question: Find the signed minutes saved for the same job. x = before time in min. y = after time in min. Use x = 2 and y = 9. Give the number only, rounded to three decimal
+  question: Find the signed minutes saved for the same job. x = before time in min. y = after time in min. Use x = 2 and y = 9. Choose the best answer. Round to three decimal
     places if needed.
   answer: B
   explanation: Paired contrast. R = x-y. 2-9 = -7
@@ -163,7 +160,7 @@ quiz:
   - D. -8
 - id: model-8
   difficulty: easy
-  question: Find the signed minutes saved for the same job. x = before time in min. y = after time in min. Use x = 6 and y = 1. Give the number only, rounded to three decimal
+  question: Find the signed minutes saved for the same job. x = before time in min. y = after time in min. Use x = 6 and y = 1. Choose the best answer. Round to three decimal
     places if needed.
   answer: C
   explanation: Paired contrast. R = x-y. 6-1 = 5
@@ -176,7 +173,7 @@ quiz:
   - D. 6
 - id: model-9
   difficulty: easy
-  question: Find the signed minutes saved for the same job. x = before time in min. y = after time in min. Use x = 3 and y = 8. Give the number only, rounded to three decimal
+  question: Find the signed minutes saved for the same job. x = before time in min. y = after time in min. Use x = 3 and y = 8. Choose the best answer. Round to three decimal
     places if needed.
   answer: C
   explanation: Paired contrast. R = x-y. 3-8 = -5
@@ -189,7 +186,7 @@ quiz:
   - D. -2
 - id: model-10
   difficulty: easy
-  question: Find the signed minutes saved for the same job. x = before time in min. y = after time in min. Use x = 4 and y = 3. Give the number only, rounded to three decimal
+  question: Find the signed minutes saved for the same job. x = before time in min. y = after time in min. Use x = 4 and y = 3. Choose the best answer. Round to three decimal
     places if needed.
   answer: C
   explanation: Paired contrast. R = x-y. 4-3 = 1
@@ -203,7 +200,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the signed minutes saved for the same job. x = before time in min. y = after time in min. The recorded y is 9. The original x of 10 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Paired contrast. R = x-y. Correct x to 10 − 2 = 8. Then 8-9 = -1.
   concept: Paired contrast
@@ -216,7 +213,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the signed minutes saved for the same job. x = before time in min. y = after time in min. The recorded y is 6. The original x of 5 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Paired contrast. R = x-y. Correct x to 5 − 2 = 3. Then 3-6 = -3.
   concept: Paired contrast
@@ -229,7 +226,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the signed minutes saved for the same job. x = before time in min. y = after time in min. The recorded y is 5. The original x of 10 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Paired contrast. R = x-y. Correct x to 10 − 2 = 8. Then 8-5 = 3.
   concept: Paired contrast
@@ -242,7 +239,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the signed minutes saved for the same job. x = before time in min. y = after time in min. The recorded y is 2. The original x of 8 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Paired contrast. R = x-y. Correct x to 8 − 2 = 6. Then 6-2 = 4.
   concept: Paired contrast
@@ -255,7 +252,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the signed minutes saved for the same job. x = before time in min. y = after time in min. The recorded y is 8. The original x of 10 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Paired contrast. R = x-y. Correct x to 10 − 2 = 8. Then 8-8 = 0.
   concept: Paired contrast
@@ -268,7 +265,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the signed minutes saved for the same job. x = before time in min. y = after time in min. The recorded y is 5. The original x of 6 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Paired contrast. R = x-y. Correct x to 6 − 2 = 4. Then 4-5 = -1.
   concept: Paired contrast
@@ -281,7 +278,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the signed minutes saved for the same job. x = before time in min. y = after time in min. The recorded y is 1. The original x of 3 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Paired contrast. R = x-y. Correct x to 3 − 2 = 1. Then 1-1 = 0.
   concept: Paired contrast
@@ -294,7 +291,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the signed minutes saved for the same job. x = before time in min. y = after time in min. The recorded y is 6. The original x of 8 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Paired contrast. R = x-y. Correct x to 8 − 2 = 6. Then 6-6 = 0.
   concept: Paired contrast
@@ -307,7 +304,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the signed minutes saved for the same job. x = before time in min. y = after time in min. The recorded y is 6. The original x of 6 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Paired contrast. R = x-y. Correct x to 6 − 2 = 4. Then 4-6 = -2.
   concept: Paired contrast
@@ -320,7 +317,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the signed minutes saved for the same job. x = before time in min. y = after time in min. The recorded y is 1. The original x of 4 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Paired contrast. R = x-y. Correct x to 4 − 2 = 2. Then 2-1 = 1.
   concept: Paired contrast
@@ -333,7 +330,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the signed minutes saved for the same job. x = before time in min. y = after time in min. The recorded y is 4. The original x of 6 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Paired contrast. R = x-y. Correct x to 6 − 2 = 4. Then 4-4 = 0.
   concept: Paired contrast
@@ -346,7 +343,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the signed minutes saved for the same job. x = before time in min. y = after time in min. The recorded y is 1. The original x of 7 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Paired contrast. R = x-y. Correct x to 7 − 2 = 5. Then 5-1 = 4.
   concept: Paired contrast
@@ -359,7 +356,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the signed minutes saved for the same job. x = before time in min. y = after time in min. The recorded y is 7. The original x of 4 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Paired contrast. R = x-y. Correct x to 4 − 2 = 2. Then 2-7 = -5.
   concept: Paired contrast
@@ -372,7 +369,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the signed minutes saved for the same job. x = before time in min. y = after time in min. The recorded y is 1. The original x of 10 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Paired contrast. R = x-y. Correct x to 10 − 2 = 8. Then 8-1 = 7.
   concept: Paired contrast
@@ -385,7 +382,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the signed minutes saved for the same job. x = before time in min. y = after time in min. The recorded y is 9. The original x of 5 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Paired contrast. R = x-y. Correct x to 5 − 2 = 3. Then 3-9 = -6.
   concept: Paired contrast
@@ -398,7 +395,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the signed minutes saved for the same job. x = before time in min. y = after time in min. The recorded y is 2. The original x of 10 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Paired contrast. R = x-y. Correct x to 10 − 2 = 8. Then 8-2 = 6.
   concept: Paired contrast
@@ -411,7 +408,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the signed minutes saved for the same job. x = before time in min. y = after time in min. The recorded y is 5. The original x of 3 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Paired contrast. R = x-y. Correct x to 3 − 2 = 1. Then 1-5 = -4.
   concept: Paired contrast
@@ -424,7 +421,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the signed minutes saved for the same job. x = before time in min. y = after time in min. The recorded y is 7. The original x of 10 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Paired contrast. R = x-y. Correct x to 10 − 2 = 8. Then 8-7 = 1.
   concept: Paired contrast
@@ -437,7 +434,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the signed minutes saved for the same job. x = before time in min. y = after time in min. The recorded y is 6. The original x of 7 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Paired contrast. R = x-y. Correct x to 7 − 2 = 5. Then 5-6 = -1.
   concept: Paired contrast
@@ -450,7 +447,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the signed minutes saved for the same job. x = before time in min. y = after time in min. The recorded y is 6. The original x of 9 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Paired contrast. R = x-y. Correct x to 9 − 2 = 7. Then 7-6 = 1.
   concept: Paired contrast
@@ -809,8 +806,6 @@ Build a difference column, then calculate its mean and spread. A paired comparis
 ## Paired contrast · matched pair
 
 {{Matched pair|Observations linked by a shared experimental unit}}. Find the signed minutes saved for the same job. x = before time in min. y = after time in min.
-
-With x = 6 and y = 3, the calculation gives `6-3 = 3`. Hold y at 3 and raise x to 7. The result becomes `7-3 = 4`. The change attributable to this one input under the stated model is **1**.
 
 A negative saving is a slowdown. Pairing unrelated jobs by row order creates a misleading comparison.
 

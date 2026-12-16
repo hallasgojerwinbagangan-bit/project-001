@@ -7,10 +7,7 @@ summary: A project proposal depends on who defines the problem. Compare user acc
 objectives:
 - Translate participant concerns into design choices and an observable community outcome.
 - Listen, then map assets, then agree on an outcome, then review with participants.
-formulas:
-- name: A reading corner that residents can actually use
-  expr: Listen → map assets → agree on an outcome → review with participants
-  when: Translate participant concerns into design choices and an observable community outcome.
+formulas: []
 key_terms:
 - term: Stakeholder
   definition: Person or group affected by a decision.
@@ -851,3 +848,9 @@ Compare “Residents share voting rights over the pilot design” and “Missed 
 Attendance is evidence of participation in an event. It cannot by itself establish improved access to a service.
 
 At the review meeting, suppose the afternoon sessions attracted twelve visitors but only two returned. Ask what made a second visit difficult and whether the room met the purpose residents identified. One-time visits may be sufficient for a reference service. Repeated attendance may matter for a reading circle. The meaning of the same count depends on the locally agreed outcome.
+
+## Method checklist
+
+Translate participant concerns into design choices and an observable community outcome.
+
+Listen → map assets → agree on an outcome → review with participants.

@@ -7,11 +7,11 @@ Use COVERAGE.csv to find each lesson, study context, file and assessment target.
 | Area | Lessons | Boundaries |
 |---|---:|---|
 | Shared foundations | 15 | Original Mathematics, Statistics and Probability, and Physics topics, each extended with a model or a comparison |
-| STEM | 15 | Includes mathematics, statistics, earth and physical science, DRRR, philosophy, calculus, both biology, physics and chemistry courses, and capstone |
+| STEM | 15 | Includes mathematics, statistics, earth and physical science, DRRR, philosophy, calculus, selected biology, physics and chemistry topics, and capstone |
 | HUMSS | 12 | Communication, writing, media, arts, literature, religion, civic participation, governance, networks and social science lenses |
 | TVL | 8 | EAPP, Practical Research 1 and 2, Empowerment Technologies, and applied scenarios in ICT, Home Economics, Agri-Fishery Arts and Industrial Arts |
 | Other SHS introductions | 4 | One introductory review each for ABM, GAS, Arts and Design, and Sports |
-| BS Industrial Engineering | 23 | The 17 named course areas and six supporting topics in mathematics, statistical analysis, measurement, IE laboratory work, simulation and facilities |
+| BS Industrial Engineering | 23 | Selected topics in engineering fundamentals, operations research, production, management, measurement, laboratory work and simulation |
 | Entrance preparation | 4 | Mathematics, science, reading and abstract reasoning |
 | English in Skills | 3 | Grammar, vocabulary and comprehension with measured practice |
 | Other Skills and Business | 60 | Ungraded reading, recall and practical guides |
@@ -20,7 +20,7 @@ Students see 49 topics in Senior High, 38 in College (Broad) and 16 in Review fo
 
 ## Depth by release
 
-The 15 original foundation lessons have extended applications. The three English lessons have longer editing and comprehension passages. The Socialism and Intro to Economics series use detailed worked scenarios. The Reputation and strategic boundaries pilot adds three worked cases and two independent applications to an ungraded Skills guide. Across the other 53 ungraded guides and 66 Academic reviews, the five-layer long-form writing target remains open for 119 lessons. Start with the lowest word counts in LESSON-AUDIT.csv. Verify the learning aim and the accuracy of each explanation with an appropriate subject specialist before classroom adoption.
+The 15 original foundation lessons have extended applications. The three English lessons have longer editing and comprehension passages. The Socialism and Intro to Economics series use detailed worked scenarios. The Reputation and strategic boundaries pilot adds three worked cases and two independent applications to an ungraded Skills guide. Many lessons remain short reviews. Consult the current word counts in LESSON-AUDIT.csv for the editorial depth target. Start with the lowest word counts in LESSON-AUDIT.csv. Verify the learning aim and the accuracy of each explanation with an appropriate subject specialist before classroom adoption.
 
 ## Evidence and interpretation
 

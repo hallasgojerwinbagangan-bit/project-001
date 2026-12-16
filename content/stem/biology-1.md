@@ -11,9 +11,6 @@ formulas:
 - name: Field calibration
   expr: R = 100 × x/y
   when: Find the estimated mean cell width in micrometres. x = field diameter in hundreds of micrometres. y = equal cells spanning the diameter end to end.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Calibration
   definition: Connecting an image measurement to a known physical distance.
@@ -74,7 +71,7 @@ quiz:
 - id: model-1
   difficulty: easy
   question: Find the estimated mean cell width in micrometres. x = field diameter in hundreds of micrometres. y = equal cells spanning the diameter end to end. Use x = 3 and
-    y = 6. Give the number only, rounded to three decimal places if needed.
+    y = 6. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Field calibration. R = 100 × x/y. 100 × 3/6 = 50
   concept: Field calibration
@@ -87,7 +84,7 @@ quiz:
 - id: model-2
   difficulty: easy
   question: Find the estimated mean cell width in micrometres. x = field diameter in hundreds of micrometres. y = equal cells spanning the diameter end to end. Use x = 2 and
-    y = 9. Give the number only, rounded to three decimal places if needed.
+    y = 9. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Field calibration. R = 100 × x/y. 100 × 2/9 = 22.222
   concept: Field calibration
@@ -100,7 +97,7 @@ quiz:
 - id: model-3
   difficulty: easy
   question: Find the estimated mean cell width in micrometres. x = field diameter in hundreds of micrometres. y = equal cells spanning the diameter end to end. Use x = 8 and
-    y = 6. Give the number only, rounded to three decimal places if needed.
+    y = 6. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Field calibration. R = 100 × x/y. 100 × 8/6 = 133.333
   concept: Field calibration
@@ -113,7 +110,7 @@ quiz:
 - id: model-4
   difficulty: easy
   question: Find the estimated mean cell width in micrometres. x = field diameter in hundreds of micrometres. y = equal cells spanning the diameter end to end. Use x = 4 and
-    y = 7. Give the number only, rounded to three decimal places if needed.
+    y = 7. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Field calibration. R = 100 × x/y. 100 × 4/7 = 57.143
   concept: Field calibration
@@ -126,7 +123,7 @@ quiz:
 - id: model-5
   difficulty: easy
   question: Find the estimated mean cell width in micrometres. x = field diameter in hundreds of micrometres. y = equal cells spanning the diameter end to end. Use x = 6 and
-    y = 1. Give the number only, rounded to three decimal places if needed.
+    y = 1. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Field calibration. R = 100 × x/y. 100 × 6/1 = 600
   concept: Field calibration
@@ -139,7 +136,7 @@ quiz:
 - id: model-6
   difficulty: easy
   question: Find the estimated mean cell width in micrometres. x = field diameter in hundreds of micrometres. y = equal cells spanning the diameter end to end. Use x = 2 and
-    y = 4. Give the number only, rounded to three decimal places if needed.
+    y = 4. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Field calibration. R = 100 × x/y. 100 × 2/4 = 50
   concept: Field calibration
@@ -152,7 +149,7 @@ quiz:
 - id: model-7
   difficulty: easy
   question: Find the estimated mean cell width in micrometres. x = field diameter in hundreds of micrometres. y = equal cells spanning the diameter end to end. Use x = 3 and
-    y = 7. Give the number only, rounded to three decimal places if needed.
+    y = 7. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Field calibration. R = 100 × x/y. 100 × 3/7 = 42.857
   concept: Field calibration
@@ -165,7 +162,7 @@ quiz:
 - id: model-8
   difficulty: easy
   question: Find the estimated mean cell width in micrometres. x = field diameter in hundreds of micrometres. y = equal cells spanning the diameter end to end. Use x = 6 and
-    y = 4. Give the number only, rounded to three decimal places if needed.
+    y = 4. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Field calibration. R = 100 × x/y. 100 × 6/4 = 150
   concept: Field calibration
@@ -178,7 +175,7 @@ quiz:
 - id: model-9
   difficulty: easy
   question: Find the estimated mean cell width in micrometres. x = field diameter in hundreds of micrometres. y = equal cells spanning the diameter end to end. Use x = 6 and
-    y = 6. Give the number only, rounded to three decimal places if needed.
+    y = 6. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Field calibration. R = 100 × x/y. 100 × 6/6 = 100
   concept: Field calibration
@@ -191,7 +188,7 @@ quiz:
 - id: model-10
   difficulty: easy
   question: Find the estimated mean cell width in micrometres. x = field diameter in hundreds of micrometres. y = equal cells spanning the diameter end to end. Use x = 2 and
-    y = 5. Give the number only, rounded to three decimal places if needed.
+    y = 5. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Field calibration. R = 100 × x/y. 100 × 2/5 = 40
   concept: Field calibration
@@ -204,7 +201,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the estimated mean cell width in micrometres. x = field diameter in hundreds of micrometres. y = equal cells spanning the diameter end to end. The recorded
-    y is 7. The original x of 7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 7. The original x of 7 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Field calibration. R = 100 × x/y. Correct x to 7 − 2 = 5. Then 100 × 5/7 = 71.429.
   concept: Field calibration
@@ -217,7 +214,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the estimated mean cell width in micrometres. x = field diameter in hundreds of micrometres. y = equal cells spanning the diameter end to end. The recorded
-    y is 6. The original x of 3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 6. The original x of 3 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Field calibration. R = 100 × x/y. Correct x to 3 − 2 = 1. Then 100 × 1/6 = 16.667.
   concept: Field calibration
@@ -230,7 +227,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the estimated mean cell width in micrometres. x = field diameter in hundreds of micrometres. y = equal cells spanning the diameter end to end. The recorded
-    y is 4. The original x of 5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 4. The original x of 5 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Field calibration. R = 100 × x/y. Correct x to 5 − 2 = 3. Then 100 × 3/4 = 75.
   concept: Field calibration
@@ -243,7 +240,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the estimated mean cell width in micrometres. x = field diameter in hundreds of micrometres. y = equal cells spanning the diameter end to end. The recorded
-    y is 1. The original x of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 1. The original x of 10 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Field calibration. R = 100 × x/y. Correct x to 10 − 2 = 8. Then 100 × 8/1 = 800.
   concept: Field calibration
@@ -256,7 +253,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the estimated mean cell width in micrometres. x = field diameter in hundreds of micrometres. y = equal cells spanning the diameter end to end. The recorded
-    y is 2. The original x of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 2. The original x of 10 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Field calibration. R = 100 × x/y. Correct x to 10 − 2 = 8. Then 100 × 8/2 = 400.
   concept: Field calibration
@@ -269,7 +266,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the estimated mean cell width in micrometres. x = field diameter in hundreds of micrometres. y = equal cells spanning the diameter end to end. The recorded
-    y is 3. The original x of 4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 3. The original x of 4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Field calibration. R = 100 × x/y. Correct x to 4 − 2 = 2. Then 100 × 2/3 = 66.667.
   concept: Field calibration
@@ -282,7 +279,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the estimated mean cell width in micrometres. x = field diameter in hundreds of micrometres. y = equal cells spanning the diameter end to end. The recorded
-    y is 3. The original x of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 3. The original x of 10 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Field calibration. R = 100 × x/y. Correct x to 10 − 2 = 8. Then 100 × 8/3 = 266.667.
   concept: Field calibration
@@ -295,7 +292,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the estimated mean cell width in micrometres. x = field diameter in hundreds of micrometres. y = equal cells spanning the diameter end to end. The recorded
-    y is 6. The original x of 7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 6. The original x of 7 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Field calibration. R = 100 × x/y. Correct x to 7 − 2 = 5. Then 100 × 5/6 = 83.333.
   concept: Field calibration
@@ -308,7 +305,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the estimated mean cell width in micrometres. x = field diameter in hundreds of micrometres. y = equal cells spanning the diameter end to end. The recorded
-    y is 4. The original x of 9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 4. The original x of 9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Field calibration. R = 100 × x/y. Correct x to 9 − 2 = 7. Then 100 × 7/4 = 175.
   concept: Field calibration
@@ -321,7 +318,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the estimated mean cell width in micrometres. x = field diameter in hundreds of micrometres. y = equal cells spanning the diameter end to end. The recorded
-    y is 8. The original x of 3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 8. The original x of 3 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Field calibration. R = 100 × x/y. Correct x to 3 − 2 = 1. Then 100 × 1/8 = 12.5.
   concept: Field calibration
@@ -334,7 +331,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the estimated mean cell width in micrometres. x = field diameter in hundreds of micrometres. y = equal cells spanning the diameter end to end. The recorded
-    y is 4. The original x of 7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 4. The original x of 7 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Field calibration. R = 100 × x/y. Correct x to 7 − 2 = 5. Then 100 × 5/4 = 125.
   concept: Field calibration
@@ -347,7 +344,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the estimated mean cell width in micrometres. x = field diameter in hundreds of micrometres. y = equal cells spanning the diameter end to end. The recorded
-    y is 9. The original x of 7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 9. The original x of 7 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Field calibration. R = 100 × x/y. Correct x to 7 − 2 = 5. Then 100 × 5/9 = 55.556.
   concept: Field calibration
@@ -360,7 +357,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the estimated mean cell width in micrometres. x = field diameter in hundreds of micrometres. y = equal cells spanning the diameter end to end. The recorded
-    y is 2. The original x of 4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 2. The original x of 4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Field calibration. R = 100 × x/y. Correct x to 4 − 2 = 2. Then 100 × 2/2 = 100.
   concept: Field calibration
@@ -373,7 +370,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the estimated mean cell width in micrometres. x = field diameter in hundreds of micrometres. y = equal cells spanning the diameter end to end. The recorded
-    y is 6. The original x of 4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 6. The original x of 4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Field calibration. R = 100 × x/y. Correct x to 4 − 2 = 2. Then 100 × 2/6 = 33.333.
   concept: Field calibration
@@ -386,7 +383,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the estimated mean cell width in micrometres. x = field diameter in hundreds of micrometres. y = equal cells spanning the diameter end to end. The recorded
-    y is 5. The original x of 3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 5. The original x of 3 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Field calibration. R = 100 × x/y. Correct x to 3 − 2 = 1. Then 100 × 1/5 = 20.
   concept: Field calibration
@@ -399,7 +396,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the estimated mean cell width in micrometres. x = field diameter in hundreds of micrometres. y = equal cells spanning the diameter end to end. The recorded
-    y is 6. The original x of 9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 6. The original x of 9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Field calibration. R = 100 × x/y. Correct x to 9 − 2 = 7. Then 100 × 7/6 = 116.667.
   concept: Field calibration
@@ -412,7 +409,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the estimated mean cell width in micrometres. x = field diameter in hundreds of micrometres. y = equal cells spanning the diameter end to end. The recorded
-    y is 9. The original x of 8 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 9. The original x of 8 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Field calibration. R = 100 × x/y. Correct x to 8 − 2 = 6. Then 100 × 6/9 = 66.667.
   concept: Field calibration
@@ -425,7 +422,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the estimated mean cell width in micrometres. x = field diameter in hundreds of micrometres. y = equal cells spanning the diameter end to end. The recorded
-    y is 1. The original x of 9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 1. The original x of 9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Field calibration. R = 100 × x/y. Correct x to 9 − 2 = 7. Then 100 × 7/1 = 700.
   concept: Field calibration
@@ -438,7 +435,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the estimated mean cell width in micrometres. x = field diameter in hundreds of micrometres. y = equal cells spanning the diameter end to end. The recorded
-    y is 9. The original x of 11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 9. The original x of 11 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Field calibration. R = 100 × x/y. Correct x to 11 − 2 = 9. Then 100 × 9/9 = 100.
   concept: Field calibration
@@ -451,7 +448,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the estimated mean cell width in micrometres. x = field diameter in hundreds of micrometres. y = equal cells spanning the diameter end to end. The recorded
-    y is 1. The original x of 5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    y is 1. The original x of 5 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Field calibration. R = 100 × x/y. Correct x to 5 − 2 = 3. Then 100 × 3/1 = 300.
   concept: Field calibration
@@ -809,8 +806,6 @@ At a larger magnification, the diameter of the visible field usually decreases f
 ## Field calibration · calibration
 
 {{Calibration|Connecting an image measurement to a known physical distance}}. Find the estimated mean cell width in micrometres. x = field diameter in hundreds of micrometres. y = equal cells spanning the diameter end to end.
-
-With x = 6 and y = 3, the calculation gives `100 × 6/3 = 200`. Hold y at 3 and raise x to 7. The result becomes `100 × 7/3 = 233.333`. The change attributable to this one input under the stated model is **33.333**.
 
 Gaps, partial cells and tilted specimens bias the estimate. Use a calibrated scale at the selected magnification.
 

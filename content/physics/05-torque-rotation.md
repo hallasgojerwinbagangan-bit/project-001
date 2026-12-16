@@ -2,9 +2,7 @@
 id: physics-torque-rotation
 subject: Physics
 title: Torque and Basic Rotational Motion
-summary: Compute torque from force, lever arm, and angle, apply static rotational equilibrium to levers and beams, and relate angular to linear motion. The turning effect depends
-  on the shortest distance from the pivot to the force line. Sliding the point of application along that line preserves torque. Use this model to find the magnitude of torque
-  in N m.
+summary: Locate the perpendicular moment arm, apply force and torque balance to static problems, and connect angular speed to tangential speed.
 objectives:
 - Calculate torque using lever arm and perpendicular force component.
 - Apply the condition for rotational equilibrium to solve seesaw, lever, and beam problems.
@@ -34,9 +32,6 @@ formulas:
 - name: Moment arm
   expr: R = x × y
   when: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Torque
   definition: The rotational effect of a force, equal to the product of the lever arm and perpendicular force component.
@@ -136,7 +131,7 @@ quiz:
     '
 - id: model-1
   difficulty: easy
-  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. Use x = 7 and y = 6. Give the number only, rounded to three decimal places if needed.
+  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. Use x = 7 and y = 6. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Moment arm. R = x × y. 7 × 6 = 42
   concept: Moment arm
@@ -148,7 +143,7 @@ quiz:
   - D. 44
 - id: model-2
   difficulty: easy
-  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. Use x = 5 and y = 1. Give the number only, rounded to three decimal places if needed.
+  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. Use x = 5 and y = 1. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Moment arm. R = x × y. 5 × 1 = 5
   concept: Moment arm
@@ -160,7 +155,7 @@ quiz:
   - D. 7
 - id: model-3
   difficulty: easy
-  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. Use x = 4 and y = 4. Give the number only, rounded to three decimal places if needed.
+  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. Use x = 4 and y = 4. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Moment arm. R = x × y. 4 × 4 = 16
   concept: Moment arm
@@ -172,7 +167,7 @@ quiz:
   - D. 18
 - id: model-4
   difficulty: easy
-  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. Use x = 5 and y = 6. Give the number only, rounded to three decimal places if needed.
+  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. Use x = 5 and y = 6. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Moment arm. R = x × y. 5 × 6 = 30
   concept: Moment arm
@@ -184,7 +179,7 @@ quiz:
   - D. 30
 - id: model-5
   difficulty: easy
-  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. Use x = 4 and y = 7. Give the number only, rounded to three decimal places if needed.
+  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. Use x = 4 and y = 7. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Moment arm. R = x × y. 4 × 7 = 28
   concept: Moment arm
@@ -196,7 +191,7 @@ quiz:
   - D. 42
 - id: model-6
   difficulty: easy
-  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. Use x = 9 and y = 4. Give the number only, rounded to three decimal places if needed.
+  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. Use x = 9 and y = 4. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Moment arm. R = x × y. 9 × 4 = 36
   concept: Moment arm
@@ -208,7 +203,7 @@ quiz:
   - D. 35
 - id: model-7
   difficulty: easy
-  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. Use x = 7 and y = 4. Give the number only, rounded to three decimal places if needed.
+  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. Use x = 7 and y = 4. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Moment arm. R = x × y. 7 × 4 = 28
   concept: Moment arm
@@ -220,7 +215,7 @@ quiz:
   - D. 32
 - id: model-8
   difficulty: easy
-  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. Use x = 3 and y = 7. Give the number only, rounded to three decimal places if needed.
+  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. Use x = 3 and y = 7. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Moment arm. R = x × y. 3 × 7 = 21
   concept: Moment arm
@@ -232,7 +227,7 @@ quiz:
   - D. 25
 - id: model-9
   difficulty: easy
-  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. Use x = 3 and y = 6. Give the number only, rounded to three decimal places if needed.
+  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. Use x = 3 and y = 6. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Moment arm. R = x × y. 3 × 6 = 18
   concept: Moment arm
@@ -244,7 +239,7 @@ quiz:
   - D. 17
 - id: model-10
   difficulty: easy
-  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. Use x = 5 and y = 5. Give the number only, rounded to three decimal places if needed.
+  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. Use x = 5 and y = 5. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Moment arm. R = x × y. 5 × 5 = 25
   concept: Moment arm
@@ -257,7 +252,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 1. The original x of 4 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Moment arm. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 1 = 2.
   concept: Moment arm
@@ -270,7 +265,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 8. The original x of 4 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Moment arm. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 8 = 16.
   concept: Moment arm
@@ -283,7 +278,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 9. The original x of 11 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Moment arm. R = x × y. Correct x to 11 − 2 = 9. Then 9 × 9 = 81.
   concept: Moment arm
@@ -296,7 +291,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 1. The original x of 9 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Moment arm. R = x × y. Correct x to 9 − 2 = 7. Then 7 × 1 = 7.
   concept: Moment arm
@@ -309,7 +304,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 5. The original x of 10 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Moment arm. R = x × y. Correct x to 10 − 2 = 8. Then 8 × 5 = 40.
   concept: Moment arm
@@ -322,7 +317,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 8. The original x of 8 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Moment arm. R = x × y. Correct x to 8 − 2 = 6. Then 6 × 8 = 48.
   concept: Moment arm
@@ -335,7 +330,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 9. The original x of 4 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Moment arm. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 9 = 18.
   concept: Moment arm
@@ -348,7 +343,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 7. The original x of 9 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Moment arm. R = x × y. Correct x to 9 − 2 = 7. Then 7 × 7 = 49.
   concept: Moment arm
@@ -361,7 +356,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 2. The original x of 6 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Moment arm. R = x × y. Correct x to 6 − 2 = 4. Then 4 × 2 = 8.
   concept: Moment arm
@@ -374,7 +369,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 5. The original x of 5 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Moment arm. R = x × y. Correct x to 5 − 2 = 3. Then 3 × 5 = 15.
   concept: Moment arm
@@ -387,7 +382,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 1. The original x of 8 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Moment arm. R = x × y. Correct x to 8 − 2 = 6. Then 6 × 1 = 6.
   concept: Moment arm
@@ -400,7 +395,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 9. The original x of 5 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Moment arm. R = x × y. Correct x to 5 − 2 = 3. Then 3 × 9 = 27.
   concept: Moment arm
@@ -413,7 +408,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 3. The original x of 5 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Moment arm. R = x × y. Correct x to 5 − 2 = 3. Then 3 × 3 = 9.
   concept: Moment arm
@@ -426,7 +421,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 2. The original x of 7 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Moment arm. R = x × y. Correct x to 7 − 2 = 5. Then 5 × 2 = 10.
   concept: Moment arm
@@ -439,7 +434,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 9. The original x of 9 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Moment arm. R = x × y. Correct x to 9 − 2 = 7. Then 7 × 9 = 63.
   concept: Moment arm
@@ -452,7 +447,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 6. The original x of 3 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Moment arm. R = x × y. Correct x to 3 − 2 = 1. Then 1 × 6 = 6.
   concept: Moment arm
@@ -465,7 +460,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 6. The original x of 6 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Moment arm. R = x × y. Correct x to 6 − 2 = 4. Then 4 × 6 = 24.
   concept: Moment arm
@@ -478,7 +473,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 1. The original x of 11 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Moment arm. R = x × y. Correct x to 11 − 2 = 9. Then 9 × 1 = 9.
   concept: Moment arm
@@ -491,7 +486,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 2. The original x of 9 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Moment arm. R = x × y. Correct x to 9 − 2 = 7. Then 7 × 2 = 14.
   concept: Moment arm
@@ -504,7 +499,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 1. The original x of 6 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Moment arm. R = x × y. Correct x to 6 − 2 = 4. Then 4 × 1 = 4.
   concept: Moment arm

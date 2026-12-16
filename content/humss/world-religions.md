@@ -7,10 +7,7 @@ summary: A written teaching and a participant’s account answer different quest
 objectives:
 - Compare an institutional description with a participant account without treating either as universal.
 - Define the comparison, then match source types, then qualify the conclusion.
-formulas:
-- name: Who can speak for a tradition?
-  expr: Define the comparison → match source types → qualify the conclusion
-  when: Compare an institutional description with a participant account without treating either as universal.
+formulas: []
 key_terms:
 - term: Doctrine
   definition: Articulated teaching within a tradition.
@@ -858,3 +855,9 @@ Compare “A practitioner describes prayer using local terms” and “An outsid
 One interview cannot represent every member. Avoid scoring traditions against the assumptions of another tradition.
 
 A careful comparison could say that both handbooks mention shared meals while the interviewed participants describe different reasons for attending. It would overreach to claim that one community values family more strongly. Interview settings, the questions asked and the participants’ roles can shape the emphasis. Include a statement about whose perspective remains missing before drawing a conclusion about the whole tradition.
+
+## Method checklist
+
+Compare an institutional description with a participant account without treating either as universal.
+
+Define the comparison → match source types → qualify the conclusion.

@@ -7,10 +7,7 @@ summary: A summary preserves the author’s main position and its limits. A prof
 objectives:
 - Preserve the strength of an academic finding while requesting a specific workplace decision.
 - Attribute the claim, then preserve its scope, then identify the requested decision.
-formulas:
-- name: Turn a finding into a decision memo
-  expr: Attribute the claim → preserve its scope → identify the requested decision
-  when: Preserve the strength of an academic finding while requesting a specific workplace decision.
+formulas: []
 key_terms:
 - term: Attribution
   definition: Explicit identification of a claim’s source.
@@ -856,3 +853,9 @@ Compare “The review integrates three studies into a shared explanation” and 
 Paraphrasing changes the wording while credit remains due. Never upgrade an association into a proven cause.
 
 A recipient responsible for approval will also need the expected burden. Specify who distributes the forms, how long the trial lasts and who compares the results. A methods appendix can carry the detailed counting rules. The memo should still name the unit of comparison so a reduction in total errors cannot be mistaken for an improvement when fewer forms were submitted.
+
+## Method checklist
+
+Preserve the strength of an academic finding while requesting a specific workplace decision.
+
+Attribute the claim → preserve its scope → identify the requested decision.

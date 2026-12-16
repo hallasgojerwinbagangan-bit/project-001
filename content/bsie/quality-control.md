@@ -11,9 +11,6 @@ formulas:
 - name: Attribute proportion
   expr: R = x/(x+y)
   when: Find the sample fraction nonconforming. x = rejected units. y = accepted units.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Nonconforming unit
   definition: Item that fails at least one specified requirement.
@@ -73,7 +70,7 @@ quiz:
   concept: Quality Control
 - id: model-1
   difficulty: easy
-  question: Find the sample fraction nonconforming. x = rejected units. y = accepted units. Use x = 2 and y = 2. Give the number only, rounded to three decimal places if needed.
+  question: Find the sample fraction nonconforming. x = rejected units. y = accepted units. Use x = 2 and y = 2. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Attribute proportion. R = x/(x+y). 2/(2+2) = 0.5
   concept: Attribute proportion
@@ -85,7 +82,7 @@ quiz:
   - D. -0.5
 - id: model-2
   difficulty: easy
-  question: Find the sample fraction nonconforming. x = rejected units. y = accepted units. Use x = 2 and y = 1. Give the number only, rounded to three decimal places if needed.
+  question: Find the sample fraction nonconforming. x = rejected units. y = accepted units. Use x = 2 and y = 1. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Attribute proportion. R = x/(x+y). 2/(2+1) = 0.667
   concept: Attribute proportion
@@ -97,7 +94,7 @@ quiz:
   - D. 0.333
 - id: model-3
   difficulty: easy
-  question: Find the sample fraction nonconforming. x = rejected units. y = accepted units. Use x = 9 and y = 1. Give the number only, rounded to three decimal places if needed.
+  question: Find the sample fraction nonconforming. x = rejected units. y = accepted units. Use x = 9 and y = 1. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Attribute proportion. R = x/(x+y). 9/(9+1) = 0.9
   concept: Attribute proportion
@@ -109,7 +106,7 @@ quiz:
   - D. 0.9
 - id: model-4
   difficulty: easy
-  question: Find the sample fraction nonconforming. x = rejected units. y = accepted units. Use x = 7 and y = 9. Give the number only, rounded to three decimal places if needed.
+  question: Find the sample fraction nonconforming. x = rejected units. y = accepted units. Use x = 7 and y = 9. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Attribute proportion. R = x/(x+y). 7/(7+9) = 0.438
   concept: Attribute proportion
@@ -121,7 +118,7 @@ quiz:
   - D. 2.438
 - id: model-5
   difficulty: easy
-  question: Find the sample fraction nonconforming. x = rejected units. y = accepted units. Use x = 8 and y = 9. Give the number only, rounded to three decimal places if needed.
+  question: Find the sample fraction nonconforming. x = rejected units. y = accepted units. Use x = 8 and y = 9. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Attribute proportion. R = x/(x+y). 8/(8+9) = 0.471
   concept: Attribute proportion
@@ -133,7 +130,7 @@ quiz:
   - D. 3.471
 - id: model-6
   difficulty: easy
-  question: Find the sample fraction nonconforming. x = rejected units. y = accepted units. Use x = 5 and y = 6. Give the number only, rounded to three decimal places if needed.
+  question: Find the sample fraction nonconforming. x = rejected units. y = accepted units. Use x = 5 and y = 6. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Attribute proportion. R = x/(x+y). 5/(5+6) = 0.455
   concept: Attribute proportion
@@ -145,7 +142,7 @@ quiz:
   - D. 0.455
 - id: model-7
   difficulty: easy
-  question: Find the sample fraction nonconforming. x = rejected units. y = accepted units. Use x = 9 and y = 6. Give the number only, rounded to three decimal places if needed.
+  question: Find the sample fraction nonconforming. x = rejected units. y = accepted units. Use x = 9 and y = 6. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Attribute proportion. R = x/(x+y). 9/(9+6) = 0.6
   concept: Attribute proportion
@@ -157,7 +154,7 @@ quiz:
   - D. 0.4
 - id: model-8
   difficulty: easy
-  question: Find the sample fraction nonconforming. x = rejected units. y = accepted units. Use x = 7 and y = 1. Give the number only, rounded to three decimal places if needed.
+  question: Find the sample fraction nonconforming. x = rejected units. y = accepted units. Use x = 7 and y = 1. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Attribute proportion. R = x/(x+y). 7/(7+1) = 0.875
   concept: Attribute proportion
@@ -169,7 +166,7 @@ quiz:
   - D. 8
 - id: model-9
   difficulty: easy
-  question: Find the sample fraction nonconforming. x = rejected units. y = accepted units. Use x = 8 and y = 2. Give the number only, rounded to three decimal places if needed.
+  question: Find the sample fraction nonconforming. x = rejected units. y = accepted units. Use x = 8 and y = 2. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Attribute proportion. R = x/(x+y). 8/(8+2) = 0.8
   concept: Attribute proportion
@@ -181,7 +178,7 @@ quiz:
   - D. 1.8
 - id: model-10
   difficulty: easy
-  question: Find the sample fraction nonconforming. x = rejected units. y = accepted units. Use x = 2 and y = 7. Give the number only, rounded to three decimal places if needed.
+  question: Find the sample fraction nonconforming. x = rejected units. y = accepted units. Use x = 2 and y = 7. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Attribute proportion. R = x/(x+y). 2/(2+7) = 0.222
   concept: Attribute proportion
@@ -194,7 +191,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the sample fraction nonconforming. x = rejected units. y = accepted units. The recorded y is 9. The original x of 8 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Attribute proportion. R = x/(x+y). Correct x to 8 − 2 = 6. Then 6/(6+9) = 0.4.
   concept: Attribute proportion
@@ -207,7 +204,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the sample fraction nonconforming. x = rejected units. y = accepted units. The recorded y is 1. The original x of 3 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Attribute proportion. R = x/(x+y). Correct x to 3 − 2 = 1. Then 1/(1+1) = 0.5.
   concept: Attribute proportion
@@ -220,7 +217,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the sample fraction nonconforming. x = rejected units. y = accepted units. The recorded y is 5. The original x of 11 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Attribute proportion. R = x/(x+y). Correct x to 11 − 2 = 9. Then 9/(9+5) = 0.643.
   concept: Attribute proportion
@@ -233,7 +230,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the sample fraction nonconforming. x = rejected units. y = accepted units. The recorded y is 1. The original x of 7 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Attribute proportion. R = x/(x+y). Correct x to 7 − 2 = 5. Then 5/(5+1) = 0.833.
   concept: Attribute proportion
@@ -246,7 +243,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the sample fraction nonconforming. x = rejected units. y = accepted units. The recorded y is 7. The original x of 7 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Attribute proportion. R = x/(x+y). Correct x to 7 − 2 = 5. Then 5/(5+7) = 0.417.
   concept: Attribute proportion
@@ -259,7 +256,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the sample fraction nonconforming. x = rejected units. y = accepted units. The recorded y is 8. The original x of 8 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Attribute proportion. R = x/(x+y). Correct x to 8 − 2 = 6. Then 6/(6+8) = 0.429.
   concept: Attribute proportion
@@ -272,7 +269,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the sample fraction nonconforming. x = rejected units. y = accepted units. The recorded y is 3. The original x of 10 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Attribute proportion. R = x/(x+y). Correct x to 10 − 2 = 8. Then 8/(8+3) = 0.727.
   concept: Attribute proportion
@@ -285,7 +282,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the sample fraction nonconforming. x = rejected units. y = accepted units. The recorded y is 1. The original x of 6 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Attribute proportion. R = x/(x+y). Correct x to 6 − 2 = 4. Then 4/(4+1) = 0.8.
   concept: Attribute proportion
@@ -298,7 +295,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the sample fraction nonconforming. x = rejected units. y = accepted units. The recorded y is 4. The original x of 7 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Attribute proportion. R = x/(x+y). Correct x to 7 − 2 = 5. Then 5/(5+4) = 0.556.
   concept: Attribute proportion
@@ -311,7 +308,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the sample fraction nonconforming. x = rejected units. y = accepted units. The recorded y is 1. The original x of 8 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Attribute proportion. R = x/(x+y). Correct x to 8 − 2 = 6. Then 6/(6+1) = 0.857.
   concept: Attribute proportion
@@ -324,7 +321,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the sample fraction nonconforming. x = rejected units. y = accepted units. The recorded y is 6. The original x of 8 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Attribute proportion. R = x/(x+y). Correct x to 8 − 2 = 6. Then 6/(6+6) = 0.5.
   concept: Attribute proportion
@@ -337,7 +334,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the sample fraction nonconforming. x = rejected units. y = accepted units. The recorded y is 9. The original x of 6 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Attribute proportion. R = x/(x+y). Correct x to 6 − 2 = 4. Then 4/(4+9) = 0.308.
   concept: Attribute proportion
@@ -350,7 +347,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the sample fraction nonconforming. x = rejected units. y = accepted units. The recorded y is 2. The original x of 11 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Attribute proportion. R = x/(x+y). Correct x to 11 − 2 = 9. Then 9/(9+2) = 0.818.
   concept: Attribute proportion
@@ -363,7 +360,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the sample fraction nonconforming. x = rejected units. y = accepted units. The recorded y is 6. The original x of 4 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Attribute proportion. R = x/(x+y). Correct x to 4 − 2 = 2. Then 2/(2+6) = 0.25.
   concept: Attribute proportion
@@ -376,7 +373,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the sample fraction nonconforming. x = rejected units. y = accepted units. The recorded y is 8. The original x of 7 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Attribute proportion. R = x/(x+y). Correct x to 7 − 2 = 5. Then 5/(5+8) = 0.385.
   concept: Attribute proportion
@@ -389,7 +386,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the sample fraction nonconforming. x = rejected units. y = accepted units. The recorded y is 5. The original x of 9 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Attribute proportion. R = x/(x+y). Correct x to 9 − 2 = 7. Then 7/(7+5) = 0.583.
   concept: Attribute proportion
@@ -402,7 +399,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the sample fraction nonconforming. x = rejected units. y = accepted units. The recorded y is 2. The original x of 9 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Attribute proportion. R = x/(x+y). Correct x to 9 − 2 = 7. Then 7/(7+2) = 0.778.
   concept: Attribute proportion
@@ -415,7 +412,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the sample fraction nonconforming. x = rejected units. y = accepted units. The recorded y is 5. The original x of 10 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Attribute proportion. R = x/(x+y). Correct x to 10 − 2 = 8. Then 8/(8+5) = 0.615.
   concept: Attribute proportion
@@ -428,7 +425,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the sample fraction nonconforming. x = rejected units. y = accepted units. The recorded y is 7. The original x of 8 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Attribute proportion. R = x/(x+y). Correct x to 8 − 2 = 6. Then 6/(6+7) = 0.462.
   concept: Attribute proportion
@@ -441,7 +438,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the sample fraction nonconforming. x = rejected units. y = accepted units. The recorded y is 4. The original x of 6 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Attribute proportion. R = x/(x+y). Correct x to 6 − 2 = 4. Then 4/(4+4) = 0.5.
   concept: Attribute proportion
@@ -800,8 +797,6 @@ For a stable binomial process with fraction p and subgroup size n, the estimated
 ## Attribute proportion · nonconforming unit
 
 {{Nonconforming unit|Item that fails at least one specified requirement}}. Find the sample fraction nonconforming. x = rejected units. y = accepted units.
-
-With x = 6 and y = 3, the calculation gives `6/(6+3) = 0.667`. Hold y at 3 and raise x to 7. The result becomes `7/(7+3) = 0.7`. The change attributable to this one input under the stated model is **0.033**.
 
 Multiple flaws on one unit do not create multiple rejected units. Customer specification limits and process control limits answer different questions.
 

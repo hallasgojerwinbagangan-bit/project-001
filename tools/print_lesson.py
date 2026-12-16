@@ -3,7 +3,7 @@ from datetime import date
 from reportlab import rl_config
 
 rl_config.invariant = 1
-import json, yaml, html, re, io, fitz, qrcode
+import json, yaml, html, re, io, fitz
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import (
@@ -16,15 +16,10 @@ from reportlab.platypus import (
 )
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.pagesizes import A4
-from reportlab.lib.utils import ImageReader
 from reportlab.lib.colors import black
 import sys
 
 root = Path(__file__).resolve().parents[1]
-base = re.search(
-    r'id="canonical-link" rel="canonical" href="([^"]+)"',
-    (root / "index.html").read_text(encoding="utf8"),
-).group(1)
 for name, path in [("R", "Sans"), ("B", "Sans-Bold"), ("S", "Serif-Bold")]:
     pdfmetrics.registerFont(
         TTFont(name, "/usr/share/fonts/truetype/dejavu/DejaVu" + path + ".ttf")
@@ -79,13 +74,6 @@ def book(e):
     out = io.BytesIO()
     m, body = (root / e["path"]).read_text(encoding="utf-8").split("---", 2)[1:]
     m = yaml.safe_load(m)
-    uri = base + "#topic=" + m["id"]
-    qr = qrcode.make(uri)
-    buf = io.BytesIO()
-    qr.save(buf, format="PNG")
-    buf.seek(0)
-    image = ImageReader(buf)
-
     def footer(c, d):
         c.setFont("B", 9)
         c.drawString(45, 803, "HW   /   HALLWENG     •     STUDY COMPANION")
@@ -107,9 +95,7 @@ def book(e):
             .upper(),
         )
         c.setFont("R", 7)
-        c.drawString(45, 31, "Open online     /     #topic=" + m["id"])
-        c.linkURL(uri, (45, 26, 480, 55))
-        c.drawImage(image, 499, 8, 53, 53)
+        c.drawString(45, 31, "Topic reference     /     #topic=" + m["id"])
 
     doc = SimpleDocTemplate(
         out,
@@ -209,7 +195,9 @@ def book(e):
 if __name__ == "__main__":
     topics = {e["id"]: e for e in json.loads((root / "topics.json").read_bytes())}
     ids = sys.argv[1:]
-    if not ids or not all(k in topics for k in ids):
-        raise SystemExit("Specify one or more valid topic IDs.")
+    if not ids or (ids != ["--all"] and not all(k in topics for k in ids)):
+        raise SystemExit("Specify topic IDs or --all.")
+    if ids == ["--all"]:
+        ids = list(topics)
     for k in ids:
         print(k, book(topics[k]), "pages")

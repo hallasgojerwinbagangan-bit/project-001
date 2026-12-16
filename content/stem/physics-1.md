@@ -12,9 +12,6 @@ formulas:
 - name: Kinetic energy
   expr: R = x × y^2/2
   when: Find the translational kinetic energy in J. x = mass in kg. y = speed in m/s.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Kinetic energy
   definition: Energy associated with motion in a chosen frame.
@@ -76,7 +73,7 @@ quiz:
   concept: General Physics 1
 - id: model-1
   difficulty: easy
-  question: Find the translational kinetic energy in J. x = mass in kg. y = speed in m/s. Use x = 3 and y = 6. Give the number only, rounded to three decimal places if needed.
+  question: Find the translational kinetic energy in J. x = mass in kg. y = speed in m/s. Use x = 3 and y = 6. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Kinetic energy. R = x × y^2/2. 3 × 6^2/2 = 54
   concept: Kinetic energy
@@ -88,7 +85,7 @@ quiz:
   - D. 90
 - id: model-2
   difficulty: easy
-  question: Find the translational kinetic energy in J. x = mass in kg. y = speed in m/s. Use x = 7 and y = 5. Give the number only, rounded to three decimal places if needed.
+  question: Find the translational kinetic energy in J. x = mass in kg. y = speed in m/s. Use x = 7 and y = 5. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Kinetic energy. R = x × y^2/2. 7 × 5^2/2 = 87.5
   concept: Kinetic energy
@@ -100,7 +97,7 @@ quiz:
   - D. 87.5
 - id: model-3
   difficulty: easy
-  question: Find the translational kinetic energy in J. x = mass in kg. y = speed in m/s. Use x = 4 and y = 2. Give the number only, rounded to three decimal places if needed.
+  question: Find the translational kinetic energy in J. x = mass in kg. y = speed in m/s. Use x = 4 and y = 2. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Kinetic energy. R = x × y^2/2. 4 × 2^2/2 = 8
   concept: Kinetic energy
@@ -112,7 +109,7 @@ quiz:
   - D. 9
 - id: model-4
   difficulty: easy
-  question: Find the translational kinetic energy in J. x = mass in kg. y = speed in m/s. Use x = 2 and y = 6. Give the number only, rounded to three decimal places if needed.
+  question: Find the translational kinetic energy in J. x = mass in kg. y = speed in m/s. Use x = 2 and y = 6. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Kinetic energy. R = x × y^2/2. 2 × 6^2/2 = 36
   concept: Kinetic energy
@@ -124,7 +121,7 @@ quiz:
   - D. 12
 - id: model-5
   difficulty: easy
-  question: Find the translational kinetic energy in J. x = mass in kg. y = speed in m/s. Use x = 8 and y = 3. Give the number only, rounded to three decimal places if needed.
+  question: Find the translational kinetic energy in J. x = mass in kg. y = speed in m/s. Use x = 8 and y = 3. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Kinetic energy. R = x × y^2/2. 8 × 3^2/2 = 36
   concept: Kinetic energy
@@ -136,7 +133,7 @@ quiz:
   - D. 38
 - id: model-6
   difficulty: easy
-  question: Find the translational kinetic energy in J. x = mass in kg. y = speed in m/s. Use x = 5 and y = 6. Give the number only, rounded to three decimal places if needed.
+  question: Find the translational kinetic energy in J. x = mass in kg. y = speed in m/s. Use x = 5 and y = 6. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Kinetic energy. R = x × y^2/2. 5 × 6^2/2 = 90
   concept: Kinetic energy
@@ -148,7 +145,7 @@ quiz:
   - D. 126
 - id: model-7
   difficulty: easy
-  question: Find the translational kinetic energy in J. x = mass in kg. y = speed in m/s. Use x = 8 and y = 1. Give the number only, rounded to three decimal places if needed.
+  question: Find the translational kinetic energy in J. x = mass in kg. y = speed in m/s. Use x = 8 and y = 1. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Kinetic energy. R = x × y^2/2. 8 × 1^2/2 = 4
   concept: Kinetic energy
@@ -160,7 +157,7 @@ quiz:
   - D. 3
 - id: model-8
   difficulty: easy
-  question: Find the translational kinetic energy in J. x = mass in kg. y = speed in m/s. Use x = 3 and y = 8. Give the number only, rounded to three decimal places if needed.
+  question: Find the translational kinetic energy in J. x = mass in kg. y = speed in m/s. Use x = 3 and y = 8. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Kinetic energy. R = x × y^2/2. 3 × 8^2/2 = 96
   concept: Kinetic energy
@@ -172,7 +169,7 @@ quiz:
   - D. 97
 - id: model-9
   difficulty: easy
-  question: Find the translational kinetic energy in J. x = mass in kg. y = speed in m/s. Use x = 1 and y = 6. Give the number only, rounded to three decimal places if needed.
+  question: Find the translational kinetic energy in J. x = mass in kg. y = speed in m/s. Use x = 1 and y = 6. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Kinetic energy. R = x × y^2/2. 1 × 6^2/2 = 18
   concept: Kinetic energy
@@ -184,7 +181,7 @@ quiz:
   - D. 22
 - id: model-10
   difficulty: easy
-  question: Find the translational kinetic energy in J. x = mass in kg. y = speed in m/s. Use x = 7 and y = 6. Give the number only, rounded to three decimal places if needed.
+  question: Find the translational kinetic energy in J. x = mass in kg. y = speed in m/s. Use x = 7 and y = 6. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Kinetic energy. R = x × y^2/2. 7 × 6^2/2 = 126
   concept: Kinetic energy
@@ -197,7 +194,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the translational kinetic energy in J. x = mass in kg. y = speed in m/s. The recorded y is 1. The original x of 3 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Kinetic energy. R = x × y^2/2. Correct x to 3 − 2 = 1. Then 1 × 1^2/2 = 0.5.
   concept: Kinetic energy
@@ -210,7 +207,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the translational kinetic energy in J. x = mass in kg. y = speed in m/s. The recorded y is 5. The original x of 8 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Kinetic energy. R = x × y^2/2. Correct x to 8 − 2 = 6. Then 6 × 5^2/2 = 75.
   concept: Kinetic energy
@@ -223,7 +220,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the translational kinetic energy in J. x = mass in kg. y = speed in m/s. The recorded y is 8. The original x of 3 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Kinetic energy. R = x × y^2/2. Correct x to 3 − 2 = 1. Then 1 × 8^2/2 = 32.
   concept: Kinetic energy
@@ -236,7 +233,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the translational kinetic energy in J. x = mass in kg. y = speed in m/s. The recorded y is 7. The original x of 5 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Kinetic energy. R = x × y^2/2. Correct x to 5 − 2 = 3. Then 3 × 7^2/2 = 73.5.
   concept: Kinetic energy
@@ -249,7 +246,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the translational kinetic energy in J. x = mass in kg. y = speed in m/s. The recorded y is 9. The original x of 9 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Kinetic energy. R = x × y^2/2. Correct x to 9 − 2 = 7. Then 7 × 9^2/2 = 283.5.
   concept: Kinetic energy
@@ -262,7 +259,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the translational kinetic energy in J. x = mass in kg. y = speed in m/s. The recorded y is 4. The original x of 5 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Kinetic energy. R = x × y^2/2. Correct x to 5 − 2 = 3. Then 3 × 4^2/2 = 24.
   concept: Kinetic energy
@@ -275,7 +272,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the translational kinetic energy in J. x = mass in kg. y = speed in m/s. The recorded y is 5. The original x of 6 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Kinetic energy. R = x × y^2/2. Correct x to 6 − 2 = 4. Then 4 × 5^2/2 = 50.
   concept: Kinetic energy
@@ -288,7 +285,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the translational kinetic energy in J. x = mass in kg. y = speed in m/s. The recorded y is 7. The original x of 11 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Kinetic energy. R = x × y^2/2. Correct x to 11 − 2 = 9. Then 9 × 7^2/2 = 220.5.
   concept: Kinetic energy
@@ -301,7 +298,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the translational kinetic energy in J. x = mass in kg. y = speed in m/s. The recorded y is 3. The original x of 11 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Kinetic energy. R = x × y^2/2. Correct x to 11 − 2 = 9. Then 9 × 3^2/2 = 40.5.
   concept: Kinetic energy
@@ -314,7 +311,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the translational kinetic energy in J. x = mass in kg. y = speed in m/s. The recorded y is 1. The original x of 8 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Kinetic energy. R = x × y^2/2. Correct x to 8 − 2 = 6. Then 6 × 1^2/2 = 3.
   concept: Kinetic energy
@@ -327,7 +324,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the translational kinetic energy in J. x = mass in kg. y = speed in m/s. The recorded y is 2. The original x of 4 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Kinetic energy. R = x × y^2/2. Correct x to 4 − 2 = 2. Then 2 × 2^2/2 = 4.
   concept: Kinetic energy
@@ -340,7 +337,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the translational kinetic energy in J. x = mass in kg. y = speed in m/s. The recorded y is 1. The original x of 11 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Kinetic energy. R = x × y^2/2. Correct x to 11 − 2 = 9. Then 9 × 1^2/2 = 4.5.
   concept: Kinetic energy
@@ -353,7 +350,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the translational kinetic energy in J. x = mass in kg. y = speed in m/s. The recorded y is 9. The original x of 5 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Kinetic energy. R = x × y^2/2. Correct x to 5 − 2 = 3. Then 3 × 9^2/2 = 121.5.
   concept: Kinetic energy
@@ -366,7 +363,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the translational kinetic energy in J. x = mass in kg. y = speed in m/s. The recorded y is 2. The original x of 5 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Kinetic energy. R = x × y^2/2. Correct x to 5 − 2 = 3. Then 3 × 2^2/2 = 6.
   concept: Kinetic energy
@@ -379,7 +376,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the translational kinetic energy in J. x = mass in kg. y = speed in m/s. The recorded y is 3. The original x of 8 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Kinetic energy. R = x × y^2/2. Correct x to 8 − 2 = 6. Then 6 × 3^2/2 = 27.
   concept: Kinetic energy
@@ -392,7 +389,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the translational kinetic energy in J. x = mass in kg. y = speed in m/s. The recorded y is 2. The original x of 11 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Kinetic energy. R = x × y^2/2. Correct x to 11 − 2 = 9. Then 9 × 2^2/2 = 18.
   concept: Kinetic energy
@@ -405,7 +402,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the translational kinetic energy in J. x = mass in kg. y = speed in m/s. The recorded y is 4. The original x of 6 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Kinetic energy. R = x × y^2/2. Correct x to 6 − 2 = 4. Then 4 × 4^2/2 = 32.
   concept: Kinetic energy
@@ -418,7 +415,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the translational kinetic energy in J. x = mass in kg. y = speed in m/s. The recorded y is 8. The original x of 7 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Kinetic energy. R = x × y^2/2. Correct x to 7 − 2 = 5. Then 5 × 8^2/2 = 160.
   concept: Kinetic energy
@@ -431,7 +428,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the translational kinetic energy in J. x = mass in kg. y = speed in m/s. The recorded y is 3. The original x of 7 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Kinetic energy. R = x × y^2/2. Correct x to 7 − 2 = 5. Then 5 × 3^2/2 = 22.5.
   concept: Kinetic energy
@@ -444,7 +441,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the translational kinetic energy in J. x = mass in kg. y = speed in m/s. The recorded y is 1. The original x of 6 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Kinetic energy. R = x × y^2/2. Correct x to 6 − 2 = 4. Then 4 × 1^2/2 = 2.
   concept: Kinetic energy
@@ -802,8 +799,6 @@ For a particle, net work equals final kinetic energy minus initial kinetic energ
 ## Kinetic energy · kinetic energy
 
 {{Kinetic energy|Energy associated with motion in a chosen frame}}. Find the translational kinetic energy in J. x = mass in kg. y = speed in m/s.
-
-With x = 6 and y = 3, the calculation gives `6 × 3^2/2 = 27`. Hold y at 3 and raise x to 7. The result becomes `7 × 3^2/2 = 31.5`. The change attributable to this one input under the stated model is **4.5**.
 
 Doubling speed quadruples energy at unchanged mass. Direction does not change this scalar.
 

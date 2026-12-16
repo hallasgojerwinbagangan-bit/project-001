@@ -16,10 +16,7 @@ sources:
 order: 1
 capabilities:
   assessments: true
-formulas:
-- name: Clause audit
-  expr: Subject head → finite verb → agreement → intended actor
-  when: Use when a long noun phrase or a relative clause stands between a subject and its verb.
+formulas: []
 key_terms:
 - term: Subject–verb agreement
   definition: The grammatical relationship between a subject and its finite verb. In the simple present, a third-person singular subject usually requires a different form from
@@ -50,9 +47,9 @@ quiz:
   concept: Grammar for clear meaning
 - id: case-mc-10
   difficulty: easy
-  question: Which lesson concept best fits this detail? “Although the results looked promising.”
+  question: Although the results looked promising. Identify the grammatical function or sentence problem. Choose one lesson term.
   answer: B
-  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence.
+  explanation: Although makes the clause dependent. Add the main clause giving the contrasting outcome.
   concept: Fragment
   variant: true
   choices:
@@ -62,17 +59,17 @@ quiz:
   - D. Finite verb
 - id: case-id-10
   difficulty: medium
-  question: Name the lesson concept illustrated by “Although the results looked promising.”. Use the reference term.
+  question: Although the results looked promising. Identify the grammatical function or sentence problem. Give one lesson term.
   answer: Fragment
-  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence.
+  explanation: Although makes the clause dependent. Add the main clause giving the contrasting outcome.
   concept: Fragment
   variant: true
   type: identification
 - id: case-mc-9
   difficulty: easy
-  question: Which lesson concept best fits this detail? “Because the office closed early.”
+  question: Because the office closed early. Identify the grammatical function or sentence problem. Choose one lesson term.
   answer: C
-  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence.
+  explanation: Because introduces a dependent clause. As punctuated, there is no main clause.
   concept: Fragment
   variant: true
   choices:
@@ -82,17 +79,17 @@ quiz:
   - D. Modifier
 - id: case-id-9
   difficulty: medium
-  question: Name the lesson concept illustrated by “Because the office closed early.”. Use the reference term.
+  question: Because the office closed early. Identify the grammatical function or sentence problem. Give one lesson term.
   answer: Fragment
-  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence.
+  explanation: Because introduces a dependent clause. As punctuated, there is no main clause.
   concept: Fragment
   variant: true
   type: identification
 - id: case-mc-0
   difficulty: easy
-  question: Which lesson concept best fits this detail? “In the box of files, box determines the number of the subject”
+  question: The box of files is near the door. Examine “box”. Identify the grammatical function or sentence problem. Choose one lesson term.
   answer: B
-  explanation: The defining feature of subject head is the following. Central noun controlling agreement.
+  explanation: Box heads the subject. “Files” is inside the modifying phrase.
   concept: Subject head
   variant: true
   choices:
@@ -102,17 +99,17 @@ quiz:
   - D. Modifier
 - id: case-id-0
   difficulty: medium
-  question: Name the lesson concept illustrated by “In the box of files, box determines the number of the subject”. Use the reference term.
+  question: The box of files is near the door. Examine “box”. Identify the grammatical function or sentence problem. Give one lesson term.
   answer: Subject head
-  explanation: The defining feature of subject head is the following. Central noun controlling agreement.
+  explanation: Box heads the subject. “Files” is inside the modifying phrase.
   concept: Subject head
   variant: true
   type: identification
 - id: case-mc-11
   difficulty: easy
-  question: Which lesson concept best fits this detail? “When the final bell rang.”
+  question: When the final bell rang. Identify the grammatical function or sentence problem. Choose one lesson term.
   answer: B
-  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence.
+  explanation: When introduces a time clause. The fragment never says what happened at that time.
   concept: Fragment
   variant: true
   choices:
@@ -122,17 +119,17 @@ quiz:
   - D. Subject head
 - id: case-id-11
   difficulty: medium
-  question: Name the lesson concept illustrated by “When the final bell rang.”. Use the reference term.
+  question: When the final bell rang. Identify the grammatical function or sentence problem. Give one lesson term.
   answer: Fragment
-  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence.
+  explanation: When introduces a time clause. The fragment never says what happened at that time.
   concept: Fragment
   variant: true
   type: identification
 - id: case-mc-3
   difficulty: easy
-  question: Which lesson concept best fits this detail? “In the team works, works marks present tense”
+  question: The team works on Mondays. Examine “works”. Identify the grammatical function or sentence problem. Choose one lesson term.
   answer: D
-  explanation: The defining feature of finite verb is the following. Verb marked for tense or linked to subject agreement.
+  explanation: Works carries tense and agrees with “team”.
   concept: Finite verb
   variant: true
   choices:
@@ -142,17 +139,17 @@ quiz:
   - D. Finite verb
 - id: case-id-3
   difficulty: medium
-  question: Name the lesson concept illustrated by “In the team works, works marks present tense”. Use the reference term.
+  question: The team works on Mondays. Examine “works”. Identify the grammatical function or sentence problem. Give one lesson term.
   answer: Finite verb
-  explanation: The defining feature of finite verb is the following. Verb marked for tense or linked to subject agreement.
+  explanation: Works carries tense and agrees with “team”.
   concept: Finite verb
   variant: true
   type: identification
 - id: case-mc-8
   difficulty: easy
-  question: Which lesson concept best fits this detail? “In the report from Cebu, from Cebu describes report”
+  question: The report from Cebu arrived yesterday. Examine “from Cebu”. Identify the grammatical function or sentence problem. Choose one lesson term.
   answer: D
-  explanation: The defining feature of modifier is the following. Word or phrase describing another expression.
+  explanation: From Cebu modifies report by indicating its origin.
   concept: Modifier
   variant: true
   choices:
@@ -162,9 +159,9 @@ quiz:
   - D. Modifier
 - id: case-mc-4
   difficulty: easy
-  question: Which lesson concept best fits this detail? “In she walked, walked expresses past tense”
+  question: She walked to the office. Examine “walked”. Identify the grammatical function or sentence problem. Choose one lesson term.
   answer: A
-  explanation: The defining feature of finite verb is the following. Verb marked for tense or linked to subject agreement.
+  explanation: Walked carries past tense and supplies the verb of the main clause.
   concept: Finite verb
   variant: true
   choices:
@@ -174,9 +171,9 @@ quiz:
   - D. Fragment
 - id: case-mc-2
   difficulty: easy
-  question: Which lesson concept best fits this detail? “In the price of books, price controls agreement”
+  question: The price of books varies by shop. Examine “price”. Identify the grammatical function or sentence problem. Choose one lesson term.
   answer: C
-  explanation: The defining feature of subject head is the following. Central noun controlling agreement.
+  explanation: Price controls the verb “varies”. “Books” belongs to the prepositional phrase.
   concept: Subject head
   variant: true
   choices:
@@ -186,9 +183,9 @@ quiz:
   - D. Modifier
 - id: case-mc-1
   difficulty: easy
-  question: Which lesson concept best fits this detail? “In the stack of papers, stack controls agreement”
+  question: The stack of papers is on the desk. Examine “stack”. Identify the grammatical function or sentence problem. Choose one lesson term.
   answer: B
-  explanation: The defining feature of subject head is the following. Central noun controlling agreement.
+  explanation: The singular head stack controls “is”.
   concept: Subject head
   variant: true
   choices:
@@ -198,9 +195,9 @@ quiz:
   - D. Fragment
 - id: case-mc-6
   difficulty: easy
-  question: Which lesson concept best fits this detail? “In the file on the desk, on the desk identifies the file”
+  question: The file on the desk is ready. Examine “on the desk”. Identify the grammatical function or sentence problem. Choose one lesson term.
   answer: C
-  explanation: The defining feature of modifier is the following. Word or phrase describing another expression.
+  explanation: On the desk modifies file and identifies which one.
   concept: Modifier
   variant: true
   choices:
@@ -210,9 +207,9 @@ quiz:
   - D. Fragment
 - id: case-mc-5
   difficulty: easy
-  question: Which lesson concept best fits this detail? “In he knows, knows agrees with he”
+  question: He knows the route. Examine “knows”. Identify the grammatical function or sentence problem. Choose one lesson term.
   answer: C
-  explanation: The defining feature of finite verb is the following. Verb marked for tense or linked to subject agreement.
+  explanation: Knows carries present tense and agrees with “he”.
   concept: Finite verb
   variant: true
   choices:
@@ -222,9 +219,9 @@ quiz:
   - D. Modifier
 - id: case-mc-7
   difficulty: easy
-  question: Which lesson concept best fits this detail? “In the red folder, red describes folder”
+  question: The red folder is missing. Examine “red”. Identify the grammatical function or sentence problem. Choose one lesson term.
   answer: C
-  explanation: The defining feature of modifier is the following. Word or phrase describing another expression.
+  explanation: Red modifies folder by describing its colour.
   concept: Modifier
   variant: true
   choices:
@@ -234,10 +231,10 @@ quiz:
   - D. Finite verb
 - id: contrast-8-4
   difficulty: medium
-  question: Classify both details in order. First, “In the report from Cebu, from Cebu describes report” Second, “In she walked, walked expresses past tense”
+  question: 'A: The report from Cebu arrived yesterday. Examine “from Cebu”. B: She walked to the office. Examine “walked”. Give the lesson term for A and then B, separated
+    by a slash.'
   answer: C
-  explanation: The defining feature of modifier is the following. Word or phrase describing another expression. The defining feature of finite verb is the following. Verb marked
-    for tense or linked to subject agreement.
+  explanation: 'A: From Cebu modifies report by indicating its origin. B: Walked carries past tense and supplies the verb of the main clause.'
   concept: Modifier
   variant: true
   choices:
@@ -247,10 +244,9 @@ quiz:
   - D. Subject head / Modifier
 - id: contrast-1-10
   difficulty: medium
-  question: Classify both details in order. First, “In the stack of papers, stack controls agreement” Second, “Although the results looked promising.”
+  question: 'A: The stack of papers is on the desk. Examine “stack”. B: Although the results looked promising. Give the lesson term for A and then B, separated by a slash.'
   answer: D
-  explanation: The defining feature of subject head is the following. Central noun controlling agreement. The defining feature of fragment is the following. Incomplete unit
-    punctuated as a sentence.
+  explanation: 'A: The singular head stack controls “is”. B: Although makes the clause dependent. Add the main clause giving the contrasting outcome.'
   concept: Subject head
   variant: true
   choices:
@@ -260,10 +256,9 @@ quiz:
   - D. Subject head / Fragment
 - id: contrast-9-3
   difficulty: medium
-  question: Classify both details in order. First, “Because the office closed early.” Second, “In the team works, works marks present tense”
+  question: 'A: Because the office closed early. B: The team works on Mondays. Examine “works”. Give the lesson term for A and then B, separated by a slash.'
   answer: A
-  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence. The defining feature of finite verb is the following. Verb marked
-    for tense or linked to subject agreement.
+  explanation: 'A: Because introduces a dependent clause. As punctuated, there is no main clause. B: Works carries tense and agrees with “team”.'
   concept: Fragment
   variant: true
   choices:
@@ -273,10 +268,9 @@ quiz:
   - D. Modifier / Subject head
 - id: contrast-0-9
   difficulty: medium
-  question: Classify both details in order. First, “In the box of files, box determines the number of the subject” Second, “Because the office closed early.”
+  question: 'A: The box of files is near the door. Examine “box”. B: Because the office closed early. Give the lesson term for A and then B, separated by a slash.'
   answer: A
-  explanation: The defining feature of subject head is the following. Central noun controlling agreement. The defining feature of fragment is the following. Incomplete unit
-    punctuated as a sentence.
+  explanation: 'A: Box heads the subject. “Files” is inside the modifying phrase. B: Because introduces a dependent clause. As punctuated, there is no main clause.'
   concept: Subject head
   variant: true
   choices:
@@ -286,10 +280,9 @@ quiz:
   - D. Subject head / Modifier
 - id: contrast-11-7
   difficulty: medium
-  question: Classify both details in order. First, “When the final bell rang.” Second, “In the red folder, red describes folder”
+  question: 'A: When the final bell rang. B: The red folder is missing. Examine “red”. Give the lesson term for A and then B, separated by a slash.'
   answer: B
-  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence. The defining feature of modifier is the following. Word or phrase
-    describing another expression.
+  explanation: 'A: When introduces a time clause. The fragment never says what happened at that time. B: Red modifies folder by describing its colour.'
   concept: Fragment
   variant: true
   choices:
@@ -299,10 +292,9 @@ quiz:
   - D. Subject head / Modifier
 - id: contrast-1-9
   difficulty: medium
-  question: Classify both details in order. First, “In the stack of papers, stack controls agreement” Second, “Because the office closed early.”
+  question: 'A: The stack of papers is on the desk. Examine “stack”. B: Because the office closed early. Give the lesson term for A and then B, separated by a slash.'
   answer: D
-  explanation: The defining feature of subject head is the following. Central noun controlling agreement. The defining feature of fragment is the following. Incomplete unit
-    punctuated as a sentence.
+  explanation: 'A: The singular head stack controls “is”. B: Because introduces a dependent clause. As punctuated, there is no main clause.'
   concept: Subject head
   variant: true
   choices:
@@ -312,10 +304,9 @@ quiz:
   - D. Subject head / Fragment
 - id: contrast-5-1
   difficulty: medium
-  question: Classify both details in order. First, “In he knows, knows agrees with he” Second, “In the stack of papers, stack controls agreement”
+  question: 'A: He knows the route. Examine “knows”. B: The stack of papers is on the desk. Examine “stack”. Give the lesson term for A and then B, separated by a slash.'
   answer: C
-  explanation: The defining feature of finite verb is the following. Verb marked for tense or linked to subject agreement. The defining feature of subject head is the following.
-    Central noun controlling agreement.
+  explanation: 'A: Knows carries present tense and agrees with “he”. B: The singular head stack controls “is”.'
   concept: Finite verb
   variant: true
   choices:
@@ -325,10 +316,9 @@ quiz:
   - D. Finite verb / Fragment
 - id: contrast-11-5
   difficulty: medium
-  question: Classify both details in order. First, “When the final bell rang.” Second, “In he knows, knows agrees with he”
+  question: 'A: When the final bell rang. B: He knows the route. Examine “knows”. Give the lesson term for A and then B, separated by a slash.'
   answer: D
-  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence. The defining feature of finite verb is the following. Verb marked
-    for tense or linked to subject agreement.
+  explanation: 'A: When introduces a time clause. The fragment never says what happened at that time. B: Knows carries present tense and agrees with “he”.'
   concept: Fragment
   variant: true
   choices:
@@ -338,10 +328,9 @@ quiz:
   - D. Fragment / Finite verb
 - id: contrast-4-9
   difficulty: medium
-  question: Classify both details in order. First, “In she walked, walked expresses past tense” Second, “Because the office closed early.”
+  question: 'A: She walked to the office. Examine “walked”. B: Because the office closed early. Give the lesson term for A and then B, separated by a slash.'
   answer: C
-  explanation: The defining feature of finite verb is the following. Verb marked for tense or linked to subject agreement. The defining feature of fragment is the following.
-    Incomplete unit punctuated as a sentence.
+  explanation: 'A: Walked carries past tense and supplies the verb of the main clause. B: Because introduces a dependent clause. As punctuated, there is no main clause.'
   concept: Finite verb
   variant: true
   choices:
@@ -351,10 +340,10 @@ quiz:
   - D. Modifier / Finite verb
 - id: contrast-6-2
   difficulty: medium
-  question: Classify both details in order. First, “In the file on the desk, on the desk identifies the file” Second, “In the price of books, price controls agreement”
+  question: 'A: The file on the desk is ready. Examine “on the desk”. B: The price of books varies by shop. Examine “price”. Give the lesson term for A and then B, separated
+    by a slash.'
   answer: A
-  explanation: The defining feature of modifier is the following. Word or phrase describing another expression. The defining feature of subject head is the following. Central
-    noun controlling agreement.
+  explanation: 'A: On the desk modifies file and identifies which one. B: Price controls the verb “varies”. “Books” belongs to the prepositional phrase.'
   concept: Modifier
   variant: true
   choices:
@@ -364,10 +353,9 @@ quiz:
   - D. Fragment / Finite verb
 - id: contrast-7-4
   difficulty: medium
-  question: Classify both details in order. First, “In the red folder, red describes folder” Second, “In she walked, walked expresses past tense”
+  question: 'A: The red folder is missing. Examine “red”. B: She walked to the office. Examine “walked”. Give the lesson term for A and then B, separated by a slash.'
   answer: C
-  explanation: The defining feature of modifier is the following. Word or phrase describing another expression. The defining feature of finite verb is the following. Verb marked
-    for tense or linked to subject agreement.
+  explanation: 'A: Red modifies folder by describing its colour. B: Walked carries past tense and supplies the verb of the main clause.'
   concept: Modifier
   variant: true
   choices:
@@ -377,10 +365,9 @@ quiz:
   - D. Modifier / Fragment
 - id: contrast-10-7
   difficulty: medium
-  question: Classify both details in order. First, “Although the results looked promising.” Second, “In the red folder, red describes folder”
+  question: 'A: Although the results looked promising. B: The red folder is missing. Examine “red”. Give the lesson term for A and then B, separated by a slash.'
   answer: C
-  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence. The defining feature of modifier is the following. Word or phrase
-    describing another expression.
+  explanation: 'A: Although makes the clause dependent. Add the main clause giving the contrasting outcome. B: Red modifies folder by describing its colour.'
   concept: Fragment
   variant: true
   choices:
@@ -390,10 +377,9 @@ quiz:
   - D. Finite verb / Fragment
 - id: contrast-3-10
   difficulty: medium
-  question: Classify both details in order. First, “In the team works, works marks present tense” Second, “Although the results looked promising.”
+  question: 'A: The team works on Mondays. Examine “works”. B: Although the results looked promising. Give the lesson term for A and then B, separated by a slash.'
   answer: B
-  explanation: The defining feature of finite verb is the following. Verb marked for tense or linked to subject agreement. The defining feature of fragment is the following.
-    Incomplete unit punctuated as a sentence.
+  explanation: 'A: Works carries tense and agrees with “team”. B: Although makes the clause dependent. Add the main clause giving the contrasting outcome.'
   concept: Finite verb
   variant: true
   choices:
@@ -403,10 +389,9 @@ quiz:
   - D. Modifier / Finite verb
 - id: contrast-2-5
   difficulty: medium
-  question: Classify both details in order. First, “In the price of books, price controls agreement” Second, “In he knows, knows agrees with he”
+  question: 'A: The price of books varies by shop. Examine “price”. B: He knows the route. Examine “knows”. Give the lesson term for A and then B, separated by a slash.'
   answer: B
-  explanation: The defining feature of subject head is the following. Central noun controlling agreement. The defining feature of finite verb is the following. Verb marked
-    for tense or linked to subject agreement.
+  explanation: 'A: Price controls the verb “varies”. “Books” belongs to the prepositional phrase. B: Knows carries present tense and agrees with “he”.'
   concept: Subject head
   variant: true
   choices:
@@ -416,10 +401,9 @@ quiz:
   - D. Subject head / Fragment
 - id: contrast-4-1
   difficulty: medium
-  question: Classify both details in order. First, “In she walked, walked expresses past tense” Second, “In the stack of papers, stack controls agreement”
+  question: 'A: She walked to the office. Examine “walked”. B: The stack of papers is on the desk. Examine “stack”. Give the lesson term for A and then B, separated by a slash.'
   answer: A
-  explanation: The defining feature of finite verb is the following. Verb marked for tense or linked to subject agreement. The defining feature of subject head is the following.
-    Central noun controlling agreement.
+  explanation: 'A: Walked carries past tense and supplies the verb of the main clause. B: The singular head stack controls “is”.'
   concept: Finite verb
   variant: true
   choices:
@@ -429,10 +413,10 @@ quiz:
   - D. Finite verb / Fragment
 - id: contrast-8-0
   difficulty: medium
-  question: Classify both details in order. First, “In the report from Cebu, from Cebu describes report” Second, “In the box of files, box determines the number of the subject”
+  question: 'A: The report from Cebu arrived yesterday. Examine “from Cebu”. B: The box of files is near the door. Examine “box”. Give the lesson term for A and then B, separated
+    by a slash.'
   answer: A
-  explanation: The defining feature of modifier is the following. Word or phrase describing another expression. The defining feature of subject head is the following. Central
-    noun controlling agreement.
+  explanation: 'A: From Cebu modifies report by indicating its origin. B: Box heads the subject. “Files” is inside the modifying phrase.'
   concept: Modifier
   variant: true
   choices:
@@ -442,10 +426,9 @@ quiz:
   - D. Finite verb / Subject head
 - id: contrast-10-0
   difficulty: medium
-  question: Classify both details in order. First, “Although the results looked promising.” Second, “In the box of files, box determines the number of the subject”
+  question: 'A: Although the results looked promising. B: The box of files is near the door. Examine “box”. Give the lesson term for A and then B, separated by a slash.'
   answer: C
-  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence. The defining feature of subject head is the following. Central noun
-    controlling agreement.
+  explanation: 'A: Although makes the clause dependent. Add the main clause giving the contrasting outcome. B: Box heads the subject. “Files” is inside the modifying phrase.'
   concept: Fragment
   variant: true
   choices:
@@ -455,10 +438,9 @@ quiz:
   - D. Subject head / Fragment
 - id: contrast-3-6
   difficulty: medium
-  question: Classify both details in order. First, “In the team works, works marks present tense” Second, “In the file on the desk, on the desk identifies the file”
+  question: 'A: The team works on Mondays. Examine “works”. B: The file on the desk is ready. Examine “on the desk”. Give the lesson term for A and then B, separated by a slash.'
   answer: A
-  explanation: The defining feature of finite verb is the following. Verb marked for tense or linked to subject agreement. The defining feature of modifier is the following.
-    Word or phrase describing another expression.
+  explanation: 'A: Works carries tense and agrees with “team”. B: On the desk modifies file and identifies which one.'
   concept: Finite verb
   variant: true
   choices:
@@ -468,10 +450,9 @@ quiz:
   - D. Modifier / Fragment
 - id: contrast-0-5
   difficulty: medium
-  question: Classify both details in order. First, “In the box of files, box determines the number of the subject” Second, “In he knows, knows agrees with he”
+  question: 'A: The box of files is near the door. Examine “box”. B: He knows the route. Examine “knows”. Give the lesson term for A and then B, separated by a slash.'
   answer: A
-  explanation: The defining feature of subject head is the following. Central noun controlling agreement. The defining feature of finite verb is the following. Verb marked
-    for tense or linked to subject agreement.
+  explanation: 'A: Box heads the subject. “Files” is inside the modifying phrase. B: Knows carries present tense and agrees with “he”.'
   concept: Subject head
   variant: true
   choices:
@@ -481,10 +462,9 @@ quiz:
   - D. Fragment / Subject head
 - id: contrast-11-0
   difficulty: medium
-  question: Classify both details in order. First, “When the final bell rang.” Second, “In the box of files, box determines the number of the subject”
+  question: 'A: When the final bell rang. B: The box of files is near the door. Examine “box”. Give the lesson term for A and then B, separated by a slash.'
   answer: A
-  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence. The defining feature of subject head is the following. Central noun
-    controlling agreement.
+  explanation: 'A: When introduces a time clause. The fragment never says what happened at that time. B: Box heads the subject. “Files” is inside the modifying phrase.'
   concept: Fragment
   variant: true
   choices:
@@ -494,301 +474,248 @@ quiz:
   - D. Finite verb / Fragment
 - id: contrast-4-2
   difficulty: hard
-  question: Classify both details in order. First, “In she walked, walked expresses past tense” Second, “In the price of books, price controls agreement” Use two reference
-    terms separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: 'A: She walked to the office. Examine “walked”. B: The price of books varies by shop. Examine “price”. Give the lesson term for A and then B, separated by a slash.'
   answer: Finite verb / Subject head
-  explanation: The defining feature of finite verb is the following. Verb marked for tense or linked to subject agreement. The defining feature of subject head is the following.
-    Central noun controlling agreement.
+  explanation: 'A: Walked carries past tense and supplies the verb of the main clause. B: Price controls the verb “varies”. “Books” belongs to the prepositional phrase.'
   concept: Finite verb
   variant: true
   type: identification
 - id: contrast-11-3
   difficulty: hard
-  question: Classify both details in order. First, “When the final bell rang.” Second, “In the team works, works marks present tense” Use two reference terms separated by /
-    . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: 'A: When the final bell rang. B: The team works on Mondays. Examine “works”. Give the lesson term for A and then B, separated by a slash.'
   answer: Fragment / Finite verb
-  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence. The defining feature of finite verb is the following. Verb marked
-    for tense or linked to subject agreement.
+  explanation: 'A: When introduces a time clause. The fragment never says what happened at that time. B: Works carries tense and agrees with “team”.'
   concept: Fragment
   variant: true
   type: identification
 - id: contrast-2-3
   difficulty: hard
-  question: Classify both details in order. First, “In the price of books, price controls agreement” Second, “In the team works, works marks present tense” Use two reference
-    terms separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: 'A: The price of books varies by shop. Examine “price”. B: The team works on Mondays. Examine “works”. Give the lesson term for A and then B, separated by a slash.'
   answer: Subject head / Finite verb
-  explanation: The defining feature of subject head is the following. Central noun controlling agreement. The defining feature of finite verb is the following. Verb marked
-    for tense or linked to subject agreement.
+  explanation: 'A: Price controls the verb “varies”. “Books” belongs to the prepositional phrase. B: Works carries tense and agrees with “team”.'
   concept: Subject head
   variant: true
   type: identification
 - id: contrast-3-8
   difficulty: hard
-  question: Classify both details in order. First, “In the team works, works marks present tense” Second, “In the report from Cebu, from Cebu describes report” Use two reference
-    terms separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: 'A: The team works on Mondays. Examine “works”. B: The report from Cebu arrived yesterday. Examine “from Cebu”. Give the lesson term for A and then B, separated
+    by a slash.'
   answer: Finite verb / Modifier
-  explanation: The defining feature of finite verb is the following. Verb marked for tense or linked to subject agreement. The defining feature of modifier is the following.
-    Word or phrase describing another expression.
+  explanation: 'A: Works carries tense and agrees with “team”. B: From Cebu modifies report by indicating its origin.'
   concept: Finite verb
   variant: true
   type: identification
 - id: contrast-9-7
   difficulty: hard
-  question: Classify both details in order. First, “Because the office closed early.” Second, “In the red folder, red describes folder” Use two reference terms separated by
-    / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: 'A: Because the office closed early. B: The red folder is missing. Examine “red”. Give the lesson term for A and then B, separated by a slash.'
   answer: Fragment / Modifier
-  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence. The defining feature of modifier is the following. Word or phrase
-    describing another expression.
+  explanation: 'A: Because introduces a dependent clause. As punctuated, there is no main clause. B: Red modifies folder by describing its colour.'
   concept: Fragment
   variant: true
   type: identification
 - id: contrast-2-10
   difficulty: hard
-  question: Classify both details in order. First, “In the price of books, price controls agreement” Second, “Although the results looked promising.” Use two reference terms
-    separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: 'A: The price of books varies by shop. Examine “price”. B: Although the results looked promising. Give the lesson term for A and then B, separated by a slash.'
   answer: Subject head / Fragment
-  explanation: The defining feature of subject head is the following. Central noun controlling agreement. The defining feature of fragment is the following. Incomplete unit
-    punctuated as a sentence.
+  explanation: 'A: Price controls the verb “varies”. “Books” belongs to the prepositional phrase. B: Although makes the clause dependent. Add the main clause giving the contrasting
+    outcome.'
   concept: Subject head
   variant: true
   type: identification
 - id: contrast-8-11
   difficulty: hard
-  question: Classify both details in order. First, “In the report from Cebu, from Cebu describes report” Second, “When the final bell rang.” Use two reference terms separated
-    by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: 'A: The report from Cebu arrived yesterday. Examine “from Cebu”. B: When the final bell rang. Give the lesson term for A and then B, separated by a slash.'
   answer: Modifier / Fragment
-  explanation: The defining feature of modifier is the following. Word or phrase describing another expression. The defining feature of fragment is the following. Incomplete
-    unit punctuated as a sentence.
+  explanation: 'A: From Cebu modifies report by indicating its origin. B: When introduces a time clause. The fragment never says what happened at that time.'
   concept: Modifier
   variant: true
   type: identification
 - id: contrast-6-10
   difficulty: hard
-  question: Classify both details in order. First, “In the file on the desk, on the desk identifies the file” Second, “Although the results looked promising.” Use two reference
-    terms separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: 'A: The file on the desk is ready. Examine “on the desk”. B: Although the results looked promising. Give the lesson term for A and then B, separated by a slash.'
   answer: Modifier / Fragment
-  explanation: The defining feature of modifier is the following. Word or phrase describing another expression. The defining feature of fragment is the following. Incomplete
-    unit punctuated as a sentence.
+  explanation: 'A: On the desk modifies file and identifies which one. B: Although makes the clause dependent. Add the main clause giving the contrasting outcome.'
   concept: Modifier
   variant: true
   type: identification
 - id: contrast-4-0
   difficulty: hard
-  question: Classify both details in order. First, “In she walked, walked expresses past tense” Second, “In the box of files, box determines the number of the subject” Use
-    two reference terms separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: 'A: She walked to the office. Examine “walked”. B: The box of files is near the door. Examine “box”. Give the lesson term for A and then B, separated by a slash.'
   answer: Finite verb / Subject head
-  explanation: The defining feature of finite verb is the following. Verb marked for tense or linked to subject agreement. The defining feature of subject head is the following.
-    Central noun controlling agreement.
+  explanation: 'A: Walked carries past tense and supplies the verb of the main clause. B: Box heads the subject. “Files” is inside the modifying phrase.'
   concept: Finite verb
   variant: true
   type: identification
 - id: contrast-8-1
   difficulty: hard
-  question: Classify both details in order. First, “In the report from Cebu, from Cebu describes report” Second, “In the stack of papers, stack controls agreement” Use two
-    reference terms separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: 'A: The report from Cebu arrived yesterday. Examine “from Cebu”. B: The stack of papers is on the desk. Examine “stack”. Give the lesson term for A and then B,
+    separated by a slash.'
   answer: Modifier / Subject head
-  explanation: The defining feature of modifier is the following. Word or phrase describing another expression. The defining feature of subject head is the following. Central
-    noun controlling agreement.
+  explanation: 'A: From Cebu modifies report by indicating its origin. B: The singular head stack controls “is”.'
   concept: Modifier
   variant: true
   type: identification
 - id: contrast-5-10
   difficulty: hard
-  question: Classify both details in order. First, “In he knows, knows agrees with he” Second, “Although the results looked promising.” Use two reference terms separated by
-    / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: 'A: He knows the route. Examine “knows”. B: Although the results looked promising. Give the lesson term for A and then B, separated by a slash.'
   answer: Finite verb / Fragment
-  explanation: The defining feature of finite verb is the following. Verb marked for tense or linked to subject agreement. The defining feature of fragment is the following.
-    Incomplete unit punctuated as a sentence.
+  explanation: 'A: Knows carries present tense and agrees with “he”. B: Although makes the clause dependent. Add the main clause giving the contrasting outcome.'
   concept: Finite verb
   variant: true
   type: identification
 - id: contrast-4-10
   difficulty: hard
-  question: Classify both details in order. First, “In she walked, walked expresses past tense” Second, “Although the results looked promising.” Use two reference terms separated
-    by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: 'A: She walked to the office. Examine “walked”. B: Although the results looked promising. Give the lesson term for A and then B, separated by a slash.'
   answer: Finite verb / Fragment
-  explanation: The defining feature of finite verb is the following. Verb marked for tense or linked to subject agreement. The defining feature of fragment is the following.
-    Incomplete unit punctuated as a sentence.
+  explanation: 'A: Walked carries past tense and supplies the verb of the main clause. B: Although makes the clause dependent. Add the main clause giving the contrasting outcome.'
   concept: Finite verb
   variant: true
   type: identification
 - id: contrast-1-7
   difficulty: hard
-  question: Classify both details in order. First, “In the stack of papers, stack controls agreement” Second, “In the red folder, red describes folder” Use two reference terms
-    separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: 'A: The stack of papers is on the desk. Examine “stack”. B: The red folder is missing. Examine “red”. Give the lesson term for A and then B, separated by a slash.'
   answer: Subject head / Modifier
-  explanation: The defining feature of subject head is the following. Central noun controlling agreement. The defining feature of modifier is the following. Word or phrase
-    describing another expression.
+  explanation: 'A: The singular head stack controls “is”. B: Red modifies folder by describing its colour.'
   concept: Subject head
   variant: true
   type: identification
 - id: contrast-1-6
   difficulty: hard
-  question: Classify both details in order. First, “In the stack of papers, stack controls agreement” Second, “In the file on the desk, on the desk identifies the file” Use
-    two reference terms separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: 'A: The stack of papers is on the desk. Examine “stack”. B: The file on the desk is ready. Examine “on the desk”. Give the lesson term for A and then B, separated
+    by a slash.'
   answer: Subject head / Modifier
-  explanation: The defining feature of subject head is the following. Central noun controlling agreement. The defining feature of modifier is the following. Word or phrase
-    describing another expression.
+  explanation: 'A: The singular head stack controls “is”. B: On the desk modifies file and identifies which one.'
   concept: Subject head
   variant: true
   type: identification
 - id: contrast-8-9
   difficulty: hard
-  question: Classify both details in order. First, “In the report from Cebu, from Cebu describes report” Second, “Because the office closed early.” Use two reference terms
-    separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: 'A: The report from Cebu arrived yesterday. Examine “from Cebu”. B: Because the office closed early. Give the lesson term for A and then B, separated by a slash.'
   answer: Modifier / Fragment
-  explanation: The defining feature of modifier is the following. Word or phrase describing another expression. The defining feature of fragment is the following. Incomplete
-    unit punctuated as a sentence.
+  explanation: 'A: From Cebu modifies report by indicating its origin. B: Because introduces a dependent clause. As punctuated, there is no main clause.'
   concept: Modifier
   variant: true
   type: identification
 - id: contrast-4-6
   difficulty: hard
-  question: Classify both details in order. First, “In she walked, walked expresses past tense” Second, “In the file on the desk, on the desk identifies the file” Use two reference
-    terms separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: 'A: She walked to the office. Examine “walked”. B: The file on the desk is ready. Examine “on the desk”. Give the lesson term for A and then B, separated by a slash.'
   answer: Finite verb / Modifier
-  explanation: The defining feature of finite verb is the following. Verb marked for tense or linked to subject agreement. The defining feature of modifier is the following.
-    Word or phrase describing another expression.
+  explanation: 'A: Walked carries past tense and supplies the verb of the main clause. B: On the desk modifies file and identifies which one.'
   concept: Finite verb
   variant: true
   type: identification
 - id: contrast-3-0
   difficulty: hard
-  question: Classify both details in order. First, “In the team works, works marks present tense” Second, “In the box of files, box determines the number of the subject” Use
-    two reference terms separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: 'A: The team works on Mondays. Examine “works”. B: The box of files is near the door. Examine “box”. Give the lesson term for A and then B, separated by a slash.'
   answer: Finite verb / Subject head
-  explanation: The defining feature of finite verb is the following. Verb marked for tense or linked to subject agreement. The defining feature of subject head is the following.
-    Central noun controlling agreement.
+  explanation: 'A: Works carries tense and agrees with “team”. B: Box heads the subject. “Files” is inside the modifying phrase.'
   concept: Finite verb
   variant: true
   type: identification
 - id: contrast-10-8
   difficulty: hard
-  question: Classify both details in order. First, “Although the results looked promising.” Second, “In the report from Cebu, from Cebu describes report” Use two reference
-    terms separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: 'A: Although the results looked promising. B: The report from Cebu arrived yesterday. Examine “from Cebu”. Give the lesson term for A and then B, separated by a
+    slash.'
   answer: Fragment / Modifier
-  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence. The defining feature of modifier is the following. Word or phrase
-    describing another expression.
+  explanation: 'A: Although makes the clause dependent. Add the main clause giving the contrasting outcome. B: From Cebu modifies report by indicating its origin.'
   concept: Fragment
   variant: true
   type: identification
 - id: contrast-9-2
   difficulty: hard
-  question: Classify both details in order. First, “Because the office closed early.” Second, “In the price of books, price controls agreement” Use two reference terms separated
-    by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: 'A: Because the office closed early. B: The price of books varies by shop. Examine “price”. Give the lesson term for A and then B, separated by a slash.'
   answer: Fragment / Subject head
-  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence. The defining feature of subject head is the following. Central noun
-    controlling agreement.
+  explanation: 'A: Because introduces a dependent clause. As punctuated, there is no main clause. B: Price controls the verb “varies”. “Books” belongs to the prepositional
+    phrase.'
   concept: Fragment
   variant: true
   type: identification
 - id: contrast-11-4
   difficulty: hard
-  question: Classify both details in order. First, “When the final bell rang.” Second, “In she walked, walked expresses past tense” Use two reference terms separated by / .
-    Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: 'A: When the final bell rang. B: She walked to the office. Examine “walked”. Give the lesson term for A and then B, separated by a slash.'
   answer: Fragment / Finite verb
-  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence. The defining feature of finite verb is the following. Verb marked
-    for tense or linked to subject agreement.
+  explanation: 'A: When introduces a time clause. The fragment never says what happened at that time. B: Walked carries past tense and supplies the verb of the main clause.'
   concept: Fragment
   variant: true
   type: identification
 - id: contrast-9-6
   difficulty: hard
-  question: Classify both details in order. First, “Because the office closed early.” Second, “In the file on the desk, on the desk identifies the file” Use two reference terms
-    separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: 'A: Because the office closed early. B: The file on the desk is ready. Examine “on the desk”. Give the lesson term for A and then B, separated by a slash.'
   answer: Fragment / Modifier
-  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence. The defining feature of modifier is the following. Word or phrase
-    describing another expression.
+  explanation: 'A: Because introduces a dependent clause. As punctuated, there is no main clause. B: On the desk modifies file and identifies which one.'
   concept: Fragment
   variant: true
   type: identification
 - id: contrast-3-7
   difficulty: hard
-  question: Classify both details in order. First, “In the team works, works marks present tense” Second, “In the red folder, red describes folder” Use two reference terms
-    separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: 'A: The team works on Mondays. Examine “works”. B: The red folder is missing. Examine “red”. Give the lesson term for A and then B, separated by a slash.'
   answer: Finite verb / Modifier
-  explanation: The defining feature of finite verb is the following. Verb marked for tense or linked to subject agreement. The defining feature of modifier is the following.
-    Word or phrase describing another expression.
+  explanation: 'A: Works carries tense and agrees with “team”. B: Red modifies folder by describing its colour.'
   concept: Finite verb
   variant: true
   type: identification
 - id: contrast-7-5
   difficulty: hard
-  question: Classify both details in order. First, “In the red folder, red describes folder” Second, “In he knows, knows agrees with he” Use two reference terms separated by
-    / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: 'A: The red folder is missing. Examine “red”. B: He knows the route. Examine “knows”. Give the lesson term for A and then B, separated by a slash.'
   answer: Modifier / Finite verb
-  explanation: The defining feature of modifier is the following. Word or phrase describing another expression. The defining feature of finite verb is the following. Verb marked
-    for tense or linked to subject agreement.
+  explanation: 'A: Red modifies folder by describing its colour. B: Knows carries present tense and agrees with “he”.'
   concept: Modifier
   variant: true
   type: identification
 - id: contrast-6-5
   difficulty: hard
-  question: Classify both details in order. First, “In the file on the desk, on the desk identifies the file” Second, “In he knows, knows agrees with he” Use two reference
-    terms separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: 'A: The file on the desk is ready. Examine “on the desk”. B: He knows the route. Examine “knows”. Give the lesson term for A and then B, separated by a slash.'
   answer: Modifier / Finite verb
-  explanation: The defining feature of modifier is the following. Word or phrase describing another expression. The defining feature of finite verb is the following. Verb marked
-    for tense or linked to subject agreement.
+  explanation: 'A: On the desk modifies file and identifies which one. B: Knows carries present tense and agrees with “he”.'
   concept: Modifier
   variant: true
   type: identification
 - id: contrast-11-1
   difficulty: hard
-  question: Classify both details in order. First, “When the final bell rang.” Second, “In the stack of papers, stack controls agreement” Use two reference terms separated
-    by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: 'A: When the final bell rang. B: The stack of papers is on the desk. Examine “stack”. Give the lesson term for A and then B, separated by a slash.'
   answer: Fragment / Subject head
-  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence. The defining feature of subject head is the following. Central noun
-    controlling agreement.
+  explanation: 'A: When introduces a time clause. The fragment never says what happened at that time. B: The singular head stack controls “is”.'
   concept: Fragment
   variant: true
   type: identification
 - id: contrast-7-2
   difficulty: hard
-  question: Classify both details in order. First, “In the red folder, red describes folder” Second, “In the price of books, price controls agreement” Use two reference terms
-    separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: 'A: The red folder is missing. Examine “red”. B: The price of books varies by shop. Examine “price”. Give the lesson term for A and then B, separated by a slash.'
   answer: Modifier / Subject head
-  explanation: The defining feature of modifier is the following. Word or phrase describing another expression. The defining feature of subject head is the following. Central
-    noun controlling agreement.
+  explanation: 'A: Red modifies folder by describing its colour. B: Price controls the verb “varies”. “Books” belongs to the prepositional phrase.'
   concept: Modifier
   variant: true
   type: identification
 - id: contrast-7-0
   difficulty: hard
-  question: Classify both details in order. First, “In the red folder, red describes folder” Second, “In the box of files, box determines the number of the subject” Use two
-    reference terms separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: 'A: The red folder is missing. Examine “red”. B: The box of files is near the door. Examine “box”. Give the lesson term for A and then B, separated by a slash.'
   answer: Modifier / Subject head
-  explanation: The defining feature of modifier is the following. Word or phrase describing another expression. The defining feature of subject head is the following. Central
-    noun controlling agreement.
+  explanation: 'A: Red modifies folder by describing its colour. B: Box heads the subject. “Files” is inside the modifying phrase.'
   concept: Modifier
   variant: true
   type: identification
 - id: contrast-1-3
   difficulty: hard
-  question: Classify both details in order. First, “In the stack of papers, stack controls agreement” Second, “In the team works, works marks present tense” Use two reference
-    terms separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: 'A: The stack of papers is on the desk. Examine “stack”. B: The team works on Mondays. Examine “works”. Give the lesson term for A and then B, separated by a slash.'
   answer: Subject head / Finite verb
-  explanation: The defining feature of subject head is the following. Central noun controlling agreement. The defining feature of finite verb is the following. Verb marked
-    for tense or linked to subject agreement.
+  explanation: 'A: The singular head stack controls “is”. B: Works carries tense and agrees with “team”.'
   concept: Subject head
   variant: true
   type: identification
 - id: contrast-8-2
   difficulty: hard
-  question: Classify both details in order. First, “In the report from Cebu, from Cebu describes report” Second, “In the price of books, price controls agreement” Use two reference
-    terms separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: 'A: The report from Cebu arrived yesterday. Examine “from Cebu”. B: The price of books varies by shop. Examine “price”. Give the lesson term for A and then B, separated
+    by a slash.'
   answer: Modifier / Subject head
-  explanation: The defining feature of modifier is the following. Word or phrase describing another expression. The defining feature of subject head is the following. Central
-    noun controlling agreement.
+  explanation: 'A: From Cebu modifies report by indicating its origin. B: Price controls the verb “varies”. “Books” belongs to the prepositional phrase.'
   concept: Modifier
   variant: true
   type: identification
 - id: contrast-9-5
   difficulty: hard
-  question: Classify both details in order. First, “Because the office closed early.” Second, “In he knows, knows agrees with he” Use two reference terms separated by / . Choose
-    from Subject head, Finite verb, Modifier, Fragment.
+  question: 'A: Because the office closed early. B: He knows the route. Examine “knows”. Give the lesson term for A and then B, separated by a slash.'
   answer: Fragment / Finite verb
-  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence. The defining feature of finite verb is the following. Verb marked
-    for tense or linked to subject agreement.
+  explanation: 'A: Because introduces a dependent clause. As punctuated, there is no main clause. B: Knows carries present tense and agrees with “he”.'
   concept: Fragment
   variant: true
   type: identification
@@ -902,3 +829,9 @@ A test may offer both “The committee has issued its decision” and a construc
 Before handing over a document, circle the finite verb in each clause, draw an arrow to its subject and bracket any intervening phrase. Read the revised message from the receiver’s point of view. Identify which object is ready, which person must act and whether the timing is definite. A technically correct message that leaves two plausible instructions still needs attention.
 
 Carry those grammatical roles into vocabulary work. When a word appears unfamiliar, first decide whether its position calls for a noun, a verb or a description. This single observation can eliminate a tempting dictionary meaning before you inspect the surrounding clues.
+
+## Reading strategy
+
+Use when a long noun phrase or a relative clause stands between a subject and its verb.
+
+Subject head → finite verb → agreement → intended actor.

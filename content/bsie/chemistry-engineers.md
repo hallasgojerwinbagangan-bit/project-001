@@ -11,9 +11,6 @@ formulas:
 - name: Mass fraction
   expr: R = 100 × x/(x+y)
   when: Find the first component mass percentage in a closed two-component mixture. x = component mass in kg. y = other component mass in kg.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Mass fraction
   definition: Mass of one constituent divided by total mixture mass.
@@ -72,8 +69,8 @@ quiz:
   concept: Chemistry for Engineers
 - id: model-1
   difficulty: easy
-  question: Find the first component mass percentage in a closed two-component mixture. x = component mass in kg. y = other component mass in kg. Use x = 7 and y = 7. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the first component mass percentage in a closed two-component mixture. x = component mass in kg. y = other component mass in kg. Use x = 7 and y = 7. Choose
+    the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Mass fraction. R = 100 × x/(x+y). 100 × 7/(7+7) = 50
   concept: Mass fraction
@@ -85,8 +82,8 @@ quiz:
   - D. 51
 - id: model-2
   difficulty: easy
-  question: Find the first component mass percentage in a closed two-component mixture. x = component mass in kg. y = other component mass in kg. Use x = 8 and y = 9. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the first component mass percentage in a closed two-component mixture. x = component mass in kg. y = other component mass in kg. Use x = 8 and y = 9. Choose
+    the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Mass fraction. R = 100 × x/(x+y). 100 × 8/(8+9) = 47.059
   concept: Mass fraction
@@ -98,8 +95,8 @@ quiz:
   - D. 47.059
 - id: model-3
   difficulty: easy
-  question: Find the first component mass percentage in a closed two-component mixture. x = component mass in kg. y = other component mass in kg. Use x = 9 and y = 4. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the first component mass percentage in a closed two-component mixture. x = component mass in kg. y = other component mass in kg. Use x = 9 and y = 4. Choose
+    the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Mass fraction. R = 100 × x/(x+y). 100 × 9/(9+4) = 69.231
   concept: Mass fraction
@@ -111,8 +108,8 @@ quiz:
   - D. 69.231
 - id: model-4
   difficulty: easy
-  question: Find the first component mass percentage in a closed two-component mixture. x = component mass in kg. y = other component mass in kg. Use x = 1 and y = 3. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the first component mass percentage in a closed two-component mixture. x = component mass in kg. y = other component mass in kg. Use x = 1 and y = 3. Choose
+    the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Mass fraction. R = 100 × x/(x+y). 100 × 1/(1+3) = 25
   concept: Mass fraction
@@ -124,8 +121,8 @@ quiz:
   - D. 4
 - id: model-5
   difficulty: easy
-  question: Find the first component mass percentage in a closed two-component mixture. x = component mass in kg. y = other component mass in kg. Use x = 4 and y = 8. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the first component mass percentage in a closed two-component mixture. x = component mass in kg. y = other component mass in kg. Use x = 4 and y = 8. Choose
+    the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Mass fraction. R = 100 × x/(x+y). 100 × 4/(4+8) = 33.333
   concept: Mass fraction
@@ -137,8 +134,8 @@ quiz:
   - D. 35.333
 - id: model-6
   difficulty: easy
-  question: Find the first component mass percentage in a closed two-component mixture. x = component mass in kg. y = other component mass in kg. Use x = 8 and y = 2. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the first component mass percentage in a closed two-component mixture. x = component mass in kg. y = other component mass in kg. Use x = 8 and y = 2. Choose
+    the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Mass fraction. R = 100 × x/(x+y). 100 × 8/(8+2) = 80
   concept: Mass fraction
@@ -150,8 +147,8 @@ quiz:
   - D. 83
 - id: model-7
   difficulty: easy
-  question: Find the first component mass percentage in a closed two-component mixture. x = component mass in kg. y = other component mass in kg. Use x = 5 and y = 7. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the first component mass percentage in a closed two-component mixture. x = component mass in kg. y = other component mass in kg. Use x = 5 and y = 7. Choose
+    the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Mass fraction. R = 100 × x/(x+y). 100 × 5/(5+7) = 41.667
   concept: Mass fraction
@@ -163,8 +160,8 @@ quiz:
   - D. 42.667
 - id: model-8
   difficulty: easy
-  question: Find the first component mass percentage in a closed two-component mixture. x = component mass in kg. y = other component mass in kg. Use x = 8 and y = 6. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the first component mass percentage in a closed two-component mixture. x = component mass in kg. y = other component mass in kg. Use x = 8 and y = 6. Choose
+    the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Mass fraction. R = 100 × x/(x+y). 100 × 8/(8+6) = 57.143
   concept: Mass fraction
@@ -176,8 +173,8 @@ quiz:
   - D. 56.143
 - id: model-9
   difficulty: easy
-  question: Find the first component mass percentage in a closed two-component mixture. x = component mass in kg. y = other component mass in kg. Use x = 9 and y = 2. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the first component mass percentage in a closed two-component mixture. x = component mass in kg. y = other component mass in kg. Use x = 9 and y = 2. Choose
+    the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Mass fraction. R = 100 × x/(x+y). 100 × 9/(9+2) = 81.818
   concept: Mass fraction
@@ -189,8 +186,8 @@ quiz:
   - D. 81.818
 - id: model-10
   difficulty: easy
-  question: Find the first component mass percentage in a closed two-component mixture. x = component mass in kg. y = other component mass in kg. Use x = 4 and y = 9. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the first component mass percentage in a closed two-component mixture. x = component mass in kg. y = other component mass in kg. Use x = 4 and y = 9. Choose
+    the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Mass fraction. R = 100 × x/(x+y). 100 × 4/(4+9) = 30.769
   concept: Mass fraction
@@ -203,7 +200,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the first component mass percentage in a closed two-component mixture. x = component mass in kg. y = other component mass in kg. The recorded y is 6. The original
-    x of 4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Mass fraction. R = 100 × x/(x+y). Correct x to 4 − 2 = 2. Then 100 × 2/(2+6) = 25.
   concept: Mass fraction
@@ -216,7 +213,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the first component mass percentage in a closed two-component mixture. x = component mass in kg. y = other component mass in kg. The recorded y is 3. The original
-    x of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 10 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Mass fraction. R = 100 × x/(x+y). Correct x to 10 − 2 = 8. Then 100 × 8/(8+3) = 72.727.
   concept: Mass fraction
@@ -229,7 +226,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the first component mass percentage in a closed two-component mixture. x = component mass in kg. y = other component mass in kg. The recorded y is 8. The original
-    x of 5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 5 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Mass fraction. R = 100 × x/(x+y). Correct x to 5 − 2 = 3. Then 100 × 3/(3+8) = 27.273.
   concept: Mass fraction
@@ -242,7 +239,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the first component mass percentage in a closed two-component mixture. x = component mass in kg. y = other component mass in kg. The recorded y is 8. The original
-    x of 11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 11 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Mass fraction. R = 100 × x/(x+y). Correct x to 11 − 2 = 9. Then 100 × 9/(9+8) = 52.941.
   concept: Mass fraction
@@ -255,7 +252,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the first component mass percentage in a closed two-component mixture. x = component mass in kg. y = other component mass in kg. The recorded y is 7. The original
-    x of 5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 5 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Mass fraction. R = 100 × x/(x+y). Correct x to 5 − 2 = 3. Then 100 × 3/(3+7) = 30.
   concept: Mass fraction
@@ -268,7 +265,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the first component mass percentage in a closed two-component mixture. x = component mass in kg. y = other component mass in kg. The recorded y is 1. The original
-    x of 3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 3 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Mass fraction. R = 100 × x/(x+y). Correct x to 3 − 2 = 1. Then 100 × 1/(1+1) = 50.
   concept: Mass fraction
@@ -281,7 +278,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the first component mass percentage in a closed two-component mixture. x = component mass in kg. y = other component mass in kg. The recorded y is 2. The original
-    x of 9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Mass fraction. R = 100 × x/(x+y). Correct x to 9 − 2 = 7. Then 100 × 7/(7+2) = 77.778.
   concept: Mass fraction
@@ -294,7 +291,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the first component mass percentage in a closed two-component mixture. x = component mass in kg. y = other component mass in kg. The recorded y is 1. The original
-    x of 5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 5 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Mass fraction. R = 100 × x/(x+y). Correct x to 5 − 2 = 3. Then 100 × 3/(3+1) = 75.
   concept: Mass fraction
@@ -307,7 +304,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the first component mass percentage in a closed two-component mixture. x = component mass in kg. y = other component mass in kg. The recorded y is 6. The original
-    x of 5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 5 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Mass fraction. R = 100 × x/(x+y). Correct x to 5 − 2 = 3. Then 100 × 3/(3+6) = 33.333.
   concept: Mass fraction
@@ -320,7 +317,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the first component mass percentage in a closed two-component mixture. x = component mass in kg. y = other component mass in kg. The recorded y is 8. The original
-    x of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 10 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Mass fraction. R = 100 × x/(x+y). Correct x to 10 − 2 = 8. Then 100 × 8/(8+8) = 50.
   concept: Mass fraction
@@ -333,7 +330,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the first component mass percentage in a closed two-component mixture. x = component mass in kg. y = other component mass in kg. The recorded y is 5. The original
-    x of 7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 7 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Mass fraction. R = 100 × x/(x+y). Correct x to 7 − 2 = 5. Then 100 × 5/(5+5) = 50.
   concept: Mass fraction
@@ -346,7 +343,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the first component mass percentage in a closed two-component mixture. x = component mass in kg. y = other component mass in kg. The recorded y is 3. The original
-    x of 7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 7 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Mass fraction. R = 100 × x/(x+y). Correct x to 7 − 2 = 5. Then 100 × 5/(5+3) = 62.5.
   concept: Mass fraction
@@ -359,7 +356,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the first component mass percentage in a closed two-component mixture. x = component mass in kg. y = other component mass in kg. The recorded y is 3. The original
-    x of 6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 6 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Mass fraction. R = 100 × x/(x+y). Correct x to 6 − 2 = 4. Then 100 × 4/(4+3) = 57.143.
   concept: Mass fraction
@@ -372,7 +369,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the first component mass percentage in a closed two-component mixture. x = component mass in kg. y = other component mass in kg. The recorded y is 4. The original
-    x of 4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Mass fraction. R = 100 × x/(x+y). Correct x to 4 − 2 = 2. Then 100 × 2/(2+4) = 33.333.
   concept: Mass fraction
@@ -385,7 +382,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the first component mass percentage in a closed two-component mixture. x = component mass in kg. y = other component mass in kg. The recorded y is 3. The original
-    x of 5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 5 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Mass fraction. R = 100 × x/(x+y). Correct x to 5 − 2 = 3. Then 100 × 3/(3+3) = 50.
   concept: Mass fraction
@@ -398,7 +395,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the first component mass percentage in a closed two-component mixture. x = component mass in kg. y = other component mass in kg. The recorded y is 7. The original
-    x of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 10 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Mass fraction. R = 100 × x/(x+y). Correct x to 10 − 2 = 8. Then 100 × 8/(8+7) = 53.333.
   concept: Mass fraction
@@ -411,7 +408,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the first component mass percentage in a closed two-component mixture. x = component mass in kg. y = other component mass in kg. The recorded y is 2. The original
-    x of 8 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 8 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Mass fraction. R = 100 × x/(x+y). Correct x to 8 − 2 = 6. Then 100 × 6/(6+2) = 75.
   concept: Mass fraction
@@ -424,7 +421,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the first component mass percentage in a closed two-component mixture. x = component mass in kg. y = other component mass in kg. The recorded y is 8. The original
-    x of 8 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 8 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Mass fraction. R = 100 × x/(x+y). Correct x to 8 − 2 = 6. Then 100 × 6/(6+8) = 42.857.
   concept: Mass fraction
@@ -437,7 +434,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the first component mass percentage in a closed two-component mixture. x = component mass in kg. y = other component mass in kg. The recorded y is 3. The original
-    x of 11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 11 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Mass fraction. R = 100 × x/(x+y). Correct x to 11 − 2 = 9. Then 100 × 9/(9+3) = 75.
   concept: Mass fraction
@@ -450,7 +447,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the first component mass percentage in a closed two-component mixture. x = component mass in kg. y = other component mass in kg. The recorded y is 5. The original
-    x of 8 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 8 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Mass fraction. R = 100 × x/(x+y). Correct x to 8 − 2 = 6. Then 100 × 6/(6+5) = 54.545.
   concept: Mass fraction
@@ -809,8 +806,6 @@ For a nonreacting species at steady state, its total incoming mass rate equals i
 ## Mass fraction · mass fraction
 
 {{Mass fraction|Mass of one constituent divided by total mixture mass}}. Find the first component mass percentage in a closed two-component mixture. x = component mass in kg. y = other component mass in kg.
-
-With x = 6 and y = 3, the calculation gives `100 × 6/(6+3) = 66.667`. Hold y at 3 and raise x to 7. The result becomes `100 × 7/(7+3) = 70`. The change attributable to this one input under the stated model is **3.333**.
 
 A volume percentage requires volume information. Equal masses can occupy unequal volumes.
 

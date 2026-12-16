@@ -17,10 +17,7 @@ sources:
 order: 2
 capabilities:
   assessments: true
-formulas:
-- name: Substitution test
-  expr: Grammatical role → contextual clue → replacement → contradiction check
-  when: Use when several meanings are possible. Preserve the part of speech, relationship and tone in the new sentence.
+formulas: []
 key_terms:
 - term: Collocation
   definition: A combination that speakers regularly use together, such as “meet a deadline.” An alternative may be understandable and still sound unusual in the intended register.
@@ -50,9 +47,9 @@ quiz:
   concept: Vocabulary in context
 - id: case-mc-5
   difficulty: easy
-  question: Which lesson concept best fits this detail? “A peninsula is land surrounded on most sides by water”
+  question: A peninsula is land almost surrounded by water and connected to a larger landmass. Identify how the sentence signals meaning. Choose one lesson term.
   answer: A
-  explanation: The defining feature of definition clue is the following. Direct explanation beside an unfamiliar word.
+  explanation: The sentence directly defines peninsula.
   concept: Definition clue
   variant: true
   choices:
@@ -62,17 +59,17 @@ quiz:
   - D. Contrast clue
 - id: case-id-5
   difficulty: medium
-  question: Name the lesson concept illustrated by “A peninsula is land surrounded on most sides by water”. Use the reference term.
+  question: A peninsula is land almost surrounded by water and connected to a larger landmass. Identify how the sentence signals meaning. Give one lesson term.
   answer: Definition clue
-  explanation: The defining feature of definition clue is the following. Direct explanation beside an unfamiliar word.
+  explanation: The sentence directly defines peninsula.
   concept: Definition clue
   variant: true
   type: identification
 - id: case-mc-10
   difficulty: easy
-  question: Which lesson concept best fits this detail? “The soil was saturated because rain fell for days”
+  question: The soil was saturated because rain fell for days and the ground could absorb no more water. Identify how the sentence signals meaning. Choose one lesson term.
   answer: C
-  explanation: The defining feature of cause clue is the following. Reason explaining a resulting condition.
+  explanation: Days of rain supply the cause. Saturated means fully soaked here.
   concept: Cause clue
   variant: true
   choices:
@@ -82,17 +79,17 @@ quiz:
   - D. Definition clue
 - id: case-id-10
   difficulty: medium
-  question: Name the lesson concept illustrated by “The soil was saturated because rain fell for days”. Use the reference term.
+  question: The soil was saturated because rain fell for days and the ground could absorb no more water. Identify how the sentence signals meaning. Give one lesson term.
   answer: Cause clue
-  explanation: The defining feature of cause clue is the following. Reason explaining a resulting condition.
+  explanation: Days of rain supply the cause. Saturated means fully soaked here.
   concept: Cause clue
   variant: true
   type: identification
 - id: case-mc-2
   difficulty: easy
-  question: Which lesson concept best fits this detail? “In contrast to her timid partner she was bold”
+  question: In contrast to her timid partner, she spoke boldly. Identify how the sentence signals meaning. Choose one lesson term.
   answer: A
-  explanation: The defining feature of contrast clue is the following. Opposition pointing toward a meaning.
+  explanation: In contrast to signals opposing behaviour. Timid here means hesitant or lacking confidence.
   concept: Contrast clue
   variant: true
   choices:
@@ -102,17 +99,17 @@ quiz:
   - D. Definition clue
 - id: case-id-2
   difficulty: medium
-  question: Name the lesson concept illustrated by “In contrast to her timid partner she was bold”. Use the reference term.
+  question: In contrast to her timid partner, she spoke boldly. Identify how the sentence signals meaning. Give one lesson term.
   answer: Contrast clue
-  explanation: The defining feature of contrast clue is the following. Opposition pointing toward a meaning.
+  explanation: In contrast to signals opposing behaviour. Timid here means hesitant or lacking confidence.
   concept: Contrast clue
   variant: true
   type: identification
 - id: case-mc-3
   difficulty: easy
-  question: Which lesson concept best fits this detail? “An archive, a collection of historical records, opened today”
+  question: An archive, a collection of historical records, opened today. Identify how the sentence signals meaning. Choose one lesson term.
   answer: B
-  explanation: The defining feature of definition clue is the following. Direct explanation beside an unfamiliar word.
+  explanation: The phrase set off by commas directly explains archive.
   concept: Definition clue
   variant: true
   choices:
@@ -122,17 +119,17 @@ quiz:
   - D. Example clue
 - id: case-id-3
   difficulty: medium
-  question: Name the lesson concept illustrated by “An archive, a collection of historical records, opened today”. Use the reference term.
+  question: An archive, a collection of historical records, opened today. Identify how the sentence signals meaning. Give one lesson term.
   answer: Definition clue
-  explanation: The defining feature of definition clue is the following. Direct explanation beside an unfamiliar word.
+  explanation: The phrase set off by commas directly explains archive.
   concept: Definition clue
   variant: true
   type: identification
 - id: case-mc-4
   difficulty: easy
-  question: Which lesson concept best fits this detail? “A bilingual speaker is someone who uses two languages”
+  question: A bilingual speaker is someone who uses two languages. Identify how the sentence signals meaning. Choose one lesson term.
   answer: D
-  explanation: The defining feature of definition clue is the following. Direct explanation beside an unfamiliar word.
+  explanation: The phrase after “is someone who” directly defines bilingual.
   concept: Definition clue
   variant: true
   choices:
@@ -142,17 +139,17 @@ quiz:
   - D. Definition clue
 - id: case-id-4
   difficulty: medium
-  question: Name the lesson concept illustrated by “A bilingual speaker is someone who uses two languages”. Use the reference term.
+  question: A bilingual speaker is someone who uses two languages. Identify how the sentence signals meaning. Give one lesson term.
   answer: Definition clue
-  explanation: The defining feature of definition clue is the following. Direct explanation beside an unfamiliar word.
+  explanation: The phrase after “is someone who” directly defines bilingual.
   concept: Definition clue
   variant: true
   type: identification
 - id: case-mc-11
   difficulty: easy
-  question: Which lesson concept best fits this detail? “The room was dim because both lamps had failed”
+  question: The room was dim because both lamps had failed. Identify how the sentence signals meaning. Choose one lesson term.
   answer: D
-  explanation: The defining feature of cause clue is the following. Reason explaining a resulting condition.
+  explanation: The failed lamps explain why the room was poorly lit.
   concept: Cause clue
   variant: true
   choices:
@@ -162,9 +159,9 @@ quiz:
   - D. Cause clue
 - id: case-mc-6
   difficulty: easy
-  question: Which lesson concept best fits this detail? “Perishables such as fresh fish and milk arrived”
+  question: Perishables such as fresh fish and milk must be kept cold. Identify how the sentence signals meaning. Choose one lesson term.
   answer: B
-  explanation: The defining feature of example clue is the following. Instances that illustrate a broader category.
+  explanation: Fish and milk are examples that suggest perishables spoil quickly.
   concept: Example clue
   variant: true
   choices:
@@ -174,9 +171,9 @@ quiz:
   - D. Definition clue
 - id: case-mc-7
   difficulty: easy
-  question: Which lesson concept best fits this detail? “Citrus fruits include oranges and lemons”
+  question: Citrus fruits include oranges and lemons. Identify how the sentence signals meaning. Choose one lesson term.
   answer: C
-  explanation: The defining feature of example clue is the following. Instances that illustrate a broader category.
+  explanation: Oranges and lemons are examples of the category.
   concept: Example clue
   variant: true
   choices:
@@ -186,9 +183,9 @@ quiz:
   - D. Contrast clue
 - id: case-mc-0
   difficulty: easy
-  question: Which lesson concept best fits this detail? “Unlike the crowded hall, the annex was vacant”
+  question: Unlike the crowded hall, the annex was vacant. Identify how the sentence signals meaning. Choose one lesson term.
   answer: A
-  explanation: The defining feature of contrast clue is the following. Opposition pointing toward a meaning.
+  explanation: Unlike contrasts the annex with the crowded hall, suggesting that vacant means empty.
   concept: Contrast clue
   variant: true
   choices:
@@ -198,9 +195,9 @@ quiz:
   - D. Cause clue
 - id: case-mc-8
   difficulty: easy
-  question: Which lesson concept best fits this detail? “Utensils such as spoons and forks were missing”
+  question: Utensils such as spoons and forks were missing. Identify how the sentence signals meaning. Choose one lesson term.
   answer: D
-  explanation: The defining feature of example clue is the following. Instances that illustrate a broader category.
+  explanation: Spoons and forks are examples that suggest utensils are tools for eating or preparing food.
   concept: Example clue
   variant: true
   choices:
@@ -210,9 +207,9 @@ quiz:
   - D. Example clue
 - id: case-mc-9
   difficulty: easy
-  question: Which lesson concept best fits this detail? “The path was impassable because a large tree blocked it”
+  question: The trail was impassable because a fallen tree blocked its full width. Identify how the sentence signals meaning. Choose one lesson term.
   answer: B
-  explanation: The defining feature of cause clue is the following. Reason explaining a resulting condition.
+  explanation: The blockage explains why the trail could not be passed.
   concept: Cause clue
   variant: true
   choices:
@@ -222,9 +219,9 @@ quiz:
   - D. Contrast clue
 - id: case-mc-1
   difficulty: easy
-  question: Which lesson concept best fits this detail? “The first sample was rigid whereas the second bent easily”
+  question: The first sample was rigid, whereas the second bent easily. Identify how the sentence signals meaning. Choose one lesson term.
   answer: D
-  explanation: The defining feature of contrast clue is the following. Opposition pointing toward a meaning.
+  explanation: Whereas contrasts rigid with easily bent, suggesting that rigid means stiff.
   concept: Contrast clue
   variant: true
   choices:
@@ -234,10 +231,10 @@ quiz:
   - D. Contrast clue
 - id: contrast-6-9
   difficulty: medium
-  question: Classify both details in order. First, “Perishables such as fresh fish and milk arrived” Second, “The path was impassable because a large tree blocked it”
+  question: 'A: Perishables such as fresh fish and milk must be kept cold. B: The trail was impassable because a fallen tree blocked its full width. Give the lesson term for
+    A and then B, separated by a slash.'
   answer: B
-  explanation: The defining feature of example clue is the following. Instances that illustrate a broader category. The defining feature of cause clue is the following. Reason
-    explaining a resulting condition.
+  explanation: 'A: Fish and milk are examples that suggest perishables spoil quickly. B: The blockage explains why the trail could not be passed.'
   concept: Example clue
   variant: true
   choices:
@@ -247,10 +244,9 @@ quiz:
   - D. Cause clue / Contrast clue
 - id: contrast-7-0
   difficulty: medium
-  question: Classify both details in order. First, “Citrus fruits include oranges and lemons” Second, “Unlike the crowded hall, the annex was vacant”
+  question: 'A: Citrus fruits include oranges and lemons. B: Unlike the crowded hall, the annex was vacant. Give the lesson term for A and then B, separated by a slash.'
   answer: B
-  explanation: The defining feature of example clue is the following. Instances that illustrate a broader category. The defining feature of contrast clue is the following.
-    Opposition pointing toward a meaning.
+  explanation: 'A: Oranges and lemons are examples of the category. B: Unlike contrasts the annex with the crowded hall, suggesting that vacant means empty.'
   concept: Example clue
   variant: true
   choices:
@@ -260,10 +256,10 @@ quiz:
   - D. Example clue / Cause clue
 - id: contrast-8-0
   difficulty: medium
-  question: Classify both details in order. First, “Utensils such as spoons and forks were missing” Second, “Unlike the crowded hall, the annex was vacant”
+  question: 'A: Utensils such as spoons and forks were missing. B: Unlike the crowded hall, the annex was vacant. Give the lesson term for A and then B, separated by a slash.'
   answer: B
-  explanation: The defining feature of example clue is the following. Instances that illustrate a broader category. The defining feature of contrast clue is the following.
-    Opposition pointing toward a meaning.
+  explanation: 'A: Spoons and forks are examples that suggest utensils are tools for eating or preparing food. B: Unlike contrasts the annex with the crowded hall, suggesting
+    that vacant means empty.'
   concept: Example clue
   variant: true
   choices:
@@ -273,10 +269,9 @@ quiz:
   - D. Definition clue / Example clue
 - id: contrast-11-8
   difficulty: medium
-  question: Classify both details in order. First, “The room was dim because both lamps had failed” Second, “Utensils such as spoons and forks were missing”
+  question: 'A: The room was dim because both lamps had failed. B: Utensils such as spoons and forks were missing. Give the lesson term for A and then B, separated by a slash.'
   answer: B
-  explanation: The defining feature of cause clue is the following. Reason explaining a resulting condition. The defining feature of example clue is the following. Instances
-    that illustrate a broader category.
+  explanation: 'A: The failed lamps explain why the room was poorly lit. B: Spoons and forks are examples that suggest utensils are tools for eating or preparing food.'
   concept: Cause clue
   variant: true
   choices:
@@ -286,10 +281,10 @@ quiz:
   - D. Contrast clue / Example clue
 - id: contrast-11-6
   difficulty: medium
-  question: Classify both details in order. First, “The room was dim because both lamps had failed” Second, “Perishables such as fresh fish and milk arrived”
+  question: 'A: The room was dim because both lamps had failed. B: Perishables such as fresh fish and milk must be kept cold. Give the lesson term for A and then B, separated
+    by a slash.'
   answer: A
-  explanation: The defining feature of cause clue is the following. Reason explaining a resulting condition. The defining feature of example clue is the following. Instances
-    that illustrate a broader category.
+  explanation: 'A: The failed lamps explain why the room was poorly lit. B: Fish and milk are examples that suggest perishables spoil quickly.'
   concept: Cause clue
   variant: true
   choices:
@@ -299,10 +294,10 @@ quiz:
   - D. Cause clue / Contrast clue
 - id: contrast-2-4
   difficulty: medium
-  question: Classify both details in order. First, “In contrast to her timid partner she was bold” Second, “A bilingual speaker is someone who uses two languages”
+  question: 'A: In contrast to her timid partner, she spoke boldly. B: A bilingual speaker is someone who uses two languages. Give the lesson term for A and then B, separated
+    by a slash.'
   answer: B
-  explanation: The defining feature of contrast clue is the following. Opposition pointing toward a meaning. The defining feature of definition clue is the following. Direct
-    explanation beside an unfamiliar word.
+  explanation: 'A: In contrast to signals opposing behaviour. Timid here means hesitant or lacking confidence. B: The phrase after “is someone who” directly defines bilingual.'
   concept: Contrast clue
   variant: true
   choices:
@@ -312,10 +307,10 @@ quiz:
   - D. Example clue / Contrast clue
 - id: contrast-0-9
   difficulty: medium
-  question: Classify both details in order. First, “Unlike the crowded hall, the annex was vacant” Second, “The path was impassable because a large tree blocked it”
+  question: 'A: Unlike the crowded hall, the annex was vacant. B: The trail was impassable because a fallen tree blocked its full width. Give the lesson term for A and then
+    B, separated by a slash.'
   answer: C
-  explanation: The defining feature of contrast clue is the following. Opposition pointing toward a meaning. The defining feature of cause clue is the following. Reason explaining
-    a resulting condition.
+  explanation: 'A: Unlike contrasts the annex with the crowded hall, suggesting that vacant means empty. B: The blockage explains why the trail could not be passed.'
   concept: Contrast clue
   variant: true
   choices:
@@ -325,10 +320,11 @@ quiz:
   - D. Definition clue / Cause clue
 - id: contrast-2-8
   difficulty: medium
-  question: Classify both details in order. First, “In contrast to her timid partner she was bold” Second, “Utensils such as spoons and forks were missing”
+  question: 'A: In contrast to her timid partner, she spoke boldly. B: Utensils such as spoons and forks were missing. Give the lesson term for A and then B, separated by a
+    slash.'
   answer: B
-  explanation: The defining feature of contrast clue is the following. Opposition pointing toward a meaning. The defining feature of example clue is the following. Instances
-    that illustrate a broader category.
+  explanation: 'A: In contrast to signals opposing behaviour. Timid here means hesitant or lacking confidence. B: Spoons and forks are examples that suggest utensils are tools
+    for eating or preparing food.'
   concept: Contrast clue
   variant: true
   choices:
@@ -338,10 +334,10 @@ quiz:
   - D. Definition clue / Example clue
 - id: contrast-6-2
   difficulty: medium
-  question: Classify both details in order. First, “Perishables such as fresh fish and milk arrived” Second, “In contrast to her timid partner she was bold”
+  question: 'A: Perishables such as fresh fish and milk must be kept cold. B: In contrast to her timid partner, she spoke boldly. Give the lesson term for A and then B, separated
+    by a slash.'
   answer: D
-  explanation: The defining feature of example clue is the following. Instances that illustrate a broader category. The defining feature of contrast clue is the following.
-    Opposition pointing toward a meaning.
+  explanation: 'A: Fish and milk are examples that suggest perishables spoil quickly. B: In contrast to signals opposing behaviour. Timid here means hesitant or lacking confidence.'
   concept: Example clue
   variant: true
   choices:
@@ -351,10 +347,10 @@ quiz:
   - D. Example clue / Contrast clue
 - id: contrast-10-0
   difficulty: medium
-  question: Classify both details in order. First, “The soil was saturated because rain fell for days” Second, “Unlike the crowded hall, the annex was vacant”
+  question: 'A: The soil was saturated because rain fell for days and the ground could absorb no more water. B: Unlike the crowded hall, the annex was vacant. Give the lesson
+    term for A and then B, separated by a slash.'
   answer: C
-  explanation: The defining feature of cause clue is the following. Reason explaining a resulting condition. The defining feature of contrast clue is the following. Opposition
-    pointing toward a meaning.
+  explanation: 'A: Days of rain supply the cause. Saturated means fully soaked here. B: Unlike contrasts the annex with the crowded hall, suggesting that vacant means empty.'
   concept: Cause clue
   variant: true
   choices:
@@ -364,10 +360,10 @@ quiz:
   - D. Contrast clue / Example clue
 - id: contrast-11-5
   difficulty: medium
-  question: Classify both details in order. First, “The room was dim because both lamps had failed” Second, “A peninsula is land surrounded on most sides by water”
+  question: 'A: The room was dim because both lamps had failed. B: A peninsula is land almost surrounded by water and connected to a larger landmass. Give the lesson term for
+    A and then B, separated by a slash.'
   answer: C
-  explanation: The defining feature of cause clue is the following. Reason explaining a resulting condition. The defining feature of definition clue is the following. Direct
-    explanation beside an unfamiliar word.
+  explanation: 'A: The failed lamps explain why the room was poorly lit. B: The sentence directly defines peninsula.'
   concept: Cause clue
   variant: true
   choices:
@@ -377,10 +373,10 @@ quiz:
   - D. Contrast clue / Example clue
 - id: contrast-1-6
   difficulty: medium
-  question: Classify both details in order. First, “The first sample was rigid whereas the second bent easily” Second, “Perishables such as fresh fish and milk arrived”
+  question: 'A: The first sample was rigid, whereas the second bent easily. B: Perishables such as fresh fish and milk must be kept cold. Give the lesson term for A and then
+    B, separated by a slash.'
   answer: A
-  explanation: The defining feature of contrast clue is the following. Opposition pointing toward a meaning. The defining feature of example clue is the following. Instances
-    that illustrate a broader category.
+  explanation: 'A: Whereas contrasts rigid with easily bent, suggesting that rigid means stiff. B: Fish and milk are examples that suggest perishables spoil quickly.'
   concept: Contrast clue
   variant: true
   choices:
@@ -390,10 +386,10 @@ quiz:
   - D. Cause clue / Example clue
 - id: contrast-10-3
   difficulty: medium
-  question: Classify both details in order. First, “The soil was saturated because rain fell for days” Second, “An archive, a collection of historical records, opened today”
+  question: 'A: The soil was saturated because rain fell for days and the ground could absorb no more water. B: An archive, a collection of historical records, opened today.
+    Give the lesson term for A and then B, separated by a slash.'
   answer: C
-  explanation: The defining feature of cause clue is the following. Reason explaining a resulting condition. The defining feature of definition clue is the following. Direct
-    explanation beside an unfamiliar word.
+  explanation: 'A: Days of rain supply the cause. Saturated means fully soaked here. B: The phrase set off by commas directly explains archive.'
   concept: Cause clue
   variant: true
   choices:
@@ -403,10 +399,10 @@ quiz:
   - D. Cause clue / Example clue
 - id: contrast-5-10
   difficulty: medium
-  question: Classify both details in order. First, “A peninsula is land surrounded on most sides by water” Second, “The soil was saturated because rain fell for days”
+  question: 'A: A peninsula is land almost surrounded by water and connected to a larger landmass. B: The soil was saturated because rain fell for days and the ground could
+    absorb no more water. Give the lesson term for A and then B, separated by a slash.'
   answer: D
-  explanation: The defining feature of definition clue is the following. Direct explanation beside an unfamiliar word. The defining feature of cause clue is the following.
-    Reason explaining a resulting condition.
+  explanation: 'A: The sentence directly defines peninsula. B: Days of rain supply the cause. Saturated means fully soaked here.'
   concept: Definition clue
   variant: true
   choices:
@@ -416,10 +412,10 @@ quiz:
   - D. Definition clue / Cause clue
 - id: contrast-3-2
   difficulty: medium
-  question: Classify both details in order. First, “An archive, a collection of historical records, opened today” Second, “In contrast to her timid partner she was bold”
+  question: 'A: An archive, a collection of historical records, opened today. B: In contrast to her timid partner, she spoke boldly. Give the lesson term for A and then B,
+    separated by a slash.'
   answer: D
-  explanation: The defining feature of definition clue is the following. Direct explanation beside an unfamiliar word. The defining feature of contrast clue is the following.
-    Opposition pointing toward a meaning.
+  explanation: 'A: The phrase set off by commas directly explains archive. B: In contrast to signals opposing behaviour. Timid here means hesitant or lacking confidence.'
   concept: Definition clue
   variant: true
   choices:
@@ -429,10 +425,10 @@ quiz:
   - D. Definition clue / Contrast clue
 - id: contrast-8-9
   difficulty: medium
-  question: Classify both details in order. First, “Utensils such as spoons and forks were missing” Second, “The path was impassable because a large tree blocked it”
+  question: 'A: Utensils such as spoons and forks were missing. B: The trail was impassable because a fallen tree blocked its full width. Give the lesson term for A and then
+    B, separated by a slash.'
   answer: B
-  explanation: The defining feature of example clue is the following. Instances that illustrate a broader category. The defining feature of cause clue is the following. Reason
-    explaining a resulting condition.
+  explanation: 'A: Spoons and forks are examples that suggest utensils are tools for eating or preparing food. B: The blockage explains why the trail could not be passed.'
   concept: Example clue
   variant: true
   choices:
@@ -442,10 +438,10 @@ quiz:
   - D. Contrast clue / Cause clue
 - id: contrast-5-2
   difficulty: medium
-  question: Classify both details in order. First, “A peninsula is land surrounded on most sides by water” Second, “In contrast to her timid partner she was bold”
+  question: 'A: A peninsula is land almost surrounded by water and connected to a larger landmass. B: In contrast to her timid partner, she spoke boldly. Give the lesson term
+    for A and then B, separated by a slash.'
   answer: B
-  explanation: The defining feature of definition clue is the following. Direct explanation beside an unfamiliar word. The defining feature of contrast clue is the following.
-    Opposition pointing toward a meaning.
+  explanation: 'A: The sentence directly defines peninsula. B: In contrast to signals opposing behaviour. Timid here means hesitant or lacking confidence.'
   concept: Definition clue
   variant: true
   choices:
@@ -455,11 +451,10 @@ quiz:
   - D. Example clue / Definition clue
 - id: contrast-1-3
   difficulty: medium
-  question: Classify both details in order. First, “The first sample was rigid whereas the second bent easily” Second, “An archive, a collection of historical records, opened
-    today”
+  question: 'A: The first sample was rigid, whereas the second bent easily. B: An archive, a collection of historical records, opened today. Give the lesson term for A and
+    then B, separated by a slash.'
   answer: C
-  explanation: The defining feature of contrast clue is the following. Opposition pointing toward a meaning. The defining feature of definition clue is the following. Direct
-    explanation beside an unfamiliar word.
+  explanation: 'A: Whereas contrasts rigid with easily bent, suggesting that rigid means stiff. B: The phrase set off by commas directly explains archive.'
   concept: Contrast clue
   variant: true
   choices:
@@ -469,10 +464,10 @@ quiz:
   - D. Contrast clue / Cause clue
 - id: contrast-7-3
   difficulty: medium
-  question: Classify both details in order. First, “Citrus fruits include oranges and lemons” Second, “An archive, a collection of historical records, opened today”
+  question: 'A: Citrus fruits include oranges and lemons. B: An archive, a collection of historical records, opened today. Give the lesson term for A and then B, separated
+    by a slash.'
   answer: A
-  explanation: The defining feature of example clue is the following. Instances that illustrate a broader category. The defining feature of definition clue is the following.
-    Direct explanation beside an unfamiliar word.
+  explanation: 'A: Oranges and lemons are examples of the category. B: The phrase set off by commas directly explains archive.'
   concept: Example clue
   variant: true
   choices:
@@ -482,10 +477,10 @@ quiz:
   - D. Contrast clue / Example clue
 - id: contrast-3-0
   difficulty: medium
-  question: Classify both details in order. First, “An archive, a collection of historical records, opened today” Second, “Unlike the crowded hall, the annex was vacant”
+  question: 'A: An archive, a collection of historical records, opened today. B: Unlike the crowded hall, the annex was vacant. Give the lesson term for A and then B, separated
+    by a slash.'
   answer: D
-  explanation: The defining feature of definition clue is the following. Direct explanation beside an unfamiliar word. The defining feature of contrast clue is the following.
-    Opposition pointing toward a meaning.
+  explanation: 'A: The phrase set off by commas directly explains archive. B: Unlike contrasts the annex with the crowded hall, suggesting that vacant means empty.'
   concept: Definition clue
   variant: true
   choices:
@@ -495,301 +490,272 @@ quiz:
   - D. Definition clue / Contrast clue
 - id: contrast-2-10
   difficulty: hard
-  question: Classify both details in order. First, “In contrast to her timid partner she was bold” Second, “The soil was saturated because rain fell for days” Use two reference
-    terms separated by / . Choose from Contrast clue, Definition clue, Example clue, Cause clue.
+  question: 'A: In contrast to her timid partner, she spoke boldly. B: The soil was saturated because rain fell for days and the ground could absorb no more water. Give the
+    lesson term for A and then B, separated by a slash.'
   answer: Contrast clue / Cause clue
-  explanation: The defining feature of contrast clue is the following. Opposition pointing toward a meaning. The defining feature of cause clue is the following. Reason explaining
-    a resulting condition.
+  explanation: 'A: In contrast to signals opposing behaviour. Timid here means hesitant or lacking confidence. B: Days of rain supply the cause. Saturated means fully soaked
+    here.'
   concept: Contrast clue
   variant: true
   type: identification
 - id: contrast-5-1
   difficulty: hard
-  question: Classify both details in order. First, “A peninsula is land surrounded on most sides by water” Second, “The first sample was rigid whereas the second bent easily”
-    Use two reference terms separated by / . Choose from Contrast clue, Definition clue, Example clue, Cause clue.
+  question: 'A: A peninsula is land almost surrounded by water and connected to a larger landmass. B: The first sample was rigid, whereas the second bent easily. Give the lesson
+    term for A and then B, separated by a slash.'
   answer: Definition clue / Contrast clue
-  explanation: The defining feature of definition clue is the following. Direct explanation beside an unfamiliar word. The defining feature of contrast clue is the following.
-    Opposition pointing toward a meaning.
+  explanation: 'A: The sentence directly defines peninsula. B: Whereas contrasts rigid with easily bent, suggesting that rigid means stiff.'
   concept: Definition clue
   variant: true
   type: identification
 - id: contrast-4-8
   difficulty: hard
-  question: Classify both details in order. First, “A bilingual speaker is someone who uses two languages” Second, “Utensils such as spoons and forks were missing” Use two
-    reference terms separated by / . Choose from Contrast clue, Definition clue, Example clue, Cause clue.
+  question: 'A: A bilingual speaker is someone who uses two languages. B: Utensils such as spoons and forks were missing. Give the lesson term for A and then B, separated by
+    a slash.'
   answer: Definition clue / Example clue
-  explanation: The defining feature of definition clue is the following. Direct explanation beside an unfamiliar word. The defining feature of example clue is the following.
-    Instances that illustrate a broader category.
+  explanation: 'A: The phrase after “is someone who” directly defines bilingual. B: Spoons and forks are examples that suggest utensils are tools for eating or preparing food.'
   concept: Definition clue
   variant: true
   type: identification
 - id: contrast-7-5
   difficulty: hard
-  question: Classify both details in order. First, “Citrus fruits include oranges and lemons” Second, “A peninsula is land surrounded on most sides by water” Use two reference
-    terms separated by / . Choose from Contrast clue, Definition clue, Example clue, Cause clue.
+  question: 'A: Citrus fruits include oranges and lemons. B: A peninsula is land almost surrounded by water and connected to a larger landmass. Give the lesson term for A and
+    then B, separated by a slash.'
   answer: Example clue / Definition clue
-  explanation: The defining feature of example clue is the following. Instances that illustrate a broader category. The defining feature of definition clue is the following.
-    Direct explanation beside an unfamiliar word.
+  explanation: 'A: Oranges and lemons are examples of the category. B: The sentence directly defines peninsula.'
   concept: Example clue
   variant: true
   type: identification
 - id: contrast-6-3
   difficulty: hard
-  question: Classify both details in order. First, “Perishables such as fresh fish and milk arrived” Second, “An archive, a collection of historical records, opened today”
-    Use two reference terms separated by / . Choose from Contrast clue, Definition clue, Example clue, Cause clue.
+  question: 'A: Perishables such as fresh fish and milk must be kept cold. B: An archive, a collection of historical records, opened today. Give the lesson term for A and then
+    B, separated by a slash.'
   answer: Example clue / Definition clue
-  explanation: The defining feature of example clue is the following. Instances that illustrate a broader category. The defining feature of definition clue is the following.
-    Direct explanation beside an unfamiliar word.
+  explanation: 'A: Fish and milk are examples that suggest perishables spoil quickly. B: The phrase set off by commas directly explains archive.'
   concept: Example clue
   variant: true
   type: identification
 - id: contrast-9-3
   difficulty: hard
-  question: Classify both details in order. First, “The path was impassable because a large tree blocked it” Second, “An archive, a collection of historical records, opened
-    today” Use two reference terms separated by / . Choose from Contrast clue, Definition clue, Example clue, Cause clue.
+  question: 'A: The trail was impassable because a fallen tree blocked its full width. B: An archive, a collection of historical records, opened today. Give the lesson term
+    for A and then B, separated by a slash.'
   answer: Cause clue / Definition clue
-  explanation: The defining feature of cause clue is the following. Reason explaining a resulting condition. The defining feature of definition clue is the following. Direct
-    explanation beside an unfamiliar word.
+  explanation: 'A: The blockage explains why the trail could not be passed. B: The phrase set off by commas directly explains archive.'
   concept: Cause clue
   variant: true
   type: identification
 - id: contrast-8-1
   difficulty: hard
-  question: Classify both details in order. First, “Utensils such as spoons and forks were missing” Second, “The first sample was rigid whereas the second bent easily” Use
-    two reference terms separated by / . Choose from Contrast clue, Definition clue, Example clue, Cause clue.
+  question: 'A: Utensils such as spoons and forks were missing. B: The first sample was rigid, whereas the second bent easily. Give the lesson term for A and then B, separated
+    by a slash.'
   answer: Example clue / Contrast clue
-  explanation: The defining feature of example clue is the following. Instances that illustrate a broader category. The defining feature of contrast clue is the following.
-    Opposition pointing toward a meaning.
+  explanation: 'A: Spoons and forks are examples that suggest utensils are tools for eating or preparing food. B: Whereas contrasts rigid with easily bent, suggesting that
+    rigid means stiff.'
   concept: Example clue
   variant: true
   type: identification
 - id: contrast-10-4
   difficulty: hard
-  question: Classify both details in order. First, “The soil was saturated because rain fell for days” Second, “A bilingual speaker is someone who uses two languages” Use two
-    reference terms separated by / . Choose from Contrast clue, Definition clue, Example clue, Cause clue.
+  question: 'A: The soil was saturated because rain fell for days and the ground could absorb no more water. B: A bilingual speaker is someone who uses two languages. Give
+    the lesson term for A and then B, separated by a slash.'
   answer: Cause clue / Definition clue
-  explanation: The defining feature of cause clue is the following. Reason explaining a resulting condition. The defining feature of definition clue is the following. Direct
-    explanation beside an unfamiliar word.
+  explanation: 'A: Days of rain supply the cause. Saturated means fully soaked here. B: The phrase after “is someone who” directly defines bilingual.'
   concept: Cause clue
   variant: true
   type: identification
 - id: contrast-9-2
   difficulty: hard
-  question: Classify both details in order. First, “The path was impassable because a large tree blocked it” Second, “In contrast to her timid partner she was bold” Use two
-    reference terms separated by / . Choose from Contrast clue, Definition clue, Example clue, Cause clue.
+  question: 'A: The trail was impassable because a fallen tree blocked its full width. B: In contrast to her timid partner, she spoke boldly. Give the lesson term for A and
+    then B, separated by a slash.'
   answer: Cause clue / Contrast clue
-  explanation: The defining feature of cause clue is the following. Reason explaining a resulting condition. The defining feature of contrast clue is the following. Opposition
-    pointing toward a meaning.
+  explanation: 'A: The blockage explains why the trail could not be passed. B: In contrast to signals opposing behaviour. Timid here means hesitant or lacking confidence.'
   concept: Cause clue
   variant: true
   type: identification
 - id: contrast-4-9
   difficulty: hard
-  question: Classify both details in order. First, “A bilingual speaker is someone who uses two languages” Second, “The path was impassable because a large tree blocked it”
-    Use two reference terms separated by / . Choose from Contrast clue, Definition clue, Example clue, Cause clue.
+  question: 'A: A bilingual speaker is someone who uses two languages. B: The trail was impassable because a fallen tree blocked its full width. Give the lesson term for A
+    and then B, separated by a slash.'
   answer: Definition clue / Cause clue
-  explanation: The defining feature of definition clue is the following. Direct explanation beside an unfamiliar word. The defining feature of cause clue is the following.
-    Reason explaining a resulting condition.
+  explanation: 'A: The phrase after “is someone who” directly defines bilingual. B: The blockage explains why the trail could not be passed.'
   concept: Definition clue
   variant: true
   type: identification
 - id: contrast-5-8
   difficulty: hard
-  question: Classify both details in order. First, “A peninsula is land surrounded on most sides by water” Second, “Utensils such as spoons and forks were missing” Use two
-    reference terms separated by / . Choose from Contrast clue, Definition clue, Example clue, Cause clue.
+  question: 'A: A peninsula is land almost surrounded by water and connected to a larger landmass. B: Utensils such as spoons and forks were missing. Give the lesson term for
+    A and then B, separated by a slash.'
   answer: Definition clue / Example clue
-  explanation: The defining feature of definition clue is the following. Direct explanation beside an unfamiliar word. The defining feature of example clue is the following.
-    Instances that illustrate a broader category.
+  explanation: 'A: The sentence directly defines peninsula. B: Spoons and forks are examples that suggest utensils are tools for eating or preparing food.'
   concept: Definition clue
   variant: true
   type: identification
 - id: contrast-4-6
   difficulty: hard
-  question: Classify both details in order. First, “A bilingual speaker is someone who uses two languages” Second, “Perishables such as fresh fish and milk arrived” Use two
-    reference terms separated by / . Choose from Contrast clue, Definition clue, Example clue, Cause clue.
+  question: 'A: A bilingual speaker is someone who uses two languages. B: Perishables such as fresh fish and milk must be kept cold. Give the lesson term for A and then B,
+    separated by a slash.'
   answer: Definition clue / Example clue
-  explanation: The defining feature of definition clue is the following. Direct explanation beside an unfamiliar word. The defining feature of example clue is the following.
-    Instances that illustrate a broader category.
+  explanation: 'A: The phrase after “is someone who” directly defines bilingual. B: Fish and milk are examples that suggest perishables spoil quickly.'
   concept: Definition clue
   variant: true
   type: identification
 - id: contrast-5-0
   difficulty: hard
-  question: Classify both details in order. First, “A peninsula is land surrounded on most sides by water” Second, “Unlike the crowded hall, the annex was vacant” Use two reference
-    terms separated by / . Choose from Contrast clue, Definition clue, Example clue, Cause clue.
+  question: 'A: A peninsula is land almost surrounded by water and connected to a larger landmass. B: Unlike the crowded hall, the annex was vacant. Give the lesson term for
+    A and then B, separated by a slash.'
   answer: Definition clue / Contrast clue
-  explanation: The defining feature of definition clue is the following. Direct explanation beside an unfamiliar word. The defining feature of contrast clue is the following.
-    Opposition pointing toward a meaning.
+  explanation: 'A: The sentence directly defines peninsula. B: Unlike contrasts the annex with the crowded hall, suggesting that vacant means empty.'
   concept: Definition clue
   variant: true
   type: identification
 - id: contrast-10-6
   difficulty: hard
-  question: Classify both details in order. First, “The soil was saturated because rain fell for days” Second, “Perishables such as fresh fish and milk arrived” Use two reference
-    terms separated by / . Choose from Contrast clue, Definition clue, Example clue, Cause clue.
+  question: 'A: The soil was saturated because rain fell for days and the ground could absorb no more water. B: Perishables such as fresh fish and milk must be kept cold. Give
+    the lesson term for A and then B, separated by a slash.'
   answer: Cause clue / Example clue
-  explanation: The defining feature of cause clue is the following. Reason explaining a resulting condition. The defining feature of example clue is the following. Instances
-    that illustrate a broader category.
+  explanation: 'A: Days of rain supply the cause. Saturated means fully soaked here. B: Fish and milk are examples that suggest perishables spoil quickly.'
   concept: Cause clue
   variant: true
   type: identification
 - id: contrast-3-11
   difficulty: hard
-  question: Classify both details in order. First, “An archive, a collection of historical records, opened today” Second, “The room was dim because both lamps had failed” Use
-    two reference terms separated by / . Choose from Contrast clue, Definition clue, Example clue, Cause clue.
+  question: 'A: An archive, a collection of historical records, opened today. B: The room was dim because both lamps had failed. Give the lesson term for A and then B, separated
+    by a slash.'
   answer: Definition clue / Cause clue
-  explanation: The defining feature of definition clue is the following. Direct explanation beside an unfamiliar word. The defining feature of cause clue is the following.
-    Reason explaining a resulting condition.
+  explanation: 'A: The phrase set off by commas directly explains archive. B: The failed lamps explain why the room was poorly lit.'
   concept: Definition clue
   variant: true
   type: identification
 - id: contrast-7-1
   difficulty: hard
-  question: Classify both details in order. First, “Citrus fruits include oranges and lemons” Second, “The first sample was rigid whereas the second bent easily” Use two reference
-    terms separated by / . Choose from Contrast clue, Definition clue, Example clue, Cause clue.
+  question: 'A: Citrus fruits include oranges and lemons. B: The first sample was rigid, whereas the second bent easily. Give the lesson term for A and then B, separated by
+    a slash.'
   answer: Example clue / Contrast clue
-  explanation: The defining feature of example clue is the following. Instances that illustrate a broader category. The defining feature of contrast clue is the following.
-    Opposition pointing toward a meaning.
+  explanation: 'A: Oranges and lemons are examples of the category. B: Whereas contrasts rigid with easily bent, suggesting that rigid means stiff.'
   concept: Example clue
   variant: true
   type: identification
 - id: contrast-8-3
   difficulty: hard
-  question: Classify both details in order. First, “Utensils such as spoons and forks were missing” Second, “An archive, a collection of historical records, opened today” Use
-    two reference terms separated by / . Choose from Contrast clue, Definition clue, Example clue, Cause clue.
+  question: 'A: Utensils such as spoons and forks were missing. B: An archive, a collection of historical records, opened today. Give the lesson term for A and then B, separated
+    by a slash.'
   answer: Example clue / Definition clue
-  explanation: The defining feature of example clue is the following. Instances that illustrate a broader category. The defining feature of definition clue is the following.
-    Direct explanation beside an unfamiliar word.
+  explanation: 'A: Spoons and forks are examples that suggest utensils are tools for eating or preparing food. B: The phrase set off by commas directly explains archive.'
   concept: Example clue
   variant: true
   type: identification
 - id: contrast-0-6
   difficulty: hard
-  question: Classify both details in order. First, “Unlike the crowded hall, the annex was vacant” Second, “Perishables such as fresh fish and milk arrived” Use two reference
-    terms separated by / . Choose from Contrast clue, Definition clue, Example clue, Cause clue.
+  question: 'A: Unlike the crowded hall, the annex was vacant. B: Perishables such as fresh fish and milk must be kept cold. Give the lesson term for A and then B, separated
+    by a slash.'
   answer: Contrast clue / Example clue
-  explanation: The defining feature of contrast clue is the following. Opposition pointing toward a meaning. The defining feature of example clue is the following. Instances
-    that illustrate a broader category.
+  explanation: 'A: Unlike contrasts the annex with the crowded hall, suggesting that vacant means empty. B: Fish and milk are examples that suggest perishables spoil quickly.'
   concept: Contrast clue
   variant: true
   type: identification
 - id: contrast-11-2
   difficulty: hard
-  question: Classify both details in order. First, “The room was dim because both lamps had failed” Second, “In contrast to her timid partner she was bold” Use two reference
-    terms separated by / . Choose from Contrast clue, Definition clue, Example clue, Cause clue.
+  question: 'A: The room was dim because both lamps had failed. B: In contrast to her timid partner, she spoke boldly. Give the lesson term for A and then B, separated by a
+    slash.'
   answer: Cause clue / Contrast clue
-  explanation: The defining feature of cause clue is the following. Reason explaining a resulting condition. The defining feature of contrast clue is the following. Opposition
-    pointing toward a meaning.
+  explanation: 'A: The failed lamps explain why the room was poorly lit. B: In contrast to signals opposing behaviour. Timid here means hesitant or lacking confidence.'
   concept: Cause clue
   variant: true
   type: identification
 - id: contrast-1-9
   difficulty: hard
-  question: Classify both details in order. First, “The first sample was rigid whereas the second bent easily” Second, “The path was impassable because a large tree blocked
-    it” Use two reference terms separated by / . Choose from Contrast clue, Definition clue, Example clue, Cause clue.
+  question: 'A: The first sample was rigid, whereas the second bent easily. B: The trail was impassable because a fallen tree blocked its full width. Give the lesson term for
+    A and then B, separated by a slash.'
   answer: Contrast clue / Cause clue
-  explanation: The defining feature of contrast clue is the following. Opposition pointing toward a meaning. The defining feature of cause clue is the following. Reason explaining
-    a resulting condition.
+  explanation: 'A: Whereas contrasts rigid with easily bent, suggesting that rigid means stiff. B: The blockage explains why the trail could not be passed.'
   concept: Contrast clue
   variant: true
   type: identification
 - id: contrast-9-7
   difficulty: hard
-  question: Classify both details in order. First, “The path was impassable because a large tree blocked it” Second, “Citrus fruits include oranges and lemons” Use two reference
-    terms separated by / . Choose from Contrast clue, Definition clue, Example clue, Cause clue.
+  question: 'A: The trail was impassable because a fallen tree blocked its full width. B: Citrus fruits include oranges and lemons. Give the lesson term for A and then B, separated
+    by a slash.'
   answer: Cause clue / Example clue
-  explanation: The defining feature of cause clue is the following. Reason explaining a resulting condition. The defining feature of example clue is the following. Instances
-    that illustrate a broader category.
+  explanation: 'A: The blockage explains why the trail could not be passed. B: Oranges and lemons are examples of the category.'
   concept: Cause clue
   variant: true
   type: identification
 - id: contrast-10-7
   difficulty: hard
-  question: Classify both details in order. First, “The soil was saturated because rain fell for days” Second, “Citrus fruits include oranges and lemons” Use two reference
-    terms separated by / . Choose from Contrast clue, Definition clue, Example clue, Cause clue.
+  question: 'A: The soil was saturated because rain fell for days and the ground could absorb no more water. B: Citrus fruits include oranges and lemons. Give the lesson term
+    for A and then B, separated by a slash.'
   answer: Cause clue / Example clue
-  explanation: The defining feature of cause clue is the following. Reason explaining a resulting condition. The defining feature of example clue is the following. Instances
-    that illustrate a broader category.
+  explanation: 'A: Days of rain supply the cause. Saturated means fully soaked here. B: Oranges and lemons are examples of the category.'
   concept: Cause clue
   variant: true
   type: identification
 - id: contrast-6-5
   difficulty: hard
-  question: Classify both details in order. First, “Perishables such as fresh fish and milk arrived” Second, “A peninsula is land surrounded on most sides by water” Use two
-    reference terms separated by / . Choose from Contrast clue, Definition clue, Example clue, Cause clue.
+  question: 'A: Perishables such as fresh fish and milk must be kept cold. B: A peninsula is land almost surrounded by water and connected to a larger landmass. Give the lesson
+    term for A and then B, separated by a slash.'
   answer: Example clue / Definition clue
-  explanation: The defining feature of example clue is the following. Instances that illustrate a broader category. The defining feature of definition clue is the following.
-    Direct explanation beside an unfamiliar word.
+  explanation: 'A: Fish and milk are examples that suggest perishables spoil quickly. B: The sentence directly defines peninsula.'
   concept: Example clue
   variant: true
   type: identification
 - id: contrast-8-10
   difficulty: hard
-  question: Classify both details in order. First, “Utensils such as spoons and forks were missing” Second, “The soil was saturated because rain fell for days” Use two reference
-    terms separated by / . Choose from Contrast clue, Definition clue, Example clue, Cause clue.
+  question: 'A: Utensils such as spoons and forks were missing. B: The soil was saturated because rain fell for days and the ground could absorb no more water. Give the lesson
+    term for A and then B, separated by a slash.'
   answer: Example clue / Cause clue
-  explanation: The defining feature of example clue is the following. Instances that illustrate a broader category. The defining feature of cause clue is the following. Reason
-    explaining a resulting condition.
+  explanation: 'A: Spoons and forks are examples that suggest utensils are tools for eating or preparing food. B: Days of rain supply the cause. Saturated means fully soaked
+    here.'
   concept: Example clue
   variant: true
   type: identification
 - id: contrast-5-9
   difficulty: hard
-  question: Classify both details in order. First, “A peninsula is land surrounded on most sides by water” Second, “The path was impassable because a large tree blocked it”
-    Use two reference terms separated by / . Choose from Contrast clue, Definition clue, Example clue, Cause clue.
+  question: 'A: A peninsula is land almost surrounded by water and connected to a larger landmass. B: The trail was impassable because a fallen tree blocked its full width.
+    Give the lesson term for A and then B, separated by a slash.'
   answer: Definition clue / Cause clue
-  explanation: The defining feature of definition clue is the following. Direct explanation beside an unfamiliar word. The defining feature of cause clue is the following.
-    Reason explaining a resulting condition.
+  explanation: 'A: The sentence directly defines peninsula. B: The blockage explains why the trail could not be passed.'
   concept: Definition clue
   variant: true
   type: identification
 - id: contrast-7-4
   difficulty: hard
-  question: Classify both details in order. First, “Citrus fruits include oranges and lemons” Second, “A bilingual speaker is someone who uses two languages” Use two reference
-    terms separated by / . Choose from Contrast clue, Definition clue, Example clue, Cause clue.
+  question: 'A: Citrus fruits include oranges and lemons. B: A bilingual speaker is someone who uses two languages. Give the lesson term for A and then B, separated by a slash.'
   answer: Example clue / Definition clue
-  explanation: The defining feature of example clue is the following. Instances that illustrate a broader category. The defining feature of definition clue is the following.
-    Direct explanation beside an unfamiliar word.
+  explanation: 'A: Oranges and lemons are examples of the category. B: The phrase after “is someone who” directly defines bilingual.'
   concept: Example clue
   variant: true
   type: identification
 - id: contrast-11-1
   difficulty: hard
-  question: Classify both details in order. First, “The room was dim because both lamps had failed” Second, “The first sample was rigid whereas the second bent easily” Use
-    two reference terms separated by / . Choose from Contrast clue, Definition clue, Example clue, Cause clue.
+  question: 'A: The room was dim because both lamps had failed. B: The first sample was rigid, whereas the second bent easily. Give the lesson term for A and then B, separated
+    by a slash.'
   answer: Cause clue / Contrast clue
-  explanation: The defining feature of cause clue is the following. Reason explaining a resulting condition. The defining feature of contrast clue is the following. Opposition
-    pointing toward a meaning.
+  explanation: 'A: The failed lamps explain why the room was poorly lit. B: Whereas contrasts rigid with easily bent, suggesting that rigid means stiff.'
   concept: Cause clue
   variant: true
   type: identification
 - id: contrast-10-1
   difficulty: hard
-  question: Classify both details in order. First, “The soil was saturated because rain fell for days” Second, “The first sample was rigid whereas the second bent easily” Use
-    two reference terms separated by / . Choose from Contrast clue, Definition clue, Example clue, Cause clue.
+  question: 'A: The soil was saturated because rain fell for days and the ground could absorb no more water. B: The first sample was rigid, whereas the second bent easily.
+    Give the lesson term for A and then B, separated by a slash.'
   answer: Cause clue / Contrast clue
-  explanation: The defining feature of cause clue is the following. Reason explaining a resulting condition. The defining feature of contrast clue is the following. Opposition
-    pointing toward a meaning.
+  explanation: 'A: Days of rain supply the cause. Saturated means fully soaked here. B: Whereas contrasts rigid with easily bent, suggesting that rigid means stiff.'
   concept: Cause clue
   variant: true
   type: identification
 - id: contrast-11-0
   difficulty: hard
-  question: Classify both details in order. First, “The room was dim because both lamps had failed” Second, “Unlike the crowded hall, the annex was vacant” Use two reference
-    terms separated by / . Choose from Contrast clue, Definition clue, Example clue, Cause clue.
+  question: 'A: The room was dim because both lamps had failed. B: Unlike the crowded hall, the annex was vacant. Give the lesson term for A and then B, separated by a slash.'
   answer: Cause clue / Contrast clue
-  explanation: The defining feature of cause clue is the following. Reason explaining a resulting condition. The defining feature of contrast clue is the following. Opposition
-    pointing toward a meaning.
+  explanation: 'A: The failed lamps explain why the room was poorly lit. B: Unlike contrasts the annex with the crowded hall, suggesting that vacant means empty.'
   concept: Cause clue
   variant: true
   type: identification
 - id: contrast-4-0
   difficulty: hard
-  question: Classify both details in order. First, “A bilingual speaker is someone who uses two languages” Second, “Unlike the crowded hall, the annex was vacant” Use two reference
-    terms separated by / . Choose from Contrast clue, Definition clue, Example clue, Cause clue.
+  question: 'A: A bilingual speaker is someone who uses two languages. B: Unlike the crowded hall, the annex was vacant. Give the lesson term for A and then B, separated by
+    a slash.'
   answer: Definition clue / Contrast clue
-  explanation: The defining feature of definition clue is the following. Direct explanation beside an unfamiliar word. The defining feature of contrast clue is the following.
-    Opposition pointing toward a meaning.
+  explanation: 'A: The phrase after “is someone who” directly defines bilingual. B: Unlike contrasts the annex with the crowded hall, suggesting that vacant means empty.'
   concept: Definition clue
   variant: true
   type: identification
@@ -909,3 +875,9 @@ An editor says the committee will table a motion until Friday. Parliamentary usa
 Write a replacement sentence with a visible action. “The committee postponed discussion until Friday” is appropriate when the minutes confirm delay. “The committee formally presented the motion for discussion” describes a different event. A careful editor checks the record before committing to either paraphrase.
 
 For the next reading, carry forward the smallest phrase that resolves a meaning. Underline a contrast, a condition or an example and ask what would change if it disappeared. This habit protects the author’s intended scope when a long passage has to become a short summary.
+
+## Reading strategy
+
+Use when several meanings are possible. Preserve the part of speech, relationship and tone in the new sentence.
+
+Grammatical role → contextual clue → replacement → contradiction check.

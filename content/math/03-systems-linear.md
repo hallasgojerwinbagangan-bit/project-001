@@ -2,8 +2,8 @@
 id: math-systems-linear
 subject: Mathematics
 title: Systems of Linear Equations
-summary: Solve systems of two and three linear equations using substitution, elimination, and matrix methods, and interpret consistency and dependence. Double the first equality
-  and add the second. The b terms cancel while two copies of a and one more copy remain. Use this model to find the value of 3a.
+summary: Solve linear systems by substitution, elimination or determinants. Use independent observations to recover unknown quantities and distinguish a unique solution from
+  inconsistent or redundant information.
 objectives:
 - Solve 2x2 systems using substitution and elimination.
 - Classify a system as consistent, inconsistent, or dependent using determinant and row behavior.
@@ -18,19 +18,16 @@ sources:
 formulas:
 - name: Determinant of a 2x2 system
   expr: D = a1*b2 - a2*b1
-  when: Use to classify a 2x2 system quickly; D = 0 means the lines are parallel or coincident.
+  when: A nonzero determinant gives a unique solution. With D = 0, reduce the augmented equations to distinguish a contradiction from infinitely many solutions.
 - name: Cramer's rule for x
   expr: x = (c1*b2 - c2*b1) / D
   when: Use to solve a 2x2 system when the determinant D is nonzero.
 - name: Cramer's rule for y
   expr: y = (a1*c2 - a2*c1) / D
   when: Use to solve a 2x2 system after confirming D is nonzero.
-- name: Elimination
+- name: Elimination in the example system
   expr: R = 2 × x+y
-  when: Find the value of 3a. x = total in a+b=. y = value in a−2b=.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
+  when: To find 3a, double a + b = x and add a − 2b = y. Here x and y are known right-hand sides.
 key_terms:
 - term: System of linear equations
   definition: A set of two or more linear equations involving the same variables.
@@ -129,7 +126,7 @@ quiz:
     '
 - id: model-1
   difficulty: easy
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. Use x = 2 and y = 2. Give the number only, rounded to three decimal places if needed.
+  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. Use x = 2 and y = 2. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Elimination. R = 2 × x+y. 2 × 2+2 = 6
   concept: Elimination
@@ -141,7 +138,7 @@ quiz:
   - D. 10
 - id: model-2
   difficulty: easy
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. Use x = 3 and y = 1. Give the number only, rounded to three decimal places if needed.
+  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. Use x = 3 and y = 1. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Elimination. R = 2 × x+y. 2 × 3+1 = 7
   concept: Elimination
@@ -153,7 +150,7 @@ quiz:
   - D. 9
 - id: model-3
   difficulty: easy
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. Use x = 4 and y = 6. Give the number only, rounded to three decimal places if needed.
+  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. Use x = 4 and y = 6. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Elimination. R = 2 × x+y. 2 × 4+6 = 14
   concept: Elimination
@@ -165,7 +162,7 @@ quiz:
   - D. 24
 - id: model-4
   difficulty: easy
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. Use x = 7 and y = 4. Give the number only, rounded to three decimal places if needed.
+  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. Use x = 7 and y = 4. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Elimination. R = 2 × x+y. 2 × 7+4 = 18
   concept: Elimination
@@ -177,7 +174,7 @@ quiz:
   - D. 15
 - id: model-5
   difficulty: easy
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. Use x = 8 and y = 2. Give the number only, rounded to three decimal places if needed.
+  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. Use x = 8 and y = 2. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Elimination. R = 2 × x+y. 2 × 8+2 = 18
   concept: Elimination
@@ -189,7 +186,7 @@ quiz:
   - D. 12
 - id: model-6
   difficulty: easy
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. Use x = 2 and y = 8. Give the number only, rounded to three decimal places if needed.
+  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. Use x = 2 and y = 8. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Elimination. R = 2 × x+y. 2 × 2+8 = 12
   concept: Elimination
@@ -201,7 +198,7 @@ quiz:
   - D. 12
 - id: model-7
   difficulty: easy
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. Use x = 9 and y = 9. Give the number only, rounded to three decimal places if needed.
+  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. Use x = 9 and y = 9. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Elimination. R = 2 × x+y. 2 × 9+9 = 27
   concept: Elimination
@@ -213,7 +210,7 @@ quiz:
   - D. 81
 - id: model-8
   difficulty: easy
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. Use x = 2 and y = 4. Give the number only, rounded to three decimal places if needed.
+  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. Use x = 2 and y = 4. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Elimination. R = 2 × x+y. 2 × 2+4 = 8
   concept: Elimination
@@ -225,7 +222,7 @@ quiz:
   - D. 6
 - id: model-9
   difficulty: easy
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. Use x = 9 and y = 7. Give the number only, rounded to three decimal places if needed.
+  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. Use x = 9 and y = 7. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Elimination. R = 2 × x+y. 2 × 9+7 = 25
   concept: Elimination
@@ -237,7 +234,7 @@ quiz:
   - D. 29
 - id: model-10
   difficulty: easy
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. Use x = 3 and y = 7. Give the number only, rounded to three decimal places if needed.
+  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. Use x = 3 and y = 7. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Elimination. R = 2 × x+y. 2 × 3+7 = 13
   concept: Elimination
@@ -249,8 +246,8 @@ quiz:
   - D. 13
 - id: model-11
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 4. The original x of 6 was two units too high. Use the corrected x. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 4. The original x of 6 was two units too high. Use the corrected x. Choose the best
+    answer. Round to three decimal places if needed.
   answer: D
   explanation: Elimination. R = 2 × x+y. Correct x to 6 − 2 = 4. Then 2 × 4+4 = 12.
   concept: Elimination
@@ -262,8 +259,8 @@ quiz:
   - D. 12
 - id: model-12
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 6. The original x of 7 was two units too high. Use the corrected x. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 6. The original x of 7 was two units too high. Use the corrected x. Choose the best
+    answer. Round to three decimal places if needed.
   answer: D
   explanation: Elimination. R = 2 × x+y. Correct x to 7 − 2 = 5. Then 2 × 5+6 = 16.
   concept: Elimination
@@ -275,8 +272,8 @@ quiz:
   - D. 16
 - id: model-13
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 7. The original x of 9 was two units too high. Use the corrected x. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 7. The original x of 9 was two units too high. Use the corrected x. Choose the best
+    answer. Round to three decimal places if needed.
   answer: D
   explanation: Elimination. R = 2 × x+y. Correct x to 9 − 2 = 7. Then 2 × 7+7 = 21.
   concept: Elimination
@@ -288,8 +285,8 @@ quiz:
   - D. 21
 - id: model-14
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 4. The original x of 5 was two units too high. Use the corrected x. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 4. The original x of 5 was two units too high. Use the corrected x. Choose the best
+    answer. Round to three decimal places if needed.
   answer: A
   explanation: Elimination. R = 2 × x+y. Correct x to 5 − 2 = 3. Then 2 × 3+4 = 10.
   concept: Elimination
@@ -301,8 +298,8 @@ quiz:
   - D. 11
 - id: model-15
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 1. The original x of 9 was two units too high. Use the corrected x. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 1. The original x of 9 was two units too high. Use the corrected x. Choose the best
+    answer. Round to three decimal places if needed.
   answer: C
   explanation: Elimination. R = 2 × x+y. Correct x to 9 − 2 = 7. Then 2 × 7+1 = 15.
   concept: Elimination
@@ -314,8 +311,8 @@ quiz:
   - D. 19
 - id: model-16
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 6. The original x of 8 was two units too high. Use the corrected x. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 6. The original x of 8 was two units too high. Use the corrected x. Choose the best
+    answer. Round to three decimal places if needed.
   answer: B
   explanation: Elimination. R = 2 × x+y. Correct x to 8 − 2 = 6. Then 2 × 6+6 = 18.
   concept: Elimination
@@ -327,8 +324,8 @@ quiz:
   - D. 12
 - id: model-17
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 9. The original x of 5 was two units too high. Use the corrected x. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 9. The original x of 5 was two units too high. Use the corrected x. Choose the best
+    answer. Round to three decimal places if needed.
   answer: D
   explanation: Elimination. R = 2 × x+y. Correct x to 5 − 2 = 3. Then 2 × 3+9 = 15.
   concept: Elimination
@@ -340,8 +337,8 @@ quiz:
   - D. 15
 - id: model-18
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 9. The original x of 7 was two units too high. Use the corrected x. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 9. The original x of 7 was two units too high. Use the corrected x. Choose the best
+    answer. Round to three decimal places if needed.
   answer: B
   explanation: Elimination. R = 2 × x+y. Correct x to 7 − 2 = 5. Then 2 × 5+9 = 19.
   concept: Elimination
@@ -353,8 +350,8 @@ quiz:
   - D. 45
 - id: model-19
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 5. The original x of 4 was two units too high. Use the corrected x. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 5. The original x of 4 was two units too high. Use the corrected x. Choose the best
+    answer. Round to three decimal places if needed.
   answer: C
   explanation: Elimination. R = 2 × x+y. Correct x to 4 − 2 = 2. Then 2 × 2+5 = 9.
   concept: Elimination
@@ -366,8 +363,8 @@ quiz:
   - D. 10
 - id: model-20
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 6. The original x of 3 was two units too high. Use the corrected x. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 6. The original x of 3 was two units too high. Use the corrected x. Choose the best
+    answer. Round to three decimal places if needed.
   answer: B
   explanation: Elimination. R = 2 × x+y. Correct x to 3 − 2 = 1. Then 2 × 1+6 = 8.
   concept: Elimination
@@ -379,8 +376,8 @@ quiz:
   - D. 13
 - id: model-21
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 4. The original x of 10 was two units too high. Use the corrected x. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 4. The original x of 10 was two units too high. Use the corrected x. Choose the best
+    answer. Round to three decimal places if needed.
   answer: D
   explanation: Elimination. R = 2 × x+y. Correct x to 10 − 2 = 8. Then 2 × 8+4 = 20.
   concept: Elimination
@@ -392,8 +389,8 @@ quiz:
   - D. 20
 - id: model-22
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 3. The original x of 10 was two units too high. Use the corrected x. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 3. The original x of 10 was two units too high. Use the corrected x. Choose the best
+    answer. Round to three decimal places if needed.
   answer: A
   explanation: Elimination. R = 2 × x+y. Correct x to 10 − 2 = 8. Then 2 × 8+3 = 19.
   concept: Elimination
@@ -405,8 +402,8 @@ quiz:
   - D. 11
 - id: model-23
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 7. The original x of 7 was two units too high. Use the corrected x. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 7. The original x of 7 was two units too high. Use the corrected x. Choose the best
+    answer. Round to three decimal places if needed.
   answer: D
   explanation: Elimination. R = 2 × x+y. Correct x to 7 − 2 = 5. Then 2 × 5+7 = 17.
   concept: Elimination
@@ -418,8 +415,8 @@ quiz:
   - D. 17
 - id: model-24
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 1. The original x of 3 was two units too high. Use the corrected x. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 1. The original x of 3 was two units too high. Use the corrected x. Choose the best
+    answer. Round to three decimal places if needed.
   answer: C
   explanation: Elimination. R = 2 × x+y. Correct x to 3 − 2 = 1. Then 2 × 1+1 = 3.
   concept: Elimination
@@ -431,8 +428,8 @@ quiz:
   - D. 4
 - id: model-25
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 5. The original x of 11 was two units too high. Use the corrected x. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 5. The original x of 11 was two units too high. Use the corrected x. Choose the best
+    answer. Round to three decimal places if needed.
   answer: D
   explanation: Elimination. R = 2 × x+y. Correct x to 11 − 2 = 9. Then 2 × 9+5 = 23.
   concept: Elimination
@@ -444,8 +441,8 @@ quiz:
   - D. 23
 - id: model-26
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 2. The original x of 3 was two units too high. Use the corrected x. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 2. The original x of 3 was two units too high. Use the corrected x. Choose the best
+    answer. Round to three decimal places if needed.
   answer: A
   explanation: Elimination. R = 2 × x+y. Correct x to 3 − 2 = 1. Then 2 × 1+2 = 4.
   concept: Elimination
@@ -457,8 +454,8 @@ quiz:
   - D. 8
 - id: model-27
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 8. The original x of 3 was two units too high. Use the corrected x. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 8. The original x of 3 was two units too high. Use the corrected x. Choose the best
+    answer. Round to three decimal places if needed.
   answer: D
   explanation: Elimination. R = 2 × x+y. Correct x to 3 − 2 = 1. Then 2 × 1+8 = 10.
   concept: Elimination
@@ -470,8 +467,8 @@ quiz:
   - D. 10
 - id: model-28
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 4. The original x of 7 was two units too high. Use the corrected x. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 4. The original x of 7 was two units too high. Use the corrected x. Choose the best
+    answer. Round to three decimal places if needed.
   answer: C
   explanation: Elimination. R = 2 × x+y. Correct x to 7 − 2 = 5. Then 2 × 5+4 = 14.
   concept: Elimination
@@ -483,8 +480,8 @@ quiz:
   - D. 13
 - id: model-29
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 5. The original x of 7 was two units too high. Use the corrected x. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 5. The original x of 7 was two units too high. Use the corrected x. Choose the best
+    answer. Round to three decimal places if needed.
   answer: B
   explanation: Elimination. R = 2 × x+y. Correct x to 7 − 2 = 5. Then 2 × 5+5 = 15.
   concept: Elimination
@@ -496,8 +493,8 @@ quiz:
   - D. 25
 - id: model-30
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 5. The original x of 10 was two units too high. Use the corrected x. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 5. The original x of 10 was two units too high. Use the corrected x. Choose the best
+    answer. Round to three decimal places if needed.
   answer: D
   explanation: Elimination. R = 2 × x+y. Correct x to 10 − 2 = 8. Then 2 × 8+5 = 21.
   concept: Elimination
@@ -899,9 +896,7 @@ A {{System of linear equations|a set of two or more linear equations involving t
 
 A {{Consistent system|a system that has at least one solution}} has either exactly one solution (independent lines intersecting at a single point) or infinitely many solutions (dependent lines that coincide). An {{Inconsistent system|a system with no solution, usually represented by parallel lines}} has parallel distinct lines.
 
-The discriminant equivalent for a 2x2 system is the determinant `D = a1*b2 - a2*b1`. If `D != 0`, the system has exactly one solution. If `D = 0`, the lines are proportional in slope and you must check whether the full equations are proportional:
-- If both coefficients and constants are proportional, the system is dependent (infinitely many solutions).
-- If slopes match but constants do not, the system is inconsistent (no solution).
+The coefficient determinant gives a unique solution when nonzero. When it is zero, reduce the full equations including the constants. A row such as `0 = 4` shows a contradiction. Otherwise a free variable gives infinitely many solutions. The same test handles vertical lines and equations with both coefficients zero.
 
 Cramer's rule provides a systematic formula once `D != 0`, and generalizes cleanly to larger systems in operations research. Always verify the final pair in **both** original equations to catch sign errors early.
 

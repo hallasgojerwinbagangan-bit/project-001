@@ -29,7 +29,7 @@ The audit baseline is commit `077b53f`. The published repository contains five o
 | Medium | Repeated word splitting and an unused full-body index increased browser work. | Cache lower-case search fields and their token arrays once. Retain catalog order and defer hydration. |
 | Medium | One controller mixed rule code with UI side effects. | Seven isolated rule modules and a reader markup module share one download. UI event handling still lives in the page controller. |
 | Medium | Catalog references and capability conflicts could be accepted too early. | Check duplicate paths, PDF hashes, prerequisite cycles, policy flags and per-file identity. Digest checks detect accidental drift on a trusted origin. |
-| Medium | Link and print identity can reveal a repository username. | The editorial label is HALLWENG. Booklet labels use a topic ID. A working absolute URL and its QR still reference the public deployment host. |
+| Medium | Link and print identity can reveal a repository username. | The editorial label is HALLWENG. Booklets use a host-independent topic reference. Shared site links still include the browsing origin. |
 
 ## Module boundaries
 

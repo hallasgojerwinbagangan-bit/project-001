@@ -11,9 +11,6 @@ formulas:
 - name: Geometric growth
   expr: R = x × 2^y
   when: Find the final quantity after repeated doubling. x = initial quantity. y = complete doubling periods.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Growth factor
   definition: Ratio of successive quantities at equal time intervals.
@@ -73,7 +70,7 @@ quiz:
   concept: Engineering Mathematics
 - id: model-1
   difficulty: easy
-  question: Find the final quantity after repeated doubling. x = initial quantity. y = complete doubling periods. Use x = 3 and y = 1. Give the number only, rounded to three
+  question: Find the final quantity after repeated doubling. x = initial quantity. y = complete doubling periods. Use x = 3 and y = 1. Choose the best answer. Round to three
     decimal places if needed.
   answer: D
   explanation: Geometric growth. R = x × 2^y. 3 × 2^1 = 6
@@ -86,7 +83,7 @@ quiz:
   - D. 6
 - id: model-2
   difficulty: easy
-  question: Find the final quantity after repeated doubling. x = initial quantity. y = complete doubling periods. Use x = 6 and y = 8. Give the number only, rounded to three
+  question: Find the final quantity after repeated doubling. x = initial quantity. y = complete doubling periods. Use x = 6 and y = 8. Choose the best answer. Round to three
     decimal places if needed.
   answer: C
   explanation: Geometric growth. R = x × 2^y. 6 × 2^8 = 1536
@@ -99,7 +96,7 @@ quiz:
   - D. 1538
 - id: model-3
   difficulty: easy
-  question: Find the final quantity after repeated doubling. x = initial quantity. y = complete doubling periods. Use x = 6 and y = 6. Give the number only, rounded to three
+  question: Find the final quantity after repeated doubling. x = initial quantity. y = complete doubling periods. Use x = 6 and y = 6. Choose the best answer. Round to three
     decimal places if needed.
   answer: A
   explanation: Geometric growth. R = x × 2^y. 6 × 2^6 = 384
@@ -112,7 +109,7 @@ quiz:
   - D. 386
 - id: model-4
   difficulty: easy
-  question: Find the final quantity after repeated doubling. x = initial quantity. y = complete doubling periods. Use x = 7 and y = 3. Give the number only, rounded to three
+  question: Find the final quantity after repeated doubling. x = initial quantity. y = complete doubling periods. Use x = 7 and y = 3. Choose the best answer. Round to three
     decimal places if needed.
   answer: C
   explanation: Geometric growth. R = x × 2^y. 7 × 2^3 = 56
@@ -125,7 +122,7 @@ quiz:
   - D. 21
 - id: model-5
   difficulty: easy
-  question: Find the final quantity after repeated doubling. x = initial quantity. y = complete doubling periods. Use x = 7 and y = 6. Give the number only, rounded to three
+  question: Find the final quantity after repeated doubling. x = initial quantity. y = complete doubling periods. Use x = 7 and y = 6. Choose the best answer. Round to three
     decimal places if needed.
   answer: B
   explanation: Geometric growth. R = x × 2^y. 7 × 2^6 = 448
@@ -138,7 +135,7 @@ quiz:
   - D. 768
 - id: model-6
   difficulty: easy
-  question: Find the final quantity after repeated doubling. x = initial quantity. y = complete doubling periods. Use x = 3 and y = 3. Give the number only, rounded to three
+  question: Find the final quantity after repeated doubling. x = initial quantity. y = complete doubling periods. Use x = 3 and y = 3. Choose the best answer. Round to three
     decimal places if needed.
   answer: B
   explanation: Geometric growth. R = x × 2^y. 3 × 2^3 = 24
@@ -151,7 +148,7 @@ quiz:
   - D. 23
 - id: model-7
   difficulty: easy
-  question: Find the final quantity after repeated doubling. x = initial quantity. y = complete doubling periods. Use x = 9 and y = 6. Give the number only, rounded to three
+  question: Find the final quantity after repeated doubling. x = initial quantity. y = complete doubling periods. Use x = 9 and y = 6. Choose the best answer. Round to three
     decimal places if needed.
   answer: D
   explanation: Geometric growth. R = x × 2^y. 9 × 2^6 = 576
@@ -164,7 +161,7 @@ quiz:
   - D. 576
 - id: model-8
   difficulty: easy
-  question: Find the final quantity after repeated doubling. x = initial quantity. y = complete doubling periods. Use x = 4 and y = 1. Give the number only, rounded to three
+  question: Find the final quantity after repeated doubling. x = initial quantity. y = complete doubling periods. Use x = 4 and y = 1. Choose the best answer. Round to three
     decimal places if needed.
   answer: B
   explanation: Geometric growth. R = x × 2^y. 4 × 2^1 = 8
@@ -177,7 +174,7 @@ quiz:
   - D. 4
 - id: model-9
   difficulty: easy
-  question: Find the final quantity after repeated doubling. x = initial quantity. y = complete doubling periods. Use x = 5 and y = 2. Give the number only, rounded to three
+  question: Find the final quantity after repeated doubling. x = initial quantity. y = complete doubling periods. Use x = 5 and y = 2. Choose the best answer. Round to three
     decimal places if needed.
   answer: C
   explanation: Geometric growth. R = x × 2^y. 5 × 2^2 = 20
@@ -190,7 +187,7 @@ quiz:
   - D. 7
 - id: model-10
   difficulty: easy
-  question: Find the final quantity after repeated doubling. x = initial quantity. y = complete doubling periods. Use x = 4 and y = 3. Give the number only, rounded to three
+  question: Find the final quantity after repeated doubling. x = initial quantity. y = complete doubling periods. Use x = 4 and y = 3. Choose the best answer. Round to three
     decimal places if needed.
   answer: A
   explanation: Geometric growth. R = x × 2^y. 4 × 2^3 = 32
@@ -204,7 +201,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the final quantity after repeated doubling. x = initial quantity. y = complete doubling periods. The recorded y is 4. The original x of 6 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Geometric growth. R = x × 2^y. Correct x to 6 − 2 = 4. Then 4 × 2^4 = 64.
   concept: Geometric growth
@@ -217,7 +214,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the final quantity after repeated doubling. x = initial quantity. y = complete doubling periods. The recorded y is 9. The original x of 7 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Geometric growth. R = x × 2^y. Correct x to 7 − 2 = 5. Then 5 × 2^9 = 2560.
   concept: Geometric growth
@@ -230,7 +227,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the final quantity after repeated doubling. x = initial quantity. y = complete doubling periods. The recorded y is 7. The original x of 11 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Geometric growth. R = x × 2^y. Correct x to 11 − 2 = 9. Then 9 × 2^7 = 1152.
   concept: Geometric growth
@@ -243,7 +240,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the final quantity after repeated doubling. x = initial quantity. y = complete doubling periods. The recorded y is 7. The original x of 3 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Geometric growth. R = x × 2^y. Correct x to 3 − 2 = 1. Then 1 × 2^7 = 128.
   concept: Geometric growth
@@ -256,7 +253,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the final quantity after repeated doubling. x = initial quantity. y = complete doubling periods. The recorded y is 3. The original x of 11 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Geometric growth. R = x × 2^y. Correct x to 11 − 2 = 9. Then 9 × 2^3 = 72.
   concept: Geometric growth
@@ -269,7 +266,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the final quantity after repeated doubling. x = initial quantity. y = complete doubling periods. The recorded y is 6. The original x of 3 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Geometric growth. R = x × 2^y. Correct x to 3 − 2 = 1. Then 1 × 2^6 = 64.
   concept: Geometric growth
@@ -282,7 +279,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the final quantity after repeated doubling. x = initial quantity. y = complete doubling periods. The recorded y is 6. The original x of 10 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Geometric growth. R = x × 2^y. Correct x to 10 − 2 = 8. Then 8 × 2^6 = 512.
   concept: Geometric growth
@@ -295,7 +292,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the final quantity after repeated doubling. x = initial quantity. y = complete doubling periods. The recorded y is 7. The original x of 10 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Geometric growth. R = x × 2^y. Correct x to 10 − 2 = 8. Then 8 × 2^7 = 1024.
   concept: Geometric growth
@@ -308,7 +305,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the final quantity after repeated doubling. x = initial quantity. y = complete doubling periods. The recorded y is 8. The original x of 10 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Geometric growth. R = x × 2^y. Correct x to 10 − 2 = 8. Then 8 × 2^8 = 2048.
   concept: Geometric growth
@@ -321,7 +318,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the final quantity after repeated doubling. x = initial quantity. y = complete doubling periods. The recorded y is 2. The original x of 3 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Geometric growth. R = x × 2^y. Correct x to 3 − 2 = 1. Then 1 × 2^2 = 4.
   concept: Geometric growth
@@ -334,7 +331,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the final quantity after repeated doubling. x = initial quantity. y = complete doubling periods. The recorded y is 4. The original x of 5 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Geometric growth. R = x × 2^y. Correct x to 5 − 2 = 3. Then 3 × 2^4 = 48.
   concept: Geometric growth
@@ -347,7 +344,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the final quantity after repeated doubling. x = initial quantity. y = complete doubling periods. The recorded y is 5. The original x of 10 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Geometric growth. R = x × 2^y. Correct x to 10 − 2 = 8. Then 8 × 2^5 = 256.
   concept: Geometric growth
@@ -360,7 +357,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the final quantity after repeated doubling. x = initial quantity. y = complete doubling periods. The recorded y is 9. The original x of 11 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Geometric growth. R = x × 2^y. Correct x to 11 − 2 = 9. Then 9 × 2^9 = 4608.
   concept: Geometric growth
@@ -373,7 +370,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the final quantity after repeated doubling. x = initial quantity. y = complete doubling periods. The recorded y is 4. The original x of 11 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Geometric growth. R = x × 2^y. Correct x to 11 − 2 = 9. Then 9 × 2^4 = 144.
   concept: Geometric growth
@@ -386,7 +383,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the final quantity after repeated doubling. x = initial quantity. y = complete doubling periods. The recorded y is 9. The original x of 4 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Geometric growth. R = x × 2^y. Correct x to 4 − 2 = 2. Then 2 × 2^9 = 1024.
   concept: Geometric growth
@@ -399,7 +396,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the final quantity after repeated doubling. x = initial quantity. y = complete doubling periods. The recorded y is 7. The original x of 5 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Geometric growth. R = x × 2^y. Correct x to 5 − 2 = 3. Then 3 × 2^7 = 384.
   concept: Geometric growth
@@ -412,7 +409,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the final quantity after repeated doubling. x = initial quantity. y = complete doubling periods. The recorded y is 3. The original x of 10 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Geometric growth. R = x × 2^y. Correct x to 10 − 2 = 8. Then 8 × 2^3 = 64.
   concept: Geometric growth
@@ -425,7 +422,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the final quantity after repeated doubling. x = initial quantity. y = complete doubling periods. The recorded y is 3. The original x of 8 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Geometric growth. R = x × 2^y. Correct x to 8 − 2 = 6. Then 6 × 2^3 = 48.
   concept: Geometric growth
@@ -438,7 +435,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the final quantity after repeated doubling. x = initial quantity. y = complete doubling periods. The recorded y is 7. The original x of 9 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Geometric growth. R = x × 2^y. Correct x to 9 − 2 = 7. Then 7 × 2^7 = 896.
   concept: Geometric growth
@@ -451,7 +448,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the final quantity after repeated doubling. x = initial quantity. y = complete doubling periods. The recorded y is 9. The original x of 5 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Geometric growth. R = x × 2^y. Correct x to 5 − 2 = 3. Then 3 × 2^9 = 1536.
   concept: Geometric growth
@@ -810,8 +807,6 @@ For a fixed factor r applied n times to an initial quantity A, the final quantit
 ## Geometric growth · growth factor
 
 {{Growth factor|Ratio of successive quantities at equal time intervals}}. Find the final quantity after repeated doubling. x = initial quantity. y = complete doubling periods.
-
-With x = 6 and y = 3, the calculation gives `6 × 2^3 = 48`. Hold y at 3 and raise x to 7. The result becomes `7 × 2^3 = 56`. The change attributable to this one input under the stated model is **8**.
 
 The initial observation is period zero. Counting it as a doubling creates a factor-of-two error.
 

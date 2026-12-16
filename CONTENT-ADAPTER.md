@@ -39,6 +39,6 @@ Preserve the distinction between SI symbols and ordinary prose. Use aliases for 
 
 ## Local checks
 
-Run `node --test tools/core.test.cjs` with a modern Node runtime. The optional maintainer check `python tools/check_content.py` uses PyYAML, PyMuPDF and jsonschema. It checks the schema, file digests, assessment inventory, editorial counts and printed text. Neither command runs for students. With `--require-depth` the check deliberately exits unsuccessfully until every topic reaches the word target.
+Run `node --test tools/core.test.cjs` with a modern Node runtime. The optional maintainer check `python tools/check_content.py` uses PyYAML, PyMuPDF and jsonschema. It checks the schema, file digests, assessment inventory, editorial boilerplate, choice prompts, local script pins, case bindings and booklet metadata and text. Neither command runs for students. With `--require-depth` the check deliberately exits unsuccessfully until every topic reaches the word target.
 
-For a new booklet install ReportLab, PyYAML, PyMuPDF, qrcode with Pillow, and DejaVu Sans and Serif. The example tool uses Linux DejaVu font paths. Run `python tools/print_lesson.py math-quadratics` to regenerate one title or supply several published IDs. The footer uses the canonical site link and catalog verification date. Review the output and run the rehash utility afterward.
+For a new booklet install ReportLab, PyYAML, PyMuPDF, and DejaVu Sans and Serif. The example tool uses Linux DejaVu font paths. Run `python tools/print_lesson.py math-quadratics` to regenerate one title or supply several published IDs. Use `--all` after changing the shared template. The footer uses the topic ID, license and verification date. Review the output and run the rehash utility afterward.

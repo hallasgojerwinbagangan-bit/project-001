@@ -11,9 +11,6 @@ formulas:
 - name: Single-payment present worth
   expr: R = 100 × x/(100+y)
   when: Find the present value in thousands of pesos of a single payment in one year. x = future amount in thousands of pesos. y = effective annual interest in percent.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Discount factor
   definition: Multiplier that converts a future amount to its current equivalent.
@@ -74,7 +71,7 @@ quiz:
 - id: model-1
   difficulty: easy
   question: Find the present value in thousands of pesos of a single payment in one year. x = future amount in thousands of pesos. y = effective annual interest in percent.
-    Use x = 3 and y = 9. Give the number only, rounded to three decimal places if needed.
+    Use x = 3 and y = 9. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Single-payment present worth. R = 100 × x/(100+y). 100 × 3/(100+9) = 2.752
   concept: Single-payment present worth
@@ -87,7 +84,7 @@ quiz:
 - id: model-2
   difficulty: easy
   question: Find the present value in thousands of pesos of a single payment in one year. x = future amount in thousands of pesos. y = effective annual interest in percent.
-    Use x = 2 and y = 1. Give the number only, rounded to three decimal places if needed.
+    Use x = 2 and y = 1. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Single-payment present worth. R = 100 × x/(100+y). 100 × 2/(100+1) = 1.98
   concept: Single-payment present worth
@@ -100,7 +97,7 @@ quiz:
 - id: model-3
   difficulty: easy
   question: Find the present value in thousands of pesos of a single payment in one year. x = future amount in thousands of pesos. y = effective annual interest in percent.
-    Use x = 3 and y = 5. Give the number only, rounded to three decimal places if needed.
+    Use x = 3 and y = 5. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Single-payment present worth. R = 100 × x/(100+y). 100 × 3/(100+5) = 2.857
   concept: Single-payment present worth
@@ -113,7 +110,7 @@ quiz:
 - id: model-4
   difficulty: easy
   question: Find the present value in thousands of pesos of a single payment in one year. x = future amount in thousands of pesos. y = effective annual interest in percent.
-    Use x = 2 and y = 6. Give the number only, rounded to three decimal places if needed.
+    Use x = 2 and y = 6. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Single-payment present worth. R = 100 × x/(100+y). 100 × 2/(100+6) = 1.887
   concept: Single-payment present worth
@@ -126,7 +123,7 @@ quiz:
 - id: model-5
   difficulty: easy
   question: Find the present value in thousands of pesos of a single payment in one year. x = future amount in thousands of pesos. y = effective annual interest in percent.
-    Use x = 7 and y = 1. Give the number only, rounded to three decimal places if needed.
+    Use x = 7 and y = 1. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Single-payment present worth. R = 100 × x/(100+y). 100 × 7/(100+1) = 6.931
   concept: Single-payment present worth
@@ -139,7 +136,7 @@ quiz:
 - id: model-6
   difficulty: easy
   question: Find the present value in thousands of pesos of a single payment in one year. x = future amount in thousands of pesos. y = effective annual interest in percent.
-    Use x = 8 and y = 2. Give the number only, rounded to three decimal places if needed.
+    Use x = 8 and y = 2. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Single-payment present worth. R = 100 × x/(100+y). 100 × 8/(100+2) = 7.843
   concept: Single-payment present worth
@@ -152,7 +149,7 @@ quiz:
 - id: model-7
   difficulty: easy
   question: Find the present value in thousands of pesos of a single payment in one year. x = future amount in thousands of pesos. y = effective annual interest in percent.
-    Use x = 9 and y = 1. Give the number only, rounded to three decimal places if needed.
+    Use x = 9 and y = 1. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Single-payment present worth. R = 100 × x/(100+y). 100 × 9/(100+1) = 8.911
   concept: Single-payment present worth
@@ -165,7 +162,7 @@ quiz:
 - id: model-8
   difficulty: easy
   question: Find the present value in thousands of pesos of a single payment in one year. x = future amount in thousands of pesos. y = effective annual interest in percent.
-    Use x = 6 and y = 8. Give the number only, rounded to three decimal places if needed.
+    Use x = 6 and y = 8. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Single-payment present worth. R = 100 × x/(100+y). 100 × 6/(100+8) = 5.556
   concept: Single-payment present worth
@@ -178,7 +175,7 @@ quiz:
 - id: model-9
   difficulty: easy
   question: Find the present value in thousands of pesos of a single payment in one year. x = future amount in thousands of pesos. y = effective annual interest in percent.
-    Use x = 2 and y = 2. Give the number only, rounded to three decimal places if needed.
+    Use x = 2 and y = 2. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Single-payment present worth. R = 100 × x/(100+y). 100 × 2/(100+2) = 1.961
   concept: Single-payment present worth
@@ -191,7 +188,7 @@ quiz:
 - id: model-10
   difficulty: easy
   question: Find the present value in thousands of pesos of a single payment in one year. x = future amount in thousands of pesos. y = effective annual interest in percent.
-    Use x = 1 and y = 1. Give the number only, rounded to three decimal places if needed.
+    Use x = 1 and y = 1. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Single-payment present worth. R = 100 × x/(100+y). 100 × 1/(100+1) = 0.99
   concept: Single-payment present worth
@@ -204,7 +201,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the present value in thousands of pesos of a single payment in one year. x = future amount in thousands of pesos. y = effective annual interest in percent.
-    The recorded y is 6. The original x of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    The recorded y is 6. The original x of 10 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Single-payment present worth. R = 100 × x/(100+y). Correct x to 10 − 2 = 8. Then 100 × 8/(100+6) = 7.547.
   concept: Single-payment present worth
@@ -217,7 +214,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the present value in thousands of pesos of a single payment in one year. x = future amount in thousands of pesos. y = effective annual interest in percent.
-    The recorded y is 9. The original x of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    The recorded y is 9. The original x of 10 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Single-payment present worth. R = 100 × x/(100+y). Correct x to 10 − 2 = 8. Then 100 × 8/(100+9) = 7.339.
   concept: Single-payment present worth
@@ -230,7 +227,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the present value in thousands of pesos of a single payment in one year. x = future amount in thousands of pesos. y = effective annual interest in percent.
-    The recorded y is 5. The original x of 3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    The recorded y is 5. The original x of 3 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Single-payment present worth. R = 100 × x/(100+y). Correct x to 3 − 2 = 1. Then 100 × 1/(100+5) = 0.952.
   concept: Single-payment present worth
@@ -243,7 +240,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the present value in thousands of pesos of a single payment in one year. x = future amount in thousands of pesos. y = effective annual interest in percent.
-    The recorded y is 7. The original x of 6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    The recorded y is 7. The original x of 6 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Single-payment present worth. R = 100 × x/(100+y). Correct x to 6 − 2 = 4. Then 100 × 4/(100+7) = 3.738.
   concept: Single-payment present worth
@@ -256,7 +253,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the present value in thousands of pesos of a single payment in one year. x = future amount in thousands of pesos. y = effective annual interest in percent.
-    The recorded y is 3. The original x of 8 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    The recorded y is 3. The original x of 8 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Single-payment present worth. R = 100 × x/(100+y). Correct x to 8 − 2 = 6. Then 100 × 6/(100+3) = 5.825.
   concept: Single-payment present worth
@@ -269,7 +266,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the present value in thousands of pesos of a single payment in one year. x = future amount in thousands of pesos. y = effective annual interest in percent.
-    The recorded y is 6. The original x of 3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    The recorded y is 6. The original x of 3 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Single-payment present worth. R = 100 × x/(100+y). Correct x to 3 − 2 = 1. Then 100 × 1/(100+6) = 0.943.
   concept: Single-payment present worth
@@ -282,7 +279,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the present value in thousands of pesos of a single payment in one year. x = future amount in thousands of pesos. y = effective annual interest in percent.
-    The recorded y is 7. The original x of 4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    The recorded y is 7. The original x of 4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Single-payment present worth. R = 100 × x/(100+y). Correct x to 4 − 2 = 2. Then 100 × 2/(100+7) = 1.869.
   concept: Single-payment present worth
@@ -295,7 +292,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the present value in thousands of pesos of a single payment in one year. x = future amount in thousands of pesos. y = effective annual interest in percent.
-    The recorded y is 3. The original x of 7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    The recorded y is 3. The original x of 7 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Single-payment present worth. R = 100 × x/(100+y). Correct x to 7 − 2 = 5. Then 100 × 5/(100+3) = 4.854.
   concept: Single-payment present worth
@@ -308,7 +305,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the present value in thousands of pesos of a single payment in one year. x = future amount in thousands of pesos. y = effective annual interest in percent.
-    The recorded y is 3. The original x of 4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    The recorded y is 3. The original x of 4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Single-payment present worth. R = 100 × x/(100+y). Correct x to 4 − 2 = 2. Then 100 × 2/(100+3) = 1.942.
   concept: Single-payment present worth
@@ -321,7 +318,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the present value in thousands of pesos of a single payment in one year. x = future amount in thousands of pesos. y = effective annual interest in percent.
-    The recorded y is 7. The original x of 9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    The recorded y is 7. The original x of 9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Single-payment present worth. R = 100 × x/(100+y). Correct x to 9 − 2 = 7. Then 100 × 7/(100+7) = 6.542.
   concept: Single-payment present worth
@@ -334,7 +331,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the present value in thousands of pesos of a single payment in one year. x = future amount in thousands of pesos. y = effective annual interest in percent.
-    The recorded y is 9. The original x of 9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    The recorded y is 9. The original x of 9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Single-payment present worth. R = 100 × x/(100+y). Correct x to 9 − 2 = 7. Then 100 × 7/(100+9) = 6.422.
   concept: Single-payment present worth
@@ -347,7 +344,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the present value in thousands of pesos of a single payment in one year. x = future amount in thousands of pesos. y = effective annual interest in percent.
-    The recorded y is 7. The original x of 11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    The recorded y is 7. The original x of 11 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Single-payment present worth. R = 100 × x/(100+y). Correct x to 11 − 2 = 9. Then 100 × 9/(100+7) = 8.411.
   concept: Single-payment present worth
@@ -360,7 +357,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the present value in thousands of pesos of a single payment in one year. x = future amount in thousands of pesos. y = effective annual interest in percent.
-    The recorded y is 4. The original x of 9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    The recorded y is 4. The original x of 9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Single-payment present worth. R = 100 × x/(100+y). Correct x to 9 − 2 = 7. Then 100 × 7/(100+4) = 6.731.
   concept: Single-payment present worth
@@ -373,7 +370,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the present value in thousands of pesos of a single payment in one year. x = future amount in thousands of pesos. y = effective annual interest in percent.
-    The recorded y is 4. The original x of 6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    The recorded y is 4. The original x of 6 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Single-payment present worth. R = 100 × x/(100+y). Correct x to 6 − 2 = 4. Then 100 × 4/(100+4) = 3.846.
   concept: Single-payment present worth
@@ -386,7 +383,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the present value in thousands of pesos of a single payment in one year. x = future amount in thousands of pesos. y = effective annual interest in percent.
-    The recorded y is 9. The original x of 6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    The recorded y is 9. The original x of 6 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Single-payment present worth. R = 100 × x/(100+y). Correct x to 6 − 2 = 4. Then 100 × 4/(100+9) = 3.67.
   concept: Single-payment present worth
@@ -399,7 +396,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the present value in thousands of pesos of a single payment in one year. x = future amount in thousands of pesos. y = effective annual interest in percent.
-    The recorded y is 7. The original x of 5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    The recorded y is 7. The original x of 5 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Single-payment present worth. R = 100 × x/(100+y). Correct x to 5 − 2 = 3. Then 100 × 3/(100+7) = 2.804.
   concept: Single-payment present worth
@@ -412,7 +409,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the present value in thousands of pesos of a single payment in one year. x = future amount in thousands of pesos. y = effective annual interest in percent.
-    The recorded y is 9. The original x of 11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    The recorded y is 9. The original x of 11 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Single-payment present worth. R = 100 × x/(100+y). Correct x to 11 − 2 = 9. Then 100 × 9/(100+9) = 8.257.
   concept: Single-payment present worth
@@ -425,7 +422,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the present value in thousands of pesos of a single payment in one year. x = future amount in thousands of pesos. y = effective annual interest in percent.
-    The recorded y is 6. The original x of 9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    The recorded y is 6. The original x of 9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Single-payment present worth. R = 100 × x/(100+y). Correct x to 9 − 2 = 7. Then 100 × 7/(100+6) = 6.604.
   concept: Single-payment present worth
@@ -438,7 +435,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the present value in thousands of pesos of a single payment in one year. x = future amount in thousands of pesos. y = effective annual interest in percent.
-    The recorded y is 5. The original x of 7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    The recorded y is 5. The original x of 7 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Single-payment present worth. R = 100 × x/(100+y). Correct x to 7 − 2 = 5. Then 100 × 5/(100+5) = 4.762.
   concept: Single-payment present worth
@@ -451,7 +448,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the present value in thousands of pesos of a single payment in one year. x = future amount in thousands of pesos. y = effective annual interest in percent.
-    The recorded y is 6. The original x of 7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    The recorded y is 6. The original x of 7 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Single-payment present worth. R = 100 × x/(100+y). Correct x to 7 − 2 = 5. Then 100 × 5/(100+6) = 4.717.
   concept: Single-payment present worth
@@ -840,8 +837,6 @@ For payment F received at period n with effective rate i per period, present val
 ## Single-payment present worth · discount factor
 
 {{Discount factor|Multiplier that converts a future amount to its current equivalent}}. Find the present value in thousands of pesos of a single payment in one year. x = future amount in thousands of pesos. y = effective annual interest in percent.
-
-With x = 6 and y = 3, the calculation gives `100 × 6/(100+3) = 5.825`. Hold y at 3 and raise x to 7. The result becomes `100 × 7/(100+3) = 6.796`. The change attributable to this one input under the stated model is **0.971**.
 
 A nominal quote with multiple compounding periods must be converted to the relevant effective rate. Keep signs consistent.
 

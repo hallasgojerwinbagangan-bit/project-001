@@ -8,10 +8,7 @@ summary: Assessing responsibility requires separating what happened from what a 
 objectives:
 - Separate a factual account of consent from a judgment about responsibility.
 - Identify the act, then test knowledge and control, then defend a judgment.
-formulas:
-- name: A choice made under pressure
-  expr: Identify the act → test knowledge and control → defend a judgment
-  when: Separate a factual account of consent from a judgment about responsibility.
+formulas: []
 key_terms:
 - term: Agency
   definition: Capacity to choose and act.
@@ -852,3 +849,9 @@ Compare “The participant had no access to the sealed instructions” and “Th
 Two people may produce the same outcome while having different opportunities to avoid it. State the moral premise behind a judgment.
 
 Now suppose that the organizer apologizes and offers a second chance to sign without consequences. The original signature still occurred under pressure. The new signature, if freely given after reconsideration, could provide different evidence about present agreement. Separating the two moments prevents a later decision from being used to erase the conditions of an earlier one.
+
+## Method checklist
+
+Separate a factual account of consent from a judgment about responsibility.
+
+Identify the act → test knowledge and control → defend a judgment.

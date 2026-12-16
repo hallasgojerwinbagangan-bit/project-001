@@ -8,12 +8,9 @@ objectives:
 - Separate average signed error from the spread of repeat measurements.
 - Calculate the absolute error in g.
 formulas:
-- name: Absolute deviation
+- name: Absolute measurement error
   expr: R = abs(x-y)
   when: Find the absolute error in g. x = measured reading in g. y = reference reading in g.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Reference value
   definition: Agreed comparison value for evaluating a reading.
@@ -72,7 +69,7 @@ quiz:
   concept: Physics and Chemistry Lab
 - id: model-1
   difficulty: easy
-  question: Find the absolute error in g. x = measured reading in g. y = reference reading in g. Use x = 3 and y = 4. Give the number only, rounded to three decimal places
+  question: Find the absolute error in g. x = measured reading in g. y = reference reading in g. Use x = 3 and y = 4. Choose the best answer. Round to three decimal places
     if needed.
   answer: C
   explanation: Absolute deviation. R = abs(x-y). abs(3-4) = 1
@@ -85,7 +82,7 @@ quiz:
   - D. 7
 - id: model-2
   difficulty: easy
-  question: Find the absolute error in g. x = measured reading in g. y = reference reading in g. Use x = 8 and y = 2. Give the number only, rounded to three decimal places
+  question: Find the absolute error in g. x = measured reading in g. y = reference reading in g. Use x = 8 and y = 2. Choose the best answer. Round to three decimal places
     if needed.
   answer: D
   explanation: Absolute deviation. R = abs(x-y). abs(8-2) = 6
@@ -98,7 +95,7 @@ quiz:
   - D. 6
 - id: model-3
   difficulty: easy
-  question: Find the absolute error in g. x = measured reading in g. y = reference reading in g. Use x = 8 and y = 5. Give the number only, rounded to three decimal places
+  question: Find the absolute error in g. x = measured reading in g. y = reference reading in g. Use x = 8 and y = 5. Choose the best answer. Round to three decimal places
     if needed.
   answer: A
   explanation: Absolute deviation. R = abs(x-y). abs(8-5) = 3
@@ -111,7 +108,7 @@ quiz:
   - D. 40
 - id: model-4
   difficulty: easy
-  question: Find the absolute error in g. x = measured reading in g. y = reference reading in g. Use x = 4 and y = 4. Give the number only, rounded to three decimal places
+  question: Find the absolute error in g. x = measured reading in g. y = reference reading in g. Use x = 4 and y = 4. Choose the best answer. Round to three decimal places
     if needed.
   answer: A
   explanation: Absolute deviation. R = abs(x-y). abs(4-4) = 0
@@ -124,7 +121,7 @@ quiz:
   - D. 8
 - id: model-5
   difficulty: easy
-  question: Find the absolute error in g. x = measured reading in g. y = reference reading in g. Use x = 2 and y = 5. Give the number only, rounded to three decimal places
+  question: Find the absolute error in g. x = measured reading in g. y = reference reading in g. Use x = 2 and y = 5. Choose the best answer. Round to three decimal places
     if needed.
   answer: D
   explanation: Absolute deviation. R = abs(x-y). abs(2-5) = 3
@@ -137,7 +134,7 @@ quiz:
   - D. 3
 - id: model-6
   difficulty: easy
-  question: Find the absolute error in g. x = measured reading in g. y = reference reading in g. Use x = 4 and y = 1. Give the number only, rounded to three decimal places
+  question: Find the absolute error in g. x = measured reading in g. y = reference reading in g. Use x = 4 and y = 1. Choose the best answer. Round to three decimal places
     if needed.
   answer: C
   explanation: Absolute deviation. R = abs(x-y). abs(4-1) = 3
@@ -150,7 +147,7 @@ quiz:
   - D. 4
 - id: model-7
   difficulty: easy
-  question: Find the absolute error in g. x = measured reading in g. y = reference reading in g. Use x = 6 and y = 3. Give the number only, rounded to three decimal places
+  question: Find the absolute error in g. x = measured reading in g. y = reference reading in g. Use x = 6 and y = 3. Choose the best answer. Round to three decimal places
     if needed.
   answer: B
   explanation: Absolute deviation. R = abs(x-y). abs(6-3) = 3
@@ -163,7 +160,7 @@ quiz:
   - D. 6
 - id: model-8
   difficulty: easy
-  question: Find the absolute error in g. x = measured reading in g. y = reference reading in g. Use x = 4 and y = 6. Give the number only, rounded to three decimal places
+  question: Find the absolute error in g. x = measured reading in g. y = reference reading in g. Use x = 4 and y = 6. Choose the best answer. Round to three decimal places
     if needed.
   answer: A
   explanation: Absolute deviation. R = abs(x-y). abs(4-6) = 2
@@ -176,7 +173,7 @@ quiz:
   - D. 5
 - id: model-9
   difficulty: easy
-  question: Find the absolute error in g. x = measured reading in g. y = reference reading in g. Use x = 3 and y = 7. Give the number only, rounded to three decimal places
+  question: Find the absolute error in g. x = measured reading in g. y = reference reading in g. Use x = 3 and y = 7. Choose the best answer. Round to three decimal places
     if needed.
   answer: C
   explanation: Absolute deviation. R = abs(x-y). abs(3-7) = 4
@@ -189,7 +186,7 @@ quiz:
   - D. 10
 - id: model-10
   difficulty: easy
-  question: Find the absolute error in g. x = measured reading in g. y = reference reading in g. Use x = 7 and y = 6. Give the number only, rounded to three decimal places
+  question: Find the absolute error in g. x = measured reading in g. y = reference reading in g. Use x = 7 and y = 6. Choose the best answer. Round to three decimal places
     if needed.
   answer: C
   explanation: Absolute deviation. R = abs(x-y). abs(7-6) = 1
@@ -203,7 +200,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the absolute error in g. x = measured reading in g. y = reference reading in g. The recorded y is 7. The original x of 6 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Absolute deviation. R = abs(x-y). Correct x to 6 − 2 = 4. Then abs(4-7) = 3.
   concept: Absolute deviation
@@ -216,7 +213,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the absolute error in g. x = measured reading in g. y = reference reading in g. The recorded y is 2. The original x of 4 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Absolute deviation. R = abs(x-y). Correct x to 4 − 2 = 2. Then abs(2-2) = 0.
   concept: Absolute deviation
@@ -229,7 +226,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the absolute error in g. x = measured reading in g. y = reference reading in g. The recorded y is 3. The original x of 9 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Absolute deviation. R = abs(x-y). Correct x to 9 − 2 = 7. Then abs(7-3) = 4.
   concept: Absolute deviation
@@ -242,7 +239,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the absolute error in g. x = measured reading in g. y = reference reading in g. The recorded y is 9. The original x of 5 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Absolute deviation. R = abs(x-y). Correct x to 5 − 2 = 3. Then abs(3-9) = 6.
   concept: Absolute deviation
@@ -255,7 +252,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the absolute error in g. x = measured reading in g. y = reference reading in g. The recorded y is 6. The original x of 10 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Absolute deviation. R = abs(x-y). Correct x to 10 − 2 = 8. Then abs(8-6) = 2.
   concept: Absolute deviation
@@ -268,7 +265,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the absolute error in g. x = measured reading in g. y = reference reading in g. The recorded y is 2. The original x of 11 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Absolute deviation. R = abs(x-y). Correct x to 11 − 2 = 9. Then abs(9-2) = 7.
   concept: Absolute deviation
@@ -281,7 +278,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the absolute error in g. x = measured reading in g. y = reference reading in g. The recorded y is 8. The original x of 9 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Absolute deviation. R = abs(x-y). Correct x to 9 − 2 = 7. Then abs(7-8) = 1.
   concept: Absolute deviation
@@ -294,7 +291,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the absolute error in g. x = measured reading in g. y = reference reading in g. The recorded y is 8. The original x of 10 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Absolute deviation. R = abs(x-y). Correct x to 10 − 2 = 8. Then abs(8-8) = 0.
   concept: Absolute deviation
@@ -307,7 +304,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the absolute error in g. x = measured reading in g. y = reference reading in g. The recorded y is 4. The original x of 7 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Absolute deviation. R = abs(x-y). Correct x to 7 − 2 = 5. Then abs(5-4) = 1.
   concept: Absolute deviation
@@ -320,7 +317,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the absolute error in g. x = measured reading in g. y = reference reading in g. The recorded y is 3. The original x of 10 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Absolute deviation. R = abs(x-y). Correct x to 10 − 2 = 8. Then abs(8-3) = 5.
   concept: Absolute deviation
@@ -333,7 +330,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the absolute error in g. x = measured reading in g. y = reference reading in g. The recorded y is 7. The original x of 8 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Absolute deviation. R = abs(x-y). Correct x to 8 − 2 = 6. Then abs(6-7) = 1.
   concept: Absolute deviation
@@ -346,7 +343,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the absolute error in g. x = measured reading in g. y = reference reading in g. The recorded y is 2. The original x of 8 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Absolute deviation. R = abs(x-y). Correct x to 8 − 2 = 6. Then abs(6-2) = 4.
   concept: Absolute deviation
@@ -359,7 +356,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the absolute error in g. x = measured reading in g. y = reference reading in g. The recorded y is 4. The original x of 3 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Absolute deviation. R = abs(x-y). Correct x to 3 − 2 = 1. Then abs(1-4) = 3.
   concept: Absolute deviation
@@ -372,7 +369,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the absolute error in g. x = measured reading in g. y = reference reading in g. The recorded y is 4. The original x of 9 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Absolute deviation. R = abs(x-y). Correct x to 9 − 2 = 7. Then abs(7-4) = 3.
   concept: Absolute deviation
@@ -385,7 +382,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the absolute error in g. x = measured reading in g. y = reference reading in g. The recorded y is 9. The original x of 8 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Absolute deviation. R = abs(x-y). Correct x to 8 − 2 = 6. Then abs(6-9) = 3.
   concept: Absolute deviation
@@ -398,7 +395,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the absolute error in g. x = measured reading in g. y = reference reading in g. The recorded y is 1. The original x of 10 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Absolute deviation. R = abs(x-y). Correct x to 10 − 2 = 8. Then abs(8-1) = 7.
   concept: Absolute deviation
@@ -411,7 +408,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the absolute error in g. x = measured reading in g. y = reference reading in g. The recorded y is 5. The original x of 8 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Absolute deviation. R = abs(x-y). Correct x to 8 − 2 = 6. Then abs(6-5) = 1.
   concept: Absolute deviation
@@ -424,7 +421,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the absolute error in g. x = measured reading in g. y = reference reading in g. The recorded y is 8. The original x of 4 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Absolute deviation. R = abs(x-y). Correct x to 4 − 2 = 2. Then abs(2-8) = 6.
   concept: Absolute deviation
@@ -437,7 +434,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the absolute error in g. x = measured reading in g. y = reference reading in g. The recorded y is 9. The original x of 7 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Absolute deviation. R = abs(x-y). Correct x to 7 − 2 = 5. Then abs(5-9) = 4.
   concept: Absolute deviation
@@ -450,7 +447,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the absolute error in g. x = measured reading in g. y = reference reading in g. The recorded y is 6. The original x of 4 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Absolute deviation. R = abs(x-y). Correct x to 4 − 2 = 2. Then abs(2-6) = 4.
   concept: Absolute deviation
@@ -809,8 +806,6 @@ Compute mean reading minus reference to estimate signed bias. A positive result 
 ## Absolute deviation · reference value
 
 {{Reference value|Agreed comparison value for evaluating a reading}}. Find the absolute error in g. x = measured reading in g. y = reference reading in g.
-
-With x = 6 and y = 3, the calculation gives `abs(6-3) = 3`. Hold y at 3 and raise x to 7. The result becomes `abs(7-3) = 4`. The change attributable to this one input under the stated model is **1**.
 
 A small spread alone does not guarantee accuracy. A biased instrument can give highly repeatable results.
 

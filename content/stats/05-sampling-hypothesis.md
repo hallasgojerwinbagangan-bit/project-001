@@ -2,9 +2,7 @@
 id: stats-sampling-hypothesis
 subject: Statistics and Probability
 title: Sampling and Introduction to Hypothesis Testing
-summary: Compute standard errors and confidence intervals, formulate null and alternative hypotheses, distinguish Type I and Type II errors, and conduct a one-sample z-test.
-  Independent observations contribute variance additively. Averaging n of them divides the variance by n, so the standard deviation falls by its square root. Use this model
-  to find the standard error of the sample mean.
+summary: Distinguish the spread of observations from the standard error of the mean. Use confidence intervals and a one-sample z-test under their stated sampling assumptions.
 objectives:
 - Compute the standard error of the sample mean and construct a confidence interval.
 - State null and alternative hypotheses for a population mean and distinguish Type I from Type II errors.
@@ -30,9 +28,6 @@ formulas:
 - name: Standard error of a mean
   expr: R = x/y
   when: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Sampling distribution
   definition: The probability distribution of a sample statistic, such as the sample mean, over repeated random samples of the same size n.
@@ -135,8 +130,8 @@ quiz:
     '
 - id: model-1
   difficulty: easy
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. Use x = 8 and y = 2. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. Use x = 8 and y = 2. Choose the best
+    answer. Round to three decimal places if needed.
   answer: B
   explanation: Standard error of a mean. R = x/y. 8/2 = 4
   concept: Standard error of a mean
@@ -148,8 +143,8 @@ quiz:
   - D. 10
 - id: model-2
   difficulty: easy
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. Use x = 9 and y = 4. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. Use x = 9 and y = 4. Choose the best
+    answer. Round to three decimal places if needed.
   answer: D
   explanation: Standard error of a mean. R = x/y. 9/4 = 2.25
   concept: Standard error of a mean
@@ -161,8 +156,8 @@ quiz:
   - D. 2.25
 - id: model-3
   difficulty: easy
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. Use x = 4 and y = 9. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. Use x = 4 and y = 9. Choose the best
+    answer. Round to three decimal places if needed.
   answer: C
   explanation: Standard error of a mean. R = x/y. 4/9 = 0.444
   concept: Standard error of a mean
@@ -174,8 +169,8 @@ quiz:
   - D. -0.556
 - id: model-4
   difficulty: easy
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. Use x = 6 and y = 2. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. Use x = 6 and y = 2. Choose the best
+    answer. Round to three decimal places if needed.
   answer: B
   explanation: Standard error of a mean. R = x/y. 6/2 = 3
   concept: Standard error of a mean
@@ -187,8 +182,8 @@ quiz:
   - D. 0.333
 - id: model-5
   difficulty: easy
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. Use x = 6 and y = 8. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. Use x = 6 and y = 8. Choose the best
+    answer. Round to three decimal places if needed.
   answer: D
   explanation: Standard error of a mean. R = x/y. 6/8 = 0.75
   concept: Standard error of a mean
@@ -200,8 +195,8 @@ quiz:
   - D. 0.75
 - id: model-6
   difficulty: easy
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. Use x = 9 and y = 2. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. Use x = 9 and y = 2. Choose the best
+    answer. Round to three decimal places if needed.
   answer: C
   explanation: Standard error of a mean. R = x/y. 9/2 = 4.5
   concept: Standard error of a mean
@@ -213,8 +208,8 @@ quiz:
   - D. 11
 - id: model-7
   difficulty: easy
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. Use x = 7 and y = 3. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. Use x = 7 and y = 3. Choose the best
+    answer. Round to three decimal places if needed.
   answer: D
   explanation: Standard error of a mean. R = x/y. 7/3 = 2.333
   concept: Standard error of a mean
@@ -226,8 +221,8 @@ quiz:
   - D. 2.333
 - id: model-8
   difficulty: easy
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. Use x = 6 and y = 4. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. Use x = 6 and y = 4. Choose the best
+    answer. Round to three decimal places if needed.
   answer: D
   explanation: Standard error of a mean. R = x/y. 6/4 = 1.5
   concept: Standard error of a mean
@@ -239,8 +234,8 @@ quiz:
   - D. 1.5
 - id: model-9
   difficulty: easy
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. Use x = 6 and y = 7. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. Use x = 6 and y = 7. Choose the best
+    answer. Round to three decimal places if needed.
   answer: B
   explanation: Standard error of a mean. R = x/y. 6/7 = 0.857
   concept: Standard error of a mean
@@ -252,8 +247,8 @@ quiz:
   - D. 1.167
 - id: model-10
   difficulty: easy
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. Use x = 1 and y = 7. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. Use x = 1 and y = 7. Choose the best
+    answer. Round to three decimal places if needed.
   answer: C
   explanation: Standard error of a mean. R = x/y. 1/7 = 0.143
   concept: Standard error of a mean
@@ -266,7 +261,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 9. The original x of
-    4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Standard error of a mean. R = x/y. Correct x to 4 − 2 = 2. Then 2/9 = 0.222.
   concept: Standard error of a mean
@@ -279,7 +274,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 1. The original x of
-    6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    6 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Standard error of a mean. R = x/y. Correct x to 6 − 2 = 4. Then 4/1 = 4.
   concept: Standard error of a mean
@@ -292,7 +287,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 4. The original x of
-    5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    5 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Standard error of a mean. R = x/y. Correct x to 5 − 2 = 3. Then 3/4 = 0.75.
   concept: Standard error of a mean
@@ -305,7 +300,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 5. The original x of
-    8 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    8 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Standard error of a mean. R = x/y. Correct x to 8 − 2 = 6. Then 6/5 = 1.2.
   concept: Standard error of a mean
@@ -318,7 +313,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 4. The original x of
-    4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Standard error of a mean. R = x/y. Correct x to 4 − 2 = 2. Then 2/4 = 0.5.
   concept: Standard error of a mean
@@ -331,7 +326,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 2. The original x of
-    4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Standard error of a mean. R = x/y. Correct x to 4 − 2 = 2. Then 2/2 = 1.
   concept: Standard error of a mean
@@ -344,7 +339,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 6. The original x of
-    6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    6 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Standard error of a mean. R = x/y. Correct x to 6 − 2 = 4. Then 4/6 = 0.667.
   concept: Standard error of a mean
@@ -357,7 +352,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 5. The original x of
-    6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    6 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Standard error of a mean. R = x/y. Correct x to 6 − 2 = 4. Then 4/5 = 0.8.
   concept: Standard error of a mean
@@ -370,7 +365,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 8. The original x of
-    9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Standard error of a mean. R = x/y. Correct x to 9 − 2 = 7. Then 7/8 = 0.875.
   concept: Standard error of a mean
@@ -383,7 +378,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 2. The original x of
-    7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    7 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Standard error of a mean. R = x/y. Correct x to 7 − 2 = 5. Then 5/2 = 2.5.
   concept: Standard error of a mean
@@ -396,7 +391,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 1. The original x of
-    9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Standard error of a mean. R = x/y. Correct x to 9 − 2 = 7. Then 7/1 = 7.
   concept: Standard error of a mean
@@ -409,7 +404,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 1. The original x of
-    8 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    8 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Standard error of a mean. R = x/y. Correct x to 8 − 2 = 6. Then 6/1 = 6.
   concept: Standard error of a mean
@@ -422,7 +417,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 4. The original x of
-    9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Standard error of a mean. R = x/y. Correct x to 9 − 2 = 7. Then 7/4 = 1.75.
   concept: Standard error of a mean
@@ -435,7 +430,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 2. The original x of
-    9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Standard error of a mean. R = x/y. Correct x to 9 − 2 = 7. Then 7/2 = 3.5.
   concept: Standard error of a mean
@@ -448,7 +443,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 7. The original x of
-    4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Standard error of a mean. R = x/y. Correct x to 4 − 2 = 2. Then 2/7 = 0.286.
   concept: Standard error of a mean
@@ -461,7 +456,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 7. The original x of
-    9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Standard error of a mean. R = x/y. Correct x to 9 − 2 = 7. Then 7/7 = 1.
   concept: Standard error of a mean
@@ -474,7 +469,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 2. The original x of
-    5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    5 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Standard error of a mean. R = x/y. Correct x to 5 − 2 = 3. Then 3/2 = 1.5.
   concept: Standard error of a mean
@@ -487,7 +482,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 8. The original x of
-    10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    10 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Standard error of a mean. R = x/y. Correct x to 10 − 2 = 8. Then 8/8 = 1.
   concept: Standard error of a mean
@@ -500,7 +495,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 8. The original x of
-    6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    6 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Standard error of a mean. R = x/y. Correct x to 6 − 2 = 4. Then 4/8 = 0.5.
   concept: Standard error of a mean
@@ -513,7 +508,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 3. The original x of
-    5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    5 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Standard error of a mean. R = x/y. Correct x to 5 − 2 = 3. Then 3/3 = 1.
   concept: Standard error of a mean

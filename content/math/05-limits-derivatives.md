@@ -2,8 +2,7 @@
 id: math-limits-derivatives
 subject: Mathematics
 title: Limits and Introduction to Derivatives
-summary: Evaluate basic limits, recognize indeterminate forms, and compute derivatives using the limit definition and power rule to interpret rates of change. Subtracting f(t)
-  from f(t+h) leaves 2th+h²+yh. Division by h and the limit h approaching zero give 2t+y. Use this model to find the derivative of f(t)=t²+yt at t=x.
+summary: Use limits to distinguish a hole from a corner, and use the derivative to interpret the instantaneous slope of a cost or motion model.
 objectives:
 - Evaluate limits of polynomials, rational functions, and factored expressions.
 - Resolve 0/0 indeterminate forms using factoring or cancellation.
@@ -21,16 +20,13 @@ formulas:
   when: Use to find the instantaneous rate of change or prove derivative rules from first principles.
 - name: Power rule
   expr: d/dx [x^n] = n * x^(n - 1)
-  when: Use to differentiate any term of the form x raised to a constant power n.
+  when: Differentiate a constant power where the real function is differentiable. For arbitrary real exponents, x > 0 is a safe domain.
 - name: Tangent line slope
   expr: m = f'(a)
   when: Use to find the slope of the tangent line to y = f(x) at x = a.
-- name: Power rule
+- name: Derivative of the example quadratic
   expr: R = 2 × x+y
   when: Find the derivative of f(t)=t²+yt at t=x. x = evaluation point. y = coefficient.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Limit
   definition: The value a function approaches as the input approaches a specified point, even if the function is undefined at that exact point.
@@ -130,7 +126,7 @@ quiz:
     '
 - id: model-1
   difficulty: easy
-  question: Find the derivative of f(t)=t²+yt at t=x. x = evaluation point. y = coefficient. Use x = 8 and y = 2. Give the number only, rounded to three decimal places if needed.
+  question: Find the derivative of f(t)=t²+yt at t=x. x = evaluation point. y = coefficient. Use x = 8 and y = 2. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Power rule. R = 2 × x+y. 2 × 8+2 = 18
   concept: Power rule
@@ -142,7 +138,7 @@ quiz:
   - D. 18
 - id: model-2
   difficulty: easy
-  question: Find the derivative of f(t)=t²+yt at t=x. x = evaluation point. y = coefficient. Use x = 5 and y = 8. Give the number only, rounded to three decimal places if needed.
+  question: Find the derivative of f(t)=t²+yt at t=x. x = evaluation point. y = coefficient. Use x = 5 and y = 8. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Power rule. R = 2 × x+y. 2 × 5+8 = 18
   concept: Power rule
@@ -154,7 +150,7 @@ quiz:
   - D. 19
 - id: model-3
   difficulty: easy
-  question: Find the derivative of f(t)=t²+yt at t=x. x = evaluation point. y = coefficient. Use x = 7 and y = 3. Give the number only, rounded to three decimal places if needed.
+  question: Find the derivative of f(t)=t²+yt at t=x. x = evaluation point. y = coefficient. Use x = 7 and y = 3. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Power rule. R = 2 × x+y. 2 × 7+3 = 17
   concept: Power rule
@@ -166,7 +162,7 @@ quiz:
   - D. 17
 - id: model-4
   difficulty: easy
-  question: Find the derivative of f(t)=t²+yt at t=x. x = evaluation point. y = coefficient. Use x = 8 and y = 3. Give the number only, rounded to three decimal places if needed.
+  question: Find the derivative of f(t)=t²+yt at t=x. x = evaluation point. y = coefficient. Use x = 8 and y = 3. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Power rule. R = 2 × x+y. 2 × 8+3 = 19
   concept: Power rule
@@ -178,7 +174,7 @@ quiz:
   - D. 20
 - id: model-5
   difficulty: easy
-  question: Find the derivative of f(t)=t²+yt at t=x. x = evaluation point. y = coefficient. Use x = 9 and y = 2. Give the number only, rounded to three decimal places if needed.
+  question: Find the derivative of f(t)=t²+yt at t=x. x = evaluation point. y = coefficient. Use x = 9 and y = 2. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Power rule. R = 2 × x+y. 2 × 9+2 = 20
   concept: Power rule
@@ -190,7 +186,7 @@ quiz:
   - D. 11
 - id: model-6
   difficulty: easy
-  question: Find the derivative of f(t)=t²+yt at t=x. x = evaluation point. y = coefficient. Use x = 5 and y = 6. Give the number only, rounded to three decimal places if needed.
+  question: Find the derivative of f(t)=t²+yt at t=x. x = evaluation point. y = coefficient. Use x = 5 and y = 6. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Power rule. R = 2 × x+y. 2 × 5+6 = 16
   concept: Power rule
@@ -202,7 +198,7 @@ quiz:
   - D. 30
 - id: model-7
   difficulty: easy
-  question: Find the derivative of f(t)=t²+yt at t=x. x = evaluation point. y = coefficient. Use x = 7 and y = 4. Give the number only, rounded to three decimal places if needed.
+  question: Find the derivative of f(t)=t²+yt at t=x. x = evaluation point. y = coefficient. Use x = 7 and y = 4. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Power rule. R = 2 × x+y. 2 × 7+4 = 18
   concept: Power rule
@@ -214,7 +210,7 @@ quiz:
   - D. 22
 - id: model-8
   difficulty: easy
-  question: Find the derivative of f(t)=t²+yt at t=x. x = evaluation point. y = coefficient. Use x = 4 and y = 3. Give the number only, rounded to three decimal places if needed.
+  question: Find the derivative of f(t)=t²+yt at t=x. x = evaluation point. y = coefficient. Use x = 4 and y = 3. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Power rule. R = 2 × x+y. 2 × 4+3 = 11
   concept: Power rule
@@ -226,7 +222,7 @@ quiz:
   - D. 10
 - id: model-9
   difficulty: easy
-  question: Find the derivative of f(t)=t²+yt at t=x. x = evaluation point. y = coefficient. Use x = 4 and y = 7. Give the number only, rounded to three decimal places if needed.
+  question: Find the derivative of f(t)=t²+yt at t=x. x = evaluation point. y = coefficient. Use x = 4 and y = 7. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Power rule. R = 2 × x+y. 2 × 4+7 = 15
   concept: Power rule
@@ -238,7 +234,7 @@ quiz:
   - D. 16
 - id: model-10
   difficulty: easy
-  question: Find the derivative of f(t)=t²+yt at t=x. x = evaluation point. y = coefficient. Use x = 6 and y = 4. Give the number only, rounded to three decimal places if needed.
+  question: Find the derivative of f(t)=t²+yt at t=x. x = evaluation point. y = coefficient. Use x = 6 and y = 4. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Power rule. R = 2 × x+y. 2 × 6+4 = 16
   concept: Power rule
@@ -251,7 +247,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the derivative of f(t)=t²+yt at t=x. x = evaluation point. y = coefficient. The recorded y is 8. The original x of 10 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Power rule. R = 2 × x+y. Correct x to 10 − 2 = 8. Then 2 × 8+8 = 24.
   concept: Power rule
@@ -264,7 +260,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the derivative of f(t)=t²+yt at t=x. x = evaluation point. y = coefficient. The recorded y is 2. The original x of 6 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Power rule. R = 2 × x+y. Correct x to 6 − 2 = 4. Then 2 × 4+2 = 10.
   concept: Power rule
@@ -277,7 +273,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the derivative of f(t)=t²+yt at t=x. x = evaluation point. y = coefficient. The recorded y is 9. The original x of 3 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Power rule. R = 2 × x+y. Correct x to 3 − 2 = 1. Then 2 × 1+9 = 11.
   concept: Power rule
@@ -290,7 +286,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the derivative of f(t)=t²+yt at t=x. x = evaluation point. y = coefficient. The recorded y is 8. The original x of 3 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Power rule. R = 2 × x+y. Correct x to 3 − 2 = 1. Then 2 × 1+8 = 10.
   concept: Power rule
@@ -303,7 +299,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the derivative of f(t)=t²+yt at t=x. x = evaluation point. y = coefficient. The recorded y is 4. The original x of 11 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Power rule. R = 2 × x+y. Correct x to 11 − 2 = 9. Then 2 × 9+4 = 22.
   concept: Power rule
@@ -316,7 +312,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the derivative of f(t)=t²+yt at t=x. x = evaluation point. y = coefficient. The recorded y is 1. The original x of 7 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Power rule. R = 2 × x+y. Correct x to 7 − 2 = 5. Then 2 × 5+1 = 11.
   concept: Power rule
@@ -329,7 +325,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the derivative of f(t)=t²+yt at t=x. x = evaluation point. y = coefficient. The recorded y is 9. The original x of 8 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Power rule. R = 2 × x+y. Correct x to 8 − 2 = 6. Then 2 × 6+9 = 21.
   concept: Power rule
@@ -342,7 +338,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the derivative of f(t)=t²+yt at t=x. x = evaluation point. y = coefficient. The recorded y is 3. The original x of 7 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Power rule. R = 2 × x+y. Correct x to 7 − 2 = 5. Then 2 × 5+3 = 13.
   concept: Power rule
@@ -355,7 +351,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the derivative of f(t)=t²+yt at t=x. x = evaluation point. y = coefficient. The recorded y is 2. The original x of 4 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Power rule. R = 2 × x+y. Correct x to 4 − 2 = 2. Then 2 × 2+2 = 6.
   concept: Power rule
@@ -368,7 +364,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the derivative of f(t)=t²+yt at t=x. x = evaluation point. y = coefficient. The recorded y is 6. The original x of 10 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Power rule. R = 2 × x+y. Correct x to 10 − 2 = 8. Then 2 × 8+6 = 22.
   concept: Power rule
@@ -381,7 +377,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the derivative of f(t)=t²+yt at t=x. x = evaluation point. y = coefficient. The recorded y is 3. The original x of 4 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Power rule. R = 2 × x+y. Correct x to 4 − 2 = 2. Then 2 × 2+3 = 7.
   concept: Power rule
@@ -394,7 +390,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the derivative of f(t)=t²+yt at t=x. x = evaluation point. y = coefficient. The recorded y is 6. The original x of 8 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Power rule. R = 2 × x+y. Correct x to 8 − 2 = 6. Then 2 × 6+6 = 18.
   concept: Power rule
@@ -407,7 +403,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the derivative of f(t)=t²+yt at t=x. x = evaluation point. y = coefficient. The recorded y is 8. The original x of 4 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Power rule. R = 2 × x+y. Correct x to 4 − 2 = 2. Then 2 × 2+8 = 12.
   concept: Power rule
@@ -420,7 +416,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the derivative of f(t)=t²+yt at t=x. x = evaluation point. y = coefficient. The recorded y is 8. The original x of 9 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Power rule. R = 2 × x+y. Correct x to 9 − 2 = 7. Then 2 × 7+8 = 22.
   concept: Power rule
@@ -433,7 +429,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the derivative of f(t)=t²+yt at t=x. x = evaluation point. y = coefficient. The recorded y is 7. The original x of 5 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Power rule. R = 2 × x+y. Correct x to 5 − 2 = 3. Then 2 × 3+7 = 13.
   concept: Power rule
@@ -446,7 +442,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the derivative of f(t)=t²+yt at t=x. x = evaluation point. y = coefficient. The recorded y is 8. The original x of 5 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Power rule. R = 2 × x+y. Correct x to 5 − 2 = 3. Then 2 × 3+8 = 14.
   concept: Power rule
@@ -459,7 +455,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the derivative of f(t)=t²+yt at t=x. x = evaluation point. y = coefficient. The recorded y is 9. The original x of 9 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Power rule. R = 2 × x+y. Correct x to 9 − 2 = 7. Then 2 × 7+9 = 23.
   concept: Power rule
@@ -472,7 +468,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the derivative of f(t)=t²+yt at t=x. x = evaluation point. y = coefficient. The recorded y is 3. The original x of 5 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Power rule. R = 2 × x+y. Correct x to 5 − 2 = 3. Then 2 × 3+3 = 9.
   concept: Power rule
@@ -485,7 +481,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the derivative of f(t)=t²+yt at t=x. x = evaluation point. y = coefficient. The recorded y is 2. The original x of 8 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Power rule. R = 2 × x+y. Correct x to 8 − 2 = 6. Then 2 × 6+2 = 14.
   concept: Power rule
@@ -498,7 +494,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the derivative of f(t)=t²+yt at t=x. x = evaluation point. y = coefficient. The recorded y is 3. The original x of 8 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+    x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Power rule. R = 2 × x+y. Correct x to 8 − 2 = 6. Then 2 × 6+3 = 15.
   concept: Power rule

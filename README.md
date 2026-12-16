@@ -21,7 +21,7 @@ Local preview from this directory uses `python -m http.server 8000 --bind 127.0.
 ## Student guide
 
 - On a phone, open the menu to browse the shelf. On a larger display, the sidebar opens by default. The study-level filter applies to the academic shelf. Search and review work across levels.
-- Choose Full Reader, Quick Review, Flip Cards, Cram Mode or Book. Book offers a printable companion after a header check. If a server fails to respond, use Retry booklet. A PDF can also be opened directly from the pdfs folder without running the site.
+- Choose Full Reader, Quick Review, Flip Cards, Cram Mode or Book. On a phone, use the Reader mode selector and More tools. Reloading a lesson keeps its link open. Book offers a printable companion after a header check. If a server fails to respond, use Retry booklet. A PDF can also be opened directly from the pdfs folder without running the site.
 - Use the top search box, Ctrl/Cmd+K or slash. Try “takt”, “ppc”, “exam”, “English practice group”, “review plan”, “impact” or “restore”. Commands that require an open topic appear inside the reader.
 - Review Plan uses item history to recommend what to study. A mixed timed drill has six questions and no score penalty. Complete any pending diagnosis before leaving a batch if you want the level to unlock.
 - In the menu, export progress before leaving a shared device. An import replaces local progress after saving one previous snapshot. Restore is available in the same menu. The Trust Charter offers a confirmed local data reset.
@@ -35,6 +35,6 @@ Consult CURRICULUM.md for scope, VERIFICATION.md for tested behavior, COVERAGE.c
 
 ## Deployment address and privacy
 
-The supplied public GitHub Pages address remains in social metadata, copied URLs, linked booklet footers and QR codes. The printed link label uses the topic ID. That address contains the repository owner's username. Normal deep links use the installed site root. Regenerate PDF links and change the social metadata if the public address changes. The UI uses HALLWENG as the editorial label. The source license retains attribution.
+Shared links use the current browsing address, which can include a hosting account name. Booklets carry a stable topic reference and license. Older downloads and Git history can retain earlier attribution and links.
 
 Progress codes are readable Base64, not secrets. Hosting and CDN providers can see routine requests. The app has no identity fields, ad integration or remote progress service. Local browser storage can be cleared by browser policy. Keep a separate backup.

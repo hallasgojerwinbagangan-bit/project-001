@@ -8,10 +8,7 @@ summary: A screenshot can preserve exact words while hiding the date and origina
 objectives:
 - Test whether several reposts supply independent evidence for a public claim.
 - Trace origin, then verify context, then seek independent evidence.
-formulas:
-- name: A familiar photograph with a new caption
-  expr: Trace origin → verify context → seek independent evidence
-  when: Test whether several reposts supply independent evidence for a public claim.
+formulas: []
 key_terms:
 - term: Provenance
   definition: Origin and history of an item.
@@ -851,3 +848,9 @@ Compare “Separate camera records confirm the reported arrival” and “A judg
 Many reposts may all depend on one account. Count independent sources before treating agreement as corroboration.
 
 An image search might reveal an earlier publication of the same picture in a different month. That would challenge the claim that the photograph was taken today. It would leave open whether a separate admissions problem actually occurred today. Record those conclusions separately. Discrediting one piece of evidence does not logically establish the opposite of every claim in the accompanying post.
+
+## Method checklist
+
+Test whether several reposts supply independent evidence for a public claim.
+
+Trace origin → verify context → seek independent evidence.

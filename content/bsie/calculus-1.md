@@ -11,9 +11,6 @@ formulas:
 - name: Cost derivative
   expr: R = 2 × x+y
   when: Find the marginal cost at q=x for C(q)=q²+yq+50 in pesos. x = output level. y = linear coefficient.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Marginal cost
   definition: Derivative of total cost with respect to output.
@@ -73,7 +70,7 @@ quiz:
   concept: Calculus 1
 - id: model-1
   difficulty: easy
-  question: Find the marginal cost at q=x for C(q)=q²+yq+50 in pesos. x = output level. y = linear coefficient. Use x = 2 and y = 6. Give the number only, rounded to three
+  question: Find the marginal cost at q=x for C(q)=q²+yq+50 in pesos. x = output level. y = linear coefficient. Use x = 2 and y = 6. Choose the best answer. Round to three
     decimal places if needed.
   answer: D
   explanation: Cost derivative. R = 2 × x+y. 2 × 2+6 = 10
@@ -86,7 +83,7 @@ quiz:
   - D. 10
 - id: model-2
   difficulty: easy
-  question: Find the marginal cost at q=x for C(q)=q²+yq+50 in pesos. x = output level. y = linear coefficient. Use x = 5 and y = 7. Give the number only, rounded to three
+  question: Find the marginal cost at q=x for C(q)=q²+yq+50 in pesos. x = output level. y = linear coefficient. Use x = 5 and y = 7. Choose the best answer. Round to three
     decimal places if needed.
   answer: C
   explanation: Cost derivative. R = 2 × x+y. 2 × 5+7 = 17
@@ -99,7 +96,7 @@ quiz:
   - D. 19
 - id: model-3
   difficulty: easy
-  question: Find the marginal cost at q=x for C(q)=q²+yq+50 in pesos. x = output level. y = linear coefficient. Use x = 8 and y = 3. Give the number only, rounded to three
+  question: Find the marginal cost at q=x for C(q)=q²+yq+50 in pesos. x = output level. y = linear coefficient. Use x = 8 and y = 3. Choose the best answer. Round to three
     decimal places if needed.
   answer: A
   explanation: Cost derivative. R = 2 × x+y. 2 × 8+3 = 19
@@ -112,7 +109,7 @@ quiz:
   - D. 18
 - id: model-4
   difficulty: easy
-  question: Find the marginal cost at q=x for C(q)=q²+yq+50 in pesos. x = output level. y = linear coefficient. Use x = 8 and y = 2. Give the number only, rounded to three
+  question: Find the marginal cost at q=x for C(q)=q²+yq+50 in pesos. x = output level. y = linear coefficient. Use x = 8 and y = 2. Choose the best answer. Round to three
     decimal places if needed.
   answer: D
   explanation: Cost derivative. R = 2 × x+y. 2 × 8+2 = 18
@@ -125,7 +122,7 @@ quiz:
   - D. 18
 - id: model-5
   difficulty: easy
-  question: Find the marginal cost at q=x for C(q)=q²+yq+50 in pesos. x = output level. y = linear coefficient. Use x = 7 and y = 9. Give the number only, rounded to three
+  question: Find the marginal cost at q=x for C(q)=q²+yq+50 in pesos. x = output level. y = linear coefficient. Use x = 7 and y = 9. Choose the best answer. Round to three
     decimal places if needed.
   answer: B
   explanation: Cost derivative. R = 2 × x+y. 2 × 7+9 = 23
@@ -138,7 +135,7 @@ quiz:
   - D. 27
 - id: model-6
   difficulty: easy
-  question: Find the marginal cost at q=x for C(q)=q²+yq+50 in pesos. x = output level. y = linear coefficient. Use x = 7 and y = 8. Give the number only, rounded to three
+  question: Find the marginal cost at q=x for C(q)=q²+yq+50 in pesos. x = output level. y = linear coefficient. Use x = 7 and y = 8. Choose the best answer. Round to three
     decimal places if needed.
   answer: A
   explanation: Cost derivative. R = 2 × x+y. 2 × 7+8 = 22
@@ -151,7 +148,7 @@ quiz:
   - D. 25
 - id: model-7
   difficulty: easy
-  question: Find the marginal cost at q=x for C(q)=q²+yq+50 in pesos. x = output level. y = linear coefficient. Use x = 4 and y = 2. Give the number only, rounded to three
+  question: Find the marginal cost at q=x for C(q)=q²+yq+50 in pesos. x = output level. y = linear coefficient. Use x = 4 and y = 2. Choose the best answer. Round to three
     decimal places if needed.
   answer: D
   explanation: Cost derivative. R = 2 × x+y. 2 × 4+2 = 10
@@ -164,7 +161,7 @@ quiz:
   - D. 10
 - id: model-8
   difficulty: easy
-  question: Find the marginal cost at q=x for C(q)=q²+yq+50 in pesos. x = output level. y = linear coefficient. Use x = 7 and y = 6. Give the number only, rounded to three
+  question: Find the marginal cost at q=x for C(q)=q²+yq+50 in pesos. x = output level. y = linear coefficient. Use x = 7 and y = 6. Choose the best answer. Round to three
     decimal places if needed.
   answer: B
   explanation: Cost derivative. R = 2 × x+y. 2 × 7+6 = 20
@@ -177,7 +174,7 @@ quiz:
   - D. 42
 - id: model-9
   difficulty: easy
-  question: Find the marginal cost at q=x for C(q)=q²+yq+50 in pesos. x = output level. y = linear coefficient. Use x = 2 and y = 9. Give the number only, rounded to three
+  question: Find the marginal cost at q=x for C(q)=q²+yq+50 in pesos. x = output level. y = linear coefficient. Use x = 2 and y = 9. Choose the best answer. Round to three
     decimal places if needed.
   answer: D
   explanation: Cost derivative. R = 2 × x+y. 2 × 2+9 = 13
@@ -190,7 +187,7 @@ quiz:
   - D. 13
 - id: model-10
   difficulty: easy
-  question: Find the marginal cost at q=x for C(q)=q²+yq+50 in pesos. x = output level. y = linear coefficient. Use x = 8 and y = 6. Give the number only, rounded to three
+  question: Find the marginal cost at q=x for C(q)=q²+yq+50 in pesos. x = output level. y = linear coefficient. Use x = 8 and y = 6. Choose the best answer. Round to three
     decimal places if needed.
   answer: C
   explanation: Cost derivative. R = 2 × x+y. 2 × 8+6 = 22
@@ -204,7 +201,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the marginal cost at q=x for C(q)=q²+yq+50 in pesos. x = output level. y = linear coefficient. The recorded y is 9. The original x of 3 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Cost derivative. R = 2 × x+y. Correct x to 3 − 2 = 1. Then 2 × 1+9 = 11.
   concept: Cost derivative
@@ -217,7 +214,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the marginal cost at q=x for C(q)=q²+yq+50 in pesos. x = output level. y = linear coefficient. The recorded y is 6. The original x of 5 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Cost derivative. R = 2 × x+y. Correct x to 5 − 2 = 3. Then 2 × 3+6 = 12.
   concept: Cost derivative
@@ -230,7 +227,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the marginal cost at q=x for C(q)=q²+yq+50 in pesos. x = output level. y = linear coefficient. The recorded y is 9. The original x of 8 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Cost derivative. R = 2 × x+y. Correct x to 8 − 2 = 6. Then 2 × 6+9 = 21.
   concept: Cost derivative
@@ -243,7 +240,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the marginal cost at q=x for C(q)=q²+yq+50 in pesos. x = output level. y = linear coefficient. The recorded y is 4. The original x of 9 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Cost derivative. R = 2 × x+y. Correct x to 9 − 2 = 7. Then 2 × 7+4 = 18.
   concept: Cost derivative
@@ -256,7 +253,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the marginal cost at q=x for C(q)=q²+yq+50 in pesos. x = output level. y = linear coefficient. The recorded y is 9. The original x of 10 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Cost derivative. R = 2 × x+y. Correct x to 10 − 2 = 8. Then 2 × 8+9 = 25.
   concept: Cost derivative
@@ -269,7 +266,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the marginal cost at q=x for C(q)=q²+yq+50 in pesos. x = output level. y = linear coefficient. The recorded y is 8. The original x of 7 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Cost derivative. R = 2 × x+y. Correct x to 7 − 2 = 5. Then 2 × 5+8 = 18.
   concept: Cost derivative
@@ -282,7 +279,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the marginal cost at q=x for C(q)=q²+yq+50 in pesos. x = output level. y = linear coefficient. The recorded y is 3. The original x of 8 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Cost derivative. R = 2 × x+y. Correct x to 8 − 2 = 6. Then 2 × 6+3 = 15.
   concept: Cost derivative
@@ -295,7 +292,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the marginal cost at q=x for C(q)=q²+yq+50 in pesos. x = output level. y = linear coefficient. The recorded y is 9. The original x of 6 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Cost derivative. R = 2 × x+y. Correct x to 6 − 2 = 4. Then 2 × 4+9 = 17.
   concept: Cost derivative
@@ -308,7 +305,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the marginal cost at q=x for C(q)=q²+yq+50 in pesos. x = output level. y = linear coefficient. The recorded y is 5. The original x of 10 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Cost derivative. R = 2 × x+y. Correct x to 10 − 2 = 8. Then 2 × 8+5 = 21.
   concept: Cost derivative
@@ -321,7 +318,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the marginal cost at q=x for C(q)=q²+yq+50 in pesos. x = output level. y = linear coefficient. The recorded y is 8. The original x of 10 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Cost derivative. R = 2 × x+y. Correct x to 10 − 2 = 8. Then 2 × 8+8 = 24.
   concept: Cost derivative
@@ -334,7 +331,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the marginal cost at q=x for C(q)=q²+yq+50 in pesos. x = output level. y = linear coefficient. The recorded y is 3. The original x of 4 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Cost derivative. R = 2 × x+y. Correct x to 4 − 2 = 2. Then 2 × 2+3 = 7.
   concept: Cost derivative
@@ -347,7 +344,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the marginal cost at q=x for C(q)=q²+yq+50 in pesos. x = output level. y = linear coefficient. The recorded y is 4. The original x of 6 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Cost derivative. R = 2 × x+y. Correct x to 6 − 2 = 4. Then 2 × 4+4 = 12.
   concept: Cost derivative
@@ -360,7 +357,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the marginal cost at q=x for C(q)=q²+yq+50 in pesos. x = output level. y = linear coefficient. The recorded y is 1. The original x of 9 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Cost derivative. R = 2 × x+y. Correct x to 9 − 2 = 7. Then 2 × 7+1 = 15.
   concept: Cost derivative
@@ -373,7 +370,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the marginal cost at q=x for C(q)=q²+yq+50 in pesos. x = output level. y = linear coefficient. The recorded y is 1. The original x of 3 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Cost derivative. R = 2 × x+y. Correct x to 3 − 2 = 1. Then 2 × 1+1 = 3.
   concept: Cost derivative
@@ -386,7 +383,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the marginal cost at q=x for C(q)=q²+yq+50 in pesos. x = output level. y = linear coefficient. The recorded y is 1. The original x of 7 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Cost derivative. R = 2 × x+y. Correct x to 7 − 2 = 5. Then 2 × 5+1 = 11.
   concept: Cost derivative
@@ -399,7 +396,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the marginal cost at q=x for C(q)=q²+yq+50 in pesos. x = output level. y = linear coefficient. The recorded y is 2. The original x of 4 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Cost derivative. R = 2 × x+y. Correct x to 4 − 2 = 2. Then 2 × 2+2 = 6.
   concept: Cost derivative
@@ -412,7 +409,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the marginal cost at q=x for C(q)=q²+yq+50 in pesos. x = output level. y = linear coefficient. The recorded y is 7. The original x of 6 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Cost derivative. R = 2 × x+y. Correct x to 6 − 2 = 4. Then 2 × 4+7 = 15.
   concept: Cost derivative
@@ -425,7 +422,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the marginal cost at q=x for C(q)=q²+yq+50 in pesos. x = output level. y = linear coefficient. The recorded y is 3. The original x of 5 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Cost derivative. R = 2 × x+y. Correct x to 5 − 2 = 3. Then 2 × 3+3 = 9.
   concept: Cost derivative
@@ -438,7 +435,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the marginal cost at q=x for C(q)=q²+yq+50 in pesos. x = output level. y = linear coefficient. The recorded y is 3. The original x of 7 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Cost derivative. R = 2 × x+y. Correct x to 7 − 2 = 5. Then 2 × 5+3 = 13.
   concept: Cost derivative
@@ -451,7 +448,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the marginal cost at q=x for C(q)=q²+yq+50 in pesos. x = output level. y = linear coefficient. The recorded y is 4. The original x of 4 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Cost derivative. R = 2 × x+y. Correct x to 4 − 2 = 2. Then 2 × 2+4 = 8.
   concept: Cost derivative
@@ -810,8 +807,6 @@ To find an absolute extremum on a closed interval, list interior critical points
 ## Cost derivative · marginal cost
 
 {{Marginal cost|Derivative of total cost with respect to output}}. Find the marginal cost at q=x for C(q)=q²+yq+50 in pesos. x = output level. y = linear coefficient.
-
-With x = 6 and y = 3, the calculation gives `2 × 6+3 = 15`. Hold y at 3 and raise x to 7. The result becomes `2 × 7+3 = 17`. The change attributable to this one input under the stated model is **2**.
 
 For an integer order, C(q+1)−C(q) exceeds this derivative by one peso. Use the exact difference for a binding quote.
 

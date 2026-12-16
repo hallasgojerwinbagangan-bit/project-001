@@ -8,12 +8,9 @@ objectives:
 - Reconcile incoming mass with usable output and inventory retained for a later job.
 - Calculate the percentage of input retained in the product if no other losses occur.
 formulas:
-- name: Material balance
+- name: Product yield by mass
   expr: R = 100 × x/(x+y)
   when: Find the percentage of input retained in the product if no other losses occur. x = finished mass in kg. y = offcut mass in kg.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Offcut
   definition: Material left outside the finished shape after cutting.
@@ -73,8 +70,8 @@ quiz:
   concept: Industrial Materials and Processes
 - id: model-1
   difficulty: easy
-  question: Find the percentage of input retained in the product if no other losses occur. x = finished mass in kg. y = offcut mass in kg. Use x = 2 and y = 1. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the percentage of input retained in the product if no other losses occur. x = finished mass in kg. y = offcut mass in kg. Use x = 2 and y = 1. Choose the best
+    answer. Round to three decimal places if needed.
   answer: C
   explanation: Material balance. R = 100 × x/(x+y). 100 × 2/(2+1) = 66.667
   concept: Material balance
@@ -86,8 +83,8 @@ quiz:
   - D. 67.667
 - id: model-2
   difficulty: easy
-  question: Find the percentage of input retained in the product if no other losses occur. x = finished mass in kg. y = offcut mass in kg. Use x = 1 and y = 2. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the percentage of input retained in the product if no other losses occur. x = finished mass in kg. y = offcut mass in kg. Use x = 1 and y = 2. Choose the best
+    answer. Round to three decimal places if needed.
   answer: D
   explanation: Material balance. R = 100 × x/(x+y). 100 × 1/(1+2) = 33.333
   concept: Material balance
@@ -99,8 +96,8 @@ quiz:
   - D. 33.333
 - id: model-3
   difficulty: easy
-  question: Find the percentage of input retained in the product if no other losses occur. x = finished mass in kg. y = offcut mass in kg. Use x = 3 and y = 5. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the percentage of input retained in the product if no other losses occur. x = finished mass in kg. y = offcut mass in kg. Use x = 3 and y = 5. Choose the best
+    answer. Round to three decimal places if needed.
   answer: C
   explanation: Material balance. R = 100 × x/(x+y). 100 × 3/(3+5) = 37.5
   concept: Material balance
@@ -112,8 +109,8 @@ quiz:
   - D. 36.5
 - id: model-4
   difficulty: easy
-  question: Find the percentage of input retained in the product if no other losses occur. x = finished mass in kg. y = offcut mass in kg. Use x = 7 and y = 5. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the percentage of input retained in the product if no other losses occur. x = finished mass in kg. y = offcut mass in kg. Use x = 7 and y = 5. Choose the best
+    answer. Round to three decimal places if needed.
   answer: C
   explanation: Material balance. R = 100 × x/(x+y). 100 × 7/(7+5) = 58.333
   concept: Material balance
@@ -125,8 +122,8 @@ quiz:
   - D. 35
 - id: model-5
   difficulty: easy
-  question: Find the percentage of input retained in the product if no other losses occur. x = finished mass in kg. y = offcut mass in kg. Use x = 2 and y = 3. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the percentage of input retained in the product if no other losses occur. x = finished mass in kg. y = offcut mass in kg. Use x = 2 and y = 3. Choose the best
+    answer. Round to three decimal places if needed.
   answer: A
   explanation: Material balance. R = 100 × x/(x+y). 100 × 2/(2+3) = 40
   concept: Material balance
@@ -138,8 +135,8 @@ quiz:
   - D. 57.143
 - id: model-6
   difficulty: easy
-  question: Find the percentage of input retained in the product if no other losses occur. x = finished mass in kg. y = offcut mass in kg. Use x = 2 and y = 5. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the percentage of input retained in the product if no other losses occur. x = finished mass in kg. y = offcut mass in kg. Use x = 2 and y = 5. Choose the best
+    answer. Round to three decimal places if needed.
   answer: D
   explanation: Material balance. R = 100 × x/(x+y). 100 × 2/(2+5) = 28.571
   concept: Material balance
@@ -151,8 +148,8 @@ quiz:
   - D. 28.571
 - id: model-7
   difficulty: easy
-  question: Find the percentage of input retained in the product if no other losses occur. x = finished mass in kg. y = offcut mass in kg. Use x = 9 and y = 3. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the percentage of input retained in the product if no other losses occur. x = finished mass in kg. y = offcut mass in kg. Use x = 9 and y = 3. Choose the best
+    answer. Round to three decimal places if needed.
   answer: D
   explanation: Material balance. R = 100 × x/(x+y). 100 × 9/(9+3) = 75
   concept: Material balance
@@ -164,8 +161,8 @@ quiz:
   - D. 75
 - id: model-8
   difficulty: easy
-  question: Find the percentage of input retained in the product if no other losses occur. x = finished mass in kg. y = offcut mass in kg. Use x = 6 and y = 8. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the percentage of input retained in the product if no other losses occur. x = finished mass in kg. y = offcut mass in kg. Use x = 6 and y = 8. Choose the best
+    answer. Round to three decimal places if needed.
   answer: D
   explanation: Material balance. R = 100 × x/(x+y). 100 × 6/(6+8) = 42.857
   concept: Material balance
@@ -177,8 +174,8 @@ quiz:
   - D. 42.857
 - id: model-9
   difficulty: easy
-  question: Find the percentage of input retained in the product if no other losses occur. x = finished mass in kg. y = offcut mass in kg. Use x = 1 and y = 9. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the percentage of input retained in the product if no other losses occur. x = finished mass in kg. y = offcut mass in kg. Use x = 1 and y = 9. Choose the best
+    answer. Round to three decimal places if needed.
   answer: A
   explanation: Material balance. R = 100 × x/(x+y). 100 × 1/(1+9) = 10
   concept: Material balance
@@ -190,8 +187,8 @@ quiz:
   - D. 12
 - id: model-10
   difficulty: easy
-  question: Find the percentage of input retained in the product if no other losses occur. x = finished mass in kg. y = offcut mass in kg. Use x = 3 and y = 2. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the percentage of input retained in the product if no other losses occur. x = finished mass in kg. y = offcut mass in kg. Use x = 3 and y = 2. Choose the best
+    answer. Round to three decimal places if needed.
   answer: C
   explanation: Material balance. R = 100 × x/(x+y). 100 × 3/(3+2) = 60
   concept: Material balance
@@ -204,7 +201,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the percentage of input retained in the product if no other losses occur. x = finished mass in kg. y = offcut mass in kg. The recorded y is 9. The original
-    x of 5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 5 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Material balance. R = 100 × x/(x+y). Correct x to 5 − 2 = 3. Then 100 × 3/(3+9) = 25.
   concept: Material balance
@@ -217,7 +214,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the percentage of input retained in the product if no other losses occur. x = finished mass in kg. y = offcut mass in kg. The recorded y is 2. The original
-    x of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 10 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Material balance. R = 100 × x/(x+y). Correct x to 10 − 2 = 8. Then 100 × 8/(8+2) = 80.
   concept: Material balance
@@ -230,7 +227,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the percentage of input retained in the product if no other losses occur. x = finished mass in kg. y = offcut mass in kg. The recorded y is 4. The original
-    x of 11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 11 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Material balance. R = 100 × x/(x+y). Correct x to 11 − 2 = 9. Then 100 × 9/(9+4) = 69.231.
   concept: Material balance
@@ -243,7 +240,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the percentage of input retained in the product if no other losses occur. x = finished mass in kg. y = offcut mass in kg. The recorded y is 5. The original
-    x of 6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 6 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Material balance. R = 100 × x/(x+y). Correct x to 6 − 2 = 4. Then 100 × 4/(4+5) = 44.444.
   concept: Material balance
@@ -256,7 +253,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the percentage of input retained in the product if no other losses occur. x = finished mass in kg. y = offcut mass in kg. The recorded y is 9. The original
-    x of 4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Material balance. R = 100 × x/(x+y). Correct x to 4 − 2 = 2. Then 100 × 2/(2+9) = 18.182.
   concept: Material balance
@@ -269,7 +266,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the percentage of input retained in the product if no other losses occur. x = finished mass in kg. y = offcut mass in kg. The recorded y is 4. The original
-    x of 9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Material balance. R = 100 × x/(x+y). Correct x to 9 − 2 = 7. Then 100 × 7/(7+4) = 63.636.
   concept: Material balance
@@ -282,7 +279,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the percentage of input retained in the product if no other losses occur. x = finished mass in kg. y = offcut mass in kg. The recorded y is 2. The original
-    x of 9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Material balance. R = 100 × x/(x+y). Correct x to 9 − 2 = 7. Then 100 × 7/(7+2) = 77.778.
   concept: Material balance
@@ -295,7 +292,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the percentage of input retained in the product if no other losses occur. x = finished mass in kg. y = offcut mass in kg. The recorded y is 9. The original
-    x of 9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Material balance. R = 100 × x/(x+y). Correct x to 9 − 2 = 7. Then 100 × 7/(7+9) = 43.75.
   concept: Material balance
@@ -308,7 +305,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the percentage of input retained in the product if no other losses occur. x = finished mass in kg. y = offcut mass in kg. The recorded y is 8. The original
-    x of 5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 5 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Material balance. R = 100 × x/(x+y). Correct x to 5 − 2 = 3. Then 100 × 3/(3+8) = 27.273.
   concept: Material balance
@@ -321,7 +318,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the percentage of input retained in the product if no other losses occur. x = finished mass in kg. y = offcut mass in kg. The recorded y is 7. The original
-    x of 9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Material balance. R = 100 × x/(x+y). Correct x to 9 − 2 = 7. Then 100 × 7/(7+7) = 50.
   concept: Material balance
@@ -334,7 +331,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the percentage of input retained in the product if no other losses occur. x = finished mass in kg. y = offcut mass in kg. The recorded y is 9. The original
-    x of 7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 7 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Material balance. R = 100 × x/(x+y). Correct x to 7 − 2 = 5. Then 100 × 5/(5+9) = 35.714.
   concept: Material balance
@@ -347,7 +344,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the percentage of input retained in the product if no other losses occur. x = finished mass in kg. y = offcut mass in kg. The recorded y is 8. The original
-    x of 7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 7 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Material balance. R = 100 × x/(x+y). Correct x to 7 − 2 = 5. Then 100 × 5/(5+8) = 38.462.
   concept: Material balance
@@ -360,7 +357,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the percentage of input retained in the product if no other losses occur. x = finished mass in kg. y = offcut mass in kg. The recorded y is 7. The original
-    x of 5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 5 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Material balance. R = 100 × x/(x+y). Correct x to 5 − 2 = 3. Then 100 × 3/(3+7) = 30.
   concept: Material balance
@@ -373,7 +370,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the percentage of input retained in the product if no other losses occur. x = finished mass in kg. y = offcut mass in kg. The recorded y is 1. The original
-    x of 3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 3 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Material balance. R = 100 × x/(x+y). Correct x to 3 − 2 = 1. Then 100 × 1/(1+1) = 50.
   concept: Material balance
@@ -386,7 +383,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the percentage of input retained in the product if no other losses occur. x = finished mass in kg. y = offcut mass in kg. The recorded y is 3. The original
-    x of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 10 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Material balance. R = 100 × x/(x+y). Correct x to 10 − 2 = 8. Then 100 × 8/(8+3) = 72.727.
   concept: Material balance
@@ -399,7 +396,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the percentage of input retained in the product if no other losses occur. x = finished mass in kg. y = offcut mass in kg. The recorded y is 6. The original
-    x of 3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 3 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Material balance. R = 100 × x/(x+y). Correct x to 3 − 2 = 1. Then 100 × 1/(1+6) = 14.286.
   concept: Material balance
@@ -412,7 +409,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the percentage of input retained in the product if no other losses occur. x = finished mass in kg. y = offcut mass in kg. The recorded y is 6. The original
-    x of 4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Material balance. R = 100 × x/(x+y). Correct x to 4 − 2 = 2. Then 100 × 2/(2+6) = 25.
   concept: Material balance
@@ -425,7 +422,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the percentage of input retained in the product if no other losses occur. x = finished mass in kg. y = offcut mass in kg. The recorded y is 3. The original
-    x of 7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 7 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Material balance. R = 100 × x/(x+y). Correct x to 7 − 2 = 5. Then 100 × 5/(5+3) = 62.5.
   concept: Material balance
@@ -438,7 +435,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the percentage of input retained in the product if no other losses occur. x = finished mass in kg. y = offcut mass in kg. The recorded y is 4. The original
-    x of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 10 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Material balance. R = 100 × x/(x+y). Correct x to 10 − 2 = 8. Then 100 × 8/(8+4) = 66.667.
   concept: Material balance
@@ -451,7 +448,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the percentage of input retained in the product if no other losses occur. x = finished mass in kg. y = offcut mass in kg. The recorded y is 4. The original
-    x of 4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Material balance. R = 100 × x/(x+y). Correct x to 4 − 2 = 2. Then 100 × 2/(2+4) = 33.333.
   concept: Material balance
@@ -810,8 +807,6 @@ For consecutive operations with no added material, multiply their retained mass 
 ## Material balance · offcut
 
 {{Offcut|Material left outside the finished shape after cutting}}. Find the percentage of input retained in the product if no other losses occur. x = finished mass in kg. y = offcut mass in kg.
-
-With x = 6 and y = 3, the calculation gives `100 × 6/(6+3) = 66.667`. Hold y at 3 and raise x to 7. The result becomes `100 × 7/(7+3) = 70`. The change attributable to this one input under the stated model is **3.333**.
 
 Recovered scrap may have value but still sits outside the product yield. Avoid counting recycled material twice.
 

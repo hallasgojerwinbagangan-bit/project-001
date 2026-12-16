@@ -8,12 +8,9 @@ objectives:
 - Compare proportional fit, cropping and distortion in a fixed frame.
 - Calculate the new width in cm after a uniform enlargement.
 formulas:
-- name: Similarity ratio
+- name: New width after uniform enlargement
   expr: R = x × y
   when: Find the new width in cm after a uniform enlargement. x = original poster width in cm. y = linear enlargement factor.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Aspect ratio
   definition: Width relative to height.
@@ -54,8 +51,8 @@ worked_problems:
 quiz:
 - id: model-1
   difficulty: easy
-  question: Find the new width in cm after a uniform enlargement. x = original poster width in cm. y = linear enlargement factor. Use x = 6 and y = 6. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the new width in cm after a uniform enlargement. x = original poster width in cm. y = linear enlargement factor. Use x = 6 and y = 6. Choose the best answer.
+    Round to three decimal places if needed.
   answer: B
   explanation: Similarity ratio. R = x × y. 6 × 6 = 36
   concept: Similarity ratio
@@ -67,8 +64,8 @@ quiz:
   - D. 37
 - id: model-2
   difficulty: easy
-  question: Find the new width in cm after a uniform enlargement. x = original poster width in cm. y = linear enlargement factor. Use x = 4 and y = 9. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the new width in cm after a uniform enlargement. x = original poster width in cm. y = linear enlargement factor. Use x = 4 and y = 9. Choose the best answer.
+    Round to three decimal places if needed.
   answer: B
   explanation: Similarity ratio. R = x × y. 4 × 9 = 36
   concept: Similarity ratio
@@ -80,8 +77,8 @@ quiz:
   - D. 40
 - id: model-3
   difficulty: easy
-  question: Find the new width in cm after a uniform enlargement. x = original poster width in cm. y = linear enlargement factor. Use x = 7 and y = 1. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the new width in cm after a uniform enlargement. x = original poster width in cm. y = linear enlargement factor. Use x = 7 and y = 1. Choose the best answer.
+    Round to three decimal places if needed.
   answer: D
   explanation: Similarity ratio. R = x × y. 7 × 1 = 7
   concept: Similarity ratio
@@ -93,8 +90,8 @@ quiz:
   - D. 7
 - id: model-4
   difficulty: easy
-  question: Find the new width in cm after a uniform enlargement. x = original poster width in cm. y = linear enlargement factor. Use x = 7 and y = 9. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the new width in cm after a uniform enlargement. x = original poster width in cm. y = linear enlargement factor. Use x = 7 and y = 9. Choose the best answer.
+    Round to three decimal places if needed.
   answer: A
   explanation: Similarity ratio. R = x × y. 7 × 9 = 63
   concept: Similarity ratio
@@ -106,8 +103,8 @@ quiz:
   - D. 16
 - id: model-5
   difficulty: easy
-  question: Find the new width in cm after a uniform enlargement. x = original poster width in cm. y = linear enlargement factor. Use x = 1 and y = 2. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the new width in cm after a uniform enlargement. x = original poster width in cm. y = linear enlargement factor. Use x = 1 and y = 2. Choose the best answer.
+    Round to three decimal places if needed.
   answer: B
   explanation: Similarity ratio. R = x × y. 1 × 2 = 2
   concept: Similarity ratio
@@ -119,8 +116,8 @@ quiz:
   - D. 4
 - id: model-6
   difficulty: easy
-  question: Find the new width in cm after a uniform enlargement. x = original poster width in cm. y = linear enlargement factor. Use x = 7 and y = 6. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the new width in cm after a uniform enlargement. x = original poster width in cm. y = linear enlargement factor. Use x = 7 and y = 6. Choose the best answer.
+    Round to three decimal places if needed.
   answer: A
   explanation: Similarity ratio. R = x × y. 7 × 6 = 42
   concept: Similarity ratio
@@ -132,8 +129,8 @@ quiz:
   - D. 44
 - id: model-7
   difficulty: easy
-  question: Find the new width in cm after a uniform enlargement. x = original poster width in cm. y = linear enlargement factor. Use x = 8 and y = 2. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the new width in cm after a uniform enlargement. x = original poster width in cm. y = linear enlargement factor. Use x = 8 and y = 2. Choose the best answer.
+    Round to three decimal places if needed.
   answer: B
   explanation: Similarity ratio. R = x × y. 8 × 2 = 16
   concept: Similarity ratio
@@ -145,8 +142,8 @@ quiz:
   - D. 19
 - id: model-8
   difficulty: easy
-  question: Find the new width in cm after a uniform enlargement. x = original poster width in cm. y = linear enlargement factor. Use x = 5 and y = 7. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the new width in cm after a uniform enlargement. x = original poster width in cm. y = linear enlargement factor. Use x = 5 and y = 7. Choose the best answer.
+    Round to three decimal places if needed.
   answer: B
   explanation: Similarity ratio. R = x × y. 5 × 7 = 35
   concept: Similarity ratio
@@ -158,8 +155,8 @@ quiz:
   - D. 12
 - id: model-9
   difficulty: easy
-  question: Find the new width in cm after a uniform enlargement. x = original poster width in cm. y = linear enlargement factor. Use x = 1 and y = 9. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the new width in cm after a uniform enlargement. x = original poster width in cm. y = linear enlargement factor. Use x = 1 and y = 9. Choose the best answer.
+    Round to three decimal places if needed.
   answer: D
   explanation: Similarity ratio. R = x × y. 1 × 9 = 9
   concept: Similarity ratio
@@ -171,8 +168,8 @@ quiz:
   - D. 9
 - id: model-10
   difficulty: easy
-  question: Find the new width in cm after a uniform enlargement. x = original poster width in cm. y = linear enlargement factor. Use x = 9 and y = 1. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the new width in cm after a uniform enlargement. x = original poster width in cm. y = linear enlargement factor. Use x = 9 and y = 1. Choose the best answer.
+    Round to three decimal places if needed.
   answer: D
   explanation: Similarity ratio. R = x × y. 9 × 1 = 9
   concept: Similarity ratio
@@ -185,7 +182,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the new width in cm after a uniform enlargement. x = original poster width in cm. y = linear enlargement factor. The recorded y is 9. The original x of 7 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Similarity ratio. R = x × y. Correct x to 7 − 2 = 5. Then 5 × 9 = 45.
   concept: Similarity ratio
@@ -198,7 +195,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the new width in cm after a uniform enlargement. x = original poster width in cm. y = linear enlargement factor. The recorded y is 8. The original x of 7 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Similarity ratio. R = x × y. Correct x to 7 − 2 = 5. Then 5 × 8 = 40.
   concept: Similarity ratio
@@ -211,7 +208,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the new width in cm after a uniform enlargement. x = original poster width in cm. y = linear enlargement factor. The recorded y is 3. The original x of 9 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Similarity ratio. R = x × y. Correct x to 9 − 2 = 7. Then 7 × 3 = 21.
   concept: Similarity ratio
@@ -224,7 +221,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the new width in cm after a uniform enlargement. x = original poster width in cm. y = linear enlargement factor. The recorded y is 4. The original x of 9 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Similarity ratio. R = x × y. Correct x to 9 − 2 = 7. Then 7 × 4 = 28.
   concept: Similarity ratio
@@ -237,7 +234,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the new width in cm after a uniform enlargement. x = original poster width in cm. y = linear enlargement factor. The recorded y is 6. The original x of 11
-    was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Similarity ratio. R = x × y. Correct x to 11 − 2 = 9. Then 9 × 6 = 54.
   concept: Similarity ratio
@@ -250,7 +247,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the new width in cm after a uniform enlargement. x = original poster width in cm. y = linear enlargement factor. The recorded y is 5. The original x of 3 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Similarity ratio. R = x × y. Correct x to 3 − 2 = 1. Then 1 × 5 = 5.
   concept: Similarity ratio
@@ -263,7 +260,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the new width in cm after a uniform enlargement. x = original poster width in cm. y = linear enlargement factor. The recorded y is 4. The original x of 7 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Similarity ratio. R = x × y. Correct x to 7 − 2 = 5. Then 5 × 4 = 20.
   concept: Similarity ratio
@@ -276,7 +273,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the new width in cm after a uniform enlargement. x = original poster width in cm. y = linear enlargement factor. The recorded y is 4. The original x of 11
-    was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Similarity ratio. R = x × y. Correct x to 11 − 2 = 9. Then 9 × 4 = 36.
   concept: Similarity ratio
@@ -289,7 +286,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the new width in cm after a uniform enlargement. x = original poster width in cm. y = linear enlargement factor. The recorded y is 5. The original x of 8 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Similarity ratio. R = x × y. Correct x to 8 − 2 = 6. Then 6 × 5 = 30.
   concept: Similarity ratio
@@ -302,7 +299,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the new width in cm after a uniform enlargement. x = original poster width in cm. y = linear enlargement factor. The recorded y is 7. The original x of 9 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Similarity ratio. R = x × y. Correct x to 9 − 2 = 7. Then 7 × 7 = 49.
   concept: Similarity ratio
@@ -315,7 +312,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the new width in cm after a uniform enlargement. x = original poster width in cm. y = linear enlargement factor. The recorded y is 3. The original x of 3 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Similarity ratio. R = x × y. Correct x to 3 − 2 = 1. Then 1 × 3 = 3.
   concept: Similarity ratio
@@ -328,7 +325,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the new width in cm after a uniform enlargement. x = original poster width in cm. y = linear enlargement factor. The recorded y is 1. The original x of 5 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Similarity ratio. R = x × y. Correct x to 5 − 2 = 3. Then 3 × 1 = 3.
   concept: Similarity ratio
@@ -341,7 +338,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the new width in cm after a uniform enlargement. x = original poster width in cm. y = linear enlargement factor. The recorded y is 9. The original x of 5 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Similarity ratio. R = x × y. Correct x to 5 − 2 = 3. Then 3 × 9 = 27.
   concept: Similarity ratio
@@ -354,7 +351,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the new width in cm after a uniform enlargement. x = original poster width in cm. y = linear enlargement factor. The recorded y is 4. The original x of 8 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Similarity ratio. R = x × y. Correct x to 8 − 2 = 6. Then 6 × 4 = 24.
   concept: Similarity ratio
@@ -367,7 +364,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the new width in cm after a uniform enlargement. x = original poster width in cm. y = linear enlargement factor. The recorded y is 9. The original x of 8 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Similarity ratio. R = x × y. Correct x to 8 − 2 = 6. Then 6 × 9 = 54.
   concept: Similarity ratio
@@ -380,7 +377,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the new width in cm after a uniform enlargement. x = original poster width in cm. y = linear enlargement factor. The recorded y is 8. The original x of 4 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Similarity ratio. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 8 = 16.
   concept: Similarity ratio
@@ -393,7 +390,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the new width in cm after a uniform enlargement. x = original poster width in cm. y = linear enlargement factor. The recorded y is 5. The original x of 5 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Similarity ratio. R = x × y. Correct x to 5 − 2 = 3. Then 3 × 5 = 15.
   concept: Similarity ratio
@@ -406,7 +403,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the new width in cm after a uniform enlargement. x = original poster width in cm. y = linear enlargement factor. The recorded y is 4. The original x of 10
-    was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Similarity ratio. R = x × y. Correct x to 10 − 2 = 8. Then 8 × 4 = 32.
   concept: Similarity ratio
@@ -419,7 +416,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the new width in cm after a uniform enlargement. x = original poster width in cm. y = linear enlargement factor. The recorded y is 2. The original x of 8 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Similarity ratio. R = x × y. Correct x to 8 − 2 = 6. Then 6 × 2 = 12.
   concept: Similarity ratio
@@ -432,7 +429,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the new width in cm after a uniform enlargement. x = original poster width in cm. y = linear enlargement factor. The recorded y is 1. The original x of 4 was
-    two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Similarity ratio. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 1 = 2.
   concept: Similarity ratio
@@ -788,8 +785,6 @@ For a complete image choose the smaller factor and center the design. The unused
 ## Similarity ratio · aspect ratio
 
 {{Aspect ratio|Width relative to height}}. Find the new width in cm after a uniform enlargement. x = original poster width in cm. y = linear enlargement factor.
-
-With x = 6 and y = 3, the calculation gives `6 × 3 = 18`. Hold y at 3 and raise x to 7. The result becomes `7 × 3 = 21`. The change attributable to this one input under the stated model is **3**.
 
 Scaling only width distorts the design. Check a printed proof against a known measurement.
 

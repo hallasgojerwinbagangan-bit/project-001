@@ -11,9 +11,6 @@ formulas:
 - name: Upper limit
   expr: R = 100 × x+y
   when: Find the upper acceptable dimension in hundredths of a mm. x = nominal dimension in mm. y = upper deviation in hundredths of a mm.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Upper deviation
   definition: Algebraic difference between maximum permissible and nominal size.
@@ -73,8 +70,8 @@ quiz:
   concept: Engineering Drawing
 - id: model-1
   difficulty: easy
-  question: Find the upper acceptable dimension in hundredths of a mm. x = nominal dimension in mm. y = upper deviation in hundredths of a mm. Use x = 1 and y = 4. Give the
-    number only, rounded to three decimal places if needed.
+  question: Find the upper acceptable dimension in hundredths of a mm. x = nominal dimension in mm. y = upper deviation in hundredths of a mm. Use x = 1 and y = 4. Choose the
+    best answer. Round to three decimal places if needed.
   answer: D
   explanation: Upper limit. R = 100 × x+y. 100 × 1+4 = 104
   concept: Upper limit
@@ -86,8 +83,8 @@ quiz:
   - D. 104
 - id: model-2
   difficulty: easy
-  question: Find the upper acceptable dimension in hundredths of a mm. x = nominal dimension in mm. y = upper deviation in hundredths of a mm. Use x = 9 and y = 1. Give the
-    number only, rounded to three decimal places if needed.
+  question: Find the upper acceptable dimension in hundredths of a mm. x = nominal dimension in mm. y = upper deviation in hundredths of a mm. Use x = 9 and y = 1. Choose the
+    best answer. Round to three decimal places if needed.
   answer: B
   explanation: Upper limit. R = 100 × x+y. 100 × 9+1 = 901
   concept: Upper limit
@@ -99,8 +96,8 @@ quiz:
   - D. 9
 - id: model-3
   difficulty: easy
-  question: Find the upper acceptable dimension in hundredths of a mm. x = nominal dimension in mm. y = upper deviation in hundredths of a mm. Use x = 8 and y = 3. Give the
-    number only, rounded to three decimal places if needed.
+  question: Find the upper acceptable dimension in hundredths of a mm. x = nominal dimension in mm. y = upper deviation in hundredths of a mm. Use x = 8 and y = 3. Choose the
+    best answer. Round to three decimal places if needed.
   answer: C
   explanation: Upper limit. R = 100 × x+y. 100 × 8+3 = 803
   concept: Upper limit
@@ -112,8 +109,8 @@ quiz:
   - D. 11
 - id: model-4
   difficulty: easy
-  question: Find the upper acceptable dimension in hundredths of a mm. x = nominal dimension in mm. y = upper deviation in hundredths of a mm. Use x = 2 and y = 3. Give the
-    number only, rounded to three decimal places if needed.
+  question: Find the upper acceptable dimension in hundredths of a mm. x = nominal dimension in mm. y = upper deviation in hundredths of a mm. Use x = 2 and y = 3. Choose the
+    best answer. Round to three decimal places if needed.
   answer: B
   explanation: Upper limit. R = 100 × x+y. 100 × 2+3 = 203
   concept: Upper limit
@@ -125,8 +122,8 @@ quiz:
   - D. 206
 - id: model-5
   difficulty: easy
-  question: Find the upper acceptable dimension in hundredths of a mm. x = nominal dimension in mm. y = upper deviation in hundredths of a mm. Use x = 4 and y = 1. Give the
-    number only, rounded to three decimal places if needed.
+  question: Find the upper acceptable dimension in hundredths of a mm. x = nominal dimension in mm. y = upper deviation in hundredths of a mm. Use x = 4 and y = 1. Choose the
+    best answer. Round to three decimal places if needed.
   answer: C
   explanation: Upper limit. R = 100 × x+y. 100 × 4+1 = 401
   concept: Upper limit
@@ -138,8 +135,8 @@ quiz:
   - D. 4
 - id: model-6
   difficulty: easy
-  question: Find the upper acceptable dimension in hundredths of a mm. x = nominal dimension in mm. y = upper deviation in hundredths of a mm. Use x = 5 and y = 3. Give the
-    number only, rounded to three decimal places if needed.
+  question: Find the upper acceptable dimension in hundredths of a mm. x = nominal dimension in mm. y = upper deviation in hundredths of a mm. Use x = 5 and y = 3. Choose the
+    best answer. Round to three decimal places if needed.
   answer: A
   explanation: Upper limit. R = 100 × x+y. 100 × 5+3 = 503
   concept: Upper limit
@@ -151,8 +148,8 @@ quiz:
   - D. 504
 - id: model-7
   difficulty: easy
-  question: Find the upper acceptable dimension in hundredths of a mm. x = nominal dimension in mm. y = upper deviation in hundredths of a mm. Use x = 6 and y = 3. Give the
-    number only, rounded to three decimal places if needed.
+  question: Find the upper acceptable dimension in hundredths of a mm. x = nominal dimension in mm. y = upper deviation in hundredths of a mm. Use x = 6 and y = 3. Choose the
+    best answer. Round to three decimal places if needed.
   answer: C
   explanation: Upper limit. R = 100 × x+y. 100 × 6+3 = 603
   concept: Upper limit
@@ -164,8 +161,8 @@ quiz:
   - D. 606
 - id: model-8
   difficulty: easy
-  question: Find the upper acceptable dimension in hundredths of a mm. x = nominal dimension in mm. y = upper deviation in hundredths of a mm. Use x = 7 and y = 3. Give the
-    number only, rounded to three decimal places if needed.
+  question: Find the upper acceptable dimension in hundredths of a mm. x = nominal dimension in mm. y = upper deviation in hundredths of a mm. Use x = 7 and y = 3. Choose the
+    best answer. Round to three decimal places if needed.
   answer: C
   explanation: Upper limit. R = 100 × x+y. 100 × 7+3 = 703
   concept: Upper limit
@@ -177,8 +174,8 @@ quiz:
   - D. 903
 - id: model-9
   difficulty: easy
-  question: Find the upper acceptable dimension in hundredths of a mm. x = nominal dimension in mm. y = upper deviation in hundredths of a mm. Use x = 3 and y = 3. Give the
-    number only, rounded to three decimal places if needed.
+  question: Find the upper acceptable dimension in hundredths of a mm. x = nominal dimension in mm. y = upper deviation in hundredths of a mm. Use x = 3 and y = 3. Choose the
+    best answer. Round to three decimal places if needed.
   answer: D
   explanation: Upper limit. R = 100 × x+y. 100 × 3+3 = 303
   concept: Upper limit
@@ -190,8 +187,8 @@ quiz:
   - D. 303
 - id: model-10
   difficulty: easy
-  question: Find the upper acceptable dimension in hundredths of a mm. x = nominal dimension in mm. y = upper deviation in hundredths of a mm. Use x = 5 and y = 9. Give the
-    number only, rounded to three decimal places if needed.
+  question: Find the upper acceptable dimension in hundredths of a mm. x = nominal dimension in mm. y = upper deviation in hundredths of a mm. Use x = 5 and y = 9. Choose the
+    best answer. Round to three decimal places if needed.
   answer: B
   explanation: Upper limit. R = 100 × x+y. 100 × 5+9 = 509
   concept: Upper limit
@@ -204,7 +201,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the upper acceptable dimension in hundredths of a mm. x = nominal dimension in mm. y = upper deviation in hundredths of a mm. The recorded y is 8. The original
-    x of 11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 11 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Upper limit. R = 100 × x+y. Correct x to 11 − 2 = 9. Then 100 × 9+8 = 908.
   concept: Upper limit
@@ -217,7 +214,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the upper acceptable dimension in hundredths of a mm. x = nominal dimension in mm. y = upper deviation in hundredths of a mm. The recorded y is 2. The original
-    x of 8 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 8 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Upper limit. R = 100 × x+y. Correct x to 8 − 2 = 6. Then 100 × 6+2 = 602.
   concept: Upper limit
@@ -230,7 +227,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the upper acceptable dimension in hundredths of a mm. x = nominal dimension in mm. y = upper deviation in hundredths of a mm. The recorded y is 5. The original
-    x of 5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 5 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Upper limit. R = 100 × x+y. Correct x to 5 − 2 = 3. Then 100 × 3+5 = 305.
   concept: Upper limit
@@ -243,7 +240,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the upper acceptable dimension in hundredths of a mm. x = nominal dimension in mm. y = upper deviation in hundredths of a mm. The recorded y is 7. The original
-    x of 7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 7 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Upper limit. R = 100 × x+y. Correct x to 7 − 2 = 5. Then 100 × 5+7 = 507.
   concept: Upper limit
@@ -256,7 +253,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the upper acceptable dimension in hundredths of a mm. x = nominal dimension in mm. y = upper deviation in hundredths of a mm. The recorded y is 4. The original
-    x of 4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Upper limit. R = 100 × x+y. Correct x to 4 − 2 = 2. Then 100 × 2+4 = 204.
   concept: Upper limit
@@ -269,7 +266,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the upper acceptable dimension in hundredths of a mm. x = nominal dimension in mm. y = upper deviation in hundredths of a mm. The recorded y is 2. The original
-    x of 6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 6 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Upper limit. R = 100 × x+y. Correct x to 6 − 2 = 4. Then 100 × 4+2 = 402.
   concept: Upper limit
@@ -282,7 +279,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the upper acceptable dimension in hundredths of a mm. x = nominal dimension in mm. y = upper deviation in hundredths of a mm. The recorded y is 9. The original
-    x of 5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 5 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Upper limit. R = 100 × x+y. Correct x to 5 − 2 = 3. Then 100 × 3+9 = 309.
   concept: Upper limit
@@ -295,7 +292,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the upper acceptable dimension in hundredths of a mm. x = nominal dimension in mm. y = upper deviation in hundredths of a mm. The recorded y is 6. The original
-    x of 4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Upper limit. R = 100 × x+y. Correct x to 4 − 2 = 2. Then 100 × 2+6 = 206.
   concept: Upper limit
@@ -308,7 +305,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the upper acceptable dimension in hundredths of a mm. x = nominal dimension in mm. y = upper deviation in hundredths of a mm. The recorded y is 4. The original
-    x of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 10 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Upper limit. R = 100 × x+y. Correct x to 10 − 2 = 8. Then 100 × 8+4 = 804.
   concept: Upper limit
@@ -321,7 +318,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the upper acceptable dimension in hundredths of a mm. x = nominal dimension in mm. y = upper deviation in hundredths of a mm. The recorded y is 2. The original
-    x of 3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 3 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Upper limit. R = 100 × x+y. Correct x to 3 − 2 = 1. Then 100 × 1+2 = 102.
   concept: Upper limit
@@ -334,7 +331,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the upper acceptable dimension in hundredths of a mm. x = nominal dimension in mm. y = upper deviation in hundredths of a mm. The recorded y is 2. The original
-    x of 11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 11 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Upper limit. R = 100 × x+y. Correct x to 11 − 2 = 9. Then 100 × 9+2 = 902.
   concept: Upper limit
@@ -347,7 +344,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the upper acceptable dimension in hundredths of a mm. x = nominal dimension in mm. y = upper deviation in hundredths of a mm. The recorded y is 1. The original
-    x of 7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 7 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Upper limit. R = 100 × x+y. Correct x to 7 − 2 = 5. Then 100 × 5+1 = 501.
   concept: Upper limit
@@ -360,7 +357,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the upper acceptable dimension in hundredths of a mm. x = nominal dimension in mm. y = upper deviation in hundredths of a mm. The recorded y is 9. The original
-    x of 9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Upper limit. R = 100 × x+y. Correct x to 9 − 2 = 7. Then 100 × 7+9 = 709.
   concept: Upper limit
@@ -373,7 +370,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the upper acceptable dimension in hundredths of a mm. x = nominal dimension in mm. y = upper deviation in hundredths of a mm. The recorded y is 7. The original
-    x of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 10 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Upper limit. R = 100 × x+y. Correct x to 10 − 2 = 8. Then 100 × 8+7 = 807.
   concept: Upper limit
@@ -386,7 +383,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the upper acceptable dimension in hundredths of a mm. x = nominal dimension in mm. y = upper deviation in hundredths of a mm. The recorded y is 5. The original
-    x of 3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 3 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Upper limit. R = 100 × x+y. Correct x to 3 − 2 = 1. Then 100 × 1+5 = 105.
   concept: Upper limit
@@ -399,7 +396,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the upper acceptable dimension in hundredths of a mm. x = nominal dimension in mm. y = upper deviation in hundredths of a mm. The recorded y is 8. The original
-    x of 4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Upper limit. R = 100 × x+y. Correct x to 4 − 2 = 2. Then 100 × 2+8 = 208.
   concept: Upper limit
@@ -412,7 +409,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the upper acceptable dimension in hundredths of a mm. x = nominal dimension in mm. y = upper deviation in hundredths of a mm. The recorded y is 9. The original
-    x of 3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 3 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Upper limit. R = 100 × x+y. Correct x to 3 − 2 = 1. Then 100 × 1+9 = 109.
   concept: Upper limit
@@ -425,7 +422,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the upper acceptable dimension in hundredths of a mm. x = nominal dimension in mm. y = upper deviation in hundredths of a mm. The recorded y is 3. The original
-    x of 3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 3 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Upper limit. R = 100 × x+y. Correct x to 3 − 2 = 1. Then 100 × 1+3 = 103.
   concept: Upper limit
@@ -438,7 +435,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the upper acceptable dimension in hundredths of a mm. x = nominal dimension in mm. y = upper deviation in hundredths of a mm. The recorded y is 5. The original
-    x of 11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 11 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Upper limit. R = 100 × x+y. Correct x to 11 − 2 = 9. Then 100 × 9+5 = 905.
   concept: Upper limit
@@ -451,7 +448,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the upper acceptable dimension in hundredths of a mm. x = nominal dimension in mm. y = upper deviation in hundredths of a mm. The recorded y is 1. The original
-    x of 4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    x of 4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Upper limit. R = 100 × x+y. Correct x to 4 − 2 = 2. Then 100 × 2+1 = 201.
   concept: Upper limit
@@ -810,8 +807,6 @@ For guaranteed positive clearance, compare the smallest permitted opening with t
 ## Upper limit · upper deviation
 
 {{Upper deviation|Algebraic difference between maximum permissible and nominal size}}. Find the upper acceptable dimension in hundredths of a mm. x = nominal dimension in mm. y = upper deviation in hundredths of a mm.
-
-With x = 6 and y = 3, the calculation gives `100 × 6+3 = 603`. Hold y at 3 and raise x to 7. The result becomes `100 × 7+3 = 703`. The change attributable to this one input under the stated model is **100**.
 
 A unilateral upper deviation does not specify the lower limit. Never infer symmetry without the drawing convention.
 

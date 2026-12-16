@@ -11,9 +11,6 @@ formulas:
 - name: Wave speed
   expr: R = x × y
   when: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Wavelength
   definition: Distance between adjacent points of the same phase.
@@ -74,7 +71,7 @@ quiz:
   concept: Physical Science
 - id: model-1
   difficulty: easy
-  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. Use x = 4 and y = 8. Give the number only, rounded to three decimal places if needed.
+  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. Use x = 4 and y = 8. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Wave speed. R = x × y. 4 × 8 = 32
   concept: Wave speed
@@ -86,7 +83,7 @@ quiz:
   - D. 35
 - id: model-2
   difficulty: easy
-  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. Use x = 1 and y = 4. Give the number only, rounded to three decimal places if needed.
+  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. Use x = 1 and y = 4. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Wave speed. R = x × y. 1 × 4 = 4
   concept: Wave speed
@@ -98,7 +95,7 @@ quiz:
   - D. 4
 - id: model-3
   difficulty: easy
-  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. Use x = 3 and y = 1. Give the number only, rounded to three decimal places if needed.
+  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. Use x = 3 and y = 1. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Wave speed. R = x × y. 3 × 1 = 3
   concept: Wave speed
@@ -110,7 +107,7 @@ quiz:
   - D. 7
 - id: model-4
   difficulty: easy
-  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. Use x = 1 and y = 6. Give the number only, rounded to three decimal places if needed.
+  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. Use x = 1 and y = 6. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Wave speed. R = x × y. 1 × 6 = 6
   concept: Wave speed
@@ -122,7 +119,7 @@ quiz:
   - D. 7
 - id: model-5
   difficulty: easy
-  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. Use x = 9 and y = 8. Give the number only, rounded to three decimal places if needed.
+  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. Use x = 9 and y = 8. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Wave speed. R = x × y. 9 × 8 = 72
   concept: Wave speed
@@ -134,7 +131,7 @@ quiz:
   - D. 88
 - id: model-6
   difficulty: easy
-  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. Use x = 9 and y = 1. Give the number only, rounded to three decimal places if needed.
+  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. Use x = 9 and y = 1. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Wave speed. R = x × y. 9 × 1 = 9
   concept: Wave speed
@@ -146,7 +143,7 @@ quiz:
   - D. 12
 - id: model-7
   difficulty: easy
-  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. Use x = 8 and y = 4. Give the number only, rounded to three decimal places if needed.
+  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. Use x = 8 and y = 4. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Wave speed. R = x × y. 8 × 4 = 32
   concept: Wave speed
@@ -158,7 +155,7 @@ quiz:
   - D. 31
 - id: model-8
   difficulty: easy
-  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. Use x = 9 and y = 7. Give the number only, rounded to three decimal places if needed.
+  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. Use x = 9 and y = 7. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Wave speed. R = x × y. 9 × 7 = 63
   concept: Wave speed
@@ -170,7 +167,7 @@ quiz:
   - D. 62
 - id: model-9
   difficulty: easy
-  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. Use x = 3 and y = 6. Give the number only, rounded to three decimal places if needed.
+  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. Use x = 3 and y = 6. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Wave speed. R = x × y. 3 × 6 = 18
   concept: Wave speed
@@ -182,7 +179,7 @@ quiz:
   - D. 18
 - id: model-10
   difficulty: easy
-  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. Use x = 2 and y = 2. Give the number only, rounded to three decimal places if needed.
+  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. Use x = 2 and y = 2. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Wave speed. R = x × y. 2 × 2 = 4
   concept: Wave speed
@@ -194,8 +191,8 @@ quiz:
   - D. 8
 - id: model-11
   difficulty: medium
-  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. The recorded y is 3. The original x of 10 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. The recorded y is 3. The original x of 10 was two units too high. Use the corrected x. Choose
+    the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Wave speed. R = x × y. Correct x to 10 − 2 = 8. Then 8 × 3 = 24.
   concept: Wave speed
@@ -207,8 +204,8 @@ quiz:
   - D. 11
 - id: model-12
   difficulty: medium
-  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. The recorded y is 9. The original x of 5 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. The recorded y is 9. The original x of 5 was two units too high. Use the corrected x. Choose
+    the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Wave speed. R = x × y. Correct x to 5 − 2 = 3. Then 3 × 9 = 27.
   concept: Wave speed
@@ -220,8 +217,8 @@ quiz:
   - D. 27
 - id: model-13
   difficulty: medium
-  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. The recorded y is 3. The original x of 3 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. The recorded y is 3. The original x of 3 was two units too high. Use the corrected x. Choose
+    the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Wave speed. R = x × y. Correct x to 3 − 2 = 1. Then 1 × 3 = 3.
   concept: Wave speed
@@ -233,8 +230,8 @@ quiz:
   - D. 7
 - id: model-14
   difficulty: medium
-  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. The recorded y is 7. The original x of 9 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. The recorded y is 7. The original x of 9 was two units too high. Use the corrected x. Choose
+    the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Wave speed. R = x × y. Correct x to 9 − 2 = 7. Then 7 × 7 = 49.
   concept: Wave speed
@@ -246,8 +243,8 @@ quiz:
   - D. 49
 - id: model-15
   difficulty: medium
-  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. The recorded y is 4. The original x of 11 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. The recorded y is 4. The original x of 11 was two units too high. Use the corrected x. Choose
+    the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Wave speed. R = x × y. Correct x to 11 − 2 = 9. Then 9 × 4 = 36.
   concept: Wave speed
@@ -259,8 +256,8 @@ quiz:
   - D. 35
 - id: model-16
   difficulty: medium
-  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. The recorded y is 3. The original x of 5 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. The recorded y is 3. The original x of 5 was two units too high. Use the corrected x. Choose
+    the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Wave speed. R = x × y. Correct x to 5 − 2 = 3. Then 3 × 3 = 9.
   concept: Wave speed
@@ -272,8 +269,8 @@ quiz:
   - D. 11
 - id: model-17
   difficulty: medium
-  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. The recorded y is 2. The original x of 10 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. The recorded y is 2. The original x of 10 was two units too high. Use the corrected x. Choose
+    the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Wave speed. R = x × y. Correct x to 10 − 2 = 8. Then 8 × 2 = 16.
   concept: Wave speed
@@ -285,8 +282,8 @@ quiz:
   - D. 15
 - id: model-18
   difficulty: medium
-  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. The recorded y is 1. The original x of 9 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. The recorded y is 1. The original x of 9 was two units too high. Use the corrected x. Choose
+    the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Wave speed. R = x × y. Correct x to 9 − 2 = 7. Then 7 × 1 = 7.
   concept: Wave speed
@@ -298,8 +295,8 @@ quiz:
   - D. 8
 - id: model-19
   difficulty: medium
-  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. The recorded y is 5. The original x of 3 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. The recorded y is 5. The original x of 3 was two units too high. Use the corrected x. Choose
+    the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Wave speed. R = x × y. Correct x to 3 − 2 = 1. Then 1 × 5 = 5.
   concept: Wave speed
@@ -311,8 +308,8 @@ quiz:
   - D. 6
 - id: model-20
   difficulty: medium
-  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. The recorded y is 9. The original x of 7 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. The recorded y is 9. The original x of 7 was two units too high. Use the corrected x. Choose
+    the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Wave speed. R = x × y. Correct x to 7 − 2 = 5. Then 5 × 9 = 45.
   concept: Wave speed
@@ -324,8 +321,8 @@ quiz:
   - D. 45
 - id: model-21
   difficulty: medium
-  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. The recorded y is 5. The original x of 11 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. The recorded y is 5. The original x of 11 was two units too high. Use the corrected x. Choose
+    the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Wave speed. R = x × y. Correct x to 11 − 2 = 9. Then 9 × 5 = 45.
   concept: Wave speed
@@ -337,8 +334,8 @@ quiz:
   - D. 45
 - id: model-22
   difficulty: medium
-  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. The recorded y is 2. The original x of 8 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. The recorded y is 2. The original x of 8 was two units too high. Use the corrected x. Choose
+    the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Wave speed. R = x × y. Correct x to 8 − 2 = 6. Then 6 × 2 = 12.
   concept: Wave speed
@@ -350,8 +347,8 @@ quiz:
   - D. 12
 - id: model-23
   difficulty: medium
-  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. The recorded y is 8. The original x of 4 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. The recorded y is 8. The original x of 4 was two units too high. Use the corrected x. Choose
+    the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Wave speed. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 8 = 16.
   concept: Wave speed
@@ -363,8 +360,8 @@ quiz:
   - D. 18
 - id: model-24
   difficulty: medium
-  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. The recorded y is 7. The original x of 4 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. The recorded y is 7. The original x of 4 was two units too high. Use the corrected x. Choose
+    the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Wave speed. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 7 = 14.
   concept: Wave speed
@@ -376,8 +373,8 @@ quiz:
   - D. 14
 - id: model-25
   difficulty: medium
-  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. The recorded y is 9. The original x of 4 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. The recorded y is 9. The original x of 4 was two units too high. Use the corrected x. Choose
+    the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Wave speed. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 9 = 18.
   concept: Wave speed
@@ -389,8 +386,8 @@ quiz:
   - D. 36
 - id: model-26
   difficulty: medium
-  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. The recorded y is 3. The original x of 4 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. The recorded y is 3. The original x of 4 was two units too high. Use the corrected x. Choose
+    the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Wave speed. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 3 = 6.
   concept: Wave speed
@@ -402,8 +399,8 @@ quiz:
   - D. 10
 - id: model-27
   difficulty: medium
-  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. The recorded y is 4. The original x of 6 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. The recorded y is 4. The original x of 6 was two units too high. Use the corrected x. Choose
+    the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Wave speed. R = x × y. Correct x to 6 − 2 = 4. Then 4 × 4 = 16.
   concept: Wave speed
@@ -415,8 +412,8 @@ quiz:
   - D. 16
 - id: model-28
   difficulty: medium
-  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. The recorded y is 1. The original x of 3 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. The recorded y is 1. The original x of 3 was two units too high. Use the corrected x. Choose
+    the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Wave speed. R = x × y. Correct x to 3 − 2 = 1. Then 1 × 1 = 1.
   concept: Wave speed
@@ -428,8 +425,8 @@ quiz:
   - D. 5
 - id: model-29
   difficulty: medium
-  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. The recorded y is 5. The original x of 8 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. The recorded y is 5. The original x of 8 was two units too high. Use the corrected x. Choose
+    the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Wave speed. R = x × y. Correct x to 8 − 2 = 6. Then 6 × 5 = 30.
   concept: Wave speed
@@ -441,8 +438,8 @@ quiz:
   - D. 32
 - id: model-30
   difficulty: medium
-  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. The recorded y is 2. The original x of 5 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m. The recorded y is 2. The original x of 5 was two units too high. Use the corrected x. Choose
+    the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Wave speed. R = x × y. Correct x to 5 − 2 = 3. Then 3 × 2 = 6.
   concept: Wave speed
@@ -800,8 +797,6 @@ Period T and frequency f satisfy T = 1/f. At 4 Hz the period is 0.25 s. A 2 m wa
 ## Wave speed · wavelength
 
 {{Wavelength|Distance between adjacent points of the same phase}}. Find the wave speed in m/s. x = frequency in Hz. y = wavelength in m.
-
-With x = 6 and y = 3, the calculation gives `6 × 3 = 18`. Hold y at 3 and raise x to 7. The result becomes `7 × 3 = 21`. The change attributable to this one input under the stated model is **3**.
 
 Frequency and wavelength adjust together at fixed speed. Amplitude is a different property.
 

@@ -8,10 +8,7 @@ summary: Analyze a barangay project by separating the proposed rule, the resourc
 objectives:
 - Distinguish an announced project, an authorized budget and a service that residents received.
 - Identify the decision, then locate the record, then compare implementation and effects.
-formulas:
-- name: Follow a public promise through the records
-  expr: Identify the decision → locate the record → compare implementation and effects
-  when: Distinguish an announced project, an authorized budget and a service that residents received.
+formulas: []
 key_terms:
 - term: Policy
   definition: Public course of action chosen to address an issue.
@@ -852,3 +849,9 @@ Compare “Workers install the approved signs” and “The committee answers qu
 An announced budget cannot prove money was spent or that residents benefited. Consult current official texts for specific legal powers.
 
 A useful request might ask which dates the room was available during its first month and where residents could find the opening schedule. The answer could distinguish a delayed opening from a communication failure. If the office provides only a photograph of the inauguration, acknowledge the event while leaving regular access unresolved. Retain dates so later changes are reported accurately.
+
+## Method checklist
+
+Distinguish an announced project, an authorized budget and a service that residents received.
+
+Identify the decision → locate the record → compare implementation and effects.

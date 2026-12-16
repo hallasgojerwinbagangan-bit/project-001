@@ -2,8 +2,7 @@
 id: stats-probability-counting
 subject: Statistics and Probability
 title: Basic Probability Rules and Counting
-summary: Apply classical probability, complement, addition, and conditional rules together with permutation and combination counting techniques. For every start, a separate
-  branch leads to each onward option. Counting the leaves gives the product. Use this model to find the number of possible two-stage routes.
+summary: Use a sample space or a two-way table to count outcomes, condition on an event, and distinguish choosing a group from arranging its members.
 objectives:
 - Compute classical probabilities from sample spaces and apply the complement rule.
 - Apply the addition rule for mutually exclusive and overlapping events.
@@ -34,9 +33,6 @@ formulas:
 - name: Product principle
   expr: R = x × y
   when: Find the number of possible two-stage routes. x = number of starting routes. y = number of onward routes for every start.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Sample space
   definition: The set of all possible outcomes of an experiment.
@@ -135,8 +131,8 @@ quiz:
     '
 - id: model-1
   difficulty: easy
-  question: Find the number of possible two-stage routes. x = number of starting routes. y = number of onward routes for every start. Use x = 1 and y = 3. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the number of possible two-stage routes. x = number of starting routes. y = number of onward routes for every start. Use x = 1 and y = 3. Choose the best answer.
+    Round to three decimal places if needed.
   answer: D
   explanation: Product principle. R = x × y. 1 × 3 = 3
   concept: Product principle
@@ -148,8 +144,8 @@ quiz:
   - D. 3
 - id: model-2
   difficulty: easy
-  question: Find the number of possible two-stage routes. x = number of starting routes. y = number of onward routes for every start. Use x = 7 and y = 7. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the number of possible two-stage routes. x = number of starting routes. y = number of onward routes for every start. Use x = 7 and y = 7. Choose the best answer.
+    Round to three decimal places if needed.
   answer: A
   explanation: Product principle. R = x × y. 7 × 7 = 49
   concept: Product principle
@@ -161,8 +157,8 @@ quiz:
   - D. 51
 - id: model-3
   difficulty: easy
-  question: Find the number of possible two-stage routes. x = number of starting routes. y = number of onward routes for every start. Use x = 6 and y = 5. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the number of possible two-stage routes. x = number of starting routes. y = number of onward routes for every start. Use x = 6 and y = 5. Choose the best answer.
+    Round to three decimal places if needed.
   answer: B
   explanation: Product principle. R = x × y. 6 × 5 = 30
   concept: Product principle
@@ -174,8 +170,8 @@ quiz:
   - D. 40
 - id: model-4
   difficulty: easy
-  question: Find the number of possible two-stage routes. x = number of starting routes. y = number of onward routes for every start. Use x = 7 and y = 6. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the number of possible two-stage routes. x = number of starting routes. y = number of onward routes for every start. Use x = 7 and y = 6. Choose the best answer.
+    Round to three decimal places if needed.
   answer: C
   explanation: Product principle. R = x × y. 7 × 6 = 42
   concept: Product principle
@@ -187,8 +183,8 @@ quiz:
   - D. 13
 - id: model-5
   difficulty: easy
-  question: Find the number of possible two-stage routes. x = number of starting routes. y = number of onward routes for every start. Use x = 2 and y = 6. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the number of possible two-stage routes. x = number of starting routes. y = number of onward routes for every start. Use x = 2 and y = 6. Choose the best answer.
+    Round to three decimal places if needed.
   answer: D
   explanation: Product principle. R = x × y. 2 × 6 = 12
   concept: Product principle
@@ -200,8 +196,8 @@ quiz:
   - D. 12
 - id: model-6
   difficulty: easy
-  question: Find the number of possible two-stage routes. x = number of starting routes. y = number of onward routes for every start. Use x = 4 and y = 9. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the number of possible two-stage routes. x = number of starting routes. y = number of onward routes for every start. Use x = 4 and y = 9. Choose the best answer.
+    Round to three decimal places if needed.
   answer: D
   explanation: Product principle. R = x × y. 4 × 9 = 36
   concept: Product principle
@@ -213,8 +209,8 @@ quiz:
   - D. 36
 - id: model-7
   difficulty: easy
-  question: Find the number of possible two-stage routes. x = number of starting routes. y = number of onward routes for every start. Use x = 9 and y = 1. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the number of possible two-stage routes. x = number of starting routes. y = number of onward routes for every start. Use x = 9 and y = 1. Choose the best answer.
+    Round to three decimal places if needed.
   answer: B
   explanation: Product principle. R = x × y. 9 × 1 = 9
   concept: Product principle
@@ -226,8 +222,8 @@ quiz:
   - D. 13
 - id: model-8
   difficulty: easy
-  question: Find the number of possible two-stage routes. x = number of starting routes. y = number of onward routes for every start. Use x = 3 and y = 3. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the number of possible two-stage routes. x = number of starting routes. y = number of onward routes for every start. Use x = 3 and y = 3. Choose the best answer.
+    Round to three decimal places if needed.
   answer: C
   explanation: Product principle. R = x × y. 3 × 3 = 9
   concept: Product principle
@@ -239,8 +235,8 @@ quiz:
   - D. 13
 - id: model-9
   difficulty: easy
-  question: Find the number of possible two-stage routes. x = number of starting routes. y = number of onward routes for every start. Use x = 3 and y = 9. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the number of possible two-stage routes. x = number of starting routes. y = number of onward routes for every start. Use x = 3 and y = 9. Choose the best answer.
+    Round to three decimal places if needed.
   answer: C
   explanation: Product principle. R = x × y. 3 × 9 = 27
   concept: Product principle
@@ -252,8 +248,8 @@ quiz:
   - D. 26
 - id: model-10
   difficulty: easy
-  question: Find the number of possible two-stage routes. x = number of starting routes. y = number of onward routes for every start. Use x = 1 and y = 6. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the number of possible two-stage routes. x = number of starting routes. y = number of onward routes for every start. Use x = 1 and y = 6. Choose the best answer.
+    Round to three decimal places if needed.
   answer: B
   explanation: Product principle. R = x × y. 1 × 6 = 6
   concept: Product principle
@@ -266,7 +262,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the number of possible two-stage routes. x = number of starting routes. y = number of onward routes for every start. The recorded y is 6. The original x of
-    10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    10 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Product principle. R = x × y. Correct x to 10 − 2 = 8. Then 8 × 6 = 48.
   concept: Product principle
@@ -279,7 +275,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the number of possible two-stage routes. x = number of starting routes. y = number of onward routes for every start. The recorded y is 1. The original x of
-    10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    10 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Product principle. R = x × y. Correct x to 10 − 2 = 8. Then 8 × 1 = 8.
   concept: Product principle
@@ -292,7 +288,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the number of possible two-stage routes. x = number of starting routes. y = number of onward routes for every start. The recorded y is 3. The original x of
-    9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Product principle. R = x × y. Correct x to 9 − 2 = 7. Then 7 × 3 = 21.
   concept: Product principle
@@ -305,7 +301,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the number of possible two-stage routes. x = number of starting routes. y = number of onward routes for every start. The recorded y is 1. The original x of
-    8 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    8 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Product principle. R = x × y. Correct x to 8 − 2 = 6. Then 6 × 1 = 6.
   concept: Product principle
@@ -318,7 +314,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the number of possible two-stage routes. x = number of starting routes. y = number of onward routes for every start. The recorded y is 5. The original x of
-    10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    10 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Product principle. R = x × y. Correct x to 10 − 2 = 8. Then 8 × 5 = 40.
   concept: Product principle
@@ -331,7 +327,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the number of possible two-stage routes. x = number of starting routes. y = number of onward routes for every start. The recorded y is 1. The original x of
-    6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    6 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Product principle. R = x × y. Correct x to 6 − 2 = 4. Then 4 × 1 = 4.
   concept: Product principle
@@ -344,7 +340,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the number of possible two-stage routes. x = number of starting routes. y = number of onward routes for every start. The recorded y is 3. The original x of
-    6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    6 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Product principle. R = x × y. Correct x to 6 − 2 = 4. Then 4 × 3 = 12.
   concept: Product principle
@@ -357,7 +353,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the number of possible two-stage routes. x = number of starting routes. y = number of onward routes for every start. The recorded y is 4. The original x of
-    6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    6 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Product principle. R = x × y. Correct x to 6 − 2 = 4. Then 4 × 4 = 16.
   concept: Product principle
@@ -370,7 +366,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the number of possible two-stage routes. x = number of starting routes. y = number of onward routes for every start. The recorded y is 7. The original x of
-    11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    11 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Product principle. R = x × y. Correct x to 11 − 2 = 9. Then 9 × 7 = 63.
   concept: Product principle
@@ -383,7 +379,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the number of possible two-stage routes. x = number of starting routes. y = number of onward routes for every start. The recorded y is 4. The original x of
-    9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Product principle. R = x × y. Correct x to 9 − 2 = 7. Then 7 × 4 = 28.
   concept: Product principle
@@ -396,7 +392,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the number of possible two-stage routes. x = number of starting routes. y = number of onward routes for every start. The recorded y is 2. The original x of
-    6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    6 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Product principle. R = x × y. Correct x to 6 − 2 = 4. Then 4 × 2 = 8.
   concept: Product principle
@@ -409,7 +405,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the number of possible two-stage routes. x = number of starting routes. y = number of onward routes for every start. The recorded y is 8. The original x of
-    8 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    8 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Product principle. R = x × y. Correct x to 8 − 2 = 6. Then 6 × 8 = 48.
   concept: Product principle
@@ -422,7 +418,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the number of possible two-stage routes. x = number of starting routes. y = number of onward routes for every start. The recorded y is 2. The original x of
-    7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    7 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Product principle. R = x × y. Correct x to 7 − 2 = 5. Then 5 × 2 = 10.
   concept: Product principle
@@ -435,7 +431,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the number of possible two-stage routes. x = number of starting routes. y = number of onward routes for every start. The recorded y is 5. The original x of
-    5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    5 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Product principle. R = x × y. Correct x to 5 − 2 = 3. Then 3 × 5 = 15.
   concept: Product principle
@@ -448,7 +444,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the number of possible two-stage routes. x = number of starting routes. y = number of onward routes for every start. The recorded y is 5. The original x of
-    9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Product principle. R = x × y. Correct x to 9 − 2 = 7. Then 7 × 5 = 35.
   concept: Product principle
@@ -461,7 +457,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the number of possible two-stage routes. x = number of starting routes. y = number of onward routes for every start. The recorded y is 6. The original x of
-    8 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    8 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Product principle. R = x × y. Correct x to 8 − 2 = 6. Then 6 × 6 = 36.
   concept: Product principle
@@ -474,7 +470,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the number of possible two-stage routes. x = number of starting routes. y = number of onward routes for every start. The recorded y is 1. The original x of
-    4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Product principle. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 1 = 2.
   concept: Product principle
@@ -487,7 +483,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the number of possible two-stage routes. x = number of starting routes. y = number of onward routes for every start. The recorded y is 1. The original x of
-    7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    7 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Product principle. R = x × y. Correct x to 7 − 2 = 5. Then 5 × 1 = 5.
   concept: Product principle
@@ -500,7 +496,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the number of possible two-stage routes. x = number of starting routes. y = number of onward routes for every start. The recorded y is 9. The original x of
-    11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    11 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Product principle. R = x × y. Correct x to 11 − 2 = 9. Then 9 × 9 = 81.
   concept: Product principle
@@ -513,7 +509,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the number of possible two-stage routes. x = number of starting routes. y = number of onward routes for every start. The recorded y is 8. The original x of
-    6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    6 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Product principle. R = x × y. Correct x to 6 − 2 = 4. Then 4 × 8 = 32.
   concept: Product principle

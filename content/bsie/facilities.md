@@ -11,9 +11,6 @@ formulas:
 - name: Load-distance score
   expr: R = x × y
   when: Find the daily load-distance in trip metres. x = trips per day. y = distance in metres per trip.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: From-to chart
   definition: Matrix of directed flows between locations.
@@ -74,7 +71,7 @@ quiz:
   concept: Facilities Planning
 - id: model-1
   difficulty: easy
-  question: Find the daily load-distance in trip metres. x = trips per day. y = distance in metres per trip. Use x = 5 and y = 1. Give the number only, rounded to three decimal
+  question: Find the daily load-distance in trip metres. x = trips per day. y = distance in metres per trip. Use x = 5 and y = 1. Choose the best answer. Round to three decimal
     places if needed.
   answer: D
   explanation: Load-distance score. R = x × y. 5 × 1 = 5
@@ -87,7 +84,7 @@ quiz:
   - D. 5
 - id: model-2
   difficulty: easy
-  question: Find the daily load-distance in trip metres. x = trips per day. y = distance in metres per trip. Use x = 7 and y = 8. Give the number only, rounded to three decimal
+  question: Find the daily load-distance in trip metres. x = trips per day. y = distance in metres per trip. Use x = 7 and y = 8. Choose the best answer. Round to three decimal
     places if needed.
   answer: A
   explanation: Load-distance score. R = x × y. 7 × 8 = 56
@@ -100,7 +97,7 @@ quiz:
   - D. 58
 - id: model-3
   difficulty: easy
-  question: Find the daily load-distance in trip metres. x = trips per day. y = distance in metres per trip. Use x = 9 and y = 1. Give the number only, rounded to three decimal
+  question: Find the daily load-distance in trip metres. x = trips per day. y = distance in metres per trip. Use x = 9 and y = 1. Choose the best answer. Round to three decimal
     places if needed.
   answer: B
   explanation: Load-distance score. R = x × y. 9 × 1 = 9
@@ -113,7 +110,7 @@ quiz:
   - D. 11
 - id: model-4
   difficulty: easy
-  question: Find the daily load-distance in trip metres. x = trips per day. y = distance in metres per trip. Use x = 7 and y = 7. Give the number only, rounded to three decimal
+  question: Find the daily load-distance in trip metres. x = trips per day. y = distance in metres per trip. Use x = 7 and y = 7. Choose the best answer. Round to three decimal
     places if needed.
   answer: B
   explanation: Load-distance score. R = x × y. 7 × 7 = 49
@@ -126,7 +123,7 @@ quiz:
   - D. 52
 - id: model-5
   difficulty: easy
-  question: Find the daily load-distance in trip metres. x = trips per day. y = distance in metres per trip. Use x = 7 and y = 6. Give the number only, rounded to three decimal
+  question: Find the daily load-distance in trip metres. x = trips per day. y = distance in metres per trip. Use x = 7 and y = 6. Choose the best answer. Round to three decimal
     places if needed.
   answer: A
   explanation: Load-distance score. R = x × y. 7 × 6 = 42
@@ -139,7 +136,7 @@ quiz:
   - D. 43
 - id: model-6
   difficulty: easy
-  question: Find the daily load-distance in trip metres. x = trips per day. y = distance in metres per trip. Use x = 8 and y = 7. Give the number only, rounded to three decimal
+  question: Find the daily load-distance in trip metres. x = trips per day. y = distance in metres per trip. Use x = 8 and y = 7. Choose the best answer. Round to three decimal
     places if needed.
   answer: A
   explanation: Load-distance score. R = x × y. 8 × 7 = 56
@@ -152,7 +149,7 @@ quiz:
   - D. 70
 - id: model-7
   difficulty: easy
-  question: Find the daily load-distance in trip metres. x = trips per day. y = distance in metres per trip. Use x = 6 and y = 4. Give the number only, rounded to three decimal
+  question: Find the daily load-distance in trip metres. x = trips per day. y = distance in metres per trip. Use x = 6 and y = 4. Choose the best answer. Round to three decimal
     places if needed.
   answer: C
   explanation: Load-distance score. R = x × y. 6 × 4 = 24
@@ -165,7 +162,7 @@ quiz:
   - D. 27
 - id: model-8
   difficulty: easy
-  question: Find the daily load-distance in trip metres. x = trips per day. y = distance in metres per trip. Use x = 7 and y = 2. Give the number only, rounded to three decimal
+  question: Find the daily load-distance in trip metres. x = trips per day. y = distance in metres per trip. Use x = 7 and y = 2. Choose the best answer. Round to three decimal
     places if needed.
   answer: A
   explanation: Load-distance score. R = x × y. 7 × 2 = 14
@@ -178,7 +175,7 @@ quiz:
   - D. 16
 - id: model-9
   difficulty: easy
-  question: Find the daily load-distance in trip metres. x = trips per day. y = distance in metres per trip. Use x = 1 and y = 8. Give the number only, rounded to three decimal
+  question: Find the daily load-distance in trip metres. x = trips per day. y = distance in metres per trip. Use x = 1 and y = 8. Choose the best answer. Round to three decimal
     places if needed.
   answer: C
   explanation: Load-distance score. R = x × y. 1 × 8 = 8
@@ -191,7 +188,7 @@ quiz:
   - D. 10
 - id: model-10
   difficulty: easy
-  question: Find the daily load-distance in trip metres. x = trips per day. y = distance in metres per trip. Use x = 4 and y = 1. Give the number only, rounded to three decimal
+  question: Find the daily load-distance in trip metres. x = trips per day. y = distance in metres per trip. Use x = 4 and y = 1. Choose the best answer. Round to three decimal
     places if needed.
   answer: B
   explanation: Load-distance score. R = x × y. 4 × 1 = 4
@@ -205,7 +202,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the daily load-distance in trip metres. x = trips per day. y = distance in metres per trip. The recorded y is 6. The original x of 3 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Load-distance score. R = x × y. Correct x to 3 − 2 = 1. Then 1 × 6 = 6.
   concept: Load-distance score
@@ -218,7 +215,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the daily load-distance in trip metres. x = trips per day. y = distance in metres per trip. The recorded y is 3. The original x of 11 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Load-distance score. R = x × y. Correct x to 11 − 2 = 9. Then 9 × 3 = 27.
   concept: Load-distance score
@@ -231,7 +228,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the daily load-distance in trip metres. x = trips per day. y = distance in metres per trip. The recorded y is 4. The original x of 3 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Load-distance score. R = x × y. Correct x to 3 − 2 = 1. Then 1 × 4 = 4.
   concept: Load-distance score
@@ -244,7 +241,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the daily load-distance in trip metres. x = trips per day. y = distance in metres per trip. The recorded y is 7. The original x of 6 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Load-distance score. R = x × y. Correct x to 6 − 2 = 4. Then 4 × 7 = 28.
   concept: Load-distance score
@@ -257,7 +254,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the daily load-distance in trip metres. x = trips per day. y = distance in metres per trip. The recorded y is 1. The original x of 8 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Load-distance score. R = x × y. Correct x to 8 − 2 = 6. Then 6 × 1 = 6.
   concept: Load-distance score
@@ -270,7 +267,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the daily load-distance in trip metres. x = trips per day. y = distance in metres per trip. The recorded y is 6. The original x of 10 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Load-distance score. R = x × y. Correct x to 10 − 2 = 8. Then 8 × 6 = 48.
   concept: Load-distance score
@@ -283,7 +280,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the daily load-distance in trip metres. x = trips per day. y = distance in metres per trip. The recorded y is 2. The original x of 8 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Load-distance score. R = x × y. Correct x to 8 − 2 = 6. Then 6 × 2 = 12.
   concept: Load-distance score
@@ -296,7 +293,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the daily load-distance in trip metres. x = trips per day. y = distance in metres per trip. The recorded y is 5. The original x of 11 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Load-distance score. R = x × y. Correct x to 11 − 2 = 9. Then 9 × 5 = 45.
   concept: Load-distance score
@@ -309,7 +306,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the daily load-distance in trip metres. x = trips per day. y = distance in metres per trip. The recorded y is 8. The original x of 10 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Load-distance score. R = x × y. Correct x to 10 − 2 = 8. Then 8 × 8 = 64.
   concept: Load-distance score
@@ -322,7 +319,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the daily load-distance in trip metres. x = trips per day. y = distance in metres per trip. The recorded y is 3. The original x of 10 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Load-distance score. R = x × y. Correct x to 10 − 2 = 8. Then 8 × 3 = 24.
   concept: Load-distance score
@@ -335,7 +332,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the daily load-distance in trip metres. x = trips per day. y = distance in metres per trip. The recorded y is 1. The original x of 4 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Load-distance score. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 1 = 2.
   concept: Load-distance score
@@ -348,7 +345,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the daily load-distance in trip metres. x = trips per day. y = distance in metres per trip. The recorded y is 5. The original x of 6 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Load-distance score. R = x × y. Correct x to 6 − 2 = 4. Then 4 × 5 = 20.
   concept: Load-distance score
@@ -361,7 +358,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the daily load-distance in trip metres. x = trips per day. y = distance in metres per trip. The recorded y is 4. The original x of 6 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Load-distance score. R = x × y. Correct x to 6 − 2 = 4. Then 4 × 4 = 16.
   concept: Load-distance score
@@ -374,7 +371,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the daily load-distance in trip metres. x = trips per day. y = distance in metres per trip. The recorded y is 3. The original x of 5 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Load-distance score. R = x × y. Correct x to 5 − 2 = 3. Then 3 × 3 = 9.
   concept: Load-distance score
@@ -387,7 +384,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the daily load-distance in trip metres. x = trips per day. y = distance in metres per trip. The recorded y is 9. The original x of 8 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Load-distance score. R = x × y. Correct x to 8 − 2 = 6. Then 6 × 9 = 54.
   concept: Load-distance score
@@ -400,7 +397,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the daily load-distance in trip metres. x = trips per day. y = distance in metres per trip. The recorded y is 3. The original x of 6 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Load-distance score. R = x × y. Correct x to 6 − 2 = 4. Then 4 × 3 = 12.
   concept: Load-distance score
@@ -413,7 +410,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the daily load-distance in trip metres. x = trips per day. y = distance in metres per trip. The recorded y is 9. The original x of 9 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Load-distance score. R = x × y. Correct x to 9 − 2 = 7. Then 7 × 9 = 63.
   concept: Load-distance score
@@ -426,7 +423,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the daily load-distance in trip metres. x = trips per day. y = distance in metres per trip. The recorded y is 6. The original x of 7 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Load-distance score. R = x × y. Correct x to 7 − 2 = 5. Then 5 × 6 = 30.
   concept: Load-distance score
@@ -439,7 +436,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the daily load-distance in trip metres. x = trips per day. y = distance in metres per trip. The recorded y is 3. The original x of 9 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Load-distance score. R = x × y. Correct x to 9 − 2 = 7. Then 7 × 3 = 21.
   concept: Load-distance score
@@ -452,7 +449,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the daily load-distance in trip metres. x = trips per day. y = distance in metres per trip. The recorded y is 7. The original x of 8 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Load-distance score. R = x × y. Correct x to 8 − 2 = 6. Then 6 × 7 = 42.
   concept: Load-distance score
@@ -811,8 +808,6 @@ Compare layouts using the same origin and destination flows, route assumptions a
 ## Load-distance score · from-to chart
 
 {{From-to chart|Matrix of directed flows between locations}}. Find the daily load-distance in trip metres. x = trips per day. y = distance in metres per trip.
-
-With x = 6 and y = 3, the calculation gives `6 × 3 = 18`. Hold y at 3 and raise x to 7. The result becomes `7 × 3 = 21`. The change attributable to this one input under the stated model is **3**.
 
 Straight-line distance can underestimate travel along aisles. Include return trips consistently.
 

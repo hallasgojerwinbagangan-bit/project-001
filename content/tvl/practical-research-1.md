@@ -7,10 +7,7 @@ summary: A qualitative code gives a short label to a meaningful passage. Group r
 objectives:
 - Revise an interpretation when an account contradicts the dominant pattern.
 - Read a passage, then label its meaning, then compare cases, then revise a theme.
-formulas:
-- name: The interview that challenges a theme
-  expr: Read a passage → label its meaning → compare cases → revise a theme
-  when: Revise an interpretation when an account contradicts the dominant pattern.
+formulas: []
 key_terms:
 - term: Open question
   definition: Prompt inviting explanation in the participant’s own words.
@@ -857,3 +854,9 @@ Compare “Across the interviews unstable schedules repeatedly limit access” a
 Frequency alone does not settle the importance of an experience. Protect participants by omitting identifying details.
 
 Try coding the first statement again after hearing the third. The participant says the line looks long. That supports perceived delay and leaves the actual wait unmeasured. Retaining the distinction prevents an interview finding about experience from becoming an unsupported timing claim. A later observational study could record queue length and elapsed minutes alongside voluntary accounts.
+
+## Method checklist
+
+Revise an interpretation when an account contradicts the dominant pattern.
+
+Read a passage → label its meaning → compare cases → revise a theme.

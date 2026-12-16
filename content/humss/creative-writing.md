@@ -7,10 +7,7 @@ summary: Concrete detail lets readers infer an emotion through action. Choose de
 objectives:
 - Revise a scene so an action carries emotional information.
 - Name the intended effect, then select an image, then revise for movement.
-formulas:
-- name: The envelope on the table
-  expr: Name the intended effect → select an image → revise for movement
-  when: Revise a scene so an action carries emotional information.
+formulas: []
 key_terms:
 - term: Sensory imagery
   definition: Language evoking a physical sensation.
@@ -849,3 +846,9 @@ Compare “Three years pass in a single sentence” and “His promise was a pap
 A vivid image can distract from a scene when it conflicts with the narrator’s knowledge or voice.
 
 Dialogue can shift the same scene again. “Have you heard?” her brother asks. “The kettle takes longer these days,” Mara says. Her answer redirects attention away from the envelope. The reader can infer reluctance without a direct explanation. If the brother has no reason to know about the letter, establish that connection earlier or the exchange may sound artificially mysterious.
+
+## Method checklist
+
+Revise a scene so an action carries emotional information.
+
+Name the intended effect → select an image → revise for movement.

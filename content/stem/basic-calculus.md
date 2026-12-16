@@ -11,9 +11,6 @@ formulas:
 - name: Instantaneous velocity
   expr: R = 3 × x^2+y
   when: Find the velocity in m/s at t=x for position s(t)=t³+yt in SI numerical units. x = time in s. y = linear coefficient in m/s.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Instantaneous rate
   definition: Limit of an average change over a shrinking interval.
@@ -72,8 +69,8 @@ quiz:
   concept: Basic Calculus
 - id: model-1
   difficulty: easy
-  question: Find the velocity in m/s at t=x for position s(t)=t³+yt in SI numerical units. x = time in s. y = linear coefficient in m/s. Use x = 9 and y = 4. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the velocity in m/s at t=x for position s(t)=t³+yt in SI numerical units. x = time in s. y = linear coefficient in m/s. Use x = 9 and y = 4. Choose the best
+    answer. Round to three decimal places if needed.
   answer: A
   explanation: Instantaneous velocity. R = 3 × x^2+y. 3 × 9^2+4 = 247
   concept: Instantaneous velocity
@@ -85,8 +82,8 @@ quiz:
   - D. 251
 - id: model-2
   difficulty: easy
-  question: Find the velocity in m/s at t=x for position s(t)=t³+yt in SI numerical units. x = time in s. y = linear coefficient in m/s. Use x = 6 and y = 4. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the velocity in m/s at t=x for position s(t)=t³+yt in SI numerical units. x = time in s. y = linear coefficient in m/s. Use x = 6 and y = 4. Choose the best
+    answer. Round to three decimal places if needed.
   answer: B
   explanation: Instantaneous velocity. R = 3 × x^2+y. 3 × 6^2+4 = 112
   concept: Instantaneous velocity
@@ -98,8 +95,8 @@ quiz:
   - D. 116
 - id: model-3
   difficulty: easy
-  question: Find the velocity in m/s at t=x for position s(t)=t³+yt in SI numerical units. x = time in s. y = linear coefficient in m/s. Use x = 2 and y = 9. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the velocity in m/s at t=x for position s(t)=t³+yt in SI numerical units. x = time in s. y = linear coefficient in m/s. Use x = 2 and y = 9. Choose the best
+    answer. Round to three decimal places if needed.
   answer: C
   explanation: Instantaneous velocity. R = 3 × x^2+y. 3 × 2^2+9 = 21
   concept: Instantaneous velocity
@@ -111,8 +108,8 @@ quiz:
   - D. 20
 - id: model-4
   difficulty: easy
-  question: Find the velocity in m/s at t=x for position s(t)=t³+yt in SI numerical units. x = time in s. y = linear coefficient in m/s. Use x = 4 and y = 5. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the velocity in m/s at t=x for position s(t)=t³+yt in SI numerical units. x = time in s. y = linear coefficient in m/s. Use x = 4 and y = 5. Choose the best
+    answer. Round to three decimal places if needed.
   answer: A
   explanation: Instantaneous velocity. R = 3 × x^2+y. 3 × 4^2+5 = 53
   concept: Instantaneous velocity
@@ -124,8 +121,8 @@ quiz:
   - D. 20
 - id: model-5
   difficulty: easy
-  question: Find the velocity in m/s at t=x for position s(t)=t³+yt in SI numerical units. x = time in s. y = linear coefficient in m/s. Use x = 1 and y = 5. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the velocity in m/s at t=x for position s(t)=t³+yt in SI numerical units. x = time in s. y = linear coefficient in m/s. Use x = 1 and y = 5. Choose the best
+    answer. Round to three decimal places if needed.
   answer: C
   explanation: Instantaneous velocity. R = 3 × x^2+y. 3 × 1^2+5 = 8
   concept: Instantaneous velocity
@@ -137,8 +134,8 @@ quiz:
   - D. 12
 - id: model-6
   difficulty: easy
-  question: Find the velocity in m/s at t=x for position s(t)=t³+yt in SI numerical units. x = time in s. y = linear coefficient in m/s. Use x = 8 and y = 6. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the velocity in m/s at t=x for position s(t)=t³+yt in SI numerical units. x = time in s. y = linear coefficient in m/s. Use x = 8 and y = 6. Choose the best
+    answer. Round to three decimal places if needed.
   answer: C
   explanation: Instantaneous velocity. R = 3 × x^2+y. 3 × 8^2+6 = 198
   concept: Instantaneous velocity
@@ -150,8 +147,8 @@ quiz:
   - D. 197
 - id: model-7
   difficulty: easy
-  question: Find the velocity in m/s at t=x for position s(t)=t³+yt in SI numerical units. x = time in s. y = linear coefficient in m/s. Use x = 5 and y = 7. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the velocity in m/s at t=x for position s(t)=t³+yt in SI numerical units. x = time in s. y = linear coefficient in m/s. Use x = 5 and y = 7. Choose the best
+    answer. Round to three decimal places if needed.
   answer: D
   explanation: Instantaneous velocity. R = 3 × x^2+y. 3 × 5^2+7 = 82
   concept: Instantaneous velocity
@@ -163,8 +160,8 @@ quiz:
   - D. 82
 - id: model-8
   difficulty: easy
-  question: Find the velocity in m/s at t=x for position s(t)=t³+yt in SI numerical units. x = time in s. y = linear coefficient in m/s. Use x = 2 and y = 8. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the velocity in m/s at t=x for position s(t)=t³+yt in SI numerical units. x = time in s. y = linear coefficient in m/s. Use x = 2 and y = 8. Choose the best
+    answer. Round to three decimal places if needed.
   answer: C
   explanation: Instantaneous velocity. R = 3 × x^2+y. 3 × 2^2+8 = 20
   concept: Instantaneous velocity
@@ -176,8 +173,8 @@ quiz:
   - D. 24
 - id: model-9
   difficulty: easy
-  question: Find the velocity in m/s at t=x for position s(t)=t³+yt in SI numerical units. x = time in s. y = linear coefficient in m/s. Use x = 7 and y = 7. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the velocity in m/s at t=x for position s(t)=t³+yt in SI numerical units. x = time in s. y = linear coefficient in m/s. Use x = 7 and y = 7. Choose the best
+    answer. Round to three decimal places if needed.
   answer: D
   explanation: Instantaneous velocity. R = 3 × x^2+y. 3 × 7^2+7 = 154
   concept: Instantaneous velocity
@@ -189,8 +186,8 @@ quiz:
   - D. 154
 - id: model-10
   difficulty: easy
-  question: Find the velocity in m/s at t=x for position s(t)=t³+yt in SI numerical units. x = time in s. y = linear coefficient in m/s. Use x = 3 and y = 2. Give the number
-    only, rounded to three decimal places if needed.
+  question: Find the velocity in m/s at t=x for position s(t)=t³+yt in SI numerical units. x = time in s. y = linear coefficient in m/s. Use x = 3 and y = 2. Choose the best
+    answer. Round to three decimal places if needed.
   answer: C
   explanation: Instantaneous velocity. R = 3 × x^2+y. 3 × 3^2+2 = 29
   concept: Instantaneous velocity
@@ -203,7 +200,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the velocity in m/s at t=x for position s(t)=t³+yt in SI numerical units. x = time in s. y = linear coefficient in m/s. The recorded y is 7. The original x
-    of 4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    of 4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Instantaneous velocity. R = 3 × x^2+y. Correct x to 4 − 2 = 2. Then 3 × 2^2+7 = 19.
   concept: Instantaneous velocity
@@ -216,7 +213,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the velocity in m/s at t=x for position s(t)=t³+yt in SI numerical units. x = time in s. y = linear coefficient in m/s. The recorded y is 1. The original x
-    of 3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    of 3 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Instantaneous velocity. R = 3 × x^2+y. Correct x to 3 − 2 = 1. Then 3 × 1^2+1 = 4.
   concept: Instantaneous velocity
@@ -229,7 +226,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the velocity in m/s at t=x for position s(t)=t³+yt in SI numerical units. x = time in s. y = linear coefficient in m/s. The recorded y is 9. The original x
-    of 5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    of 5 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Instantaneous velocity. R = 3 × x^2+y. Correct x to 5 − 2 = 3. Then 3 × 3^2+9 = 36.
   concept: Instantaneous velocity
@@ -242,7 +239,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the velocity in m/s at t=x for position s(t)=t³+yt in SI numerical units. x = time in s. y = linear coefficient in m/s. The recorded y is 6. The original x
-    of 4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    of 4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Instantaneous velocity. R = 3 × x^2+y. Correct x to 4 − 2 = 2. Then 3 × 2^2+6 = 18.
   concept: Instantaneous velocity
@@ -255,7 +252,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the velocity in m/s at t=x for position s(t)=t³+yt in SI numerical units. x = time in s. y = linear coefficient in m/s. The recorded y is 1. The original x
-    of 11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    of 11 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Instantaneous velocity. R = 3 × x^2+y. Correct x to 11 − 2 = 9. Then 3 × 9^2+1 = 244.
   concept: Instantaneous velocity
@@ -268,7 +265,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the velocity in m/s at t=x for position s(t)=t³+yt in SI numerical units. x = time in s. y = linear coefficient in m/s. The recorded y is 7. The original x
-    of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    of 10 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Instantaneous velocity. R = 3 × x^2+y. Correct x to 10 − 2 = 8. Then 3 × 8^2+7 = 199.
   concept: Instantaneous velocity
@@ -281,7 +278,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the velocity in m/s at t=x for position s(t)=t³+yt in SI numerical units. x = time in s. y = linear coefficient in m/s. The recorded y is 9. The original x
-    of 9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    of 9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Instantaneous velocity. R = 3 × x^2+y. Correct x to 9 − 2 = 7. Then 3 × 7^2+9 = 156.
   concept: Instantaneous velocity
@@ -294,7 +291,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the velocity in m/s at t=x for position s(t)=t³+yt in SI numerical units. x = time in s. y = linear coefficient in m/s. The recorded y is 6. The original x
-    of 7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    of 7 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Instantaneous velocity. R = 3 × x^2+y. Correct x to 7 − 2 = 5. Then 3 × 5^2+6 = 81.
   concept: Instantaneous velocity
@@ -307,7 +304,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the velocity in m/s at t=x for position s(t)=t³+yt in SI numerical units. x = time in s. y = linear coefficient in m/s. The recorded y is 6. The original x
-    of 8 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    of 8 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Instantaneous velocity. R = 3 × x^2+y. Correct x to 8 − 2 = 6. Then 3 × 6^2+6 = 114.
   concept: Instantaneous velocity
@@ -320,7 +317,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the velocity in m/s at t=x for position s(t)=t³+yt in SI numerical units. x = time in s. y = linear coefficient in m/s. The recorded y is 4. The original x
-    of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    of 10 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Instantaneous velocity. R = 3 × x^2+y. Correct x to 10 − 2 = 8. Then 3 × 8^2+4 = 196.
   concept: Instantaneous velocity
@@ -333,7 +330,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the velocity in m/s at t=x for position s(t)=t³+yt in SI numerical units. x = time in s. y = linear coefficient in m/s. The recorded y is 7. The original x
-    of 6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    of 6 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Instantaneous velocity. R = 3 × x^2+y. Correct x to 6 − 2 = 4. Then 3 × 4^2+7 = 55.
   concept: Instantaneous velocity
@@ -346,7 +343,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the velocity in m/s at t=x for position s(t)=t³+yt in SI numerical units. x = time in s. y = linear coefficient in m/s. The recorded y is 1. The original x
-    of 4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    of 4 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Instantaneous velocity. R = 3 × x^2+y. Correct x to 4 − 2 = 2. Then 3 × 2^2+1 = 13.
   concept: Instantaneous velocity
@@ -359,7 +356,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the velocity in m/s at t=x for position s(t)=t³+yt in SI numerical units. x = time in s. y = linear coefficient in m/s. The recorded y is 1. The original x
-    of 5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    of 5 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Instantaneous velocity. R = 3 × x^2+y. Correct x to 5 − 2 = 3. Then 3 × 3^2+1 = 28.
   concept: Instantaneous velocity
@@ -372,7 +369,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the velocity in m/s at t=x for position s(t)=t³+yt in SI numerical units. x = time in s. y = linear coefficient in m/s. The recorded y is 1. The original x
-    of 8 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    of 8 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Instantaneous velocity. R = 3 × x^2+y. Correct x to 8 − 2 = 6. Then 3 × 6^2+1 = 109.
   concept: Instantaneous velocity
@@ -385,7 +382,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the velocity in m/s at t=x for position s(t)=t³+yt in SI numerical units. x = time in s. y = linear coefficient in m/s. The recorded y is 6. The original x
-    of 3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    of 3 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Instantaneous velocity. R = 3 × x^2+y. Correct x to 3 − 2 = 1. Then 3 × 1^2+6 = 9.
   concept: Instantaneous velocity
@@ -398,7 +395,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the velocity in m/s at t=x for position s(t)=t³+yt in SI numerical units. x = time in s. y = linear coefficient in m/s. The recorded y is 5. The original x
-    of 11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    of 11 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Instantaneous velocity. R = 3 × x^2+y. Correct x to 11 − 2 = 9. Then 3 × 9^2+5 = 248.
   concept: Instantaneous velocity
@@ -411,7 +408,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the velocity in m/s at t=x for position s(t)=t³+yt in SI numerical units. x = time in s. y = linear coefficient in m/s. The recorded y is 6. The original x
-    of 6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    of 6 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Instantaneous velocity. R = 3 × x^2+y. Correct x to 6 − 2 = 4. Then 3 × 4^2+6 = 54.
   concept: Instantaneous velocity
@@ -424,7 +421,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the velocity in m/s at t=x for position s(t)=t³+yt in SI numerical units. x = time in s. y = linear coefficient in m/s. The recorded y is 9. The original x
-    of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    of 10 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Instantaneous velocity. R = 3 × x^2+y. Correct x to 10 − 2 = 8. Then 3 × 8^2+9 = 201.
   concept: Instantaneous velocity
@@ -437,7 +434,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the velocity in m/s at t=x for position s(t)=t³+yt in SI numerical units. x = time in s. y = linear coefficient in m/s. The recorded y is 4. The original x
-    of 7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    of 7 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Instantaneous velocity. R = 3 × x^2+y. Correct x to 7 − 2 = 5. Then 3 × 5^2+4 = 79.
   concept: Instantaneous velocity
@@ -450,7 +447,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the velocity in m/s at t=x for position s(t)=t³+yt in SI numerical units. x = time in s. y = linear coefficient in m/s. The recorded y is 6. The original x
-    of 9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    of 9 was two units too high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Instantaneous velocity. R = 3 × x^2+y. Correct x to 9 − 2 = 7. Then 3 × 7^2+6 = 153.
   concept: Instantaneous velocity
@@ -808,8 +805,6 @@ A difference quotient is the slope joining two points. A finite limiting slope a
 ## Instantaneous velocity · instantaneous rate
 
 {{Instantaneous rate|Limit of an average change over a shrinking interval}}. Find the velocity in m/s at t=x for position s(t)=t³+yt in SI numerical units. x = time in s. y = linear coefficient in m/s.
-
-With x = 6 and y = 3, the calculation gives `3 × 6^2+3 = 111`. Hold y at 3 and raise x to 7. The result becomes `3 × 7^2+3 = 150`. The change attributable to this one input under the stated model is **39**.
 
 Substitution into position gives metres. Differentiate first to obtain metres per second.
 

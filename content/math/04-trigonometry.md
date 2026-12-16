@@ -2,8 +2,7 @@
 id: math-trigonometry
 subject: Mathematics
 title: Trigonometry - Right Triangles and Identities
-summary: Apply right-triangle trigonometric ratios, special triangle values, and core Pythagorean and co-function identities to solve geometric and physical problems. The square
-  built on the longest side has the same area as the squares built on the perpendicular legs together. Use this model to find the squared hypotenuse in cm².
+summary: Relate angles and sides in right triangles, use exact ratios and identities, and calculate a building height from two observation points.
 objectives:
 - Use SOH-CAH-TOA ratios to find missing sides and angles in right triangles.
 - Recall exact trigonometric values for 30, 45, and 60 degrees.
@@ -23,14 +22,11 @@ formulas:
   expr: sin^2(theta) + cos^2(theta) = 1
   when: Use to find cosine from sine (or vice versa) and to simplify trigonometric expressions.
 - name: Complementary angle identity
-  expr: sin(90 - theta) = cos(theta)
+  expr: sin(90° - theta) = cos(theta)
   when: Use in right triangles or whenever angles are complementary.
-- name: Pythagorean identity
+- name: Squared hypotenuse (Pythagorean theorem)
   expr: R = x^2+y^2
   when: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Hypotenuse
   definition: The longest side of a right triangle, located opposite the 90-degree angle.
@@ -128,7 +124,7 @@ quiz:
     '
 - id: model-1
   difficulty: easy
-  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. Use x = 8 and y = 8. Give the number only, rounded to three decimal places if needed.
+  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. Use x = 8 and y = 8. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Pythagorean identity. R = x^2+y^2. 8^2+8^2 = 128
   concept: Pythagorean identity
@@ -140,7 +136,7 @@ quiz:
   - D. 64
 - id: model-2
   difficulty: easy
-  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. Use x = 3 and y = 9. Give the number only, rounded to three decimal places if needed.
+  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. Use x = 3 and y = 9. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Pythagorean identity. R = x^2+y^2. 3^2+9^2 = 90
   concept: Pythagorean identity
@@ -152,7 +148,7 @@ quiz:
   - D. 106
 - id: model-3
   difficulty: easy
-  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. Use x = 6 and y = 7. Give the number only, rounded to three decimal places if needed.
+  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. Use x = 6 and y = 7. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Pythagorean identity. R = x^2+y^2. 6^2+7^2 = 85
   concept: Pythagorean identity
@@ -164,7 +160,7 @@ quiz:
   - D. 13
 - id: model-4
   difficulty: easy
-  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. Use x = 4 and y = 8. Give the number only, rounded to three decimal places if needed.
+  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. Use x = 4 and y = 8. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Pythagorean identity. R = x^2+y^2. 4^2+8^2 = 80
   concept: Pythagorean identity
@@ -176,7 +172,7 @@ quiz:
   - D. 83
 - id: model-5
   difficulty: easy
-  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. Use x = 9 and y = 1. Give the number only, rounded to three decimal places if needed.
+  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. Use x = 9 and y = 1. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Pythagorean identity. R = x^2+y^2. 9^2+1^2 = 82
   concept: Pythagorean identity
@@ -188,7 +184,7 @@ quiz:
   - D. 83
 - id: model-6
   difficulty: easy
-  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. Use x = 5 and y = 8. Give the number only, rounded to three decimal places if needed.
+  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. Use x = 5 and y = 8. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Pythagorean identity. R = x^2+y^2. 5^2+8^2 = 89
   concept: Pythagorean identity
@@ -200,7 +196,7 @@ quiz:
   - D. 92
 - id: model-7
   difficulty: easy
-  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. Use x = 6 and y = 3. Give the number only, rounded to three decimal places if needed.
+  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. Use x = 6 and y = 3. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Pythagorean identity. R = x^2+y^2. 6^2+3^2 = 45
   concept: Pythagorean identity
@@ -212,7 +208,7 @@ quiz:
   - D. 48
 - id: model-8
   difficulty: easy
-  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. Use x = 7 and y = 4. Give the number only, rounded to three decimal places if needed.
+  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. Use x = 7 and y = 4. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Pythagorean identity. R = x^2+y^2. 7^2+4^2 = 65
   concept: Pythagorean identity
@@ -224,7 +220,7 @@ quiz:
   - D. 97
 - id: model-9
   difficulty: easy
-  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. Use x = 2 and y = 8. Give the number only, rounded to three decimal places if needed.
+  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. Use x = 2 and y = 8. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Pythagorean identity. R = x^2+y^2. 2^2+8^2 = 68
   concept: Pythagorean identity
@@ -236,7 +232,7 @@ quiz:
   - D. 72
 - id: model-10
   difficulty: easy
-  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. Use x = 5 and y = 1. Give the number only, rounded to three decimal places if needed.
+  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. Use x = 5 and y = 1. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Pythagorean identity. R = x^2+y^2. 5^2+1^2 = 26
   concept: Pythagorean identity
@@ -248,8 +244,8 @@ quiz:
   - D. 26
 - id: model-11
   difficulty: medium
-  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. The recorded y is 8. The original x of 8 was two units too high. Use the corrected x. Give the
-    number only, rounded to three decimal places if needed.
+  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. The recorded y is 8. The original x of 8 was two units too high. Use the corrected x. Choose the
+    best answer. Round to three decimal places if needed.
   answer: A
   explanation: Pythagorean identity. R = x^2+y^2. Correct x to 8 − 2 = 6. Then 6^2+8^2 = 100.
   concept: Pythagorean identity
@@ -261,8 +257,8 @@ quiz:
   - D. 103
 - id: model-12
   difficulty: medium
-  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. The recorded y is 9. The original x of 6 was two units too high. Use the corrected x. Give the
-    number only, rounded to three decimal places if needed.
+  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. The recorded y is 9. The original x of 6 was two units too high. Use the corrected x. Choose the
+    best answer. Round to three decimal places if needed.
   answer: D
   explanation: Pythagorean identity. R = x^2+y^2. Correct x to 6 − 2 = 4. Then 4^2+9^2 = 97.
   concept: Pythagorean identity
@@ -274,8 +270,8 @@ quiz:
   - D. 97
 - id: model-13
   difficulty: medium
-  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. The recorded y is 5. The original x of 7 was two units too high. Use the corrected x. Give the
-    number only, rounded to three decimal places if needed.
+  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. The recorded y is 5. The original x of 7 was two units too high. Use the corrected x. Choose the
+    best answer. Round to three decimal places if needed.
   answer: C
   explanation: Pythagorean identity. R = x^2+y^2. Correct x to 7 − 2 = 5. Then 5^2+5^2 = 50.
   concept: Pythagorean identity
@@ -287,8 +283,8 @@ quiz:
   - D. 25
 - id: model-14
   difficulty: medium
-  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. The recorded y is 6. The original x of 9 was two units too high. Use the corrected x. Give the
-    number only, rounded to three decimal places if needed.
+  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. The recorded y is 6. The original x of 9 was two units too high. Use the corrected x. Choose the
+    best answer. Round to three decimal places if needed.
   answer: C
   explanation: Pythagorean identity. R = x^2+y^2. Correct x to 9 − 2 = 7. Then 7^2+6^2 = 85.
   concept: Pythagorean identity
@@ -300,8 +296,8 @@ quiz:
   - D. 13
 - id: model-15
   difficulty: medium
-  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. The recorded y is 5. The original x of 9 was two units too high. Use the corrected x. Give the
-    number only, rounded to three decimal places if needed.
+  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. The recorded y is 5. The original x of 9 was two units too high. Use the corrected x. Choose the
+    best answer. Round to three decimal places if needed.
   answer: C
   explanation: Pythagorean identity. R = x^2+y^2. Correct x to 9 − 2 = 7. Then 7^2+5^2 = 74.
   concept: Pythagorean identity
@@ -313,8 +309,8 @@ quiz:
   - D. 77
 - id: model-16
   difficulty: medium
-  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. The recorded y is 7. The original x of 6 was two units too high. Use the corrected x. Give the
-    number only, rounded to three decimal places if needed.
+  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. The recorded y is 7. The original x of 6 was two units too high. Use the corrected x. Choose the
+    best answer. Round to three decimal places if needed.
   answer: D
   explanation: Pythagorean identity. R = x^2+y^2. Correct x to 6 − 2 = 4. Then 4^2+7^2 = 65.
   concept: Pythagorean identity
@@ -326,8 +322,8 @@ quiz:
   - D. 65
 - id: model-17
   difficulty: medium
-  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. The recorded y is 5. The original x of 5 was two units too high. Use the corrected x. Give the
-    number only, rounded to three decimal places if needed.
+  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. The recorded y is 5. The original x of 5 was two units too high. Use the corrected x. Choose the
+    best answer. Round to three decimal places if needed.
   answer: C
   explanation: Pythagorean identity. R = x^2+y^2. Correct x to 5 − 2 = 3. Then 3^2+5^2 = 34.
   concept: Pythagorean identity
@@ -339,8 +335,8 @@ quiz:
   - D. 50
 - id: model-18
   difficulty: medium
-  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. The recorded y is 4. The original x of 11 was two units too high. Use the corrected x. Give the
-    number only, rounded to three decimal places if needed.
+  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. The recorded y is 4. The original x of 11 was two units too high. Use the corrected x. Choose
+    the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Pythagorean identity. R = x^2+y^2. Correct x to 11 − 2 = 9. Then 9^2+4^2 = 97.
   concept: Pythagorean identity
@@ -352,8 +348,8 @@ quiz:
   - D. 96
 - id: model-19
   difficulty: medium
-  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. The recorded y is 7. The original x of 9 was two units too high. Use the corrected x. Give the
-    number only, rounded to three decimal places if needed.
+  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. The recorded y is 7. The original x of 9 was two units too high. Use the corrected x. Choose the
+    best answer. Round to three decimal places if needed.
   answer: B
   explanation: Pythagorean identity. R = x^2+y^2. Correct x to 9 − 2 = 7. Then 7^2+7^2 = 98.
   concept: Pythagorean identity
@@ -365,8 +361,8 @@ quiz:
   - D. 97
 - id: model-20
   difficulty: medium
-  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. The recorded y is 8. The original x of 9 was two units too high. Use the corrected x. Give the
-    number only, rounded to three decimal places if needed.
+  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. The recorded y is 8. The original x of 9 was two units too high. Use the corrected x. Choose the
+    best answer. Round to three decimal places if needed.
   answer: D
   explanation: Pythagorean identity. R = x^2+y^2. Correct x to 9 − 2 = 7. Then 7^2+8^2 = 113.
   concept: Pythagorean identity
@@ -378,8 +374,8 @@ quiz:
   - D. 113
 - id: model-21
   difficulty: medium
-  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. The recorded y is 5. The original x of 10 was two units too high. Use the corrected x. Give the
-    number only, rounded to three decimal places if needed.
+  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. The recorded y is 5. The original x of 10 was two units too high. Use the corrected x. Choose
+    the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Pythagorean identity. R = x^2+y^2. Correct x to 10 − 2 = 8. Then 8^2+5^2 = 89.
   concept: Pythagorean identity
@@ -391,8 +387,8 @@ quiz:
   - D. 40
 - id: model-22
   difficulty: medium
-  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. The recorded y is 2. The original x of 6 was two units too high. Use the corrected x. Give the
-    number only, rounded to three decimal places if needed.
+  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. The recorded y is 2. The original x of 6 was two units too high. Use the corrected x. Choose the
+    best answer. Round to three decimal places if needed.
   answer: B
   explanation: Pythagorean identity. R = x^2+y^2. Correct x to 6 − 2 = 4. Then 4^2+2^2 = 20.
   concept: Pythagorean identity
@@ -404,8 +400,8 @@ quiz:
   - D. 23
 - id: model-23
   difficulty: medium
-  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. The recorded y is 3. The original x of 5 was two units too high. Use the corrected x. Give the
-    number only, rounded to three decimal places if needed.
+  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. The recorded y is 3. The original x of 5 was two units too high. Use the corrected x. Choose the
+    best answer. Round to three decimal places if needed.
   answer: D
   explanation: Pythagorean identity. R = x^2+y^2. Correct x to 5 − 2 = 3. Then 3^2+3^2 = 18.
   concept: Pythagorean identity
@@ -417,8 +413,8 @@ quiz:
   - D. 18
 - id: model-24
   difficulty: medium
-  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. The recorded y is 4. The original x of 4 was two units too high. Use the corrected x. Give the
-    number only, rounded to three decimal places if needed.
+  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. The recorded y is 4. The original x of 4 was two units too high. Use the corrected x. Choose the
+    best answer. Round to three decimal places if needed.
   answer: C
   explanation: Pythagorean identity. R = x^2+y^2. Correct x to 4 − 2 = 2. Then 2^2+4^2 = 20.
   concept: Pythagorean identity
@@ -430,8 +426,8 @@ quiz:
   - D. 6
 - id: model-25
   difficulty: medium
-  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. The recorded y is 6. The original x of 5 was two units too high. Use the corrected x. Give the
-    number only, rounded to three decimal places if needed.
+  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. The recorded y is 6. The original x of 5 was two units too high. Use the corrected x. Choose the
+    best answer. Round to three decimal places if needed.
   answer: C
   explanation: Pythagorean identity. R = x^2+y^2. Correct x to 5 − 2 = 3. Then 3^2+6^2 = 45.
   concept: Pythagorean identity
@@ -443,8 +439,8 @@ quiz:
   - D. 18
 - id: model-26
   difficulty: medium
-  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. The recorded y is 6. The original x of 10 was two units too high. Use the corrected x. Give the
-    number only, rounded to three decimal places if needed.
+  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. The recorded y is 6. The original x of 10 was two units too high. Use the corrected x. Choose
+    the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Pythagorean identity. R = x^2+y^2. Correct x to 10 − 2 = 8. Then 8^2+6^2 = 100.
   concept: Pythagorean identity
@@ -456,8 +452,8 @@ quiz:
   - D. 103
 - id: model-27
   difficulty: medium
-  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. The recorded y is 5. The original x of 8 was two units too high. Use the corrected x. Give the
-    number only, rounded to three decimal places if needed.
+  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. The recorded y is 5. The original x of 8 was two units too high. Use the corrected x. Choose the
+    best answer. Round to three decimal places if needed.
   answer: D
   explanation: Pythagorean identity. R = x^2+y^2. Correct x to 8 − 2 = 6. Then 6^2+5^2 = 61.
   concept: Pythagorean identity
@@ -469,8 +465,8 @@ quiz:
   - D. 61
 - id: model-28
   difficulty: medium
-  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. The recorded y is 1. The original x of 4 was two units too high. Use the corrected x. Give the
-    number only, rounded to three decimal places if needed.
+  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. The recorded y is 1. The original x of 4 was two units too high. Use the corrected x. Choose the
+    best answer. Round to three decimal places if needed.
   answer: B
   explanation: Pythagorean identity. R = x^2+y^2. Correct x to 4 − 2 = 2. Then 2^2+1^2 = 5.
   concept: Pythagorean identity
@@ -482,8 +478,8 @@ quiz:
   - D. 7
 - id: model-29
   difficulty: medium
-  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. The recorded y is 1. The original x of 5 was two units too high. Use the corrected x. Give the
-    number only, rounded to three decimal places if needed.
+  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. The recorded y is 1. The original x of 5 was two units too high. Use the corrected x. Choose the
+    best answer. Round to three decimal places if needed.
   answer: A
   explanation: Pythagorean identity. R = x^2+y^2. Correct x to 5 − 2 = 3. Then 3^2+1^2 = 10.
   concept: Pythagorean identity
@@ -495,8 +491,8 @@ quiz:
   - D. 9
 - id: model-30
   difficulty: medium
-  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. The recorded y is 1. The original x of 10 was two units too high. Use the corrected x. Give the
-    number only, rounded to three decimal places if needed.
+  question: Find the squared hypotenuse in cm². x = leg in cm. y = leg in cm. The recorded y is 1. The original x of 10 was two units too high. Use the corrected x. Choose
+    the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Pythagorean identity. R = x^2+y^2. Correct x to 10 − 2 = 8. Then 8^2+1^2 = 65.
   concept: Pythagorean identity
@@ -910,13 +906,13 @@ Exact values you should memorize:
 - `sin(60) = cos(30) = sqrt(3)/2`
 - `tan(45) = 1`
 
-Complementary angles in a right triangle satisfy `sin(90 - theta) = cos(theta)`. This is why the side opposite 30 degrees equals the side adjacent to 60 degrees in the same triangle.
+Complementary angles in a right triangle satisfy `sin(90° - theta) = cos(theta)`. This is why the side opposite 30 degrees equals the side adjacent to 60 degrees in the same triangle.
 
 ## Formulas
 
 - **Tangent ratio:** `tan(theta) = opposite / adjacent = sin(theta) / cos(theta)` — use to relate opposite and adjacent legs or to compute slope angles.
 - **Pythagorean identity:** `sin^2(theta) + cos^2(theta) = 1` — use to find cosine from sine (or vice versa) and to simplify trigonometric expressions.
-- **Complementary angle identity:** `sin(90 - theta) = cos(theta)` — use in right triangles or whenever angles are complementary.
+- **Complementary angle identity:** `sin(90° - theta) = cos(theta)` — use in right triangles or whenever angles are complementary.
 
 ## Measuring a building when its base is hidden
 

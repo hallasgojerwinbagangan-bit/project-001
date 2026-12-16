@@ -7,10 +7,7 @@ summary: An argument connects a claim with evidence through a reason. A paragrap
 objectives:
 - Connect evidence about library use to a recommendation of appropriate scope.
 - Locate position, then inspect supporting details, then state the connecting principle.
-formulas:
-- name: A paragraph with a missing reason
-  expr: Locate position → inspect supporting details → state the connecting principle
-  when: Connect evidence about library use to a recommendation of appropriate scope.
+formulas: []
 key_terms:
 - term: Claim
   definition: Position offered for acceptance.
@@ -856,3 +853,9 @@ Compare “An underlying principle says long waits justify testing added capacit
 A single example can establish possibility but seldom establishes frequency across a population.
 
 Try two topic sentences for the same figures. “Students still enter the library near closing” reports a pattern directly supported by the count. “Longer hours are the most cost-effective way to improve access” requires comparative costs and evidence about alternatives. A paragraph can defend the first statement and motivate a study of the second without pretending the investigation has already happened.
+
+## Method checklist
+
+Connect evidence about library use to a recommendation of appropriate scope.
+
+Locate position → inspect supporting details → state the connecting principle.

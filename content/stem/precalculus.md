@@ -8,12 +8,9 @@ objectives:
 - Complete two squares and decide whether a proposed line crosses the circle.
 - Calculate the radius squared for a circle through this point.
 formulas:
-- name: Circle equation
+- name: Squared radius from centre offsets
   expr: R = x^2+y^2
   when: Find the radius squared for a circle through this point. x = horizontal offset. y = vertical offset.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Locus
   definition: Set of points satisfying a geometric condition.
@@ -73,7 +70,7 @@ quiz:
   concept: Pre-Calculus
 - id: model-1
   difficulty: easy
-  question: Find the radius squared for a circle through this point. x = horizontal offset. y = vertical offset. Use x = 7 and y = 5. Give the number only, rounded to three
+  question: Find the radius squared for a circle through this point. x = horizontal offset. y = vertical offset. Use x = 7 and y = 5. Choose the best answer. Round to three
     decimal places if needed.
   answer: B
   explanation: Circle equation. R = x^2+y^2. 7^2+5^2 = 74
@@ -86,7 +83,7 @@ quiz:
   - D. 73
 - id: model-2
   difficulty: easy
-  question: Find the radius squared for a circle through this point. x = horizontal offset. y = vertical offset. Use x = 6 and y = 1. Give the number only, rounded to three
+  question: Find the radius squared for a circle through this point. x = horizontal offset. y = vertical offset. Use x = 6 and y = 1. Choose the best answer. Round to three
     decimal places if needed.
   answer: A
   explanation: Circle equation. R = x^2+y^2. 6^2+1^2 = 37
@@ -99,7 +96,7 @@ quiz:
   - D. 40
 - id: model-3
   difficulty: easy
-  question: Find the radius squared for a circle through this point. x = horizontal offset. y = vertical offset. Use x = 9 and y = 6. Give the number only, rounded to three
+  question: Find the radius squared for a circle through this point. x = horizontal offset. y = vertical offset. Use x = 9 and y = 6. Choose the best answer. Round to three
     decimal places if needed.
   answer: C
   explanation: Circle equation. R = x^2+y^2. 9^2+6^2 = 117
@@ -112,7 +109,7 @@ quiz:
   - D. 116
 - id: model-4
   difficulty: easy
-  question: Find the radius squared for a circle through this point. x = horizontal offset. y = vertical offset. Use x = 8 and y = 4. Give the number only, rounded to three
+  question: Find the radius squared for a circle through this point. x = horizontal offset. y = vertical offset. Use x = 8 and y = 4. Choose the best answer. Round to three
     decimal places if needed.
   answer: B
   explanation: Circle equation. R = x^2+y^2. 8^2+4^2 = 80
@@ -125,7 +122,7 @@ quiz:
   - D. 82
 - id: model-5
   difficulty: easy
-  question: Find the radius squared for a circle through this point. x = horizontal offset. y = vertical offset. Use x = 5 and y = 8. Give the number only, rounded to three
+  question: Find the radius squared for a circle through this point. x = horizontal offset. y = vertical offset. Use x = 5 and y = 8. Choose the best answer. Round to three
     decimal places if needed.
   answer: B
   explanation: Circle equation. R = x^2+y^2. 5^2+8^2 = 89
@@ -138,7 +135,7 @@ quiz:
   - D. 40
 - id: model-6
   difficulty: easy
-  question: Find the radius squared for a circle through this point. x = horizontal offset. y = vertical offset. Use x = 4 and y = 6. Give the number only, rounded to three
+  question: Find the radius squared for a circle through this point. x = horizontal offset. y = vertical offset. Use x = 4 and y = 6. Choose the best answer. Round to three
     decimal places if needed.
   answer: B
   explanation: Circle equation. R = x^2+y^2. 4^2+6^2 = 52
@@ -151,7 +148,7 @@ quiz:
   - D. 55
 - id: model-7
   difficulty: easy
-  question: Find the radius squared for a circle through this point. x = horizontal offset. y = vertical offset. Use x = 1 and y = 6. Give the number only, rounded to three
+  question: Find the radius squared for a circle through this point. x = horizontal offset. y = vertical offset. Use x = 1 and y = 6. Choose the best answer. Round to three
     decimal places if needed.
   answer: C
   explanation: Circle equation. R = x^2+y^2. 1^2+6^2 = 37
@@ -164,7 +161,7 @@ quiz:
   - D. 38
 - id: model-8
   difficulty: easy
-  question: Find the radius squared for a circle through this point. x = horizontal offset. y = vertical offset. Use x = 8 and y = 3. Give the number only, rounded to three
+  question: Find the radius squared for a circle through this point. x = horizontal offset. y = vertical offset. Use x = 8 and y = 3. Choose the best answer. Round to three
     decimal places if needed.
   answer: D
   explanation: Circle equation. R = x^2+y^2. 8^2+3^2 = 73
@@ -177,7 +174,7 @@ quiz:
   - D. 73
 - id: model-9
   difficulty: easy
-  question: Find the radius squared for a circle through this point. x = horizontal offset. y = vertical offset. Use x = 5 and y = 5. Give the number only, rounded to three
+  question: Find the radius squared for a circle through this point. x = horizontal offset. y = vertical offset. Use x = 5 and y = 5. Choose the best answer. Round to three
     decimal places if needed.
   answer: D
   explanation: Circle equation. R = x^2+y^2. 5^2+5^2 = 50
@@ -190,7 +187,7 @@ quiz:
   - D. 50
 - id: model-10
   difficulty: easy
-  question: Find the radius squared for a circle through this point. x = horizontal offset. y = vertical offset. Use x = 6 and y = 6. Give the number only, rounded to three
+  question: Find the radius squared for a circle through this point. x = horizontal offset. y = vertical offset. Use x = 6 and y = 6. Choose the best answer. Round to three
     decimal places if needed.
   answer: D
   explanation: Circle equation. R = x^2+y^2. 6^2+6^2 = 72
@@ -204,7 +201,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the radius squared for a circle through this point. x = horizontal offset. y = vertical offset. The recorded y is 9. The original x of 5 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Circle equation. R = x^2+y^2. Correct x to 5 − 2 = 3. Then 3^2+9^2 = 90.
   concept: Circle equation
@@ -217,7 +214,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the radius squared for a circle through this point. x = horizontal offset. y = vertical offset. The recorded y is 9. The original x of 7 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Circle equation. R = x^2+y^2. Correct x to 7 − 2 = 5. Then 5^2+9^2 = 106.
   concept: Circle equation
@@ -230,7 +227,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the radius squared for a circle through this point. x = horizontal offset. y = vertical offset. The recorded y is 1. The original x of 11 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Circle equation. R = x^2+y^2. Correct x to 11 − 2 = 9. Then 9^2+1^2 = 82.
   concept: Circle equation
@@ -243,7 +240,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the radius squared for a circle through this point. x = horizontal offset. y = vertical offset. The recorded y is 9. The original x of 10 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Circle equation. R = x^2+y^2. Correct x to 10 − 2 = 8. Then 8^2+9^2 = 145.
   concept: Circle equation
@@ -256,7 +253,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the radius squared for a circle through this point. x = horizontal offset. y = vertical offset. The recorded y is 1. The original x of 5 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Circle equation. R = x^2+y^2. Correct x to 5 − 2 = 3. Then 3^2+1^2 = 10.
   concept: Circle equation
@@ -269,7 +266,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the radius squared for a circle through this point. x = horizontal offset. y = vertical offset. The recorded y is 7. The original x of 10 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Circle equation. R = x^2+y^2. Correct x to 10 − 2 = 8. Then 8^2+7^2 = 113.
   concept: Circle equation
@@ -282,7 +279,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the radius squared for a circle through this point. x = horizontal offset. y = vertical offset. The recorded y is 9. The original x of 6 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Circle equation. R = x^2+y^2. Correct x to 6 − 2 = 4. Then 4^2+9^2 = 97.
   concept: Circle equation
@@ -295,7 +292,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the radius squared for a circle through this point. x = horizontal offset. y = vertical offset. The recorded y is 8. The original x of 11 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Circle equation. R = x^2+y^2. Correct x to 11 − 2 = 9. Then 9^2+8^2 = 145.
   concept: Circle equation
@@ -308,7 +305,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the radius squared for a circle through this point. x = horizontal offset. y = vertical offset. The recorded y is 1. The original x of 3 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Circle equation. R = x^2+y^2. Correct x to 3 − 2 = 1. Then 1^2+1^2 = 2.
   concept: Circle equation
@@ -321,7 +318,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the radius squared for a circle through this point. x = horizontal offset. y = vertical offset. The recorded y is 7. The original x of 8 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Circle equation. R = x^2+y^2. Correct x to 8 − 2 = 6. Then 6^2+7^2 = 85.
   concept: Circle equation
@@ -334,7 +331,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the radius squared for a circle through this point. x = horizontal offset. y = vertical offset. The recorded y is 3. The original x of 3 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Circle equation. R = x^2+y^2. Correct x to 3 − 2 = 1. Then 1^2+3^2 = 10.
   concept: Circle equation
@@ -347,7 +344,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the radius squared for a circle through this point. x = horizontal offset. y = vertical offset. The recorded y is 7. The original x of 7 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Circle equation. R = x^2+y^2. Correct x to 7 − 2 = 5. Then 5^2+7^2 = 74.
   concept: Circle equation
@@ -360,7 +357,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the radius squared for a circle through this point. x = horizontal offset. y = vertical offset. The recorded y is 5. The original x of 10 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Circle equation. R = x^2+y^2. Correct x to 10 − 2 = 8. Then 8^2+5^2 = 89.
   concept: Circle equation
@@ -373,7 +370,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the radius squared for a circle through this point. x = horizontal offset. y = vertical offset. The recorded y is 5. The original x of 11 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Circle equation. R = x^2+y^2. Correct x to 11 − 2 = 9. Then 9^2+5^2 = 106.
   concept: Circle equation
@@ -386,7 +383,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the radius squared for a circle through this point. x = horizontal offset. y = vertical offset. The recorded y is 3. The original x of 9 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Circle equation. R = x^2+y^2. Correct x to 9 − 2 = 7. Then 7^2+3^2 = 58.
   concept: Circle equation
@@ -399,7 +396,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the radius squared for a circle through this point. x = horizontal offset. y = vertical offset. The recorded y is 3. The original x of 7 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Circle equation. R = x^2+y^2. Correct x to 7 − 2 = 5. Then 5^2+3^2 = 34.
   concept: Circle equation
@@ -412,7 +409,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the radius squared for a circle through this point. x = horizontal offset. y = vertical offset. The recorded y is 6. The original x of 4 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Circle equation. R = x^2+y^2. Correct x to 4 − 2 = 2. Then 2^2+6^2 = 40.
   concept: Circle equation
@@ -425,7 +422,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the radius squared for a circle through this point. x = horizontal offset. y = vertical offset. The recorded y is 2. The original x of 10 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Circle equation. R = x^2+y^2. Correct x to 10 − 2 = 8. Then 8^2+2^2 = 68.
   concept: Circle equation
@@ -438,7 +435,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the radius squared for a circle through this point. x = horizontal offset. y = vertical offset. The recorded y is 4. The original x of 6 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Circle equation. R = x^2+y^2. Correct x to 6 − 2 = 4. Then 4^2+4^2 = 32.
   concept: Circle equation
@@ -451,7 +448,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the radius squared for a circle through this point. x = horizontal offset. y = vertical offset. The recorded y is 7. The original x of 5 was two units too
-    high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+    high. Use the corrected x. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Circle equation. R = x^2+y^2. Correct x to 5 − 2 = 3. Then 3^2+7^2 = 58.
   concept: Circle equation
@@ -809,8 +806,6 @@ For center (h,k), subtract h from the horizontal coordinate and k from the verti
 ## Circle equation · locus
 
 {{Locus|Set of points satisfying a geometric condition}}. Find the radius squared for a circle through this point. x = horizontal offset. y = vertical offset.
-
-With x = 6 and y = 3, the calculation gives `6^2+3^2 = 45`. Hold y at 3 and raise x to 7. The result becomes `7^2+3^2 = 58`. The change attributable to this one input under the stated model is **13**.
 
 In (u−h)²+(v−k)²=r² the center is (h,k). Read the signs inside the parentheses carefully.
 

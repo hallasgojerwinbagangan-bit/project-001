@@ -11,9 +11,6 @@ formulas:
 - name: Average split
   expr: R = 60 × x/y
   when: Find the average lap time in seconds. x = elapsed minutes. y = equal laps.
-- name: Change across cases
-  expr: ΔR = R₂ − R₁
-  when: Compare a second result R₂ with a first result R₁ in identical units. Keep the sign.
 key_terms:
 - term: Split
   definition: Time taken to complete a defined segment.
@@ -54,7 +51,7 @@ worked_problems:
 quiz:
 - id: model-1
   difficulty: easy
-  question: Find the average lap time in seconds. x = elapsed minutes. y = equal laps. Use x = 2 and y = 2. Give the number only, rounded to three decimal places if needed.
+  question: Find the average lap time in seconds. x = elapsed minutes. y = equal laps. Use x = 2 and y = 2. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Average split. R = 60 × x/y. 60 × 2/2 = 60
   concept: Average split
@@ -66,7 +63,7 @@ quiz:
   - D. 4
 - id: model-2
   difficulty: easy
-  question: Find the average lap time in seconds. x = elapsed minutes. y = equal laps. Use x = 1 and y = 2. Give the number only, rounded to three decimal places if needed.
+  question: Find the average lap time in seconds. x = elapsed minutes. y = equal laps. Use x = 1 and y = 2. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Average split. R = 60 × x/y. 60 × 1/2 = 30
   concept: Average split
@@ -78,7 +75,7 @@ quiz:
   - D. 120
 - id: model-3
   difficulty: easy
-  question: Find the average lap time in seconds. x = elapsed minutes. y = equal laps. Use x = 2 and y = 3. Give the number only, rounded to three decimal places if needed.
+  question: Find the average lap time in seconds. x = elapsed minutes. y = equal laps. Use x = 2 and y = 3. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Average split. R = 60 × x/y. 60 × 2/3 = 40
   concept: Average split
@@ -90,7 +87,7 @@ quiz:
   - D. 44
 - id: model-4
   difficulty: easy
-  question: Find the average lap time in seconds. x = elapsed minutes. y = equal laps. Use x = 6 and y = 6. Give the number only, rounded to three decimal places if needed.
+  question: Find the average lap time in seconds. x = elapsed minutes. y = equal laps. Use x = 6 and y = 6. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Average split. R = 60 × x/y. 60 × 6/6 = 60
   concept: Average split
@@ -102,7 +99,7 @@ quiz:
   - D. 60
 - id: model-5
   difficulty: easy
-  question: Find the average lap time in seconds. x = elapsed minutes. y = equal laps. Use x = 7 and y = 9. Give the number only, rounded to three decimal places if needed.
+  question: Find the average lap time in seconds. x = elapsed minutes. y = equal laps. Use x = 7 and y = 9. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Average split. R = 60 × x/y. 60 × 7/9 = 46.667
   concept: Average split
@@ -114,7 +111,7 @@ quiz:
   - D. 46.667
 - id: model-6
   difficulty: easy
-  question: Find the average lap time in seconds. x = elapsed minutes. y = equal laps. Use x = 1 and y = 1. Give the number only, rounded to three decimal places if needed.
+  question: Find the average lap time in seconds. x = elapsed minutes. y = equal laps. Use x = 1 and y = 1. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Average split. R = 60 × x/y. 60 × 1/1 = 60
   concept: Average split
@@ -126,7 +123,7 @@ quiz:
   - D. 59
 - id: model-7
   difficulty: easy
-  question: Find the average lap time in seconds. x = elapsed minutes. y = equal laps. Use x = 5 and y = 8. Give the number only, rounded to three decimal places if needed.
+  question: Find the average lap time in seconds. x = elapsed minutes. y = equal laps. Use x = 5 and y = 8. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Average split. R = 60 × x/y. 60 × 5/8 = 37.5
   concept: Average split
@@ -138,7 +135,7 @@ quiz:
   - D. 13
 - id: model-8
   difficulty: easy
-  question: Find the average lap time in seconds. x = elapsed minutes. y = equal laps. Use x = 4 and y = 2. Give the number only, rounded to three decimal places if needed.
+  question: Find the average lap time in seconds. x = elapsed minutes. y = equal laps. Use x = 4 and y = 2. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Average split. R = 60 × x/y. 60 × 4/2 = 120
   concept: Average split
@@ -150,7 +147,7 @@ quiz:
   - D. 30
 - id: model-9
   difficulty: easy
-  question: Find the average lap time in seconds. x = elapsed minutes. y = equal laps. Use x = 7 and y = 2. Give the number only, rounded to three decimal places if needed.
+  question: Find the average lap time in seconds. x = elapsed minutes. y = equal laps. Use x = 7 and y = 2. Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Average split. R = 60 × x/y. 60 × 7/2 = 210
   concept: Average split
@@ -162,7 +159,7 @@ quiz:
   - D. 17.143
 - id: model-10
   difficulty: easy
-  question: Find the average lap time in seconds. x = elapsed minutes. y = equal laps. Use x = 5 and y = 4. Give the number only, rounded to three decimal places if needed.
+  question: Find the average lap time in seconds. x = elapsed minutes. y = equal laps. Use x = 5 and y = 4. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Average split. R = 60 × x/y. 60 × 5/4 = 75
   concept: Average split
@@ -175,7 +172,7 @@ quiz:
 - id: model-11
   difficulty: medium
   question: Find the average lap time in seconds. x = elapsed minutes. y = equal laps. The recorded y is 8. The original x of 10 was two units too high. Use the corrected x.
-    Give the number only, rounded to three decimal places if needed.
+    Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Average split. R = 60 × x/y. Correct x to 10 − 2 = 8. Then 60 × 8/8 = 60.
   concept: Average split
@@ -188,7 +185,7 @@ quiz:
 - id: model-12
   difficulty: medium
   question: Find the average lap time in seconds. x = elapsed minutes. y = equal laps. The recorded y is 3. The original x of 11 was two units too high. Use the corrected x.
-    Give the number only, rounded to three decimal places if needed.
+    Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Average split. R = 60 × x/y. Correct x to 11 − 2 = 9. Then 60 × 9/3 = 180.
   concept: Average split
@@ -201,7 +198,7 @@ quiz:
 - id: model-13
   difficulty: medium
   question: Find the average lap time in seconds. x = elapsed minutes. y = equal laps. The recorded y is 9. The original x of 8 was two units too high. Use the corrected x.
-    Give the number only, rounded to three decimal places if needed.
+    Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Average split. R = 60 × x/y. Correct x to 8 − 2 = 6. Then 60 × 6/9 = 40.
   concept: Average split
@@ -214,7 +211,7 @@ quiz:
 - id: model-14
   difficulty: medium
   question: Find the average lap time in seconds. x = elapsed minutes. y = equal laps. The recorded y is 9. The original x of 5 was two units too high. Use the corrected x.
-    Give the number only, rounded to three decimal places if needed.
+    Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Average split. R = 60 × x/y. Correct x to 5 − 2 = 3. Then 60 × 3/9 = 20.
   concept: Average split
@@ -227,7 +224,7 @@ quiz:
 - id: model-15
   difficulty: medium
   question: Find the average lap time in seconds. x = elapsed minutes. y = equal laps. The recorded y is 8. The original x of 3 was two units too high. Use the corrected x.
-    Give the number only, rounded to three decimal places if needed.
+    Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Average split. R = 60 × x/y. Correct x to 3 − 2 = 1. Then 60 × 1/8 = 7.5.
   concept: Average split
@@ -240,7 +237,7 @@ quiz:
 - id: model-16
   difficulty: medium
   question: Find the average lap time in seconds. x = elapsed minutes. y = equal laps. The recorded y is 4. The original x of 6 was two units too high. Use the corrected x.
-    Give the number only, rounded to three decimal places if needed.
+    Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Average split. R = 60 × x/y. Correct x to 6 − 2 = 4. Then 60 × 4/4 = 60.
   concept: Average split
@@ -253,7 +250,7 @@ quiz:
 - id: model-17
   difficulty: medium
   question: Find the average lap time in seconds. x = elapsed minutes. y = equal laps. The recorded y is 2. The original x of 5 was two units too high. Use the corrected x.
-    Give the number only, rounded to three decimal places if needed.
+    Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Average split. R = 60 × x/y. Correct x to 5 − 2 = 3. Then 60 × 3/2 = 90.
   concept: Average split
@@ -266,7 +263,7 @@ quiz:
 - id: model-18
   difficulty: medium
   question: Find the average lap time in seconds. x = elapsed minutes. y = equal laps. The recorded y is 4. The original x of 8 was two units too high. Use the corrected x.
-    Give the number only, rounded to three decimal places if needed.
+    Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Average split. R = 60 × x/y. Correct x to 8 − 2 = 6. Then 60 × 6/4 = 90.
   concept: Average split
@@ -279,7 +276,7 @@ quiz:
 - id: model-19
   difficulty: medium
   question: Find the average lap time in seconds. x = elapsed minutes. y = equal laps. The recorded y is 1. The original x of 5 was two units too high. Use the corrected x.
-    Give the number only, rounded to three decimal places if needed.
+    Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Average split. R = 60 × x/y. Correct x to 5 − 2 = 3. Then 60 × 3/1 = 180.
   concept: Average split
@@ -292,7 +289,7 @@ quiz:
 - id: model-20
   difficulty: medium
   question: Find the average lap time in seconds. x = elapsed minutes. y = equal laps. The recorded y is 5. The original x of 8 was two units too high. Use the corrected x.
-    Give the number only, rounded to three decimal places if needed.
+    Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Average split. R = 60 × x/y. Correct x to 8 − 2 = 6. Then 60 × 6/5 = 72.
   concept: Average split
@@ -305,7 +302,7 @@ quiz:
 - id: model-21
   difficulty: medium
   question: Find the average lap time in seconds. x = elapsed minutes. y = equal laps. The recorded y is 7. The original x of 8 was two units too high. Use the corrected x.
-    Give the number only, rounded to three decimal places if needed.
+    Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Average split. R = 60 × x/y. Correct x to 8 − 2 = 6. Then 60 × 6/7 = 51.429.
   concept: Average split
@@ -318,7 +315,7 @@ quiz:
 - id: model-22
   difficulty: medium
   question: Find the average lap time in seconds. x = elapsed minutes. y = equal laps. The recorded y is 9. The original x of 3 was two units too high. Use the corrected x.
-    Give the number only, rounded to three decimal places if needed.
+    Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Average split. R = 60 × x/y. Correct x to 3 − 2 = 1. Then 60 × 1/9 = 6.667.
   concept: Average split
@@ -331,7 +328,7 @@ quiz:
 - id: model-23
   difficulty: medium
   question: Find the average lap time in seconds. x = elapsed minutes. y = equal laps. The recorded y is 5. The original x of 10 was two units too high. Use the corrected x.
-    Give the number only, rounded to three decimal places if needed.
+    Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Average split. R = 60 × x/y. Correct x to 10 − 2 = 8. Then 60 × 8/5 = 96.
   concept: Average split
@@ -344,7 +341,7 @@ quiz:
 - id: model-24
   difficulty: medium
   question: Find the average lap time in seconds. x = elapsed minutes. y = equal laps. The recorded y is 6. The original x of 4 was two units too high. Use the corrected x.
-    Give the number only, rounded to three decimal places if needed.
+    Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Average split. R = 60 × x/y. Correct x to 4 − 2 = 2. Then 60 × 2/6 = 20.
   concept: Average split
@@ -357,7 +354,7 @@ quiz:
 - id: model-25
   difficulty: medium
   question: Find the average lap time in seconds. x = elapsed minutes. y = equal laps. The recorded y is 5. The original x of 9 was two units too high. Use the corrected x.
-    Give the number only, rounded to three decimal places if needed.
+    Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Average split. R = 60 × x/y. Correct x to 9 − 2 = 7. Then 60 × 7/5 = 84.
   concept: Average split
@@ -370,7 +367,7 @@ quiz:
 - id: model-26
   difficulty: medium
   question: Find the average lap time in seconds. x = elapsed minutes. y = equal laps. The recorded y is 1. The original x of 11 was two units too high. Use the corrected x.
-    Give the number only, rounded to three decimal places if needed.
+    Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Average split. R = 60 × x/y. Correct x to 11 − 2 = 9. Then 60 × 9/1 = 540.
   concept: Average split
@@ -383,7 +380,7 @@ quiz:
 - id: model-27
   difficulty: medium
   question: Find the average lap time in seconds. x = elapsed minutes. y = equal laps. The recorded y is 5. The original x of 6 was two units too high. Use the corrected x.
-    Give the number only, rounded to three decimal places if needed.
+    Choose the best answer. Round to three decimal places if needed.
   answer: C
   explanation: Average split. R = 60 × x/y. Correct x to 6 − 2 = 4. Then 60 × 4/5 = 48.
   concept: Average split
@@ -396,7 +393,7 @@ quiz:
 - id: model-28
   difficulty: medium
   question: Find the average lap time in seconds. x = elapsed minutes. y = equal laps. The recorded y is 9. The original x of 10 was two units too high. Use the corrected x.
-    Give the number only, rounded to three decimal places if needed.
+    Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Average split. R = 60 × x/y. Correct x to 10 − 2 = 8. Then 60 × 8/9 = 53.333.
   concept: Average split
@@ -409,7 +406,7 @@ quiz:
 - id: model-29
   difficulty: medium
   question: Find the average lap time in seconds. x = elapsed minutes. y = equal laps. The recorded y is 6. The original x of 3 was two units too high. Use the corrected x.
-    Give the number only, rounded to three decimal places if needed.
+    Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Average split. R = 60 × x/y. Correct x to 3 − 2 = 1. Then 60 × 1/6 = 10.
   concept: Average split
@@ -422,7 +419,7 @@ quiz:
 - id: model-30
   difficulty: medium
   question: Find the average lap time in seconds. x = elapsed minutes. y = equal laps. The recorded y is 7. The original x of 11 was two units too high. Use the corrected x.
-    Give the number only, rounded to three decimal places if needed.
+    Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Average split. R = 60 × x/y. Correct x to 11 − 2 = 9. Then 60 × 9/7 = 77.143.
   concept: Average split
@@ -778,8 +775,6 @@ The mean is 219/3 = 73 seconds. The last lap took five seconds longer than the s
 ## Average split · split
 
 {{Split|Time taken to complete a defined segment}}. Find the average lap time in seconds. x = elapsed minutes. y = equal laps.
-
-With x = 6 and y = 3, the calculation gives `60 × 6/3 = 120`. Hold y at 3 and raise x to 7. The result becomes `60 × 7/3 = 140`. The change attributable to this one input under the stated model is **20**.
 
 Average lap time cannot show which lap was slowest. Compare performances only across equal lap lengths.
 
