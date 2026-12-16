@@ -1,4 +1,4 @@
-# Content contract · r4b
+# Content contract · r4e
 
 ## Editing a lesson
 
@@ -23,15 +23,15 @@ Review timing follows the local clock. A wrong response resets the box. Correct 
 ## Updating and checking a release
 
 1. Update YAML and the matching entry together. Keep prerequisites acyclic. Maintain keywords, aliases and formula names for search before a lesson is opened. Record which source actually supports each new claim.
-2. Export a matching A4 booklet to pdfs/<id>.pdf or an explicitly listed site-relative PDF path. Use embedded fonts, selectable black type and an accurate public link. Recheck answers before release.
+2. Export a matching A4 booklet to pdfs/<id>.pdf or an explicitly listed site-relative PDF path. Use embedded fonts, selectable black type and a host-independent `#topic=<id>` footer. Recheck answers before release.
 3. Run `python tools/rehash.py` from the site folder after reviewing the changes. It calculates byte hashes and updates the manifest digest in app.js. The script does not validate academic content. No script runs at deployment.
-4. Validate the schema, check JavaScript syntax, test a fresh deep link and run ?qa=1. A changed CDN dependency needs a new integrity digest in index.html. Change cache tokens in HTML, CSS and JavaScript together for a new app release.
+4. Validate the schema, check JavaScript syntax, test a fresh deep link and run ?qa=1. When updating a local dependency, update its vendor file, license notice, SHA-384 digest in index.html and pinned filename in tools/editorial.py. Change cache tokens in HTML, CSS and JavaScript together for a new app release.
 5. Publish all files as a unit. If a release fails, restore the entire previous site together. Do not reset local progress to fix a mismatched deployment.
 
 
 ## Editorial controls
 
-The r4b catalog records each revision in the lesson and manifest together. The loader can also read the previous revision during a staged update. Keep the current asset version synchronized in HTML, CSS and JavaScript. Use new cache tokens at the next release. A same-name PDF must be regenerated if a printed explanation changes.
+Record each lesson revision in both the source and the manifest. For a guided case, also update the lesson digest in its JSON file and both digests in the app.js registry. Keep the current asset version synchronized in HTML, CSS and JavaScript. Use new cache tokens at the next release. A same-name PDF must be regenerated if a printed explanation changes.
 
 The release audit counts words in summaries, objectives, glossary terms and definitions, formulas, worked problems, and the Markdown narrative including headings. The quiz bank, governance fields, URLs, recall definitions and item IDs do not count. Multi-part numeric tokens and hyphenated expressions are counted once. Every row names its reading type. Word counts are an editorial signal, never a claim of instructional quality. Aim for 1,500 or more words, including substantive reasoning and independent applications. Never add duplicated prose to reach that threshold.
 

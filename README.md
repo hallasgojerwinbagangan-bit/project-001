@@ -1,10 +1,10 @@
-# HALLWENG · 2026.12.16-r4b
+# HALLWENG · 2026.12.17-r4e
 
 A free, static study site for phones and desktop browsers. Start with a subject or use the search box to find a concept, a study group or an action. No account, server application, installation or payment is required.
 
 ## Reading depth and limits
 
-All 144 published IDs have companion PDFs, at least six key terms and revised teaching material. The 25 lessons meeting the 1,500-instructional-word editorial threshold include 15 extended original foundation lessons, three extended English readings, six extended Socialism and Economics readings, and the extended Reputation and strategic boundaries guide. The remaining 119 lessons are below the threshold. This is an interim curriculum release and the full library depth target remains open.
+All 144 published IDs have companion PDFs, at least six key terms and revised teaching material. The lesson audit lists 21 readings at or above the 1,500-word editorial target and 123 shorter readings. This is an interim curriculum release and the full library depth target remains open.
 
 See [the per-lesson audit](LESSON-AUDIT.csv), [test notes](VERIFICATION.md) and [the curriculum map](CURRICULUM.md). No assessment completion constitutes a credential or an official exam prediction.
 
@@ -13,10 +13,10 @@ See [the per-lesson audit](LESSON-AUDIT.csv), [test notes](VERIFICATION.md) and 
 1. Keep a release branch and export local study progress before switching versions. The pre-r4 branch is `backup/pre-astra-deep-rewrite`.
 2. Publish the repository root from the selected GitHub Pages branch. Include the hidden .nojekyll and .gitattributes files. Avoid adding a second HALLWENG subdirectory.
 3. Publish the release together. The manifest and lesson files are checked against SHA-256 hashes. A partial upload can block a lesson or the catalog.
-4. Visit the HTTPS address. Test the three pillars, then open #topic=production-planning in a fresh tab. Reload should return to the three-pillar greeting. Test #topic=skills-english-grammar-for-clear-meaning for the exception to ungraded Skills.
+4. Visit the HTTPS address. Test the three pillars, then open #topic=production-planning in a fresh tab. Reload and confirm that Production Planning stays open. Test #topic=skills-english-grammar-for-clear-meaning for the exception to ungraded Skills.
 5. Add ?qa=1 to the site URL, expand Pilot QA and choose Check library. This optional diagnostic downloads all lesson text and checks companion headers. Run it on Wi-Fi. Export its report before clearing the tab.
 
-Local preview from this directory uses `python -m http.server 8000 --bind 127.0.0.1` and http://127.0.0.1:8000/. Use HTTPS for remote phones. Opening index.html directly from the file manager will not run the fetch and integrity workflow. The two CDN libraries require connectivity on a cold load.
+Local preview from this directory uses `python -m http.server 8000 --bind 127.0.0.1` and http://127.0.0.1:8000/. Use HTTPS for remote phones. Opening index.html directly from the file manager will not run the fetch and integrity workflow. Both pinned JavaScript libraries load from the site’s vendor directory.
 
 ## Student guide
 
@@ -37,4 +37,4 @@ Consult CURRICULUM.md for scope, VERIFICATION.md for tested behavior, COVERAGE.c
 
 Shared links use the current browsing address, which can include a hosting account name. Booklets carry a stable topic reference and license. Older downloads and Git history can retain earlier attribution and links.
 
-Progress codes are readable Base64, not secrets. Hosting and CDN providers can see routine requests. The app has no identity fields, ad integration or remote progress service. Local browser storage can be cleared by browser policy. Keep a separate backup.
+Progress codes are readable Base64, not secrets. The site host can see routine requests. The app has no identity fields, ad integration or remote progress service. Local browser storage can be cleared by browser policy. Keep a separate backup.

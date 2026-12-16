@@ -37,13 +37,13 @@ The reader is a series of named closures in app.js. Assessment handles symbolic 
 
 ## Implementation
 
-The shell loads two pinned CDN scripts with SHA-384 integrity and anonymous cross-origin requests. YAML uses JSON_SCHEMA. Static catalog metadata supplies the sidebar, conditional study levels and cross-pillar search. Name, summary, term, formula, alias and track fields are lowercased once. Fuzzy matching accepts a single insertion, deletion or substitution in longer words. The full lesson bodies are outside the initial index.
+The shell loads js-yaml 4.1.0 and marked 12.0.2 from the local vendor directory. The browser checks each file against its pinned SHA-384 digest. YAML uses JSON_SCHEMA. Static catalog metadata supplies the sidebar, conditional study levels and cross-pillar search. Name, summary, term, formula, alias and track fields are lowercased once. Fuzzy matching accepts a single insertion, deletion or substitution in longer words. The full lesson bodies are outside the initial index.
 
 The page validates topics.json, preserves entry order, and hydrates a selected topic on demand. catalog-worker.js fetches and hashes lesson bytes. A four-job queue shares in-flight work. The page retries a failed fetch after backoff and parses verified YAML under a per-lesson error boundary. Selecting a different route invalidates stale rendering work. Hashed files detect accidental mismatch. Their trust boundary is still the published origin and app.js. The worker is a regular Web Worker, with no installation or persistent network interception.
 
 Book uses an on-demand HEAD request. It completes the empty response before reporting a result. Status 404 or 410 indicates a missing file. A 200 response with a PDF media type enables the link. Other results offer a retry. Pilot QA records these as unconfirmed. Pilot QA is the explicit exception. It also inspects lesson availability, stored bytes and available browser-reported quota. An origin quota does not promise that localStorage can hold that amount. The packaged PDF hashes support offline integrity checks. Book mode does not download entire PDFs to hash them.
 
-The DOM controller coordinates the reader, modal controls and sidebar with the rule modules. A catalog Map provides ID lookup. Assessment banks are cached per hydrated lesson. Browser navigation distinguishes new shared links from a page reload. No lesson state is embedded in HTML from a URL. Assessment rendering is batched. Referenced lessons stay in memory while the tab remains open. The pilot scan can therefore increase memory use. No memory ceiling or frame-rate guarantee was measured.
+The DOM controller coordinates the reader, modal controls and sidebar with the rule modules. A catalog Map provides ID lookup. Assessment banks are cached per hydrated lesson. Opening or reloading a topic URL restores the lesson identified by its fragment. No lesson state is embedded in HTML from a URL. Assessment rendering is batched. Referenced lessons stay in memory while the tab remains open. The pilot scan can therefore increase memory use. No memory ceiling or frame-rate guarantee was measured.
 
 ## Data and recovery
 
@@ -56,4 +56,4 @@ Import validates the envelope, checks the version and normalizes the nested stru
 - Browser compatibility depends on modern dialogs, Workers, fetch and Web Crypto on a secure origin. The page has a fetch fallback when a worker request fails. It does not bypass digest checks.
 - Repeated retrieval improves access to practice. It cannot certify competence. Scheduled reviews use the device clock. Imported scores are editable.
 - Most numerical variants differ in values or require comparing two cases. Language cases include repeated classification patterns. The finite banks do not represent ten independent exams.
-- Physical print margins, cameras reading QR codes, mobile browser resource limits and third-party sharing still require pilot checks.
+- Physical print margins, mobile browser resource limits and third-party sharing still require pilot checks.
