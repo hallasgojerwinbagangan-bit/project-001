@@ -4,7 +4,7 @@ A free, static study site for phones and desktop browsers. Start with a subject 
 
 ## Reading depth and limits
 
-All 144 published IDs have companion PDFs, at least six key terms and revised teaching material. The six longer ungraded readings cover the complete three-part sequences in Socialism and Intro to Economics. The original 15 core lessons and the three English readings also exceed 1,500 instructional words. Other lessons are shorter. This is an interim curriculum release. It does not meet the full length target across the library.
+All 144 published IDs have companion PDFs, at least six key terms and revised teaching material. The 25 lessons meeting the 1,500-instructional-word editorial threshold include 15 extended original foundation lessons, three extended English readings, six extended Socialism and Economics readings, and the extended Reputation and strategic boundaries guide. The remaining 119 lessons are below the threshold. This is an interim curriculum release and the full library depth target remains open.
 
 See [the per-lesson audit](LESSON-AUDIT.csv), [test notes](VERIFICATION.md) and [the curriculum map](CURRICULUM.md). No assessment completion constitutes a credential or an official exam prediction.
 

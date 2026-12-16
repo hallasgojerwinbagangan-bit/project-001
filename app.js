@@ -1178,7 +1178,7 @@
     }
   }
 
-  const manifestHash='2d9996022c3ce5099e6f259e2150947dfad2db9f95310031dcc3af11ecb6fb0f';
+  const manifestHash='df7b7988d7b4afa31538d917f97c6aff925efb1bdc34be41a5b58d94f9b9e738';
   const catalog=new Map(), transfers=new Map();
   let worker, serial=0, navigation=0, faults=0;
   function sendJob(entry,pdf=false) {
@@ -2518,7 +2518,47 @@
     for(const id of ['menu-toggle','rail-toggle']) $(id).addEventListener('click',()=> $('sidebar').classList.contains('is-open')?closeDrawer():openDrawer());
     $('drawer-close').addEventListener('click',()=>closeDrawer());
     $('drawer-backdrop').addEventListener('click',()=>closeDrawer());
-    mobile.addEventListener('change',syncViewport);
+    {
+      const controls = [
+        $('menu-toggle'),
+        $('rail-toggle'),
+        $('sidebar')
+      ];
+
+      let previousMobile = mobile.matches;
+      let lostDrawerFocus = false;
+
+      for (const control of controls) {
+        control.addEventListener('focusout', event => {
+          lostDrawerFocus =
+            event.relatedTarget === null &&
+            previousMobile !== mobile.matches;
+        });
+      }
+
+      mobile.addEventListener('change', () => {
+        const active = document.activeElement;
+
+        const transferFocus =
+          controls.some(control => control.contains(active)) ||
+          (active === document.body && lostDrawerFocus);
+
+        previousMobile = mobile.matches;
+        lostDrawerFocus = false;
+
+        syncViewport();
+
+        if (transferFocus && !document.querySelector('dialog[open]')) {
+          const destination = $(
+            mobile.matches ? 'menu-toggle' : 'drawer-close'
+          );
+
+          if (document.activeElement !== destination) {
+            destination.focus({preventScroll:true});
+          }
+        }
+      });
+    }
     reducedMotion.addEventListener('change',renderSidebar);
     $('theme-toggle').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'warm' ? 'white' : 'warm'));
     $('export-btn').addEventListener('click', () => { if (mobile.matches) closeDrawer(false); const code = encodeProgress(cleanAssessmentState(normalizeProgress(state.progress)),bookmarks);

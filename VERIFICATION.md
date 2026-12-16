@@ -32,3 +32,29 @@ The two additional economics cases were checked against their arithmetic using e
 ## Remaining work
 
 Physical Android and iOS devices, Safari, Firefox, keyboard and assistive technology review, low-memory long sessions, print and photocopy output, QR scanning, native sharing and clipboard permissions require manual checks. Monitor cache freshness under real GitHub Pages and CDN delivery. Any public GitHub Pages link necessarily exposes its public host. Local data can be lost through device cleanup or storage policy. Keep an export. Before calling the curriculum complete, extend the shorter readings and review the independent exercises and alignment with subject specialists.
+
+## Curriculum pilot HW-CURR-001 — local candidate
+
+Verified on 2026-12-16 19:03 PHT in a clean, isolated checkout of main at baseline `baf54af7c8dd67bb680d9ff0508605e56689ea0c`. Remote main matched the baseline. Candidate topic `skills-laws-of-power-reputation-and-strategic-boundaries` expanded from 160 to 1,939 instructional words. The six glossary terms remain in their original order. The 11-minute study estimate is editorial. The library totals 99,753 instructional words and 938 glossary entries. There are 144 lessons, including 84 measured lessons. Of those 144, 25 meet the 1,500-word threshold, and 119 remain below it (53 ungraded guides and 66 Academic reviews).
+
+| Check | Local result |
+|---|---|
+| Baseline and integrity | Verified all 144 Markdown files and all 144 companion PDFs against their baseline digests before editing. The ordinary content checker verified the JSON schema, catalog digest, lesson and PDF digests, assessment policy and audit counts for the candidate. |
+| Runtime and content | `node --check app.js`, `node --check catalog-worker.js`, `node --test tools/core.test.cjs`, `python -B tools/check_content.py` and `git diff --check` exited 0. All seven Node test groups passed. |
+| Strict global depth | `python -B tools/check_content.py --require-depth` exited 1 with “Editorial target outstanding. See LESSON-AUDIT.csv.” The 119 remaining readings account for the expected incomplete-library result. |
+| Browser reader and routing | Sandboxed headless Chromium 151.0.7922.34 passed Full Reader, Quick Review, Flip Cards, Cram Mode and Book at 320, 390, 820, 821 and 1280 CSS pixels in an isolated local subdirectory. The checks covered overflow, controls, recall, glossary bookmarks through reload, fresh deep links, greeting on reload, alias resolution, unknown-topic recovery, measured controls and the absence of graded progress for the guide. |
+| Browser negative tests | Fresh contexts reported missing states for PDF HEAD 404 and 410 and unconfirmed states for 503 and 200 text/html. Retrying with a genuine 200 application/pdf enabled the correct link in each case. The lesson worker and page fallback both rejected altered response bytes. An unrelated lesson stayed accessible and retry loaded the genuine target. |
+| Pilot QA | Verified manifest and 144 topics. Failed lessons, missing PDFs, unconfirmed PDFs and assessment gaps were all empty. Runtime errors totaled 0. |
+| Print | The target grew from one to five A4 pages. The checker remeasured 454 A4 pages across the site, up from 450. Visual and extracted-text checks covered each page's black text, embedded fonts, layout, headings, glossary, cases, numerical answers, transfer tasks before model reasoning, source references, verification date, canonical hyperlink and QR image. |
+
+The lesson examples are fictional. NSPE sections II.5.a, III.3, III.4 and III.9 serve as an illustrative engineering ethics reference. The Australian Bureau of Statistics supports the distinction between observed relationships and causal conclusions. Editorial verification covers the lesson's reasoning and arithmetic. Subject-specialist review and learner validation remain outstanding. Browser testing used pinned CDN bytes verified against the existing integrity attributes. Physical devices, camera scanning and physical prints were outside this local run.
+
+## Curriculum pilot HW-CURR-001-R2 — AT-03 correction
+
+Rechecked on 2026-12-16 19:34 PHT against baseline `baf54af7c8dd67bb680d9ff0508605e56689ea0c`. This candidate supersedes the prior curriculum pilot candidate. Independent QA identified misleading causal wording at lesson line 97 and on booklet page 3. The corrected text explains why gross revenue rose proportionally less than units sold and states that the observations cannot establish whether the price reduction caused sales or revenue to increase. The arithmetic, examples, objectives, six glossary terms and ungraded status are preserved.
+
+The repository checker measured 1,961 instructional words for the guide and 99,775 across the library. There are still 144 lessons, 84 measured lessons, 938 glossary entries and 454 A4 pages. The booklet remains five pages. Page 3 was visually and textually rechecked. Pages 1, 2, 4 and 5 rendered identically to the prior candidate. The audit row, target file digests and generated manifest digest were refreshed. Node syntax checks, seven Node tests, the ordinary content checker, the 25 browser layout and reader-mode combinations, browser failure and recovery tests, Pilot QA and the scoped diff checks passed. Strict depth still exits with 119 lessons below the threshold.
+
+### Unresolved accessibility issue — mobile menu opening focus
+
+At 320, 390 and 820 CSS pixels, pressing Enter on Menu opened the modal drawer with `aria-modal="true"` while keyboard focus stayed on `BODY` outside the drawer. Escape closed the drawer and restored focus to Menu. The same opening-focus failure was reproduced on the pinned baseline and on R2 in sandboxed Chromium. Accessibility remains unresolved. Application logic is byte-identical after normalizing the generated manifest digest.
