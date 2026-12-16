@@ -3,19 +3,15 @@ id: cat-reading
 title: Entrance Reading · Inference under constraints
 subject: Entrance Exam Review
 pillar: academics
-summary: Consider this passage. A library opened earlier during exam week. Morning visits rose, but the number of individual visitors across the week stayed constant. The director postponed
-  a permanent change. The passage distinguishes visits from people and timing from cause.
+summary: Consider this passage. A library opened earlier during exam week. Morning visits rose, but the number of individual visitors across the week stayed constant. The director
+  postponed a permanent change. The passage distinguishes visits from people and timing from cause.
 objectives:
-- Underline the measured unit → identify the comparison → reject stronger claims
-- Distinguish explicit detail from necessary inference.
-- Use evidence to compare unsupported cause and scope error.
+- Eliminate answers that change the population, unit or causal strength of a short passage.
+- Underline the measured unit, then identify the comparison, then reject stronger claims.
 formulas:
-- name: Decision sequence
+- name: The tempting conclusion about shorter lines
   expr: Underline the measured unit → identify the comparison → reject stronger claims
-  when: Use the steps to interpret an unfamiliar example before selecting its label.
-- name: Contrast check
-  expr: Detail → defining feature → strongest competing label
-  when: Use when two interpretations seem plausible. Name the feature that separates them.
+  when: Eliminate answers that change the population, unit or causal strength of a short passage.
 key_terms:
 - term: Explicit detail
   definition: Information stated directly in the passage.
@@ -25,6 +21,12 @@ key_terms:
   definition: Explanation asserting causation without adequate evidence.
 - term: Scope error
   definition: Conclusion extending beyond the population or period described.
+- term: Implied comparison
+  definition: Relationship supported by the passage even when the reader must compute it.
+- term: Distractor
+  definition: Answer option designed to resemble a supported conclusion.
+- term: Quantifier
+  definition: Word such as every or some that determines the breadth of a claim.
 worked_problems:
 - id: case-1
   problem: Which concept best fits this detail? “The director deferred the permanent change”
@@ -43,7 +45,8 @@ worked_problems:
   steps:
   - Look for this feature. The defining feature of necessary inference is the following. Conclusion forced by the stated facts.
   - Compare the alternative. The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence.
-  - The relevant detail is “The increase in morning visits did not require an increase in the weekly count of distinct visitors”. It illustrates necessary inference in this context.
+  - The relevant detail is “The increase in morning visits did not require an increase in the weekly count of distinct visitors”. It illustrates necessary inference in this
+    context.
   answer: Necessary inference
   common_mistakes: Exam week is a competing explanation. Unchanged totals do not establish that exactly the same people returned.
 - id: case-3
@@ -82,8 +85,8 @@ quiz:
   difficulty: hard
   question: The passage reports more morning visits and unchanged distinct weekly visitors. Must some visitor have attended twice that week? Give a one-word answer.
   answer: 'No'
-  explanation: Construct a week with ten people attending once each, two in the morning. In the next week let ten people attend once each, five in the morning. Both conditions hold without
-    a repeat visit, so repetition is not logically necessary. A possibility is weaker than a necessary conclusion.
+  explanation: Construct a week with ten people attending once each, two in the morning. In the next week let ten people attend once each, five in the morning. Both conditions
+    hold without a repeat visit, so repetition is not logically necessary. A possibility is weaker than a necessary conclusion.
   variant: true
   concept: Entrance Reading
 - id: case-mc-7
@@ -272,11 +275,11 @@ quiz:
   - D. Necessary inference
 - id: contrast-1-3
   difficulty: medium
-  question: Classify both details in order. First, “Morning visits increased during exam week” Second, “The increase in morning visits did not require an increase in the weekly count
-    of distinct visitors”
+  question: Classify both details in order. First, “Morning visits increased during exam week” Second, “The increase in morning visits did not require an increase in the weekly
+    count of distinct visitors”
   answer: A
-  explanation: The defining feature of explicit detail is the following. Information stated directly in the passage. The defining feature of necessary inference is the following. Conclusion
-    forced by the stated facts.
+  explanation: The defining feature of explicit detail is the following. Information stated directly in the passage. The defining feature of necessary inference is the following.
+    Conclusion forced by the stated facts.
   concept: Explicit detail
   variant: true
   choices:
@@ -286,11 +289,11 @@ quiz:
   - D. Necessary inference / Scope error
 - id: contrast-3-7
   difficulty: medium
-  question: Classify both details in order. First, “The increase in morning visits did not require an increase in the weekly count of distinct visitors” Second, “Exam stress alone produced
-    the observed rise”
+  question: Classify both details in order. First, “The increase in morning visits did not require an increase in the weekly count of distinct visitors” Second, “Exam stress
+    alone produced the observed rise”
   answer: B
-  explanation: The defining feature of necessary inference is the following. Conclusion forced by the stated facts. The defining feature of unsupported cause is the following. Explanation
-    asserting causation without adequate evidence.
+  explanation: The defining feature of necessary inference is the following. Conclusion forced by the stated facts. The defining feature of unsupported cause is the following.
+    Explanation asserting causation without adequate evidence.
   concept: Necessary inference
   variant: true
   choices:
@@ -300,11 +303,11 @@ quiz:
   - D. Explicit detail / Unsupported cause
 - id: contrast-3-8
   difficulty: medium
-  question: Classify both details in order. First, “The increase in morning visits did not require an increase in the weekly count of distinct visitors” Second, “The director delayed
-    the decision exclusively because of cost”
+  question: Classify both details in order. First, “The increase in morning visits did not require an increase in the weekly count of distinct visitors” Second, “The director
+    delayed the decision exclusively because of cost”
   answer: B
-  explanation: The defining feature of necessary inference is the following. Conclusion forced by the stated facts. The defining feature of unsupported cause is the following. Explanation
-    asserting causation without adequate evidence.
+  explanation: The defining feature of necessary inference is the following. Conclusion forced by the stated facts. The defining feature of unsupported cause is the following.
+    Explanation asserting causation without adequate evidence.
   concept: Necessary inference
   variant: true
   choices:
@@ -316,8 +319,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “All public services will experience the same increase” Second, “Morning visits increased during exam week”
   answer: B
-  explanation: The defining feature of scope error is the following. Conclusion extending beyond the population or period described. The defining feature of explicit detail is the following.
-    Information stated directly in the passage.
+  explanation: The defining feature of scope error is the following. Conclusion extending beyond the population or period described. The defining feature of explicit detail
+    is the following. Information stated directly in the passage.
   concept: Scope error
   variant: true
   choices:
@@ -329,8 +332,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Morning visits increased during exam week” Second, “Exam stress alone produced the observed rise”
   answer: D
-  explanation: The defining feature of explicit detail is the following. Information stated directly in the passage. The defining feature of unsupported cause is the following. Explanation
-    asserting causation without adequate evidence.
+  explanation: The defining feature of explicit detail is the following. Information stated directly in the passage. The defining feature of unsupported cause is the following.
+    Explanation asserting causation without adequate evidence.
   concept: Explicit detail
   variant: true
   choices:
@@ -342,8 +345,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “The director deferred the permanent change” Second, “Exam stress alone produced the observed rise”
   answer: C
-  explanation: The defining feature of explicit detail is the following. Information stated directly in the passage. The defining feature of unsupported cause is the following. Explanation
-    asserting causation without adequate evidence.
+  explanation: The defining feature of explicit detail is the following. Information stated directly in the passage. The defining feature of unsupported cause is the following.
+    Explanation asserting causation without adequate evidence.
   concept: Explicit detail
   variant: true
   choices:
@@ -355,8 +358,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “All public services will experience the same increase” Second, “The two measured counts did not both increase”
   answer: B
-  explanation: The defining feature of scope error is the following. Conclusion extending beyond the population or period described. The defining feature of necessary inference is the
-    following. Conclusion forced by the stated facts.
+  explanation: The defining feature of scope error is the following. Conclusion extending beyond the population or period described. The defining feature of necessary inference
+    is the following. Conclusion forced by the stated facts.
   concept: Scope error
   variant: true
   choices:
@@ -366,11 +369,11 @@ quiz:
   - D. Unsupported cause / Necessary inference
 - id: contrast-3-2
   difficulty: medium
-  question: Classify both details in order. First, “The increase in morning visits did not require an increase in the weekly count of distinct visitors” Second, “The number of distinct
-    weekly visitors stayed constant”
+  question: Classify both details in order. First, “The increase in morning visits did not require an increase in the weekly count of distinct visitors” Second, “The number
+    of distinct weekly visitors stayed constant”
   answer: C
-  explanation: The defining feature of necessary inference is the following. Conclusion forced by the stated facts. The defining feature of explicit detail is the following. Information
-    stated directly in the passage.
+  explanation: The defining feature of necessary inference is the following. Conclusion forced by the stated facts. The defining feature of explicit detail is the following.
+    Information stated directly in the passage.
   concept: Necessary inference
   variant: true
   choices:
@@ -380,10 +383,11 @@ quiz:
   - D. Explicit detail / Unsupported cause
 - id: contrast-11-8
   difficulty: medium
-  question: Classify both details in order. First, “The same trend is certain every exam week for the next decade” Second, “The director delayed the decision exclusively because of cost”
+  question: Classify both details in order. First, “The same trend is certain every exam week for the next decade” Second, “The director delayed the decision exclusively because
+    of cost”
   answer: C
-  explanation: The defining feature of scope error is the following. Conclusion extending beyond the population or period described. The defining feature of unsupported cause is the
-    following. Explanation asserting causation without adequate evidence.
+  explanation: The defining feature of scope error is the following. Conclusion extending beyond the population or period described. The defining feature of unsupported cause
+    is the following. Explanation asserting causation without adequate evidence.
   concept: Scope error
   variant: true
   choices:
@@ -393,11 +397,11 @@ quiz:
   - D. Necessary inference / Explicit detail
 - id: contrast-3-11
   difficulty: medium
-  question: Classify both details in order. First, “The increase in morning visits did not require an increase in the weekly count of distinct visitors” Second, “The same trend is certain
-    every exam week for the next decade”
+  question: Classify both details in order. First, “The increase in morning visits did not require an increase in the weekly count of distinct visitors” Second, “The same trend
+    is certain every exam week for the next decade”
   answer: B
-  explanation: The defining feature of necessary inference is the following. Conclusion forced by the stated facts. The defining feature of scope error is the following. Conclusion extending
-    beyond the population or period described.
+  explanation: The defining feature of necessary inference is the following. Conclusion forced by the stated facts. The defining feature of scope error is the following. Conclusion
+    extending beyond the population or period described.
   concept: Necessary inference
   variant: true
   choices:
@@ -407,10 +411,11 @@ quiz:
   - D. Unsupported cause / Necessary inference
 - id: contrast-2-8
   difficulty: medium
-  question: Classify both details in order. First, “The number of distinct weekly visitors stayed constant” Second, “The director delayed the decision exclusively because of cost”
+  question: Classify both details in order. First, “The number of distinct weekly visitors stayed constant” Second, “The director delayed the decision exclusively because of
+    cost”
   answer: A
-  explanation: The defining feature of explicit detail is the following. Information stated directly in the passage. The defining feature of unsupported cause is the following. Explanation
-    asserting causation without adequate evidence.
+  explanation: The defining feature of explicit detail is the following. Information stated directly in the passage. The defining feature of unsupported cause is the following.
+    Explanation asserting causation without adequate evidence.
   concept: Explicit detail
   variant: true
   choices:
@@ -420,10 +425,11 @@ quiz:
   - D. Necessary inference / Scope error
 - id: contrast-5-9
   difficulty: medium
-  question: Classify both details in order. First, “The decision to make the schedule permanent was still pending” Second, “Every library in the country would show the same response”
+  question: Classify both details in order. First, “The decision to make the schedule permanent was still pending” Second, “Every library in the country would show the same
+    response”
   answer: B
-  explanation: The defining feature of necessary inference is the following. Conclusion forced by the stated facts. The defining feature of scope error is the following. Conclusion extending
-    beyond the population or period described.
+  explanation: The defining feature of necessary inference is the following. Conclusion forced by the stated facts. The defining feature of scope error is the following. Conclusion
+    extending beyond the population or period described.
   concept: Necessary inference
   variant: true
   choices:
@@ -433,10 +439,11 @@ quiz:
   - D. Explicit detail / Scope error
 - id: contrast-8-5
   difficulty: medium
-  question: Classify both details in order. First, “The director delayed the decision exclusively because of cost” Second, “The decision to make the schedule permanent was still pending”
+  question: Classify both details in order. First, “The director delayed the decision exclusively because of cost” Second, “The decision to make the schedule permanent was
+    still pending”
   answer: C
-  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence. The defining feature of necessary inference is the
-    following. Conclusion forced by the stated facts.
+  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence. The defining feature of necessary inference
+    is the following. Conclusion forced by the stated facts.
   concept: Unsupported cause
   variant: true
   choices:
@@ -446,11 +453,11 @@ quiz:
   - D. Necessary inference / Scope error
 - id: contrast-3-0
   difficulty: medium
-  question: Classify both details in order. First, “The increase in morning visits did not require an increase in the weekly count of distinct visitors” Second, “The director deferred
-    the permanent change”
+  question: Classify both details in order. First, “The increase in morning visits did not require an increase in the weekly count of distinct visitors” Second, “The director
+    deferred the permanent change”
   answer: C
-  explanation: The defining feature of necessary inference is the following. Conclusion forced by the stated facts. The defining feature of explicit detail is the following. Information
-    stated directly in the passage.
+  explanation: The defining feature of necessary inference is the following. Conclusion forced by the stated facts. The defining feature of explicit detail is the following.
+    Information stated directly in the passage.
   concept: Necessary inference
   variant: true
   choices:
@@ -462,8 +469,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Exam stress alone produced the observed rise” Second, “The two measured counts did not both increase”
   answer: B
-  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence. The defining feature of necessary inference is the
-    following. Conclusion forced by the stated facts.
+  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence. The defining feature of necessary inference
+    is the following. Conclusion forced by the stated facts.
   concept: Unsupported cause
   variant: true
   choices:
@@ -486,11 +493,11 @@ quiz:
   - D. Explicit detail / Unsupported cause
 - id: contrast-6-3
   difficulty: medium
-  question: Classify both details in order. First, “Opening earlier was the sole cause of increased morning visits” Second, “The increase in morning visits did not require an increase
-    in the weekly count of distinct visitors”
+  question: Classify both details in order. First, “Opening earlier was the sole cause of increased morning visits” Second, “The increase in morning visits did not require
+    an increase in the weekly count of distinct visitors”
   answer: B
-  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence. The defining feature of necessary inference is the
-    following. Conclusion forced by the stated facts.
+  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence. The defining feature of necessary inference
+    is the following. Conclusion forced by the stated facts.
   concept: Unsupported cause
   variant: true
   choices:
@@ -502,8 +509,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “The decision to make the schedule permanent was still pending” Second, “The number of distinct weekly visitors stayed constant”
   answer: A
-  explanation: The defining feature of necessary inference is the following. Conclusion forced by the stated facts. The defining feature of explicit detail is the following. Information
-    stated directly in the passage.
+  explanation: The defining feature of necessary inference is the following. Conclusion forced by the stated facts. The defining feature of explicit detail is the following.
+    Information stated directly in the passage.
   concept: Necessary inference
   variant: true
   choices:
@@ -515,8 +522,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Morning visits increased during exam week” Second, “The decision to make the schedule permanent was still pending”
   answer: A
-  explanation: The defining feature of explicit detail is the following. Information stated directly in the passage. The defining feature of necessary inference is the following. Conclusion
-    forced by the stated facts.
+  explanation: The defining feature of explicit detail is the following. Information stated directly in the passage. The defining feature of necessary inference is the following.
+    Conclusion forced by the stated facts.
   concept: Explicit detail
   variant: true
   choices:
@@ -539,78 +546,78 @@ quiz:
   - D. Scope error / Unsupported cause
 - id: contrast-6-10
   difficulty: hard
-  question: Classify both details in order. First, “Opening earlier was the sole cause of increased morning visits” Second, “All public services will experience the same increase” Use
-    two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: Classify both details in order. First, “Opening earlier was the sole cause of increased morning visits” Second, “All public services will experience the same increase”
+    Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
   answer: Unsupported cause / Scope error
-  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence. The defining feature of scope error is the following.
-    Conclusion extending beyond the population or period described.
+  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence. The defining feature of scope error is
+    the following. Conclusion extending beyond the population or period described.
   concept: Unsupported cause
   variant: true
   type: identification
 - id: contrast-10-7
   difficulty: hard
-  question: Classify both details in order. First, “All public services will experience the same increase” Second, “Exam stress alone produced the observed rise” Use two reference terms
-    separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: Classify both details in order. First, “All public services will experience the same increase” Second, “Exam stress alone produced the observed rise” Use two reference
+    terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
   answer: Scope error / Unsupported cause
-  explanation: The defining feature of scope error is the following. Conclusion extending beyond the population or period described. The defining feature of unsupported cause is the
-    following. Explanation asserting causation without adequate evidence.
+  explanation: The defining feature of scope error is the following. Conclusion extending beyond the population or period described. The defining feature of unsupported cause
+    is the following. Explanation asserting causation without adequate evidence.
   concept: Scope error
   variant: true
   type: identification
 - id: contrast-0-8
   difficulty: hard
-  question: Classify both details in order. First, “The director deferred the permanent change” Second, “The director delayed the decision exclusively because of cost” Use two reference
-    terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: Classify both details in order. First, “The director deferred the permanent change” Second, “The director delayed the decision exclusively because of cost” Use
+    two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
   answer: Explicit detail / Unsupported cause
-  explanation: The defining feature of explicit detail is the following. Information stated directly in the passage. The defining feature of unsupported cause is the following. Explanation
-    asserting causation without adequate evidence.
+  explanation: The defining feature of explicit detail is the following. Information stated directly in the passage. The defining feature of unsupported cause is the following.
+    Explanation asserting causation without adequate evidence.
   concept: Explicit detail
   variant: true
   type: identification
 - id: contrast-9-2
   difficulty: hard
-  question: Classify both details in order. First, “Every library in the country would show the same response” Second, “The number of distinct weekly visitors stayed constant” Use two
-    reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: Classify both details in order. First, “Every library in the country would show the same response” Second, “The number of distinct weekly visitors stayed constant”
+    Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
   answer: Scope error / Explicit detail
-  explanation: The defining feature of scope error is the following. Conclusion extending beyond the population or period described. The defining feature of explicit detail is the following.
-    Information stated directly in the passage.
+  explanation: The defining feature of scope error is the following. Conclusion extending beyond the population or period described. The defining feature of explicit detail
+    is the following. Information stated directly in the passage.
   concept: Scope error
   variant: true
   type: identification
 - id: contrast-2-6
   difficulty: hard
-  question: Classify both details in order. First, “The number of distinct weekly visitors stayed constant” Second, “Opening earlier was the sole cause of increased morning visits” Use
-    two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: Classify both details in order. First, “The number of distinct weekly visitors stayed constant” Second, “Opening earlier was the sole cause of increased morning
+    visits” Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
   answer: Explicit detail / Unsupported cause
-  explanation: The defining feature of explicit detail is the following. Information stated directly in the passage. The defining feature of unsupported cause is the following. Explanation
-    asserting causation without adequate evidence.
+  explanation: The defining feature of explicit detail is the following. Information stated directly in the passage. The defining feature of unsupported cause is the following.
+    Explanation asserting causation without adequate evidence.
   concept: Explicit detail
   variant: true
   type: identification
 - id: contrast-7-9
   difficulty: hard
-  question: Classify both details in order. First, “Exam stress alone produced the observed rise” Second, “Every library in the country would show the same response” Use two reference
-    terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: Classify both details in order. First, “Exam stress alone produced the observed rise” Second, “Every library in the country would show the same response” Use two
+    reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
   answer: Unsupported cause / Scope error
-  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence. The defining feature of scope error is the following.
-    Conclusion extending beyond the population or period described.
+  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence. The defining feature of scope error is
+    the following. Conclusion extending beyond the population or period described.
   concept: Unsupported cause
   variant: true
   type: identification
 - id: contrast-7-2
   difficulty: hard
-  question: Classify both details in order. First, “Exam stress alone produced the observed rise” Second, “The number of distinct weekly visitors stayed constant” Use two reference terms
-    separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: Classify both details in order. First, “Exam stress alone produced the observed rise” Second, “The number of distinct weekly visitors stayed constant” Use two reference
+    terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
   answer: Unsupported cause / Explicit detail
-  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence. The defining feature of explicit detail is the following.
-    Information stated directly in the passage.
+  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence. The defining feature of explicit detail
+    is the following. Information stated directly in the passage.
   concept: Unsupported cause
   variant: true
   type: identification
 - id: contrast-0-9
   difficulty: hard
-  question: Classify both details in order. First, “The director deferred the permanent change” Second, “Every library in the country would show the same response” Use two reference
-    terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: Classify both details in order. First, “The director deferred the permanent change” Second, “Every library in the country would show the same response” Use two
+    reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
   answer: Explicit detail / Scope error
   explanation: The defining feature of explicit detail is the following. Information stated directly in the passage. The defining feature of scope error is the following. Conclusion
     extending beyond the population or period described.
@@ -619,78 +626,78 @@ quiz:
   type: identification
 - id: contrast-9-3
   difficulty: hard
-  question: Classify both details in order. First, “Every library in the country would show the same response” Second, “The increase in morning visits did not require an increase in
-    the weekly count of distinct visitors” Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: Classify both details in order. First, “Every library in the country would show the same response” Second, “The increase in morning visits did not require an increase
+    in the weekly count of distinct visitors” Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
   answer: Scope error / Necessary inference
-  explanation: The defining feature of scope error is the following. Conclusion extending beyond the population or period described. The defining feature of necessary inference is the
-    following. Conclusion forced by the stated facts.
+  explanation: The defining feature of scope error is the following. Conclusion extending beyond the population or period described. The defining feature of necessary inference
+    is the following. Conclusion forced by the stated facts.
   concept: Scope error
   variant: true
   type: identification
 - id: contrast-9-4
   difficulty: hard
-  question: Classify both details in order. First, “Every library in the country would show the same response” Second, “The two measured counts did not both increase” Use two reference
-    terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: Classify both details in order. First, “Every library in the country would show the same response” Second, “The two measured counts did not both increase” Use two
+    reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
   answer: Scope error / Necessary inference
-  explanation: The defining feature of scope error is the following. Conclusion extending beyond the population or period described. The defining feature of necessary inference is the
-    following. Conclusion forced by the stated facts.
+  explanation: The defining feature of scope error is the following. Conclusion extending beyond the population or period described. The defining feature of necessary inference
+    is the following. Conclusion forced by the stated facts.
   concept: Scope error
   variant: true
   type: identification
 - id: contrast-0-5
   difficulty: hard
-  question: Classify both details in order. First, “The director deferred the permanent change” Second, “The decision to make the schedule permanent was still pending” Use two reference
-    terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: Classify both details in order. First, “The director deferred the permanent change” Second, “The decision to make the schedule permanent was still pending” Use
+    two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
   answer: Explicit detail / Necessary inference
-  explanation: The defining feature of explicit detail is the following. Information stated directly in the passage. The defining feature of necessary inference is the following. Conclusion
-    forced by the stated facts.
+  explanation: The defining feature of explicit detail is the following. Information stated directly in the passage. The defining feature of necessary inference is the following.
+    Conclusion forced by the stated facts.
   concept: Explicit detail
   variant: true
   type: identification
 - id: contrast-10-5
   difficulty: hard
-  question: Classify both details in order. First, “All public services will experience the same increase” Second, “The decision to make the schedule permanent was still pending” Use
-    two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: Classify both details in order. First, “All public services will experience the same increase” Second, “The decision to make the schedule permanent was still pending”
+    Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
   answer: Scope error / Necessary inference
-  explanation: The defining feature of scope error is the following. Conclusion extending beyond the population or period described. The defining feature of necessary inference is the
-    following. Conclusion forced by the stated facts.
+  explanation: The defining feature of scope error is the following. Conclusion extending beyond the population or period described. The defining feature of necessary inference
+    is the following. Conclusion forced by the stated facts.
   concept: Scope error
   variant: true
   type: identification
 - id: contrast-6-4
   difficulty: hard
-  question: Classify both details in order. First, “Opening earlier was the sole cause of increased morning visits” Second, “The two measured counts did not both increase” Use two reference
-    terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: Classify both details in order. First, “Opening earlier was the sole cause of increased morning visits” Second, “The two measured counts did not both increase”
+    Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
   answer: Unsupported cause / Necessary inference
-  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence. The defining feature of necessary inference is the
-    following. Conclusion forced by the stated facts.
+  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence. The defining feature of necessary inference
+    is the following. Conclusion forced by the stated facts.
   concept: Unsupported cause
   variant: true
   type: identification
 - id: contrast-8-1
   difficulty: hard
-  question: Classify both details in order. First, “The director delayed the decision exclusively because of cost” Second, “Morning visits increased during exam week” Use two reference
-    terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: Classify both details in order. First, “The director delayed the decision exclusively because of cost” Second, “Morning visits increased during exam week” Use two
+    reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
   answer: Unsupported cause / Explicit detail
-  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence. The defining feature of explicit detail is the following.
-    Information stated directly in the passage.
+  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence. The defining feature of explicit detail
+    is the following. Information stated directly in the passage.
   concept: Unsupported cause
   variant: true
   type: identification
 - id: contrast-4-1
   difficulty: hard
-  question: Classify both details in order. First, “The two measured counts did not both increase” Second, “Morning visits increased during exam week” Use two reference terms separated
-    by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: Classify both details in order. First, “The two measured counts did not both increase” Second, “Morning visits increased during exam week” Use two reference terms
+    separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
   answer: Necessary inference / Explicit detail
-  explanation: The defining feature of necessary inference is the following. Conclusion forced by the stated facts. The defining feature of explicit detail is the following. Information
-    stated directly in the passage.
+  explanation: The defining feature of necessary inference is the following. Conclusion forced by the stated facts. The defining feature of explicit detail is the following.
+    Information stated directly in the passage.
   concept: Necessary inference
   variant: true
   type: identification
 - id: contrast-0-11
   difficulty: hard
-  question: Classify both details in order. First, “The director deferred the permanent change” Second, “The same trend is certain every exam week for the next decade” Use two reference
-    terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: Classify both details in order. First, “The director deferred the permanent change” Second, “The same trend is certain every exam week for the next decade” Use
+    two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
   answer: Explicit detail / Scope error
   explanation: The defining feature of explicit detail is the following. Information stated directly in the passage. The defining feature of scope error is the following. Conclusion
     extending beyond the population or period described.
@@ -699,141 +706,141 @@ quiz:
   type: identification
 - id: contrast-10-2
   difficulty: hard
-  question: Classify both details in order. First, “All public services will experience the same increase” Second, “The number of distinct weekly visitors stayed constant” Use two reference
-    terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: Classify both details in order. First, “All public services will experience the same increase” Second, “The number of distinct weekly visitors stayed constant”
+    Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
   answer: Scope error / Explicit detail
-  explanation: The defining feature of scope error is the following. Conclusion extending beyond the population or period described. The defining feature of explicit detail is the following.
-    Information stated directly in the passage.
+  explanation: The defining feature of scope error is the following. Conclusion extending beyond the population or period described. The defining feature of explicit detail
+    is the following. Information stated directly in the passage.
   concept: Scope error
   variant: true
   type: identification
 - id: contrast-11-2
   difficulty: hard
-  question: Classify both details in order. First, “The same trend is certain every exam week for the next decade” Second, “The number of distinct weekly visitors stayed constant” Use
-    two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: Classify both details in order. First, “The same trend is certain every exam week for the next decade” Second, “The number of distinct weekly visitors stayed constant”
+    Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
   answer: Scope error / Explicit detail
-  explanation: The defining feature of scope error is the following. Conclusion extending beyond the population or period described. The defining feature of explicit detail is the following.
-    Information stated directly in the passage.
+  explanation: The defining feature of scope error is the following. Conclusion extending beyond the population or period described. The defining feature of explicit detail
+    is the following. Information stated directly in the passage.
   concept: Scope error
   variant: true
   type: identification
 - id: contrast-5-11
   difficulty: hard
-  question: Classify both details in order. First, “The decision to make the schedule permanent was still pending” Second, “The same trend is certain every exam week for the next decade”
-    Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: Classify both details in order. First, “The decision to make the schedule permanent was still pending” Second, “The same trend is certain every exam week for the
+    next decade” Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
   answer: Necessary inference / Scope error
-  explanation: The defining feature of necessary inference is the following. Conclusion forced by the stated facts. The defining feature of scope error is the following. Conclusion extending
-    beyond the population or period described.
+  explanation: The defining feature of necessary inference is the following. Conclusion forced by the stated facts. The defining feature of scope error is the following. Conclusion
+    extending beyond the population or period described.
   concept: Necessary inference
   variant: true
   type: identification
 - id: contrast-2-4
   difficulty: hard
-  question: Classify both details in order. First, “The number of distinct weekly visitors stayed constant” Second, “The two measured counts did not both increase” Use two reference
-    terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: Classify both details in order. First, “The number of distinct weekly visitors stayed constant” Second, “The two measured counts did not both increase” Use two
+    reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
   answer: Explicit detail / Necessary inference
-  explanation: The defining feature of explicit detail is the following. Information stated directly in the passage. The defining feature of necessary inference is the following. Conclusion
-    forced by the stated facts.
+  explanation: The defining feature of explicit detail is the following. Information stated directly in the passage. The defining feature of necessary inference is the following.
+    Conclusion forced by the stated facts.
   concept: Explicit detail
   variant: true
   type: identification
 - id: contrast-7-11
   difficulty: hard
-  question: Classify both details in order. First, “Exam stress alone produced the observed rise” Second, “The same trend is certain every exam week for the next decade” Use two reference
-    terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: Classify both details in order. First, “Exam stress alone produced the observed rise” Second, “The same trend is certain every exam week for the next decade” Use
+    two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
   answer: Unsupported cause / Scope error
-  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence. The defining feature of scope error is the following.
-    Conclusion extending beyond the population or period described.
+  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence. The defining feature of scope error is
+    the following. Conclusion extending beyond the population or period described.
   concept: Unsupported cause
   variant: true
   type: identification
 - id: contrast-6-9
   difficulty: hard
-  question: Classify both details in order. First, “Opening earlier was the sole cause of increased morning visits” Second, “Every library in the country would show the same response”
-    Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: Classify both details in order. First, “Opening earlier was the sole cause of increased morning visits” Second, “Every library in the country would show the same
+    response” Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
   answer: Unsupported cause / Scope error
-  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence. The defining feature of scope error is the following.
-    Conclusion extending beyond the population or period described.
+  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence. The defining feature of scope error is
+    the following. Conclusion extending beyond the population or period described.
   concept: Unsupported cause
   variant: true
   type: identification
 - id: contrast-7-5
   difficulty: hard
-  question: Classify both details in order. First, “Exam stress alone produced the observed rise” Second, “The decision to make the schedule permanent was still pending” Use two reference
-    terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: Classify both details in order. First, “Exam stress alone produced the observed rise” Second, “The decision to make the schedule permanent was still pending” Use
+    two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
   answer: Unsupported cause / Necessary inference
-  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence. The defining feature of necessary inference is the
-    following. Conclusion forced by the stated facts.
+  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence. The defining feature of necessary inference
+    is the following. Conclusion forced by the stated facts.
   concept: Unsupported cause
   variant: true
   type: identification
 - id: contrast-4-11
   difficulty: hard
-  question: Classify both details in order. First, “The two measured counts did not both increase” Second, “The same trend is certain every exam week for the next decade” Use two reference
-    terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: Classify both details in order. First, “The two measured counts did not both increase” Second, “The same trend is certain every exam week for the next decade” Use
+    two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
   answer: Necessary inference / Scope error
-  explanation: The defining feature of necessary inference is the following. Conclusion forced by the stated facts. The defining feature of scope error is the following. Conclusion extending
-    beyond the population or period described.
+  explanation: The defining feature of necessary inference is the following. Conclusion forced by the stated facts. The defining feature of scope error is the following. Conclusion
+    extending beyond the population or period described.
   concept: Necessary inference
   variant: true
   type: identification
 - id: contrast-5-6
   difficulty: hard
-  question: Classify both details in order. First, “The decision to make the schedule permanent was still pending” Second, “Opening earlier was the sole cause of increased morning visits”
-    Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: Classify both details in order. First, “The decision to make the schedule permanent was still pending” Second, “Opening earlier was the sole cause of increased
+    morning visits” Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
   answer: Necessary inference / Unsupported cause
-  explanation: The defining feature of necessary inference is the following. Conclusion forced by the stated facts. The defining feature of unsupported cause is the following. Explanation
-    asserting causation without adequate evidence.
+  explanation: The defining feature of necessary inference is the following. Conclusion forced by the stated facts. The defining feature of unsupported cause is the following.
+    Explanation asserting causation without adequate evidence.
   concept: Necessary inference
   variant: true
   type: identification
 - id: contrast-6-11
   difficulty: hard
-  question: Classify both details in order. First, “Opening earlier was the sole cause of increased morning visits” Second, “The same trend is certain every exam week for the next decade”
-    Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: Classify both details in order. First, “Opening earlier was the sole cause of increased morning visits” Second, “The same trend is certain every exam week for the
+    next decade” Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
   answer: Unsupported cause / Scope error
-  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence. The defining feature of scope error is the following.
-    Conclusion extending beyond the population or period described.
+  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence. The defining feature of scope error is
+    the following. Conclusion extending beyond the population or period described.
   concept: Unsupported cause
   variant: true
   type: identification
 - id: contrast-11-1
   difficulty: hard
-  question: Classify both details in order. First, “The same trend is certain every exam week for the next decade” Second, “Morning visits increased during exam week” Use two reference
-    terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: Classify both details in order. First, “The same trend is certain every exam week for the next decade” Second, “Morning visits increased during exam week” Use two
+    reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
   answer: Scope error / Explicit detail
-  explanation: The defining feature of scope error is the following. Conclusion extending beyond the population or period described. The defining feature of explicit detail is the following.
-    Information stated directly in the passage.
+  explanation: The defining feature of scope error is the following. Conclusion extending beyond the population or period described. The defining feature of explicit detail
+    is the following. Information stated directly in the passage.
   concept: Scope error
   variant: true
   type: identification
 - id: contrast-8-9
   difficulty: hard
-  question: Classify both details in order. First, “The director delayed the decision exclusively because of cost” Second, “Every library in the country would show the same response”
-    Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: Classify both details in order. First, “The director delayed the decision exclusively because of cost” Second, “Every library in the country would show the same
+    response” Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
   answer: Unsupported cause / Scope error
-  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence. The defining feature of scope error is the following.
-    Conclusion extending beyond the population or period described.
+  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence. The defining feature of scope error is
+    the following. Conclusion extending beyond the population or period described.
   concept: Unsupported cause
   variant: true
   type: identification
 - id: contrast-10-8
   difficulty: hard
-  question: Classify both details in order. First, “All public services will experience the same increase” Second, “The director delayed the decision exclusively because of cost” Use
-    two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: Classify both details in order. First, “All public services will experience the same increase” Second, “The director delayed the decision exclusively because of
+    cost” Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
   answer: Scope error / Unsupported cause
-  explanation: The defining feature of scope error is the following. Conclusion extending beyond the population or period described. The defining feature of unsupported cause is the
-    following. Explanation asserting causation without adequate evidence.
+  explanation: The defining feature of scope error is the following. Conclusion extending beyond the population or period described. The defining feature of unsupported cause
+    is the following. Explanation asserting causation without adequate evidence.
   concept: Scope error
   variant: true
   type: identification
 - id: contrast-8-4
   difficulty: hard
-  question: Classify both details in order. First, “The director delayed the decision exclusively because of cost” Second, “The two measured counts did not both increase” Use two reference
-    terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: Classify both details in order. First, “The director delayed the decision exclusively because of cost” Second, “The two measured counts did not both increase” Use
+    two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
   answer: Unsupported cause / Necessary inference
-  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence. The defining feature of necessary inference is the
-    following. Conclusion forced by the stated facts.
+  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence. The defining feature of necessary inference
+    is the following. Conclusion forced by the stated facts.
   concept: Unsupported cause
   variant: true
   type: identification
@@ -843,49 +850,34 @@ contexts:
 - review_college
 capabilities:
   assessments: true
-version: 2026.12.16-r3
+version: 2026.12.16-r4
 curriculum_code: HALLWENG independent review
 semester: Flexible review
-minutes: 25
+minutes: 14
 prerequisites:
 - reading-writing
 verified_by: HALLWENG
 last_verified: '2026-12-16'
-verification_scope: Editorial build and structural checks only
+verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
 sources:
 - https://upcat.up.edu.ph/htmls/aboutupcat.html
 - HALLWENG original examples and exercises
 license: CC BY-NC-SA 4.0
-changelog: Expanded review and checks
+changelog: New worked analysis and transfer examples
 ---
 
-## Reading the evidence
+## The tempting conclusion about shorter lines
 
-Consider this passage. A library opened earlier during exam week. Morning visits rose, but the number of individual visitors across the week stayed constant. The director postponed a permanent change. The passage distinguishes visits from people and timing from cause.
+Read this original passage. “On Tuesday the north desk completed 84 requests during its six open hours. On Wednesday it completed 90 during five open hours. The report counted completed forms and did not record arrival times.” Tuesday averaged fourteen completions per hour. Wednesday averaged eighteen.
 
-Use the following sequence to turn a first impression into a defensible interpretation.
+A defensible inference is that recorded completions per open hour increased. A shorter wait is plausible but unsupported because the source gives no arrival times. Higher staff productivity also requires staffing information. An option claiming the desk processed more requests every hour overreaches because a higher average can conceal a slow hour.
 
-**Underline the measured unit → identify the comparison → reject stronger claims**
+Consider a second original passage. “During exam week the number of morning visits rose from thirty to forty. The number of distinct visitors during the whole week stayed at fifty.” Does the increase prove a repeat visit? Imagine fifty different people each visiting once. In the first week thirty come in the morning and twenty later. In the next week forty come in the morning and ten later. Every reported number still holds without a single repeat. One consistent counterexample is enough to reject the word must. A stronger conclusion would require the total number of visits across the entire week or evidence linking visits to individuals.
 
-## A close comparison
+## Explicit detail and necessary inference
 
 Consider “Morning visits increased during exam week” alongside “The two measured counts did not both increase”. The first is an example of {{Explicit detail|Information stated directly in the passage.}}. The second illustrates **Necessary inference**. Conclusion forced by the stated facts.
 
-## Test a competing interpretation
-
-Compare “Exam stress alone produced the observed rise” and “All public services will experience the same increase”. Explain why reversing their labels weakens the interpretation.
-
-- The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence. Apply this test to the first detail.
-- The defining feature of scope error is the following. Conclusion extending beyond the population or period described. The second detail supports that description.
-
-## Where the rule stops
+Compare “Exam stress alone produced the observed rise” and “All public services will experience the same increase”. The first illustrates unsupported cause and the second illustrates scope error.
 
 Exam week is a competing explanation. Unchanged totals do not establish that exactly the same people returned.
-
-In a written response, quote the smallest decisive detail, name the principle it illustrates and explain what extra evidence would change your interpretation. The ordered-pair drills use the reference labels exactly.
-
-## Test the assumption
-
-The passage reports more morning visits and unchanged distinct weekly visitors. Must some visitor have attended twice that week?
-
-Before looking at the worked solution, explain why the following distinction matters. A possibility is weaker than a necessary conclusion.

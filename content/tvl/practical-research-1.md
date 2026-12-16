@@ -5,16 +5,12 @@ subject: Technical-Vocational
 pillar: academics
 summary: A qualitative code gives a short label to a meaningful passage. Group related codes into themes and revisit conflicting cases before presenting an interpretation.
 objectives:
-- Read a passage → label its meaning → compare cases → revise a theme
-- Distinguish open question from code.
-- Use evidence to compare theme and negative case.
+- Revise an interpretation when an account contradicts the dominant pattern.
+- Read a passage, then label its meaning, then compare cases, then revise a theme.
 formulas:
-- name: Decision sequence
+- name: The interview that challenges a theme
   expr: Read a passage → label its meaning → compare cases → revise a theme
-  when: Use the steps to interpret an unfamiliar example before selecting its label.
-- name: Contrast check
-  expr: Detail → defining feature → strongest competing label
-  when: Use when two interpretations seem plausible. Name the feature that separates them.
+  when: Revise an interpretation when an account contradicts the dominant pattern.
 key_terms:
 - term: Open question
   definition: Prompt inviting explanation in the participant’s own words.
@@ -24,6 +20,12 @@ key_terms:
   definition: Interpretive pattern across related cases.
 - term: Negative case
   definition: Observation challenging an emerging explanation.
+- term: Memo
+  definition: Analytical note explaining an interpretation or revision.
+- term: Excerpt
+  definition: Selected passage considered alongside its surrounding account.
+- term: Reflexivity
+  definition: Examination of how the researcher’s standpoint shapes collection and interpretation.
 worked_problems:
 - id: case-1
   problem: Which concept best fits this detail? “What happened the last time you tried to register?”
@@ -140,8 +142,8 @@ quiz:
   - D. Negative case
 - id: case-id-10
   difficulty: medium
-  question: Name the lesson concept illustrated by “A participant without a phone nevertheless completed online registration easily, contrary to the working theory”. Use the reference
-    term.
+  question: Name the lesson concept illustrated by “A participant without a phone nevertheless completed online registration easily, contrary to the working theory”. Use the
+    reference term.
   answer: Negative case
   explanation: The defining feature of negative case is the following. Observation challenging an emerging explanation.
   concept: Negative case
@@ -253,10 +255,11 @@ quiz:
   - D. Negative case
 - id: contrast-6-2
   difficulty: medium
-  question: Classify both details in order. First, “Several accounts connect unclear instructions to repeated trips” Second, “Describe the challenges you encountered on the trip.”
+  question: Classify both details in order. First, “Several accounts connect unclear instructions to repeated trips” Second, “Describe the challenges you encountered on the
+    trip.”
   answer: B
-  explanation: The defining feature of theme is the following. Interpretive pattern across related cases. The defining feature of open question is the following. Prompt inviting explanation
-    in the participant’s own words.
+  explanation: The defining feature of theme is the following. Interpretive pattern across related cases. The defining feature of open question is the following. Prompt inviting
+    explanation in the participant’s own words.
   concept: Theme
   variant: true
   choices:
@@ -268,8 +271,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Several codes combine into a broader pattern of hidden expenses” Second, “A note is labeled unclear directions”
   answer: A
-  explanation: The defining feature of theme is the following. Interpretive pattern across related cases. The defining feature of code is the following. Short label attached to a meaningful
-    segment.
+  explanation: The defining feature of theme is the following. Interpretive pattern across related cases. The defining feature of code is the following. Short label attached
+    to a meaningful segment.
   concept: Theme
   variant: true
   choices:
@@ -281,8 +284,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Describe the challenges you encountered on the trip.” Second, “The phrase long wait is tagged as delay”
   answer: B
-  explanation: The defining feature of open question is the following. Prompt inviting explanation in the participant’s own words. The defining feature of code is the following. Short
-    label attached to a meaningful segment.
+  explanation: The defining feature of open question is the following. Prompt inviting explanation in the participant’s own words. The defining feature of code is the following.
+    Short label attached to a meaningful segment.
   concept: Open question
   variant: true
   choices:
@@ -294,8 +297,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “The phrase long wait is tagged as delay” Second, “What happened the last time you tried to register?”
   answer: D
-  explanation: The defining feature of code is the following. Short label attached to a meaningful segment. The defining feature of open question is the following. Prompt inviting explanation
-    in the participant’s own words.
+  explanation: The defining feature of code is the following. Short label attached to a meaningful segment. The defining feature of open question is the following. Prompt inviting
+    explanation in the participant’s own words.
   concept: Code
   variant: true
   choices:
@@ -305,11 +308,11 @@ quiz:
   - D. Code / Open question
 - id: contrast-10-0
   difficulty: medium
-  question: Classify both details in order. First, “A participant without a phone nevertheless completed online registration easily, contrary to the working theory” Second, “What happened
-    the last time you tried to register?”
+  question: Classify both details in order. First, “A participant without a phone nevertheless completed online registration easily, contrary to the working theory” Second,
+    “What happened the last time you tried to register?”
   answer: A
-  explanation: The defining feature of negative case is the following. Observation challenging an emerging explanation. The defining feature of open question is the following. Prompt
-    inviting explanation in the participant’s own words.
+  explanation: The defining feature of negative case is the following. Observation challenging an emerging explanation. The defining feature of open question is the following.
+    Prompt inviting explanation in the participant’s own words.
   concept: Negative case
   variant: true
   choices:
@@ -321,8 +324,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “What happened the last time you tried to register?” Second, “Across the interviews unstable schedules repeatedly limit access”
   answer: A
-  explanation: The defining feature of open question is the following. Prompt inviting explanation in the participant’s own words. The defining feature of theme is the following. Interpretive
-    pattern across related cases.
+  explanation: The defining feature of open question is the following. Prompt inviting explanation in the participant’s own words. The defining feature of theme is the following.
+    Interpretive pattern across related cases.
   concept: Open question
   variant: true
   choices:
@@ -332,11 +335,11 @@ quiz:
   - D. Theme / Code
 - id: contrast-0-11
   difficulty: medium
-  question: Classify both details in order. First, “What happened the last time you tried to register?” Second, “An exception contradicts the proposed link between long distance and
-    late arrival”
+  question: Classify both details in order. First, “What happened the last time you tried to register?” Second, “An exception contradicts the proposed link between long distance
+    and late arrival”
   answer: A
-  explanation: The defining feature of open question is the following. Prompt inviting explanation in the participant’s own words. The defining feature of negative case is the following.
-    Observation challenging an emerging explanation.
+  explanation: The defining feature of open question is the following. Prompt inviting explanation in the participant’s own words. The defining feature of negative case is
+    the following. Observation challenging an emerging explanation.
   concept: Open question
   variant: true
   choices:
@@ -348,8 +351,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “The phrase long wait is tagged as delay” Second, “Several codes combine into a broader pattern of hidden expenses”
   answer: A
-  explanation: The defining feature of code is the following. Short label attached to a meaningful segment. The defining feature of theme is the following. Interpretive pattern across
-    related cases.
+  explanation: The defining feature of code is the following. Short label attached to a meaningful segment. The defining feature of theme is the following. Interpretive pattern
+    across related cases.
   concept: Code
   variant: true
   choices:
@@ -361,8 +364,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “A researcher tags an excerpt with travel cost” Second, “What happened the last time you tried to register?”
   answer: D
-  explanation: The defining feature of code is the following. Short label attached to a meaningful segment. The defining feature of open question is the following. Prompt inviting explanation
-    in the participant’s own words.
+  explanation: The defining feature of code is the following. Short label attached to a meaningful segment. The defining feature of open question is the following. Prompt inviting
+    explanation in the participant’s own words.
   concept: Code
   variant: true
   choices:
@@ -372,10 +375,11 @@ quiz:
   - D. Code / Open question
 - id: contrast-0-9
   difficulty: medium
-  question: Classify both details in order. First, “What happened the last time you tried to register?” Second, “One student received clear directions and still needed three visits”
+  question: Classify both details in order. First, “What happened the last time you tried to register?” Second, “One student received clear directions and still needed three
+    visits”
   answer: D
-  explanation: The defining feature of open question is the following. Prompt inviting explanation in the participant’s own words. The defining feature of negative case is the following.
-    Observation challenging an emerging explanation.
+  explanation: The defining feature of open question is the following. Prompt inviting explanation in the participant’s own words. The defining feature of negative case is
+    the following. Observation challenging an emerging explanation.
   concept: Open question
   variant: true
   choices:
@@ -387,8 +391,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “How did the schedule affect your routine?” Second, “A note is labeled unclear directions”
   answer: B
-  explanation: The defining feature of open question is the following. Prompt inviting explanation in the participant’s own words. The defining feature of code is the following. Short
-    label attached to a meaningful segment.
+  explanation: The defining feature of open question is the following. Prompt inviting explanation in the participant’s own words. The defining feature of code is the following.
+    Short label attached to a meaningful segment.
   concept: Open question
   variant: true
   choices:
@@ -400,8 +404,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “A researcher tags an excerpt with travel cost” Second, “Several codes combine into a broader pattern of hidden expenses”
   answer: D
-  explanation: The defining feature of code is the following. Short label attached to a meaningful segment. The defining feature of theme is the following. Interpretive pattern across
-    related cases.
+  explanation: The defining feature of code is the following. Short label attached to a meaningful segment. The defining feature of theme is the following. Interpretive pattern
+    across related cases.
   concept: Code
   variant: true
   choices:
@@ -413,8 +417,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “The phrase long wait is tagged as delay” Second, “How did the schedule affect your routine?”
   answer: D
-  explanation: The defining feature of code is the following. Short label attached to a meaningful segment. The defining feature of open question is the following. Prompt inviting explanation
-    in the participant’s own words.
+  explanation: The defining feature of code is the following. Short label attached to a meaningful segment. The defining feature of open question is the following. Prompt inviting
+    explanation in the participant’s own words.
   concept: Code
   variant: true
   choices:
@@ -426,8 +430,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “How did the schedule affect your routine?” Second, “Across the interviews unstable schedules repeatedly limit access”
   answer: D
-  explanation: The defining feature of open question is the following. Prompt inviting explanation in the participant’s own words. The defining feature of theme is the following. Interpretive
-    pattern across related cases.
+  explanation: The defining feature of open question is the following. Prompt inviting explanation in the participant’s own words. The defining feature of theme is the following.
+    Interpretive pattern across related cases.
   concept: Open question
   variant: true
   choices:
@@ -439,8 +443,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Across the interviews unstable schedules repeatedly limit access” Second, “A researcher tags an excerpt with travel cost”
   answer: C
-  explanation: The defining feature of theme is the following. Interpretive pattern across related cases. The defining feature of code is the following. Short label attached to a meaningful
-    segment.
+  explanation: The defining feature of theme is the following. Interpretive pattern across related cases. The defining feature of code is the following. Short label attached
+    to a meaningful segment.
   concept: Theme
   variant: true
   choices:
@@ -450,11 +454,11 @@ quiz:
   - D. Negative case / Open question
 - id: contrast-10-5
   difficulty: medium
-  question: Classify both details in order. First, “A participant without a phone nevertheless completed online registration easily, contrary to the working theory” Second, “A note is
-    labeled unclear directions”
+  question: Classify both details in order. First, “A participant without a phone nevertheless completed online registration easily, contrary to the working theory” Second,
+    “A note is labeled unclear directions”
   answer: A
-  explanation: The defining feature of negative case is the following. Observation challenging an emerging explanation. The defining feature of code is the following. Short label attached
-    to a meaningful segment.
+  explanation: The defining feature of negative case is the following. Observation challenging an emerging explanation. The defining feature of code is the following. Short
+    label attached to a meaningful segment.
   concept: Negative case
   variant: true
   choices:
@@ -464,11 +468,11 @@ quiz:
   - D. Theme / Code
 - id: contrast-8-9
   difficulty: medium
-  question: Classify both details in order. First, “Several codes combine into a broader pattern of hidden expenses” Second, “One student received clear directions and still needed three
-    visits”
+  question: Classify both details in order. First, “Several codes combine into a broader pattern of hidden expenses” Second, “One student received clear directions and still
+    needed three visits”
   answer: C
-  explanation: The defining feature of theme is the following. Interpretive pattern across related cases. The defining feature of negative case is the following. Observation challenging
-    an emerging explanation.
+  explanation: The defining feature of theme is the following. Interpretive pattern across related cases. The defining feature of negative case is the following. Observation
+    challenging an emerging explanation.
   concept: Theme
   variant: true
   choices:
@@ -480,8 +484,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Across the interviews unstable schedules repeatedly limit access” Second, “The phrase long wait is tagged as delay”
   answer: C
-  explanation: The defining feature of theme is the following. Interpretive pattern across related cases. The defining feature of code is the following. Short label attached to a meaningful
-    segment.
+  explanation: The defining feature of theme is the following. Interpretive pattern across related cases. The defining feature of code is the following. Short label attached
+    to a meaningful segment.
   concept: Theme
   variant: true
   choices:
@@ -491,11 +495,11 @@ quiz:
   - D. Open question / Theme
 - id: contrast-2-11
   difficulty: medium
-  question: Classify both details in order. First, “Describe the challenges you encountered on the trip.” Second, “An exception contradicts the proposed link between long distance and
-    late arrival”
+  question: Classify both details in order. First, “Describe the challenges you encountered on the trip.” Second, “An exception contradicts the proposed link between long distance
+    and late arrival”
   answer: B
-  explanation: The defining feature of open question is the following. Prompt inviting explanation in the participant’s own words. The defining feature of negative case is the following.
-    Observation challenging an emerging explanation.
+  explanation: The defining feature of open question is the following. Prompt inviting explanation in the participant’s own words. The defining feature of negative case is
+    the following. Observation challenging an emerging explanation.
   concept: Open question
   variant: true
   choices:
@@ -507,8 +511,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Describe the challenges you encountered on the trip.” Second, “A researcher tags an excerpt with travel cost”
   answer: A
-  explanation: The defining feature of open question is the following. Prompt inviting explanation in the participant’s own words. The defining feature of code is the following. Short
-    label attached to a meaningful segment.
+  explanation: The defining feature of open question is the following. Prompt inviting explanation in the participant’s own words. The defining feature of code is the following.
+    Short label attached to a meaningful segment.
   concept: Open question
   variant: true
   choices:
@@ -518,301 +522,301 @@ quiz:
   - D. Code / Negative case
 - id: contrast-1-9
   difficulty: hard
-  question: Classify both details in order. First, “How did the schedule affect your routine?” Second, “One student received clear directions and still needed three visits” Use two reference
-    terms separated by / . Choose from Open question, Code, Theme, Negative case.
+  question: Classify both details in order. First, “How did the schedule affect your routine?” Second, “One student received clear directions and still needed three visits”
+    Use two reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
   answer: Open question / Negative case
-  explanation: The defining feature of open question is the following. Prompt inviting explanation in the participant’s own words. The defining feature of negative case is the following.
-    Observation challenging an emerging explanation.
+  explanation: The defining feature of open question is the following. Prompt inviting explanation in the participant’s own words. The defining feature of negative case is
+    the following. Observation challenging an emerging explanation.
   concept: Open question
   variant: true
   type: identification
 - id: contrast-4-10
   difficulty: hard
-  question: Classify both details in order. First, “A researcher tags an excerpt with travel cost” Second, “A participant without a phone nevertheless completed online registration easily,
-    contrary to the working theory” Use two reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
+  question: Classify both details in order. First, “A researcher tags an excerpt with travel cost” Second, “A participant without a phone nevertheless completed online registration
+    easily, contrary to the working theory” Use two reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
   answer: Code / Negative case
-  explanation: The defining feature of code is the following. Short label attached to a meaningful segment. The defining feature of negative case is the following. Observation challenging
-    an emerging explanation.
+  explanation: The defining feature of code is the following. Short label attached to a meaningful segment. The defining feature of negative case is the following. Observation
+    challenging an emerging explanation.
   concept: Code
   variant: true
   type: identification
 - id: contrast-8-10
   difficulty: hard
-  question: Classify both details in order. First, “Several codes combine into a broader pattern of hidden expenses” Second, “A participant without a phone nevertheless completed online
-    registration easily, contrary to the working theory” Use two reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
+  question: Classify both details in order. First, “Several codes combine into a broader pattern of hidden expenses” Second, “A participant without a phone nevertheless completed
+    online registration easily, contrary to the working theory” Use two reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
   answer: Theme / Negative case
-  explanation: The defining feature of theme is the following. Interpretive pattern across related cases. The defining feature of negative case is the following. Observation challenging
-    an emerging explanation.
+  explanation: The defining feature of theme is the following. Interpretive pattern across related cases. The defining feature of negative case is the following. Observation
+    challenging an emerging explanation.
   concept: Theme
   variant: true
   type: identification
 - id: contrast-7-9
   difficulty: hard
-  question: Classify both details in order. First, “Across the interviews unstable schedules repeatedly limit access” Second, “One student received clear directions and still needed
-    three visits” Use two reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
+  question: Classify both details in order. First, “Across the interviews unstable schedules repeatedly limit access” Second, “One student received clear directions and still
+    needed three visits” Use two reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
   answer: Theme / Negative case
-  explanation: The defining feature of theme is the following. Interpretive pattern across related cases. The defining feature of negative case is the following. Observation challenging
-    an emerging explanation.
+  explanation: The defining feature of theme is the following. Interpretive pattern across related cases. The defining feature of negative case is the following. Observation
+    challenging an emerging explanation.
   concept: Theme
   variant: true
   type: identification
 - id: contrast-2-8
   difficulty: hard
-  question: Classify both details in order. First, “Describe the challenges you encountered on the trip.” Second, “Several codes combine into a broader pattern of hidden expenses” Use
-    two reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
+  question: Classify both details in order. First, “Describe the challenges you encountered on the trip.” Second, “Several codes combine into a broader pattern of hidden expenses”
+    Use two reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
   answer: Open question / Theme
-  explanation: The defining feature of open question is the following. Prompt inviting explanation in the participant’s own words. The defining feature of theme is the following. Interpretive
-    pattern across related cases.
+  explanation: The defining feature of open question is the following. Prompt inviting explanation in the participant’s own words. The defining feature of theme is the following.
+    Interpretive pattern across related cases.
   concept: Open question
   variant: true
   type: identification
 - id: contrast-4-6
   difficulty: hard
-  question: Classify both details in order. First, “A researcher tags an excerpt with travel cost” Second, “Several accounts connect unclear instructions to repeated trips” Use two reference
-    terms separated by / . Choose from Open question, Code, Theme, Negative case.
+  question: Classify both details in order. First, “A researcher tags an excerpt with travel cost” Second, “Several accounts connect unclear instructions to repeated trips”
+    Use two reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
   answer: Code / Theme
-  explanation: The defining feature of code is the following. Short label attached to a meaningful segment. The defining feature of theme is the following. Interpretive pattern across
-    related cases.
+  explanation: The defining feature of code is the following. Short label attached to a meaningful segment. The defining feature of theme is the following. Interpretive pattern
+    across related cases.
   concept: Code
   variant: true
   type: identification
 - id: contrast-3-9
   difficulty: hard
-  question: Classify both details in order. First, “The phrase long wait is tagged as delay” Second, “One student received clear directions and still needed three visits” Use two reference
-    terms separated by / . Choose from Open question, Code, Theme, Negative case.
+  question: Classify both details in order. First, “The phrase long wait is tagged as delay” Second, “One student received clear directions and still needed three visits” Use
+    two reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
   answer: Code / Negative case
-  explanation: The defining feature of code is the following. Short label attached to a meaningful segment. The defining feature of negative case is the following. Observation challenging
-    an emerging explanation.
+  explanation: The defining feature of code is the following. Short label attached to a meaningful segment. The defining feature of negative case is the following. Observation
+    challenging an emerging explanation.
   concept: Code
   variant: true
   type: identification
 - id: contrast-3-10
   difficulty: hard
-  question: Classify both details in order. First, “The phrase long wait is tagged as delay” Second, “A participant without a phone nevertheless completed online registration easily,
-    contrary to the working theory” Use two reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
+  question: Classify both details in order. First, “The phrase long wait is tagged as delay” Second, “A participant without a phone nevertheless completed online registration
+    easily, contrary to the working theory” Use two reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
   answer: Code / Negative case
-  explanation: The defining feature of code is the following. Short label attached to a meaningful segment. The defining feature of negative case is the following. Observation challenging
-    an emerging explanation.
+  explanation: The defining feature of code is the following. Short label attached to a meaningful segment. The defining feature of negative case is the following. Observation
+    challenging an emerging explanation.
   concept: Code
   variant: true
   type: identification
 - id: contrast-1-10
   difficulty: hard
-  question: Classify both details in order. First, “How did the schedule affect your routine?” Second, “A participant without a phone nevertheless completed online registration easily,
-    contrary to the working theory” Use two reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
+  question: Classify both details in order. First, “How did the schedule affect your routine?” Second, “A participant without a phone nevertheless completed online registration
+    easily, contrary to the working theory” Use two reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
   answer: Open question / Negative case
-  explanation: The defining feature of open question is the following. Prompt inviting explanation in the participant’s own words. The defining feature of negative case is the following.
-    Observation challenging an emerging explanation.
+  explanation: The defining feature of open question is the following. Prompt inviting explanation in the participant’s own words. The defining feature of negative case is
+    the following. Observation challenging an emerging explanation.
   concept: Open question
   variant: true
   type: identification
 - id: contrast-6-11
   difficulty: hard
-  question: Classify both details in order. First, “Several accounts connect unclear instructions to repeated trips” Second, “An exception contradicts the proposed link between long
-    distance and late arrival” Use two reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
+  question: Classify both details in order. First, “Several accounts connect unclear instructions to repeated trips” Second, “An exception contradicts the proposed link between
+    long distance and late arrival” Use two reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
   answer: Theme / Negative case
-  explanation: The defining feature of theme is the following. Interpretive pattern across related cases. The defining feature of negative case is the following. Observation challenging
-    an emerging explanation.
+  explanation: The defining feature of theme is the following. Interpretive pattern across related cases. The defining feature of negative case is the following. Observation
+    challenging an emerging explanation.
   concept: Theme
   variant: true
   type: identification
 - id: contrast-5-7
   difficulty: hard
-  question: Classify both details in order. First, “A note is labeled unclear directions” Second, “Across the interviews unstable schedules repeatedly limit access” Use two reference
-    terms separated by / . Choose from Open question, Code, Theme, Negative case.
+  question: Classify both details in order. First, “A note is labeled unclear directions” Second, “Across the interviews unstable schedules repeatedly limit access” Use two
+    reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
   answer: Code / Theme
-  explanation: The defining feature of code is the following. Short label attached to a meaningful segment. The defining feature of theme is the following. Interpretive pattern across
-    related cases.
+  explanation: The defining feature of code is the following. Short label attached to a meaningful segment. The defining feature of theme is the following. Interpretive pattern
+    across related cases.
   concept: Code
   variant: true
   type: identification
 - id: contrast-11-3
   difficulty: hard
-  question: Classify both details in order. First, “An exception contradicts the proposed link between long distance and late arrival” Second, “The phrase long wait is tagged as delay”
-    Use two reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
+  question: Classify both details in order. First, “An exception contradicts the proposed link between long distance and late arrival” Second, “The phrase long wait is tagged
+    as delay” Use two reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
   answer: Negative case / Code
-  explanation: The defining feature of negative case is the following. Observation challenging an emerging explanation. The defining feature of code is the following. Short label attached
-    to a meaningful segment.
+  explanation: The defining feature of negative case is the following. Observation challenging an emerging explanation. The defining feature of code is the following. Short
+    label attached to a meaningful segment.
   concept: Negative case
   variant: true
   type: identification
 - id: contrast-9-4
   difficulty: hard
-  question: Classify both details in order. First, “One student received clear directions and still needed three visits” Second, “A researcher tags an excerpt with travel cost” Use two
-    reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
+  question: Classify both details in order. First, “One student received clear directions and still needed three visits” Second, “A researcher tags an excerpt with travel cost”
+    Use two reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
   answer: Negative case / Code
-  explanation: The defining feature of negative case is the following. Observation challenging an emerging explanation. The defining feature of code is the following. Short label attached
-    to a meaningful segment.
+  explanation: The defining feature of negative case is the following. Observation challenging an emerging explanation. The defining feature of code is the following. Short
+    label attached to a meaningful segment.
   concept: Negative case
   variant: true
   type: identification
 - id: contrast-3-6
   difficulty: hard
-  question: Classify both details in order. First, “The phrase long wait is tagged as delay” Second, “Several accounts connect unclear instructions to repeated trips” Use two reference
-    terms separated by / . Choose from Open question, Code, Theme, Negative case.
+  question: Classify both details in order. First, “The phrase long wait is tagged as delay” Second, “Several accounts connect unclear instructions to repeated trips” Use two
+    reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
   answer: Code / Theme
-  explanation: The defining feature of code is the following. Short label attached to a meaningful segment. The defining feature of theme is the following. Interpretive pattern across
-    related cases.
+  explanation: The defining feature of code is the following. Short label attached to a meaningful segment. The defining feature of theme is the following. Interpretive pattern
+    across related cases.
   concept: Code
   variant: true
   type: identification
 - id: contrast-4-11
   difficulty: hard
-  question: Classify both details in order. First, “A researcher tags an excerpt with travel cost” Second, “An exception contradicts the proposed link between long distance and late
-    arrival” Use two reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
+  question: Classify both details in order. First, “A researcher tags an excerpt with travel cost” Second, “An exception contradicts the proposed link between long distance
+    and late arrival” Use two reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
   answer: Code / Negative case
-  explanation: The defining feature of code is the following. Short label attached to a meaningful segment. The defining feature of negative case is the following. Observation challenging
-    an emerging explanation.
+  explanation: The defining feature of code is the following. Short label attached to a meaningful segment. The defining feature of negative case is the following. Observation
+    challenging an emerging explanation.
   concept: Code
   variant: true
   type: identification
 - id: contrast-7-2
   difficulty: hard
-  question: Classify both details in order. First, “Across the interviews unstable schedules repeatedly limit access” Second, “Describe the challenges you encountered on the trip.” Use
-    two reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
+  question: Classify both details in order. First, “Across the interviews unstable schedules repeatedly limit access” Second, “Describe the challenges you encountered on the
+    trip.” Use two reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
   answer: Theme / Open question
-  explanation: The defining feature of theme is the following. Interpretive pattern across related cases. The defining feature of open question is the following. Prompt inviting explanation
-    in the participant’s own words.
+  explanation: The defining feature of theme is the following. Interpretive pattern across related cases. The defining feature of open question is the following. Prompt inviting
+    explanation in the participant’s own words.
   concept: Theme
   variant: true
   type: identification
 - id: contrast-4-1
   difficulty: hard
-  question: Classify both details in order. First, “A researcher tags an excerpt with travel cost” Second, “How did the schedule affect your routine?” Use two reference terms separated
-    by / . Choose from Open question, Code, Theme, Negative case.
+  question: Classify both details in order. First, “A researcher tags an excerpt with travel cost” Second, “How did the schedule affect your routine?” Use two reference terms
+    separated by / . Choose from Open question, Code, Theme, Negative case.
   answer: Code / Open question
-  explanation: The defining feature of code is the following. Short label attached to a meaningful segment. The defining feature of open question is the following. Prompt inviting explanation
-    in the participant’s own words.
+  explanation: The defining feature of code is the following. Short label attached to a meaningful segment. The defining feature of open question is the following. Prompt inviting
+    explanation in the participant’s own words.
   concept: Code
   variant: true
   type: identification
 - id: contrast-5-0
   difficulty: hard
-  question: Classify both details in order. First, “A note is labeled unclear directions” Second, “What happened the last time you tried to register?” Use two reference terms separated
-    by / . Choose from Open question, Code, Theme, Negative case.
+  question: Classify both details in order. First, “A note is labeled unclear directions” Second, “What happened the last time you tried to register?” Use two reference terms
+    separated by / . Choose from Open question, Code, Theme, Negative case.
   answer: Code / Open question
-  explanation: The defining feature of code is the following. Short label attached to a meaningful segment. The defining feature of open question is the following. Prompt inviting explanation
-    in the participant’s own words.
+  explanation: The defining feature of code is the following. Short label attached to a meaningful segment. The defining feature of open question is the following. Prompt inviting
+    explanation in the participant’s own words.
   concept: Code
   variant: true
   type: identification
 - id: contrast-5-6
   difficulty: hard
-  question: Classify both details in order. First, “A note is labeled unclear directions” Second, “Several accounts connect unclear instructions to repeated trips” Use two reference
-    terms separated by / . Choose from Open question, Code, Theme, Negative case.
+  question: Classify both details in order. First, “A note is labeled unclear directions” Second, “Several accounts connect unclear instructions to repeated trips” Use two
+    reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
   answer: Code / Theme
-  explanation: The defining feature of code is the following. Short label attached to a meaningful segment. The defining feature of theme is the following. Interpretive pattern across
-    related cases.
+  explanation: The defining feature of code is the following. Short label attached to a meaningful segment. The defining feature of theme is the following. Interpretive pattern
+    across related cases.
   concept: Code
   variant: true
   type: identification
 - id: contrast-9-5
   difficulty: hard
-  question: Classify both details in order. First, “One student received clear directions and still needed three visits” Second, “A note is labeled unclear directions” Use two reference
-    terms separated by / . Choose from Open question, Code, Theme, Negative case.
+  question: Classify both details in order. First, “One student received clear directions and still needed three visits” Second, “A note is labeled unclear directions” Use
+    two reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
   answer: Negative case / Code
-  explanation: The defining feature of negative case is the following. Observation challenging an emerging explanation. The defining feature of code is the following. Short label attached
-    to a meaningful segment.
+  explanation: The defining feature of negative case is the following. Observation challenging an emerging explanation. The defining feature of code is the following. Short
+    label attached to a meaningful segment.
   concept: Negative case
   variant: true
   type: identification
 - id: contrast-0-8
   difficulty: hard
-  question: Classify both details in order. First, “What happened the last time you tried to register?” Second, “Several codes combine into a broader pattern of hidden expenses” Use
-    two reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
+  question: Classify both details in order. First, “What happened the last time you tried to register?” Second, “Several codes combine into a broader pattern of hidden expenses”
+    Use two reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
   answer: Open question / Theme
-  explanation: The defining feature of open question is the following. Prompt inviting explanation in the participant’s own words. The defining feature of theme is the following. Interpretive
-    pattern across related cases.
+  explanation: The defining feature of open question is the following. Prompt inviting explanation in the participant’s own words. The defining feature of theme is the following.
+    Interpretive pattern across related cases.
   concept: Open question
   variant: true
   type: identification
 - id: contrast-2-5
   difficulty: hard
-  question: Classify both details in order. First, “Describe the challenges you encountered on the trip.” Second, “A note is labeled unclear directions” Use two reference terms separated
-    by / . Choose from Open question, Code, Theme, Negative case.
+  question: Classify both details in order. First, “Describe the challenges you encountered on the trip.” Second, “A note is labeled unclear directions” Use two reference terms
+    separated by / . Choose from Open question, Code, Theme, Negative case.
   answer: Open question / Code
-  explanation: The defining feature of open question is the following. Prompt inviting explanation in the participant’s own words. The defining feature of code is the following. Short
-    label attached to a meaningful segment.
+  explanation: The defining feature of open question is the following. Prompt inviting explanation in the participant’s own words. The defining feature of code is the following.
+    Short label attached to a meaningful segment.
   concept: Open question
   variant: true
   type: identification
 - id: contrast-2-10
   difficulty: hard
-  question: Classify both details in order. First, “Describe the challenges you encountered on the trip.” Second, “A participant without a phone nevertheless completed online registration
-    easily, contrary to the working theory” Use two reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
+  question: Classify both details in order. First, “Describe the challenges you encountered on the trip.” Second, “A participant without a phone nevertheless completed online
+    registration easily, contrary to the working theory” Use two reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
   answer: Open question / Negative case
-  explanation: The defining feature of open question is the following. Prompt inviting explanation in the participant’s own words. The defining feature of negative case is the following.
-    Observation challenging an emerging explanation.
+  explanation: The defining feature of open question is the following. Prompt inviting explanation in the participant’s own words. The defining feature of negative case is
+    the following. Observation challenging an emerging explanation.
   concept: Open question
   variant: true
   type: identification
 - id: contrast-10-7
   difficulty: hard
-  question: Classify both details in order. First, “A participant without a phone nevertheless completed online registration easily, contrary to the working theory” Second, “Across the
-    interviews unstable schedules repeatedly limit access” Use two reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
+  question: Classify both details in order. First, “A participant without a phone nevertheless completed online registration easily, contrary to the working theory” Second,
+    “Across the interviews unstable schedules repeatedly limit access” Use two reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
   answer: Negative case / Theme
-  explanation: The defining feature of negative case is the following. Observation challenging an emerging explanation. The defining feature of theme is the following. Interpretive pattern
-    across related cases.
+  explanation: The defining feature of negative case is the following. Observation challenging an emerging explanation. The defining feature of theme is the following. Interpretive
+    pattern across related cases.
   concept: Negative case
   variant: true
   type: identification
 - id: contrast-6-9
   difficulty: hard
-  question: Classify both details in order. First, “Several accounts connect unclear instructions to repeated trips” Second, “One student received clear directions and still needed three
-    visits” Use two reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
+  question: Classify both details in order. First, “Several accounts connect unclear instructions to repeated trips” Second, “One student received clear directions and still
+    needed three visits” Use two reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
   answer: Theme / Negative case
-  explanation: The defining feature of theme is the following. Interpretive pattern across related cases. The defining feature of negative case is the following. Observation challenging
-    an emerging explanation.
+  explanation: The defining feature of theme is the following. Interpretive pattern across related cases. The defining feature of negative case is the following. Observation
+    challenging an emerging explanation.
   concept: Theme
   variant: true
   type: identification
 - id: contrast-1-11
   difficulty: hard
-  question: Classify both details in order. First, “How did the schedule affect your routine?” Second, “An exception contradicts the proposed link between long distance and late arrival”
-    Use two reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
+  question: Classify both details in order. First, “How did the schedule affect your routine?” Second, “An exception contradicts the proposed link between long distance and
+    late arrival” Use two reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
   answer: Open question / Negative case
-  explanation: The defining feature of open question is the following. Prompt inviting explanation in the participant’s own words. The defining feature of negative case is the following.
-    Observation challenging an emerging explanation.
+  explanation: The defining feature of open question is the following. Prompt inviting explanation in the participant’s own words. The defining feature of negative case is
+    the following. Observation challenging an emerging explanation.
   concept: Open question
   variant: true
   type: identification
 - id: contrast-11-7
   difficulty: hard
-  question: Classify both details in order. First, “An exception contradicts the proposed link between long distance and late arrival” Second, “Across the interviews unstable schedules
-    repeatedly limit access” Use two reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
+  question: Classify both details in order. First, “An exception contradicts the proposed link between long distance and late arrival” Second, “Across the interviews unstable
+    schedules repeatedly limit access” Use two reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
   answer: Negative case / Theme
-  explanation: The defining feature of negative case is the following. Observation challenging an emerging explanation. The defining feature of theme is the following. Interpretive pattern
-    across related cases.
+  explanation: The defining feature of negative case is the following. Observation challenging an emerging explanation. The defining feature of theme is the following. Interpretive
+    pattern across related cases.
   concept: Negative case
   variant: true
   type: identification
 - id: contrast-0-6
   difficulty: hard
-  question: Classify both details in order. First, “What happened the last time you tried to register?” Second, “Several accounts connect unclear instructions to repeated trips” Use
-    two reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
+  question: Classify both details in order. First, “What happened the last time you tried to register?” Second, “Several accounts connect unclear instructions to repeated trips”
+    Use two reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
   answer: Open question / Theme
-  explanation: The defining feature of open question is the following. Prompt inviting explanation in the participant’s own words. The defining feature of theme is the following. Interpretive
-    pattern across related cases.
+  explanation: The defining feature of open question is the following. Prompt inviting explanation in the participant’s own words. The defining feature of theme is the following.
+    Interpretive pattern across related cases.
   concept: Open question
   variant: true
   type: identification
 - id: contrast-9-2
   difficulty: hard
-  question: Classify both details in order. First, “One student received clear directions and still needed three visits” Second, “Describe the challenges you encountered on the trip.”
-    Use two reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
+  question: Classify both details in order. First, “One student received clear directions and still needed three visits” Second, “Describe the challenges you encountered on
+    the trip.” Use two reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
   answer: Negative case / Open question
-  explanation: The defining feature of negative case is the following. Observation challenging an emerging explanation. The defining feature of open question is the following. Prompt
-    inviting explanation in the participant’s own words.
+  explanation: The defining feature of negative case is the following. Observation challenging an emerging explanation. The defining feature of open question is the following.
+    Prompt inviting explanation in the participant’s own words.
   concept: Negative case
   variant: true
   type: identification
 - id: contrast-8-1
   difficulty: hard
-  question: Classify both details in order. First, “Several codes combine into a broader pattern of hidden expenses” Second, “How did the schedule affect your routine?” Use two reference
-    terms separated by / . Choose from Open question, Code, Theme, Negative case.
+  question: Classify both details in order. First, “Several codes combine into a broader pattern of hidden expenses” Second, “How did the schedule affect your routine?” Use
+    two reference terms separated by / . Choose from Open question, Code, Theme, Negative case.
   answer: Theme / Open question
-  explanation: The defining feature of theme is the following. Interpretive pattern across related cases. The defining feature of open question is the following. Prompt inviting explanation
-    in the participant’s own words.
+  explanation: The defining feature of theme is the following. Interpretive pattern across related cases. The defining feature of open question is the following. Prompt inviting
+    explanation in the participant’s own words.
   concept: Theme
   variant: true
   type: identification
@@ -822,43 +826,34 @@ contexts:
 - senior_high
 capabilities:
   assessments: true
-version: 2026.12.16-r3
+version: 2026.12.16-r4
 curriculum_code: DepEd SHS · subject crosswalk
 semester: Flexible review
-minutes: 25
+minutes: 13
 prerequisites: []
 verified_by: HALLWENG
 last_verified: '2026-12-16'
-verification_scope: Editorial build and structural checks only
+verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
 sources:
 - https://www.deped.gov.ph/wp-content/uploads/5_4_2026_SSHS-Key-Features.pdf
 - https://www.tesda.gov.ph/About/TESDA/85
 - HALLWENG original examples and exercises
 license: CC BY-NC-SA 4.0
-changelog: Expanded review and checks
+changelog: New worked analysis and transfer examples
 ---
 
-## Reading the evidence
+## The interview that challenges a theme
 
-A qualitative code gives a short label to a meaningful passage. Group related codes into themes and revisit conflicting cases before presenting an interpretation.
+One participant says “I leave early because the line looks long.” Another says “I stay because I know my turn will come.” A third says “I leave even when the counter is empty because I lack a required document.” Initial codes might capture anticipated delay, predictability and missing requirements.
 
-Use the following sequence to turn a first impression into a defensible interpretation.
+A theme claiming everyone leaves because of queues fails on the third account. A stronger interpretation distinguishes uncertainty about timing from uncertainty about eligibility. Record why the coding decision changed and compare further accounts. These invented excerpts illustrate interpretation. Their frequency provides no population estimate.
 
-**Read a passage → label its meaning → compare cases → revise a theme**
-
-## A close comparison
+## Open question and code
 
 Consider “How did the schedule affect your routine?” alongside “A researcher tags an excerpt with travel cost”. The first is an example of {{Open question|Prompt inviting explanation in the participant’s own words.}}. The second illustrates **Code**. Short label attached to a meaningful segment.
 
-## Test a competing interpretation
-
-Compare “Across the interviews unstable schedules repeatedly limit access” and “A participant without a phone nevertheless completed online registration easily, contrary to the working theory”. Explain why reversing their labels weakens the interpretation.
-
-- The defining feature of theme is the following. Interpretive pattern across related cases. Apply this test to the first detail.
-- The defining feature of negative case is the following. Observation challenging an emerging explanation. The second detail supports that description.
-
-## Where the rule stops
+Compare “Across the interviews unstable schedules repeatedly limit access” and “A participant without a phone nevertheless completed online registration easily, contrary to the working theory”. The first illustrates theme and the second illustrates negative case.
 
 Frequency alone does not settle the importance of an experience. Protect participants by omitting identifying details.
 
-In a written response, quote the smallest decisive detail, name the principle it illustrates and explain what extra evidence would change your interpretation. The ordered-pair drills use the reference labels exactly.
+Try coding the first statement again after hearing the third. The participant says the line looks long. That supports perceived delay and leaves the actual wait unmeasured. Retaining the distinction prevents an interview finding about experience from becoming an unsupported timing claim. A later observational study could record queue length and elapsed minutes alongside voluntary accounts.

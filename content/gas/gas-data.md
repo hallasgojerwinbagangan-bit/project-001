@@ -3,12 +3,10 @@ id: gas-data
 title: General Academic Strand · Reading a community survey
 subject: GAS
 pillar: academics
-summary: Define the population being summarized before reporting a percentage. Excluding undecided responses changes the denominator and should be stated explicitly. Use this model to
-  find the support percentage among respondents choosing one of these two options.
+summary: Define the population being summarized before reporting a percentage. Excluding undecided responses changes the denominator and should be stated explicitly.
 objectives:
-- Explain how sampling frame enters the model.
+- Weight subgroup results using population shares rather than equal response counts.
 - Calculate the support percentage among respondents choosing one of these two options.
-- Separate an input change from a change in the assumptions.
 formulas:
 - name: Survey share
   expr: R = 100 × x/(x+y)
@@ -19,12 +17,16 @@ formulas:
 key_terms:
 - term: Sampling frame
   definition: List or mechanism from which respondents can be selected.
-- term: Input x
-  definition: Respondents supporting a proposal.
-- term: Input y
-  definition: Respondents opposing it.
-- term: Model output
-  definition: Support percentage among respondents choosing one of these two options.
+- term: Eligible population
+  definition: People meeting the survey inclusion rule.
+- term: Survey weight
+  definition: Factor specifying how much influence a response has on an estimate.
+- term: Poststratification
+  definition: Adjustment to align group weights with known population shares.
+- term: Nonresponse
+  definition: Failure to obtain a usable reply from a selected person.
+- term: Coverage error
+  definition: Mismatch between the intended population and those accessible to selection.
 worked_problems:
 - id: case-1
   problem: Find the support percentage among respondents choosing one of these two options. Respondents supporting a proposal = 6. Respondents opposing it = 3.
@@ -52,8 +54,8 @@ worked_problems:
 quiz:
 - id: model-1
   difficulty: easy
-  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. Use x = 3 and y = 9.
-    Give the number only, rounded to three decimal places if needed.
+  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. Use x = 3 and
+    y = 9. Give the number only, rounded to three decimal places if needed.
   answer: C
   explanation: Survey share. R = 100 × x/(x+y). 100 × 3/(3+9) = 25
   concept: Survey share
@@ -65,8 +67,8 @@ quiz:
   - D. 27
 - id: model-2
   difficulty: easy
-  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. Use x = 1 and y = 1.
-    Give the number only, rounded to three decimal places if needed.
+  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. Use x = 1 and
+    y = 1. Give the number only, rounded to three decimal places if needed.
   answer: C
   explanation: Survey share. R = 100 × x/(x+y). 100 × 1/(1+1) = 50
   concept: Survey share
@@ -78,8 +80,8 @@ quiz:
   - D. 54
 - id: model-3
   difficulty: easy
-  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. Use x = 4 and y = 2.
-    Give the number only, rounded to three decimal places if needed.
+  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. Use x = 4 and
+    y = 2. Give the number only, rounded to three decimal places if needed.
   answer: B
   explanation: Survey share. R = 100 × x/(x+y). 100 × 4/(4+2) = 66.667
   concept: Survey share
@@ -91,8 +93,8 @@ quiz:
   - D. 75
 - id: model-4
   difficulty: easy
-  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. Use x = 2 and y = 8.
-    Give the number only, rounded to three decimal places if needed.
+  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. Use x = 2 and
+    y = 8. Give the number only, rounded to three decimal places if needed.
   answer: D
   explanation: Survey share. R = 100 × x/(x+y). 100 × 2/(2+8) = 20
   concept: Survey share
@@ -104,8 +106,8 @@ quiz:
   - D. 20
 - id: model-5
   difficulty: easy
-  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. Use x = 9 and y = 9.
-    Give the number only, rounded to three decimal places if needed.
+  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. Use x = 9 and
+    y = 9. Give the number only, rounded to three decimal places if needed.
   answer: C
   explanation: Survey share. R = 100 × x/(x+y). 100 × 9/(9+9) = 50
   concept: Survey share
@@ -117,8 +119,8 @@ quiz:
   - D. 81
 - id: model-6
   difficulty: easy
-  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. Use x = 2 and y = 2.
-    Give the number only, rounded to three decimal places if needed.
+  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. Use x = 2 and
+    y = 2. Give the number only, rounded to three decimal places if needed.
   answer: D
   explanation: Survey share. R = 100 × x/(x+y). 100 × 2/(2+2) = 50
   concept: Survey share
@@ -130,8 +132,8 @@ quiz:
   - D. 50
 - id: model-7
   difficulty: easy
-  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. Use x = 7 and y = 5.
-    Give the number only, rounded to three decimal places if needed.
+  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. Use x = 7 and
+    y = 5. Give the number only, rounded to three decimal places if needed.
   answer: B
   explanation: Survey share. R = 100 × x/(x+y). 100 × 7/(7+5) = 58.333
   concept: Survey share
@@ -143,8 +145,8 @@ quiz:
   - D. 41.667
 - id: model-8
   difficulty: easy
-  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. Use x = 5 and y = 6.
-    Give the number only, rounded to three decimal places if needed.
+  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. Use x = 5 and
+    y = 6. Give the number only, rounded to three decimal places if needed.
   answer: D
   explanation: Survey share. R = 100 × x/(x+y). 100 × 5/(5+6) = 45.455
   concept: Survey share
@@ -156,8 +158,8 @@ quiz:
   - D. 45.455
 - id: model-9
   difficulty: easy
-  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. Use x = 4 and y = 8.
-    Give the number only, rounded to three decimal places if needed.
+  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. Use x = 4 and
+    y = 8. Give the number only, rounded to three decimal places if needed.
   answer: B
   explanation: Survey share. R = 100 × x/(x+y). 100 × 4/(4+8) = 33.333
   concept: Survey share
@@ -169,8 +171,8 @@ quiz:
   - D. 37.333
 - id: model-10
   difficulty: easy
-  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. Use x = 6 and y = 8.
-    Give the number only, rounded to three decimal places if needed.
+  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. Use x = 6 and
+    y = 8. Give the number only, rounded to three decimal places if needed.
   answer: D
   explanation: Survey share. R = 100 × x/(x+y). 100 × 6/(6+8) = 42.857
   concept: Survey share
@@ -182,8 +184,8 @@ quiz:
   - D. 42.857
 - id: model-11
   difficulty: medium
-  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded y is 2.
-    The original x of 8 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded
+    y is 2. The original x of 8 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: A
   explanation: Survey share. R = 100 × x/(x+y). Correct x to 8 − 2 = 6. Then 100 × 6/(6+2) = 75.
   concept: Survey share
@@ -195,8 +197,8 @@ quiz:
   - D. 8
 - id: model-12
   difficulty: medium
-  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded y is 6.
-    The original x of 9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded
+    y is 6. The original x of 9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: A
   explanation: Survey share. R = 100 × x/(x+y). Correct x to 9 − 2 = 7. Then 100 × 7/(7+6) = 53.846.
   concept: Survey share
@@ -208,8 +210,8 @@ quiz:
   - D. 55.846
 - id: model-13
   difficulty: medium
-  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded y is 4.
-    The original x of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded
+    y is 4. The original x of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: C
   explanation: Survey share. R = 100 × x/(x+y). Correct x to 10 − 2 = 8. Then 100 × 8/(8+4) = 66.667.
   concept: Survey share
@@ -221,8 +223,8 @@ quiz:
   - D. 69.667
 - id: model-14
   difficulty: medium
-  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded y is 9.
-    The original x of 7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded
+    y is 9. The original x of 7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: A
   explanation: Survey share. R = 100 × x/(x+y). Correct x to 7 − 2 = 5. Then 100 × 5/(5+9) = 35.714.
   concept: Survey share
@@ -234,8 +236,8 @@ quiz:
   - D. 36.714
 - id: model-15
   difficulty: medium
-  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded y is 4.
-    The original x of 6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded
+    y is 4. The original x of 6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: B
   explanation: Survey share. R = 100 × x/(x+y). Correct x to 6 − 2 = 4. Then 100 × 4/(4+4) = 50.
   concept: Survey share
@@ -247,8 +249,8 @@ quiz:
   - D. 60
 - id: model-16
   difficulty: medium
-  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded y is 4.
-    The original x of 5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded
+    y is 4. The original x of 5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: D
   explanation: Survey share. R = 100 × x/(x+y). Correct x to 5 − 2 = 3. Then 100 × 3/(3+4) = 42.857.
   concept: Survey share
@@ -260,8 +262,8 @@ quiz:
   - D. 42.857
 - id: model-17
   difficulty: medium
-  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded y is 7.
-    The original x of 6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded
+    y is 7. The original x of 6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: D
   explanation: Survey share. R = 100 × x/(x+y). Correct x to 6 − 2 = 4. Then 100 × 4/(4+7) = 36.364.
   concept: Survey share
@@ -273,8 +275,8 @@ quiz:
   - D. 36.364
 - id: model-18
   difficulty: medium
-  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded y is 7.
-    The original x of 9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded
+    y is 7. The original x of 9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: D
   explanation: Survey share. R = 100 × x/(x+y). Correct x to 9 − 2 = 7. Then 100 × 7/(7+7) = 50.
   concept: Survey share
@@ -286,8 +288,8 @@ quiz:
   - D. 50
 - id: model-19
   difficulty: medium
-  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded y is 3.
-    The original x of 7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded
+    y is 3. The original x of 7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: A
   explanation: Survey share. R = 100 × x/(x+y). Correct x to 7 − 2 = 5. Then 100 × 5/(5+3) = 62.5.
   concept: Survey share
@@ -299,8 +301,8 @@ quiz:
   - D. 63.5
 - id: model-20
   difficulty: medium
-  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded y is 7.
-    The original x of 3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded
+    y is 7. The original x of 3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: D
   explanation: Survey share. R = 100 × x/(x+y). Correct x to 3 − 2 = 1. Then 100 × 1/(1+7) = 12.5.
   concept: Survey share
@@ -312,8 +314,8 @@ quiz:
   - D. 12.5
 - id: model-21
   difficulty: medium
-  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded y is 5.
-    The original x of 5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded
+    y is 5. The original x of 5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: D
   explanation: Survey share. R = 100 × x/(x+y). Correct x to 5 − 2 = 3. Then 100 × 3/(3+5) = 37.5.
   concept: Survey share
@@ -325,8 +327,8 @@ quiz:
   - D. 37.5
 - id: model-22
   difficulty: medium
-  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded y is 3.
-    The original x of 11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded
+    y is 3. The original x of 11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: A
   explanation: Survey share. R = 100 × x/(x+y). Correct x to 11 − 2 = 9. Then 100 × 9/(9+3) = 75.
   concept: Survey share
@@ -338,8 +340,8 @@ quiz:
   - D. 76
 - id: model-23
   difficulty: medium
-  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded y is 7.
-    The original x of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded
+    y is 7. The original x of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: A
   explanation: Survey share. R = 100 × x/(x+y). Correct x to 10 − 2 = 8. Then 100 × 8/(8+7) = 53.333.
   concept: Survey share
@@ -351,8 +353,8 @@ quiz:
   - D. 57.333
 - id: model-24
   difficulty: medium
-  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded y is 9.
-    The original x of 6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded
+    y is 9. The original x of 6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: D
   explanation: Survey share. R = 100 × x/(x+y). Correct x to 6 − 2 = 4. Then 100 × 4/(4+9) = 30.769.
   concept: Survey share
@@ -364,8 +366,8 @@ quiz:
   - D. 30.769
 - id: model-25
   difficulty: medium
-  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded y is 3.
-    The original x of 4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded
+    y is 3. The original x of 4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: C
   explanation: Survey share. R = 100 × x/(x+y). Correct x to 4 − 2 = 2. Then 100 × 2/(2+3) = 40.
   concept: Survey share
@@ -377,8 +379,8 @@ quiz:
   - D. 44
 - id: model-26
   difficulty: medium
-  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded y is 2.
-    The original x of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded
+    y is 2. The original x of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: C
   explanation: Survey share. R = 100 × x/(x+y). Correct x to 10 − 2 = 8. Then 100 × 8/(8+2) = 80.
   concept: Survey share
@@ -390,8 +392,8 @@ quiz:
   - D. 20
 - id: model-27
   difficulty: medium
-  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded y is 7.
-    The original x of 7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded
+    y is 7. The original x of 7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: A
   explanation: Survey share. R = 100 × x/(x+y). Correct x to 7 − 2 = 5. Then 100 × 5/(5+7) = 41.667.
   concept: Survey share
@@ -403,8 +405,8 @@ quiz:
   - D. 44.667
 - id: model-28
   difficulty: medium
-  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded y is 9.
-    The original x of 3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded
+    y is 9. The original x of 3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: B
   explanation: Survey share. R = 100 × x/(x+y). Correct x to 3 − 2 = 1. Then 100 × 1/(1+9) = 10.
   concept: Survey share
@@ -416,8 +418,8 @@ quiz:
   - D. 25
 - id: model-29
   difficulty: medium
-  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded y is 6.
-    The original x of 8 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded
+    y is 6. The original x of 8 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: D
   explanation: Survey share. R = 100 × x/(x+y). Correct x to 8 − 2 = 6. Then 100 × 6/(6+6) = 50.
   concept: Survey share
@@ -429,8 +431,8 @@ quiz:
   - D. 50
 - id: model-30
   difficulty: medium
-  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded y is 8.
-    The original x of 5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded
+    y is 8. The original x of 5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: C
   explanation: Survey share. R = 100 × x/(x+y). Correct x to 5 − 2 = 3. Then 100 × 3/(3+8) = 27.273.
   concept: Survey share
@@ -442,8 +444,8 @@ quiz:
   - D. 11
 - id: model-31
   difficulty: medium
-  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded y is 5.
-    The original x of 11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded
+    y is 5. The original x of 11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: '64.286'
   explanation: Survey share. R = 100 × x/(x+y). Correct x to 11 − 2 = 9. Then 100 × 9/(9+5) = 64.286.
   concept: Survey share
@@ -451,8 +453,8 @@ quiz:
   type: identification
 - id: model-32
   difficulty: medium
-  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded y is 3.
-    The original x of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded
+    y is 3. The original x of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: '72.727'
   explanation: Survey share. R = 100 × x/(x+y). Correct x to 10 − 2 = 8. Then 100 × 8/(8+3) = 72.727.
   concept: Survey share
@@ -460,8 +462,8 @@ quiz:
   type: identification
 - id: model-33
   difficulty: medium
-  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded y is 8.
-    The original x of 3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded
+    y is 8. The original x of 3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: '11.111'
   explanation: Survey share. R = 100 × x/(x+y). Correct x to 3 − 2 = 1. Then 100 × 1/(1+8) = 11.111.
   concept: Survey share
@@ -469,8 +471,8 @@ quiz:
   type: identification
 - id: model-34
   difficulty: medium
-  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded y is 4.
-    The original x of 11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded
+    y is 4. The original x of 11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: '69.231'
   explanation: Survey share. R = 100 × x/(x+y). Correct x to 11 − 2 = 9. Then 100 × 9/(9+4) = 69.231.
   concept: Survey share
@@ -478,8 +480,8 @@ quiz:
   type: identification
 - id: model-35
   difficulty: medium
-  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded y is 8.
-    The original x of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. The recorded
+    y is 8. The original x of 10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: '50'
   explanation: Survey share. R = 100 × x/(x+y). Correct x to 10 − 2 = 8. Then 100 × 8/(8+8) = 50.
   concept: Survey share
@@ -761,42 +763,34 @@ contexts:
 - senior_high
 capabilities:
   assessments: true
-version: 2026.12.16-r3
+version: 2026.12.16-r4
 curriculum_code: DepEd SHS · subject crosswalk
 semester: Flexible review
-minutes: 25
+minutes: 12
 prerequisites:
 - math-functions
 verified_by: HALLWENG
 last_verified: '2026-12-16'
-verification_scope: Editorial build and structural checks only
+verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
 sources:
 - https://www.deped.gov.ph/wp-content/uploads/5_4_2026_SSHS-Key-Features.pdf
 - HALLWENG original examples and exercises
 license: CC BY-NC-SA 4.0
-changelog: Expanded review and checks
+changelog: New worked analysis and transfer examples
 ---
 
-## How the model works
+## A survey with unequal section sizes
 
-Define the population being summarized before reporting a percentage. Excluding undecided responses changes the denominator and should be stated explicitly.
+A campus group contains eighty daytime and twenty evening members. Ten respondents from each section participate. Eight daytime respondents and four evening respondents support a proposal. Pooling replies produces 12/20 = 60 percent, giving each section half the influence.
 
-Use **Survey share** when the requested quantity is the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it. Recall the meaning of {{Sampling frame|List or mechanism from which respondents can be selected}} before using the model.
+Using the stated population shares produces 0.8 × 0.8 + 0.2 × 0.4 = 0.72, or 72 percent. This adjustment assumes the respondents are informative about their own sections. If only enthusiasts replied, weighting by section size does not remove that bias. Document the invitation method and the number missed in each group.
 
-## Compare two decisions
+## Survey share · sampling frame
 
-With x = 6 and y = 3, the calculation gives `100 × 6/(6+3) = 66.667`. Hold y at 3 and raise x to 7. The result becomes `100 × 7/(7+3) = 70`. The change attributable to this one input under the stated model is **3.333**. If both inputs vary at once, this comparison no longer isolates x.
+{{Sampling frame|List or mechanism from which respondents can be selected}}. Find the support percentage among respondents choosing one of these two options. x = respondents supporting a proposal. y = respondents opposing it.
 
-## Trap to avoid
+With x = 6 and y = 3, the calculation gives `100 × 6/(6+3) = 66.667`. Hold y at 3 and raise x to 7. The result becomes `100 × 7/(7+3) = 70`. The change attributable to this one input under the stated model is **3.333**.
 
 A voluntary survey cannot establish the preference of every resident. Report how respondents were recruited.
 
-## Independent check
-
-Use x = 8 and y = 4, then exchange the two values. Predict whether the result changes before calculating.
-
-- First case gives `100 × 8/(8+4) = 66.667`.
-- Exchanged values give `100 × 4/(4+8) = 33.333`.
-- The result changes. Keep each value attached to the correct label.
-
-Round once at the end of a calculation. Report the requested unit in written work. For the numerical drills enter the number alone.
+To plan a follow-up, list the reasons a person could be missing. An evening class may never receive a daytime announcement. Another student may receive it and decline. A third may reply after the deadline. Each creates a different documentation need. Publishing a response rate without explaining how invitations were distributed can make the sample appear more representative than it was.

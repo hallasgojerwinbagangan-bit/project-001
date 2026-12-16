@@ -5,16 +5,12 @@ subject: HUMSS
 pillar: academics
 summary: Literary techniques can organize factual experience. Readers need to know whether a scene rests on records, direct memory or a reconstruction assembled later.
 objectives:
-- Inventory evidence → distinguish memory from record → disclose uncertainty
-- Distinguish documentary evidence from recollection.
-- Use evidence to compare reconstruction and disclosure.
+- Revise a remembered scene without inventing a precise quotation or date.
+- Inventory evidence, then distinguish memory from record, then disclose uncertainty.
 formulas:
-- name: Decision sequence
+- name: When two memories place the rain on different days
   expr: Inventory evidence → distinguish memory from record → disclose uncertainty
-  when: Use the steps to interpret an unfamiliar example before selecting its label.
-- name: Contrast check
-  expr: Detail → defining feature → strongest competing label
-  when: Use when two interpretations seem plausible. Name the feature that separates them.
+  when: Revise a remembered scene without inventing a precise quotation or date.
 key_terms:
 - term: Documentary evidence
   definition: Contemporaneous record supporting a detail.
@@ -24,6 +20,12 @@ key_terms:
   definition: Scene pieced together from available accounts.
 - term: Disclosure
   definition: Explicit account of a limitation or editorial choice.
+- term: Attribution
+  definition: Identifying who supplied a detail or judgment.
+- term: Corroboration
+  definition: Support from evidence independent of the original account.
+- term: Narrative compression
+  definition: Shortening elapsed events in a way that must preserve material truth.
 worked_problems:
 - id: case-1
   problem: Which concept best fits this detail? “A dated ticket establishes the departure time”
@@ -254,8 +256,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “A stamped receipt verifies the price” Second, “Two interviews and a map are combined to describe a route”
   answer: D
-  explanation: The defining feature of documentary evidence is the following. Contemporaneous record supporting a detail. The defining feature of reconstruction is the following. Scene
-    pieced together from available accounts.
+  explanation: The defining feature of documentary evidence is the following. Contemporaneous record supporting a detail. The defining feature of reconstruction is the following.
+    Scene pieced together from available accounts.
   concept: Documentary evidence
   variant: true
   choices:
@@ -267,8 +269,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “The author pieces together a route using receipts and photographs” Second, “An author’s note acknowledges invented pseudonyms”
   answer: C
-  explanation: The defining feature of reconstruction is the following. Scene pieced together from available accounts. The defining feature of disclosure is the following. Explicit account
-    of a limitation or editorial choice.
+  explanation: The defining feature of reconstruction is the following. Scene pieced together from available accounts. The defining feature of disclosure is the following.
+    Explicit account of a limitation or editorial choice.
   concept: Reconstruction
   variant: true
   choices:
@@ -280,8 +282,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “The writer remembers the smell of rain at the stop” Second, “The author pieces together a route using receipts and photographs”
   answer: A
-  explanation: The defining feature of recollection is the following. Detail drawn from remembered experience. The defining feature of reconstruction is the following. Scene pieced together
-    from available accounts.
+  explanation: The defining feature of recollection is the following. Detail drawn from remembered experience. The defining feature of reconstruction is the following. Scene
+    pieced together from available accounts.
   concept: Recollection
   variant: true
   choices:
@@ -293,8 +295,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “A note informs readers that dialogue is paraphrased” Second, “The writer remembers the smell of rain at the stop”
   answer: B
-  explanation: The defining feature of disclosure is the following. Explicit account of a limitation or editorial choice. The defining feature of recollection is the following. Detail
-    drawn from remembered experience.
+  explanation: The defining feature of disclosure is the following. Explicit account of a limitation or editorial choice. The defining feature of recollection is the following.
+    Detail drawn from remembered experience.
   concept: Disclosure
   variant: true
   choices:
@@ -319,8 +321,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “A note says that the order of two events is uncertain” Second, “The narrator remembers a distant whistle”
   answer: D
-  explanation: The defining feature of disclosure is the following. Explicit account of a limitation or editorial choice. The defining feature of recollection is the following. Detail
-    drawn from remembered experience.
+  explanation: The defining feature of disclosure is the following. Explicit account of a limitation or editorial choice. The defining feature of recollection is the following.
+    Detail drawn from remembered experience.
   concept: Disclosure
   variant: true
   choices:
@@ -332,8 +334,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “A note informs readers that dialogue is paraphrased” Second, “The narrator remembers a distant whistle”
   answer: D
-  explanation: The defining feature of disclosure is the following. Explicit account of a limitation or editorial choice. The defining feature of recollection is the following. Detail
-    drawn from remembered experience.
+  explanation: The defining feature of disclosure is the following. Explicit account of a limitation or editorial choice. The defining feature of recollection is the following.
+    Detail drawn from remembered experience.
   concept: Disclosure
   variant: true
   choices:
@@ -345,8 +347,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “An author’s note acknowledges invented pseudonyms” Second, “The writer remembers the smell of rain at the stop”
   answer: A
-  explanation: The defining feature of disclosure is the following. Explicit account of a limitation or editorial choice. The defining feature of recollection is the following. Detail
-    drawn from remembered experience.
+  explanation: The defining feature of disclosure is the following. Explicit account of a limitation or editorial choice. The defining feature of recollection is the following.
+    Detail drawn from remembered experience.
   concept: Disclosure
   variant: true
   choices:
@@ -358,8 +360,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “A note says that the order of two events is uncertain” Second, “Two interviews and a map are combined to describe a route”
   answer: A
-  explanation: The defining feature of disclosure is the following. Explicit account of a limitation or editorial choice. The defining feature of reconstruction is the following. Scene
-    pieced together from available accounts.
+  explanation: The defining feature of disclosure is the following. Explicit account of a limitation or editorial choice. The defining feature of reconstruction is the following.
+    Scene pieced together from available accounts.
   concept: Disclosure
   variant: true
   choices:
@@ -371,8 +373,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “The narrator remembers a distant whistle” Second, “The original register records the birth date”
   answer: D
-  explanation: The defining feature of recollection is the following. Detail drawn from remembered experience. The defining feature of documentary evidence is the following. Contemporaneous
-    record supporting a detail.
+  explanation: The defining feature of recollection is the following. Detail drawn from remembered experience. The defining feature of documentary evidence is the following.
+    Contemporaneous record supporting a detail.
   concept: Recollection
   variant: true
   choices:
@@ -384,8 +386,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “An author’s note acknowledges invented pseudonyms” Second, “Two interviews and a map are combined to describe a route”
   answer: A
-  explanation: The defining feature of disclosure is the following. Explicit account of a limitation or editorial choice. The defining feature of reconstruction is the following. Scene
-    pieced together from available accounts.
+  explanation: The defining feature of disclosure is the following. Explicit account of a limitation or editorial choice. The defining feature of reconstruction is the following.
+    Scene pieced together from available accounts.
   concept: Disclosure
   variant: true
   choices:
@@ -397,8 +399,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “A childhood smell returns to the writer’s memory” Second, “An author’s note acknowledges invented pseudonyms”
   answer: B
-  explanation: The defining feature of recollection is the following. Detail drawn from remembered experience. The defining feature of disclosure is the following. Explicit account of
-    a limitation or editorial choice.
+  explanation: The defining feature of recollection is the following. Detail drawn from remembered experience. The defining feature of disclosure is the following. Explicit
+    account of a limitation or editorial choice.
   concept: Recollection
   variant: true
   choices:
@@ -410,8 +412,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “A dated ticket establishes the departure time” Second, “A childhood smell returns to the writer’s memory”
   answer: C
-  explanation: The defining feature of documentary evidence is the following. Contemporaneous record supporting a detail. The defining feature of recollection is the following. Detail
-    drawn from remembered experience.
+  explanation: The defining feature of documentary evidence is the following. Contemporaneous record supporting a detail. The defining feature of recollection is the following.
+    Detail drawn from remembered experience.
   concept: Documentary evidence
   variant: true
   choices:
@@ -423,8 +425,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “A scene combines three witnesses’ timelines” Second, “An author’s note acknowledges invented pseudonyms”
   answer: B
-  explanation: The defining feature of reconstruction is the following. Scene pieced together from available accounts. The defining feature of disclosure is the following. Explicit account
-    of a limitation or editorial choice.
+  explanation: The defining feature of reconstruction is the following. Scene pieced together from available accounts. The defining feature of disclosure is the following.
+    Explicit account of a limitation or editorial choice.
   concept: Reconstruction
   variant: true
   choices:
@@ -436,8 +438,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “The original register records the birth date” Second, “A scene combines three witnesses’ timelines”
   answer: D
-  explanation: The defining feature of documentary evidence is the following. Contemporaneous record supporting a detail. The defining feature of reconstruction is the following. Scene
-    pieced together from available accounts.
+  explanation: The defining feature of documentary evidence is the following. Contemporaneous record supporting a detail. The defining feature of reconstruction is the following.
+    Scene pieced together from available accounts.
   concept: Documentary evidence
   variant: true
   choices:
@@ -449,8 +451,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “The narrator remembers a distant whistle” Second, “A stamped receipt verifies the price”
   answer: B
-  explanation: The defining feature of recollection is the following. Detail drawn from remembered experience. The defining feature of documentary evidence is the following. Contemporaneous
-    record supporting a detail.
+  explanation: The defining feature of recollection is the following. Detail drawn from remembered experience. The defining feature of documentary evidence is the following.
+    Contemporaneous record supporting a detail.
   concept: Recollection
   variant: true
   choices:
@@ -462,8 +464,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “The narrator remembers a distant whistle” Second, “Two interviews and a map are combined to describe a route”
   answer: B
-  explanation: The defining feature of recollection is the following. Detail drawn from remembered experience. The defining feature of reconstruction is the following. Scene pieced together
-    from available accounts.
+  explanation: The defining feature of recollection is the following. Detail drawn from remembered experience. The defining feature of reconstruction is the following. Scene
+    pieced together from available accounts.
   concept: Recollection
   variant: true
   choices:
@@ -475,8 +477,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “A dated ticket establishes the departure time” Second, “The writer remembers the smell of rain at the stop”
   answer: C
-  explanation: The defining feature of documentary evidence is the following. Contemporaneous record supporting a detail. The defining feature of recollection is the following. Detail
-    drawn from remembered experience.
+  explanation: The defining feature of documentary evidence is the following. Contemporaneous record supporting a detail. The defining feature of recollection is the following.
+    Detail drawn from remembered experience.
   concept: Documentary evidence
   variant: true
   choices:
@@ -488,8 +490,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “The author pieces together a route using receipts and photographs” Second, “A note informs readers that dialogue is paraphrased”
   answer: B
-  explanation: The defining feature of reconstruction is the following. Scene pieced together from available accounts. The defining feature of disclosure is the following. Explicit account
-    of a limitation or editorial choice.
+  explanation: The defining feature of reconstruction is the following. Scene pieced together from available accounts. The defining feature of disclosure is the following.
+    Explicit account of a limitation or editorial choice.
   concept: Reconstruction
   variant: true
   choices:
@@ -501,8 +503,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “The writer remembers the smell of rain at the stop” Second, “A stamped receipt verifies the price”
   answer: A
-  explanation: The defining feature of recollection is the following. Detail drawn from remembered experience. The defining feature of documentary evidence is the following. Contemporaneous
-    record supporting a detail.
+  explanation: The defining feature of recollection is the following. Detail drawn from remembered experience. The defining feature of documentary evidence is the following.
+    Contemporaneous record supporting a detail.
   concept: Recollection
   variant: true
   choices:
@@ -512,88 +514,88 @@ quiz:
   - D. Disclosure / Documentary evidence
 - id: contrast-0-7
   difficulty: hard
-  question: Classify both details in order. First, “A dated ticket establishes the departure time” Second, “A scene combines three witnesses’ timelines” Use two reference terms separated
-    by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
+  question: Classify both details in order. First, “A dated ticket establishes the departure time” Second, “A scene combines three witnesses’ timelines” Use two reference terms
+    separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
   answer: Documentary evidence / Reconstruction
-  explanation: The defining feature of documentary evidence is the following. Contemporaneous record supporting a detail. The defining feature of reconstruction is the following. Scene
-    pieced together from available accounts.
+  explanation: The defining feature of documentary evidence is the following. Contemporaneous record supporting a detail. The defining feature of reconstruction is the following.
+    Scene pieced together from available accounts.
   concept: Documentary evidence
   variant: true
   type: identification
 - id: contrast-7-3
   difficulty: hard
-  question: Classify both details in order. First, “A scene combines three witnesses’ timelines” Second, “The writer remembers the smell of rain at the stop” Use two reference terms
-    separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
+  question: Classify both details in order. First, “A scene combines three witnesses’ timelines” Second, “The writer remembers the smell of rain at the stop” Use two reference
+    terms separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
   answer: Reconstruction / Recollection
-  explanation: The defining feature of reconstruction is the following. Scene pieced together from available accounts. The defining feature of recollection is the following. Detail drawn
-    from remembered experience.
+  explanation: The defining feature of reconstruction is the following. Scene pieced together from available accounts. The defining feature of recollection is the following.
+    Detail drawn from remembered experience.
   concept: Reconstruction
   variant: true
   type: identification
 - id: contrast-2-9
   difficulty: hard
-  question: Classify both details in order. First, “The original register records the birth date” Second, “A note says that the order of two events is uncertain” Use two reference terms
-    separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
+  question: Classify both details in order. First, “The original register records the birth date” Second, “A note says that the order of two events is uncertain” Use two reference
+    terms separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
   answer: Documentary evidence / Disclosure
-  explanation: The defining feature of documentary evidence is the following. Contemporaneous record supporting a detail. The defining feature of disclosure is the following. Explicit
-    account of a limitation or editorial choice.
+  explanation: The defining feature of documentary evidence is the following. Contemporaneous record supporting a detail. The defining feature of disclosure is the following.
+    Explicit account of a limitation or editorial choice.
   concept: Documentary evidence
   variant: true
   type: identification
 - id: contrast-2-3
   difficulty: hard
-  question: Classify both details in order. First, “The original register records the birth date” Second, “The writer remembers the smell of rain at the stop” Use two reference terms
-    separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
+  question: Classify both details in order. First, “The original register records the birth date” Second, “The writer remembers the smell of rain at the stop” Use two reference
+    terms separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
   answer: Documentary evidence / Recollection
-  explanation: The defining feature of documentary evidence is the following. Contemporaneous record supporting a detail. The defining feature of recollection is the following. Detail
-    drawn from remembered experience.
+  explanation: The defining feature of documentary evidence is the following. Contemporaneous record supporting a detail. The defining feature of recollection is the following.
+    Detail drawn from remembered experience.
   concept: Documentary evidence
   variant: true
   type: identification
 - id: contrast-1-10
   difficulty: hard
-  question: Classify both details in order. First, “A stamped receipt verifies the price” Second, “An author’s note acknowledges invented pseudonyms” Use two reference terms separated
-    by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
+  question: Classify both details in order. First, “A stamped receipt verifies the price” Second, “An author’s note acknowledges invented pseudonyms” Use two reference terms
+    separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
   answer: Documentary evidence / Disclosure
-  explanation: The defining feature of documentary evidence is the following. Contemporaneous record supporting a detail. The defining feature of disclosure is the following. Explicit
-    account of a limitation or editorial choice.
+  explanation: The defining feature of documentary evidence is the following. Contemporaneous record supporting a detail. The defining feature of disclosure is the following.
+    Explicit account of a limitation or editorial choice.
   concept: Documentary evidence
   variant: true
   type: identification
 - id: contrast-0-6
   difficulty: hard
-  question: Classify both details in order. First, “A dated ticket establishes the departure time” Second, “Two interviews and a map are combined to describe a route” Use two reference
-    terms separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
+  question: Classify both details in order. First, “A dated ticket establishes the departure time” Second, “Two interviews and a map are combined to describe a route” Use two
+    reference terms separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
   answer: Documentary evidence / Reconstruction
-  explanation: The defining feature of documentary evidence is the following. Contemporaneous record supporting a detail. The defining feature of reconstruction is the following. Scene
-    pieced together from available accounts.
+  explanation: The defining feature of documentary evidence is the following. Contemporaneous record supporting a detail. The defining feature of reconstruction is the following.
+    Scene pieced together from available accounts.
   concept: Documentary evidence
   variant: true
   type: identification
 - id: contrast-2-10
   difficulty: hard
-  question: Classify both details in order. First, “The original register records the birth date” Second, “An author’s note acknowledges invented pseudonyms” Use two reference terms
-    separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
+  question: Classify both details in order. First, “The original register records the birth date” Second, “An author’s note acknowledges invented pseudonyms” Use two reference
+    terms separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
   answer: Documentary evidence / Disclosure
-  explanation: The defining feature of documentary evidence is the following. Contemporaneous record supporting a detail. The defining feature of disclosure is the following. Explicit
-    account of a limitation or editorial choice.
+  explanation: The defining feature of documentary evidence is the following. Contemporaneous record supporting a detail. The defining feature of disclosure is the following.
+    Explicit account of a limitation or editorial choice.
   concept: Documentary evidence
   variant: true
   type: identification
 - id: contrast-9-5
   difficulty: hard
-  question: Classify both details in order. First, “A note says that the order of two events is uncertain” Second, “A childhood smell returns to the writer’s memory” Use two reference
-    terms separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
+  question: Classify both details in order. First, “A note says that the order of two events is uncertain” Second, “A childhood smell returns to the writer’s memory” Use two
+    reference terms separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
   answer: Disclosure / Recollection
-  explanation: The defining feature of disclosure is the following. Explicit account of a limitation or editorial choice. The defining feature of recollection is the following. Detail
-    drawn from remembered experience.
+  explanation: The defining feature of disclosure is the following. Explicit account of a limitation or editorial choice. The defining feature of recollection is the following.
+    Detail drawn from remembered experience.
   concept: Disclosure
   variant: true
   type: identification
 - id: contrast-8-2
   difficulty: hard
-  question: Classify both details in order. First, “The author pieces together a route using receipts and photographs” Second, “The original register records the birth date” Use two
-    reference terms separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
+  question: Classify both details in order. First, “The author pieces together a route using receipts and photographs” Second, “The original register records the birth date”
+    Use two reference terms separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
   answer: Reconstruction / Documentary evidence
   explanation: The defining feature of reconstruction is the following. Scene pieced together from available accounts. The defining feature of documentary evidence is the following.
     Contemporaneous record supporting a detail.
@@ -602,38 +604,38 @@ quiz:
   type: identification
 - id: contrast-7-4
   difficulty: hard
-  question: Classify both details in order. First, “A scene combines three witnesses’ timelines” Second, “The narrator remembers a distant whistle” Use two reference terms separated
-    by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
+  question: Classify both details in order. First, “A scene combines three witnesses’ timelines” Second, “The narrator remembers a distant whistle” Use two reference terms
+    separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
   answer: Reconstruction / Recollection
-  explanation: The defining feature of reconstruction is the following. Scene pieced together from available accounts. The defining feature of recollection is the following. Detail drawn
-    from remembered experience.
+  explanation: The defining feature of reconstruction is the following. Scene pieced together from available accounts. The defining feature of recollection is the following.
+    Detail drawn from remembered experience.
   concept: Reconstruction
   variant: true
   type: identification
 - id: contrast-8-9
   difficulty: hard
-  question: Classify both details in order. First, “The author pieces together a route using receipts and photographs” Second, “A note says that the order of two events is uncertain”
-    Use two reference terms separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
+  question: Classify both details in order. First, “The author pieces together a route using receipts and photographs” Second, “A note says that the order of two events is
+    uncertain” Use two reference terms separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
   answer: Reconstruction / Disclosure
-  explanation: The defining feature of reconstruction is the following. Scene pieced together from available accounts. The defining feature of disclosure is the following. Explicit account
-    of a limitation or editorial choice.
+  explanation: The defining feature of reconstruction is the following. Scene pieced together from available accounts. The defining feature of disclosure is the following.
+    Explicit account of a limitation or editorial choice.
   concept: Reconstruction
   variant: true
   type: identification
 - id: contrast-4-8
   difficulty: hard
-  question: Classify both details in order. First, “The narrator remembers a distant whistle” Second, “The author pieces together a route using receipts and photographs” Use two reference
-    terms separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
+  question: Classify both details in order. First, “The narrator remembers a distant whistle” Second, “The author pieces together a route using receipts and photographs” Use
+    two reference terms separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
   answer: Recollection / Reconstruction
-  explanation: The defining feature of recollection is the following. Detail drawn from remembered experience. The defining feature of reconstruction is the following. Scene pieced together
-    from available accounts.
+  explanation: The defining feature of recollection is the following. Detail drawn from remembered experience. The defining feature of reconstruction is the following. Scene
+    pieced together from available accounts.
   concept: Recollection
   variant: true
   type: identification
 - id: contrast-8-1
   difficulty: hard
-  question: Classify both details in order. First, “The author pieces together a route using receipts and photographs” Second, “A stamped receipt verifies the price” Use two reference
-    terms separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
+  question: Classify both details in order. First, “The author pieces together a route using receipts and photographs” Second, “A stamped receipt verifies the price” Use two
+    reference terms separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
   answer: Reconstruction / Documentary evidence
   explanation: The defining feature of reconstruction is the following. Scene pieced together from available accounts. The defining feature of documentary evidence is the following.
     Contemporaneous record supporting a detail.
@@ -642,171 +644,171 @@ quiz:
   type: identification
 - id: contrast-0-11
   difficulty: hard
-  question: Classify both details in order. First, “A dated ticket establishes the departure time” Second, “A note informs readers that dialogue is paraphrased” Use two reference terms
-    separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
+  question: Classify both details in order. First, “A dated ticket establishes the departure time” Second, “A note informs readers that dialogue is paraphrased” Use two reference
+    terms separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
   answer: Documentary evidence / Disclosure
-  explanation: The defining feature of documentary evidence is the following. Contemporaneous record supporting a detail. The defining feature of disclosure is the following. Explicit
-    account of a limitation or editorial choice.
+  explanation: The defining feature of documentary evidence is the following. Contemporaneous record supporting a detail. The defining feature of disclosure is the following.
+    Explicit account of a limitation or editorial choice.
   concept: Documentary evidence
   variant: true
   type: identification
 - id: contrast-11-2
   difficulty: hard
-  question: Classify both details in order. First, “A note informs readers that dialogue is paraphrased” Second, “The original register records the birth date” Use two reference terms
-    separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
+  question: Classify both details in order. First, “A note informs readers that dialogue is paraphrased” Second, “The original register records the birth date” Use two reference
+    terms separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
   answer: Disclosure / Documentary evidence
-  explanation: The defining feature of disclosure is the following. Explicit account of a limitation or editorial choice. The defining feature of documentary evidence is the following.
-    Contemporaneous record supporting a detail.
+  explanation: The defining feature of disclosure is the following. Explicit account of a limitation or editorial choice. The defining feature of documentary evidence is the
+    following. Contemporaneous record supporting a detail.
   concept: Disclosure
   variant: true
   type: identification
 - id: contrast-1-5
   difficulty: hard
-  question: Classify both details in order. First, “A stamped receipt verifies the price” Second, “A childhood smell returns to the writer’s memory” Use two reference terms separated
-    by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
+  question: Classify both details in order. First, “A stamped receipt verifies the price” Second, “A childhood smell returns to the writer’s memory” Use two reference terms
+    separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
   answer: Documentary evidence / Recollection
-  explanation: The defining feature of documentary evidence is the following. Contemporaneous record supporting a detail. The defining feature of recollection is the following. Detail
-    drawn from remembered experience.
+  explanation: The defining feature of documentary evidence is the following. Contemporaneous record supporting a detail. The defining feature of recollection is the following.
+    Detail drawn from remembered experience.
   concept: Documentary evidence
   variant: true
   type: identification
 - id: contrast-0-10
   difficulty: hard
-  question: Classify both details in order. First, “A dated ticket establishes the departure time” Second, “An author’s note acknowledges invented pseudonyms” Use two reference terms
-    separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
+  question: Classify both details in order. First, “A dated ticket establishes the departure time” Second, “An author’s note acknowledges invented pseudonyms” Use two reference
+    terms separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
   answer: Documentary evidence / Disclosure
-  explanation: The defining feature of documentary evidence is the following. Contemporaneous record supporting a detail. The defining feature of disclosure is the following. Explicit
-    account of a limitation or editorial choice.
+  explanation: The defining feature of documentary evidence is the following. Contemporaneous record supporting a detail. The defining feature of disclosure is the following.
+    Explicit account of a limitation or editorial choice.
   concept: Documentary evidence
   variant: true
   type: identification
 - id: contrast-10-4
   difficulty: hard
-  question: Classify both details in order. First, “An author’s note acknowledges invented pseudonyms” Second, “The narrator remembers a distant whistle” Use two reference terms separated
-    by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
+  question: Classify both details in order. First, “An author’s note acknowledges invented pseudonyms” Second, “The narrator remembers a distant whistle” Use two reference
+    terms separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
   answer: Disclosure / Recollection
-  explanation: The defining feature of disclosure is the following. Explicit account of a limitation or editorial choice. The defining feature of recollection is the following. Detail
-    drawn from remembered experience.
+  explanation: The defining feature of disclosure is the following. Explicit account of a limitation or editorial choice. The defining feature of recollection is the following.
+    Detail drawn from remembered experience.
   concept: Disclosure
   variant: true
   type: identification
 - id: contrast-11-1
   difficulty: hard
-  question: Classify both details in order. First, “A note informs readers that dialogue is paraphrased” Second, “A stamped receipt verifies the price” Use two reference terms separated
-    by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
+  question: Classify both details in order. First, “A note informs readers that dialogue is paraphrased” Second, “A stamped receipt verifies the price” Use two reference terms
+    separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
   answer: Disclosure / Documentary evidence
-  explanation: The defining feature of disclosure is the following. Explicit account of a limitation or editorial choice. The defining feature of documentary evidence is the following.
-    Contemporaneous record supporting a detail.
+  explanation: The defining feature of disclosure is the following. Explicit account of a limitation or editorial choice. The defining feature of documentary evidence is the
+    following. Contemporaneous record supporting a detail.
   concept: Disclosure
   variant: true
   type: identification
 - id: contrast-0-8
   difficulty: hard
-  question: Classify both details in order. First, “A dated ticket establishes the departure time” Second, “The author pieces together a route using receipts and photographs” Use two
-    reference terms separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
+  question: Classify both details in order. First, “A dated ticket establishes the departure time” Second, “The author pieces together a route using receipts and photographs”
+    Use two reference terms separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
   answer: Documentary evidence / Reconstruction
-  explanation: The defining feature of documentary evidence is the following. Contemporaneous record supporting a detail. The defining feature of reconstruction is the following. Scene
-    pieced together from available accounts.
+  explanation: The defining feature of documentary evidence is the following. Contemporaneous record supporting a detail. The defining feature of reconstruction is the following.
+    Scene pieced together from available accounts.
   concept: Documentary evidence
   variant: true
   type: identification
 - id: contrast-6-11
   difficulty: hard
-  question: Classify both details in order. First, “Two interviews and a map are combined to describe a route” Second, “A note informs readers that dialogue is paraphrased” Use two reference
-    terms separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
+  question: Classify both details in order. First, “Two interviews and a map are combined to describe a route” Second, “A note informs readers that dialogue is paraphrased”
+    Use two reference terms separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
   answer: Reconstruction / Disclosure
-  explanation: The defining feature of reconstruction is the following. Scene pieced together from available accounts. The defining feature of disclosure is the following. Explicit account
-    of a limitation or editorial choice.
+  explanation: The defining feature of reconstruction is the following. Scene pieced together from available accounts. The defining feature of disclosure is the following.
+    Explicit account of a limitation or editorial choice.
   concept: Reconstruction
   variant: true
   type: identification
 - id: contrast-9-1
   difficulty: hard
-  question: Classify both details in order. First, “A note says that the order of two events is uncertain” Second, “A stamped receipt verifies the price” Use two reference terms separated
-    by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
+  question: Classify both details in order. First, “A note says that the order of two events is uncertain” Second, “A stamped receipt verifies the price” Use two reference
+    terms separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
   answer: Disclosure / Documentary evidence
-  explanation: The defining feature of disclosure is the following. Explicit account of a limitation or editorial choice. The defining feature of documentary evidence is the following.
-    Contemporaneous record supporting a detail.
+  explanation: The defining feature of disclosure is the following. Explicit account of a limitation or editorial choice. The defining feature of documentary evidence is the
+    following. Contemporaneous record supporting a detail.
   concept: Disclosure
   variant: true
   type: identification
 - id: contrast-7-9
   difficulty: hard
-  question: Classify both details in order. First, “A scene combines three witnesses’ timelines” Second, “A note says that the order of two events is uncertain” Use two reference terms
-    separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
+  question: Classify both details in order. First, “A scene combines three witnesses’ timelines” Second, “A note says that the order of two events is uncertain” Use two reference
+    terms separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
   answer: Reconstruction / Disclosure
-  explanation: The defining feature of reconstruction is the following. Scene pieced together from available accounts. The defining feature of disclosure is the following. Explicit account
-    of a limitation or editorial choice.
+  explanation: The defining feature of reconstruction is the following. Scene pieced together from available accounts. The defining feature of disclosure is the following.
+    Explicit account of a limitation or editorial choice.
   concept: Reconstruction
   variant: true
   type: identification
 - id: contrast-3-6
   difficulty: hard
-  question: Classify both details in order. First, “The writer remembers the smell of rain at the stop” Second, “Two interviews and a map are combined to describe a route” Use two reference
-    terms separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
+  question: Classify both details in order. First, “The writer remembers the smell of rain at the stop” Second, “Two interviews and a map are combined to describe a route”
+    Use two reference terms separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
   answer: Recollection / Reconstruction
-  explanation: The defining feature of recollection is the following. Detail drawn from remembered experience. The defining feature of reconstruction is the following. Scene pieced together
-    from available accounts.
+  explanation: The defining feature of recollection is the following. Detail drawn from remembered experience. The defining feature of reconstruction is the following. Scene
+    pieced together from available accounts.
   concept: Recollection
   variant: true
   type: identification
 - id: contrast-3-9
   difficulty: hard
-  question: Classify both details in order. First, “The writer remembers the smell of rain at the stop” Second, “A note says that the order of two events is uncertain” Use two reference
-    terms separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
+  question: Classify both details in order. First, “The writer remembers the smell of rain at the stop” Second, “A note says that the order of two events is uncertain” Use
+    two reference terms separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
   answer: Recollection / Disclosure
-  explanation: The defining feature of recollection is the following. Detail drawn from remembered experience. The defining feature of disclosure is the following. Explicit account of
-    a limitation or editorial choice.
+  explanation: The defining feature of recollection is the following. Detail drawn from remembered experience. The defining feature of disclosure is the following. Explicit
+    account of a limitation or editorial choice.
   concept: Recollection
   variant: true
   type: identification
 - id: contrast-7-5
   difficulty: hard
-  question: Classify both details in order. First, “A scene combines three witnesses’ timelines” Second, “A childhood smell returns to the writer’s memory” Use two reference terms separated
-    by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
+  question: Classify both details in order. First, “A scene combines three witnesses’ timelines” Second, “A childhood smell returns to the writer’s memory” Use two reference
+    terms separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
   answer: Reconstruction / Recollection
-  explanation: The defining feature of reconstruction is the following. Scene pieced together from available accounts. The defining feature of recollection is the following. Detail drawn
-    from remembered experience.
+  explanation: The defining feature of reconstruction is the following. Scene pieced together from available accounts. The defining feature of recollection is the following.
+    Detail drawn from remembered experience.
   concept: Reconstruction
   variant: true
   type: identification
 - id: contrast-8-5
   difficulty: hard
-  question: Classify both details in order. First, “The author pieces together a route using receipts and photographs” Second, “A childhood smell returns to the writer’s memory” Use
-    two reference terms separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
+  question: Classify both details in order. First, “The author pieces together a route using receipts and photographs” Second, “A childhood smell returns to the writer’s memory”
+    Use two reference terms separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
   answer: Reconstruction / Recollection
-  explanation: The defining feature of reconstruction is the following. Scene pieced together from available accounts. The defining feature of recollection is the following. Detail drawn
-    from remembered experience.
+  explanation: The defining feature of reconstruction is the following. Scene pieced together from available accounts. The defining feature of recollection is the following.
+    Detail drawn from remembered experience.
   concept: Reconstruction
   variant: true
   type: identification
 - id: contrast-0-4
   difficulty: hard
-  question: Classify both details in order. First, “A dated ticket establishes the departure time” Second, “The narrator remembers a distant whistle” Use two reference terms separated
-    by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
+  question: Classify both details in order. First, “A dated ticket establishes the departure time” Second, “The narrator remembers a distant whistle” Use two reference terms
+    separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
   answer: Documentary evidence / Recollection
-  explanation: The defining feature of documentary evidence is the following. Contemporaneous record supporting a detail. The defining feature of recollection is the following. Detail
-    drawn from remembered experience.
+  explanation: The defining feature of documentary evidence is the following. Contemporaneous record supporting a detail. The defining feature of recollection is the following.
+    Detail drawn from remembered experience.
   concept: Documentary evidence
   variant: true
   type: identification
 - id: contrast-11-7
   difficulty: hard
-  question: Classify both details in order. First, “A note informs readers that dialogue is paraphrased” Second, “A scene combines three witnesses’ timelines” Use two reference terms
-    separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
+  question: Classify both details in order. First, “A note informs readers that dialogue is paraphrased” Second, “A scene combines three witnesses’ timelines” Use two reference
+    terms separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
   answer: Disclosure / Reconstruction
-  explanation: The defining feature of disclosure is the following. Explicit account of a limitation or editorial choice. The defining feature of reconstruction is the following. Scene
-    pieced together from available accounts.
+  explanation: The defining feature of disclosure is the following. Explicit account of a limitation or editorial choice. The defining feature of reconstruction is the following.
+    Scene pieced together from available accounts.
   concept: Disclosure
   variant: true
   type: identification
 - id: contrast-9-0
   difficulty: hard
-  question: Classify both details in order. First, “A note says that the order of two events is uncertain” Second, “A dated ticket establishes the departure time” Use two reference terms
-    separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
+  question: Classify both details in order. First, “A note says that the order of two events is uncertain” Second, “A dated ticket establishes the departure time” Use two reference
+    terms separated by / . Choose from Documentary evidence, Recollection, Reconstruction, Disclosure.
   answer: Disclosure / Documentary evidence
-  explanation: The defining feature of disclosure is the following. Explicit account of a limitation or editorial choice. The defining feature of documentary evidence is the following.
-    Contemporaneous record supporting a detail.
+  explanation: The defining feature of disclosure is the following. Explicit account of a limitation or editorial choice. The defining feature of documentary evidence is the
+    following. Contemporaneous record supporting a detail.
   concept: Disclosure
   variant: true
   type: identification
@@ -816,43 +818,34 @@ contexts:
 - senior_high
 capabilities:
   assessments: true
-version: 2026.12.16-r3
+version: 2026.12.16-r4
 curriculum_code: DepEd SHS · subject crosswalk
 semester: Flexible review
-minutes: 25
+minutes: 13
 prerequisites:
 - creative-writing
 verified_by: HALLWENG
 last_verified: '2026-12-16'
-verification_scope: Editorial build and structural checks only
+verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
 sources:
 - https://www.deped.gov.ph/wp-content/uploads/5_4_2026_SSHS-Key-Features.pdf
 - HALLWENG original examples and exercises
 license: CC BY-NC-SA 4.0
-changelog: Expanded review and checks
+changelog: New worked analysis and transfer examples
 ---
 
-## Reading the evidence
+## When two memories place the rain on different days
 
-Literary techniques can organize factual experience. Readers need to know whether a scene rests on records, direct memory or a reconstruction assembled later.
+A writer remembers rain during a family move. A relative remembers a dry afternoon. A dated receipt confirms the truck rental and a photograph shows wet boxes without reliable timing. List what each record can establish. Wet cardboard is consistent with rain but leaves open when and how it became wet.
 
-Use the following sequence to turn a first impression into a defensible interpretation.
+A defensible sentence is “I remember the boxes arriving damp, although my cousin remembers clear skies.” Acknowledge the conflict if it affects the story. Avoid assigning a relative invented dialogue for dramatic effect. Before publishing, consider whether identifying an individual is necessary and whether the person understands the intended audience.
 
-**Inventory evidence → distinguish memory from record → disclose uncertainty**
-
-## A close comparison
+## Documentary evidence and recollection
 
 Consider “A stamped receipt verifies the price” alongside “The narrator remembers a distant whistle”. The first is an example of {{Documentary evidence|Contemporaneous record supporting a detail.}}. The second illustrates **Recollection**. Detail drawn from remembered experience.
 
-## Test a competing interpretation
-
-Compare “A scene combines three witnesses’ timelines” and “An author’s note acknowledges invented pseudonyms”. Explain why reversing their labels weakens the interpretation.
-
-- The defining feature of reconstruction is the following. Scene pieced together from available accounts. Apply this test to the first detail.
-- The defining feature of disclosure is the following. Explicit account of a limitation or editorial choice. The second detail supports that description.
-
-## Where the rule stops
+Compare “A scene combines three witnesses’ timelines” and “An author’s note acknowledges invented pseudonyms”. The first illustrates reconstruction and the second illustrates disclosure.
 
 An exact quotation suggests access to exact words. Paraphrase uncertain speech and identify its basis.
 
-In a written response, quote the smallest decisive detail, name the principle it illustrates and explain what extra evidence would change your interpretation. The ordered-pair drills use the reference labels exactly.
+Make two columns for the move, one for dated records and one for remembered sensory details. A rental date belongs in the first column. The smell of damp cardboard may belong in the second. Neither column deserves automatic priority for every question. The receipt is stronger evidence for the date, while the remembered detail can communicate the experience if its source remains clear.

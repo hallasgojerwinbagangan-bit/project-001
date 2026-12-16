@@ -5,16 +5,12 @@ subject: HUMSS
 pillar: academics
 summary: A mural at a transport terminal has a material surface, a location and an audience. Connect a visible choice to its effect before proposing a cultural interpretation.
 objectives:
-- Describe a feature → relate it to its site → justify interpretation
-- Distinguish medium from site specificity.
-- Use evidence to compare repetition and participation.
+- Relate the formal structure of a fictional Philippine mural to audience movement.
+- Describe a feature, then relate it to its site, then justify interpretation.
 formulas:
-- name: Decision sequence
+- name: A mural changes when the route changes
   expr: Describe a feature → relate it to its site → justify interpretation
-  when: Use the steps to interpret an unfamiliar example before selecting its label.
-- name: Contrast check
-  expr: Detail → defining feature → strongest competing label
-  when: Use when two interpretations seem plausible. Name the feature that separates them.
+  when: Relate the formal structure of a fictional Philippine mural to audience movement.
 key_terms:
 - term: Medium
   definition: Material or channel an artist works through.
@@ -24,6 +20,12 @@ key_terms:
   definition: Return of a visual element to create structure.
 - term: Participation
   definition: Audience contribution to the making or meaning of a work.
+- term: Composition
+  definition: Arrangement of visual elements within a work.
+- term: Motif
+  definition: Recognizable element recurring across a design.
+- term: Reception
+  definition: Ways particular audiences encounter and interpret a work.
 worked_problems:
 - id: case-1
   problem: Which concept best fits this detail? “The work combines acrylic paint with woven scraps”
@@ -267,8 +269,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Commuters add their own destinations to the installation” Second, “The design fits the exact outline of a neighborhood riverbank”
   answer: A
-  explanation: The defining feature of participation is the following. Audience contribution to the making or meaning of a work. The defining feature of site specificity is the following.
-    Dependence of a work on its particular setting.
+  explanation: The defining feature of participation is the following. Audience contribution to the making or meaning of a work. The defining feature of site specificity is
+    the following. Dependence of a work on its particular setting.
   concept: Participation
   variant: true
   choices:
@@ -291,10 +293,11 @@ quiz:
   - D. Medium / Site specificity
 - id: contrast-9-3
   difficulty: medium
-  question: Classify both details in order. First, “Commuters add their own destinations to the installation” Second, “The painted route follows the actual path through the terminal”
+  question: Classify both details in order. First, “Commuters add their own destinations to the installation” Second, “The painted route follows the actual path through the
+    terminal”
   answer: B
-  explanation: The defining feature of participation is the following. Audience contribution to the making or meaning of a work. The defining feature of site specificity is the following.
-    Dependence of a work on its particular setting.
+  explanation: The defining feature of participation is the following. Audience contribution to the making or meaning of a work. The defining feature of site specificity is
+    the following. Dependence of a work on its particular setting.
   concept: Participation
   variant: true
   choices:
@@ -306,8 +309,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “A maker chooses reclaimed metal as the material” Second, “The artist repeats a wheel shape across six panels”
   answer: A
-  explanation: The defining feature of medium is the following. Material or channel an artist works through. The defining feature of repetition is the following. Return of a visual element
-    to create structure.
+  explanation: The defining feature of medium is the following. Material or channel an artist works through. The defining feature of repetition is the following. Return of
+    a visual element to create structure.
   concept: Medium
   variant: true
   choices:
@@ -319,8 +322,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Visitors arrange movable pieces to finish the exhibit” Second, “A maker chooses reclaimed metal as the material”
   answer: C
-  explanation: The defining feature of participation is the following. Audience contribution to the making or meaning of a work. The defining feature of medium is the following. Material
-    or channel an artist works through.
+  explanation: The defining feature of participation is the following. Audience contribution to the making or meaning of a work. The defining feature of medium is the following.
+    Material or channel an artist works through.
   concept: Participation
   variant: true
   choices:
@@ -332,8 +335,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Families supply recorded stories for the final work” Second, “A maker chooses reclaimed metal as the material”
   answer: C
-  explanation: The defining feature of participation is the following. Audience contribution to the making or meaning of a work. The defining feature of medium is the following. Material
-    or channel an artist works through.
+  explanation: The defining feature of participation is the following. Audience contribution to the making or meaning of a work. The defining feature of medium is the following.
+    Material or channel an artist works through.
   concept: Participation
   variant: true
   choices:
@@ -345,8 +348,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “The artist repeats a wheel shape across six panels” Second, “Visitors arrange movable pieces to finish the exhibit”
   answer: B
-  explanation: The defining feature of repetition is the following. Return of a visual element to create structure. The defining feature of participation is the following. Audience contribution
-    to the making or meaning of a work.
+  explanation: The defining feature of repetition is the following. Return of a visual element to create structure. The defining feature of participation is the following.
+    Audience contribution to the making or meaning of a work.
   concept: Repetition
   variant: true
   choices:
@@ -358,8 +361,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “The design fits the exact outline of a neighborhood riverbank” Second, “The artist repeats a wheel shape across six panels”
   answer: D
-  explanation: The defining feature of site specificity is the following. Dependence of a work on its particular setting. The defining feature of repetition is the following. Return
-    of a visual element to create structure.
+  explanation: The defining feature of site specificity is the following. Dependence of a work on its particular setting. The defining feature of repetition is the following.
+    Return of a visual element to create structure.
   concept: Site specificity
   variant: true
   choices:
@@ -371,8 +374,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “The same red triangle appears at every corner” Second, “The design fits the exact outline of a neighborhood riverbank”
   answer: B
-  explanation: The defining feature of repetition is the following. Return of a visual element to create structure. The defining feature of site specificity is the following. Dependence
-    of a work on its particular setting.
+  explanation: The defining feature of repetition is the following. Return of a visual element to create structure. The defining feature of site specificity is the following.
+    Dependence of a work on its particular setting.
   concept: Repetition
   variant: true
   choices:
@@ -384,8 +387,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “The painted route follows the actual path through the terminal” Second, “A recurring rhythm of dots links the panels”
   answer: A
-  explanation: The defining feature of site specificity is the following. Dependence of a work on its particular setting. The defining feature of repetition is the following. Return
-    of a visual element to create structure.
+  explanation: The defining feature of site specificity is the following. Dependence of a work on its particular setting. The defining feature of repetition is the following.
+    Return of a visual element to create structure.
   concept: Site specificity
   variant: true
   choices:
@@ -395,10 +398,11 @@ quiz:
   - D. Site specificity / Participation
 - id: contrast-11-4
   difficulty: medium
-  question: Classify both details in order. First, “Visitors arrange movable pieces to finish the exhibit” Second, “An installation aligns with shadows from this plaza’s clock tower”
+  question: Classify both details in order. First, “Visitors arrange movable pieces to finish the exhibit” Second, “An installation aligns with shadows from this plaza’s clock
+    tower”
   answer: B
-  explanation: The defining feature of participation is the following. Audience contribution to the making or meaning of a work. The defining feature of site specificity is the following.
-    Dependence of a work on its particular setting.
+  explanation: The defining feature of participation is the following. Audience contribution to the making or meaning of a work. The defining feature of site specificity is
+    the following. Dependence of a work on its particular setting.
   concept: Participation
   variant: true
   choices:
@@ -410,8 +414,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “A recurring rhythm of dots links the panels” Second, “The portrait uses ink on handmade paper”
   answer: C
-  explanation: The defining feature of repetition is the following. Return of a visual element to create structure. The defining feature of medium is the following. Material or channel
-    an artist works through.
+  explanation: The defining feature of repetition is the following. Return of a visual element to create structure. The defining feature of medium is the following. Material
+    or channel an artist works through.
   concept: Repetition
   variant: true
   choices:
@@ -423,8 +427,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Commuters add their own destinations to the installation” Second, “A maker chooses reclaimed metal as the material”
   answer: B
-  explanation: The defining feature of participation is the following. Audience contribution to the making or meaning of a work. The defining feature of medium is the following. Material
-    or channel an artist works through.
+  explanation: The defining feature of participation is the following. Audience contribution to the making or meaning of a work. The defining feature of medium is the following.
+    Material or channel an artist works through.
   concept: Participation
   variant: true
   choices:
@@ -449,8 +453,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “The painted route follows the actual path through the terminal” Second, “The work combines acrylic paint with woven scraps”
   answer: A
-  explanation: The defining feature of site specificity is the following. Dependence of a work on its particular setting. The defining feature of medium is the following. Material or
-    channel an artist works through.
+  explanation: The defining feature of site specificity is the following. Dependence of a work on its particular setting. The defining feature of medium is the following. Material
+    or channel an artist works through.
   concept: Site specificity
   variant: true
   choices:
@@ -460,10 +464,11 @@ quiz:
   - D. Site specificity / Participation
 - id: contrast-3-10
   difficulty: medium
-  question: Classify both details in order. First, “The painted route follows the actual path through the terminal” Second, “Families supply recorded stories for the final work”
+  question: Classify both details in order. First, “The painted route follows the actual path through the terminal” Second, “Families supply recorded stories for the final
+    work”
   answer: C
-  explanation: The defining feature of site specificity is the following. Dependence of a work on its particular setting. The defining feature of participation is the following. Audience
-    contribution to the making or meaning of a work.
+  explanation: The defining feature of site specificity is the following. Dependence of a work on its particular setting. The defining feature of participation is the following.
+    Audience contribution to the making or meaning of a work.
   concept: Site specificity
   variant: true
   choices:
@@ -475,8 +480,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Commuters add their own destinations to the installation” Second, “The work combines acrylic paint with woven scraps”
   answer: A
-  explanation: The defining feature of participation is the following. Audience contribution to the making or meaning of a work. The defining feature of medium is the following. Material
-    or channel an artist works through.
+  explanation: The defining feature of participation is the following. Audience contribution to the making or meaning of a work. The defining feature of medium is the following.
+    Material or channel an artist works through.
   concept: Participation
   variant: true
   choices:
@@ -488,8 +493,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “An installation aligns with shadows from this plaza’s clock tower” Second, “A recurring rhythm of dots links the panels”
   answer: A
-  explanation: The defining feature of site specificity is the following. Dependence of a work on its particular setting. The defining feature of repetition is the following. Return
-    of a visual element to create structure.
+  explanation: The defining feature of site specificity is the following. Dependence of a work on its particular setting. The defining feature of repetition is the following.
+    Return of a visual element to create structure.
   concept: Site specificity
   variant: true
   choices:
@@ -501,8 +506,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Families supply recorded stories for the final work” Second, “The work combines acrylic paint with woven scraps”
   answer: B
-  explanation: The defining feature of participation is the following. Audience contribution to the making or meaning of a work. The defining feature of medium is the following. Material
-    or channel an artist works through.
+  explanation: The defining feature of participation is the following. Audience contribution to the making or meaning of a work. The defining feature of medium is the following.
+    Material or channel an artist works through.
   concept: Participation
   variant: true
   choices:
@@ -512,108 +517,108 @@ quiz:
   - D. Site specificity / Medium
 - id: contrast-1-3
   difficulty: hard
-  question: Classify both details in order. First, “A maker chooses reclaimed metal as the material” Second, “The painted route follows the actual path through the terminal” Use two
-    reference terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
+  question: Classify both details in order. First, “A maker chooses reclaimed metal as the material” Second, “The painted route follows the actual path through the terminal”
+    Use two reference terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
   answer: Medium / Site specificity
-  explanation: The defining feature of medium is the following. Material or channel an artist works through. The defining feature of site specificity is the following. Dependence of
-    a work on its particular setting.
+  explanation: The defining feature of medium is the following. Material or channel an artist works through. The defining feature of site specificity is the following. Dependence
+    of a work on its particular setting.
   concept: Medium
   variant: true
   type: identification
 - id: contrast-4-0
   difficulty: hard
-  question: Classify both details in order. First, “An installation aligns with shadows from this plaza’s clock tower” Second, “The work combines acrylic paint with woven scraps” Use
-    two reference terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
+  question: Classify both details in order. First, “An installation aligns with shadows from this plaza’s clock tower” Second, “The work combines acrylic paint with woven scraps”
+    Use two reference terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
   answer: Site specificity / Medium
-  explanation: The defining feature of site specificity is the following. Dependence of a work on its particular setting. The defining feature of medium is the following. Material or
-    channel an artist works through.
+  explanation: The defining feature of site specificity is the following. Dependence of a work on its particular setting. The defining feature of medium is the following. Material
+    or channel an artist works through.
   concept: Site specificity
   variant: true
   type: identification
 - id: contrast-2-10
   difficulty: hard
-  question: Classify both details in order. First, “The portrait uses ink on handmade paper” Second, “Families supply recorded stories for the final work” Use two reference terms separated
-    by / . Choose from Medium, Site specificity, Repetition, Participation.
+  question: Classify both details in order. First, “The portrait uses ink on handmade paper” Second, “Families supply recorded stories for the final work” Use two reference
+    terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
   answer: Medium / Participation
-  explanation: The defining feature of medium is the following. Material or channel an artist works through. The defining feature of participation is the following. Audience contribution
-    to the making or meaning of a work.
+  explanation: The defining feature of medium is the following. Material or channel an artist works through. The defining feature of participation is the following. Audience
+    contribution to the making or meaning of a work.
   concept: Medium
   variant: true
   type: identification
 - id: contrast-6-3
   difficulty: hard
-  question: Classify both details in order. First, “The artist repeats a wheel shape across six panels” Second, “The painted route follows the actual path through the terminal” Use two
-    reference terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
+  question: Classify both details in order. First, “The artist repeats a wheel shape across six panels” Second, “The painted route follows the actual path through the terminal”
+    Use two reference terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
   answer: Repetition / Site specificity
-  explanation: The defining feature of repetition is the following. Return of a visual element to create structure. The defining feature of site specificity is the following. Dependence
-    of a work on its particular setting.
+  explanation: The defining feature of repetition is the following. Return of a visual element to create structure. The defining feature of site specificity is the following.
+    Dependence of a work on its particular setting.
   concept: Repetition
   variant: true
   type: identification
 - id: contrast-5-2
   difficulty: hard
-  question: Classify both details in order. First, “The design fits the exact outline of a neighborhood riverbank” Second, “The portrait uses ink on handmade paper” Use two reference
-    terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
+  question: Classify both details in order. First, “The design fits the exact outline of a neighborhood riverbank” Second, “The portrait uses ink on handmade paper” Use two
+    reference terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
   answer: Site specificity / Medium
-  explanation: The defining feature of site specificity is the following. Dependence of a work on its particular setting. The defining feature of medium is the following. Material or
-    channel an artist works through.
+  explanation: The defining feature of site specificity is the following. Dependence of a work on its particular setting. The defining feature of medium is the following. Material
+    or channel an artist works through.
   concept: Site specificity
   variant: true
   type: identification
 - id: contrast-1-5
   difficulty: hard
-  question: Classify both details in order. First, “A maker chooses reclaimed metal as the material” Second, “The design fits the exact outline of a neighborhood riverbank” Use two reference
-    terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
+  question: Classify both details in order. First, “A maker chooses reclaimed metal as the material” Second, “The design fits the exact outline of a neighborhood riverbank”
+    Use two reference terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
   answer: Medium / Site specificity
-  explanation: The defining feature of medium is the following. Material or channel an artist works through. The defining feature of site specificity is the following. Dependence of
-    a work on its particular setting.
+  explanation: The defining feature of medium is the following. Material or channel an artist works through. The defining feature of site specificity is the following. Dependence
+    of a work on its particular setting.
   concept: Medium
   variant: true
   type: identification
 - id: contrast-6-0
   difficulty: hard
-  question: Classify both details in order. First, “The artist repeats a wheel shape across six panels” Second, “The work combines acrylic paint with woven scraps” Use two reference
-    terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
+  question: Classify both details in order. First, “The artist repeats a wheel shape across six panels” Second, “The work combines acrylic paint with woven scraps” Use two
+    reference terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
   answer: Repetition / Medium
-  explanation: The defining feature of repetition is the following. Return of a visual element to create structure. The defining feature of medium is the following. Material or channel
-    an artist works through.
+  explanation: The defining feature of repetition is the following. Return of a visual element to create structure. The defining feature of medium is the following. Material
+    or channel an artist works through.
   concept: Repetition
   variant: true
   type: identification
 - id: contrast-8-1
   difficulty: hard
-  question: Classify both details in order. First, “A recurring rhythm of dots links the panels” Second, “A maker chooses reclaimed metal as the material” Use two reference terms separated
-    by / . Choose from Medium, Site specificity, Repetition, Participation.
+  question: Classify both details in order. First, “A recurring rhythm of dots links the panels” Second, “A maker chooses reclaimed metal as the material” Use two reference
+    terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
   answer: Repetition / Medium
-  explanation: The defining feature of repetition is the following. Return of a visual element to create structure. The defining feature of medium is the following. Material or channel
-    an artist works through.
+  explanation: The defining feature of repetition is the following. Return of a visual element to create structure. The defining feature of medium is the following. Material
+    or channel an artist works through.
   concept: Repetition
   variant: true
   type: identification
 - id: contrast-2-7
   difficulty: hard
-  question: Classify both details in order. First, “The portrait uses ink on handmade paper” Second, “The same red triangle appears at every corner” Use two reference terms separated
-    by / . Choose from Medium, Site specificity, Repetition, Participation.
+  question: Classify both details in order. First, “The portrait uses ink on handmade paper” Second, “The same red triangle appears at every corner” Use two reference terms
+    separated by / . Choose from Medium, Site specificity, Repetition, Participation.
   answer: Medium / Repetition
-  explanation: The defining feature of medium is the following. Material or channel an artist works through. The defining feature of repetition is the following. Return of a visual element
-    to create structure.
+  explanation: The defining feature of medium is the following. Material or channel an artist works through. The defining feature of repetition is the following. Return of
+    a visual element to create structure.
   concept: Medium
   variant: true
   type: identification
 - id: contrast-2-3
   difficulty: hard
-  question: Classify both details in order. First, “The portrait uses ink on handmade paper” Second, “The painted route follows the actual path through the terminal” Use two reference
-    terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
+  question: Classify both details in order. First, “The portrait uses ink on handmade paper” Second, “The painted route follows the actual path through the terminal” Use two
+    reference terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
   answer: Medium / Site specificity
-  explanation: The defining feature of medium is the following. Material or channel an artist works through. The defining feature of site specificity is the following. Dependence of
-    a work on its particular setting.
+  explanation: The defining feature of medium is the following. Material or channel an artist works through. The defining feature of site specificity is the following. Dependence
+    of a work on its particular setting.
   concept: Medium
   variant: true
   type: identification
 - id: contrast-9-7
   difficulty: hard
-  question: Classify both details in order. First, “Commuters add their own destinations to the installation” Second, “The same red triangle appears at every corner” Use two reference
-    terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
+  question: Classify both details in order. First, “Commuters add their own destinations to the installation” Second, “The same red triangle appears at every corner” Use two
+    reference terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
   answer: Participation / Repetition
   explanation: The defining feature of participation is the following. Audience contribution to the making or meaning of a work. The defining feature of repetition is the following.
     Return of a visual element to create structure.
@@ -622,48 +627,48 @@ quiz:
   type: identification
 - id: contrast-5-8
   difficulty: hard
-  question: Classify both details in order. First, “The design fits the exact outline of a neighborhood riverbank” Second, “A recurring rhythm of dots links the panels” Use two reference
-    terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
+  question: Classify both details in order. First, “The design fits the exact outline of a neighborhood riverbank” Second, “A recurring rhythm of dots links the panels” Use
+    two reference terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
   answer: Site specificity / Repetition
-  explanation: The defining feature of site specificity is the following. Dependence of a work on its particular setting. The defining feature of repetition is the following. Return
-    of a visual element to create structure.
+  explanation: The defining feature of site specificity is the following. Dependence of a work on its particular setting. The defining feature of repetition is the following.
+    Return of a visual element to create structure.
   concept: Site specificity
   variant: true
   type: identification
 - id: contrast-0-8
   difficulty: hard
-  question: Classify both details in order. First, “The work combines acrylic paint with woven scraps” Second, “A recurring rhythm of dots links the panels” Use two reference terms separated
-    by / . Choose from Medium, Site specificity, Repetition, Participation.
+  question: Classify both details in order. First, “The work combines acrylic paint with woven scraps” Second, “A recurring rhythm of dots links the panels” Use two reference
+    terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
   answer: Medium / Repetition
-  explanation: The defining feature of medium is the following. Material or channel an artist works through. The defining feature of repetition is the following. Return of a visual element
-    to create structure.
+  explanation: The defining feature of medium is the following. Material or channel an artist works through. The defining feature of repetition is the following. Return of
+    a visual element to create structure.
   concept: Medium
   variant: true
   type: identification
 - id: contrast-5-10
   difficulty: hard
-  question: Classify both details in order. First, “The design fits the exact outline of a neighborhood riverbank” Second, “Families supply recorded stories for the final work” Use two
-    reference terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
+  question: Classify both details in order. First, “The design fits the exact outline of a neighborhood riverbank” Second, “Families supply recorded stories for the final work”
+    Use two reference terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
   answer: Site specificity / Participation
-  explanation: The defining feature of site specificity is the following. Dependence of a work on its particular setting. The defining feature of participation is the following. Audience
-    contribution to the making or meaning of a work.
+  explanation: The defining feature of site specificity is the following. Dependence of a work on its particular setting. The defining feature of participation is the following.
+    Audience contribution to the making or meaning of a work.
   concept: Site specificity
   variant: true
   type: identification
 - id: contrast-4-7
   difficulty: hard
-  question: Classify both details in order. First, “An installation aligns with shadows from this plaza’s clock tower” Second, “The same red triangle appears at every corner” Use two
-    reference terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
+  question: Classify both details in order. First, “An installation aligns with shadows from this plaza’s clock tower” Second, “The same red triangle appears at every corner”
+    Use two reference terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
   answer: Site specificity / Repetition
-  explanation: The defining feature of site specificity is the following. Dependence of a work on its particular setting. The defining feature of repetition is the following. Return
-    of a visual element to create structure.
+  explanation: The defining feature of site specificity is the following. Dependence of a work on its particular setting. The defining feature of repetition is the following.
+    Return of a visual element to create structure.
   concept: Site specificity
   variant: true
   type: identification
 - id: contrast-11-7
   difficulty: hard
-  question: Classify both details in order. First, “Visitors arrange movable pieces to finish the exhibit” Second, “The same red triangle appears at every corner” Use two reference terms
-    separated by / . Choose from Medium, Site specificity, Repetition, Participation.
+  question: Classify both details in order. First, “Visitors arrange movable pieces to finish the exhibit” Second, “The same red triangle appears at every corner” Use two reference
+    terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
   answer: Participation / Repetition
   explanation: The defining feature of participation is the following. Audience contribution to the making or meaning of a work. The defining feature of repetition is the following.
     Return of a visual element to create structure.
@@ -672,48 +677,48 @@ quiz:
   type: identification
 - id: contrast-11-2
   difficulty: hard
-  question: Classify both details in order. First, “Visitors arrange movable pieces to finish the exhibit” Second, “The portrait uses ink on handmade paper” Use two reference terms separated
-    by / . Choose from Medium, Site specificity, Repetition, Participation.
+  question: Classify both details in order. First, “Visitors arrange movable pieces to finish the exhibit” Second, “The portrait uses ink on handmade paper” Use two reference
+    terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
   answer: Participation / Medium
-  explanation: The defining feature of participation is the following. Audience contribution to the making or meaning of a work. The defining feature of medium is the following. Material
-    or channel an artist works through.
+  explanation: The defining feature of participation is the following. Audience contribution to the making or meaning of a work. The defining feature of medium is the following.
+    Material or channel an artist works through.
   concept: Participation
   variant: true
   type: identification
 - id: contrast-4-1
   difficulty: hard
-  question: Classify both details in order. First, “An installation aligns with shadows from this plaza’s clock tower” Second, “A maker chooses reclaimed metal as the material” Use two
-    reference terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
+  question: Classify both details in order. First, “An installation aligns with shadows from this plaza’s clock tower” Second, “A maker chooses reclaimed metal as the material”
+    Use two reference terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
   answer: Site specificity / Medium
-  explanation: The defining feature of site specificity is the following. Dependence of a work on its particular setting. The defining feature of medium is the following. Material or
-    channel an artist works through.
+  explanation: The defining feature of site specificity is the following. Dependence of a work on its particular setting. The defining feature of medium is the following. Material
+    or channel an artist works through.
   concept: Site specificity
   variant: true
   type: identification
 - id: contrast-4-2
   difficulty: hard
-  question: Classify both details in order. First, “An installation aligns with shadows from this plaza’s clock tower” Second, “The portrait uses ink on handmade paper” Use two reference
-    terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
+  question: Classify both details in order. First, “An installation aligns with shadows from this plaza’s clock tower” Second, “The portrait uses ink on handmade paper” Use
+    two reference terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
   answer: Site specificity / Medium
-  explanation: The defining feature of site specificity is the following. Dependence of a work on its particular setting. The defining feature of medium is the following. Material or
-    channel an artist works through.
+  explanation: The defining feature of site specificity is the following. Dependence of a work on its particular setting. The defining feature of medium is the following. Material
+    or channel an artist works through.
   concept: Site specificity
   variant: true
   type: identification
 - id: contrast-11-0
   difficulty: hard
-  question: Classify both details in order. First, “Visitors arrange movable pieces to finish the exhibit” Second, “The work combines acrylic paint with woven scraps” Use two reference
-    terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
+  question: Classify both details in order. First, “Visitors arrange movable pieces to finish the exhibit” Second, “The work combines acrylic paint with woven scraps” Use two
+    reference terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
   answer: Participation / Medium
-  explanation: The defining feature of participation is the following. Audience contribution to the making or meaning of a work. The defining feature of medium is the following. Material
-    or channel an artist works through.
+  explanation: The defining feature of participation is the following. Audience contribution to the making or meaning of a work. The defining feature of medium is the following.
+    Material or channel an artist works through.
   concept: Participation
   variant: true
   type: identification
 - id: contrast-11-8
   difficulty: hard
-  question: Classify both details in order. First, “Visitors arrange movable pieces to finish the exhibit” Second, “A recurring rhythm of dots links the panels” Use two reference terms
-    separated by / . Choose from Medium, Site specificity, Repetition, Participation.
+  question: Classify both details in order. First, “Visitors arrange movable pieces to finish the exhibit” Second, “A recurring rhythm of dots links the panels” Use two reference
+    terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
   answer: Participation / Repetition
   explanation: The defining feature of participation is the following. Audience contribution to the making or meaning of a work. The defining feature of repetition is the following.
     Return of a visual element to create structure.
@@ -722,18 +727,18 @@ quiz:
   type: identification
 - id: contrast-4-9
   difficulty: hard
-  question: Classify both details in order. First, “An installation aligns with shadows from this plaza’s clock tower” Second, “Commuters add their own destinations to the installation”
-    Use two reference terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
+  question: Classify both details in order. First, “An installation aligns with shadows from this plaza’s clock tower” Second, “Commuters add their own destinations to the
+    installation” Use two reference terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
   answer: Site specificity / Participation
-  explanation: The defining feature of site specificity is the following. Dependence of a work on its particular setting. The defining feature of participation is the following. Audience
-    contribution to the making or meaning of a work.
+  explanation: The defining feature of site specificity is the following. Dependence of a work on its particular setting. The defining feature of participation is the following.
+    Audience contribution to the making or meaning of a work.
   concept: Site specificity
   variant: true
   type: identification
 - id: contrast-9-8
   difficulty: hard
-  question: Classify both details in order. First, “Commuters add their own destinations to the installation” Second, “A recurring rhythm of dots links the panels” Use two reference
-    terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
+  question: Classify both details in order. First, “Commuters add their own destinations to the installation” Second, “A recurring rhythm of dots links the panels” Use two
+    reference terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
   answer: Participation / Repetition
   explanation: The defining feature of participation is the following. Audience contribution to the making or meaning of a work. The defining feature of repetition is the following.
     Return of a visual element to create structure.
@@ -742,71 +747,71 @@ quiz:
   type: identification
 - id: contrast-0-7
   difficulty: hard
-  question: Classify both details in order. First, “The work combines acrylic paint with woven scraps” Second, “The same red triangle appears at every corner” Use two reference terms
-    separated by / . Choose from Medium, Site specificity, Repetition, Participation.
+  question: Classify both details in order. First, “The work combines acrylic paint with woven scraps” Second, “The same red triangle appears at every corner” Use two reference
+    terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
   answer: Medium / Repetition
-  explanation: The defining feature of medium is the following. Material or channel an artist works through. The defining feature of repetition is the following. Return of a visual element
-    to create structure.
+  explanation: The defining feature of medium is the following. Material or channel an artist works through. The defining feature of repetition is the following. Return of
+    a visual element to create structure.
   concept: Medium
   variant: true
   type: identification
 - id: contrast-6-2
   difficulty: hard
-  question: Classify both details in order. First, “The artist repeats a wheel shape across six panels” Second, “The portrait uses ink on handmade paper” Use two reference terms separated
-    by / . Choose from Medium, Site specificity, Repetition, Participation.
+  question: Classify both details in order. First, “The artist repeats a wheel shape across six panels” Second, “The portrait uses ink on handmade paper” Use two reference
+    terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
   answer: Repetition / Medium
-  explanation: The defining feature of repetition is the following. Return of a visual element to create structure. The defining feature of medium is the following. Material or channel
-    an artist works through.
+  explanation: The defining feature of repetition is the following. Return of a visual element to create structure. The defining feature of medium is the following. Material
+    or channel an artist works through.
   concept: Repetition
   variant: true
   type: identification
 - id: contrast-7-3
   difficulty: hard
-  question: Classify both details in order. First, “The same red triangle appears at every corner” Second, “The painted route follows the actual path through the terminal” Use two reference
-    terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
+  question: Classify both details in order. First, “The same red triangle appears at every corner” Second, “The painted route follows the actual path through the terminal”
+    Use two reference terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
   answer: Repetition / Site specificity
-  explanation: The defining feature of repetition is the following. Return of a visual element to create structure. The defining feature of site specificity is the following. Dependence
-    of a work on its particular setting.
+  explanation: The defining feature of repetition is the following. Return of a visual element to create structure. The defining feature of site specificity is the following.
+    Dependence of a work on its particular setting.
   concept: Repetition
   variant: true
   type: identification
 - id: contrast-4-6
   difficulty: hard
-  question: Classify both details in order. First, “An installation aligns with shadows from this plaza’s clock tower” Second, “The artist repeats a wheel shape across six panels” Use
-    two reference terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
+  question: Classify both details in order. First, “An installation aligns with shadows from this plaza’s clock tower” Second, “The artist repeats a wheel shape across six
+    panels” Use two reference terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
   answer: Site specificity / Repetition
-  explanation: The defining feature of site specificity is the following. Dependence of a work on its particular setting. The defining feature of repetition is the following. Return
-    of a visual element to create structure.
+  explanation: The defining feature of site specificity is the following. Dependence of a work on its particular setting. The defining feature of repetition is the following.
+    Return of a visual element to create structure.
   concept: Site specificity
   variant: true
   type: identification
 - id: contrast-11-3
   difficulty: hard
-  question: Classify both details in order. First, “Visitors arrange movable pieces to finish the exhibit” Second, “The painted route follows the actual path through the terminal” Use
-    two reference terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
+  question: Classify both details in order. First, “Visitors arrange movable pieces to finish the exhibit” Second, “The painted route follows the actual path through the terminal”
+    Use two reference terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
   answer: Participation / Site specificity
-  explanation: The defining feature of participation is the following. Audience contribution to the making or meaning of a work. The defining feature of site specificity is the following.
-    Dependence of a work on its particular setting.
+  explanation: The defining feature of participation is the following. Audience contribution to the making or meaning of a work. The defining feature of site specificity is
+    the following. Dependence of a work on its particular setting.
   concept: Participation
   variant: true
   type: identification
 - id: contrast-0-5
   difficulty: hard
-  question: Classify both details in order. First, “The work combines acrylic paint with woven scraps” Second, “The design fits the exact outline of a neighborhood riverbank” Use two
-    reference terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
+  question: Classify both details in order. First, “The work combines acrylic paint with woven scraps” Second, “The design fits the exact outline of a neighborhood riverbank”
+    Use two reference terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
   answer: Medium / Site specificity
-  explanation: The defining feature of medium is the following. Material or channel an artist works through. The defining feature of site specificity is the following. Dependence of
-    a work on its particular setting.
+  explanation: The defining feature of medium is the following. Material or channel an artist works through. The defining feature of site specificity is the following. Dependence
+    of a work on its particular setting.
   concept: Medium
   variant: true
   type: identification
 - id: contrast-10-4
   difficulty: hard
-  question: Classify both details in order. First, “Families supply recorded stories for the final work” Second, “An installation aligns with shadows from this plaza’s clock tower” Use
-    two reference terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
+  question: Classify both details in order. First, “Families supply recorded stories for the final work” Second, “An installation aligns with shadows from this plaza’s clock
+    tower” Use two reference terms separated by / . Choose from Medium, Site specificity, Repetition, Participation.
   answer: Participation / Site specificity
-  explanation: The defining feature of participation is the following. Audience contribution to the making or meaning of a work. The defining feature of site specificity is the following.
-    Dependence of a work on its particular setting.
+  explanation: The defining feature of participation is the following. Audience contribution to the making or meaning of a work. The defining feature of site specificity is
+    the following. Dependence of a work on its particular setting.
   concept: Participation
   variant: true
   type: identification
@@ -816,43 +821,34 @@ contexts:
 - senior_high
 capabilities:
   assessments: true
-version: 2026.12.16-r3
+version: 2026.12.16-r4
 curriculum_code: DepEd SHS · subject crosswalk
 semester: Flexible review
-minutes: 25
+minutes: 13
 prerequisites:
 - reading-writing
 verified_by: HALLWENG
 last_verified: '2026-12-16'
-verification_scope: Editorial build and structural checks only
+verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
 sources:
 - https://www.deped.gov.ph/wp-content/uploads/5_4_2026_SSHS-Key-Features.pdf
 - HALLWENG original examples and exercises
 license: CC BY-NC-SA 4.0
-changelog: Expanded review and checks
+changelog: New worked analysis and transfer examples
 ---
 
-## Reading the evidence
+## A mural changes when the route changes
 
-A mural at a transport terminal has a material surface, a location and an audience. Connect a visible choice to its effect before proposing a cultural interpretation.
+Imagine a painted wall along a Quezon City footpath. Repeated silhouettes carry shopping baskets from left to right. Near a transport stop the silhouettes face outward. A commuter walking beside the wall encounters a sequence, while a person waiting across the road sees the group as one composition.
 
-Use the following sequence to turn a first impression into a defensible interpretation.
+A reading centered on daily movement has support in gesture and placement. A claim about the artist’s political intention would require additional evidence. Ask who commissioned the work, who could contribute and whose route is absent. Distinguish a formal observation from an interview statement and your own interpretation.
 
-**Describe a feature → relate it to its site → justify interpretation**
-
-## A close comparison
+## Medium and site specificity
 
 Consider “A maker chooses reclaimed metal as the material” alongside “An installation aligns with shadows from this plaza’s clock tower”. The first is an example of {{Medium|Material or channel an artist works through.}}. The second illustrates **Site specificity**. Dependence of a work on its particular setting.
 
-## Test a competing interpretation
-
-Compare “The same red triangle appears at every corner” and “Families supply recorded stories for the final work”. Explain why reversing their labels weakens the interpretation.
-
-- The defining feature of repetition is the following. Return of a visual element to create structure. Apply this test to the first detail.
-- The defining feature of participation is the following. Audience contribution to the making or meaning of a work. The second detail supports that description.
-
-## Where the rule stops
+Compare “The same red triangle appears at every corner” and “Families supply recorded stories for the final work”. The first illustrates repetition and the second illustrates participation.
 
 Symbols can carry different meanings across communities. Explain whose account supports a proposed reading.
 
-In a written response, quote the smallest decisive detail, name the principle it illustrates and explain what extra evidence would change your interpretation. The ordered-pair drills use the reference labels exactly.
+Imagine the same image reproduced on a postcard. The basket motif survives and the colors may remain recognizable. The experience of moving alongside the figures has disappeared. A comparison of the two formats can therefore support a claim about the importance of the location. Describe what a viewer can actually perceive before assigning a social meaning to the change.

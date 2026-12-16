@@ -5,16 +5,12 @@ subject: Technical-Vocational
 pillar: academics
 summary: A summary preserves the author’s main position and its limits. A professional recommendation adds a decision and explains which evidence justifies it.
 objectives:
-- Attribute the claim → preserve its scope → identify the requested decision
-- Distinguish attribution from hedging.
-- Use evidence to compare synthesis and recommendation.
+- Preserve the strength of an academic finding while requesting a specific workplace decision.
+- Attribute the claim, then preserve its scope, then identify the requested decision.
 formulas:
-- name: Decision sequence
+- name: Turn a finding into a decision memo
   expr: Attribute the claim → preserve its scope → identify the requested decision
-  when: Use the steps to interpret an unfamiliar example before selecting its label.
-- name: Contrast check
-  expr: Detail → defining feature → strongest competing label
-  when: Use when two interpretations seem plausible. Name the feature that separates them.
+  when: Preserve the strength of an academic finding while requesting a specific workplace decision.
 key_terms:
 - term: Attribution
   definition: Explicit identification of a claim’s source.
@@ -24,6 +20,12 @@ key_terms:
   definition: Connection of findings from several sources.
 - term: Recommendation
   definition: Proposed action justified by the analysis.
+- term: Audience
+  definition: Readers whose decisions and information needs shape the document.
+- term: Executive summary
+  definition: Brief account of the decision, evidence and implications.
+- term: Scope condition
+  definition: Restriction identifying when or for whom a statement applies.
 worked_problems:
 - id: case-1
   problem: Which concept best fits this detail? “The report credits the student survey team for the estimate”
@@ -254,8 +256,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “The memo proposes revising the schedule in response to the data” Second, “According to the monitoring team, attendance rose”
   answer: A
-  explanation: The defining feature of recommendation is the following. Proposed action justified by the analysis. The defining feature of attribution is the following. Explicit identification
-    of a claim’s source.
+  explanation: The defining feature of recommendation is the following. Proposed action justified by the analysis. The defining feature of attribution is the following. Explicit
+    identification of a claim’s source.
   concept: Recommendation
   variant: true
   choices:
@@ -267,8 +269,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “The estimate is credited to the original investigator” Second, “The association could be partly seasonal”
   answer: A
-  explanation: The defining feature of attribution is the following. Explicit identification of a claim’s source. The defining feature of hedging is the following. Language indicating
-    measured uncertainty.
+  explanation: The defining feature of attribution is the following. Explicit identification of a claim’s source. The defining feature of hedging is the following. Language
+    indicating measured uncertainty.
   concept: Attribution
   variant: true
   choices:
@@ -278,10 +280,11 @@ quiz:
   - D. Hedging / Attribution
 - id: contrast-8-1
   difficulty: medium
-  question: Classify both details in order. First, “A paragraph connects one study’s findings with another study’s methods” Second, “According to the monitoring team, attendance rose”
+  question: Classify both details in order. First, “A paragraph connects one study’s findings with another study’s methods” Second, “According to the monitoring team, attendance
+    rose”
   answer: C
-  explanation: The defining feature of synthesis is the following. Connection of findings from several sources. The defining feature of attribution is the following. Explicit identification
-    of a claim’s source.
+  explanation: The defining feature of synthesis is the following. Connection of findings from several sources. The defining feature of attribution is the following. Explicit
+    identification of a claim’s source.
   concept: Synthesis
   variant: true
   choices:
@@ -291,10 +294,11 @@ quiz:
   - D. Attribution / Hedging
 - id: contrast-0-9
   difficulty: medium
-  question: Classify both details in order. First, “The report credits the student survey team for the estimate” Second, “The team proposes a two-week trial before expanding service”
+  question: Classify both details in order. First, “The report credits the student survey team for the estimate” Second, “The team proposes a two-week trial before expanding
+    service”
   answer: C
-  explanation: The defining feature of attribution is the following. Explicit identification of a claim’s source. The defining feature of recommendation is the following. Proposed action
-    justified by the analysis.
+  explanation: The defining feature of attribution is the following. Explicit identification of a claim’s source. The defining feature of recommendation is the following. Proposed
+    action justified by the analysis.
   concept: Attribution
   variant: true
   choices:
@@ -304,11 +308,11 @@ quiz:
   - D. Hedging / Synthesis
 - id: contrast-0-8
   difficulty: medium
-  question: Classify both details in order. First, “The report credits the student survey team for the estimate” Second, “A paragraph connects one study’s findings with another study’s
-    methods”
+  question: Classify both details in order. First, “The report credits the student survey team for the estimate” Second, “A paragraph connects one study’s findings with another
+    study’s methods”
   answer: D
-  explanation: The defining feature of attribution is the following. Explicit identification of a claim’s source. The defining feature of synthesis is the following. Connection of findings
-    from several sources.
+  explanation: The defining feature of attribution is the following. Explicit identification of a claim’s source. The defining feature of synthesis is the following. Connection
+    of findings from several sources.
   concept: Attribution
   variant: true
   choices:
@@ -333,8 +337,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “The review integrates three studies into a shared explanation” Second, “The estimate is credited to the original investigator”
   answer: D
-  explanation: The defining feature of synthesis is the following. Connection of findings from several sources. The defining feature of attribution is the following. Explicit identification
-    of a claim’s source.
+  explanation: The defining feature of synthesis is the following. Connection of findings from several sources. The defining feature of attribution is the following. Explicit
+    identification of a claim’s source.
   concept: Synthesis
   variant: true
   choices:
@@ -346,8 +350,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “The review integrates three studies into a shared explanation” Second, “The committee advises a limited expansion”
   answer: D
-  explanation: The defining feature of synthesis is the following. Connection of findings from several sources. The defining feature of recommendation is the following. Proposed action
-    justified by the analysis.
+  explanation: The defining feature of synthesis is the following. Connection of findings from several sources. The defining feature of recommendation is the following. Proposed
+    action justified by the analysis.
   concept: Synthesis
   variant: true
   choices:
@@ -357,10 +361,11 @@ quiz:
   - D. Synthesis / Recommendation
 - id: contrast-8-2
   difficulty: medium
-  question: Classify both details in order. First, “A paragraph connects one study’s findings with another study’s methods” Second, “The estimate is credited to the original investigator”
+  question: Classify both details in order. First, “A paragraph connects one study’s findings with another study’s methods” Second, “The estimate is credited to the original
+    investigator”
   answer: A
-  explanation: The defining feature of synthesis is the following. Connection of findings from several sources. The defining feature of attribution is the following. Explicit identification
-    of a claim’s source.
+  explanation: The defining feature of synthesis is the following. Connection of findings from several sources. The defining feature of attribution is the following. Explicit
+    identification of a claim’s source.
   concept: Synthesis
   variant: true
   choices:
@@ -370,10 +375,11 @@ quiz:
   - D. Recommendation / Hedging
 - id: contrast-2-6
   difficulty: medium
-  question: Classify both details in order. First, “The estimate is credited to the original investigator” Second, “Two independent studies are compared to identify a shared limitation”
+  question: Classify both details in order. First, “The estimate is credited to the original investigator” Second, “Two independent studies are compared to identify a shared
+    limitation”
   answer: A
-  explanation: The defining feature of attribution is the following. Explicit identification of a claim’s source. The defining feature of synthesis is the following. Connection of findings
-    from several sources.
+  explanation: The defining feature of attribution is the following. Explicit identification of a claim’s source. The defining feature of synthesis is the following. Connection
+    of findings from several sources.
   concept: Attribution
   variant: true
   choices:
@@ -383,10 +389,11 @@ quiz:
   - D. Attribution / Hedging
 - id: contrast-0-11
   difficulty: medium
-  question: Classify both details in order. First, “The report credits the student survey team for the estimate” Second, “The memo proposes revising the schedule in response to the data”
+  question: Classify both details in order. First, “The report credits the student survey team for the estimate” Second, “The memo proposes revising the schedule in response
+    to the data”
   answer: D
-  explanation: The defining feature of attribution is the following. Explicit identification of a claim’s source. The defining feature of recommendation is the following. Proposed action
-    justified by the analysis.
+  explanation: The defining feature of attribution is the following. Explicit identification of a claim’s source. The defining feature of recommendation is the following. Proposed
+    action justified by the analysis.
   concept: Attribution
   variant: true
   choices:
@@ -398,8 +405,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “The pattern may reflect a change in attendance” Second, “The memo proposes revising the schedule in response to the data”
   answer: D
-  explanation: The defining feature of hedging is the following. Language indicating measured uncertainty. The defining feature of recommendation is the following. Proposed action justified
-    by the analysis.
+  explanation: The defining feature of hedging is the following. Language indicating measured uncertainty. The defining feature of recommendation is the following. Proposed
+    action justified by the analysis.
   concept: Hedging
   variant: true
   choices:
@@ -411,8 +418,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “The pattern may reflect a change in attendance” Second, “The team proposes a two-week trial before expanding service”
   answer: B
-  explanation: The defining feature of hedging is the following. Language indicating measured uncertainty. The defining feature of recommendation is the following. Proposed action justified
-    by the analysis.
+  explanation: The defining feature of hedging is the following. Language indicating measured uncertainty. The defining feature of recommendation is the following. Proposed
+    action justified by the analysis.
   concept: Hedging
   variant: true
   choices:
@@ -424,8 +431,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “The team proposes a two-week trial before expanding service” Second, “The association could be partly seasonal”
   answer: D
-  explanation: The defining feature of recommendation is the following. Proposed action justified by the analysis. The defining feature of hedging is the following. Language indicating
-    measured uncertainty.
+  explanation: The defining feature of recommendation is the following. Proposed action justified by the analysis. The defining feature of hedging is the following. Language
+    indicating measured uncertainty.
   concept: Recommendation
   variant: true
   choices:
@@ -437,8 +444,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “The association could be partly seasonal” Second, “Two independent studies are compared to identify a shared limitation”
   answer: C
-  explanation: The defining feature of hedging is the following. Language indicating measured uncertainty. The defining feature of synthesis is the following. Connection of findings
-    from several sources.
+  explanation: The defining feature of hedging is the following. Language indicating measured uncertainty. The defining feature of synthesis is the following. Connection of
+    findings from several sources.
   concept: Hedging
   variant: true
   choices:
@@ -450,8 +457,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “The findings suggest a possible improvement” Second, “Two independent studies are compared to identify a shared limitation”
   answer: B
-  explanation: The defining feature of hedging is the following. Language indicating measured uncertainty. The defining feature of synthesis is the following. Connection of findings
-    from several sources.
+  explanation: The defining feature of hedging is the following. Language indicating measured uncertainty. The defining feature of synthesis is the following. Connection of
+    findings from several sources.
   concept: Hedging
   variant: true
   choices:
@@ -461,10 +468,11 @@ quiz:
   - D. Recommendation / Synthesis
 - id: contrast-0-6
   difficulty: medium
-  question: Classify both details in order. First, “The report credits the student survey team for the estimate” Second, “Two independent studies are compared to identify a shared limitation”
+  question: Classify both details in order. First, “The report credits the student survey team for the estimate” Second, “Two independent studies are compared to identify a
+    shared limitation”
   answer: C
-  explanation: The defining feature of attribution is the following. Explicit identification of a claim’s source. The defining feature of synthesis is the following. Connection of findings
-    from several sources.
+  explanation: The defining feature of attribution is the following. Explicit identification of a claim’s source. The defining feature of synthesis is the following. Connection
+    of findings from several sources.
   concept: Attribution
   variant: true
   choices:
@@ -476,8 +484,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “The committee advises a limited expansion” Second, “The findings suggest a possible improvement”
   answer: C
-  explanation: The defining feature of recommendation is the following. Proposed action justified by the analysis. The defining feature of hedging is the following. Language indicating
-    measured uncertainty.
+  explanation: The defining feature of recommendation is the following. Proposed action justified by the analysis. The defining feature of hedging is the following. Language
+    indicating measured uncertainty.
   concept: Recommendation
   variant: true
   choices:
@@ -502,8 +510,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “The committee advises a limited expansion” Second, “According to the monitoring team, attendance rose”
   answer: C
-  explanation: The defining feature of recommendation is the following. Proposed action justified by the analysis. The defining feature of attribution is the following. Explicit identification
-    of a claim’s source.
+  explanation: The defining feature of recommendation is the following. Proposed action justified by the analysis. The defining feature of attribution is the following. Explicit
+    identification of a claim’s source.
   concept: Recommendation
   variant: true
   choices:
@@ -513,8 +521,8 @@ quiz:
   - D. Attribution / Hedging
 - id: contrast-4-1
   difficulty: hard
-  question: Classify both details in order. First, “The association could be partly seasonal” Second, “According to the monitoring team, attendance rose” Use two reference terms separated
-    by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
+  question: Classify both details in order. First, “The association could be partly seasonal” Second, “According to the monitoring team, attendance rose” Use two reference
+    terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
   answer: Hedging / Attribution
   explanation: The defining feature of hedging is the following. Language indicating measured uncertainty. The defining feature of attribution is the following. Explicit identification
     of a claim’s source.
@@ -523,8 +531,8 @@ quiz:
   type: identification
 - id: contrast-8-3
   difficulty: hard
-  question: Classify both details in order. First, “A paragraph connects one study’s findings with another study’s methods” Second, “The pattern may reflect a change in attendance” Use
-    two reference terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
+  question: Classify both details in order. First, “A paragraph connects one study’s findings with another study’s methods” Second, “The pattern may reflect a change in attendance”
+    Use two reference terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
   answer: Synthesis / Hedging
   explanation: The defining feature of synthesis is the following. Connection of findings from several sources. The defining feature of hedging is the following. Language indicating
     measured uncertainty.
@@ -533,28 +541,28 @@ quiz:
   type: identification
 - id: contrast-9-5
   difficulty: hard
-  question: Classify both details in order. First, “The team proposes a two-week trial before expanding service” Second, “The findings suggest a possible improvement” Use two reference
-    terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
+  question: Classify both details in order. First, “The team proposes a two-week trial before expanding service” Second, “The findings suggest a possible improvement” Use two
+    reference terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
   answer: Recommendation / Hedging
-  explanation: The defining feature of recommendation is the following. Proposed action justified by the analysis. The defining feature of hedging is the following. Language indicating
-    measured uncertainty.
+  explanation: The defining feature of recommendation is the following. Proposed action justified by the analysis. The defining feature of hedging is the following. Language
+    indicating measured uncertainty.
   concept: Recommendation
   variant: true
   type: identification
 - id: contrast-3-7
   difficulty: hard
-  question: Classify both details in order. First, “The pattern may reflect a change in attendance” Second, “The review integrates three studies into a shared explanation” Use two reference
-    terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
+  question: Classify both details in order. First, “The pattern may reflect a change in attendance” Second, “The review integrates three studies into a shared explanation”
+    Use two reference terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
   answer: Hedging / Synthesis
-  explanation: The defining feature of hedging is the following. Language indicating measured uncertainty. The defining feature of synthesis is the following. Connection of findings
-    from several sources.
+  explanation: The defining feature of hedging is the following. Language indicating measured uncertainty. The defining feature of synthesis is the following. Connection of
+    findings from several sources.
   concept: Hedging
   variant: true
   type: identification
 - id: contrast-5-0
   difficulty: hard
-  question: Classify both details in order. First, “The findings suggest a possible improvement” Second, “The report credits the student survey team for the estimate” Use two reference
-    terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
+  question: Classify both details in order. First, “The findings suggest a possible improvement” Second, “The report credits the student survey team for the estimate” Use two
+    reference terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
   answer: Hedging / Attribution
   explanation: The defining feature of hedging is the following. Language indicating measured uncertainty. The defining feature of attribution is the following. Explicit identification
     of a claim’s source.
@@ -563,8 +571,8 @@ quiz:
   type: identification
 - id: contrast-3-0
   difficulty: hard
-  question: Classify both details in order. First, “The pattern may reflect a change in attendance” Second, “The report credits the student survey team for the estimate” Use two reference
-    terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
+  question: Classify both details in order. First, “The pattern may reflect a change in attendance” Second, “The report credits the student survey team for the estimate” Use
+    two reference terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
   answer: Hedging / Attribution
   explanation: The defining feature of hedging is the following. Language indicating measured uncertainty. The defining feature of attribution is the following. Explicit identification
     of a claim’s source.
@@ -573,8 +581,8 @@ quiz:
   type: identification
 - id: contrast-8-4
   difficulty: hard
-  question: Classify both details in order. First, “A paragraph connects one study’s findings with another study’s methods” Second, “The association could be partly seasonal” Use two
-    reference terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
+  question: Classify both details in order. First, “A paragraph connects one study’s findings with another study’s methods” Second, “The association could be partly seasonal”
+    Use two reference terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
   answer: Synthesis / Hedging
   explanation: The defining feature of synthesis is the following. Connection of findings from several sources. The defining feature of hedging is the following. Language indicating
     measured uncertainty.
@@ -583,8 +591,8 @@ quiz:
   type: identification
 - id: contrast-5-1
   difficulty: hard
-  question: Classify both details in order. First, “The findings suggest a possible improvement” Second, “According to the monitoring team, attendance rose” Use two reference terms separated
-    by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
+  question: Classify both details in order. First, “The findings suggest a possible improvement” Second, “According to the monitoring team, attendance rose” Use two reference
+    terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
   answer: Hedging / Attribution
   explanation: The defining feature of hedging is the following. Language indicating measured uncertainty. The defining feature of attribution is the following. Explicit identification
     of a claim’s source.
@@ -593,58 +601,58 @@ quiz:
   type: identification
 - id: contrast-2-9
   difficulty: hard
-  question: Classify both details in order. First, “The estimate is credited to the original investigator” Second, “The team proposes a two-week trial before expanding service” Use two
-    reference terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
+  question: Classify both details in order. First, “The estimate is credited to the original investigator” Second, “The team proposes a two-week trial before expanding service”
+    Use two reference terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
   answer: Attribution / Recommendation
-  explanation: The defining feature of attribution is the following. Explicit identification of a claim’s source. The defining feature of recommendation is the following. Proposed action
-    justified by the analysis.
+  explanation: The defining feature of attribution is the following. Explicit identification of a claim’s source. The defining feature of recommendation is the following. Proposed
+    action justified by the analysis.
   concept: Attribution
   variant: true
   type: identification
 - id: contrast-8-10
   difficulty: hard
-  question: Classify both details in order. First, “A paragraph connects one study’s findings with another study’s methods” Second, “The committee advises a limited expansion” Use two
-    reference terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
+  question: Classify both details in order. First, “A paragraph connects one study’s findings with another study’s methods” Second, “The committee advises a limited expansion”
+    Use two reference terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
   answer: Synthesis / Recommendation
-  explanation: The defining feature of synthesis is the following. Connection of findings from several sources. The defining feature of recommendation is the following. Proposed action
-    justified by the analysis.
+  explanation: The defining feature of synthesis is the following. Connection of findings from several sources. The defining feature of recommendation is the following. Proposed
+    action justified by the analysis.
   concept: Synthesis
   variant: true
   type: identification
 - id: contrast-2-3
   difficulty: hard
-  question: Classify both details in order. First, “The estimate is credited to the original investigator” Second, “The pattern may reflect a change in attendance” Use two reference
-    terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
+  question: Classify both details in order. First, “The estimate is credited to the original investigator” Second, “The pattern may reflect a change in attendance” Use two
+    reference terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
   answer: Attribution / Hedging
-  explanation: The defining feature of attribution is the following. Explicit identification of a claim’s source. The defining feature of hedging is the following. Language indicating
-    measured uncertainty.
+  explanation: The defining feature of attribution is the following. Explicit identification of a claim’s source. The defining feature of hedging is the following. Language
+    indicating measured uncertainty.
   concept: Attribution
   variant: true
   type: identification
 - id: contrast-6-10
   difficulty: hard
-  question: Classify both details in order. First, “Two independent studies are compared to identify a shared limitation” Second, “The committee advises a limited expansion” Use two
-    reference terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
+  question: Classify both details in order. First, “Two independent studies are compared to identify a shared limitation” Second, “The committee advises a limited expansion”
+    Use two reference terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
   answer: Synthesis / Recommendation
-  explanation: The defining feature of synthesis is the following. Connection of findings from several sources. The defining feature of recommendation is the following. Proposed action
-    justified by the analysis.
+  explanation: The defining feature of synthesis is the following. Connection of findings from several sources. The defining feature of recommendation is the following. Proposed
+    action justified by the analysis.
   concept: Synthesis
   variant: true
   type: identification
 - id: contrast-4-10
   difficulty: hard
-  question: Classify both details in order. First, “The association could be partly seasonal” Second, “The committee advises a limited expansion” Use two reference terms separated by
-    / . Choose from Attribution, Hedging, Synthesis, Recommendation.
+  question: Classify both details in order. First, “The association could be partly seasonal” Second, “The committee advises a limited expansion” Use two reference terms separated
+    by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
   answer: Hedging / Recommendation
-  explanation: The defining feature of hedging is the following. Language indicating measured uncertainty. The defining feature of recommendation is the following. Proposed action justified
-    by the analysis.
+  explanation: The defining feature of hedging is the following. Language indicating measured uncertainty. The defining feature of recommendation is the following. Proposed
+    action justified by the analysis.
   concept: Hedging
   variant: true
   type: identification
 - id: contrast-4-0
   difficulty: hard
-  question: Classify both details in order. First, “The association could be partly seasonal” Second, “The report credits the student survey team for the estimate” Use two reference
-    terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
+  question: Classify both details in order. First, “The association could be partly seasonal” Second, “The report credits the student survey team for the estimate” Use two
+    reference terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
   answer: Hedging / Attribution
   explanation: The defining feature of hedging is the following. Language indicating measured uncertainty. The defining feature of attribution is the following. Explicit identification
     of a claim’s source.
@@ -653,31 +661,31 @@ quiz:
   type: identification
 - id: contrast-5-7
   difficulty: hard
-  question: Classify both details in order. First, “The findings suggest a possible improvement” Second, “The review integrates three studies into a shared explanation” Use two reference
-    terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
+  question: Classify both details in order. First, “The findings suggest a possible improvement” Second, “The review integrates three studies into a shared explanation” Use
+    two reference terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
   answer: Hedging / Synthesis
-  explanation: The defining feature of hedging is the following. Language indicating measured uncertainty. The defining feature of synthesis is the following. Connection of findings
-    from several sources.
+  explanation: The defining feature of hedging is the following. Language indicating measured uncertainty. The defining feature of synthesis is the following. Connection of
+    findings from several sources.
   concept: Hedging
   variant: true
   type: identification
 - id: contrast-10-3
   difficulty: hard
-  question: Classify both details in order. First, “The committee advises a limited expansion” Second, “The pattern may reflect a change in attendance” Use two reference terms separated
-    by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
+  question: Classify both details in order. First, “The committee advises a limited expansion” Second, “The pattern may reflect a change in attendance” Use two reference terms
+    separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
   answer: Recommendation / Hedging
-  explanation: The defining feature of recommendation is the following. Proposed action justified by the analysis. The defining feature of hedging is the following. Language indicating
-    measured uncertainty.
+  explanation: The defining feature of recommendation is the following. Proposed action justified by the analysis. The defining feature of hedging is the following. Language
+    indicating measured uncertainty.
   concept: Recommendation
   variant: true
   type: identification
 - id: contrast-2-10
   difficulty: hard
-  question: Classify both details in order. First, “The estimate is credited to the original investigator” Second, “The committee advises a limited expansion” Use two reference terms
-    separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
+  question: Classify both details in order. First, “The estimate is credited to the original investigator” Second, “The committee advises a limited expansion” Use two reference
+    terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
   answer: Attribution / Recommendation
-  explanation: The defining feature of attribution is the following. Explicit identification of a claim’s source. The defining feature of recommendation is the following. Proposed action
-    justified by the analysis.
+  explanation: The defining feature of attribution is the following. Explicit identification of a claim’s source. The defining feature of recommendation is the following. Proposed
+    action justified by the analysis.
   concept: Attribution
   variant: true
   type: identification
@@ -686,25 +694,25 @@ quiz:
   question: Classify both details in order. First, “According to the monitoring team, attendance rose” Second, “Two independent studies are compared to identify a shared limitation”
     Use two reference terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
   answer: Attribution / Synthesis
-  explanation: The defining feature of attribution is the following. Explicit identification of a claim’s source. The defining feature of synthesis is the following. Connection of findings
-    from several sources.
+  explanation: The defining feature of attribution is the following. Explicit identification of a claim’s source. The defining feature of synthesis is the following. Connection
+    of findings from several sources.
   concept: Attribution
   variant: true
   type: identification
 - id: contrast-11-5
   difficulty: hard
-  question: Classify both details in order. First, “The memo proposes revising the schedule in response to the data” Second, “The findings suggest a possible improvement” Use two reference
-    terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
+  question: Classify both details in order. First, “The memo proposes revising the schedule in response to the data” Second, “The findings suggest a possible improvement” Use
+    two reference terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
   answer: Recommendation / Hedging
-  explanation: The defining feature of recommendation is the following. Proposed action justified by the analysis. The defining feature of hedging is the following. Language indicating
-    measured uncertainty.
+  explanation: The defining feature of recommendation is the following. Proposed action justified by the analysis. The defining feature of hedging is the following. Language
+    indicating measured uncertainty.
   concept: Recommendation
   variant: true
   type: identification
 - id: contrast-6-3
   difficulty: hard
-  question: Classify both details in order. First, “Two independent studies are compared to identify a shared limitation” Second, “The pattern may reflect a change in attendance” Use
-    two reference terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
+  question: Classify both details in order. First, “Two independent studies are compared to identify a shared limitation” Second, “The pattern may reflect a change in attendance”
+    Use two reference terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
   answer: Synthesis / Hedging
   explanation: The defining feature of synthesis is the following. Connection of findings from several sources. The defining feature of hedging is the following. Language indicating
     measured uncertainty.
@@ -713,101 +721,101 @@ quiz:
   type: identification
 - id: contrast-9-6
   difficulty: hard
-  question: Classify both details in order. First, “The team proposes a two-week trial before expanding service” Second, “Two independent studies are compared to identify a shared limitation”
-    Use two reference terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
+  question: Classify both details in order. First, “The team proposes a two-week trial before expanding service” Second, “Two independent studies are compared to identify a
+    shared limitation” Use two reference terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
   answer: Recommendation / Synthesis
-  explanation: The defining feature of recommendation is the following. Proposed action justified by the analysis. The defining feature of synthesis is the following. Connection of findings
-    from several sources.
+  explanation: The defining feature of recommendation is the following. Proposed action justified by the analysis. The defining feature of synthesis is the following. Connection
+    of findings from several sources.
   concept: Recommendation
   variant: true
   type: identification
 - id: contrast-9-8
   difficulty: hard
-  question: Classify both details in order. First, “The team proposes a two-week trial before expanding service” Second, “A paragraph connects one study’s findings with another study’s
-    methods” Use two reference terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
+  question: Classify both details in order. First, “The team proposes a two-week trial before expanding service” Second, “A paragraph connects one study’s findings with another
+    study’s methods” Use two reference terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
   answer: Recommendation / Synthesis
-  explanation: The defining feature of recommendation is the following. Proposed action justified by the analysis. The defining feature of synthesis is the following. Connection of findings
-    from several sources.
+  explanation: The defining feature of recommendation is the following. Proposed action justified by the analysis. The defining feature of synthesis is the following. Connection
+    of findings from several sources.
   concept: Recommendation
   variant: true
   type: identification
 - id: contrast-7-9
   difficulty: hard
-  question: Classify both details in order. First, “The review integrates three studies into a shared explanation” Second, “The team proposes a two-week trial before expanding service”
-    Use two reference terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
+  question: Classify both details in order. First, “The review integrates three studies into a shared explanation” Second, “The team proposes a two-week trial before expanding
+    service” Use two reference terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
   answer: Synthesis / Recommendation
-  explanation: The defining feature of synthesis is the following. Connection of findings from several sources. The defining feature of recommendation is the following. Proposed action
-    justified by the analysis.
+  explanation: The defining feature of synthesis is the following. Connection of findings from several sources. The defining feature of recommendation is the following. Proposed
+    action justified by the analysis.
   concept: Synthesis
   variant: true
   type: identification
 - id: contrast-4-7
   difficulty: hard
-  question: Classify both details in order. First, “The association could be partly seasonal” Second, “The review integrates three studies into a shared explanation” Use two reference
-    terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
+  question: Classify both details in order. First, “The association could be partly seasonal” Second, “The review integrates three studies into a shared explanation” Use two
+    reference terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
   answer: Hedging / Synthesis
-  explanation: The defining feature of hedging is the following. Language indicating measured uncertainty. The defining feature of synthesis is the following. Connection of findings
-    from several sources.
+  explanation: The defining feature of hedging is the following. Language indicating measured uncertainty. The defining feature of synthesis is the following. Connection of
+    findings from several sources.
   concept: Hedging
   variant: true
   type: identification
 - id: contrast-9-1
   difficulty: hard
-  question: Classify both details in order. First, “The team proposes a two-week trial before expanding service” Second, “According to the monitoring team, attendance rose” Use two reference
-    terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
+  question: Classify both details in order. First, “The team proposes a two-week trial before expanding service” Second, “According to the monitoring team, attendance rose”
+    Use two reference terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
   answer: Recommendation / Attribution
-  explanation: The defining feature of recommendation is the following. Proposed action justified by the analysis. The defining feature of attribution is the following. Explicit identification
-    of a claim’s source.
+  explanation: The defining feature of recommendation is the following. Proposed action justified by the analysis. The defining feature of attribution is the following. Explicit
+    identification of a claim’s source.
   concept: Recommendation
   variant: true
   type: identification
 - id: contrast-1-3
   difficulty: hard
-  question: Classify both details in order. First, “According to the monitoring team, attendance rose” Second, “The pattern may reflect a change in attendance” Use two reference terms
-    separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
+  question: Classify both details in order. First, “According to the monitoring team, attendance rose” Second, “The pattern may reflect a change in attendance” Use two reference
+    terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
   answer: Attribution / Hedging
-  explanation: The defining feature of attribution is the following. Explicit identification of a claim’s source. The defining feature of hedging is the following. Language indicating
-    measured uncertainty.
+  explanation: The defining feature of attribution is the following. Explicit identification of a claim’s source. The defining feature of hedging is the following. Language
+    indicating measured uncertainty.
   concept: Attribution
   variant: true
   type: identification
 - id: contrast-6-11
   difficulty: hard
-  question: Classify both details in order. First, “Two independent studies are compared to identify a shared limitation” Second, “The memo proposes revising the schedule in response
-    to the data” Use two reference terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
+  question: Classify both details in order. First, “Two independent studies are compared to identify a shared limitation” Second, “The memo proposes revising the schedule in
+    response to the data” Use two reference terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
   answer: Synthesis / Recommendation
-  explanation: The defining feature of synthesis is the following. Connection of findings from several sources. The defining feature of recommendation is the following. Proposed action
-    justified by the analysis.
+  explanation: The defining feature of synthesis is the following. Connection of findings from several sources. The defining feature of recommendation is the following. Proposed
+    action justified by the analysis.
   concept: Synthesis
   variant: true
   type: identification
 - id: contrast-7-1
   difficulty: hard
-  question: Classify both details in order. First, “The review integrates three studies into a shared explanation” Second, “According to the monitoring team, attendance rose” Use two
-    reference terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
+  question: Classify both details in order. First, “The review integrates three studies into a shared explanation” Second, “According to the monitoring team, attendance rose”
+    Use two reference terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
   answer: Synthesis / Attribution
-  explanation: The defining feature of synthesis is the following. Connection of findings from several sources. The defining feature of attribution is the following. Explicit identification
-    of a claim’s source.
+  explanation: The defining feature of synthesis is the following. Connection of findings from several sources. The defining feature of attribution is the following. Explicit
+    identification of a claim’s source.
   concept: Synthesis
   variant: true
   type: identification
 - id: contrast-7-11
   difficulty: hard
-  question: Classify both details in order. First, “The review integrates three studies into a shared explanation” Second, “The memo proposes revising the schedule in response to the
-    data” Use two reference terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
+  question: Classify both details in order. First, “The review integrates three studies into a shared explanation” Second, “The memo proposes revising the schedule in response
+    to the data” Use two reference terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
   answer: Synthesis / Recommendation
-  explanation: The defining feature of synthesis is the following. Connection of findings from several sources. The defining feature of recommendation is the following. Proposed action
-    justified by the analysis.
+  explanation: The defining feature of synthesis is the following. Connection of findings from several sources. The defining feature of recommendation is the following. Proposed
+    action justified by the analysis.
   concept: Synthesis
   variant: true
   type: identification
 - id: contrast-11-8
   difficulty: hard
-  question: Classify both details in order. First, “The memo proposes revising the schedule in response to the data” Second, “A paragraph connects one study’s findings with another study’s
-    methods” Use two reference terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
+  question: Classify both details in order. First, “The memo proposes revising the schedule in response to the data” Second, “A paragraph connects one study’s findings with
+    another study’s methods” Use two reference terms separated by / . Choose from Attribution, Hedging, Synthesis, Recommendation.
   answer: Recommendation / Synthesis
-  explanation: The defining feature of recommendation is the following. Proposed action justified by the analysis. The defining feature of synthesis is the following. Connection of findings
-    from several sources.
+  explanation: The defining feature of recommendation is the following. Proposed action justified by the analysis. The defining feature of synthesis is the following. Connection
+    of findings from several sources.
   concept: Recommendation
   variant: true
   type: identification
@@ -817,43 +825,34 @@ contexts:
 - senior_high
 capabilities:
   assessments: true
-version: 2026.12.16-r3
+version: 2026.12.16-r4
 curriculum_code: DepEd SHS · subject crosswalk
 semester: Flexible review
-minutes: 25
+minutes: 13
 prerequisites: []
 verified_by: HALLWENG
 last_verified: '2026-12-16'
-verification_scope: Editorial build and structural checks only
+verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
 sources:
 - https://www.deped.gov.ph/wp-content/uploads/5_4_2026_SSHS-Key-Features.pdf
 - https://www.tesda.gov.ph/About/TESDA/85
 - HALLWENG original examples and exercises
 license: CC BY-NC-SA 4.0
-changelog: Expanded review and checks
+changelog: New worked analysis and transfer examples
 ---
 
-## Reading the evidence
+## Turn a finding into a decision memo
 
-A summary preserves the author’s main position and its limits. A professional recommendation adds a decision and explains which evidence justifies it.
+A fictional campus report says eight of twelve volunteers found a revised form clearer. A draft memo claims that the new form eliminates mistakes. The source measured perceived clarity among volunteers. It did not compare error counts or establish how every applicant would behave.
 
-Use the following sequence to turn a first impression into a defensible interpretation.
+A defensible request reads “In a twelve-person volunteer review, eight participants preferred the revised wording. Please authorize a one-week comparison of incomplete submissions using both versions.” Name the source, identify the limited sample and specify how the new evidence would inform adoption. Keep preferences separate from error rates in the results.
 
-**Attribute the claim → preserve its scope → identify the requested decision**
-
-## A close comparison
+## Attribution and hedging
 
 Consider “According to the monitoring team, attendance rose” alongside “The association could be partly seasonal”. The first is an example of {{Attribution|Explicit identification of a claim’s source.}}. The second illustrates **Hedging**. Language indicating measured uncertainty.
 
-## Test a competing interpretation
-
-Compare “The review integrates three studies into a shared explanation” and “The committee advises a limited expansion”. Explain why reversing their labels weakens the interpretation.
-
-- The defining feature of synthesis is the following. Connection of findings from several sources. Apply this test to the first detail.
-- The defining feature of recommendation is the following. Proposed action justified by the analysis. The second detail supports that description.
-
-## Where the rule stops
+Compare “The review integrates three studies into a shared explanation” and “The committee advises a limited expansion”. The first illustrates synthesis and the second illustrates recommendation.
 
 Paraphrasing changes the wording while credit remains due. Never upgrade an association into a proven cause.
 
-In a written response, quote the smallest decisive detail, name the principle it illustrates and explain what extra evidence would change your interpretation. The ordered-pair drills use the reference labels exactly.
+A recipient responsible for approval will also need the expected burden. Specify who distributes the forms, how long the trial lasts and who compares the results. A methods appendix can carry the detailed counting rules. The memo should still name the unit of comparison so a reduction in total errors cannot be mistaken for an improvement when fewer forms were submitted.

@@ -3,18 +3,15 @@ id: politics
 title: Philippine Politics and Governance · Public accountability
 subject: HUMSS
 pillar: academics
-summary: Analyze a barangay project by separating the proposed rule, the resources committed, the activity delivered and the public response. Ask what record would support each claim.
+summary: Analyze a barangay project by separating the proposed rule, the resources committed, the activity delivered and the public response. Ask what record would support
+  each claim.
 objectives:
-- Identify the decision → locate the record → compare implementation and effects
-- Distinguish policy from allocation.
-- Use evidence to compare implementation and accountability.
+- Distinguish an announced project, an authorized budget and a service that residents received.
+- Identify the decision, then locate the record, then compare implementation and effects.
 formulas:
-- name: Decision sequence
+- name: Follow a public promise through the records
   expr: Identify the decision → locate the record → compare implementation and effects
-  when: Use the steps to interpret an unfamiliar example before selecting its label.
-- name: Contrast check
-  expr: Detail → defining feature → strongest competing label
-  when: Use when two interpretations seem plausible. Name the feature that separates them.
+  when: Distinguish an announced project, an authorized budget and a service that residents received.
 key_terms:
 - term: Policy
   definition: Public course of action chosen to address an issue.
@@ -24,6 +21,12 @@ key_terms:
   definition: Execution of an approved measure.
 - term: Accountability
   definition: Obligation to explain decisions and respond to scrutiny.
+- term: Public record
+  definition: Document created or maintained in connection with public activity.
+- term: Transparency
+  definition: Availability of understandable information about decisions and their basis.
+- term: Service delivery
+  definition: Actual provision of an intended public benefit.
 worked_problems:
 - id: case-1
   problem: Which concept best fits this detail? “A council adopts a priority for accessible meeting spaces”
@@ -267,8 +270,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Workers install the approved signs” Second, “Officials publicly reconcile the promised and delivered services”
   answer: B
-  explanation: The defining feature of implementation is the following. Execution of an approved measure. The defining feature of accountability is the following. Obligation to explain
-    decisions and respond to scrutiny.
+  explanation: The defining feature of implementation is the following. Execution of an approved measure. The defining feature of accountability is the following. Obligation
+    to explain decisions and respond to scrutiny.
   concept: Implementation
   variant: true
   choices:
@@ -291,7 +294,8 @@ quiz:
   - D. Allocation / Implementation
 - id: contrast-9-5
   difficulty: medium
-  question: Classify both details in order. First, “Officials publicly reconcile the promised and delivered services” Second, “Officials divide the available funds between two projects”
+  question: Classify both details in order. First, “Officials publicly reconcile the promised and delivered services” Second, “Officials divide the available funds between
+    two projects”
   answer: D
   explanation: The defining feature of accountability is the following. Obligation to explain decisions and respond to scrutiny. The defining feature of allocation is the following.
     Distribution of limited resources among uses.
@@ -306,8 +310,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “A council adopts a priority for accessible meeting spaces” Second, “The office carries out the planned visits”
   answer: C
-  explanation: The defining feature of policy is the following. Public course of action chosen to address an issue. The defining feature of implementation is the following. Execution
-    of an approved measure.
+  explanation: The defining feature of policy is the following. Public course of action chosen to address an issue. The defining feature of implementation is the following.
+    Execution of an approved measure.
   concept: Policy
   variant: true
   choices:
@@ -319,8 +323,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “A planning document assigns funds to translation” Second, “A council adopts a priority for accessible meeting spaces”
   answer: D
-  explanation: The defining feature of allocation is the following. Distribution of limited resources among uses. The defining feature of policy is the following. Public course of action
-    chosen to address an issue.
+  explanation: The defining feature of allocation is the following. Distribution of limited resources among uses. The defining feature of policy is the following. Public course
+    of action chosen to address an issue.
   concept: Allocation
   variant: true
   choices:
@@ -332,8 +336,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “A budget reserves ten staff days for outreach” Second, “The office carries out the planned visits”
   answer: A
-  explanation: The defining feature of allocation is the following. Distribution of limited resources among uses. The defining feature of implementation is the following. Execution of
-    an approved measure.
+  explanation: The defining feature of allocation is the following. Distribution of limited resources among uses. The defining feature of implementation is the following. Execution
+    of an approved measure.
   concept: Allocation
   variant: true
   choices:
@@ -345,8 +349,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Officials publicly reconcile the promised and delivered services” Second, “A local plan commits to multilingual announcements”
   answer: B
-  explanation: The defining feature of accountability is the following. Obligation to explain decisions and respond to scrutiny. The defining feature of policy is the following. Public
-    course of action chosen to address an issue.
+  explanation: The defining feature of accountability is the following. Obligation to explain decisions and respond to scrutiny. The defining feature of policy is the following.
+    Public course of action chosen to address an issue.
   concept: Accountability
   variant: true
   choices:
@@ -358,8 +362,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Officials divide the available funds between two projects” Second, “A public office adopts a rule favoring accessible entrances”
   answer: B
-  explanation: The defining feature of allocation is the following. Distribution of limited resources among uses. The defining feature of policy is the following. Public course of action
-    chosen to address an issue.
+  explanation: The defining feature of allocation is the following. Distribution of limited resources among uses. The defining feature of policy is the following. Public course
+    of action chosen to address an issue.
   concept: Allocation
   variant: true
   choices:
@@ -371,8 +375,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Workers install the approved signs” Second, “The committee answers questions about unexplained costs”
   answer: D
-  explanation: The defining feature of implementation is the following. Execution of an approved measure. The defining feature of accountability is the following. Obligation to explain
-    decisions and respond to scrutiny.
+  explanation: The defining feature of implementation is the following. Execution of an approved measure. The defining feature of accountability is the following. Obligation
+    to explain decisions and respond to scrutiny.
   concept: Implementation
   variant: true
   choices:
@@ -384,8 +388,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “A planning document assigns funds to translation” Second, “Staff distribute translated schedules at the community center”
   answer: D
-  explanation: The defining feature of allocation is the following. Distribution of limited resources among uses. The defining feature of implementation is the following. Execution of
-    an approved measure.
+  explanation: The defining feature of allocation is the following. Distribution of limited resources among uses. The defining feature of implementation is the following. Execution
+    of an approved measure.
   concept: Allocation
   variant: true
   choices:
@@ -395,10 +399,11 @@ quiz:
   - D. Allocation / Implementation
 - id: contrast-10-6
   difficulty: medium
-  question: Classify both details in order. First, “The committee answers questions about unexplained costs” Second, “Staff distribute translated schedules at the community center”
+  question: Classify both details in order. First, “The committee answers questions about unexplained costs” Second, “Staff distribute translated schedules at the community
+    center”
   answer: C
-  explanation: The defining feature of accountability is the following. Obligation to explain decisions and respond to scrutiny. The defining feature of implementation is the following.
-    Execution of an approved measure.
+  explanation: The defining feature of accountability is the following. Obligation to explain decisions and respond to scrutiny. The defining feature of implementation is the
+    following. Execution of an approved measure.
   concept: Accountability
   variant: true
   choices:
@@ -423,8 +428,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “A council adopts a priority for accessible meeting spaces” Second, “An agency gives a public explanation for a missed commitment”
   answer: D
-  explanation: The defining feature of policy is the following. Public course of action chosen to address an issue. The defining feature of accountability is the following. Obligation
-    to explain decisions and respond to scrutiny.
+  explanation: The defining feature of policy is the following. Public course of action chosen to address an issue. The defining feature of accountability is the following.
+    Obligation to explain decisions and respond to scrutiny.
   concept: Policy
   variant: true
   choices:
@@ -449,8 +454,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “A planning document assigns funds to translation” Second, “The office carries out the planned visits”
   answer: A
-  explanation: The defining feature of allocation is the following. Distribution of limited resources among uses. The defining feature of implementation is the following. Execution of
-    an approved measure.
+  explanation: The defining feature of allocation is the following. Distribution of limited resources among uses. The defining feature of implementation is the following. Execution
+    of an approved measure.
   concept: Allocation
   variant: true
   choices:
@@ -462,8 +467,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Officials divide the available funds between two projects” Second, “A local plan commits to multilingual announcements”
   answer: C
-  explanation: The defining feature of allocation is the following. Distribution of limited resources among uses. The defining feature of policy is the following. Public course of action
-    chosen to address an issue.
+  explanation: The defining feature of allocation is the following. Distribution of limited resources among uses. The defining feature of policy is the following. Public course
+    of action chosen to address an issue.
   concept: Allocation
   variant: true
   choices:
@@ -475,8 +480,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “A planning document assigns funds to translation” Second, “Workers install the approved signs”
   answer: A
-  explanation: The defining feature of allocation is the following. Distribution of limited resources among uses. The defining feature of implementation is the following. Execution of
-    an approved measure.
+  explanation: The defining feature of allocation is the following. Distribution of limited resources among uses. The defining feature of implementation is the following. Execution
+    of an approved measure.
   concept: Allocation
   variant: true
   choices:
@@ -488,8 +493,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “A public office adopts a rule favoring accessible entrances” Second, “The office carries out the planned visits”
   answer: B
-  explanation: The defining feature of policy is the following. Public course of action chosen to address an issue. The defining feature of implementation is the following. Execution
-    of an approved measure.
+  explanation: The defining feature of policy is the following. Public course of action chosen to address an issue. The defining feature of implementation is the following.
+    Execution of an approved measure.
   concept: Policy
   variant: true
   choices:
@@ -501,8 +506,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “The committee answers questions about unexplained costs” Second, “A public office adopts a rule favoring accessible entrances”
   answer: D
-  explanation: The defining feature of accountability is the following. Obligation to explain decisions and respond to scrutiny. The defining feature of policy is the following. Public
-    course of action chosen to address an issue.
+  explanation: The defining feature of accountability is the following. Obligation to explain decisions and respond to scrutiny. The defining feature of policy is the following.
+    Public course of action chosen to address an issue.
   concept: Accountability
   variant: true
   choices:
@@ -512,28 +517,28 @@ quiz:
   - D. Accountability / Policy
 - id: contrast-2-11
   difficulty: hard
-  question: Classify both details in order. First, “A local plan commits to multilingual announcements” Second, “An agency gives a public explanation for a missed commitment” Use two
-    reference terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
+  question: Classify both details in order. First, “A local plan commits to multilingual announcements” Second, “An agency gives a public explanation for a missed commitment”
+    Use two reference terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
   answer: Policy / Accountability
-  explanation: The defining feature of policy is the following. Public course of action chosen to address an issue. The defining feature of accountability is the following. Obligation
-    to explain decisions and respond to scrutiny.
+  explanation: The defining feature of policy is the following. Public course of action chosen to address an issue. The defining feature of accountability is the following.
+    Obligation to explain decisions and respond to scrutiny.
   concept: Policy
   variant: true
   type: identification
 - id: contrast-3-1
   difficulty: hard
-  question: Classify both details in order. First, “A planning document assigns funds to translation” Second, “A public office adopts a rule favoring accessible entrances” Use two reference
-    terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
+  question: Classify both details in order. First, “A planning document assigns funds to translation” Second, “A public office adopts a rule favoring accessible entrances”
+    Use two reference terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
   answer: Allocation / Policy
-  explanation: The defining feature of allocation is the following. Distribution of limited resources among uses. The defining feature of policy is the following. Public course of action
-    chosen to address an issue.
+  explanation: The defining feature of allocation is the following. Distribution of limited resources among uses. The defining feature of policy is the following. Public course
+    of action chosen to address an issue.
   concept: Allocation
   variant: true
   type: identification
 - id: contrast-0-4
   difficulty: hard
-  question: Classify both details in order. First, “A council adopts a priority for accessible meeting spaces” Second, “A budget reserves ten staff days for outreach” Use two reference
-    terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
+  question: Classify both details in order. First, “A council adopts a priority for accessible meeting spaces” Second, “A budget reserves ten staff days for outreach” Use two
+    reference terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
   answer: Policy / Allocation
   explanation: The defining feature of policy is the following. Public course of action chosen to address an issue. The defining feature of allocation is the following. Distribution
     of limited resources among uses.
@@ -542,68 +547,68 @@ quiz:
   type: identification
 - id: contrast-2-10
   difficulty: hard
-  question: Classify both details in order. First, “A local plan commits to multilingual announcements” Second, “The committee answers questions about unexplained costs” Use two reference
-    terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
+  question: Classify both details in order. First, “A local plan commits to multilingual announcements” Second, “The committee answers questions about unexplained costs” Use
+    two reference terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
   answer: Policy / Accountability
-  explanation: The defining feature of policy is the following. Public course of action chosen to address an issue. The defining feature of accountability is the following. Obligation
-    to explain decisions and respond to scrutiny.
+  explanation: The defining feature of policy is the following. Public course of action chosen to address an issue. The defining feature of accountability is the following.
+    Obligation to explain decisions and respond to scrutiny.
   concept: Policy
   variant: true
   type: identification
 - id: contrast-11-1
   difficulty: hard
-  question: Classify both details in order. First, “An agency gives a public explanation for a missed commitment” Second, “A public office adopts a rule favoring accessible entrances”
-    Use two reference terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
+  question: Classify both details in order. First, “An agency gives a public explanation for a missed commitment” Second, “A public office adopts a rule favoring accessible
+    entrances” Use two reference terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
   answer: Accountability / Policy
-  explanation: The defining feature of accountability is the following. Obligation to explain decisions and respond to scrutiny. The defining feature of policy is the following. Public
-    course of action chosen to address an issue.
+  explanation: The defining feature of accountability is the following. Obligation to explain decisions and respond to scrutiny. The defining feature of policy is the following.
+    Public course of action chosen to address an issue.
   concept: Accountability
   variant: true
   type: identification
 - id: contrast-3-2
   difficulty: hard
-  question: Classify both details in order. First, “A planning document assigns funds to translation” Second, “A local plan commits to multilingual announcements” Use two reference terms
-    separated by / . Choose from Policy, Allocation, Implementation, Accountability.
+  question: Classify both details in order. First, “A planning document assigns funds to translation” Second, “A local plan commits to multilingual announcements” Use two reference
+    terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
   answer: Allocation / Policy
-  explanation: The defining feature of allocation is the following. Distribution of limited resources among uses. The defining feature of policy is the following. Public course of action
-    chosen to address an issue.
+  explanation: The defining feature of allocation is the following. Distribution of limited resources among uses. The defining feature of policy is the following. Public course
+    of action chosen to address an issue.
   concept: Allocation
   variant: true
   type: identification
 - id: contrast-5-8
   difficulty: hard
-  question: Classify both details in order. First, “Officials divide the available funds between two projects” Second, “The office carries out the planned visits” Use two reference terms
-    separated by / . Choose from Policy, Allocation, Implementation, Accountability.
+  question: Classify both details in order. First, “Officials divide the available funds between two projects” Second, “The office carries out the planned visits” Use two reference
+    terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
   answer: Allocation / Implementation
-  explanation: The defining feature of allocation is the following. Distribution of limited resources among uses. The defining feature of implementation is the following. Execution of
-    an approved measure.
+  explanation: The defining feature of allocation is the following. Distribution of limited resources among uses. The defining feature of implementation is the following. Execution
+    of an approved measure.
   concept: Allocation
   variant: true
   type: identification
 - id: contrast-11-8
   difficulty: hard
-  question: Classify both details in order. First, “An agency gives a public explanation for a missed commitment” Second, “The office carries out the planned visits” Use two reference
-    terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
+  question: Classify both details in order. First, “An agency gives a public explanation for a missed commitment” Second, “The office carries out the planned visits” Use two
+    reference terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
   answer: Accountability / Implementation
-  explanation: The defining feature of accountability is the following. Obligation to explain decisions and respond to scrutiny. The defining feature of implementation is the following.
-    Execution of an approved measure.
+  explanation: The defining feature of accountability is the following. Obligation to explain decisions and respond to scrutiny. The defining feature of implementation is the
+    following. Execution of an approved measure.
   concept: Accountability
   variant: true
   type: identification
 - id: contrast-4-1
   difficulty: hard
-  question: Classify both details in order. First, “A budget reserves ten staff days for outreach” Second, “A public office adopts a rule favoring accessible entrances” Use two reference
-    terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
+  question: Classify both details in order. First, “A budget reserves ten staff days for outreach” Second, “A public office adopts a rule favoring accessible entrances” Use
+    two reference terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
   answer: Allocation / Policy
-  explanation: The defining feature of allocation is the following. Distribution of limited resources among uses. The defining feature of policy is the following. Public course of action
-    chosen to address an issue.
+  explanation: The defining feature of allocation is the following. Distribution of limited resources among uses. The defining feature of policy is the following. Public course
+    of action chosen to address an issue.
   concept: Allocation
   variant: true
   type: identification
 - id: contrast-4-10
   difficulty: hard
-  question: Classify both details in order. First, “A budget reserves ten staff days for outreach” Second, “The committee answers questions about unexplained costs” Use two reference
-    terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
+  question: Classify both details in order. First, “A budget reserves ten staff days for outreach” Second, “The committee answers questions about unexplained costs” Use two
+    reference terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
   answer: Allocation / Accountability
   explanation: The defining feature of allocation is the following. Distribution of limited resources among uses. The defining feature of accountability is the following. Obligation
     to explain decisions and respond to scrutiny.
@@ -612,11 +617,11 @@ quiz:
   type: identification
 - id: contrast-7-0
   difficulty: hard
-  question: Classify both details in order. First, “Workers install the approved signs” Second, “A council adopts a priority for accessible meeting spaces” Use two reference terms separated
-    by / . Choose from Policy, Allocation, Implementation, Accountability.
+  question: Classify both details in order. First, “Workers install the approved signs” Second, “A council adopts a priority for accessible meeting spaces” Use two reference
+    terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
   answer: Implementation / Policy
-  explanation: The defining feature of implementation is the following. Execution of an approved measure. The defining feature of policy is the following. Public course of action chosen
-    to address an issue.
+  explanation: The defining feature of implementation is the following. Execution of an approved measure. The defining feature of policy is the following. Public course of
+    action chosen to address an issue.
   concept: Implementation
   variant: true
   type: identification
@@ -632,8 +637,8 @@ quiz:
   type: identification
 - id: contrast-2-4
   difficulty: hard
-  question: Classify both details in order. First, “A local plan commits to multilingual announcements” Second, “A budget reserves ten staff days for outreach” Use two reference terms
-    separated by / . Choose from Policy, Allocation, Implementation, Accountability.
+  question: Classify both details in order. First, “A local plan commits to multilingual announcements” Second, “A budget reserves ten staff days for outreach” Use two reference
+    terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
   answer: Policy / Allocation
   explanation: The defining feature of policy is the following. Public course of action chosen to address an issue. The defining feature of allocation is the following. Distribution
     of limited resources among uses.
@@ -642,68 +647,68 @@ quiz:
   type: identification
 - id: contrast-1-9
   difficulty: hard
-  question: Classify both details in order. First, “A public office adopts a rule favoring accessible entrances” Second, “Officials publicly reconcile the promised and delivered services”
-    Use two reference terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
+  question: Classify both details in order. First, “A public office adopts a rule favoring accessible entrances” Second, “Officials publicly reconcile the promised and delivered
+    services” Use two reference terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
   answer: Policy / Accountability
-  explanation: The defining feature of policy is the following. Public course of action chosen to address an issue. The defining feature of accountability is the following. Obligation
-    to explain decisions and respond to scrutiny.
+  explanation: The defining feature of policy is the following. Public course of action chosen to address an issue. The defining feature of accountability is the following.
+    Obligation to explain decisions and respond to scrutiny.
   concept: Policy
   variant: true
   type: identification
 - id: contrast-4-7
   difficulty: hard
-  question: Classify both details in order. First, “A budget reserves ten staff days for outreach” Second, “Workers install the approved signs” Use two reference terms separated by /
-    . Choose from Policy, Allocation, Implementation, Accountability.
+  question: Classify both details in order. First, “A budget reserves ten staff days for outreach” Second, “Workers install the approved signs” Use two reference terms separated
+    by / . Choose from Policy, Allocation, Implementation, Accountability.
   answer: Allocation / Implementation
-  explanation: The defining feature of allocation is the following. Distribution of limited resources among uses. The defining feature of implementation is the following. Execution of
-    an approved measure.
+  explanation: The defining feature of allocation is the following. Distribution of limited resources among uses. The defining feature of implementation is the following. Execution
+    of an approved measure.
   concept: Allocation
   variant: true
   type: identification
 - id: contrast-8-9
   difficulty: hard
-  question: Classify both details in order. First, “The office carries out the planned visits” Second, “Officials publicly reconcile the promised and delivered services” Use two reference
-    terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
+  question: Classify both details in order. First, “The office carries out the planned visits” Second, “Officials publicly reconcile the promised and delivered services” Use
+    two reference terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
   answer: Implementation / Accountability
-  explanation: The defining feature of implementation is the following. Execution of an approved measure. The defining feature of accountability is the following. Obligation to explain
-    decisions and respond to scrutiny.
+  explanation: The defining feature of implementation is the following. Execution of an approved measure. The defining feature of accountability is the following. Obligation
+    to explain decisions and respond to scrutiny.
   concept: Implementation
   variant: true
   type: identification
 - id: contrast-5-6
   difficulty: hard
-  question: Classify both details in order. First, “Officials divide the available funds between two projects” Second, “Staff distribute translated schedules at the community center”
-    Use two reference terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
+  question: Classify both details in order. First, “Officials divide the available funds between two projects” Second, “Staff distribute translated schedules at the community
+    center” Use two reference terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
   answer: Allocation / Implementation
-  explanation: The defining feature of allocation is the following. Distribution of limited resources among uses. The defining feature of implementation is the following. Execution of
-    an approved measure.
+  explanation: The defining feature of allocation is the following. Distribution of limited resources among uses. The defining feature of implementation is the following. Execution
+    of an approved measure.
   concept: Allocation
   variant: true
   type: identification
 - id: contrast-6-2
   difficulty: hard
-  question: Classify both details in order. First, “Staff distribute translated schedules at the community center” Second, “A local plan commits to multilingual announcements” Use two
-    reference terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
+  question: Classify both details in order. First, “Staff distribute translated schedules at the community center” Second, “A local plan commits to multilingual announcements”
+    Use two reference terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
   answer: Implementation / Policy
-  explanation: The defining feature of implementation is the following. Execution of an approved measure. The defining feature of policy is the following. Public course of action chosen
-    to address an issue.
+  explanation: The defining feature of implementation is the following. Execution of an approved measure. The defining feature of policy is the following. Public course of
+    action chosen to address an issue.
   concept: Implementation
   variant: true
   type: identification
 - id: contrast-10-8
   difficulty: hard
-  question: Classify both details in order. First, “The committee answers questions about unexplained costs” Second, “The office carries out the planned visits” Use two reference terms
-    separated by / . Choose from Policy, Allocation, Implementation, Accountability.
+  question: Classify both details in order. First, “The committee answers questions about unexplained costs” Second, “The office carries out the planned visits” Use two reference
+    terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
   answer: Accountability / Implementation
-  explanation: The defining feature of accountability is the following. Obligation to explain decisions and respond to scrutiny. The defining feature of implementation is the following.
-    Execution of an approved measure.
+  explanation: The defining feature of accountability is the following. Obligation to explain decisions and respond to scrutiny. The defining feature of implementation is the
+    following. Execution of an approved measure.
   concept: Accountability
   variant: true
   type: identification
 - id: contrast-10-5
   difficulty: hard
-  question: Classify both details in order. First, “The committee answers questions about unexplained costs” Second, “Officials divide the available funds between two projects” Use two
-    reference terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
+  question: Classify both details in order. First, “The committee answers questions about unexplained costs” Second, “Officials divide the available funds between two projects”
+    Use two reference terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
   answer: Accountability / Allocation
   explanation: The defining feature of accountability is the following. Obligation to explain decisions and respond to scrutiny. The defining feature of allocation is the following.
     Distribution of limited resources among uses.
@@ -712,28 +717,28 @@ quiz:
   type: identification
 - id: contrast-6-1
   difficulty: hard
-  question: Classify both details in order. First, “Staff distribute translated schedules at the community center” Second, “A public office adopts a rule favoring accessible entrances”
-    Use two reference terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
+  question: Classify both details in order. First, “Staff distribute translated schedules at the community center” Second, “A public office adopts a rule favoring accessible
+    entrances” Use two reference terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
   answer: Implementation / Policy
-  explanation: The defining feature of implementation is the following. Execution of an approved measure. The defining feature of policy is the following. Public course of action chosen
-    to address an issue.
+  explanation: The defining feature of implementation is the following. Execution of an approved measure. The defining feature of policy is the following. Public course of
+    action chosen to address an issue.
   concept: Implementation
   variant: true
   type: identification
 - id: contrast-8-2
   difficulty: hard
-  question: Classify both details in order. First, “The office carries out the planned visits” Second, “A local plan commits to multilingual announcements” Use two reference terms separated
-    by / . Choose from Policy, Allocation, Implementation, Accountability.
+  question: Classify both details in order. First, “The office carries out the planned visits” Second, “A local plan commits to multilingual announcements” Use two reference
+    terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
   answer: Implementation / Policy
-  explanation: The defining feature of implementation is the following. Execution of an approved measure. The defining feature of policy is the following. Public course of action chosen
-    to address an issue.
+  explanation: The defining feature of implementation is the following. Execution of an approved measure. The defining feature of policy is the following. Public course of
+    action chosen to address an issue.
   concept: Implementation
   variant: true
   type: identification
 - id: contrast-11-3
   difficulty: hard
-  question: Classify both details in order. First, “An agency gives a public explanation for a missed commitment” Second, “A planning document assigns funds to translation” Use two reference
-    terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
+  question: Classify both details in order. First, “An agency gives a public explanation for a missed commitment” Second, “A planning document assigns funds to translation”
+    Use two reference terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
   answer: Accountability / Allocation
   explanation: The defining feature of accountability is the following. Obligation to explain decisions and respond to scrutiny. The defining feature of allocation is the following.
     Distribution of limited resources among uses.
@@ -742,8 +747,8 @@ quiz:
   type: identification
 - id: contrast-9-4
   difficulty: hard
-  question: Classify both details in order. First, “Officials publicly reconcile the promised and delivered services” Second, “A budget reserves ten staff days for outreach” Use two
-    reference terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
+  question: Classify both details in order. First, “Officials publicly reconcile the promised and delivered services” Second, “A budget reserves ten staff days for outreach”
+    Use two reference terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
   answer: Accountability / Allocation
   explanation: The defining feature of accountability is the following. Obligation to explain decisions and respond to scrutiny. The defining feature of allocation is the following.
     Distribution of limited resources among uses.
@@ -752,61 +757,61 @@ quiz:
   type: identification
 - id: contrast-6-0
   difficulty: hard
-  question: Classify both details in order. First, “Staff distribute translated schedules at the community center” Second, “A council adopts a priority for accessible meeting spaces”
-    Use two reference terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
+  question: Classify both details in order. First, “Staff distribute translated schedules at the community center” Second, “A council adopts a priority for accessible meeting
+    spaces” Use two reference terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
   answer: Implementation / Policy
-  explanation: The defining feature of implementation is the following. Execution of an approved measure. The defining feature of policy is the following. Public course of action chosen
-    to address an issue.
+  explanation: The defining feature of implementation is the following. Execution of an approved measure. The defining feature of policy is the following. Public course of
+    action chosen to address an issue.
   concept: Implementation
   variant: true
   type: identification
 - id: contrast-2-7
   difficulty: hard
-  question: Classify both details in order. First, “A local plan commits to multilingual announcements” Second, “Workers install the approved signs” Use two reference terms separated
-    by / . Choose from Policy, Allocation, Implementation, Accountability.
+  question: Classify both details in order. First, “A local plan commits to multilingual announcements” Second, “Workers install the approved signs” Use two reference terms
+    separated by / . Choose from Policy, Allocation, Implementation, Accountability.
   answer: Policy / Implementation
-  explanation: The defining feature of policy is the following. Public course of action chosen to address an issue. The defining feature of implementation is the following. Execution
-    of an approved measure.
+  explanation: The defining feature of policy is the following. Public course of action chosen to address an issue. The defining feature of implementation is the following.
+    Execution of an approved measure.
   concept: Policy
   variant: true
   type: identification
 - id: contrast-7-1
   difficulty: hard
-  question: Classify both details in order. First, “Workers install the approved signs” Second, “A public office adopts a rule favoring accessible entrances” Use two reference terms
-    separated by / . Choose from Policy, Allocation, Implementation, Accountability.
+  question: Classify both details in order. First, “Workers install the approved signs” Second, “A public office adopts a rule favoring accessible entrances” Use two reference
+    terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
   answer: Implementation / Policy
-  explanation: The defining feature of implementation is the following. Execution of an approved measure. The defining feature of policy is the following. Public course of action chosen
-    to address an issue.
+  explanation: The defining feature of implementation is the following. Execution of an approved measure. The defining feature of policy is the following. Public course of
+    action chosen to address an issue.
   concept: Implementation
   variant: true
   type: identification
 - id: contrast-6-4
   difficulty: hard
-  question: Classify both details in order. First, “Staff distribute translated schedules at the community center” Second, “A budget reserves ten staff days for outreach” Use two reference
-    terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
+  question: Classify both details in order. First, “Staff distribute translated schedules at the community center” Second, “A budget reserves ten staff days for outreach” Use
+    two reference terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
   answer: Implementation / Allocation
-  explanation: The defining feature of implementation is the following. Execution of an approved measure. The defining feature of allocation is the following. Distribution of limited
-    resources among uses.
+  explanation: The defining feature of implementation is the following. Execution of an approved measure. The defining feature of allocation is the following. Distribution
+    of limited resources among uses.
   concept: Implementation
   variant: true
   type: identification
 - id: contrast-5-7
   difficulty: hard
-  question: Classify both details in order. First, “Officials divide the available funds between two projects” Second, “Workers install the approved signs” Use two reference terms separated
-    by / . Choose from Policy, Allocation, Implementation, Accountability.
+  question: Classify both details in order. First, “Officials divide the available funds between two projects” Second, “Workers install the approved signs” Use two reference
+    terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
   answer: Allocation / Implementation
-  explanation: The defining feature of allocation is the following. Distribution of limited resources among uses. The defining feature of implementation is the following. Execution of
-    an approved measure.
+  explanation: The defining feature of allocation is the following. Distribution of limited resources among uses. The defining feature of implementation is the following. Execution
+    of an approved measure.
   concept: Allocation
   variant: true
   type: identification
 - id: contrast-0-10
   difficulty: hard
-  question: Classify both details in order. First, “A council adopts a priority for accessible meeting spaces” Second, “The committee answers questions about unexplained costs” Use two
-    reference terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
+  question: Classify both details in order. First, “A council adopts a priority for accessible meeting spaces” Second, “The committee answers questions about unexplained costs”
+    Use two reference terms separated by / . Choose from Policy, Allocation, Implementation, Accountability.
   answer: Policy / Accountability
-  explanation: The defining feature of policy is the following. Public course of action chosen to address an issue. The defining feature of accountability is the following. Obligation
-    to explain decisions and respond to scrutiny.
+  explanation: The defining feature of policy is the following. Public course of action chosen to address an issue. The defining feature of accountability is the following.
+    Obligation to explain decisions and respond to scrutiny.
   concept: Policy
   variant: true
   type: identification
@@ -816,43 +821,34 @@ contexts:
 - senior_high
 capabilities:
   assessments: true
-version: 2026.12.16-r3
+version: 2026.12.16-r4
 curriculum_code: DepEd SHS · subject crosswalk
 semester: Flexible review
-minutes: 25
+minutes: 13
 prerequisites:
 - reading-writing
 verified_by: HALLWENG
 last_verified: '2026-12-16'
-verification_scope: Editorial build and structural checks only
+verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
 sources:
 - https://www.deped.gov.ph/wp-content/uploads/5_4_2026_SSHS-Key-Features.pdf
 - HALLWENG original examples and exercises
 license: CC BY-NC-SA 4.0
-changelog: Expanded review and checks
+changelog: New worked analysis and transfer examples
 ---
 
-## Reading the evidence
+## Follow a public promise through the records
 
-Analyze a barangay project by separating the proposed rule, the resources committed, the activity delivered and the public response. Ask what record would support each claim.
+In a fictional barangay notice a meeting announces plans for an accessible reading room. A later budget document includes funds for furniture. Neither record tells a resident whether the room opened or whether the entrance is usable. Arrange the evidence by date and identify the decision each record documents.
 
-Use the following sequence to turn a first impression into a defensible interpretation.
+Compare a delivery record with the posted hours and observations from intended users. A delivery count can establish the arrival of chairs without establishing useful access. If records conflict, ask the responsible office a narrow question about the discrepancy. Avoid inferring misconduct from an unexplained timing difference alone.
 
-**Identify the decision → locate the record → compare implementation and effects**
-
-## A close comparison
+## Policy and allocation
 
 Consider “A public office adopts a rule favoring accessible entrances” alongside “A budget reserves ten staff days for outreach”. The first is an example of {{Policy|Public course of action chosen to address an issue.}}. The second illustrates **Allocation**. Distribution of limited resources among uses.
 
-## Test a competing interpretation
-
-Compare “Workers install the approved signs” and “The committee answers questions about unexplained costs”. Explain why reversing their labels weakens the interpretation.
-
-- The defining feature of implementation is the following. Execution of an approved measure. Apply this test to the first detail.
-- The defining feature of accountability is the following. Obligation to explain decisions and respond to scrutiny. The second detail supports that description.
-
-## Where the rule stops
+Compare “Workers install the approved signs” and “The committee answers questions about unexplained costs”. The first illustrates implementation and the second illustrates accountability.
 
 An announced budget cannot prove money was spent or that residents benefited. Consult current official texts for specific legal powers.
 
-In a written response, quote the smallest decisive detail, name the principle it illustrates and explain what extra evidence would change your interpretation. The ordered-pair drills use the reference labels exactly.
+A useful request might ask which dates the room was available during its first month and where residents could find the opening schedule. The answer could distinguish a delayed opening from a communication failure. If the office provides only a photograph of the inauguration, acknowledge the event while leaving regular access unresolved. Retain dates so later changes are reported accurately.

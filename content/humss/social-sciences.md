@@ -3,18 +3,15 @@ id: social-sciences
 title: Disciplines in Social Sciences · Choosing a lens
 subject: HUMSS
 pillar: academics
-summary: Different disciplines can study the same commute. Select a lens from the question and type of explanation sought, then identify evidence that could challenge that explanation.
+summary: Different disciplines can study the same commute. Select a lens from the question and type of explanation sought, then identify evidence that could challenge that
+  explanation.
 objectives:
-- Choose a unit of analysis → propose a mechanism → select evidence
-- Distinguish economics from sociology.
-- Use evidence to compare anthropology and psychology.
+- Choose evidence capable of distinguishing a price explanation from a social explanation.
+- Choose a unit of analysis, then propose a mechanism, then select evidence.
 formulas:
-- name: Decision sequence
+- name: Four explanations for a vacant study room
   expr: Choose a unit of analysis → propose a mechanism → select evidence
-  when: Use the steps to interpret an unfamiliar example before selecting its label.
-- name: Contrast check
-  expr: Detail → defining feature → strongest competing label
-  when: Use when two interpretations seem plausible. Name the feature that separates them.
+  when: Choose evidence capable of distinguishing a price explanation from a social explanation.
 key_terms:
 - term: Economics
   definition: Study of choices under scarcity and incentives.
@@ -24,6 +21,12 @@ key_terms:
   definition: Study of human cultures and practices in context.
 - term: Psychology
   definition: Study of behavior and mental processes.
+- term: Unit of analysis
+  definition: Kind of entity about which a conclusion is drawn.
+- term: Mechanism
+  definition: Proposed process connecting a condition to an outcome.
+- term: Triangulation
+  definition: Examining a question through multiple methods or sources.
 worked_problems:
 - id: case-1
   problem: Which concept best fits this detail? “A project models how fare changes affect travel choices”
@@ -254,8 +257,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “A project examines how peer groups influence route selection” Second, “Field notes interpret local meanings of shared meals”
   answer: B
-  explanation: The defining feature of sociology is the following. Study of social relations and institutions. The defining feature of anthropology is the following. Study of human cultures
-    and practices in context.
+  explanation: The defining feature of sociology is the following. Study of social relations and institutions. The defining feature of anthropology is the following. Study
+    of human cultures and practices in context.
   concept: Sociology
   variant: true
   choices:
@@ -267,8 +270,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “The study estimates demand responses to a fare discount” Second, “Field notes interpret local meanings of shared meals”
   answer: C
-  explanation: The defining feature of economics is the following. Study of choices under scarcity and incentives. The defining feature of anthropology is the following. Study of human
-    cultures and practices in context.
+  explanation: The defining feature of economics is the following. Study of choices under scarcity and incentives. The defining feature of anthropology is the following. Study
+    of human cultures and practices in context.
   concept: Economics
   variant: true
   choices:
@@ -278,11 +281,11 @@ quiz:
   - D. Economics / Psychology
 - id: contrast-11-6
   difficulty: medium
-  question: Classify both details in order. First, “A project measures the effect of attention on individual reaction time” Second, “A fieldworker interprets shared meanings of commuting
-    rituals”
+  question: Classify both details in order. First, “A project measures the effect of attention on individual reaction time” Second, “A fieldworker interprets shared meanings
+    of commuting rituals”
   answer: D
-  explanation: The defining feature of psychology is the following. Study of behavior and mental processes. The defining feature of anthropology is the following. Study of human cultures
-    and practices in context.
+  explanation: The defining feature of psychology is the following. Study of behavior and mental processes. The defining feature of anthropology is the following. Study of
+    human cultures and practices in context.
   concept: Psychology
   variant: true
   choices:
@@ -292,10 +295,11 @@ quiz:
   - D. Psychology / Anthropology
 - id: contrast-3-6
   difficulty: medium
-  question: Classify both details in order. First, “A project examines how peer groups influence route selection” Second, “A fieldworker interprets shared meanings of commuting rituals”
+  question: Classify both details in order. First, “A project examines how peer groups influence route selection” Second, “A fieldworker interprets shared meanings of commuting
+    rituals”
   answer: B
-  explanation: The defining feature of sociology is the following. Study of social relations and institutions. The defining feature of anthropology is the following. Study of human cultures
-    and practices in context.
+  explanation: The defining feature of sociology is the following. Study of social relations and institutions. The defining feature of anthropology is the following. Study
+    of human cultures and practices in context.
   concept: Sociology
   variant: true
   choices:
@@ -305,10 +309,11 @@ quiz:
   - D. Sociology / Economics
 - id: contrast-11-7
   difficulty: medium
-  question: Classify both details in order. First, “A project measures the effect of attention on individual reaction time” Second, “Field notes interpret local meanings of shared meals”
+  question: Classify both details in order. First, “A project measures the effect of attention on individual reaction time” Second, “Field notes interpret local meanings of
+    shared meals”
   answer: B
-  explanation: The defining feature of psychology is the following. Study of behavior and mental processes. The defining feature of anthropology is the following. Study of human cultures
-    and practices in context.
+  explanation: The defining feature of psychology is the following. Study of behavior and mental processes. The defining feature of anthropology is the following. Study of
+    human cultures and practices in context.
   concept: Psychology
   variant: true
   choices:
@@ -318,10 +323,11 @@ quiz:
   - D. Anthropology / Sociology
 - id: contrast-9-5
   difficulty: medium
-  question: Classify both details in order. First, “An experiment tests how attention affects recognition of a route sign” Second, “The analysis links class position to school access”
+  question: Classify both details in order. First, “An experiment tests how attention affects recognition of a route sign” Second, “The analysis links class position to school
+    access”
   answer: A
-  explanation: The defining feature of psychology is the following. Study of behavior and mental processes. The defining feature of sociology is the following. Study of social relations
-    and institutions.
+  explanation: The defining feature of psychology is the following. Study of behavior and mental processes. The defining feature of sociology is the following. Study of social
+    relations and institutions.
   concept: Psychology
   variant: true
   choices:
@@ -331,11 +337,11 @@ quiz:
   - D. Economics / Anthropology
 - id: contrast-11-4
   difficulty: medium
-  question: Classify both details in order. First, “A project measures the effect of attention on individual reaction time” Second, “Researchers examine institutional barriers to joining
-    clubs”
+  question: Classify both details in order. First, “A project measures the effect of attention on individual reaction time” Second, “Researchers examine institutional barriers
+    to joining clubs”
   answer: B
-  explanation: The defining feature of psychology is the following. Study of behavior and mental processes. The defining feature of sociology is the following. Study of social relations
-    and institutions.
+  explanation: The defining feature of psychology is the following. Study of behavior and mental processes. The defining feature of sociology is the following. Study of social
+    relations and institutions.
   concept: Psychology
   variant: true
   choices:
@@ -347,8 +353,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “A project models how fare changes affect travel choices” Second, “A project examines how peer groups influence route selection”
   answer: D
-  explanation: The defining feature of economics is the following. Study of choices under scarcity and incentives. The defining feature of sociology is the following. Study of social
-    relations and institutions.
+  explanation: The defining feature of economics is the following. Study of choices under scarcity and incentives. The defining feature of sociology is the following. Study
+    of social relations and institutions.
   concept: Economics
   variant: true
   choices:
@@ -358,10 +364,11 @@ quiz:
   - D. Economics / Sociology
 - id: contrast-11-0
   difficulty: medium
-  question: Classify both details in order. First, “A project measures the effect of attention on individual reaction time” Second, “A project models how fare changes affect travel choices”
+  question: Classify both details in order. First, “A project measures the effect of attention on individual reaction time” Second, “A project models how fare changes affect
+    travel choices”
   answer: A
-  explanation: The defining feature of psychology is the following. Study of behavior and mental processes. The defining feature of economics is the following. Study of choices under
-    scarcity and incentives.
+  explanation: The defining feature of psychology is the following. Study of behavior and mental processes. The defining feature of economics is the following. Study of choices
+    under scarcity and incentives.
   concept: Psychology
   variant: true
   choices:
@@ -371,10 +378,11 @@ quiz:
   - D. Psychology / Sociology
 - id: contrast-6-0
   difficulty: medium
-  question: Classify both details in order. First, “A fieldworker interprets shared meanings of commuting rituals” Second, “A project models how fare changes affect travel choices”
+  question: Classify both details in order. First, “A fieldworker interprets shared meanings of commuting rituals” Second, “A project models how fare changes affect travel
+    choices”
   answer: C
-  explanation: The defining feature of anthropology is the following. Study of human cultures and practices in context. The defining feature of economics is the following. Study of choices
-    under scarcity and incentives.
+  explanation: The defining feature of anthropology is the following. Study of human cultures and practices in context. The defining feature of economics is the following.
+    Study of choices under scarcity and incentives.
   concept: Anthropology
   variant: true
   choices:
@@ -386,8 +394,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “A model examines trade-offs between paid work and study” Second, “The analysis links class position to school access”
   answer: A
-  explanation: The defining feature of economics is the following. Study of choices under scarcity and incentives. The defining feature of sociology is the following. Study of social
-    relations and institutions.
+  explanation: The defining feature of economics is the following. Study of choices under scarcity and incentives. The defining feature of sociology is the following. Study
+    of social relations and institutions.
   concept: Economics
   variant: true
   choices:
@@ -397,11 +405,11 @@ quiz:
   - D. Economics / Anthropology
 - id: contrast-9-6
   difficulty: medium
-  question: Classify both details in order. First, “An experiment tests how attention affects recognition of a route sign” Second, “A fieldworker interprets shared meanings of commuting
-    rituals”
+  question: Classify both details in order. First, “An experiment tests how attention affects recognition of a route sign” Second, “A fieldworker interprets shared meanings
+    of commuting rituals”
   answer: C
-  explanation: The defining feature of psychology is the following. Study of behavior and mental processes. The defining feature of anthropology is the following. Study of human cultures
-    and practices in context.
+  explanation: The defining feature of psychology is the following. Study of behavior and mental processes. The defining feature of anthropology is the following. Study of
+    human cultures and practices in context.
   concept: Psychology
   variant: true
   choices:
@@ -413,8 +421,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “A lab task compares memory recall under distraction” Second, “A fieldworker interprets shared meanings of commuting rituals”
   answer: B
-  explanation: The defining feature of psychology is the following. Study of behavior and mental processes. The defining feature of anthropology is the following. Study of human cultures
-    and practices in context.
+  explanation: The defining feature of psychology is the following. Study of behavior and mental processes. The defining feature of anthropology is the following. Study of
+    human cultures and practices in context.
   concept: Psychology
   variant: true
   choices:
@@ -426,8 +434,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “A project models how fare changes affect travel choices” Second, “A lab task compares memory recall under distraction”
   answer: B
-  explanation: The defining feature of economics is the following. Study of choices under scarcity and incentives. The defining feature of psychology is the following. Study of behavior
-    and mental processes.
+  explanation: The defining feature of economics is the following. Study of choices under scarcity and incentives. The defining feature of psychology is the following. Study
+    of behavior and mental processes.
   concept: Economics
   variant: true
   choices:
@@ -437,11 +445,11 @@ quiz:
   - D. Anthropology / Sociology
 - id: contrast-0-9
   difficulty: medium
-  question: Classify both details in order. First, “A project models how fare changes affect travel choices” Second, “An experiment tests how attention affects recognition of a route
-    sign”
+  question: Classify both details in order. First, “A project models how fare changes affect travel choices” Second, “An experiment tests how attention affects recognition
+    of a route sign”
   answer: A
-  explanation: The defining feature of economics is the following. Study of choices under scarcity and incentives. The defining feature of psychology is the following. Study of behavior
-    and mental processes.
+  explanation: The defining feature of economics is the following. Study of choices under scarcity and incentives. The defining feature of psychology is the following. Study
+    of behavior and mental processes.
   concept: Economics
   variant: true
   choices:
@@ -451,10 +459,11 @@ quiz:
   - D. Psychology / Sociology
 - id: contrast-9-1
   difficulty: medium
-  question: Classify both details in order. First, “An experiment tests how attention affects recognition of a route sign” Second, “The study estimates demand responses to a fare discount”
+  question: Classify both details in order. First, “An experiment tests how attention affects recognition of a route sign” Second, “The study estimates demand responses to
+    a fare discount”
   answer: A
-  explanation: The defining feature of psychology is the following. Study of behavior and mental processes. The defining feature of economics is the following. Study of choices under
-    scarcity and incentives.
+  explanation: The defining feature of psychology is the following. Study of behavior and mental processes. The defining feature of economics is the following. Study of choices
+    under scarcity and incentives.
   concept: Psychology
   variant: true
   choices:
@@ -464,10 +473,11 @@ quiz:
   - D. Sociology / Anthropology
 - id: contrast-6-2
   difficulty: medium
-  question: Classify both details in order. First, “A fieldworker interprets shared meanings of commuting rituals” Second, “A model examines trade-offs between paid work and study”
+  question: Classify both details in order. First, “A fieldworker interprets shared meanings of commuting rituals” Second, “A model examines trade-offs between paid work and
+    study”
   answer: D
-  explanation: The defining feature of anthropology is the following. Study of human cultures and practices in context. The defining feature of economics is the following. Study of choices
-    under scarcity and incentives.
+  explanation: The defining feature of anthropology is the following. Study of human cultures and practices in context. The defining feature of economics is the following.
+    Study of choices under scarcity and incentives.
   concept: Anthropology
   variant: true
   choices:
@@ -479,8 +489,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “The study estimates demand responses to a fare discount” Second, “A project examines how peer groups influence route selection”
   answer: D
-  explanation: The defining feature of economics is the following. Study of choices under scarcity and incentives. The defining feature of sociology is the following. Study of social
-    relations and institutions.
+  explanation: The defining feature of economics is the following. Study of choices under scarcity and incentives. The defining feature of sociology is the following. Study
+    of social relations and institutions.
   concept: Economics
   variant: true
   choices:
@@ -492,8 +502,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “An ethnographer studies kinship practices in context” Second, “The study estimates demand responses to a fare discount”
   answer: D
-  explanation: The defining feature of anthropology is the following. Study of human cultures and practices in context. The defining feature of economics is the following. Study of choices
-    under scarcity and incentives.
+  explanation: The defining feature of anthropology is the following. Study of human cultures and practices in context. The defining feature of economics is the following.
+    Study of choices under scarcity and incentives.
   concept: Anthropology
   variant: true
   choices:
@@ -503,11 +513,11 @@ quiz:
   - D. Anthropology / Economics
 - id: contrast-2-9
   difficulty: medium
-  question: Classify both details in order. First, “A model examines trade-offs between paid work and study” Second, “An experiment tests how attention affects recognition of a route
-    sign”
+  question: Classify both details in order. First, “A model examines trade-offs between paid work and study” Second, “An experiment tests how attention affects recognition
+    of a route sign”
   answer: B
-  explanation: The defining feature of economics is the following. Study of choices under scarcity and incentives. The defining feature of psychology is the following. Study of behavior
-    and mental processes.
+  explanation: The defining feature of economics is the following. Study of choices under scarcity and incentives. The defining feature of psychology is the following. Study
+    of behavior and mental processes.
   concept: Economics
   variant: true
   choices:
@@ -517,301 +527,301 @@ quiz:
   - D. Sociology / Psychology
 - id: contrast-2-3
   difficulty: hard
-  question: Classify both details in order. First, “A model examines trade-offs between paid work and study” Second, “A project examines how peer groups influence route selection” Use
-    two reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
+  question: Classify both details in order. First, “A model examines trade-offs between paid work and study” Second, “A project examines how peer groups influence route selection”
+    Use two reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
   answer: Economics / Sociology
-  explanation: The defining feature of economics is the following. Study of choices under scarcity and incentives. The defining feature of sociology is the following. Study of social
-    relations and institutions.
+  explanation: The defining feature of economics is the following. Study of choices under scarcity and incentives. The defining feature of sociology is the following. Study
+    of social relations and institutions.
   concept: Economics
   variant: true
   type: identification
 - id: contrast-1-10
   difficulty: hard
-  question: Classify both details in order. First, “The study estimates demand responses to a fare discount” Second, “A lab task compares memory recall under distraction” Use two reference
-    terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
+  question: Classify both details in order. First, “The study estimates demand responses to a fare discount” Second, “A lab task compares memory recall under distraction” Use
+    two reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
   answer: Economics / Psychology
-  explanation: The defining feature of economics is the following. Study of choices under scarcity and incentives. The defining feature of psychology is the following. Study of behavior
-    and mental processes.
+  explanation: The defining feature of economics is the following. Study of choices under scarcity and incentives. The defining feature of psychology is the following. Study
+    of behavior and mental processes.
   concept: Economics
   variant: true
   type: identification
 - id: contrast-3-8
   difficulty: hard
-  question: Classify both details in order. First, “A project examines how peer groups influence route selection” Second, “An ethnographer studies kinship practices in context” Use two
-    reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
+  question: Classify both details in order. First, “A project examines how peer groups influence route selection” Second, “An ethnographer studies kinship practices in context”
+    Use two reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
   answer: Sociology / Anthropology
-  explanation: The defining feature of sociology is the following. Study of social relations and institutions. The defining feature of anthropology is the following. Study of human cultures
-    and practices in context.
+  explanation: The defining feature of sociology is the following. Study of social relations and institutions. The defining feature of anthropology is the following. Study
+    of human cultures and practices in context.
   concept: Sociology
   variant: true
   type: identification
 - id: contrast-1-6
   difficulty: hard
-  question: Classify both details in order. First, “The study estimates demand responses to a fare discount” Second, “A fieldworker interprets shared meanings of commuting rituals” Use
-    two reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
+  question: Classify both details in order. First, “The study estimates demand responses to a fare discount” Second, “A fieldworker interprets shared meanings of commuting
+    rituals” Use two reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
   answer: Economics / Anthropology
-  explanation: The defining feature of economics is the following. Study of choices under scarcity and incentives. The defining feature of anthropology is the following. Study of human
-    cultures and practices in context.
+  explanation: The defining feature of economics is the following. Study of choices under scarcity and incentives. The defining feature of anthropology is the following. Study
+    of human cultures and practices in context.
   concept: Economics
   variant: true
   type: identification
 - id: contrast-0-5
   difficulty: hard
-  question: Classify both details in order. First, “A project models how fare changes affect travel choices” Second, “The analysis links class position to school access” Use two reference
-    terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
+  question: Classify both details in order. First, “A project models how fare changes affect travel choices” Second, “The analysis links class position to school access” Use
+    two reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
   answer: Economics / Sociology
-  explanation: The defining feature of economics is the following. Study of choices under scarcity and incentives. The defining feature of sociology is the following. Study of social
-    relations and institutions.
+  explanation: The defining feature of economics is the following. Study of choices under scarcity and incentives. The defining feature of sociology is the following. Study
+    of social relations and institutions.
   concept: Economics
   variant: true
   type: identification
 - id: contrast-2-7
   difficulty: hard
-  question: Classify both details in order. First, “A model examines trade-offs between paid work and study” Second, “Field notes interpret local meanings of shared meals” Use two reference
-    terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
+  question: Classify both details in order. First, “A model examines trade-offs between paid work and study” Second, “Field notes interpret local meanings of shared meals”
+    Use two reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
   answer: Economics / Anthropology
-  explanation: The defining feature of economics is the following. Study of choices under scarcity and incentives. The defining feature of anthropology is the following. Study of human
-    cultures and practices in context.
+  explanation: The defining feature of economics is the following. Study of choices under scarcity and incentives. The defining feature of anthropology is the following. Study
+    of human cultures and practices in context.
   concept: Economics
   variant: true
   type: identification
 - id: contrast-7-5
   difficulty: hard
-  question: Classify both details in order. First, “Field notes interpret local meanings of shared meals” Second, “The analysis links class position to school access” Use two reference
-    terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
+  question: Classify both details in order. First, “Field notes interpret local meanings of shared meals” Second, “The analysis links class position to school access” Use two
+    reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
   answer: Anthropology / Sociology
-  explanation: The defining feature of anthropology is the following. Study of human cultures and practices in context. The defining feature of sociology is the following. Study of social
-    relations and institutions.
+  explanation: The defining feature of anthropology is the following. Study of human cultures and practices in context. The defining feature of sociology is the following.
+    Study of social relations and institutions.
   concept: Anthropology
   variant: true
   type: identification
 - id: contrast-8-10
   difficulty: hard
-  question: Classify both details in order. First, “An ethnographer studies kinship practices in context” Second, “A lab task compares memory recall under distraction” Use two reference
-    terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
+  question: Classify both details in order. First, “An ethnographer studies kinship practices in context” Second, “A lab task compares memory recall under distraction” Use
+    two reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
   answer: Anthropology / Psychology
-  explanation: The defining feature of anthropology is the following. Study of human cultures and practices in context. The defining feature of psychology is the following. Study of
-    behavior and mental processes.
+  explanation: The defining feature of anthropology is the following. Study of human cultures and practices in context. The defining feature of psychology is the following.
+    Study of behavior and mental processes.
   concept: Anthropology
   variant: true
   type: identification
 - id: contrast-8-4
   difficulty: hard
-  question: Classify both details in order. First, “An ethnographer studies kinship practices in context” Second, “Researchers examine institutional barriers to joining clubs” Use two
-    reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
+  question: Classify both details in order. First, “An ethnographer studies kinship practices in context” Second, “Researchers examine institutional barriers to joining clubs”
+    Use two reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
   answer: Anthropology / Sociology
-  explanation: The defining feature of anthropology is the following. Study of human cultures and practices in context. The defining feature of sociology is the following. Study of social
-    relations and institutions.
+  explanation: The defining feature of anthropology is the following. Study of human cultures and practices in context. The defining feature of sociology is the following.
+    Study of social relations and institutions.
   concept: Anthropology
   variant: true
   type: identification
 - id: contrast-7-10
   difficulty: hard
-  question: Classify both details in order. First, “Field notes interpret local meanings of shared meals” Second, “A lab task compares memory recall under distraction” Use two reference
-    terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
+  question: Classify both details in order. First, “Field notes interpret local meanings of shared meals” Second, “A lab task compares memory recall under distraction” Use
+    two reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
   answer: Anthropology / Psychology
-  explanation: The defining feature of anthropology is the following. Study of human cultures and practices in context. The defining feature of psychology is the following. Study of
-    behavior and mental processes.
+  explanation: The defining feature of anthropology is the following. Study of human cultures and practices in context. The defining feature of psychology is the following.
+    Study of behavior and mental processes.
   concept: Anthropology
   variant: true
   type: identification
 - id: contrast-7-9
   difficulty: hard
-  question: Classify both details in order. First, “Field notes interpret local meanings of shared meals” Second, “An experiment tests how attention affects recognition of a route sign”
-    Use two reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
+  question: Classify both details in order. First, “Field notes interpret local meanings of shared meals” Second, “An experiment tests how attention affects recognition of
+    a route sign” Use two reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
   answer: Anthropology / Psychology
-  explanation: The defining feature of anthropology is the following. Study of human cultures and practices in context. The defining feature of psychology is the following. Study of
-    behavior and mental processes.
+  explanation: The defining feature of anthropology is the following. Study of human cultures and practices in context. The defining feature of psychology is the following.
+    Study of behavior and mental processes.
   concept: Anthropology
   variant: true
   type: identification
 - id: contrast-5-1
   difficulty: hard
-  question: Classify both details in order. First, “The analysis links class position to school access” Second, “The study estimates demand responses to a fare discount” Use two reference
-    terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
+  question: Classify both details in order. First, “The analysis links class position to school access” Second, “The study estimates demand responses to a fare discount” Use
+    two reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
   answer: Sociology / Economics
-  explanation: The defining feature of sociology is the following. Study of social relations and institutions. The defining feature of economics is the following. Study of choices under
-    scarcity and incentives.
+  explanation: The defining feature of sociology is the following. Study of social relations and institutions. The defining feature of economics is the following. Study of
+    choices under scarcity and incentives.
   concept: Sociology
   variant: true
   type: identification
 - id: contrast-2-10
   difficulty: hard
-  question: Classify both details in order. First, “A model examines trade-offs between paid work and study” Second, “A lab task compares memory recall under distraction” Use two reference
-    terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
+  question: Classify both details in order. First, “A model examines trade-offs between paid work and study” Second, “A lab task compares memory recall under distraction” Use
+    two reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
   answer: Economics / Psychology
-  explanation: The defining feature of economics is the following. Study of choices under scarcity and incentives. The defining feature of psychology is the following. Study of behavior
-    and mental processes.
+  explanation: The defining feature of economics is the following. Study of choices under scarcity and incentives. The defining feature of psychology is the following. Study
+    of behavior and mental processes.
   concept: Economics
   variant: true
   type: identification
 - id: contrast-8-2
   difficulty: hard
-  question: Classify both details in order. First, “An ethnographer studies kinship practices in context” Second, “A model examines trade-offs between paid work and study” Use two reference
-    terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
+  question: Classify both details in order. First, “An ethnographer studies kinship practices in context” Second, “A model examines trade-offs between paid work and study”
+    Use two reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
   answer: Anthropology / Economics
-  explanation: The defining feature of anthropology is the following. Study of human cultures and practices in context. The defining feature of economics is the following. Study of choices
-    under scarcity and incentives.
+  explanation: The defining feature of anthropology is the following. Study of human cultures and practices in context. The defining feature of economics is the following.
+    Study of choices under scarcity and incentives.
   concept: Anthropology
   variant: true
   type: identification
 - id: contrast-4-7
   difficulty: hard
-  question: Classify both details in order. First, “Researchers examine institutional barriers to joining clubs” Second, “Field notes interpret local meanings of shared meals” Use two
-    reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
+  question: Classify both details in order. First, “Researchers examine institutional barriers to joining clubs” Second, “Field notes interpret local meanings of shared meals”
+    Use two reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
   answer: Sociology / Anthropology
-  explanation: The defining feature of sociology is the following. Study of social relations and institutions. The defining feature of anthropology is the following. Study of human cultures
-    and practices in context.
+  explanation: The defining feature of sociology is the following. Study of social relations and institutions. The defining feature of anthropology is the following. Study
+    of human cultures and practices in context.
   concept: Sociology
   variant: true
   type: identification
 - id: contrast-11-2
   difficulty: hard
-  question: Classify both details in order. First, “A project measures the effect of attention on individual reaction time” Second, “A model examines trade-offs between paid work and
-    study” Use two reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
+  question: Classify both details in order. First, “A project measures the effect of attention on individual reaction time” Second, “A model examines trade-offs between paid
+    work and study” Use two reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
   answer: Psychology / Economics
-  explanation: The defining feature of psychology is the following. Study of behavior and mental processes. The defining feature of economics is the following. Study of choices under
-    scarcity and incentives.
+  explanation: The defining feature of psychology is the following. Study of behavior and mental processes. The defining feature of economics is the following. Study of choices
+    under scarcity and incentives.
   concept: Psychology
   variant: true
   type: identification
 - id: contrast-4-0
   difficulty: hard
-  question: Classify both details in order. First, “Researchers examine institutional barriers to joining clubs” Second, “A project models how fare changes affect travel choices” Use
-    two reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
+  question: Classify both details in order. First, “Researchers examine institutional barriers to joining clubs” Second, “A project models how fare changes affect travel choices”
+    Use two reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
   answer: Sociology / Economics
-  explanation: The defining feature of sociology is the following. Study of social relations and institutions. The defining feature of economics is the following. Study of choices under
-    scarcity and incentives.
+  explanation: The defining feature of sociology is the following. Study of social relations and institutions. The defining feature of economics is the following. Study of
+    choices under scarcity and incentives.
   concept: Sociology
   variant: true
   type: identification
 - id: contrast-5-8
   difficulty: hard
-  question: Classify both details in order. First, “The analysis links class position to school access” Second, “An ethnographer studies kinship practices in context” Use two reference
-    terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
+  question: Classify both details in order. First, “The analysis links class position to school access” Second, “An ethnographer studies kinship practices in context” Use two
+    reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
   answer: Sociology / Anthropology
-  explanation: The defining feature of sociology is the following. Study of social relations and institutions. The defining feature of anthropology is the following. Study of human cultures
-    and practices in context.
+  explanation: The defining feature of sociology is the following. Study of social relations and institutions. The defining feature of anthropology is the following. Study
+    of human cultures and practices in context.
   concept: Sociology
   variant: true
   type: identification
 - id: contrast-0-8
   difficulty: hard
-  question: Classify both details in order. First, “A project models how fare changes affect travel choices” Second, “An ethnographer studies kinship practices in context” Use two reference
-    terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
+  question: Classify both details in order. First, “A project models how fare changes affect travel choices” Second, “An ethnographer studies kinship practices in context”
+    Use two reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
   answer: Economics / Anthropology
-  explanation: The defining feature of economics is the following. Study of choices under scarcity and incentives. The defining feature of anthropology is the following. Study of human
-    cultures and practices in context.
+  explanation: The defining feature of economics is the following. Study of choices under scarcity and incentives. The defining feature of anthropology is the following. Study
+    of human cultures and practices in context.
   concept: Economics
   variant: true
   type: identification
 - id: contrast-10-5
   difficulty: hard
-  question: Classify both details in order. First, “A lab task compares memory recall under distraction” Second, “The analysis links class position to school access” Use two reference
-    terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
+  question: Classify both details in order. First, “A lab task compares memory recall under distraction” Second, “The analysis links class position to school access” Use two
+    reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
   answer: Psychology / Sociology
-  explanation: The defining feature of psychology is the following. Study of behavior and mental processes. The defining feature of sociology is the following. Study of social relations
-    and institutions.
+  explanation: The defining feature of psychology is the following. Study of behavior and mental processes. The defining feature of sociology is the following. Study of social
+    relations and institutions.
   concept: Psychology
   variant: true
   type: identification
 - id: contrast-3-10
   difficulty: hard
-  question: Classify both details in order. First, “A project examines how peer groups influence route selection” Second, “A lab task compares memory recall under distraction” Use two
-    reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
+  question: Classify both details in order. First, “A project examines how peer groups influence route selection” Second, “A lab task compares memory recall under distraction”
+    Use two reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
   answer: Sociology / Psychology
-  explanation: The defining feature of sociology is the following. Study of social relations and institutions. The defining feature of psychology is the following. Study of behavior
-    and mental processes.
+  explanation: The defining feature of sociology is the following. Study of social relations and institutions. The defining feature of psychology is the following. Study of
+    behavior and mental processes.
   concept: Sociology
   variant: true
   type: identification
 - id: contrast-11-3
   difficulty: hard
-  question: Classify both details in order. First, “A project measures the effect of attention on individual reaction time” Second, “A project examines how peer groups influence route
-    selection” Use two reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
+  question: Classify both details in order. First, “A project measures the effect of attention on individual reaction time” Second, “A project examines how peer groups influence
+    route selection” Use two reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
   answer: Psychology / Sociology
-  explanation: The defining feature of psychology is the following. Study of behavior and mental processes. The defining feature of sociology is the following. Study of social relations
-    and institutions.
+  explanation: The defining feature of psychology is the following. Study of behavior and mental processes. The defining feature of sociology is the following. Study of social
+    relations and institutions.
   concept: Psychology
   variant: true
   type: identification
 - id: contrast-7-0
   difficulty: hard
-  question: Classify both details in order. First, “Field notes interpret local meanings of shared meals” Second, “A project models how fare changes affect travel choices” Use two reference
-    terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
+  question: Classify both details in order. First, “Field notes interpret local meanings of shared meals” Second, “A project models how fare changes affect travel choices”
+    Use two reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
   answer: Anthropology / Economics
-  explanation: The defining feature of anthropology is the following. Study of human cultures and practices in context. The defining feature of economics is the following. Study of choices
-    under scarcity and incentives.
+  explanation: The defining feature of anthropology is the following. Study of human cultures and practices in context. The defining feature of economics is the following.
+    Study of choices under scarcity and incentives.
   concept: Anthropology
   variant: true
   type: identification
 - id: contrast-6-4
   difficulty: hard
-  question: Classify both details in order. First, “A fieldworker interprets shared meanings of commuting rituals” Second, “Researchers examine institutional barriers to joining clubs”
-    Use two reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
+  question: Classify both details in order. First, “A fieldworker interprets shared meanings of commuting rituals” Second, “Researchers examine institutional barriers to joining
+    clubs” Use two reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
   answer: Anthropology / Sociology
-  explanation: The defining feature of anthropology is the following. Study of human cultures and practices in context. The defining feature of sociology is the following. Study of social
-    relations and institutions.
+  explanation: The defining feature of anthropology is the following. Study of human cultures and practices in context. The defining feature of sociology is the following.
+    Study of social relations and institutions.
   concept: Anthropology
   variant: true
   type: identification
 - id: contrast-5-6
   difficulty: hard
-  question: Classify both details in order. First, “The analysis links class position to school access” Second, “A fieldworker interprets shared meanings of commuting rituals” Use two
-    reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
+  question: Classify both details in order. First, “The analysis links class position to school access” Second, “A fieldworker interprets shared meanings of commuting rituals”
+    Use two reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
   answer: Sociology / Anthropology
-  explanation: The defining feature of sociology is the following. Study of social relations and institutions. The defining feature of anthropology is the following. Study of human cultures
-    and practices in context.
+  explanation: The defining feature of sociology is the following. Study of social relations and institutions. The defining feature of anthropology is the following. Study
+    of human cultures and practices in context.
   concept: Sociology
   variant: true
   type: identification
 - id: contrast-9-8
   difficulty: hard
-  question: Classify both details in order. First, “An experiment tests how attention affects recognition of a route sign” Second, “An ethnographer studies kinship practices in context”
-    Use two reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
+  question: Classify both details in order. First, “An experiment tests how attention affects recognition of a route sign” Second, “An ethnographer studies kinship practices
+    in context” Use two reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
   answer: Psychology / Anthropology
-  explanation: The defining feature of psychology is the following. Study of behavior and mental processes. The defining feature of anthropology is the following. Study of human cultures
-    and practices in context.
+  explanation: The defining feature of psychology is the following. Study of behavior and mental processes. The defining feature of anthropology is the following. Study of
+    human cultures and practices in context.
   concept: Psychology
   variant: true
   type: identification
 - id: contrast-9-4
   difficulty: hard
-  question: Classify both details in order. First, “An experiment tests how attention affects recognition of a route sign” Second, “Researchers examine institutional barriers to joining
-    clubs” Use two reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
+  question: Classify both details in order. First, “An experiment tests how attention affects recognition of a route sign” Second, “Researchers examine institutional barriers
+    to joining clubs” Use two reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
   answer: Psychology / Sociology
-  explanation: The defining feature of psychology is the following. Study of behavior and mental processes. The defining feature of sociology is the following. Study of social relations
-    and institutions.
+  explanation: The defining feature of psychology is the following. Study of behavior and mental processes. The defining feature of sociology is the following. Study of social
+    relations and institutions.
   concept: Psychology
   variant: true
   type: identification
 - id: contrast-4-1
   difficulty: hard
-  question: Classify both details in order. First, “Researchers examine institutional barriers to joining clubs” Second, “The study estimates demand responses to a fare discount” Use
-    two reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
+  question: Classify both details in order. First, “Researchers examine institutional barriers to joining clubs” Second, “The study estimates demand responses to a fare discount”
+    Use two reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
   answer: Sociology / Economics
-  explanation: The defining feature of sociology is the following. Study of social relations and institutions. The defining feature of economics is the following. Study of choices under
-    scarcity and incentives.
+  explanation: The defining feature of sociology is the following. Study of social relations and institutions. The defining feature of economics is the following. Study of
+    choices under scarcity and incentives.
   concept: Sociology
   variant: true
   type: identification
 - id: contrast-4-2
   difficulty: hard
-  question: Classify both details in order. First, “Researchers examine institutional barriers to joining clubs” Second, “A model examines trade-offs between paid work and study” Use
-    two reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
+  question: Classify both details in order. First, “Researchers examine institutional barriers to joining clubs” Second, “A model examines trade-offs between paid work and
+    study” Use two reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
   answer: Sociology / Economics
-  explanation: The defining feature of sociology is the following. Study of social relations and institutions. The defining feature of economics is the following. Study of choices under
-    scarcity and incentives.
+  explanation: The defining feature of sociology is the following. Study of social relations and institutions. The defining feature of economics is the following. Study of
+    choices under scarcity and incentives.
   concept: Sociology
   variant: true
   type: identification
 - id: contrast-5-11
   difficulty: hard
-  question: Classify both details in order. First, “The analysis links class position to school access” Second, “A project measures the effect of attention on individual reaction time”
-    Use two reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
+  question: Classify both details in order. First, “The analysis links class position to school access” Second, “A project measures the effect of attention on individual reaction
+    time” Use two reference terms separated by / . Choose from Economics, Sociology, Anthropology, Psychology.
   answer: Sociology / Psychology
-  explanation: The defining feature of sociology is the following. Study of social relations and institutions. The defining feature of psychology is the following. Study of behavior
-    and mental processes.
+  explanation: The defining feature of sociology is the following. Study of social relations and institutions. The defining feature of psychology is the following. Study of
+    behavior and mental processes.
   concept: Sociology
   variant: true
   type: identification
@@ -821,43 +831,34 @@ contexts:
 - senior_high
 capabilities:
   assessments: true
-version: 2026.12.16-r3
+version: 2026.12.16-r4
 curriculum_code: DepEd SHS · subject crosswalk
 semester: Flexible review
-minutes: 25
+minutes: 13
 prerequisites:
 - reading-writing
 verified_by: HALLWENG
 last_verified: '2026-12-16'
-verification_scope: Editorial build and structural checks only
+verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
 sources:
 - https://www.deped.gov.ph/wp-content/uploads/5_4_2026_SSHS-Key-Features.pdf
 - HALLWENG original examples and exercises
 license: CC BY-NC-SA 4.0
-changelog: Expanded review and checks
+changelog: New worked analysis and transfer examples
 ---
 
-## Reading the evidence
+## Four explanations for a vacant study room
 
-Different disciplines can study the same commute. Select a lens from the question and type of explanation sought, then identify evidence that could challenge that explanation.
+A study room sits empty while nearby cafés attract students. An economic explanation might examine transport costs, opening hours and the value of bundled services. A sociological explanation might ask how peer groups decide where to meet. A psychological account could examine anticipated comfort. An anthropological study could explore local meanings of welcome and belonging.
 
-Use the following sequence to turn a first impression into a defensible interpretation.
+A single attendance count cannot distinguish these possibilities. Compare schedules and travel costs, observe group routines with permission and ask students how they interpret room rules. Specify whether the unit being studied is an individual decision, a group practice or an institutional arrangement. More than one explanation can survive the evidence.
 
-**Choose a unit of analysis → propose a mechanism → select evidence**
-
-## A close comparison
+## Economics and sociology
 
 Consider “The study estimates demand responses to a fare discount” alongside “Researchers examine institutional barriers to joining clubs”. The first is an example of {{Economics|Study of choices under scarcity and incentives.}}. The second illustrates **Sociology**. Study of social relations and institutions.
 
-## Test a competing interpretation
-
-Compare “Field notes interpret local meanings of shared meals” and “A lab task compares memory recall under distraction”. Explain why reversing their labels weakens the interpretation.
-
-- The defining feature of anthropology is the following. Study of human cultures and practices in context. Apply this test to the first detail.
-- The defining feature of psychology is the following. Study of behavior and mental processes. The second detail supports that description.
-
-## Where the rule stops
+Compare “Field notes interpret local meanings of shared meals” and “A lab task compares memory recall under distraction”. The first illustrates anthropology and the second illustrates psychology.
 
 A questionnaire is a method available to many disciplines. It does not determine the discipline by itself.
 
-In a written response, quote the smallest decisive detail, name the principle it illustrates and explain what extra evidence would change your interpretation. The ordered-pair drills use the reference labels exactly.
+Imagine students report that a particular café allows conversation while the study room requires silence. A group needing to rehearse may rationally choose the café even when its drinks are expensive. Compare individual study visits with group rehearsals before attributing the choice to a universal preference. Interviews can identify the rule, while observations help establish when it matters.

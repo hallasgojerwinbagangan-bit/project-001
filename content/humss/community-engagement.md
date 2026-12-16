@@ -5,16 +5,12 @@ subject: HUMSS
 pillar: academics
 summary: A project proposal depends on who defines the problem. Compare user accounts with existing community assets before spending resources on a solution.
 objectives:
-- Listen → map assets → agree on an outcome → review with participants
-- Distinguish stakeholder from asset mapping.
-- Use evidence to compare co-design and outcome.
+- Translate participant concerns into design choices and an observable community outcome.
+- Listen, then map assets, then agree on an outcome, then review with participants.
 formulas:
-- name: Decision sequence
+- name: A reading corner that residents can actually use
   expr: Listen → map assets → agree on an outcome → review with participants
-  when: Use the steps to interpret an unfamiliar example before selecting its label.
-- name: Contrast check
-  expr: Detail → defining feature → strongest competing label
-  when: Use when two interpretations seem plausible. Name the feature that separates them.
+  when: Translate participant concerns into design choices and an observable community outcome.
 key_terms:
 - term: Stakeholder
   definition: Person or group affected by a decision.
@@ -24,6 +20,12 @@ key_terms:
   definition: Shared authority over how a solution is developed.
 - term: Outcome
   definition: Change experienced after an activity.
+- term: Participation
+  definition: Meaningful involvement in shaping or evaluating a shared activity.
+- term: Output
+  definition: Direct product of an activity.
+- term: Feedback channel
+  definition: Agreed way for participants to raise concerns or propose changes.
 worked_problems:
 - id: case-1
   problem: Which concept best fits this detail? “Night students would lose access under the proposed hours”
@@ -254,8 +256,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Users and organizers jointly select the pilot timetable” Second, “Night students would lose access under the proposed hours”
   answer: B
-  explanation: The defining feature of co-design is the following. Shared authority over how a solution is developed. The defining feature of stakeholder is the following. Person or
-    group affected by a decision.
+  explanation: The defining feature of co-design is the following. Shared authority over how a solution is developed. The defining feature of stakeholder is the following.
+    Person or group affected by a decision.
   concept: Co-design
   variant: true
   choices:
@@ -267,8 +269,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Residents share voting rights over the pilot design” Second, “Vendors whose route would change attend a hearing”
   answer: B
-  explanation: The defining feature of co-design is the following. Shared authority over how a solution is developed. The defining feature of stakeholder is the following. Person or
-    group affected by a decision.
+  explanation: The defining feature of co-design is the following. Shared authority over how a solution is developed. The defining feature of stakeholder is the following.
+    Person or group affected by a decision.
   concept: Co-design
   variant: true
   choices:
@@ -280,8 +282,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Residents list rooms and volunteers already available” Second, “Vendors whose route would change attend a hearing”
   answer: D
-  explanation: The defining feature of asset mapping is the following. Inventory of existing strengths and resources. The defining feature of stakeholder is the following. Person or
-    group affected by a decision.
+  explanation: The defining feature of asset mapping is the following. Inventory of existing strengths and resources. The defining feature of stakeholder is the following.
+    Person or group affected by a decision.
   concept: Asset mapping
   variant: true
   choices:
@@ -293,8 +295,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “The team identifies available transport and meeting spaces” Second, “Parents who rely on the facility face a change in access”
   answer: A
-  explanation: The defining feature of asset mapping is the following. Inventory of existing strengths and resources. The defining feature of stakeholder is the following. Person or
-    group affected by a decision.
+  explanation: The defining feature of asset mapping is the following. Inventory of existing strengths and resources. The defining feature of stakeholder is the following.
+    Person or group affected by a decision.
   concept: Asset mapping
   variant: true
   choices:
@@ -306,8 +308,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Residents share voting rights over the pilot design” Second, “More working students can now complete applications on time”
   answer: D
-  explanation: The defining feature of co-design is the following. Shared authority over how a solution is developed. The defining feature of outcome is the following. Change experienced
-    after an activity.
+  explanation: The defining feature of co-design is the following. Shared authority over how a solution is developed. The defining feature of outcome is the following. Change
+    experienced after an activity.
   concept: Co-design
   variant: true
   choices:
@@ -319,8 +321,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Night students would lose access under the proposed hours” Second, “Students and staff develop the schedule as equal partners”
   answer: B
-  explanation: The defining feature of stakeholder is the following. Person or group affected by a decision. The defining feature of co-design is the following. Shared authority over
-    how a solution is developed.
+  explanation: The defining feature of stakeholder is the following. Person or group affected by a decision. The defining feature of co-design is the following. Shared authority
+    over how a solution is developed.
   concept: Stakeholder
   variant: true
   choices:
@@ -332,8 +334,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Night students would lose access under the proposed hours” Second, “A larger share of learners completes enrollment”
   answer: A
-  explanation: The defining feature of stakeholder is the following. Person or group affected by a decision. The defining feature of outcome is the following. Change experienced after
-    an activity.
+  explanation: The defining feature of stakeholder is the following. Person or group affected by a decision. The defining feature of outcome is the following. Change experienced
+    after an activity.
   concept: Stakeholder
   variant: true
   choices:
@@ -345,8 +347,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Students and staff develop the schedule as equal partners” Second, “Students list volunteer skills already present”
   answer: D
-  explanation: The defining feature of co-design is the following. Shared authority over how a solution is developed. The defining feature of asset mapping is the following. Inventory
-    of existing strengths and resources.
+  explanation: The defining feature of co-design is the following. Shared authority over how a solution is developed. The defining feature of asset mapping is the following.
+    Inventory of existing strengths and resources.
   concept: Co-design
   variant: true
   choices:
@@ -358,8 +360,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Parents who rely on the facility face a change in access” Second, “A larger share of learners completes enrollment”
   answer: B
-  explanation: The defining feature of stakeholder is the following. Person or group affected by a decision. The defining feature of outcome is the following. Change experienced after
-    an activity.
+  explanation: The defining feature of stakeholder is the following. Person or group affected by a decision. The defining feature of outcome is the following. Change experienced
+    after an activity.
   concept: Stakeholder
   variant: true
   choices:
@@ -371,8 +373,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Night students would lose access under the proposed hours” Second, “Residents share voting rights over the pilot design”
   answer: A
-  explanation: The defining feature of stakeholder is the following. Person or group affected by a decision. The defining feature of co-design is the following. Shared authority over
-    how a solution is developed.
+  explanation: The defining feature of stakeholder is the following. Person or group affected by a decision. The defining feature of co-design is the following. Shared authority
+    over how a solution is developed.
   concept: Stakeholder
   variant: true
   choices:
@@ -382,10 +384,11 @@ quiz:
   - D. Stakeholder / Outcome
 - id: contrast-4-9
   difficulty: medium
-  question: Classify both details in order. First, “The team identifies available transport and meeting spaces” Second, “More working students can now complete applications on time”
+  question: Classify both details in order. First, “The team identifies available transport and meeting spaces” Second, “More working students can now complete applications
+    on time”
   answer: D
-  explanation: The defining feature of asset mapping is the following. Inventory of existing strengths and resources. The defining feature of outcome is the following. Change experienced
-    after an activity.
+  explanation: The defining feature of asset mapping is the following. Inventory of existing strengths and resources. The defining feature of outcome is the following. Change
+    experienced after an activity.
   concept: Asset mapping
   variant: true
   choices:
@@ -397,8 +400,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Residents list rooms and volunteers already available” Second, “Residents share voting rights over the pilot design”
   answer: C
-  explanation: The defining feature of asset mapping is the following. Inventory of existing strengths and resources. The defining feature of co-design is the following. Shared authority
-    over how a solution is developed.
+  explanation: The defining feature of asset mapping is the following. Inventory of existing strengths and resources. The defining feature of co-design is the following. Shared
+    authority over how a solution is developed.
   concept: Asset mapping
   variant: true
   choices:
@@ -410,8 +413,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Night students would lose access under the proposed hours” Second, “Students list volunteer skills already present”
   answer: C
-  explanation: The defining feature of stakeholder is the following. Person or group affected by a decision. The defining feature of asset mapping is the following. Inventory of existing
-    strengths and resources.
+  explanation: The defining feature of stakeholder is the following. Person or group affected by a decision. The defining feature of asset mapping is the following. Inventory
+    of existing strengths and resources.
   concept: Stakeholder
   variant: true
   choices:
@@ -423,8 +426,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Missed appointments decline after the pilot” Second, “Residents list rooms and volunteers already available”
   answer: B
-  explanation: The defining feature of outcome is the following. Change experienced after an activity. The defining feature of asset mapping is the following. Inventory of existing strengths
-    and resources.
+  explanation: The defining feature of outcome is the following. Change experienced after an activity. The defining feature of asset mapping is the following. Inventory of
+    existing strengths and resources.
   concept: Outcome
   variant: true
   choices:
@@ -434,10 +437,11 @@ quiz:
   - D. Asset mapping / Outcome
 - id: contrast-1-9
   difficulty: medium
-  question: Classify both details in order. First, “Parents who rely on the facility face a change in access” Second, “More working students can now complete applications on time”
+  question: Classify both details in order. First, “Parents who rely on the facility face a change in access” Second, “More working students can now complete applications on
+    time”
   answer: C
-  explanation: The defining feature of stakeholder is the following. Person or group affected by a decision. The defining feature of outcome is the following. Change experienced after
-    an activity.
+  explanation: The defining feature of stakeholder is the following. Person or group affected by a decision. The defining feature of outcome is the following. Change experienced
+    after an activity.
   concept: Stakeholder
   variant: true
   choices:
@@ -449,8 +453,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “More working students can now complete applications on time” Second, “Vendors whose route would change attend a hearing”
   answer: D
-  explanation: The defining feature of outcome is the following. Change experienced after an activity. The defining feature of stakeholder is the following. Person or group affected
-    by a decision.
+  explanation: The defining feature of outcome is the following. Change experienced after an activity. The defining feature of stakeholder is the following. Person or group
+    affected by a decision.
   concept: Outcome
   variant: true
   choices:
@@ -462,8 +466,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Missed appointments decline after the pilot” Second, “Students and staff develop the schedule as equal partners”
   answer: C
-  explanation: The defining feature of outcome is the following. Change experienced after an activity. The defining feature of co-design is the following. Shared authority over how a
-    solution is developed.
+  explanation: The defining feature of outcome is the following. Change experienced after an activity. The defining feature of co-design is the following. Shared authority
+    over how a solution is developed.
   concept: Outcome
   variant: true
   choices:
@@ -475,8 +479,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “More working students can now complete applications on time” Second, “Students list volunteer skills already present”
   answer: D
-  explanation: The defining feature of outcome is the following. Change experienced after an activity. The defining feature of asset mapping is the following. Inventory of existing strengths
-    and resources.
+  explanation: The defining feature of outcome is the following. Change experienced after an activity. The defining feature of asset mapping is the following. Inventory of
+    existing strengths and resources.
   concept: Outcome
   variant: true
   choices:
@@ -488,8 +492,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “The team identifies available transport and meeting spaces” Second, “Users and organizers jointly select the pilot timetable”
   answer: D
-  explanation: The defining feature of asset mapping is the following. Inventory of existing strengths and resources. The defining feature of co-design is the following. Shared authority
-    over how a solution is developed.
+  explanation: The defining feature of asset mapping is the following. Inventory of existing strengths and resources. The defining feature of co-design is the following. Shared
+    authority over how a solution is developed.
   concept: Asset mapping
   variant: true
   choices:
@@ -501,8 +505,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Residents share voting rights over the pilot design” Second, “A larger share of learners completes enrollment”
   answer: C
-  explanation: The defining feature of co-design is the following. Shared authority over how a solution is developed. The defining feature of outcome is the following. Change experienced
-    after an activity.
+  explanation: The defining feature of co-design is the following. Shared authority over how a solution is developed. The defining feature of outcome is the following. Change
+    experienced after an activity.
   concept: Co-design
   variant: true
   choices:
@@ -512,301 +516,301 @@ quiz:
   - D. Asset mapping / Outcome
 - id: contrast-6-11
   difficulty: hard
-  question: Classify both details in order. First, “Users and organizers jointly select the pilot timetable” Second, “A larger share of learners completes enrollment” Use two reference
-    terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
+  question: Classify both details in order. First, “Users and organizers jointly select the pilot timetable” Second, “A larger share of learners completes enrollment” Use two
+    reference terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
   answer: Co-design / Outcome
-  explanation: The defining feature of co-design is the following. Shared authority over how a solution is developed. The defining feature of outcome is the following. Change experienced
-    after an activity.
+  explanation: The defining feature of co-design is the following. Shared authority over how a solution is developed. The defining feature of outcome is the following. Change
+    experienced after an activity.
   concept: Co-design
   variant: true
   type: identification
 - id: contrast-11-5
   difficulty: hard
-  question: Classify both details in order. First, “A larger share of learners completes enrollment” Second, “Students list volunteer skills already present” Use two reference terms
-    separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
+  question: Classify both details in order. First, “A larger share of learners completes enrollment” Second, “Students list volunteer skills already present” Use two reference
+    terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
   answer: Outcome / Asset mapping
-  explanation: The defining feature of outcome is the following. Change experienced after an activity. The defining feature of asset mapping is the following. Inventory of existing strengths
-    and resources.
+  explanation: The defining feature of outcome is the following. Change experienced after an activity. The defining feature of asset mapping is the following. Inventory of
+    existing strengths and resources.
   concept: Outcome
   variant: true
   type: identification
 - id: contrast-0-3
   difficulty: hard
-  question: Classify both details in order. First, “Night students would lose access under the proposed hours” Second, “Residents list rooms and volunteers already available” Use two
-    reference terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
+  question: Classify both details in order. First, “Night students would lose access under the proposed hours” Second, “Residents list rooms and volunteers already available”
+    Use two reference terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
   answer: Stakeholder / Asset mapping
-  explanation: The defining feature of stakeholder is the following. Person or group affected by a decision. The defining feature of asset mapping is the following. Inventory of existing
-    strengths and resources.
+  explanation: The defining feature of stakeholder is the following. Person or group affected by a decision. The defining feature of asset mapping is the following. Inventory
+    of existing strengths and resources.
   concept: Stakeholder
   variant: true
   type: identification
 - id: contrast-1-10
   difficulty: hard
-  question: Classify both details in order. First, “Parents who rely on the facility face a change in access” Second, “Missed appointments decline after the pilot” Use two reference
-    terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
+  question: Classify both details in order. First, “Parents who rely on the facility face a change in access” Second, “Missed appointments decline after the pilot” Use two
+    reference terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
   answer: Stakeholder / Outcome
-  explanation: The defining feature of stakeholder is the following. Person or group affected by a decision. The defining feature of outcome is the following. Change experienced after
-    an activity.
+  explanation: The defining feature of stakeholder is the following. Person or group affected by a decision. The defining feature of outcome is the following. Change experienced
+    after an activity.
   concept: Stakeholder
   variant: true
   type: identification
 - id: contrast-8-1
   difficulty: hard
-  question: Classify both details in order. First, “Students and staff develop the schedule as equal partners” Second, “Parents who rely on the facility face a change in access” Use
-    two reference terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
+  question: Classify both details in order. First, “Students and staff develop the schedule as equal partners” Second, “Parents who rely on the facility face a change in access”
+    Use two reference terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
   answer: Co-design / Stakeholder
-  explanation: The defining feature of co-design is the following. Shared authority over how a solution is developed. The defining feature of stakeholder is the following. Person or
-    group affected by a decision.
+  explanation: The defining feature of co-design is the following. Shared authority over how a solution is developed. The defining feature of stakeholder is the following.
+    Person or group affected by a decision.
   concept: Co-design
   variant: true
   type: identification
 - id: contrast-4-8
   difficulty: hard
-  question: Classify both details in order. First, “The team identifies available transport and meeting spaces” Second, “Students and staff develop the schedule as equal partners” Use
-    two reference terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
+  question: Classify both details in order. First, “The team identifies available transport and meeting spaces” Second, “Students and staff develop the schedule as equal partners”
+    Use two reference terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
   answer: Asset mapping / Co-design
-  explanation: The defining feature of asset mapping is the following. Inventory of existing strengths and resources. The defining feature of co-design is the following. Shared authority
-    over how a solution is developed.
+  explanation: The defining feature of asset mapping is the following. Inventory of existing strengths and resources. The defining feature of co-design is the following. Shared
+    authority over how a solution is developed.
   concept: Asset mapping
   variant: true
   type: identification
 - id: contrast-6-5
   difficulty: hard
-  question: Classify both details in order. First, “Users and organizers jointly select the pilot timetable” Second, “Students list volunteer skills already present” Use two reference
-    terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
+  question: Classify both details in order. First, “Users and organizers jointly select the pilot timetable” Second, “Students list volunteer skills already present” Use two
+    reference terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
   answer: Co-design / Asset mapping
-  explanation: The defining feature of co-design is the following. Shared authority over how a solution is developed. The defining feature of asset mapping is the following. Inventory
-    of existing strengths and resources.
+  explanation: The defining feature of co-design is the following. Shared authority over how a solution is developed. The defining feature of asset mapping is the following.
+    Inventory of existing strengths and resources.
   concept: Co-design
   variant: true
   type: identification
 - id: contrast-7-10
   difficulty: hard
-  question: Classify both details in order. First, “Residents share voting rights over the pilot design” Second, “Missed appointments decline after the pilot” Use two reference terms
-    separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
+  question: Classify both details in order. First, “Residents share voting rights over the pilot design” Second, “Missed appointments decline after the pilot” Use two reference
+    terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
   answer: Co-design / Outcome
-  explanation: The defining feature of co-design is the following. Shared authority over how a solution is developed. The defining feature of outcome is the following. Change experienced
-    after an activity.
+  explanation: The defining feature of co-design is the following. Shared authority over how a solution is developed. The defining feature of outcome is the following. Change
+    experienced after an activity.
   concept: Co-design
   variant: true
   type: identification
 - id: contrast-5-1
   difficulty: hard
-  question: Classify both details in order. First, “Students list volunteer skills already present” Second, “Parents who rely on the facility face a change in access” Use two reference
-    terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
+  question: Classify both details in order. First, “Students list volunteer skills already present” Second, “Parents who rely on the facility face a change in access” Use two
+    reference terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
   answer: Asset mapping / Stakeholder
-  explanation: The defining feature of asset mapping is the following. Inventory of existing strengths and resources. The defining feature of stakeholder is the following. Person or
-    group affected by a decision.
+  explanation: The defining feature of asset mapping is the following. Inventory of existing strengths and resources. The defining feature of stakeholder is the following.
+    Person or group affected by a decision.
   concept: Asset mapping
   variant: true
   type: identification
 - id: contrast-10-4
   difficulty: hard
-  question: Classify both details in order. First, “Missed appointments decline after the pilot” Second, “The team identifies available transport and meeting spaces” Use two reference
-    terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
+  question: Classify both details in order. First, “Missed appointments decline after the pilot” Second, “The team identifies available transport and meeting spaces” Use two
+    reference terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
   answer: Outcome / Asset mapping
-  explanation: The defining feature of outcome is the following. Change experienced after an activity. The defining feature of asset mapping is the following. Inventory of existing strengths
-    and resources.
+  explanation: The defining feature of outcome is the following. Change experienced after an activity. The defining feature of asset mapping is the following. Inventory of
+    existing strengths and resources.
   concept: Outcome
   variant: true
   type: identification
 - id: contrast-9-3
   difficulty: hard
-  question: Classify both details in order. First, “More working students can now complete applications on time” Second, “Residents list rooms and volunteers already available” Use two
-    reference terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
+  question: Classify both details in order. First, “More working students can now complete applications on time” Second, “Residents list rooms and volunteers already available”
+    Use two reference terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
   answer: Outcome / Asset mapping
-  explanation: The defining feature of outcome is the following. Change experienced after an activity. The defining feature of asset mapping is the following. Inventory of existing strengths
-    and resources.
+  explanation: The defining feature of outcome is the following. Change experienced after an activity. The defining feature of asset mapping is the following. Inventory of
+    existing strengths and resources.
   concept: Outcome
   variant: true
   type: identification
 - id: contrast-7-1
   difficulty: hard
-  question: Classify both details in order. First, “Residents share voting rights over the pilot design” Second, “Parents who rely on the facility face a change in access” Use two reference
-    terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
+  question: Classify both details in order. First, “Residents share voting rights over the pilot design” Second, “Parents who rely on the facility face a change in access”
+    Use two reference terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
   answer: Co-design / Stakeholder
-  explanation: The defining feature of co-design is the following. Shared authority over how a solution is developed. The defining feature of stakeholder is the following. Person or
-    group affected by a decision.
+  explanation: The defining feature of co-design is the following. Shared authority over how a solution is developed. The defining feature of stakeholder is the following.
+    Person or group affected by a decision.
   concept: Co-design
   variant: true
   type: identification
 - id: contrast-4-11
   difficulty: hard
-  question: Classify both details in order. First, “The team identifies available transport and meeting spaces” Second, “A larger share of learners completes enrollment” Use two reference
-    terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
+  question: Classify both details in order. First, “The team identifies available transport and meeting spaces” Second, “A larger share of learners completes enrollment” Use
+    two reference terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
   answer: Asset mapping / Outcome
-  explanation: The defining feature of asset mapping is the following. Inventory of existing strengths and resources. The defining feature of outcome is the following. Change experienced
-    after an activity.
+  explanation: The defining feature of asset mapping is the following. Inventory of existing strengths and resources. The defining feature of outcome is the following. Change
+    experienced after an activity.
   concept: Asset mapping
   variant: true
   type: identification
 - id: contrast-9-0
   difficulty: hard
-  question: Classify both details in order. First, “More working students can now complete applications on time” Second, “Night students would lose access under the proposed hours” Use
-    two reference terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
+  question: Classify both details in order. First, “More working students can now complete applications on time” Second, “Night students would lose access under the proposed
+    hours” Use two reference terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
   answer: Outcome / Stakeholder
-  explanation: The defining feature of outcome is the following. Change experienced after an activity. The defining feature of stakeholder is the following. Person or group affected
-    by a decision.
+  explanation: The defining feature of outcome is the following. Change experienced after an activity. The defining feature of stakeholder is the following. Person or group
+    affected by a decision.
   concept: Outcome
   variant: true
   type: identification
 - id: contrast-2-11
   difficulty: hard
-  question: Classify both details in order. First, “Vendors whose route would change attend a hearing” Second, “A larger share of learners completes enrollment” Use two reference terms
-    separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
+  question: Classify both details in order. First, “Vendors whose route would change attend a hearing” Second, “A larger share of learners completes enrollment” Use two reference
+    terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
   answer: Stakeholder / Outcome
-  explanation: The defining feature of stakeholder is the following. Person or group affected by a decision. The defining feature of outcome is the following. Change experienced after
-    an activity.
+  explanation: The defining feature of stakeholder is the following. Person or group affected by a decision. The defining feature of outcome is the following. Change experienced
+    after an activity.
   concept: Stakeholder
   variant: true
   type: identification
 - id: contrast-6-1
   difficulty: hard
-  question: Classify both details in order. First, “Users and organizers jointly select the pilot timetable” Second, “Parents who rely on the facility face a change in access” Use two
-    reference terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
+  question: Classify both details in order. First, “Users and organizers jointly select the pilot timetable” Second, “Parents who rely on the facility face a change in access”
+    Use two reference terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
   answer: Co-design / Stakeholder
-  explanation: The defining feature of co-design is the following. Shared authority over how a solution is developed. The defining feature of stakeholder is the following. Person or
-    group affected by a decision.
+  explanation: The defining feature of co-design is the following. Shared authority over how a solution is developed. The defining feature of stakeholder is the following.
+    Person or group affected by a decision.
   concept: Co-design
   variant: true
   type: identification
 - id: contrast-2-5
   difficulty: hard
-  question: Classify both details in order. First, “Vendors whose route would change attend a hearing” Second, “Students list volunteer skills already present” Use two reference terms
-    separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
+  question: Classify both details in order. First, “Vendors whose route would change attend a hearing” Second, “Students list volunteer skills already present” Use two reference
+    terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
   answer: Stakeholder / Asset mapping
-  explanation: The defining feature of stakeholder is the following. Person or group affected by a decision. The defining feature of asset mapping is the following. Inventory of existing
-    strengths and resources.
+  explanation: The defining feature of stakeholder is the following. Person or group affected by a decision. The defining feature of asset mapping is the following. Inventory
+    of existing strengths and resources.
   concept: Stakeholder
   variant: true
   type: identification
 - id: contrast-1-3
   difficulty: hard
-  question: Classify both details in order. First, “Parents who rely on the facility face a change in access” Second, “Residents list rooms and volunteers already available” Use two
-    reference terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
+  question: Classify both details in order. First, “Parents who rely on the facility face a change in access” Second, “Residents list rooms and volunteers already available”
+    Use two reference terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
   answer: Stakeholder / Asset mapping
-  explanation: The defining feature of stakeholder is the following. Person or group affected by a decision. The defining feature of asset mapping is the following. Inventory of existing
-    strengths and resources.
+  explanation: The defining feature of stakeholder is the following. Person or group affected by a decision. The defining feature of asset mapping is the following. Inventory
+    of existing strengths and resources.
   concept: Stakeholder
   variant: true
   type: identification
 - id: contrast-11-3
   difficulty: hard
-  question: Classify both details in order. First, “A larger share of learners completes enrollment” Second, “Residents list rooms and volunteers already available” Use two reference
-    terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
+  question: Classify both details in order. First, “A larger share of learners completes enrollment” Second, “Residents list rooms and volunteers already available” Use two
+    reference terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
   answer: Outcome / Asset mapping
-  explanation: The defining feature of outcome is the following. Change experienced after an activity. The defining feature of asset mapping is the following. Inventory of existing strengths
-    and resources.
+  explanation: The defining feature of outcome is the following. Change experienced after an activity. The defining feature of asset mapping is the following. Inventory of
+    existing strengths and resources.
   concept: Outcome
   variant: true
   type: identification
 - id: contrast-10-5
   difficulty: hard
-  question: Classify both details in order. First, “Missed appointments decline after the pilot” Second, “Students list volunteer skills already present” Use two reference terms separated
-    by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
+  question: Classify both details in order. First, “Missed appointments decline after the pilot” Second, “Students list volunteer skills already present” Use two reference
+    terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
   answer: Outcome / Asset mapping
-  explanation: The defining feature of outcome is the following. Change experienced after an activity. The defining feature of asset mapping is the following. Inventory of existing strengths
-    and resources.
+  explanation: The defining feature of outcome is the following. Change experienced after an activity. The defining feature of asset mapping is the following. Inventory of
+    existing strengths and resources.
   concept: Outcome
   variant: true
   type: identification
 - id: contrast-0-10
   difficulty: hard
-  question: Classify both details in order. First, “Night students would lose access under the proposed hours” Second, “Missed appointments decline after the pilot” Use two reference
-    terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
+  question: Classify both details in order. First, “Night students would lose access under the proposed hours” Second, “Missed appointments decline after the pilot” Use two
+    reference terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
   answer: Stakeholder / Outcome
-  explanation: The defining feature of stakeholder is the following. Person or group affected by a decision. The defining feature of outcome is the following. Change experienced after
-    an activity.
+  explanation: The defining feature of stakeholder is the following. Person or group affected by a decision. The defining feature of outcome is the following. Change experienced
+    after an activity.
   concept: Stakeholder
   variant: true
   type: identification
 - id: contrast-2-8
   difficulty: hard
-  question: Classify both details in order. First, “Vendors whose route would change attend a hearing” Second, “Students and staff develop the schedule as equal partners” Use two reference
-    terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
+  question: Classify both details in order. First, “Vendors whose route would change attend a hearing” Second, “Students and staff develop the schedule as equal partners” Use
+    two reference terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
   answer: Stakeholder / Co-design
-  explanation: The defining feature of stakeholder is the following. Person or group affected by a decision. The defining feature of co-design is the following. Shared authority over
-    how a solution is developed.
+  explanation: The defining feature of stakeholder is the following. Person or group affected by a decision. The defining feature of co-design is the following. Shared authority
+    over how a solution is developed.
   concept: Stakeholder
   variant: true
   type: identification
 - id: contrast-7-5
   difficulty: hard
-  question: Classify both details in order. First, “Residents share voting rights over the pilot design” Second, “Students list volunteer skills already present” Use two reference terms
-    separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
+  question: Classify both details in order. First, “Residents share voting rights over the pilot design” Second, “Students list volunteer skills already present” Use two reference
+    terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
   answer: Co-design / Asset mapping
-  explanation: The defining feature of co-design is the following. Shared authority over how a solution is developed. The defining feature of asset mapping is the following. Inventory
-    of existing strengths and resources.
+  explanation: The defining feature of co-design is the following. Shared authority over how a solution is developed. The defining feature of asset mapping is the following.
+    Inventory of existing strengths and resources.
   concept: Co-design
   variant: true
   type: identification
 - id: contrast-10-2
   difficulty: hard
-  question: Classify both details in order. First, “Missed appointments decline after the pilot” Second, “Vendors whose route would change attend a hearing” Use two reference terms separated
-    by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
+  question: Classify both details in order. First, “Missed appointments decline after the pilot” Second, “Vendors whose route would change attend a hearing” Use two reference
+    terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
   answer: Outcome / Stakeholder
-  explanation: The defining feature of outcome is the following. Change experienced after an activity. The defining feature of stakeholder is the following. Person or group affected
-    by a decision.
+  explanation: The defining feature of outcome is the following. Change experienced after an activity. The defining feature of stakeholder is the following. Person or group
+    affected by a decision.
   concept: Outcome
   variant: true
   type: identification
 - id: contrast-6-9
   difficulty: hard
-  question: Classify both details in order. First, “Users and organizers jointly select the pilot timetable” Second, “More working students can now complete applications on time” Use
-    two reference terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
+  question: Classify both details in order. First, “Users and organizers jointly select the pilot timetable” Second, “More working students can now complete applications on
+    time” Use two reference terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
   answer: Co-design / Outcome
-  explanation: The defining feature of co-design is the following. Shared authority over how a solution is developed. The defining feature of outcome is the following. Change experienced
-    after an activity.
+  explanation: The defining feature of co-design is the following. Shared authority over how a solution is developed. The defining feature of outcome is the following. Change
+    experienced after an activity.
   concept: Co-design
   variant: true
   type: identification
 - id: contrast-8-3
   difficulty: hard
-  question: Classify both details in order. First, “Students and staff develop the schedule as equal partners” Second, “Residents list rooms and volunteers already available” Use two
-    reference terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
+  question: Classify both details in order. First, “Students and staff develop the schedule as equal partners” Second, “Residents list rooms and volunteers already available”
+    Use two reference terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
   answer: Co-design / Asset mapping
-  explanation: The defining feature of co-design is the following. Shared authority over how a solution is developed. The defining feature of asset mapping is the following. Inventory
-    of existing strengths and resources.
+  explanation: The defining feature of co-design is the following. Shared authority over how a solution is developed. The defining feature of asset mapping is the following.
+    Inventory of existing strengths and resources.
   concept: Co-design
   variant: true
   type: identification
 - id: contrast-2-6
   difficulty: hard
-  question: Classify both details in order. First, “Vendors whose route would change attend a hearing” Second, “Users and organizers jointly select the pilot timetable” Use two reference
-    terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
+  question: Classify both details in order. First, “Vendors whose route would change attend a hearing” Second, “Users and organizers jointly select the pilot timetable” Use
+    two reference terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
   answer: Stakeholder / Co-design
-  explanation: The defining feature of stakeholder is the following. Person or group affected by a decision. The defining feature of co-design is the following. Shared authority over
-    how a solution is developed.
+  explanation: The defining feature of stakeholder is the following. Person or group affected by a decision. The defining feature of co-design is the following. Shared authority
+    over how a solution is developed.
   concept: Stakeholder
   variant: true
   type: identification
 - id: contrast-10-6
   difficulty: hard
-  question: Classify both details in order. First, “Missed appointments decline after the pilot” Second, “Users and organizers jointly select the pilot timetable” Use two reference terms
-    separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
+  question: Classify both details in order. First, “Missed appointments decline after the pilot” Second, “Users and organizers jointly select the pilot timetable” Use two reference
+    terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
   answer: Outcome / Co-design
-  explanation: The defining feature of outcome is the following. Change experienced after an activity. The defining feature of co-design is the following. Shared authority over how a
-    solution is developed.
+  explanation: The defining feature of outcome is the following. Change experienced after an activity. The defining feature of co-design is the following. Shared authority
+    over how a solution is developed.
   concept: Outcome
   variant: true
   type: identification
 - id: contrast-3-6
   difficulty: hard
-  question: Classify both details in order. First, “Residents list rooms and volunteers already available” Second, “Users and organizers jointly select the pilot timetable” Use two reference
-    terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
+  question: Classify both details in order. First, “Residents list rooms and volunteers already available” Second, “Users and organizers jointly select the pilot timetable”
+    Use two reference terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
   answer: Asset mapping / Co-design
-  explanation: The defining feature of asset mapping is the following. Inventory of existing strengths and resources. The defining feature of co-design is the following. Shared authority
-    over how a solution is developed.
+  explanation: The defining feature of asset mapping is the following. Inventory of existing strengths and resources. The defining feature of co-design is the following. Shared
+    authority over how a solution is developed.
   concept: Asset mapping
   variant: true
   type: identification
 - id: contrast-4-2
   difficulty: hard
-  question: Classify both details in order. First, “The team identifies available transport and meeting spaces” Second, “Vendors whose route would change attend a hearing” Use two reference
-    terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
+  question: Classify both details in order. First, “The team identifies available transport and meeting spaces” Second, “Vendors whose route would change attend a hearing”
+    Use two reference terms separated by / . Choose from Stakeholder, Asset mapping, Co-design, Outcome.
   answer: Asset mapping / Stakeholder
-  explanation: The defining feature of asset mapping is the following. Inventory of existing strengths and resources. The defining feature of stakeholder is the following. Person or
-    group affected by a decision.
+  explanation: The defining feature of asset mapping is the following. Inventory of existing strengths and resources. The defining feature of stakeholder is the following.
+    Person or group affected by a decision.
   concept: Asset mapping
   variant: true
   type: identification
@@ -816,43 +820,34 @@ contexts:
 - senior_high
 capabilities:
   assessments: true
-version: 2026.12.16-r3
+version: 2026.12.16-r4
 curriculum_code: DepEd SHS · subject crosswalk
 semester: Flexible review
-minutes: 25
+minutes: 13
 prerequisites:
 - social-sciences
 verified_by: HALLWENG
 last_verified: '2026-12-16'
-verification_scope: Editorial build and structural checks only
+verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
 sources:
 - https://www.deped.gov.ph/wp-content/uploads/5_4_2026_SSHS-Key-Features.pdf
 - HALLWENG original examples and exercises
 license: CC BY-NC-SA 4.0
-changelog: Expanded review and checks
+changelog: New worked analysis and transfer examples
 ---
 
-## Reading the evidence
+## A reading corner that residents can actually use
 
-A project proposal depends on who defines the problem. Compare user accounts with existing community assets before spending resources on a solution.
+A volunteer team proposes donating fifty books to a neighborhood reading corner. Parents identify an earlier concern. The room closes before children return from school. A youth group can host an afternoon session and the caretaker knows when the room is available. Map these existing resources before purchasing shelves.
 
-Use the following sequence to turn a first impression into a defensible interpretation.
+Invite participants to choose a trial opening time and a way to record access without collecting names. The number of donated books measures an output. Consistent use by people previously unable to visit would be stronger evidence of improved access. Share what changed and allow residents to revise or end the trial.
 
-**Listen → map assets → agree on an outcome → review with participants**
-
-## A close comparison
+## Stakeholder and asset mapping
 
 Consider “Parents who rely on the facility face a change in access” alongside “The team identifies available transport and meeting spaces”. The first is an example of {{Stakeholder|Person or group affected by a decision.}}. The second illustrates **Asset mapping**. Inventory of existing strengths and resources.
 
-## Test a competing interpretation
-
-Compare “Residents share voting rights over the pilot design” and “Missed appointments decline after the pilot”. Explain why reversing their labels weakens the interpretation.
-
-- The defining feature of co-design is the following. Shared authority over how a solution is developed. Apply this test to the first detail.
-- The defining feature of outcome is the following. Change experienced after an activity. The second detail supports that description.
-
-## Where the rule stops
+Compare “Residents share voting rights over the pilot design” and “Missed appointments decline after the pilot”. The first illustrates co-design and the second illustrates outcome.
 
 Attendance is evidence of participation in an event. It cannot by itself establish improved access to a service.
 
-In a written response, quote the smallest decisive detail, name the principle it illustrates and explain what extra evidence would change your interpretation. The ordered-pair drills use the reference labels exactly.
+At the review meeting, suppose the afternoon sessions attracted twelve visitors but only two returned. Ask what made a second visit difficult and whether the room met the purpose residents identified. One-time visits may be sufficient for a reference service. Repeated attendance may matter for a reading circle. The meaning of the same count depends on the locally agreed outcome.

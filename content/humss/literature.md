@@ -3,18 +3,15 @@ id: literature
 title: 21st Century Literature · Voice and form
 subject: HUMSS
 pillar: academics
-summary: A story told through posts or messages leaves gaps between updates. Distinguish the perspective available to the reader from the identity of the person who wrote the work.
+summary: A story told through posts or messages leaves gaps between updates. Distinguish the perspective available to the reader from the identity of the person who wrote the
+  work.
 objectives:
-- Identify voice → mark what is withheld → test an inference against the text
-- Distinguish focalization from unreliable narration.
-- Use evidence to compare intertextuality and nonlinear sequence.
+- Distinguish the narrator’s interpretation from evidence available to the reader.
+- Identify voice, then mark what is withheld, then test an inference against the text.
 formulas:
-- name: Decision sequence
+- name: The unread message at the end of the story
   expr: Identify voice → mark what is withheld → test an inference against the text
-  when: Use the steps to interpret an unfamiliar example before selecting its label.
-- name: Contrast check
-  expr: Detail → defining feature → strongest competing label
-  when: Use when two interpretations seem plausible. Name the feature that separates them.
+  when: Distinguish the narrator’s interpretation from evidence available to the reader.
 key_terms:
 - term: Focalization
   definition: Perspective limiting what a narrative can reveal.
@@ -24,6 +21,12 @@ key_terms:
   definition: Meaning created by a relationship with another text.
 - term: Nonlinear sequence
   definition: Presentation outside chronological order.
+- term: Narrator
+  definition: Voice presenting the story.
+- term: Dramatic irony
+  definition: Gap between what an audience understands and what a character recognizes.
+- term: Retrospective narration
+  definition: Account told from a later position with potential knowledge of the outcome.
 worked_problems:
 - id: case-1
   problem: Which concept best fits this detail? “Every event appears through the perceptions of one passenger”
@@ -252,10 +255,11 @@ quiz:
   - D. Intertextuality
 - id: contrast-11-2
   difficulty: medium
-  question: Classify both details in order. First, “A flashback separates two scenes from the same afternoon” Second, “The chapter filters the whole event through a guard’s memories”
+  question: Classify both details in order. First, “A flashback separates two scenes from the same afternoon” Second, “The chapter filters the whole event through a guard’s
+    memories”
   answer: C
-  explanation: The defining feature of nonlinear sequence is the following. Presentation outside chronological order. The defining feature of focalization is the following. Perspective
-    limiting what a narrative can reveal.
+  explanation: The defining feature of nonlinear sequence is the following. Presentation outside chronological order. The defining feature of focalization is the following.
+    Perspective limiting what a narrative can reveal.
   concept: Nonlinear sequence
   variant: true
   choices:
@@ -265,11 +269,11 @@ quiz:
   - D. Focalization / Intertextuality
 - id: contrast-3-10
   difficulty: medium
-  question: Classify both details in order. First, “A speaker denies leaving while her own dated messages place her outside” Second, “The story opens with retirement then returns to
-    childhood”
+  question: Classify both details in order. First, “A speaker denies leaving while her own dated messages place her outside” Second, “The story opens with retirement then returns
+    to childhood”
   answer: B
-  explanation: The defining feature of unreliable narration is the following. Account whose credibility the text calls into question. The defining feature of nonlinear sequence is the
-    following. Presentation outside chronological order.
+  explanation: The defining feature of unreliable narration is the following. Account whose credibility the text calls into question. The defining feature of nonlinear sequence
+    is the following. Presentation outside chronological order.
   concept: Unreliable narration
   variant: true
   choices:
@@ -281,8 +285,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “The text exposes a speaker lying about her age” Second, “A flashback separates two scenes from the same afternoon”
   answer: C
-  explanation: The defining feature of unreliable narration is the following. Account whose credibility the text calls into question. The defining feature of nonlinear sequence is the
-    following. Presentation outside chronological order.
+  explanation: The defining feature of unreliable narration is the following. Account whose credibility the text calls into question. The defining feature of nonlinear sequence
+    is the following. Presentation outside chronological order.
   concept: Unreliable narration
   variant: true
   choices:
@@ -292,10 +296,11 @@ quiz:
   - D. Intertextuality / Unreliable narration
 - id: contrast-6-2
   difficulty: medium
-  question: Classify both details in order. First, “A contemporary story echoes the ending of a familiar legend” Second, “The chapter filters the whole event through a guard’s memories”
+  question: Classify both details in order. First, “A contemporary story echoes the ending of a familiar legend” Second, “The chapter filters the whole event through a guard’s
+    memories”
   answer: A
-  explanation: The defining feature of intertextuality is the following. Meaning created by a relationship with another text. The defining feature of focalization is the following. Perspective
-    limiting what a narrative can reveal.
+  explanation: The defining feature of intertextuality is the following. Meaning created by a relationship with another text. The defining feature of focalization is the following.
+    Perspective limiting what a narrative can reveal.
   concept: Intertextuality
   variant: true
   choices:
@@ -305,10 +310,11 @@ quiz:
   - D. Nonlinear sequence / Focalization
 - id: contrast-8-4
   difficulty: medium
-  question: Classify both details in order. First, “The novel quotes an earlier fable to reverse its lesson” Second, “A narrator’s account contradicts receipts presented in the chapter”
+  question: Classify both details in order. First, “The novel quotes an earlier fable to reverse its lesson” Second, “A narrator’s account contradicts receipts presented in
+    the chapter”
   answer: B
-  explanation: The defining feature of intertextuality is the following. Meaning created by a relationship with another text. The defining feature of unreliable narration is the following.
-    Account whose credibility the text calls into question.
+  explanation: The defining feature of intertextuality is the following. Meaning created by a relationship with another text. The defining feature of unreliable narration is
+    the following. Account whose credibility the text calls into question.
   concept: Intertextuality
   variant: true
   choices:
@@ -318,10 +324,11 @@ quiz:
   - D. Nonlinear sequence / Unreliable narration
 - id: contrast-4-0
   difficulty: medium
-  question: Classify both details in order. First, “A narrator’s account contradicts receipts presented in the chapter” Second, “Every event appears through the perceptions of one passenger”
+  question: Classify both details in order. First, “A narrator’s account contradicts receipts presented in the chapter” Second, “Every event appears through the perceptions
+    of one passenger”
   answer: B
-  explanation: The defining feature of unreliable narration is the following. Account whose credibility the text calls into question. The defining feature of focalization is the following.
-    Perspective limiting what a narrative can reveal.
+  explanation: The defining feature of unreliable narration is the following. Account whose credibility the text calls into question. The defining feature of focalization is
+    the following. Perspective limiting what a narrative can reveal.
   concept: Unreliable narration
   variant: true
   choices:
@@ -331,11 +338,11 @@ quiz:
   - D. Nonlinear sequence / Intertextuality
 - id: contrast-11-3
   difficulty: medium
-  question: Classify both details in order. First, “A flashback separates two scenes from the same afternoon” Second, “A speaker denies leaving while her own dated messages place her
-    outside”
+  question: Classify both details in order. First, “A flashback separates two scenes from the same afternoon” Second, “A speaker denies leaving while her own dated messages
+    place her outside”
   answer: A
-  explanation: The defining feature of nonlinear sequence is the following. Presentation outside chronological order. The defining feature of unreliable narration is the following. Account
-    whose credibility the text calls into question.
+  explanation: The defining feature of nonlinear sequence is the following. Presentation outside chronological order. The defining feature of unreliable narration is the following.
+    Account whose credibility the text calls into question.
   concept: Nonlinear sequence
   variant: true
   choices:
@@ -347,8 +354,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “The chapter filters the whole event through a guard’s memories” Second, “A poem rewrites the opening of a familiar epic”
   answer: C
-  explanation: The defining feature of focalization is the following. Perspective limiting what a narrative can reveal. The defining feature of intertextuality is the following. Meaning
-    created by a relationship with another text.
+  explanation: The defining feature of focalization is the following. Perspective limiting what a narrative can reveal. The defining feature of intertextuality is the following.
+    Meaning created by a relationship with another text.
   concept: Focalization
   variant: true
   choices:
@@ -360,8 +367,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “A poem rewrites the opening of a familiar epic” Second, “A flashback separates two scenes from the same afternoon”
   answer: B
-  explanation: The defining feature of intertextuality is the following. Meaning created by a relationship with another text. The defining feature of nonlinear sequence is the following.
-    Presentation outside chronological order.
+  explanation: The defining feature of intertextuality is the following. Meaning created by a relationship with another text. The defining feature of nonlinear sequence is
+    the following. Presentation outside chronological order.
   concept: Intertextuality
   variant: true
   choices:
@@ -371,11 +378,11 @@ quiz:
   - D. Focalization / Nonlinear sequence
 - id: contrast-3-6
   difficulty: medium
-  question: Classify both details in order. First, “A speaker denies leaving while her own dated messages place her outside” Second, “A contemporary story echoes the ending of a familiar
-    legend”
+  question: Classify both details in order. First, “A speaker denies leaving while her own dated messages place her outside” Second, “A contemporary story echoes the ending
+    of a familiar legend”
   answer: C
-  explanation: The defining feature of unreliable narration is the following. Account whose credibility the text calls into question. The defining feature of intertextuality is the following.
-    Meaning created by a relationship with another text.
+  explanation: The defining feature of unreliable narration is the following. Account whose credibility the text calls into question. The defining feature of intertextuality
+    is the following. Meaning created by a relationship with another text.
   concept: Unreliable narration
   variant: true
   choices:
@@ -385,10 +392,11 @@ quiz:
   - D. Focalization / Intertextuality
 - id: contrast-4-10
   difficulty: medium
-  question: Classify both details in order. First, “A narrator’s account contradicts receipts presented in the chapter” Second, “The story opens with retirement then returns to childhood”
+  question: Classify both details in order. First, “A narrator’s account contradicts receipts presented in the chapter” Second, “The story opens with retirement then returns
+    to childhood”
   answer: B
-  explanation: The defining feature of unreliable narration is the following. Account whose credibility the text calls into question. The defining feature of nonlinear sequence is the
-    following. Presentation outside chronological order.
+  explanation: The defining feature of unreliable narration is the following. Account whose credibility the text calls into question. The defining feature of nonlinear sequence
+    is the following. Presentation outside chronological order.
   concept: Unreliable narration
   variant: true
   choices:
@@ -400,8 +408,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “The text exposes a speaker lying about her age” Second, “Every event appears through the perceptions of one passenger”
   answer: D
-  explanation: The defining feature of unreliable narration is the following. Account whose credibility the text calls into question. The defining feature of focalization is the following.
-    Perspective limiting what a narrative can reveal.
+  explanation: The defining feature of unreliable narration is the following. Account whose credibility the text calls into question. The defining feature of focalization is
+    the following. Perspective limiting what a narrative can reveal.
   concept: Unreliable narration
   variant: true
   choices:
@@ -411,11 +419,11 @@ quiz:
   - D. Unreliable narration / Focalization
 - id: contrast-2-4
   difficulty: medium
-  question: Classify both details in order. First, “The chapter filters the whole event through a guard’s memories” Second, “A narrator’s account contradicts receipts presented in the
-    chapter”
+  question: Classify both details in order. First, “The chapter filters the whole event through a guard’s memories” Second, “A narrator’s account contradicts receipts presented
+    in the chapter”
   answer: D
-  explanation: The defining feature of focalization is the following. Perspective limiting what a narrative can reveal. The defining feature of unreliable narration is the following.
-    Account whose credibility the text calls into question.
+  explanation: The defining feature of focalization is the following. Perspective limiting what a narrative can reveal. The defining feature of unreliable narration is the
+    following. Account whose credibility the text calls into question.
   concept: Focalization
   variant: true
   choices:
@@ -425,11 +433,11 @@ quiz:
   - D. Focalization / Unreliable narration
 - id: contrast-9-2
   difficulty: medium
-  question: Classify both details in order. First, “The final chapter returns to the morning before the opening scene” Second, “The chapter filters the whole event through a guard’s
-    memories”
+  question: Classify both details in order. First, “The final chapter returns to the morning before the opening scene” Second, “The chapter filters the whole event through
+    a guard’s memories”
   answer: D
-  explanation: The defining feature of nonlinear sequence is the following. Presentation outside chronological order. The defining feature of focalization is the following. Perspective
-    limiting what a narrative can reveal.
+  explanation: The defining feature of nonlinear sequence is the following. Presentation outside chronological order. The defining feature of focalization is the following.
+    Perspective limiting what a narrative can reveal.
   concept: Nonlinear sequence
   variant: true
   choices:
@@ -439,11 +447,11 @@ quiz:
   - D. Nonlinear sequence / Focalization
 - id: contrast-9-3
   difficulty: medium
-  question: Classify both details in order. First, “The final chapter returns to the morning before the opening scene” Second, “A speaker denies leaving while her own dated messages
-    place her outside”
+  question: Classify both details in order. First, “The final chapter returns to the morning before the opening scene” Second, “A speaker denies leaving while her own dated
+    messages place her outside”
   answer: C
-  explanation: The defining feature of nonlinear sequence is the following. Presentation outside chronological order. The defining feature of unreliable narration is the following. Account
-    whose credibility the text calls into question.
+  explanation: The defining feature of nonlinear sequence is the following. Presentation outside chronological order. The defining feature of unreliable narration is the following.
+    Account whose credibility the text calls into question.
   concept: Nonlinear sequence
   variant: true
   choices:
@@ -453,11 +461,11 @@ quiz:
   - D. Nonlinear sequence / Intertextuality
 - id: contrast-3-2
   difficulty: medium
-  question: Classify both details in order. First, “A speaker denies leaving while her own dated messages place her outside” Second, “The chapter filters the whole event through a guard’s
-    memories”
+  question: Classify both details in order. First, “A speaker denies leaving while her own dated messages place her outside” Second, “The chapter filters the whole event through
+    a guard’s memories”
   answer: B
-  explanation: The defining feature of unreliable narration is the following. Account whose credibility the text calls into question. The defining feature of focalization is the following.
-    Perspective limiting what a narrative can reveal.
+  explanation: The defining feature of unreliable narration is the following. Account whose credibility the text calls into question. The defining feature of focalization is
+    the following. Perspective limiting what a narrative can reveal.
   concept: Unreliable narration
   variant: true
   choices:
@@ -469,8 +477,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Every event appears through the perceptions of one passenger” Second, “A poem rewrites the opening of a familiar epic”
   answer: D
-  explanation: The defining feature of focalization is the following. Perspective limiting what a narrative can reveal. The defining feature of intertextuality is the following. Meaning
-    created by a relationship with another text.
+  explanation: The defining feature of focalization is the following. Perspective limiting what a narrative can reveal. The defining feature of intertextuality is the following.
+    Meaning created by a relationship with another text.
   concept: Focalization
   variant: true
   choices:
@@ -480,10 +488,11 @@ quiz:
   - D. Focalization / Intertextuality
 - id: contrast-2-8
   difficulty: medium
-  question: Classify both details in order. First, “The chapter filters the whole event through a guard’s memories” Second, “The novel quotes an earlier fable to reverse its lesson”
+  question: Classify both details in order. First, “The chapter filters the whole event through a guard’s memories” Second, “The novel quotes an earlier fable to reverse its
+    lesson”
   answer: B
-  explanation: The defining feature of focalization is the following. Perspective limiting what a narrative can reveal. The defining feature of intertextuality is the following. Meaning
-    created by a relationship with another text.
+  explanation: The defining feature of focalization is the following. Perspective limiting what a narrative can reveal. The defining feature of intertextuality is the following.
+    Meaning created by a relationship with another text.
   concept: Focalization
   variant: true
   choices:
@@ -495,8 +504,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Readers know only what the child can see” Second, “The story opens with retirement then returns to childhood”
   answer: C
-  explanation: The defining feature of focalization is the following. Perspective limiting what a narrative can reveal. The defining feature of nonlinear sequence is the following. Presentation
-    outside chronological order.
+  explanation: The defining feature of focalization is the following. Perspective limiting what a narrative can reveal. The defining feature of nonlinear sequence is the following.
+    Presentation outside chronological order.
   concept: Focalization
   variant: true
   choices:
@@ -508,8 +517,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “A speaker denies leaving while her own dated messages place her outside” Second, “Readers know only what the child can see”
   answer: C
-  explanation: The defining feature of unreliable narration is the following. Account whose credibility the text calls into question. The defining feature of focalization is the following.
-    Perspective limiting what a narrative can reveal.
+  explanation: The defining feature of unreliable narration is the following. Account whose credibility the text calls into question. The defining feature of focalization is
+    the following. Perspective limiting what a narrative can reveal.
   concept: Unreliable narration
   variant: true
   choices:
@@ -519,31 +528,31 @@ quiz:
   - D. Nonlinear sequence / Focalization
 - id: contrast-7-3
   difficulty: hard
-  question: Classify both details in order. First, “A poem rewrites the opening of a familiar epic” Second, “A speaker denies leaving while her own dated messages place her outside”
-    Use two reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
+  question: Classify both details in order. First, “A poem rewrites the opening of a familiar epic” Second, “A speaker denies leaving while her own dated messages place her
+    outside” Use two reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
   answer: Intertextuality / Unreliable narration
-  explanation: The defining feature of intertextuality is the following. Meaning created by a relationship with another text. The defining feature of unreliable narration is the following.
-    Account whose credibility the text calls into question.
+  explanation: The defining feature of intertextuality is the following. Meaning created by a relationship with another text. The defining feature of unreliable narration is
+    the following. Account whose credibility the text calls into question.
   concept: Intertextuality
   variant: true
   type: identification
 - id: contrast-8-11
   difficulty: hard
-  question: Classify both details in order. First, “The novel quotes an earlier fable to reverse its lesson” Second, “A flashback separates two scenes from the same afternoon” Use two
-    reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
+  question: Classify both details in order. First, “The novel quotes an earlier fable to reverse its lesson” Second, “A flashback separates two scenes from the same afternoon”
+    Use two reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
   answer: Intertextuality / Nonlinear sequence
-  explanation: The defining feature of intertextuality is the following. Meaning created by a relationship with another text. The defining feature of nonlinear sequence is the following.
-    Presentation outside chronological order.
+  explanation: The defining feature of intertextuality is the following. Meaning created by a relationship with another text. The defining feature of nonlinear sequence is
+    the following. Presentation outside chronological order.
   concept: Intertextuality
   variant: true
   type: identification
 - id: contrast-10-2
   difficulty: hard
-  question: Classify both details in order. First, “The story opens with retirement then returns to childhood” Second, “The chapter filters the whole event through a guard’s memories”
-    Use two reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
+  question: Classify both details in order. First, “The story opens with retirement then returns to childhood” Second, “The chapter filters the whole event through a guard’s
+    memories” Use two reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
   answer: Nonlinear sequence / Focalization
-  explanation: The defining feature of nonlinear sequence is the following. Presentation outside chronological order. The defining feature of focalization is the following. Perspective
-    limiting what a narrative can reveal.
+  explanation: The defining feature of nonlinear sequence is the following. Presentation outside chronological order. The defining feature of focalization is the following.
+    Perspective limiting what a narrative can reveal.
   concept: Nonlinear sequence
   variant: true
   type: identification
@@ -552,268 +561,268 @@ quiz:
   question: Classify both details in order. First, “Every event appears through the perceptions of one passenger” Second, “The story opens with retirement then returns to childhood”
     Use two reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
   answer: Focalization / Nonlinear sequence
-  explanation: The defining feature of focalization is the following. Perspective limiting what a narrative can reveal. The defining feature of nonlinear sequence is the following. Presentation
-    outside chronological order.
+  explanation: The defining feature of focalization is the following. Perspective limiting what a narrative can reveal. The defining feature of nonlinear sequence is the following.
+    Presentation outside chronological order.
   concept: Focalization
   variant: true
   type: identification
 - id: contrast-9-4
   difficulty: hard
-  question: Classify both details in order. First, “The final chapter returns to the morning before the opening scene” Second, “A narrator’s account contradicts receipts presented in
-    the chapter” Use two reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
+  question: Classify both details in order. First, “The final chapter returns to the morning before the opening scene” Second, “A narrator’s account contradicts receipts presented
+    in the chapter” Use two reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
   answer: Nonlinear sequence / Unreliable narration
-  explanation: The defining feature of nonlinear sequence is the following. Presentation outside chronological order. The defining feature of unreliable narration is the following. Account
-    whose credibility the text calls into question.
+  explanation: The defining feature of nonlinear sequence is the following. Presentation outside chronological order. The defining feature of unreliable narration is the following.
+    Account whose credibility the text calls into question.
   concept: Nonlinear sequence
   variant: true
   type: identification
 - id: contrast-9-5
   difficulty: hard
-  question: Classify both details in order. First, “The final chapter returns to the morning before the opening scene” Second, “The text exposes a speaker lying about her age” Use two
-    reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
+  question: Classify both details in order. First, “The final chapter returns to the morning before the opening scene” Second, “The text exposes a speaker lying about her age”
+    Use two reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
   answer: Nonlinear sequence / Unreliable narration
-  explanation: The defining feature of nonlinear sequence is the following. Presentation outside chronological order. The defining feature of unreliable narration is the following. Account
-    whose credibility the text calls into question.
+  explanation: The defining feature of nonlinear sequence is the following. Presentation outside chronological order. The defining feature of unreliable narration is the following.
+    Account whose credibility the text calls into question.
   concept: Nonlinear sequence
   variant: true
   type: identification
 - id: contrast-9-6
   difficulty: hard
-  question: Classify both details in order. First, “The final chapter returns to the morning before the opening scene” Second, “A contemporary story echoes the ending of a familiar legend”
-    Use two reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
+  question: Classify both details in order. First, “The final chapter returns to the morning before the opening scene” Second, “A contemporary story echoes the ending of a
+    familiar legend” Use two reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
   answer: Nonlinear sequence / Intertextuality
-  explanation: The defining feature of nonlinear sequence is the following. Presentation outside chronological order. The defining feature of intertextuality is the following. Meaning
-    created by a relationship with another text.
+  explanation: The defining feature of nonlinear sequence is the following. Presentation outside chronological order. The defining feature of intertextuality is the following.
+    Meaning created by a relationship with another text.
   concept: Nonlinear sequence
   variant: true
   type: identification
 - id: contrast-0-3
   difficulty: hard
-  question: Classify both details in order. First, “Every event appears through the perceptions of one passenger” Second, “A speaker denies leaving while her own dated messages place
-    her outside” Use two reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
+  question: Classify both details in order. First, “Every event appears through the perceptions of one passenger” Second, “A speaker denies leaving while her own dated messages
+    place her outside” Use two reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
   answer: Focalization / Unreliable narration
-  explanation: The defining feature of focalization is the following. Perspective limiting what a narrative can reveal. The defining feature of unreliable narration is the following.
-    Account whose credibility the text calls into question.
+  explanation: The defining feature of focalization is the following. Perspective limiting what a narrative can reveal. The defining feature of unreliable narration is the
+    following. Account whose credibility the text calls into question.
   concept: Focalization
   variant: true
   type: identification
 - id: contrast-11-4
   difficulty: hard
-  question: Classify both details in order. First, “A flashback separates two scenes from the same afternoon” Second, “A narrator’s account contradicts receipts presented in the chapter”
-    Use two reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
+  question: Classify both details in order. First, “A flashback separates two scenes from the same afternoon” Second, “A narrator’s account contradicts receipts presented in
+    the chapter” Use two reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
   answer: Nonlinear sequence / Unreliable narration
-  explanation: The defining feature of nonlinear sequence is the following. Presentation outside chronological order. The defining feature of unreliable narration is the following. Account
-    whose credibility the text calls into question.
+  explanation: The defining feature of nonlinear sequence is the following. Presentation outside chronological order. The defining feature of unreliable narration is the following.
+    Account whose credibility the text calls into question.
   concept: Nonlinear sequence
   variant: true
   type: identification
 - id: contrast-8-1
   difficulty: hard
-  question: Classify both details in order. First, “The novel quotes an earlier fable to reverse its lesson” Second, “Readers know only what the child can see” Use two reference terms
-    separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
+  question: Classify both details in order. First, “The novel quotes an earlier fable to reverse its lesson” Second, “Readers know only what the child can see” Use two reference
+    terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
   answer: Intertextuality / Focalization
-  explanation: The defining feature of intertextuality is the following. Meaning created by a relationship with another text. The defining feature of focalization is the following. Perspective
-    limiting what a narrative can reveal.
+  explanation: The defining feature of intertextuality is the following. Meaning created by a relationship with another text. The defining feature of focalization is the following.
+    Perspective limiting what a narrative can reveal.
   concept: Intertextuality
   variant: true
   type: identification
 - id: contrast-4-6
   difficulty: hard
-  question: Classify both details in order. First, “A narrator’s account contradicts receipts presented in the chapter” Second, “A contemporary story echoes the ending of a familiar
-    legend” Use two reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
+  question: Classify both details in order. First, “A narrator’s account contradicts receipts presented in the chapter” Second, “A contemporary story echoes the ending of a
+    familiar legend” Use two reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
   answer: Unreliable narration / Intertextuality
-  explanation: The defining feature of unreliable narration is the following. Account whose credibility the text calls into question. The defining feature of intertextuality is the following.
-    Meaning created by a relationship with another text.
+  explanation: The defining feature of unreliable narration is the following. Account whose credibility the text calls into question. The defining feature of intertextuality
+    is the following. Meaning created by a relationship with another text.
   concept: Unreliable narration
   variant: true
   type: identification
 - id: contrast-7-1
   difficulty: hard
-  question: Classify both details in order. First, “A poem rewrites the opening of a familiar epic” Second, “Readers know only what the child can see” Use two reference terms separated
-    by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
+  question: Classify both details in order. First, “A poem rewrites the opening of a familiar epic” Second, “Readers know only what the child can see” Use two reference terms
+    separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
   answer: Intertextuality / Focalization
-  explanation: The defining feature of intertextuality is the following. Meaning created by a relationship with another text. The defining feature of focalization is the following. Perspective
-    limiting what a narrative can reveal.
+  explanation: The defining feature of intertextuality is the following. Meaning created by a relationship with another text. The defining feature of focalization is the following.
+    Perspective limiting what a narrative can reveal.
   concept: Intertextuality
   variant: true
   type: identification
 - id: contrast-5-10
   difficulty: hard
-  question: Classify both details in order. First, “The text exposes a speaker lying about her age” Second, “The story opens with retirement then returns to childhood” Use two reference
-    terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
+  question: Classify both details in order. First, “The text exposes a speaker lying about her age” Second, “The story opens with retirement then returns to childhood” Use
+    two reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
   answer: Unreliable narration / Nonlinear sequence
-  explanation: The defining feature of unreliable narration is the following. Account whose credibility the text calls into question. The defining feature of nonlinear sequence is the
-    following. Presentation outside chronological order.
+  explanation: The defining feature of unreliable narration is the following. Account whose credibility the text calls into question. The defining feature of nonlinear sequence
+    is the following. Presentation outside chronological order.
   concept: Unreliable narration
   variant: true
   type: identification
 - id: contrast-9-0
   difficulty: hard
-  question: Classify both details in order. First, “The final chapter returns to the morning before the opening scene” Second, “Every event appears through the perceptions of one passenger”
-    Use two reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
+  question: Classify both details in order. First, “The final chapter returns to the morning before the opening scene” Second, “Every event appears through the perceptions
+    of one passenger” Use two reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
   answer: Nonlinear sequence / Focalization
-  explanation: The defining feature of nonlinear sequence is the following. Presentation outside chronological order. The defining feature of focalization is the following. Perspective
-    limiting what a narrative can reveal.
+  explanation: The defining feature of nonlinear sequence is the following. Presentation outside chronological order. The defining feature of focalization is the following.
+    Perspective limiting what a narrative can reveal.
   concept: Nonlinear sequence
   variant: true
   type: identification
 - id: contrast-7-4
   difficulty: hard
-  question: Classify both details in order. First, “A poem rewrites the opening of a familiar epic” Second, “A narrator’s account contradicts receipts presented in the chapter” Use two
-    reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
+  question: Classify both details in order. First, “A poem rewrites the opening of a familiar epic” Second, “A narrator’s account contradicts receipts presented in the chapter”
+    Use two reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
   answer: Intertextuality / Unreliable narration
-  explanation: The defining feature of intertextuality is the following. Meaning created by a relationship with another text. The defining feature of unreliable narration is the following.
-    Account whose credibility the text calls into question.
+  explanation: The defining feature of intertextuality is the following. Meaning created by a relationship with another text. The defining feature of unreliable narration is
+    the following. Account whose credibility the text calls into question.
   concept: Intertextuality
   variant: true
   type: identification
 - id: contrast-4-1
   difficulty: hard
-  question: Classify both details in order. First, “A narrator’s account contradicts receipts presented in the chapter” Second, “Readers know only what the child can see” Use two reference
-    terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
+  question: Classify both details in order. First, “A narrator’s account contradicts receipts presented in the chapter” Second, “Readers know only what the child can see” Use
+    two reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
   answer: Unreliable narration / Focalization
-  explanation: The defining feature of unreliable narration is the following. Account whose credibility the text calls into question. The defining feature of focalization is the following.
-    Perspective limiting what a narrative can reveal.
+  explanation: The defining feature of unreliable narration is the following. Account whose credibility the text calls into question. The defining feature of focalization is
+    the following. Perspective limiting what a narrative can reveal.
   concept: Unreliable narration
   variant: true
   type: identification
 - id: contrast-8-10
   difficulty: hard
-  question: Classify both details in order. First, “The novel quotes an earlier fable to reverse its lesson” Second, “The story opens with retirement then returns to childhood” Use two
-    reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
+  question: Classify both details in order. First, “The novel quotes an earlier fable to reverse its lesson” Second, “The story opens with retirement then returns to childhood”
+    Use two reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
   answer: Intertextuality / Nonlinear sequence
-  explanation: The defining feature of intertextuality is the following. Meaning created by a relationship with another text. The defining feature of nonlinear sequence is the following.
-    Presentation outside chronological order.
+  explanation: The defining feature of intertextuality is the following. Meaning created by a relationship with another text. The defining feature of nonlinear sequence is
+    the following. Presentation outside chronological order.
   concept: Intertextuality
   variant: true
   type: identification
 - id: contrast-1-5
   difficulty: hard
-  question: Classify both details in order. First, “Readers know only what the child can see” Second, “The text exposes a speaker lying about her age” Use two reference terms separated
-    by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
+  question: Classify both details in order. First, “Readers know only what the child can see” Second, “The text exposes a speaker lying about her age” Use two reference terms
+    separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
   answer: Focalization / Unreliable narration
-  explanation: The defining feature of focalization is the following. Perspective limiting what a narrative can reveal. The defining feature of unreliable narration is the following.
-    Account whose credibility the text calls into question.
+  explanation: The defining feature of focalization is the following. Perspective limiting what a narrative can reveal. The defining feature of unreliable narration is the
+    following. Account whose credibility the text calls into question.
   concept: Focalization
   variant: true
   type: identification
 - id: contrast-7-10
   difficulty: hard
-  question: Classify both details in order. First, “A poem rewrites the opening of a familiar epic” Second, “The story opens with retirement then returns to childhood” Use two reference
-    terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
+  question: Classify both details in order. First, “A poem rewrites the opening of a familiar epic” Second, “The story opens with retirement then returns to childhood” Use
+    two reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
   answer: Intertextuality / Nonlinear sequence
-  explanation: The defining feature of intertextuality is the following. Meaning created by a relationship with another text. The defining feature of nonlinear sequence is the following.
-    Presentation outside chronological order.
+  explanation: The defining feature of intertextuality is the following. Meaning created by a relationship with another text. The defining feature of nonlinear sequence is
+    the following. Presentation outside chronological order.
   concept: Intertextuality
   variant: true
   type: identification
 - id: contrast-2-5
   difficulty: hard
-  question: Classify both details in order. First, “The chapter filters the whole event through a guard’s memories” Second, “The text exposes a speaker lying about her age” Use two reference
-    terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
+  question: Classify both details in order. First, “The chapter filters the whole event through a guard’s memories” Second, “The text exposes a speaker lying about her age”
+    Use two reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
   answer: Focalization / Unreliable narration
-  explanation: The defining feature of focalization is the following. Perspective limiting what a narrative can reveal. The defining feature of unreliable narration is the following.
-    Account whose credibility the text calls into question.
+  explanation: The defining feature of focalization is the following. Perspective limiting what a narrative can reveal. The defining feature of unreliable narration is the
+    following. Account whose credibility the text calls into question.
   concept: Focalization
   variant: true
   type: identification
 - id: contrast-5-7
   difficulty: hard
-  question: Classify both details in order. First, “The text exposes a speaker lying about her age” Second, “A poem rewrites the opening of a familiar epic” Use two reference terms separated
-    by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
+  question: Classify both details in order. First, “The text exposes a speaker lying about her age” Second, “A poem rewrites the opening of a familiar epic” Use two reference
+    terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
   answer: Unreliable narration / Intertextuality
-  explanation: The defining feature of unreliable narration is the following. Account whose credibility the text calls into question. The defining feature of intertextuality is the following.
-    Meaning created by a relationship with another text.
+  explanation: The defining feature of unreliable narration is the following. Account whose credibility the text calls into question. The defining feature of intertextuality
+    is the following. Meaning created by a relationship with another text.
   concept: Unreliable narration
   variant: true
   type: identification
 - id: contrast-1-9
   difficulty: hard
-  question: Classify both details in order. First, “Readers know only what the child can see” Second, “The final chapter returns to the morning before the opening scene” Use two reference
-    terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
+  question: Classify both details in order. First, “Readers know only what the child can see” Second, “The final chapter returns to the morning before the opening scene” Use
+    two reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
   answer: Focalization / Nonlinear sequence
-  explanation: The defining feature of focalization is the following. Perspective limiting what a narrative can reveal. The defining feature of nonlinear sequence is the following. Presentation
-    outside chronological order.
+  explanation: The defining feature of focalization is the following. Perspective limiting what a narrative can reveal. The defining feature of nonlinear sequence is the following.
+    Presentation outside chronological order.
   concept: Focalization
   variant: true
   type: identification
 - id: contrast-0-11
   difficulty: hard
-  question: Classify both details in order. First, “Every event appears through the perceptions of one passenger” Second, “A flashback separates two scenes from the same afternoon” Use
-    two reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
+  question: Classify both details in order. First, “Every event appears through the perceptions of one passenger” Second, “A flashback separates two scenes from the same afternoon”
+    Use two reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
   answer: Focalization / Nonlinear sequence
-  explanation: The defining feature of focalization is the following. Perspective limiting what a narrative can reveal. The defining feature of nonlinear sequence is the following. Presentation
-    outside chronological order.
+  explanation: The defining feature of focalization is the following. Perspective limiting what a narrative can reveal. The defining feature of nonlinear sequence is the following.
+    Presentation outside chronological order.
   concept: Focalization
   variant: true
   type: identification
 - id: contrast-9-8
   difficulty: hard
-  question: Classify both details in order. First, “The final chapter returns to the morning before the opening scene” Second, “The novel quotes an earlier fable to reverse its lesson”
-    Use two reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
+  question: Classify both details in order. First, “The final chapter returns to the morning before the opening scene” Second, “The novel quotes an earlier fable to reverse
+    its lesson” Use two reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
   answer: Nonlinear sequence / Intertextuality
-  explanation: The defining feature of nonlinear sequence is the following. Presentation outside chronological order. The defining feature of intertextuality is the following. Meaning
-    created by a relationship with another text.
+  explanation: The defining feature of nonlinear sequence is the following. Presentation outside chronological order. The defining feature of intertextuality is the following.
+    Meaning created by a relationship with another text.
   concept: Nonlinear sequence
   variant: true
   type: identification
 - id: contrast-9-7
   difficulty: hard
-  question: Classify both details in order. First, “The final chapter returns to the morning before the opening scene” Second, “A poem rewrites the opening of a familiar epic” Use two
-    reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
+  question: Classify both details in order. First, “The final chapter returns to the morning before the opening scene” Second, “A poem rewrites the opening of a familiar epic”
+    Use two reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
   answer: Nonlinear sequence / Intertextuality
-  explanation: The defining feature of nonlinear sequence is the following. Presentation outside chronological order. The defining feature of intertextuality is the following. Meaning
-    created by a relationship with another text.
+  explanation: The defining feature of nonlinear sequence is the following. Presentation outside chronological order. The defining feature of intertextuality is the following.
+    Meaning created by a relationship with another text.
   concept: Nonlinear sequence
   variant: true
   type: identification
 - id: contrast-0-8
   difficulty: hard
-  question: Classify both details in order. First, “Every event appears through the perceptions of one passenger” Second, “The novel quotes an earlier fable to reverse its lesson” Use
-    two reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
+  question: Classify both details in order. First, “Every event appears through the perceptions of one passenger” Second, “The novel quotes an earlier fable to reverse its
+    lesson” Use two reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
   answer: Focalization / Intertextuality
-  explanation: The defining feature of focalization is the following. Perspective limiting what a narrative can reveal. The defining feature of intertextuality is the following. Meaning
-    created by a relationship with another text.
+  explanation: The defining feature of focalization is the following. Perspective limiting what a narrative can reveal. The defining feature of intertextuality is the following.
+    Meaning created by a relationship with another text.
   concept: Focalization
   variant: true
   type: identification
 - id: contrast-1-6
   difficulty: hard
-  question: Classify both details in order. First, “Readers know only what the child can see” Second, “A contemporary story echoes the ending of a familiar legend” Use two reference
-    terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
+  question: Classify both details in order. First, “Readers know only what the child can see” Second, “A contemporary story echoes the ending of a familiar legend” Use two
+    reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
   answer: Focalization / Intertextuality
-  explanation: The defining feature of focalization is the following. Perspective limiting what a narrative can reveal. The defining feature of intertextuality is the following. Meaning
-    created by a relationship with another text.
+  explanation: The defining feature of focalization is the following. Perspective limiting what a narrative can reveal. The defining feature of intertextuality is the following.
+    Meaning created by a relationship with another text.
   concept: Focalization
   variant: true
   type: identification
 - id: contrast-5-6
   difficulty: hard
-  question: Classify both details in order. First, “The text exposes a speaker lying about her age” Second, “A contemporary story echoes the ending of a familiar legend” Use two reference
-    terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
+  question: Classify both details in order. First, “The text exposes a speaker lying about her age” Second, “A contemporary story echoes the ending of a familiar legend” Use
+    two reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
   answer: Unreliable narration / Intertextuality
-  explanation: The defining feature of unreliable narration is the following. Account whose credibility the text calls into question. The defining feature of intertextuality is the following.
-    Meaning created by a relationship with another text.
+  explanation: The defining feature of unreliable narration is the following. Account whose credibility the text calls into question. The defining feature of intertextuality
+    is the following. Meaning created by a relationship with another text.
   concept: Unreliable narration
   variant: true
   type: identification
 - id: contrast-0-6
   difficulty: hard
-  question: Classify both details in order. First, “Every event appears through the perceptions of one passenger” Second, “A contemporary story echoes the ending of a familiar legend”
-    Use two reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
+  question: Classify both details in order. First, “Every event appears through the perceptions of one passenger” Second, “A contemporary story echoes the ending of a familiar
+    legend” Use two reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
   answer: Focalization / Intertextuality
-  explanation: The defining feature of focalization is the following. Perspective limiting what a narrative can reveal. The defining feature of intertextuality is the following. Meaning
-    created by a relationship with another text.
+  explanation: The defining feature of focalization is the following. Perspective limiting what a narrative can reveal. The defining feature of intertextuality is the following.
+    Meaning created by a relationship with another text.
   concept: Focalization
   variant: true
   type: identification
 - id: contrast-10-6
   difficulty: hard
-  question: Classify both details in order. First, “The story opens with retirement then returns to childhood” Second, “A contemporary story echoes the ending of a familiar legend” Use
-    two reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
+  question: Classify both details in order. First, “The story opens with retirement then returns to childhood” Second, “A contemporary story echoes the ending of a familiar
+    legend” Use two reference terms separated by / . Choose from Focalization, Unreliable narration, Intertextuality, Nonlinear sequence.
   answer: Nonlinear sequence / Intertextuality
-  explanation: The defining feature of nonlinear sequence is the following. Presentation outside chronological order. The defining feature of intertextuality is the following. Meaning
-    created by a relationship with another text.
+  explanation: The defining feature of nonlinear sequence is the following. Presentation outside chronological order. The defining feature of intertextuality is the following.
+    Meaning created by a relationship with another text.
   concept: Nonlinear sequence
   variant: true
   type: identification
@@ -823,43 +832,34 @@ contexts:
 - senior_high
 capabilities:
   assessments: true
-version: 2026.12.16-r3
+version: 2026.12.16-r4
 curriculum_code: DepEd SHS · subject crosswalk
 semester: Flexible review
-minutes: 25
+minutes: 14
 prerequisites:
 - reading-writing
 verified_by: HALLWENG
 last_verified: '2026-12-16'
-verification_scope: Editorial build and structural checks only
+verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
 sources:
 - https://www.deped.gov.ph/wp-content/uploads/5_4_2026_SSHS-Key-Features.pdf
 - HALLWENG original examples and exercises
 license: CC BY-NC-SA 4.0
-changelog: Expanded review and checks
+changelog: New worked analysis and transfer examples
 ---
 
-## Reading the evidence
+## The unread message at the end of the story
 
-A story told through posts or messages leaves gaps between updates. Distinguish the perspective available to the reader from the identity of the person who wrote the work.
+Read this original fragment. “By midnight I knew she had ignored me. The screen showed one empty circle. At dawn the signal returned and my message finally left the phone.” The first sentence reports certainty. The final event undermines the narrator’s assumption that the message had reached its destination.
 
-Use the following sequence to turn a first impression into a defensible interpretation.
+Rearrange the passage chronologically from the phone’s perspective. Delay in transmission precedes any possible response. Placing the explanation last lets the reader first inhabit the narrator’s impatience. This supports an interpretation of limited knowledge. It offers little basis for claiming that the absent person deliberately refused to reply.
 
-**Identify voice → mark what is withheld → test an inference against the text**
-
-## A close comparison
+## Focalization and unreliable narration
 
 Consider “Readers know only what the child can see” alongside “A narrator’s account contradicts receipts presented in the chapter”. The first is an example of {{Focalization|Perspective limiting what a narrative can reveal.}}. The second illustrates **Unreliable narration**. Account whose credibility the text calls into question.
 
-## Test a competing interpretation
-
-Compare “A poem rewrites the opening of a familiar epic” and “The story opens with retirement then returns to childhood”. Explain why reversing their labels weakens the interpretation.
-
-- The defining feature of intertextuality is the following. Meaning created by a relationship with another text. Apply this test to the first detail.
-- The defining feature of nonlinear sequence is the following. Presentation outside chronological order. The second detail supports that description.
-
-## Where the rule stops
+Compare “A poem rewrites the opening of a familiar epic” and “The story opens with retirement then returns to childhood”. The first illustrates intertextuality and the second illustrates nonlinear sequence.
 
 A first-person narrator can be fictional. Do not attribute the speaker’s beliefs to the author without evidence.
 
-In a written response, quote the smallest decisive detail, name the principle it illustrates and explain what extra evidence would change your interpretation. The ordered-pair drills use the reference labels exactly.
+Suppose the first sentence instead reads “By midnight I suspected she had ignored me.” The new verb marks uncertainty. The final event now resolves a doubt instead of exposing confident misjudgment. A close reading should identify the exact changed word and explain its consequence for the reader’s trust. The events themselves need no alteration for the narrative effect to change.

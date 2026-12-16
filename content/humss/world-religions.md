@@ -5,16 +5,12 @@ subject: HUMSS
 pillar: academics
 summary: A written teaching and a participant’s account answer different questions. Compare the same aspect of two traditions and acknowledge diversity within each community.
 objectives:
-- Define the comparison → match source types → qualify the conclusion
-- Distinguish doctrine from ritual.
-- Use evidence to compare emic perspective and etic perspective.
+- Compare an institutional description with a participant account without treating either as universal.
+- Define the comparison, then match source types, then qualify the conclusion.
 formulas:
-- name: Decision sequence
+- name: Who can speak for a tradition?
   expr: Define the comparison → match source types → qualify the conclusion
-  when: Use the steps to interpret an unfamiliar example before selecting its label.
-- name: Contrast check
-  expr: Detail → defining feature → strongest competing label
-  when: Use when two interpretations seem plausible. Name the feature that separates them.
+  when: Compare an institutional description with a participant account without treating either as universal.
 key_terms:
 - term: Doctrine
   definition: Articulated teaching within a tradition.
@@ -24,6 +20,12 @@ key_terms:
   definition: Explanation using participants’ own categories.
 - term: Etic perspective
   definition: External analytical framework used by an observer.
+- term: Lived religion
+  definition: Ways people experience and practice a tradition in daily life.
+- term: Internal diversity
+  definition: Differences among participants within a tradition.
+- term: Comparative method
+  definition: Use of a common analytical question across distinct settings.
 worked_problems:
 - id: case-1
   problem: Which concept best fits this detail? “A study compares two communities’ written teachings about duty”
@@ -254,8 +256,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “A practitioner describes prayer using local terms” Second, “A group observes a prescribed sequence of gestures each year”
   answer: A
-  explanation: The defining feature of emic perspective is the following. Explanation using participants’ own categories. The defining feature of ritual is the following. Patterned practice
-    carrying shared meaning.
+  explanation: The defining feature of emic perspective is the following. Explanation using participants’ own categories. The defining feature of ritual is the following. Patterned
+    practice carrying shared meaning.
   concept: Emic perspective
   variant: true
   choices:
@@ -267,8 +269,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Observers describe a recurring communal ceremony” Second, “An observer applies a comparative model of group cohesion”
   answer: D
-  explanation: The defining feature of ritual is the following. Patterned practice carrying shared meaning. The defining feature of etic perspective is the following. External analytical
-    framework used by an observer.
+  explanation: The defining feature of ritual is the following. Patterned practice carrying shared meaning. The defining feature of etic perspective is the following. External
+    analytical framework used by an observer.
   concept: Ritual
   variant: true
   choices:
@@ -278,10 +280,11 @@ quiz:
   - D. Ritual / Etic perspective
 - id: contrast-1-4
   difficulty: medium
-  question: Classify both details in order. First, “A community sets out its formal beliefs in a written statement” Second, “A group observes a prescribed sequence of gestures each year”
+  question: Classify both details in order. First, “A community sets out its formal beliefs in a written statement” Second, “A group observes a prescribed sequence of gestures
+    each year”
   answer: A
-  explanation: The defining feature of doctrine is the following. Articulated teaching within a tradition. The defining feature of ritual is the following. Patterned practice carrying
-    shared meaning.
+  explanation: The defining feature of doctrine is the following. Articulated teaching within a tradition. The defining feature of ritual is the following. Patterned practice
+    carrying shared meaning.
   concept: Doctrine
   variant: true
   choices:
@@ -293,8 +296,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Families perform a shared ceremonial welcome” Second, “A practitioner describes prayer using local terms”
   answer: B
-  explanation: The defining feature of ritual is the following. Patterned practice carrying shared meaning. The defining feature of emic perspective is the following. Explanation using
-    participants’ own categories.
+  explanation: The defining feature of ritual is the following. Patterned practice carrying shared meaning. The defining feature of emic perspective is the following. Explanation
+    using participants’ own categories.
   concept: Ritual
   variant: true
   choices:
@@ -304,10 +307,11 @@ quiz:
   - D. Etic perspective / Emic perspective
 - id: contrast-6-4
   difficulty: medium
-  question: Classify both details in order. First, “An interviewee describes what a ceremony means to her family” Second, “A group observes a prescribed sequence of gestures each year”
+  question: Classify both details in order. First, “An interviewee describes what a ceremony means to her family” Second, “A group observes a prescribed sequence of gestures
+    each year”
   answer: C
-  explanation: The defining feature of emic perspective is the following. Explanation using participants’ own categories. The defining feature of ritual is the following. Patterned practice
-    carrying shared meaning.
+  explanation: The defining feature of emic perspective is the following. Explanation using participants’ own categories. The defining feature of ritual is the following. Patterned
+    practice carrying shared meaning.
   concept: Emic perspective
   variant: true
   choices:
@@ -319,8 +323,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “An interviewee describes what a ceremony means to her family” Second, “The passage explains a tradition’s teaching on generosity”
   answer: B
-  explanation: The defining feature of emic perspective is the following. Explanation using participants’ own categories. The defining feature of doctrine is the following. Articulated
-    teaching within a tradition.
+  explanation: The defining feature of emic perspective is the following. Explanation using participants’ own categories. The defining feature of doctrine is the following.
+    Articulated teaching within a tradition.
   concept: Emic perspective
   variant: true
   choices:
@@ -332,8 +336,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Families perform a shared ceremonial welcome” Second, “An outside analyst groups practices by social function”
   answer: D
-  explanation: The defining feature of ritual is the following. Patterned practice carrying shared meaning. The defining feature of etic perspective is the following. External analytical
-    framework used by an observer.
+  explanation: The defining feature of ritual is the following. Patterned practice carrying shared meaning. The defining feature of etic perspective is the following. External
+    analytical framework used by an observer.
   concept: Ritual
   variant: true
   choices:
@@ -343,10 +347,11 @@ quiz:
   - D. Ritual / Etic perspective
 - id: contrast-2-4
   difficulty: medium
-  question: Classify both details in order. First, “The passage explains a tradition’s teaching on generosity” Second, “A group observes a prescribed sequence of gestures each year”
+  question: Classify both details in order. First, “The passage explains a tradition’s teaching on generosity” Second, “A group observes a prescribed sequence of gestures each
+    year”
   answer: C
-  explanation: The defining feature of doctrine is the following. Articulated teaching within a tradition. The defining feature of ritual is the following. Patterned practice carrying
-    shared meaning.
+  explanation: The defining feature of doctrine is the following. Articulated teaching within a tradition. The defining feature of ritual is the following. Patterned practice
+    carrying shared meaning.
   concept: Doctrine
   variant: true
   choices:
@@ -356,10 +361,11 @@ quiz:
   - D. Emic perspective / Ritual
 - id: contrast-6-1
   difficulty: medium
-  question: Classify both details in order. First, “An interviewee describes what a ceremony means to her family” Second, “A community sets out its formal beliefs in a written statement”
+  question: Classify both details in order. First, “An interviewee describes what a ceremony means to her family” Second, “A community sets out its formal beliefs in a written
+    statement”
   answer: C
-  explanation: The defining feature of emic perspective is the following. Explanation using participants’ own categories. The defining feature of doctrine is the following. Articulated
-    teaching within a tradition.
+  explanation: The defining feature of emic perspective is the following. Explanation using participants’ own categories. The defining feature of doctrine is the following.
+    Articulated teaching within a tradition.
   concept: Emic perspective
   variant: true
   choices:
@@ -369,10 +375,11 @@ quiz:
   - D. Etic perspective / Doctrine
 - id: contrast-4-9
   difficulty: medium
-  question: Classify both details in order. First, “A group observes a prescribed sequence of gestures each year” Second, “A researcher classifies gatherings by frequency across communities”
+  question: Classify both details in order. First, “A group observes a prescribed sequence of gestures each year” Second, “A researcher classifies gatherings by frequency across
+    communities”
   answer: B
-  explanation: The defining feature of ritual is the following. Patterned practice carrying shared meaning. The defining feature of etic perspective is the following. External analytical
-    framework used by an observer.
+  explanation: The defining feature of ritual is the following. Patterned practice carrying shared meaning. The defining feature of etic perspective is the following. External
+    analytical framework used by an observer.
   concept: Ritual
   variant: true
   choices:
@@ -384,8 +391,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “An interviewee describes what a ceremony means to her family” Second, “Observers describe a recurring communal ceremony”
   answer: D
-  explanation: The defining feature of emic perspective is the following. Explanation using participants’ own categories. The defining feature of ritual is the following. Patterned practice
-    carrying shared meaning.
+  explanation: The defining feature of emic perspective is the following. Explanation using participants’ own categories. The defining feature of ritual is the following. Patterned
+    practice carrying shared meaning.
   concept: Emic perspective
   variant: true
   choices:
@@ -397,8 +404,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Observers describe a recurring communal ceremony” Second, “The passage explains a tradition’s teaching on generosity”
   answer: D
-  explanation: The defining feature of ritual is the following. Patterned practice carrying shared meaning. The defining feature of doctrine is the following. Articulated teaching within
-    a tradition.
+  explanation: The defining feature of ritual is the following. Patterned practice carrying shared meaning. The defining feature of doctrine is the following. Articulated teaching
+    within a tradition.
   concept: Ritual
   variant: true
   choices:
@@ -408,10 +415,11 @@ quiz:
   - D. Ritual / Doctrine
 - id: contrast-11-0
   difficulty: medium
-  question: Classify both details in order. First, “An observer applies a comparative model of group cohesion” Second, “A study compares two communities’ written teachings about duty”
+  question: Classify both details in order. First, “An observer applies a comparative model of group cohesion” Second, “A study compares two communities’ written teachings
+    about duty”
   answer: A
-  explanation: The defining feature of etic perspective is the following. External analytical framework used by an observer. The defining feature of doctrine is the following. Articulated
-    teaching within a tradition.
+  explanation: The defining feature of etic perspective is the following. External analytical framework used by an observer. The defining feature of doctrine is the following.
+    Articulated teaching within a tradition.
   concept: Etic perspective
   variant: true
   choices:
@@ -421,10 +429,11 @@ quiz:
   - D. Doctrine / Etic perspective
 - id: contrast-4-8
   difficulty: medium
-  question: Classify both details in order. First, “A group observes a prescribed sequence of gestures each year” Second, “Members explain the occasion through their own sacred stories”
+  question: Classify both details in order. First, “A group observes a prescribed sequence of gestures each year” Second, “Members explain the occasion through their own sacred
+    stories”
   answer: D
-  explanation: The defining feature of ritual is the following. Patterned practice carrying shared meaning. The defining feature of emic perspective is the following. Explanation using
-    participants’ own categories.
+  explanation: The defining feature of ritual is the following. Patterned practice carrying shared meaning. The defining feature of emic perspective is the following. Explanation
+    using participants’ own categories.
   concept: Ritual
   variant: true
   choices:
@@ -436,8 +445,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “A community sets out its formal beliefs in a written statement” Second, “An outside analyst groups practices by social function”
   answer: B
-  explanation: The defining feature of doctrine is the following. Articulated teaching within a tradition. The defining feature of etic perspective is the following. External analytical
-    framework used by an observer.
+  explanation: The defining feature of doctrine is the following. Articulated teaching within a tradition. The defining feature of etic perspective is the following. External
+    analytical framework used by an observer.
   concept: Doctrine
   variant: true
   choices:
@@ -449,8 +458,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “An outside analyst groups practices by social function” Second, “Members explain the occasion through their own sacred stories”
   answer: D
-  explanation: The defining feature of etic perspective is the following. External analytical framework used by an observer. The defining feature of emic perspective is the following.
-    Explanation using participants’ own categories.
+  explanation: The defining feature of etic perspective is the following. External analytical framework used by an observer. The defining feature of emic perspective is the
+    following. Explanation using participants’ own categories.
   concept: Etic perspective
   variant: true
   choices:
@@ -460,11 +469,11 @@ quiz:
   - D. Etic perspective / Emic perspective
 - id: contrast-9-8
   difficulty: medium
-  question: Classify both details in order. First, “A researcher classifies gatherings by frequency across communities” Second, “Members explain the occasion through their own sacred
-    stories”
+  question: Classify both details in order. First, “A researcher classifies gatherings by frequency across communities” Second, “Members explain the occasion through their
+    own sacred stories”
   answer: A
-  explanation: The defining feature of etic perspective is the following. External analytical framework used by an observer. The defining feature of emic perspective is the following.
-    Explanation using participants’ own categories.
+  explanation: The defining feature of etic perspective is the following. External analytical framework used by an observer. The defining feature of emic perspective is the
+    following. Explanation using participants’ own categories.
   concept: Etic perspective
   variant: true
   choices:
@@ -474,10 +483,11 @@ quiz:
   - D. Ritual / Emic perspective
 - id: contrast-2-9
   difficulty: medium
-  question: Classify both details in order. First, “The passage explains a tradition’s teaching on generosity” Second, “A researcher classifies gatherings by frequency across communities”
+  question: Classify both details in order. First, “The passage explains a tradition’s teaching on generosity” Second, “A researcher classifies gatherings by frequency across
+    communities”
   answer: C
-  explanation: The defining feature of doctrine is the following. Articulated teaching within a tradition. The defining feature of etic perspective is the following. External analytical
-    framework used by an observer.
+  explanation: The defining feature of doctrine is the following. Articulated teaching within a tradition. The defining feature of etic perspective is the following. External
+    analytical framework used by an observer.
   concept: Doctrine
   variant: true
   choices:
@@ -489,8 +499,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “A community sets out its formal beliefs in a written statement” Second, “Observers describe a recurring communal ceremony”
   answer: D
-  explanation: The defining feature of doctrine is the following. Articulated teaching within a tradition. The defining feature of ritual is the following. Patterned practice carrying
-    shared meaning.
+  explanation: The defining feature of doctrine is the following. Articulated teaching within a tradition. The defining feature of ritual is the following. Patterned practice
+    carrying shared meaning.
   concept: Doctrine
   variant: true
   choices:
@@ -502,8 +512,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Families perform a shared ceremonial welcome” Second, “An observer applies a comparative model of group cohesion”
   answer: B
-  explanation: The defining feature of ritual is the following. Patterned practice carrying shared meaning. The defining feature of etic perspective is the following. External analytical
-    framework used by an observer.
+  explanation: The defining feature of ritual is the following. Patterned practice carrying shared meaning. The defining feature of etic perspective is the following. External
+    analytical framework used by an observer.
   concept: Ritual
   variant: true
   choices:
@@ -513,231 +523,231 @@ quiz:
   - D. Ritual / Emic perspective
 - id: contrast-0-5
   difficulty: hard
-  question: Classify both details in order. First, “A study compares two communities’ written teachings about duty” Second, “Families perform a shared ceremonial welcome” Use two reference
-    terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
+  question: Classify both details in order. First, “A study compares two communities’ written teachings about duty” Second, “Families perform a shared ceremonial welcome” Use
+    two reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
   answer: Doctrine / Ritual
-  explanation: The defining feature of doctrine is the following. Articulated teaching within a tradition. The defining feature of ritual is the following. Patterned practice carrying
-    shared meaning.
+  explanation: The defining feature of doctrine is the following. Articulated teaching within a tradition. The defining feature of ritual is the following. Patterned practice
+    carrying shared meaning.
   concept: Doctrine
   variant: true
   type: identification
 - id: contrast-7-1
   difficulty: hard
-  question: Classify both details in order. First, “A practitioner describes prayer using local terms” Second, “A community sets out its formal beliefs in a written statement” Use two
-    reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
+  question: Classify both details in order. First, “A practitioner describes prayer using local terms” Second, “A community sets out its formal beliefs in a written statement”
+    Use two reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
   answer: Emic perspective / Doctrine
-  explanation: The defining feature of emic perspective is the following. Explanation using participants’ own categories. The defining feature of doctrine is the following. Articulated
-    teaching within a tradition.
+  explanation: The defining feature of emic perspective is the following. Explanation using participants’ own categories. The defining feature of doctrine is the following.
+    Articulated teaching within a tradition.
   concept: Emic perspective
   variant: true
   type: identification
 - id: contrast-8-5
   difficulty: hard
-  question: Classify both details in order. First, “Members explain the occasion through their own sacred stories” Second, “Families perform a shared ceremonial welcome” Use two reference
-    terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
+  question: Classify both details in order. First, “Members explain the occasion through their own sacred stories” Second, “Families perform a shared ceremonial welcome” Use
+    two reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
   answer: Emic perspective / Ritual
-  explanation: The defining feature of emic perspective is the following. Explanation using participants’ own categories. The defining feature of ritual is the following. Patterned practice
-    carrying shared meaning.
+  explanation: The defining feature of emic perspective is the following. Explanation using participants’ own categories. The defining feature of ritual is the following. Patterned
+    practice carrying shared meaning.
   concept: Emic perspective
   variant: true
   type: identification
 - id: contrast-4-11
   difficulty: hard
-  question: Classify both details in order. First, “A group observes a prescribed sequence of gestures each year” Second, “An observer applies a comparative model of group cohesion”
-    Use two reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
+  question: Classify both details in order. First, “A group observes a prescribed sequence of gestures each year” Second, “An observer applies a comparative model of group
+    cohesion” Use two reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
   answer: Ritual / Etic perspective
-  explanation: The defining feature of ritual is the following. Patterned practice carrying shared meaning. The defining feature of etic perspective is the following. External analytical
-    framework used by an observer.
+  explanation: The defining feature of ritual is the following. Patterned practice carrying shared meaning. The defining feature of etic perspective is the following. External
+    analytical framework used by an observer.
   concept: Ritual
   variant: true
   type: identification
 - id: contrast-1-8
   difficulty: hard
-  question: Classify both details in order. First, “A community sets out its formal beliefs in a written statement” Second, “Members explain the occasion through their own sacred stories”
-    Use two reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
+  question: Classify both details in order. First, “A community sets out its formal beliefs in a written statement” Second, “Members explain the occasion through their own
+    sacred stories” Use two reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
   answer: Doctrine / Emic perspective
-  explanation: The defining feature of doctrine is the following. Articulated teaching within a tradition. The defining feature of emic perspective is the following. Explanation using
-    participants’ own categories.
+  explanation: The defining feature of doctrine is the following. Articulated teaching within a tradition. The defining feature of emic perspective is the following. Explanation
+    using participants’ own categories.
   concept: Doctrine
   variant: true
   type: identification
 - id: contrast-4-10
   difficulty: hard
-  question: Classify both details in order. First, “A group observes a prescribed sequence of gestures each year” Second, “An outside analyst groups practices by social function” Use
-    two reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
+  question: Classify both details in order. First, “A group observes a prescribed sequence of gestures each year” Second, “An outside analyst groups practices by social function”
+    Use two reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
   answer: Ritual / Etic perspective
-  explanation: The defining feature of ritual is the following. Patterned practice carrying shared meaning. The defining feature of etic perspective is the following. External analytical
-    framework used by an observer.
+  explanation: The defining feature of ritual is the following. Patterned practice carrying shared meaning. The defining feature of etic perspective is the following. External
+    analytical framework used by an observer.
   concept: Ritual
   variant: true
   type: identification
 - id: contrast-9-7
   difficulty: hard
-  question: Classify both details in order. First, “A researcher classifies gatherings by frequency across communities” Second, “A practitioner describes prayer using local terms” Use
-    two reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
+  question: Classify both details in order. First, “A researcher classifies gatherings by frequency across communities” Second, “A practitioner describes prayer using local
+    terms” Use two reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
   answer: Etic perspective / Emic perspective
-  explanation: The defining feature of etic perspective is the following. External analytical framework used by an observer. The defining feature of emic perspective is the following.
-    Explanation using participants’ own categories.
+  explanation: The defining feature of etic perspective is the following. External analytical framework used by an observer. The defining feature of emic perspective is the
+    following. Explanation using participants’ own categories.
   concept: Etic perspective
   variant: true
   type: identification
 - id: contrast-1-5
   difficulty: hard
-  question: Classify both details in order. First, “A community sets out its formal beliefs in a written statement” Second, “Families perform a shared ceremonial welcome” Use two reference
-    terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
+  question: Classify both details in order. First, “A community sets out its formal beliefs in a written statement” Second, “Families perform a shared ceremonial welcome” Use
+    two reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
   answer: Doctrine / Ritual
-  explanation: The defining feature of doctrine is the following. Articulated teaching within a tradition. The defining feature of ritual is the following. Patterned practice carrying
-    shared meaning.
+  explanation: The defining feature of doctrine is the following. Articulated teaching within a tradition. The defining feature of ritual is the following. Patterned practice
+    carrying shared meaning.
   concept: Doctrine
   variant: true
   type: identification
 - id: contrast-5-2
   difficulty: hard
-  question: Classify both details in order. First, “Families perform a shared ceremonial welcome” Second, “The passage explains a tradition’s teaching on generosity” Use two reference
-    terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
+  question: Classify both details in order. First, “Families perform a shared ceremonial welcome” Second, “The passage explains a tradition’s teaching on generosity” Use two
+    reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
   answer: Ritual / Doctrine
-  explanation: The defining feature of ritual is the following. Patterned practice carrying shared meaning. The defining feature of doctrine is the following. Articulated teaching within
-    a tradition.
+  explanation: The defining feature of ritual is the following. Patterned practice carrying shared meaning. The defining feature of doctrine is the following. Articulated teaching
+    within a tradition.
   concept: Ritual
   variant: true
   type: identification
 - id: contrast-6-5
   difficulty: hard
-  question: Classify both details in order. First, “An interviewee describes what a ceremony means to her family” Second, “Families perform a shared ceremonial welcome” Use two reference
-    terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
+  question: Classify both details in order. First, “An interviewee describes what a ceremony means to her family” Second, “Families perform a shared ceremonial welcome” Use
+    two reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
   answer: Emic perspective / Ritual
-  explanation: The defining feature of emic perspective is the following. Explanation using participants’ own categories. The defining feature of ritual is the following. Patterned practice
-    carrying shared meaning.
+  explanation: The defining feature of emic perspective is the following. Explanation using participants’ own categories. The defining feature of ritual is the following. Patterned
+    practice carrying shared meaning.
   concept: Emic perspective
   variant: true
   type: identification
 - id: contrast-1-11
   difficulty: hard
-  question: Classify both details in order. First, “A community sets out its formal beliefs in a written statement” Second, “An observer applies a comparative model of group cohesion”
-    Use two reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
+  question: Classify both details in order. First, “A community sets out its formal beliefs in a written statement” Second, “An observer applies a comparative model of group
+    cohesion” Use two reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
   answer: Doctrine / Etic perspective
-  explanation: The defining feature of doctrine is the following. Articulated teaching within a tradition. The defining feature of etic perspective is the following. External analytical
-    framework used by an observer.
+  explanation: The defining feature of doctrine is the following. Articulated teaching within a tradition. The defining feature of etic perspective is the following. External
+    analytical framework used by an observer.
   concept: Doctrine
   variant: true
   type: identification
 - id: contrast-2-7
   difficulty: hard
-  question: Classify both details in order. First, “The passage explains a tradition’s teaching on generosity” Second, “A practitioner describes prayer using local terms” Use two reference
-    terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
+  question: Classify both details in order. First, “The passage explains a tradition’s teaching on generosity” Second, “A practitioner describes prayer using local terms” Use
+    two reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
   answer: Doctrine / Emic perspective
-  explanation: The defining feature of doctrine is the following. Articulated teaching within a tradition. The defining feature of emic perspective is the following. Explanation using
-    participants’ own categories.
+  explanation: The defining feature of doctrine is the following. Articulated teaching within a tradition. The defining feature of emic perspective is the following. Explanation
+    using participants’ own categories.
   concept: Doctrine
   variant: true
   type: identification
 - id: contrast-0-9
   difficulty: hard
-  question: Classify both details in order. First, “A study compares two communities’ written teachings about duty” Second, “A researcher classifies gatherings by frequency across communities”
-    Use two reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
+  question: Classify both details in order. First, “A study compares two communities’ written teachings about duty” Second, “A researcher classifies gatherings by frequency
+    across communities” Use two reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
   answer: Doctrine / Etic perspective
-  explanation: The defining feature of doctrine is the following. Articulated teaching within a tradition. The defining feature of etic perspective is the following. External analytical
-    framework used by an observer.
+  explanation: The defining feature of doctrine is the following. Articulated teaching within a tradition. The defining feature of etic perspective is the following. External
+    analytical framework used by an observer.
   concept: Doctrine
   variant: true
   type: identification
 - id: contrast-9-3
   difficulty: hard
-  question: Classify both details in order. First, “A researcher classifies gatherings by frequency across communities” Second, “Observers describe a recurring communal ceremony” Use
-    two reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
+  question: Classify both details in order. First, “A researcher classifies gatherings by frequency across communities” Second, “Observers describe a recurring communal ceremony”
+    Use two reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
   answer: Etic perspective / Ritual
-  explanation: The defining feature of etic perspective is the following. External analytical framework used by an observer. The defining feature of ritual is the following. Patterned
-    practice carrying shared meaning.
+  explanation: The defining feature of etic perspective is the following. External analytical framework used by an observer. The defining feature of ritual is the following.
+    Patterned practice carrying shared meaning.
   concept: Etic perspective
   variant: true
   type: identification
 - id: contrast-8-3
   difficulty: hard
-  question: Classify both details in order. First, “Members explain the occasion through their own sacred stories” Second, “Observers describe a recurring communal ceremony” Use two
-    reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
+  question: Classify both details in order. First, “Members explain the occasion through their own sacred stories” Second, “Observers describe a recurring communal ceremony”
+    Use two reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
   answer: Emic perspective / Ritual
-  explanation: The defining feature of emic perspective is the following. Explanation using participants’ own categories. The defining feature of ritual is the following. Patterned practice
-    carrying shared meaning.
+  explanation: The defining feature of emic perspective is the following. Explanation using participants’ own categories. The defining feature of ritual is the following. Patterned
+    practice carrying shared meaning.
   concept: Emic perspective
   variant: true
   type: identification
 - id: contrast-3-0
   difficulty: hard
-  question: Classify both details in order. First, “Observers describe a recurring communal ceremony” Second, “A study compares two communities’ written teachings about duty” Use two
-    reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
+  question: Classify both details in order. First, “Observers describe a recurring communal ceremony” Second, “A study compares two communities’ written teachings about duty”
+    Use two reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
   answer: Ritual / Doctrine
-  explanation: The defining feature of ritual is the following. Patterned practice carrying shared meaning. The defining feature of doctrine is the following. Articulated teaching within
-    a tradition.
+  explanation: The defining feature of ritual is the following. Patterned practice carrying shared meaning. The defining feature of doctrine is the following. Articulated teaching
+    within a tradition.
   concept: Ritual
   variant: true
   type: identification
 - id: contrast-0-8
   difficulty: hard
-  question: Classify both details in order. First, “A study compares two communities’ written teachings about duty” Second, “Members explain the occasion through their own sacred stories”
-    Use two reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
+  question: Classify both details in order. First, “A study compares two communities’ written teachings about duty” Second, “Members explain the occasion through their own
+    sacred stories” Use two reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
   answer: Doctrine / Emic perspective
-  explanation: The defining feature of doctrine is the following. Articulated teaching within a tradition. The defining feature of emic perspective is the following. Explanation using
-    participants’ own categories.
+  explanation: The defining feature of doctrine is the following. Articulated teaching within a tradition. The defining feature of emic perspective is the following. Explanation
+    using participants’ own categories.
   concept: Doctrine
   variant: true
   type: identification
 - id: contrast-3-10
   difficulty: hard
-  question: Classify both details in order. First, “Observers describe a recurring communal ceremony” Second, “An outside analyst groups practices by social function” Use two reference
-    terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
+  question: Classify both details in order. First, “Observers describe a recurring communal ceremony” Second, “An outside analyst groups practices by social function” Use two
+    reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
   answer: Ritual / Etic perspective
-  explanation: The defining feature of ritual is the following. Patterned practice carrying shared meaning. The defining feature of etic perspective is the following. External analytical
-    framework used by an observer.
+  explanation: The defining feature of ritual is the following. Patterned practice carrying shared meaning. The defining feature of etic perspective is the following. External
+    analytical framework used by an observer.
   concept: Ritual
   variant: true
   type: identification
 - id: contrast-7-10
   difficulty: hard
-  question: Classify both details in order. First, “A practitioner describes prayer using local terms” Second, “An outside analyst groups practices by social function” Use two reference
-    terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
+  question: Classify both details in order. First, “A practitioner describes prayer using local terms” Second, “An outside analyst groups practices by social function” Use
+    two reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
   answer: Emic perspective / Etic perspective
-  explanation: The defining feature of emic perspective is the following. Explanation using participants’ own categories. The defining feature of etic perspective is the following. External
-    analytical framework used by an observer.
+  explanation: The defining feature of emic perspective is the following. Explanation using participants’ own categories. The defining feature of etic perspective is the following.
+    External analytical framework used by an observer.
   concept: Emic perspective
   variant: true
   type: identification
 - id: contrast-9-5
   difficulty: hard
-  question: Classify both details in order. First, “A researcher classifies gatherings by frequency across communities” Second, “Families perform a shared ceremonial welcome” Use two
-    reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
+  question: Classify both details in order. First, “A researcher classifies gatherings by frequency across communities” Second, “Families perform a shared ceremonial welcome”
+    Use two reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
   answer: Etic perspective / Ritual
-  explanation: The defining feature of etic perspective is the following. External analytical framework used by an observer. The defining feature of ritual is the following. Patterned
-    practice carrying shared meaning.
+  explanation: The defining feature of etic perspective is the following. External analytical framework used by an observer. The defining feature of ritual is the following.
+    Patterned practice carrying shared meaning.
   concept: Etic perspective
   variant: true
   type: identification
 - id: contrast-11-2
   difficulty: hard
-  question: Classify both details in order. First, “An observer applies a comparative model of group cohesion” Second, “The passage explains a tradition’s teaching on generosity” Use
-    two reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
+  question: Classify both details in order. First, “An observer applies a comparative model of group cohesion” Second, “The passage explains a tradition’s teaching on generosity”
+    Use two reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
   answer: Etic perspective / Doctrine
-  explanation: The defining feature of etic perspective is the following. External analytical framework used by an observer. The defining feature of doctrine is the following. Articulated
-    teaching within a tradition.
+  explanation: The defining feature of etic perspective is the following. External analytical framework used by an observer. The defining feature of doctrine is the following.
+    Articulated teaching within a tradition.
   concept: Etic perspective
   variant: true
   type: identification
 - id: contrast-2-10
   difficulty: hard
-  question: Classify both details in order. First, “The passage explains a tradition’s teaching on generosity” Second, “An outside analyst groups practices by social function” Use two
-    reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
+  question: Classify both details in order. First, “The passage explains a tradition’s teaching on generosity” Second, “An outside analyst groups practices by social function”
+    Use two reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
   answer: Doctrine / Etic perspective
-  explanation: The defining feature of doctrine is the following. Articulated teaching within a tradition. The defining feature of etic perspective is the following. External analytical
-    framework used by an observer.
+  explanation: The defining feature of doctrine is the following. Articulated teaching within a tradition. The defining feature of etic perspective is the following. External
+    analytical framework used by an observer.
   concept: Doctrine
   variant: true
   type: identification
 - id: contrast-11-8
   difficulty: hard
-  question: Classify both details in order. First, “An observer applies a comparative model of group cohesion” Second, “Members explain the occasion through their own sacred stories”
-    Use two reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
+  question: Classify both details in order. First, “An observer applies a comparative model of group cohesion” Second, “Members explain the occasion through their own sacred
+    stories” Use two reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
   answer: Etic perspective / Emic perspective
-  explanation: The defining feature of etic perspective is the following. External analytical framework used by an observer. The defining feature of emic perspective is the following.
-    Explanation using participants’ own categories.
+  explanation: The defining feature of etic perspective is the following. External analytical framework used by an observer. The defining feature of emic perspective is the
+    following. Explanation using participants’ own categories.
   concept: Etic perspective
   variant: true
   type: identification
@@ -746,68 +756,68 @@ quiz:
   question: Classify both details in order. First, “Members explain the occasion through their own sacred stories” Second, “The passage explains a tradition’s teaching on generosity”
     Use two reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
   answer: Emic perspective / Doctrine
-  explanation: The defining feature of emic perspective is the following. Explanation using participants’ own categories. The defining feature of doctrine is the following. Articulated
-    teaching within a tradition.
+  explanation: The defining feature of emic perspective is the following. Explanation using participants’ own categories. The defining feature of doctrine is the following.
+    Articulated teaching within a tradition.
   concept: Emic perspective
   variant: true
   type: identification
 - id: contrast-10-0
   difficulty: hard
-  question: Classify both details in order. First, “An outside analyst groups practices by social function” Second, “A study compares two communities’ written teachings about duty” Use
-    two reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
+  question: Classify both details in order. First, “An outside analyst groups practices by social function” Second, “A study compares two communities’ written teachings about
+    duty” Use two reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
   answer: Etic perspective / Doctrine
-  explanation: The defining feature of etic perspective is the following. External analytical framework used by an observer. The defining feature of doctrine is the following. Articulated
-    teaching within a tradition.
+  explanation: The defining feature of etic perspective is the following. External analytical framework used by an observer. The defining feature of doctrine is the following.
+    Articulated teaching within a tradition.
   concept: Etic perspective
   variant: true
   type: identification
 - id: contrast-11-7
   difficulty: hard
-  question: Classify both details in order. First, “An observer applies a comparative model of group cohesion” Second, “A practitioner describes prayer using local terms” Use two reference
-    terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
+  question: Classify both details in order. First, “An observer applies a comparative model of group cohesion” Second, “A practitioner describes prayer using local terms” Use
+    two reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
   answer: Etic perspective / Emic perspective
-  explanation: The defining feature of etic perspective is the following. External analytical framework used by an observer. The defining feature of emic perspective is the following.
-    Explanation using participants’ own categories.
+  explanation: The defining feature of etic perspective is the following. External analytical framework used by an observer. The defining feature of emic perspective is the
+    following. Explanation using participants’ own categories.
   concept: Etic perspective
   variant: true
   type: identification
 - id: contrast-0-4
   difficulty: hard
-  question: Classify both details in order. First, “A study compares two communities’ written teachings about duty” Second, “A group observes a prescribed sequence of gestures each year”
-    Use two reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
+  question: Classify both details in order. First, “A study compares two communities’ written teachings about duty” Second, “A group observes a prescribed sequence of gestures
+    each year” Use two reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
   answer: Doctrine / Ritual
-  explanation: The defining feature of doctrine is the following. Articulated teaching within a tradition. The defining feature of ritual is the following. Patterned practice carrying
-    shared meaning.
+  explanation: The defining feature of doctrine is the following. Articulated teaching within a tradition. The defining feature of ritual is the following. Patterned practice
+    carrying shared meaning.
   concept: Doctrine
   variant: true
   type: identification
 - id: contrast-0-7
   difficulty: hard
-  question: Classify both details in order. First, “A study compares two communities’ written teachings about duty” Second, “A practitioner describes prayer using local terms” Use two
-    reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
+  question: Classify both details in order. First, “A study compares two communities’ written teachings about duty” Second, “A practitioner describes prayer using local terms”
+    Use two reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
   answer: Doctrine / Emic perspective
-  explanation: The defining feature of doctrine is the following. Articulated teaching within a tradition. The defining feature of emic perspective is the following. Explanation using
-    participants’ own categories.
+  explanation: The defining feature of doctrine is the following. Articulated teaching within a tradition. The defining feature of emic perspective is the following. Explanation
+    using participants’ own categories.
   concept: Doctrine
   variant: true
   type: identification
 - id: contrast-6-9
   difficulty: hard
-  question: Classify both details in order. First, “An interviewee describes what a ceremony means to her family” Second, “A researcher classifies gatherings by frequency across communities”
-    Use two reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
+  question: Classify both details in order. First, “An interviewee describes what a ceremony means to her family” Second, “A researcher classifies gatherings by frequency across
+    communities” Use two reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
   answer: Emic perspective / Etic perspective
-  explanation: The defining feature of emic perspective is the following. Explanation using participants’ own categories. The defining feature of etic perspective is the following. External
-    analytical framework used by an observer.
+  explanation: The defining feature of emic perspective is the following. Explanation using participants’ own categories. The defining feature of etic perspective is the following.
+    External analytical framework used by an observer.
   concept: Emic perspective
   variant: true
   type: identification
 - id: contrast-0-6
   difficulty: hard
-  question: Classify both details in order. First, “A study compares two communities’ written teachings about duty” Second, “An interviewee describes what a ceremony means to her family”
-    Use two reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
+  question: Classify both details in order. First, “A study compares two communities’ written teachings about duty” Second, “An interviewee describes what a ceremony means
+    to her family” Use two reference terms separated by / . Choose from Doctrine, Ritual, Emic perspective, Etic perspective.
   answer: Doctrine / Emic perspective
-  explanation: The defining feature of doctrine is the following. Articulated teaching within a tradition. The defining feature of emic perspective is the following. Explanation using
-    participants’ own categories.
+  explanation: The defining feature of doctrine is the following. Articulated teaching within a tradition. The defining feature of emic perspective is the following. Explanation
+    using participants’ own categories.
   concept: Doctrine
   variant: true
   type: identification
@@ -817,43 +827,34 @@ contexts:
 - senior_high
 capabilities:
   assessments: true
-version: 2026.12.16-r3
+version: 2026.12.16-r4
 curriculum_code: DepEd SHS · subject crosswalk
 semester: Flexible review
-minutes: 25
+minutes: 13
 prerequisites:
 - reading-writing
 verified_by: HALLWENG
 last_verified: '2026-12-16'
-verification_scope: Editorial build and structural checks only
+verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
 sources:
 - https://www.deped.gov.ph/wp-content/uploads/5_4_2026_SSHS-Key-Features.pdf
 - HALLWENG original examples and exercises
 license: CC BY-NC-SA 4.0
-changelog: Expanded review and checks
+changelog: New worked analysis and transfer examples
 ---
 
-## Reading the evidence
+## Who can speak for a tradition?
 
-A written teaching and a participant’s account answer different questions. Compare the same aspect of two traditions and acknowledge diversity within each community.
+A community handbook describes an annual observance as a time of remembrance. An interviewee emphasizes cooking with family and welcoming visitors. These accounts address different questions. One presents a stated purpose, while the other describes a personal experience. Both could be accurate for their respective settings.
 
-Use the following sequence to turn a first impression into a defensible interpretation.
+For a comparison with another community, seek a comparable handbook and a range of voluntary participant accounts. Ask which local variations each source acknowledges. A shared outward practice does not establish identical theological meaning. Use the names participants prefer and avoid treating a private explanation as consent for public quotation.
 
-**Define the comparison → match source types → qualify the conclusion**
-
-## A close comparison
+## Doctrine and ritual
 
 Consider “A community sets out its formal beliefs in a written statement” alongside “A group observes a prescribed sequence of gestures each year”. The first is an example of {{Doctrine|Articulated teaching within a tradition.}}. The second illustrates **Ritual**. Patterned practice carrying shared meaning.
 
-## Test a competing interpretation
-
-Compare “A practitioner describes prayer using local terms” and “An outside analyst groups practices by social function”. Explain why reversing their labels weakens the interpretation.
-
-- The defining feature of emic perspective is the following. Explanation using participants’ own categories. Apply this test to the first detail.
-- The defining feature of etic perspective is the following. External analytical framework used by an observer. The second detail supports that description.
-
-## Where the rule stops
+Compare “A practitioner describes prayer using local terms” and “An outside analyst groups practices by social function”. The first illustrates emic perspective and the second illustrates etic perspective.
 
 One interview cannot represent every member. Avoid scoring traditions against the assumptions of another tradition.
 
-In a written response, quote the smallest decisive detail, name the principle it illustrates and explain what extra evidence would change your interpretation. The ordered-pair drills use the reference labels exactly.
+A careful comparison could say that both handbooks mention shared meals while the interviewed participants describe different reasons for attending. It would overreach to claim that one community values family more strongly. Interview settings, the questions asked and the participants’ roles can shape the emphasis. Include a statement about whose perspective remains missing before drawing a conclusion about the whole tradition.

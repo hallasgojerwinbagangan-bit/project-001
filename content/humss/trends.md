@@ -5,16 +5,12 @@ subject: HUMSS
 pillar: academics
 summary: A surge in posts can reflect repeated sharing within one group. Examine connections and time patterns before inferring widespread independent adoption.
 objectives:
-- Define nodes and ties → trace paths → compare activity across time
-- Distinguish node from edge.
-- Use evidence to compare bridge and trend.
+- Trace information through a small network and separate repeated views from unique reach.
+- Define nodes and ties, then trace paths, then compare activity across time.
 formulas:
-- name: Decision sequence
+- name: One message crossing two student groups
   expr: Define nodes and ties → trace paths → compare activity across time
-  when: Use the steps to interpret an unfamiliar example before selecting its label.
-- name: Contrast check
-  expr: Detail → defining feature → strongest competing label
-  when: Use when two interpretations seem plausible. Name the feature that separates them.
+  when: Trace information through a small network and separate repeated views from unique reach.
 key_terms:
 - term: Node
   definition: Entity represented in a network.
@@ -24,6 +20,12 @@ key_terms:
   definition: Edge whose removal disconnects previously connected parts.
 - term: Trend
   definition: Persistent direction across multiple observations.
+- term: Path
+  definition: Sequence of linked nodes connecting a start to a destination.
+- term: Degree
+  definition: Number of incident links at a node in this simple undirected network.
+- term: Diffusion
+  definition: Spread of information or behavior through a population over time.
 worked_problems:
 - id: case-1
   problem: Which concept best fits this detail? “Each club is represented by one circle”
@@ -254,8 +256,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Removing the sole connecting link separates two networks” Second, “An account is represented by a single point”
   answer: B
-  explanation: The defining feature of bridge is the following. Edge whose removal disconnects previously connected parts. The defining feature of node is the following. Entity represented
-    in a network.
+  explanation: The defining feature of bridge is the following. Edge whose removal disconnects previously connected parts. The defining feature of node is the following. Entity
+    represented in a network.
   concept: Bridge
   variant: true
   choices:
@@ -267,8 +269,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Annual adoption rises for seven consecutive years” Second, “A line indicates that two schools collaborated”
   answer: D
-  explanation: The defining feature of trend is the following. Persistent direction across multiple observations. The defining feature of edge is the following. Connection defined between
-    two entities.
+  explanation: The defining feature of trend is the following. Persistent direction across multiple observations. The defining feature of edge is the following. Connection
+    defined between two entities.
   concept: Trend
   variant: true
   choices:
@@ -280,8 +282,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Three years of monthly data show a steady decline” Second, “An arrow indicates a message from one group to another”
   answer: B
-  explanation: The defining feature of trend is the following. Persistent direction across multiple observations. The defining feature of edge is the following. Connection defined between
-    two entities.
+  explanation: The defining feature of trend is the following. Persistent direction across multiple observations. The defining feature of edge is the following. Connection
+    defined between two entities.
   concept: Trend
   variant: true
   choices:
@@ -319,8 +321,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Each club is represented by one circle” Second, “One collaboration is the only link between two groups”
   answer: C
-  explanation: The defining feature of node is the following. Entity represented in a network. The defining feature of bridge is the following. Edge whose removal disconnects previously
-    connected parts.
+  explanation: The defining feature of node is the following. Entity represented in a network. The defining feature of bridge is the following. Edge whose removal disconnects
+    previously connected parts.
   concept: Node
   variant: true
   choices:
@@ -332,8 +334,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “One vertex stands for one classroom” Second, “One collaboration is the only link between two groups”
   answer: C
-  explanation: The defining feature of node is the following. Entity represented in a network. The defining feature of bridge is the following. Edge whose removal disconnects previously
-    connected parts.
+  explanation: The defining feature of node is the following. Entity represented in a network. The defining feature of bridge is the following. Edge whose removal disconnects
+    previously connected parts.
   concept: Node
   variant: true
   choices:
@@ -345,7 +347,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “A line indicates that two schools collaborated” Second, “One vertex stands for one classroom”
   answer: B
-  explanation: The defining feature of edge is the following. Connection defined between two entities. The defining feature of node is the following. Entity represented in a network.
+  explanation: The defining feature of edge is the following. Connection defined between two entities. The defining feature of node is the following. Entity represented in
+    a network.
   concept: Edge
   variant: true
   choices:
@@ -357,8 +360,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Three years of monthly data show a steady decline” Second, “One vertex stands for one classroom”
   answer: A
-  explanation: The defining feature of trend is the following. Persistent direction across multiple observations. The defining feature of node is the following. Entity represented in
-    a network.
+  explanation: The defining feature of trend is the following. Persistent direction across multiple observations. The defining feature of node is the following. Entity represented
+    in a network.
   concept: Trend
   variant: true
   choices:
@@ -396,8 +399,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Three years of monthly data show a steady decline” Second, “An account is represented by a single point”
   answer: A
-  explanation: The defining feature of trend is the following. Persistent direction across multiple observations. The defining feature of node is the following. Entity represented in
-    a network.
+  explanation: The defining feature of trend is the following. Persistent direction across multiple observations. The defining feature of node is the following. Entity represented
+    in a network.
   concept: Trend
   variant: true
   choices:
@@ -409,7 +412,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Each club is represented by one circle” Second, “Annual adoption rises for seven consecutive years”
   answer: C
-  explanation: The defining feature of node is the following. Entity represented in a network. The defining feature of trend is the following. Persistent direction across multiple observations.
+  explanation: The defining feature of node is the following. Entity represented in a network. The defining feature of trend is the following. Persistent direction across multiple
+    observations.
   concept: Node
   variant: true
   choices:
@@ -421,8 +425,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Three years of monthly data show a steady decline” Second, “Only one road joins two otherwise disconnected road networks”
   answer: B
-  explanation: The defining feature of trend is the following. Persistent direction across multiple observations. The defining feature of bridge is the following. Edge whose removal
-    disconnects previously connected parts.
+  explanation: The defining feature of trend is the following. Persistent direction across multiple observations. The defining feature of bridge is the following. Edge whose
+    removal disconnects previously connected parts.
   concept: Trend
   variant: true
   choices:
@@ -434,8 +438,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Only one road joins two otherwise disconnected road networks” Second, “A line indicates that two schools collaborated”
   answer: C
-  explanation: The defining feature of bridge is the following. Edge whose removal disconnects previously connected parts. The defining feature of edge is the following. Connection defined
-    between two entities.
+  explanation: The defining feature of bridge is the following. Edge whose removal disconnects previously connected parts. The defining feature of edge is the following. Connection
+    defined between two entities.
   concept: Bridge
   variant: true
   choices:
@@ -447,7 +451,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “A line links clubs that shared a meeting” Second, “An account is represented by a single point”
   answer: A
-  explanation: The defining feature of edge is the following. Connection defined between two entities. The defining feature of node is the following. Entity represented in a network.
+  explanation: The defining feature of edge is the following. Connection defined between two entities. The defining feature of node is the following. Entity represented in
+    a network.
   concept: Edge
   variant: true
   choices:
@@ -459,8 +464,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “A line links clubs that shared a meeting” Second, “Three years of monthly data show a steady decline”
   answer: A
-  explanation: The defining feature of edge is the following. Connection defined between two entities. The defining feature of trend is the following. Persistent direction across multiple
-    observations.
+  explanation: The defining feature of edge is the following. Connection defined between two entities. The defining feature of trend is the following. Persistent direction
+    across multiple observations.
   concept: Edge
   variant: true
   choices:
@@ -472,8 +477,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “One vertex stands for one classroom” Second, “Only one road joins two otherwise disconnected road networks”
   answer: C
-  explanation: The defining feature of node is the following. Entity represented in a network. The defining feature of bridge is the following. Edge whose removal disconnects previously
-    connected parts.
+  explanation: The defining feature of node is the following. Entity represented in a network. The defining feature of bridge is the following. Edge whose removal disconnects
+    previously connected parts.
   concept: Node
   variant: true
   choices:
@@ -485,8 +490,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Three years of monthly data show a steady decline” Second, “Each club is represented by one circle”
   answer: D
-  explanation: The defining feature of trend is the following. Persistent direction across multiple observations. The defining feature of node is the following. Entity represented in
-    a network.
+  explanation: The defining feature of trend is the following. Persistent direction across multiple observations. The defining feature of node is the following. Entity represented
+    in a network.
   concept: Trend
   variant: true
   choices:
@@ -498,8 +503,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “A line indicates that two schools collaborated” Second, “Monthly participation rises across six successive terms”
   answer: C
-  explanation: The defining feature of edge is the following. Connection defined between two entities. The defining feature of trend is the following. Persistent direction across multiple
-    observations.
+  explanation: The defining feature of edge is the following. Connection defined between two entities. The defining feature of trend is the following. Persistent direction
+    across multiple observations.
   concept: Edge
   variant: true
   choices:
@@ -509,18 +514,18 @@ quiz:
   - D. Trend / Bridge
 - id: contrast-9-8
   difficulty: hard
-  question: Classify both details in order. First, “Monthly participation rises across six successive terms” Second, “Only one road joins two otherwise disconnected road networks” Use
-    two reference terms separated by / . Choose from Node, Edge, Bridge, Trend.
+  question: Classify both details in order. First, “Monthly participation rises across six successive terms” Second, “Only one road joins two otherwise disconnected road networks”
+    Use two reference terms separated by / . Choose from Node, Edge, Bridge, Trend.
   answer: Trend / Bridge
-  explanation: The defining feature of trend is the following. Persistent direction across multiple observations. The defining feature of bridge is the following. Edge whose removal
-    disconnects previously connected parts.
+  explanation: The defining feature of trend is the following. Persistent direction across multiple observations. The defining feature of bridge is the following. Edge whose
+    removal disconnects previously connected parts.
   concept: Trend
   variant: true
   type: identification
 - id: contrast-3-6
   difficulty: hard
-  question: Classify both details in order. First, “A line links clubs that shared a meeting” Second, “One collaboration is the only link between two groups” Use two reference terms
-    separated by / . Choose from Node, Edge, Bridge, Trend.
+  question: Classify both details in order. First, “A line links clubs that shared a meeting” Second, “One collaboration is the only link between two groups” Use two reference
+    terms separated by / . Choose from Node, Edge, Bridge, Trend.
   answer: Edge / Bridge
   explanation: The defining feature of edge is the following. Connection defined between two entities. The defining feature of bridge is the following. Edge whose removal disconnects
     previously connected parts.
@@ -529,67 +534,68 @@ quiz:
   type: identification
 - id: contrast-6-5
   difficulty: hard
-  question: Classify both details in order. First, “One collaboration is the only link between two groups” Second, “A line indicates that two schools collaborated” Use two reference
-    terms separated by / . Choose from Node, Edge, Bridge, Trend.
+  question: Classify both details in order. First, “One collaboration is the only link between two groups” Second, “A line indicates that two schools collaborated” Use two
+    reference terms separated by / . Choose from Node, Edge, Bridge, Trend.
   answer: Bridge / Edge
-  explanation: The defining feature of bridge is the following. Edge whose removal disconnects previously connected parts. The defining feature of edge is the following. Connection defined
-    between two entities.
+  explanation: The defining feature of bridge is the following. Edge whose removal disconnects previously connected parts. The defining feature of edge is the following. Connection
+    defined between two entities.
   concept: Bridge
   variant: true
   type: identification
 - id: contrast-1-4
   difficulty: hard
-  question: Classify both details in order. First, “One vertex stands for one classroom” Second, “An arrow indicates a message from one group to another” Use two reference terms separated
-    by / . Choose from Node, Edge, Bridge, Trend.
+  question: Classify both details in order. First, “One vertex stands for one classroom” Second, “An arrow indicates a message from one group to another” Use two reference
+    terms separated by / . Choose from Node, Edge, Bridge, Trend.
   answer: Node / Edge
-  explanation: The defining feature of node is the following. Entity represented in a network. The defining feature of edge is the following. Connection defined between two entities.
+  explanation: The defining feature of node is the following. Entity represented in a network. The defining feature of edge is the following. Connection defined between two
+    entities.
   concept: Node
   variant: true
   type: identification
 - id: contrast-7-0
   difficulty: hard
-  question: Classify both details in order. First, “Removing the sole connecting link separates two networks” Second, “Each club is represented by one circle” Use two reference terms
-    separated by / . Choose from Node, Edge, Bridge, Trend.
+  question: Classify both details in order. First, “Removing the sole connecting link separates two networks” Second, “Each club is represented by one circle” Use two reference
+    terms separated by / . Choose from Node, Edge, Bridge, Trend.
   answer: Bridge / Node
-  explanation: The defining feature of bridge is the following. Edge whose removal disconnects previously connected parts. The defining feature of node is the following. Entity represented
-    in a network.
+  explanation: The defining feature of bridge is the following. Edge whose removal disconnects previously connected parts. The defining feature of node is the following. Entity
+    represented in a network.
   concept: Bridge
   variant: true
   type: identification
 - id: contrast-7-1
   difficulty: hard
-  question: Classify both details in order. First, “Removing the sole connecting link separates two networks” Second, “One vertex stands for one classroom” Use two reference terms separated
-    by / . Choose from Node, Edge, Bridge, Trend.
+  question: Classify both details in order. First, “Removing the sole connecting link separates two networks” Second, “One vertex stands for one classroom” Use two reference
+    terms separated by / . Choose from Node, Edge, Bridge, Trend.
   answer: Bridge / Node
-  explanation: The defining feature of bridge is the following. Edge whose removal disconnects previously connected parts. The defining feature of node is the following. Entity represented
-    in a network.
+  explanation: The defining feature of bridge is the following. Edge whose removal disconnects previously connected parts. The defining feature of node is the following. Entity
+    represented in a network.
   concept: Bridge
   variant: true
   type: identification
 - id: contrast-8-0
   difficulty: hard
-  question: Classify both details in order. First, “Only one road joins two otherwise disconnected road networks” Second, “Each club is represented by one circle” Use two reference terms
-    separated by / . Choose from Node, Edge, Bridge, Trend.
+  question: Classify both details in order. First, “Only one road joins two otherwise disconnected road networks” Second, “Each club is represented by one circle” Use two reference
+    terms separated by / . Choose from Node, Edge, Bridge, Trend.
   answer: Bridge / Node
-  explanation: The defining feature of bridge is the following. Edge whose removal disconnects previously connected parts. The defining feature of node is the following. Entity represented
-    in a network.
+  explanation: The defining feature of bridge is the following. Edge whose removal disconnects previously connected parts. The defining feature of node is the following. Entity
+    represented in a network.
   concept: Bridge
   variant: true
   type: identification
 - id: contrast-3-11
   difficulty: hard
-  question: Classify both details in order. First, “A line links clubs that shared a meeting” Second, “Annual adoption rises for seven consecutive years” Use two reference terms separated
-    by / . Choose from Node, Edge, Bridge, Trend.
+  question: Classify both details in order. First, “A line links clubs that shared a meeting” Second, “Annual adoption rises for seven consecutive years” Use two reference
+    terms separated by / . Choose from Node, Edge, Bridge, Trend.
   answer: Edge / Trend
-  explanation: The defining feature of edge is the following. Connection defined between two entities. The defining feature of trend is the following. Persistent direction across multiple
-    observations.
+  explanation: The defining feature of edge is the following. Connection defined between two entities. The defining feature of trend is the following. Persistent direction
+    across multiple observations.
   concept: Edge
   variant: true
   type: identification
 - id: contrast-7-9
   difficulty: hard
-  question: Classify both details in order. First, “Removing the sole connecting link separates two networks” Second, “Monthly participation rises across six successive terms” Use two
-    reference terms separated by / . Choose from Node, Edge, Bridge, Trend.
+  question: Classify both details in order. First, “Removing the sole connecting link separates two networks” Second, “Monthly participation rises across six successive terms”
+    Use two reference terms separated by / . Choose from Node, Edge, Bridge, Trend.
   answer: Bridge / Trend
   explanation: The defining feature of bridge is the following. Edge whose removal disconnects previously connected parts. The defining feature of trend is the following. Persistent
     direction across multiple observations.
@@ -598,18 +604,18 @@ quiz:
   type: identification
 - id: contrast-11-4
   difficulty: hard
-  question: Classify both details in order. First, “Annual adoption rises for seven consecutive years” Second, “An arrow indicates a message from one group to another” Use two reference
-    terms separated by / . Choose from Node, Edge, Bridge, Trend.
+  question: Classify both details in order. First, “Annual adoption rises for seven consecutive years” Second, “An arrow indicates a message from one group to another” Use
+    two reference terms separated by / . Choose from Node, Edge, Bridge, Trend.
   answer: Trend / Edge
-  explanation: The defining feature of trend is the following. Persistent direction across multiple observations. The defining feature of edge is the following. Connection defined between
-    two entities.
+  explanation: The defining feature of trend is the following. Persistent direction across multiple observations. The defining feature of edge is the following. Connection
+    defined between two entities.
   concept: Trend
   variant: true
   type: identification
 - id: contrast-8-11
   difficulty: hard
-  question: Classify both details in order. First, “Only one road joins two otherwise disconnected road networks” Second, “Annual adoption rises for seven consecutive years” Use two
-    reference terms separated by / . Choose from Node, Edge, Bridge, Trend.
+  question: Classify both details in order. First, “Only one road joins two otherwise disconnected road networks” Second, “Annual adoption rises for seven consecutive years”
+    Use two reference terms separated by / . Choose from Node, Edge, Bridge, Trend.
   answer: Bridge / Trend
   explanation: The defining feature of bridge is the following. Edge whose removal disconnects previously connected parts. The defining feature of trend is the following. Persistent
     direction across multiple observations.
@@ -618,144 +624,148 @@ quiz:
   type: identification
 - id: contrast-7-5
   difficulty: hard
-  question: Classify both details in order. First, “Removing the sole connecting link separates two networks” Second, “A line indicates that two schools collaborated” Use two reference
-    terms separated by / . Choose from Node, Edge, Bridge, Trend.
+  question: Classify both details in order. First, “Removing the sole connecting link separates two networks” Second, “A line indicates that two schools collaborated” Use two
+    reference terms separated by / . Choose from Node, Edge, Bridge, Trend.
   answer: Bridge / Edge
-  explanation: The defining feature of bridge is the following. Edge whose removal disconnects previously connected parts. The defining feature of edge is the following. Connection defined
-    between two entities.
+  explanation: The defining feature of bridge is the following. Edge whose removal disconnects previously connected parts. The defining feature of edge is the following. Connection
+    defined between two entities.
   concept: Bridge
   variant: true
   type: identification
 - id: contrast-9-2
   difficulty: hard
-  question: Classify both details in order. First, “Monthly participation rises across six successive terms” Second, “An account is represented by a single point” Use two reference terms
-    separated by / . Choose from Node, Edge, Bridge, Trend.
+  question: Classify both details in order. First, “Monthly participation rises across six successive terms” Second, “An account is represented by a single point” Use two reference
+    terms separated by / . Choose from Node, Edge, Bridge, Trend.
   answer: Trend / Node
-  explanation: The defining feature of trend is the following. Persistent direction across multiple observations. The defining feature of node is the following. Entity represented in
-    a network.
+  explanation: The defining feature of trend is the following. Persistent direction across multiple observations. The defining feature of node is the following. Entity represented
+    in a network.
   concept: Trend
   variant: true
   type: identification
 - id: contrast-5-0
   difficulty: hard
-  question: Classify both details in order. First, “A line indicates that two schools collaborated” Second, “Each club is represented by one circle” Use two reference terms separated
-    by / . Choose from Node, Edge, Bridge, Trend.
+  question: Classify both details in order. First, “A line indicates that two schools collaborated” Second, “Each club is represented by one circle” Use two reference terms
+    separated by / . Choose from Node, Edge, Bridge, Trend.
   answer: Edge / Node
-  explanation: The defining feature of edge is the following. Connection defined between two entities. The defining feature of node is the following. Entity represented in a network.
+  explanation: The defining feature of edge is the following. Connection defined between two entities. The defining feature of node is the following. Entity represented in
+    a network.
   concept: Edge
   variant: true
   type: identification
 - id: contrast-9-1
   difficulty: hard
-  question: Classify both details in order. First, “Monthly participation rises across six successive terms” Second, “One vertex stands for one classroom” Use two reference terms separated
-    by / . Choose from Node, Edge, Bridge, Trend.
+  question: Classify both details in order. First, “Monthly participation rises across six successive terms” Second, “One vertex stands for one classroom” Use two reference
+    terms separated by / . Choose from Node, Edge, Bridge, Trend.
   answer: Trend / Node
-  explanation: The defining feature of trend is the following. Persistent direction across multiple observations. The defining feature of node is the following. Entity represented in
-    a network.
+  explanation: The defining feature of trend is the following. Persistent direction across multiple observations. The defining feature of node is the following. Entity represented
+    in a network.
   concept: Trend
   variant: true
   type: identification
 - id: contrast-11-1
   difficulty: hard
-  question: Classify both details in order. First, “Annual adoption rises for seven consecutive years” Second, “One vertex stands for one classroom” Use two reference terms separated
-    by / . Choose from Node, Edge, Bridge, Trend.
+  question: Classify both details in order. First, “Annual adoption rises for seven consecutive years” Second, “One vertex stands for one classroom” Use two reference terms
+    separated by / . Choose from Node, Edge, Bridge, Trend.
   answer: Trend / Node
-  explanation: The defining feature of trend is the following. Persistent direction across multiple observations. The defining feature of node is the following. Entity represented in
-    a network.
+  explanation: The defining feature of trend is the following. Persistent direction across multiple observations. The defining feature of node is the following. Entity represented
+    in a network.
   concept: Trend
   variant: true
   type: identification
 - id: contrast-9-6
   difficulty: hard
-  question: Classify both details in order. First, “Monthly participation rises across six successive terms” Second, “One collaboration is the only link between two groups” Use two reference
-    terms separated by / . Choose from Node, Edge, Bridge, Trend.
+  question: Classify both details in order. First, “Monthly participation rises across six successive terms” Second, “One collaboration is the only link between two groups”
+    Use two reference terms separated by / . Choose from Node, Edge, Bridge, Trend.
   answer: Trend / Bridge
-  explanation: The defining feature of trend is the following. Persistent direction across multiple observations. The defining feature of bridge is the following. Edge whose removal
-    disconnects previously connected parts.
+  explanation: The defining feature of trend is the following. Persistent direction across multiple observations. The defining feature of bridge is the following. Edge whose
+    removal disconnects previously connected parts.
   concept: Trend
   variant: true
   type: identification
 - id: contrast-9-4
   difficulty: hard
-  question: Classify both details in order. First, “Monthly participation rises across six successive terms” Second, “An arrow indicates a message from one group to another” Use two
-    reference terms separated by / . Choose from Node, Edge, Bridge, Trend.
+  question: Classify both details in order. First, “Monthly participation rises across six successive terms” Second, “An arrow indicates a message from one group to another”
+    Use two reference terms separated by / . Choose from Node, Edge, Bridge, Trend.
   answer: Trend / Edge
-  explanation: The defining feature of trend is the following. Persistent direction across multiple observations. The defining feature of edge is the following. Connection defined between
-    two entities.
+  explanation: The defining feature of trend is the following. Persistent direction across multiple observations. The defining feature of edge is the following. Connection
+    defined between two entities.
   concept: Trend
   variant: true
   type: identification
 - id: contrast-8-4
   difficulty: hard
-  question: Classify both details in order. First, “Only one road joins two otherwise disconnected road networks” Second, “An arrow indicates a message from one group to another” Use
-    two reference terms separated by / . Choose from Node, Edge, Bridge, Trend.
+  question: Classify both details in order. First, “Only one road joins two otherwise disconnected road networks” Second, “An arrow indicates a message from one group to another”
+    Use two reference terms separated by / . Choose from Node, Edge, Bridge, Trend.
   answer: Bridge / Edge
-  explanation: The defining feature of bridge is the following. Edge whose removal disconnects previously connected parts. The defining feature of edge is the following. Connection defined
-    between two entities.
+  explanation: The defining feature of bridge is the following. Edge whose removal disconnects previously connected parts. The defining feature of edge is the following. Connection
+    defined between two entities.
   concept: Bridge
   variant: true
   type: identification
 - id: contrast-0-3
   difficulty: hard
-  question: Classify both details in order. First, “Each club is represented by one circle” Second, “A line links clubs that shared a meeting” Use two reference terms separated by /
-    . Choose from Node, Edge, Bridge, Trend.
+  question: Classify both details in order. First, “Each club is represented by one circle” Second, “A line links clubs that shared a meeting” Use two reference terms separated
+    by / . Choose from Node, Edge, Bridge, Trend.
   answer: Node / Edge
-  explanation: The defining feature of node is the following. Entity represented in a network. The defining feature of edge is the following. Connection defined between two entities.
+  explanation: The defining feature of node is the following. Entity represented in a network. The defining feature of edge is the following. Connection defined between two
+    entities.
   concept: Node
   variant: true
   type: identification
 - id: contrast-2-8
   difficulty: hard
-  question: Classify both details in order. First, “An account is represented by a single point” Second, “Only one road joins two otherwise disconnected road networks” Use two reference
-    terms separated by / . Choose from Node, Edge, Bridge, Trend.
+  question: Classify both details in order. First, “An account is represented by a single point” Second, “Only one road joins two otherwise disconnected road networks” Use
+    two reference terms separated by / . Choose from Node, Edge, Bridge, Trend.
   answer: Node / Bridge
-  explanation: The defining feature of node is the following. Entity represented in a network. The defining feature of bridge is the following. Edge whose removal disconnects previously
-    connected parts.
+  explanation: The defining feature of node is the following. Entity represented in a network. The defining feature of bridge is the following. Edge whose removal disconnects
+    previously connected parts.
   concept: Node
   variant: true
   type: identification
 - id: contrast-2-11
   difficulty: hard
-  question: Classify both details in order. First, “An account is represented by a single point” Second, “Annual adoption rises for seven consecutive years” Use two reference terms separated
-    by / . Choose from Node, Edge, Bridge, Trend.
+  question: Classify both details in order. First, “An account is represented by a single point” Second, “Annual adoption rises for seven consecutive years” Use two reference
+    terms separated by / . Choose from Node, Edge, Bridge, Trend.
   answer: Node / Trend
-  explanation: The defining feature of node is the following. Entity represented in a network. The defining feature of trend is the following. Persistent direction across multiple observations.
+  explanation: The defining feature of node is the following. Entity represented in a network. The defining feature of trend is the following. Persistent direction across multiple
+    observations.
   concept: Node
   variant: true
   type: identification
 - id: contrast-9-0
   difficulty: hard
-  question: Classify both details in order. First, “Monthly participation rises across six successive terms” Second, “Each club is represented by one circle” Use two reference terms
-    separated by / . Choose from Node, Edge, Bridge, Trend.
+  question: Classify both details in order. First, “Monthly participation rises across six successive terms” Second, “Each club is represented by one circle” Use two reference
+    terms separated by / . Choose from Node, Edge, Bridge, Trend.
   answer: Trend / Node
-  explanation: The defining feature of trend is the following. Persistent direction across multiple observations. The defining feature of node is the following. Entity represented in
-    a network.
+  explanation: The defining feature of trend is the following. Persistent direction across multiple observations. The defining feature of node is the following. Entity represented
+    in a network.
   concept: Trend
   variant: true
   type: identification
 - id: contrast-7-4
   difficulty: hard
-  question: Classify both details in order. First, “Removing the sole connecting link separates two networks” Second, “An arrow indicates a message from one group to another” Use two
-    reference terms separated by / . Choose from Node, Edge, Bridge, Trend.
+  question: Classify both details in order. First, “Removing the sole connecting link separates two networks” Second, “An arrow indicates a message from one group to another”
+    Use two reference terms separated by / . Choose from Node, Edge, Bridge, Trend.
   answer: Bridge / Edge
-  explanation: The defining feature of bridge is the following. Edge whose removal disconnects previously connected parts. The defining feature of edge is the following. Connection defined
-    between two entities.
+  explanation: The defining feature of bridge is the following. Edge whose removal disconnects previously connected parts. The defining feature of edge is the following. Connection
+    defined between two entities.
   concept: Bridge
   variant: true
   type: identification
 - id: contrast-0-4
   difficulty: hard
-  question: Classify both details in order. First, “Each club is represented by one circle” Second, “An arrow indicates a message from one group to another” Use two reference terms separated
-    by / . Choose from Node, Edge, Bridge, Trend.
+  question: Classify both details in order. First, “Each club is represented by one circle” Second, “An arrow indicates a message from one group to another” Use two reference
+    terms separated by / . Choose from Node, Edge, Bridge, Trend.
   answer: Node / Edge
-  explanation: The defining feature of node is the following. Entity represented in a network. The defining feature of edge is the following. Connection defined between two entities.
+  explanation: The defining feature of node is the following. Entity represented in a network. The defining feature of edge is the following. Connection defined between two
+    entities.
   concept: Node
   variant: true
   type: identification
 - id: contrast-4-6
   difficulty: hard
-  question: Classify both details in order. First, “An arrow indicates a message from one group to another” Second, “One collaboration is the only link between two groups” Use two reference
-    terms separated by / . Choose from Node, Edge, Bridge, Trend.
+  question: Classify both details in order. First, “An arrow indicates a message from one group to another” Second, “One collaboration is the only link between two groups”
+    Use two reference terms separated by / . Choose from Node, Edge, Bridge, Trend.
   answer: Edge / Bridge
   explanation: The defining feature of edge is the following. Connection defined between two entities. The defining feature of bridge is the following. Edge whose removal disconnects
     previously connected parts.
@@ -764,39 +774,41 @@ quiz:
   type: identification
 - id: contrast-1-3
   difficulty: hard
-  question: Classify both details in order. First, “One vertex stands for one classroom” Second, “A line links clubs that shared a meeting” Use two reference terms separated by / . Choose
-    from Node, Edge, Bridge, Trend.
+  question: Classify both details in order. First, “One vertex stands for one classroom” Second, “A line links clubs that shared a meeting” Use two reference terms separated
+    by / . Choose from Node, Edge, Bridge, Trend.
   answer: Node / Edge
-  explanation: The defining feature of node is the following. Entity represented in a network. The defining feature of edge is the following. Connection defined between two entities.
+  explanation: The defining feature of node is the following. Entity represented in a network. The defining feature of edge is the following. Connection defined between two
+    entities.
   concept: Node
   variant: true
   type: identification
 - id: contrast-2-6
   difficulty: hard
-  question: Classify both details in order. First, “An account is represented by a single point” Second, “One collaboration is the only link between two groups” Use two reference terms
-    separated by / . Choose from Node, Edge, Bridge, Trend.
+  question: Classify both details in order. First, “An account is represented by a single point” Second, “One collaboration is the only link between two groups” Use two reference
+    terms separated by / . Choose from Node, Edge, Bridge, Trend.
   answer: Node / Bridge
-  explanation: The defining feature of node is the following. Entity represented in a network. The defining feature of bridge is the following. Edge whose removal disconnects previously
-    connected parts.
+  explanation: The defining feature of node is the following. Entity represented in a network. The defining feature of bridge is the following. Edge whose removal disconnects
+    previously connected parts.
   concept: Node
   variant: true
   type: identification
 - id: contrast-5-2
   difficulty: hard
-  question: Classify both details in order. First, “A line indicates that two schools collaborated” Second, “An account is represented by a single point” Use two reference terms separated
-    by / . Choose from Node, Edge, Bridge, Trend.
+  question: Classify both details in order. First, “A line indicates that two schools collaborated” Second, “An account is represented by a single point” Use two reference
+    terms separated by / . Choose from Node, Edge, Bridge, Trend.
   answer: Edge / Node
-  explanation: The defining feature of edge is the following. Connection defined between two entities. The defining feature of node is the following. Entity represented in a network.
+  explanation: The defining feature of edge is the following. Connection defined between two entities. The defining feature of node is the following. Entity represented in
+    a network.
   concept: Edge
   variant: true
   type: identification
 - id: contrast-10-5
   difficulty: hard
-  question: Classify both details in order. First, “Three years of monthly data show a steady decline” Second, “A line indicates that two schools collaborated” Use two reference terms
-    separated by / . Choose from Node, Edge, Bridge, Trend.
+  question: Classify both details in order. First, “Three years of monthly data show a steady decline” Second, “A line indicates that two schools collaborated” Use two reference
+    terms separated by / . Choose from Node, Edge, Bridge, Trend.
   answer: Trend / Edge
-  explanation: The defining feature of trend is the following. Persistent direction across multiple observations. The defining feature of edge is the following. Connection defined between
-    two entities.
+  explanation: The defining feature of trend is the following. Persistent direction across multiple observations. The defining feature of edge is the following. Connection
+    defined between two entities.
   concept: Trend
   variant: true
   type: identification
@@ -806,43 +818,34 @@ contexts:
 - senior_high
 capabilities:
   assessments: true
-version: 2026.12.16-r3
+version: 2026.12.16-r4
 curriculum_code: DepEd SHS · subject crosswalk
 semester: Flexible review
-minutes: 25
+minutes: 13
 prerequisites:
 - reading-writing
 verified_by: HALLWENG
 last_verified: '2026-12-16'
-verification_scope: Editorial build and structural checks only
+verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
 sources:
 - https://www.deped.gov.ph/wp-content/uploads/5_4_2026_SSHS-Key-Features.pdf
 - HALLWENG original examples and exercises
 license: CC BY-NC-SA 4.0
-changelog: Expanded review and checks
+changelog: New worked analysis and transfer examples
 ---
 
-## Reading the evidence
+## One message crossing two student groups
 
-A surge in posts can reflect repeated sharing within one group. Examine connections and time patterns before inferring widespread independent adoption.
+Three students A, B and C exchange notices with one another. D, E and F form another fully connected group. The only link between the groups is C to D, usable in either direction. Starting at A, a shortest route to F is A to C to D to F, three links.
 
-Use the following sequence to turn a first impression into a defensible interpretation.
+Remove the C to D connection and no path remains between the groups. Add a link from B to E and the original connection loses that special role. Twenty reposts inside one group can still reach fewer people than a single crossing. Count distinct recipients over a defined time before calling an increase a sustained trend.
 
-**Define nodes and ties → trace paths → compare activity across time**
-
-## A close comparison
+## Node and edge
 
 Consider “One vertex stands for one classroom” alongside “An arrow indicates a message from one group to another”. The first is an example of {{Node|Entity represented in a network.}}. The second illustrates **Edge**. Connection defined between two entities.
 
-## Test a competing interpretation
-
-Compare “Removing the sole connecting link separates two networks” and “Three years of monthly data show a steady decline”. Explain why reversing their labels weakens the interpretation.
-
-- The defining feature of bridge is the following. Edge whose removal disconnects previously connected parts. Apply this test to the first detail.
-- The defining feature of trend is the following. Persistent direction across multiple observations. The second detail supports that description.
-
-## Where the rule stops
+Compare “Removing the sole connecting link separates two networks” and “Three years of monthly data show a steady decline”. The first illustrates bridge and the second illustrates trend.
 
 A highly connected account can be visible without having persuaded anyone. Exposure and adoption require different evidence.
 
-In a written response, quote the smallest decisive detail, name the principle it illustrates and explain what extra evidence would change your interpretation. The ordered-pair drills use the reference labels exactly.
+For a second calculation, count C’s direct neighbors before the additional link is introduced. They are A, B and D, giving degree three. A has degree two. C’s importance in this example comes partly from connecting otherwise separated groups. In a larger network a person with many connections inside one group may contribute little to movement between groups.
