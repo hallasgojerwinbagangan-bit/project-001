@@ -1,4 +1,4 @@
-# Content contract · r3
+# Content contract · r4
 
 ## Editing a lesson
 
@@ -27,3 +27,18 @@ Review timing follows the local clock. A wrong response resets the box. Correct 
 3. Run `python tools/rehash.py` from the site folder after reviewing the changes. It calculates byte hashes and updates the manifest digest in app.js. The script does not validate academic content. No script runs at deployment.
 4. Validate the schema, check JavaScript syntax, test a fresh deep link and run ?qa=1. A changed CDN dependency needs a new integrity digest in index.html. Change cache tokens in HTML, CSS and JavaScript together for a new app release.
 5. Publish all files as a unit. If a release fails, restore the entire previous site together. Do not reset local progress to fix a mismatched deployment.
+
+
+## Editorial controls
+
+The r4 catalog records each revision in the lesson and manifest together. The loader can also read the previous revision during a staged update. Keep the current asset version synchronized in HTML, CSS and JavaScript. Use new cache tokens at the next release. A same-name PDF must be regenerated if a printed explanation changes.
+
+The release audit counts words in summaries, objectives, glossary terms and definitions, formulas, worked problems, and the Markdown narrative including headings. The quiz bank, governance fields, URLs, recall definitions and item IDs do not count. Multi-part numeric tokens and hyphenated expressions are counted once. Every row names its reading type. Word counts are an editorial signal, never a claim of instructional quality. Aim for 1,500 or more words, including substantive reasoning and independent applications. Never add duplicated prose to reach that threshold.
+
+Preserve the distinction between SI symbols and ordinary prose. Use aliases for additional valid notations. When updating quantitative items, check dimensions, signs, limiting cases and the meaning of each supplied value. Respect the published ID of an existing question. If a task is replaced, assign a new ID. Derived items may change when a glossary or a formula changes.
+
+## Local checks
+
+Run `node --test tools/core.test.cjs` with a modern Node runtime. The optional maintainer check `python tools/check_content.py` uses PyYAML, PyMuPDF and jsonschema. It checks the schema, file digests, assessment inventory, editorial counts and printed text. Neither command runs for students. With `--require-depth` the check deliberately exits unsuccessfully until every topic reaches the word target.
+
+For a new booklet install ReportLab, PyYAML, PyMuPDF, qrcode with Pillow, and DejaVu Sans and Serif. The example tool uses Linux DejaVu font paths. Run `python tools/print_lesson.py math-quadratics` to regenerate one title or supply several published IDs. The footer uses the canonical site link and catalog verification date. Review the output and run the rehash utility afterward.

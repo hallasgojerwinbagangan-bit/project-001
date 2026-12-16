@@ -17,6 +17,24 @@ Start with the audited static revision. Retain the existing five-mode reader and
 
 The site runs directly from an HTTPS directory, including a GitHub Pages subpath. No accounts, build runtime, remote analytics, grading service, PWA installation or database are needed. Static files and browser storage are readable to anyone with access to them. Use only reviewed repository content. Store no student identifiers.
 
+## r4 engineering review
+
+The audit baseline is commit `077b53f`. The published repository contains five older duplicate Math files under Skills and two text files outside the catalog. No route uses them, and the release preserves all seven. The working catalog lists only one path per ID.
+
+| Severity | Finding | Change and remaining risk |
+|---|---|---|
+| High | Case folding allowed an incorrect metric prefix to receive credit. | Grading preserves symbol case, signs and factorials. Prose handles articles and case separately. Symbolic equivalence remains limited to explicit forms and aliases. |
+| High | Ungraded guides each had one term and recurring generic objectives. | Individual learning goals, cases and at least six glossary entries per guide. Most are still short. |
+| Medium | An import could proceed after a failed pending write. | Reject the import on failed flush. Validate nested records, bound UTF-8 size and restore the bookmark mirror on a failed progress write. Multiple tabs remain a risk. |
+| Medium | Repeated word splitting and an unused full-body index increased browser work. | Cache lower-case search fields and their token arrays once. Retain catalog order and defer hydration. |
+| Medium | One controller mixed rule code with UI side effects. | Seven isolated rule modules and a reader markup module share one download. UI event handling still lives in the page controller. |
+| Medium | Catalog references and capability conflicts could be accepted too early. | Check duplicate paths, PDF hashes, prerequisite cycles, policy flags and per-file identity. Digest checks detect accidental drift on a trusted origin. |
+| Medium | Link and print identity can reveal a repository username. | The editorial label is HALLWENG. Booklet labels use a topic ID. A working absolute URL and its QR still reference the public deployment host. |
+
+## Module boundaries
+
+The reader is a series of named closures in app.js. Assessment handles symbolic comparisons, stable IDs and answer choices. StudyState normalizes progress and bookmarks. Transfer handles codes, imports and share messages. CatalogSearch prepares and ranks the in-memory fields. ContentAdapter checks the manifest and parses front matter. LessonLoader provides request, digest and queue functions. Navigation resolves historical IDs and confines PDF URLs to the site. ReaderMarkup builds sanitized browser nodes. Node loads the rule modules without initializing the page, so the test suite exercises the same definitions used on the website.
+
 ## Implementation
 
 The shell loads two pinned CDN scripts with SHA-384 integrity and anonymous cross-origin requests. YAML uses JSON_SCHEMA. Static catalog metadata supplies the sidebar, conditional study levels and cross-pillar search. Name, summary, term, formula, alias and track fields are lowercased once. Fuzzy matching accepts a single insertion, deletion or substitution in longer words. The full lesson bodies are outside the initial index.
@@ -25,7 +43,7 @@ The page validates topics.json, preserves entry order, and hydrates a selected t
 
 Book checks only the response type and status on demand. Pilot QA is the explicit exception. It also inspects lesson availability, stored bytes and available browser-reported quota. An origin quota does not promise that localStorage can hold that amount. The packaged PDF hashes support offline integrity checks. Book mode does not download entire PDFs to hash them.
 
-The previous reader, modal controls, sidebar and hash router remain in one application closure. A catalog Map provides ID lookup. Assessment banks are cached per hydrated lesson. Browser navigation distinguishes new shared links from a page reload. No lesson state is embedded in HTML from a URL. Assessment rendering is batched. Referenced lessons stay in memory while the tab remains open. The pilot scan can therefore increase memory use. No memory ceiling or frame-rate guarantee was measured.
+The DOM controller coordinates the reader, modal controls and sidebar with the rule modules. A catalog Map provides ID lookup. Assessment banks are cached per hydrated lesson. Browser navigation distinguishes new shared links from a page reload. No lesson state is embedded in HTML from a URL. Assessment rendering is batched. Referenced lessons stay in memory while the tab remains open. The pilot scan can therefore increase memory use. No memory ceiling or frame-rate guarantee was measured.
 
 ## Data and recovery
 

@@ -1,32 +1,28 @@
-# Release checks · 16 December 2026
+# r4 verification record
 
-## What ran
+This report covers the release files in a local Linux test environment. It does not certify the live deployment or the accuracy of every teaching claim. The comparison point is Git commit `077b53fce3df4843f43135378dc2fecb8cce31a2`.
 
-Tests used local Linux Chromium 131 through Playwright. The interaction tests used release JavaScript. A second test harness exposed the same closure functions in memory to inspect catalogs, question banks and reader state. The release contains no instrumentation hooks. The browser harness provided site files and downloaded copies of the pinned CDN scripts at their expected request URLs. The live GitHub Pages origin was outside this test.
+## Content and coverage
 
-| Check | Result and interpretation |
+All 144 published lesson paths and 144 PDF paths were retained. The 81 Academic and three English Skills lessons use measured readers. The remaining 27 Skills and 33 Business guides are ungraded. The 15 original IDs retain the exact 10, 15 and 12 study-level memberships. Across all Academics the corresponding overlapping counts are 49, 38 and 16. CURRICULUM.md gives the subject inventory.
+
+LESSON-AUDIT.csv records 76,581 instructional words before and 94,959 after, and 371 glossary entries before and 929 after. Word totals exclude the question bank. We removed repeated generic objectives and examples. Thirty-two readings became shorter by this measure. The three prohibited objective patterns did not appear in the 144 revised files. Twenty-two lessons reach 1,500 words. The remaining 122 fall below the target. A focused guide is not an entire semester or an official examination syllabus.
+
+COVERAGE.csv lists the per-topic Level 1 counts. For 84 measured topics the quiz selections reached 10 easy multiple choice, 20 medium multiple choice plus 5 identification, and 30 hard identification, totaling 5,460 slots. The source banks contain 5,638 quiz items and 286 worked problems. The original authored quiz and worked-problem arrays compare equal after parsing. Ten rounds rotate a finite bank. These counts include variations and repeated retrieval. They do not establish ten independent exams or external answer verification.
+
+## Executed checks
+
+| Area | Observed result |
 |---|---|
-| File integrity | Node syntax checks on app.js and catalog-worker.js. SHA-384 digests matched the two downloaded CDN assets. SHA-256 matched the catalog and all lesson and PDF files. Rehashing produced identical application and catalog bytes. |
-| Catalog | Valid JSON Schema and unique IDs, paths and PDF paths. YAML identifiers, titles, subjects, pillars, capabilities, contexts of use and manifest relationships inspected. Prerequisite graph sorted without cycles. All 78 original topic IDs retained. |
-| Documents | 144 named A4 companions, 419 pages. Each page contained an embedded image for the QR footer. All assessed booklets contained the worked-example and answer-key headings. Extracted text checked for replacement characters. Representative pages inspected visually. |
-| Assessment separation | 81 Academic and 3 English Skills lessons with assessment controls. All remaining 60 readers lacked the quiz trigger. The browser pilot reported 144 topic entries, no failed lessons, no missing PDF headers and no Level 1 count gaps. |
-| Selection | Across 84 assessed topics, 3 difficulties, 3 modes and 10 rounds, the bank probe checked 7,560 selections with 71,760 item appearances. Every selection reached its configured size and had distinct item IDs within that selection. Multiple-choice keys were present, identification keys were accepted, the sentinel wrong response was rejected, and spot items had an indexed line and correction. Appearances include repeated retrieval. |
-| Level 1 | 84 × 65 = 5,460 quiz slots. The 252 topic-by-difficulty combinations met their format targets. Source YAML has 5,638 quiz entries and 286 worked examples. The figures include procedural variants, classification pairs and existing authored questions. |
-| Arithmetic | A separate Python verifier parsed the numerical stems and evaluated the stored formula via an arithmetic syntax tree. All 4,225 model keys matched at the stated rounding precision. This verifies consistency with the formula. Whether the formula faithfully models a real situation requires domain review. |
-| Learning flows | A 10/10 Production Planning quiz unlocked Level 2 and persisted after reload. A Functions practice run scored 2/6, followed by a four-question retake. An English response survived reload in Review Plan. A hard English misclassification supported a saved diagnosis. A six-question timed drill completed and displayed results. |
-| Responsive layout | All 144 full readers checked at 320, 390, 820, 821 and 1280 CSS pixels for page and reader width overflow. Quick, Flip and Cram transitions also checked at 320. No overflow was observed in the final run. |
-| Interaction | Emulated touch at 320, 360, 390, 430 and 820 pixels, with desktop input at 821 and 1366. Tested pillar selection, study-level change, shelf navigation, topic selection, quiz choice, Spot panel, Flip and opening a Skills reading. No visible button, select or summary under 44 × 44 CSS pixels in the sampled mobile states. This is a sample, not a WCAG audit. |
-| Navigation and tools | Catalog landing without lesson body requests. New direct link opening, refresh to greeting, Ctrl+K alias and fuzzy lookup, Book command and on-demand link, import of a legacy score, malformed-code rejection, snapshot restore, classroom code opening and full versus compact print extraction. |
-| Failure handling | Intentionally missing PDF produced the unavailable state. Corrupt lesson bytes were rejected, then a valid retry opened the lesson. A deliberately changed Marked script was blocked by Chromium SRI and the reload control appeared. That fault injection intentionally generates a browser security diagnostic. No uncaught page exceptions in the final normal sweep. |
+| Code | Node syntax checks on both scripts. Six Node regression groups passed, including unit prefixes, negative values, factorials, aliases, nested imports, quota errors, route selection, queue failures and cached search. |
+| Content | JSON Schema, hashes, identity and policy fields, prerequisite ordering and lesson paths checked. SHA-384 matched the downloaded CDN scripts. Independent evaluation matched 4,225 numerical answer keys to their stored arithmetic model. This cannot test the model’s domain assumptions. |
+| Booklets | 144 files and 444 A4 pages. Checked glossary terms, section headings, black text, text bounds, extractable text and footer images. Inspected sample pages of the supply and demand, socialist traditions, quadratic and English comprehension booklets. |
+| Browser | Playwright ran Chromium 131 on Linux. Local requests used a GitHub Pages-style subpath and downloaded CDN scripts supplied to the browser at their expected URLs. Pilot QA found no missing PDF headers, failed lessons, count gaps or runtime exceptions in its completed scan. |
+| Assessment | An in-memory test harness checked 7,560 mode, level and difficulty combinations with 71,760 item appearances, including repeats. Checked the quiz trigger on every reader and compared it with the capability rule. A completed 10/10 attempt persisted its Level 2 unlock. Tested English review persistence, retake, diagnosis and a timed mixed drill. |
+| Layout | All 144 full readers checked for width overflow at 320, 390, 820, 821 and 1280 CSS pixels. Quick Review, Flip Cards and Cram transitions checked at 320. Emulated touch through 820 and desktop interaction above the breakpoint. No visible sampled mobile button, select or summary below 44 by 44 pixels in the sampled states. The ungraded Socialism reading also traversed all five modes including Book at five widths. |
+| Recovery | Checked fresh links, historic aliases, unknown IDs, rapid navigation, reload to greeting, no initial lesson-body fetch, delayed Book loading, missing booklet state, legacy import and rollback, forced storage failure, malformed and cyclic YAML, Markdown filtering, corrupt content and retry. The deliberately modified CDN script was rejected by browser integrity enforcement and the page offered reload. This negative test produces an expected browser diagnostic. |
+| Print | Chromium generated full and compact output for Functions. Extracted text contained the expected heading differences. This cannot establish physical print quality. |
 
-## Extracted archive check
+## Remaining work
 
-The archive passed its ZIP integrity test and its extracted contents matched the build folder. The extracted site also ran through a local HTTP server in a /HALLWENG/ subdirectory, using the pinned script snapshots. A direct Calculus 2 link, its Book URL, refresh to the greeting and the English quiz trigger worked.
-
-## What still needs a real pilot
-
-1. Publish to the intended GitHub Pages project path. Confirm case-sensitive paths, HTTPS, worker MIME, CDN CORS, cold load, partial updates and recovery on weak mobile data.
-2. Use an actual low-memory Android phone and an iPhone. Check rotation, on-screen keyboard, native back, drawer gestures, text zoom, screen readers, reduced motion and storage pressure. Repeat core paths on Safari and Firefox.
-3. Print and photocopy representative formula-heavy booklets. Check real paper margins, glyphs and QR scanning. Verify the destination after deployment.
-4. Try native Share, clipboard permissions and classroom links through the intended chat apps. Test expired permissions and a shared device with limited quota.
-5. Have subject teachers check the course crosswalk, worked assumptions, editorial examples, accepted answers, distractors, difficulty and local language coverage. A finite rotation of introductory exercises cannot validate exam readiness. No psychometric calibration, formal security audit, user learning study or official school endorsement was performed.
+Physical Android and iOS devices, Safari, Firefox, keyboard and assistive technology review, low-memory long sessions, print and photocopy output, QR scanning, native sharing and clipboard permissions require manual checks. Monitor cache freshness under real GitHub Pages and CDN delivery. Any public GitHub Pages link necessarily exposes its public host. Local data can be lost through device cleanup or storage policy. Keep an export. Before calling the curriculum complete, extend the shorter readings and review the independent exercises and alignment with subject specialists.

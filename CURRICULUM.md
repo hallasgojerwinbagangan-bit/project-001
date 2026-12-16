@@ -18,6 +18,10 @@ Use COVERAGE.csv to find each lesson, study context, file and assessment target.
 
 Students see 49 topics in Senior High, 38 in College (Broad) and 16 in Review for Upcoming College. The filters overlap because foundation lessons serve more than one group. Prerequisites are suggested refreshers and never restrict access.
 
+## Depth by release
+
+The 15 original foundation lessons have extended applications. The three English lessons have longer editing and comprehension passages. The Socialism sequence and the opportunity cost reading use detailed worked scenarios. Across the other 56 ungraded guides and 66 Academic reviews, the five-layer long-form writing target remains open. Start with the lowest word counts in LESSON-AUDIT.csv. Verify the learning aim and the accuracy of each explanation with an appropriate subject specialist before classroom adoption.
+
 ## Evidence and interpretation
 
 - [DepEd strengthened SHS orientation](https://www.deped.gov.ph/wp-content/uploads/5_4_2026_SSHS-Key-Features.pdf) provides curriculum context. The familiar requested subject labels serve as navigation. No blanket assignment of those labels to current national tracks or fixed semesters is intended.

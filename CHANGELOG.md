@@ -1,3 +1,13 @@
+# Changes in 2026.12.16-r4
+
+- Preserved the original URLs, subject context memberships, stored progress keys and all authored quiz and worked-problem arrays.
+- Reworked the original 15 core lessons and English series. Wrote three extended readings on socialism, a business reading on opportunity cost and new case material across the other subjects. Replaced the generic objectives in 63 Skills and Business readings.
+- Rebuilt 144 A4 PDF companions and the catalog integrity digests. Added per-lesson before and after measurements. The longer curriculum specification remains in progress.
+- Isolated testable application rules, corrected case-sensitive grading, tightened import failure handling, cached search tokens and checked prerequisites for cycles. Added regression tests and release checks.
+- Kept the seven files outside the catalog unchanged.
+
+## Earlier releases
+
 # HALLWENG release changes
 
 ## 2026.12.16-r3

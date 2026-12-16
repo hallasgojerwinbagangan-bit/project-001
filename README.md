@@ -1,11 +1,17 @@
-# HALLWENG · 2026.12.16-r3
+# HALLWENG · 2026.12.16-r4
 
 A free, static study site for phones and desktop browsers. Start with a subject or use the search box to find a concept, a study group or an action. No account, server application, installation or payment is required.
 
+## Reading depth and limits
+
+All 144 published IDs have companion PDFs, at least six key terms and revised teaching material. The four longer ungraded readings cover socialist traditions, historical institutions, evaluating economic claims and opportunity cost. The original 15 core lessons and the three English readings also exceed 1,500 instructional words. Other lessons are shorter. This is an interim curriculum release. It does not meet the full length target across the library.
+
+See [the per-lesson audit](LESSON-AUDIT.csv), [test notes](VERIFICATION.md) and [the curriculum map](CURRICULUM.md). No assessment completion constitutes a credential or an official exam prediction.
+
 ## Publish the site
 
-1. Keep a copy of the previous site and export local study progress before switching versions.
-2. Extract the archive. Place the contents of the HALLWENG directory directly in the configured GitHub Pages publishing folder. Include the hidden .nojekyll and .gitattributes files. Avoid adding a second HALLWENG subdirectory.
+1. Keep a release branch and export local study progress before switching versions. The pre-r4 branch is `backup/pre-astra-deep-rewrite`.
+2. Publish the repository root from the selected GitHub Pages branch. Include the hidden .nojekyll and .gitattributes files. Avoid adding a second HALLWENG subdirectory.
 3. Publish the release together. The manifest and lesson files are checked against SHA-256 hashes. A partial upload can block a lesson or the catalog.
 4. Visit the HTTPS address. Test the three pillars, then open #topic=production-planning in a fresh tab. Reload should return to the three-pillar greeting. Test #topic=skills-english-grammar-for-clear-meaning for the exception to ungraded Skills.
 5. Add ?qa=1 to the site URL, expand Pilot QA and choose Check library. This optional diagnostic downloads all lesson text and checks companion headers. Run it on Wi-Fi. Export its report before clearing the tab.
@@ -15,7 +21,7 @@ Local preview from this directory uses `python -m http.server 8000 --bind 127.0.
 ## Student guide
 
 - On a phone, open the menu to browse the shelf. On a larger display, the sidebar opens by default. The study-level filter applies to the academic shelf. Search and review work across levels.
-- Choose Full Reader, Quick Review, Flip Cards, Cram Mode or Book. Book opens a printable companion after a header check. A PDF can also be opened directly from the pdfs folder without running the site.
+- Choose Full Reader, Quick Review, Flip Cards, Cram Mode or Book. Book offers a printable companion after a header check. A PDF can also be opened directly from the pdfs folder without running the site.
 - Use the top search box, Ctrl/Cmd+K or slash. Try “takt”, “ppc”, “exam”, “English practice group”, “review plan”, “impact” or “restore”. Commands that require an open topic appear inside the reader.
 - Review Plan uses item history to recommend what to study. A mixed timed drill has six questions and no score penalty. Complete any pending diagnosis before leaving a batch if you want the level to unlock.
 - In the menu, export progress before leaving a shared device. An import replaces local progress after saving one previous snapshot. Restore is available in the same menu. The Trust Charter offers a confirmed local data reset.
@@ -29,6 +35,6 @@ Consult CURRICULUM.md for scope, VERIFICATION.md for tested behavior, COVERAGE.c
 
 ## Deployment address and privacy
 
-The supplied public GitHub Pages address remains in social metadata, booklet footers and QR codes. That address contains the repository owner's username. Normal deep links use the installed site root. Regenerate PDF links and change the social metadata if the public address changes. The UI uses HALLWENG as the editorial label. The source license retains attribution.
+The supplied public GitHub Pages address remains in social metadata, copied URLs, linked booklet footers and QR codes. The printed link label uses the topic ID. That address contains the repository owner's username. Normal deep links use the installed site root. Regenerate PDF links and change the social metadata if the public address changes. The UI uses HALLWENG as the editorial label. The source license retains attribution.
 
 Progress codes are readable Base64, not secrets. Hosting and CDN providers can see routine requests. The app has no identity fields, ad integration or remote progress service. Local browser storage can be cleared by browser policy. Keep a separate backup.
