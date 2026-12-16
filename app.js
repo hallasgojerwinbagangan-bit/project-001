@@ -1,23 +1,527 @@
 /* HALLWENG — static study space. No server-side services required. */
 (() => {
   'use strict';
-
-  const RELEASE = 'hallweng-20261216-r3';
-  if (document.documentElement.dataset.p001AppRelease === RELEASE) return;
-  document.documentElement.dataset.p001AppRelease = RELEASE;
-
-  const $ = id => document.getElementById(id);
   const list = value => Array.isArray(value) ? value : [];
   const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
   const own = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
   const safeId = id => typeof id === 'string' && id.trim() === id && id.length > 0 && id.length <= 200 && !/[\u0000-\u001f\u007f]/.test(id) && !['__proto__', 'constructor', 'prototype'].includes(id) && !own(Object.prototype,id);
   const text = value => value == null ? '' : value instanceof Date ? value.toISOString().slice(0, 10) : typeof value === 'object' ? (Array.isArray(value) ? value.map(text).join(' · ') : '') : mask(value);
   const esc = value => text(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const verifierMasks=new Set(['Jerwin B. Hallasgo']);
+  const mask=value=>{let s=String(value);for(const name of verifierMasks)s=s.replace(new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),'HALLWENG');return s;};
+  const SUBJECTS = ['Mathematics', 'Statistics and Probability', 'Physics'];
+  const pillars = Object.freeze(['academics', 'skills', 'business']);
+  const validPillar = value => pillars.includes(value);
+  const pillarOf = topic => validPillar(topic?.meta?.pillar) ? topic.meta.pillar : 'academics';
+  const eligible=m=>m.pillar==='academics'||(m.pillar==='skills'&&m.subject==='English'&&m.id.startsWith('skills-english-'));
+  const measured=t=>!!t&&eligible(t.meta)&&t.meta.capabilities?.assessments===true;
+  const CAUSES = ['Method','Data/Measurement','Concept/Material','Execution/Machine','Assumption/Man','Context/Environment'];
+  const LEVELS = ['easy','medium','hard'];
+  function validMode(mode) { return ['quiz','practice','spot','flip','cram'].includes(mode); }
+  function levelOf(value) { return ['easy','medium','hard'].includes(text(value).toLowerCase()) ? text(value).toLowerCase() : 'medium'; }
+
+  const Assessment = (() => {
+    function answerKey(raw, grading = false) {
+      // Preserve signs, decimal points, units, mathematical operators, and order.
+      // Never turn -4.5 into 4.5 or 1.5 into 15 by stripping punctuation.
+      const original=text(raw);
+      return (grading?original:original.toLowerCase()).replace(/[²³]/g,c=>c==='²'?'^2':'^3').normalize('NFKC').trim()
+        .replace(/[−–]/g,'-').replace(/[×·⋅]/g,'*').replace(/÷/g,'/')
+        .replace(/\bdelta\s*/g,'δ').replace(/δ\s*/g,'δ').replace(grading ? /[.?]+$/g : /[.!?]+$/g,'')
+        .replace(/(\d),(?=\d{3}(?:\D|$))/g,'$1')
+        .replace(/\s+/g,' ').replace(/\s*([=+*/^(),;])\s*/g,'$1').trim();
+    }
+    function matchIdentification(value,item){
+      // Keep bank deduplication and existing item IDs independent of grading.
+      const gradingKey = raw => answerKey(raw, true).replace(/\b[Dd]elta\s*|Δ\s*/g,'δ').replace(/\s*-\s*/g,'-');
+      const input=gradingKey(value); if(!input || input.length>12000)return false;
+      if(item.id?.startsWith('contrast-'))return input.toLowerCase()===gradingKey(item.answer).toLowerCase();
+      if(item.id?.startsWith('model-')){
+        const number=String(value).trim().replace(/−/g,'-');
+        return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(number)&&Number.isFinite(+number) && +number===Number(item.answer);
+      }
+      const accepted=[item.answer,...list(item.aliases)].flat().flatMap(a=>typeof a==='string'&&/^[a-z][a-z -]+(?: \/ [a-z][a-z -]+)+$/i.test(a)?[a,...a.split(/ \/ /)]:[a]);
+      if(accepted.some(a=>gradingKey(a)===input))return true;
+      // Keep SI symbols, algebraic names and expressions case-sensitive.
+      // Natural-language answers tolerate articles, hyphenation and letter case.
+      const prose=x=>!item.caseSensitive && !/^(?:[a-zA-Z]|[fpnuμmkMGT]?(?:Hz|Pa|W|V|J|N|A|C|K|F|T|S|H|B|g|s|m|L|mol|cd|rad)|kWh|Wh|dB)[.]?$/.test(text(x).trim()) && !/(?:^|\s)[a-z]\s*[-–]\s*[a-z](?:\s|$)/i.test(text(x))&&/^[a-z][a-z ,.'’–-]*$/i.test(text(x).trim());
+      const proseKey=x=>answerKey(x).replace(/\b(?:the|a|an)\s+/g,'').replace(/[,'’.!?-]/g,' ').replace(/\s+/g,' ').trim();
+      if(prose(value)&&accepted.some(a=>prose(a)&&proseKey(a)===proseKey(value)))return true;
+      // Numeric equivalence only for a single scalar with the same units/direction.
+      // Bare numbers accepted only where the authored expected answer is unitless.
+      const scalar=/^([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)\s*(.*)$/;
+      const x=input.match(scalar);
+      return !!x && accepted.some(a=>{const y=gradingKey(a).match(scalar);return y&&x[2]===y[2]&&Number.isFinite(+x[1])&&Number.isFinite(+y[1])&&Number(x[1])===Number(y[1]);});
+    }
+    function stableItemId(mode,level,key){
+      let hash=2166136261; for(let i=0;i<key.length;i++){hash^=key.charCodeAt(i);hash=Math.imul(hash,16777619);}
+      return `derived-${mode}-${level}-${(hash>>>0).toString(36)}`;
+    }
+    function choiceInfo(choice, index) {
+      const raw = text(choice).trim();
+      // Accept A. / A) / A followed by whitespace, including lowercase labels.
+      const match = raw.match(/^([a-z])(?:[.)]\s*|\s+)([\s\S]*)$/i);
+      return match ? { letter: match[1].toUpperCase(), label: match[2].trim(), raw } :
+        { letter: String.fromCharCode(65 + index), label: raw, raw };
+    }
+
+    function correctChoiceIndex(question) {
+      const choices = list(question.choices).map(choiceInfo);
+      const answer = text(question.answer).trim();
+      const letter = answer.match(/^([a-z])(?:[.)]\s*.*|\s+.*)?$/i);
+      if (letter) {
+        const i = choices.findIndex(c => c.letter === letter[1].toUpperCase());
+        if (i !== -1) return i;
+      }
+      const normalized = answer.toLowerCase();
+      return choices.findIndex(c => c.raw.toLowerCase() === normalized || c.label.toLowerCase() === normalized);
+    }
+
+    return Object.freeze({answerKey,matchIdentification,stableItemId,choiceInfo,correctChoiceIndex});
+  })();
+  const {answerKey,matchIdentification,stableItemId,choiceInfo,correctChoiceIndex} = Assessment;
+
+  const StudyState = (() => {
+    function cleanCount(value,max=1000000){return Number.isSafeInteger(value)&&value>=0?Math.min(max,value):0;}
+    function cleanDate(value){return typeof value==='number'&&Number.isFinite(value)&&value>=0&&value<=8640000000000000?value:0;}
+    function normalizeExtensions(v){
+      const levels={},causes={},playbooks={},activity={};
+      for(const [tid,rows] of Object.entries(record(v.levels)?v.levels:{}).slice(0,1000)){
+        if(!safeId(tid)||!record(rows))continue;
+        const clean={};
+        for(const [key,row] of Object.entries(rows)){
+          if(!/^(quiz|practice|spot)_(easy|medium|hard)$/.test(key)||!record(row))continue;
+          const completed=[];
+          // Only contiguous valid perfect completions count. Imported progress is local, not a credential.
+          for(let n=1;n<=10;n++){if(!list(row.completed).includes(n)||row.best?.[n]!==100)break;completed.push(n);}
+          const best={};for(const [n,pct] of Object.entries(record(row.best)?row.best:{}))if(/^(?:[1-9]|10)$/.test(n)&&typeof pct==='number'&&Number.isFinite(pct)&&pct>=0&&pct<=100)best[n]=Math.round(pct);
+          clean[key]={completed,unlocked:Math.min(10,completed.length+1),best};
+        }
+        if(Object.keys(clean).length)levels[tid]=clean;
+      }
+      for(const [tid,rows] of Object.entries(record(v.rootCauses)?v.rootCauses:{}).slice(0,1000)){
+        if(!safeId(tid)||!record(rows))continue;
+        const clean={}; for(const [mode,counts] of Object.entries(rows)){if(!['quiz','practice','spot','flip','cram','playbook'].includes(mode)||!record(counts))continue;clean[mode]={};for(const c of CAUSES)if(cleanCount(counts[c]))clean[mode][c]=cleanCount(counts[c]);}
+        if(Object.keys(clean).length)causes[tid]=clean;
+      }
+      const raw=record(v.activity)?v.activity:{};
+      for(const k of ['flipReveals','flipChecks','cramSessions'])activity[k]=cleanCount(raw[k]);
+      return {levels,rootCauses:causes,playbooks,activity};
+    }
+    function normalizeMastery(value) {
+      const result={items:{},best:{}};
+      if(!record(value)) return result;
+      const count=(x,max=1000000)=>Number.isSafeInteger(x)&&x>=0?Math.min(x,max):0;
+      const date=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0&&x<=8640000000000000?x:0;
+      for(const [tid,entries] of Object.entries(record(value.items)?value.items:{}).slice(0,1000)){
+        if(!safeId(tid)||!record(entries))continue;
+        const clean={};
+        for(const [id,r] of Object.entries(entries).slice(0,1000)){
+          if(!safeId(id)||!record(r)||!validMode(r.mode)||!['easy','medium','hard'].includes(r.difficulty))continue;
+          const attempts=count(r.attempts); if(!attempts)continue;
+          const correct=Math.min(attempts,count(r.correct)), streak=Math.min(correct,count(r.streak));
+          clean[id]={concept:typeof r.concept==='string'?r.concept.slice(0,120):'',mode:r.mode,difficulty:r.difficulty,attempts,correct,streak,box:Math.min(3,count(r.box)),last:date(r.last),due:date(r.due),needsDiagnosis:r.needsDiagnosis===true,cleared:streak>=2&&r.needsDiagnosis!==true};
+        }
+        if(Object.keys(clean).length)result.items[tid]=clean;
+      }
+      for(const [tid,entries] of Object.entries(record(value.best)?value.best:{}).slice(0,1000)){
+        if(!safeId(tid)||!record(entries))continue;
+        const clean={};
+        for(const [key,score] of Object.entries(entries)) if(/^(quiz|spot)_(easy|medium|hard)$/.test(key)&&typeof score==='number'&&Number.isFinite(score)&&score>=0&&score<=100)clean[key]=Math.round(score);
+        if(Object.keys(clean).length)result.best[tid]=clean;
+      }
+      return result;
+    }
+    function normalizeProgress(value) {
+      if (!record(value)) value = {};
+      const bestQuiz = {};
+      if (record(value.bestQuiz)) {
+        for (const [id, score] of Object.entries(value.bestQuiz).slice(0,1000)) {
+          if (safeId(id) && typeof score === 'number' && Number.isFinite(score) && score >= 0 && score <= 100) {
+            bestQuiz[id] = Math.round(score);
+          }
+        }
+      }
+      const lastTopic = safeId(value.lastTopic) ? value.lastTopic : null;
+      const visited = [...new Set([...list(value.visited).slice(0,1000).filter(safeId), ...Object.keys(bestQuiz), ...(lastTopic ? [lastTopic] : [])])];
+      const missedByTopic = {};
+      if (record(value.missedByTopic)) {
+        for (const [id, ids] of Object.entries(value.missedByTopic).slice(0,1000)) {
+          if (!safeId(id) || !Array.isArray(ids)) continue;
+          const clean = [...new Set(ids.slice(0,20000).filter(safeId))];
+          if (clean.length) missedByTopic[id] = clean;
+        }
+      }
+      return { lastTopic, bestQuiz, visited: [...new Set([...visited, ...Object.keys(missedByTopic)])], missedByTopic, schemaVersion: 4, ...normalizeExtensions(value), mastery: normalizeMastery(value.mastery), ...(record(value.bookmarks) ? {bookmarks: value.bookmarks} : {}) };
+    }
+
+    const BOOKMARK_TYPES = ['topics', 'formulas', 'terms', 'questions'];
+    const cleanBookmarkText = value => typeof value === 'string' ? mask(value.trim().slice(0, 12000)) : '';
+
+    function cleanBookmark(kind, item) {
+      if (kind === 'topics') return safeId(item) ? item : null;
+      if (!record(item) || !safeId(item.topicId)) return null;
+      const topicId = item.topicId;
+      if (kind === 'formulas') {
+        const name = cleanBookmarkText(item.name), expr = cleanBookmarkText(item.expr);
+        return name || expr ? { topicId, name, expr } : null;
+      }
+      if (kind === 'terms') {
+        const term = cleanBookmarkText(item.term);
+        return term ? { topicId, term } : null;
+      }
+      if (kind === 'questions' && safeId(item.questionId)) {
+        return { topicId, questionId: item.questionId, question: cleanBookmarkText(item.question) };
+      }
+      return null;
+    }
+
+    function bookmarkIdentity(kind, item) {
+      if (kind === 'topics') return item;
+      if (kind === 'formulas') return JSON.stringify([item.topicId, item.name, item.expr]);
+      if (kind === 'terms') return JSON.stringify([item.topicId, item.term]);
+      return JSON.stringify([item.topicId, item.questionId]);
+    }
+
+    function normalizeBookmarks(value) {
+      const result = { topics: [], formulas: [], questions: [], terms: [] };
+      if (!record(value)) return result;
+      for (const kind of BOOKMARK_TYPES) {
+        const seen = new Set();
+        for (const raw of list(value[kind]).slice(0,2000)) {
+          const item = cleanBookmark(kind, raw);
+          if (item === null) continue;
+          const key = bookmarkIdentity(kind, item);
+          if (!seen.has(key)) { seen.add(key); result[kind].push(item); }
+        }
+      }
+      return result;
+    }
+
+    return Object.freeze({cleanCount,cleanDate,normalizeProgress,BOOKMARK_TYPES,cleanBookmark,bookmarkIdentity,normalizeBookmarks,cleanBookmarkText});
+  })();
+  const {cleanCount,cleanDate,normalizeProgress,BOOKMARK_TYPES,cleanBookmark,bookmarkIdentity,normalizeBookmarks,cleanBookmarkText} = StudyState;
+
+  const Transfer = (() => {
+    function encodeProgress(progress,bookmarks) {
+      const bytes = new TextEncoder().encode(mask(JSON.stringify({...normalizeProgress(progress),bookmarks:normalizeBookmarks(bookmarks)})));
+      let binary = '';
+      for (const byte of bytes) binary += String.fromCharCode(byte);
+      return btoa(binary);
+    }
+
+    function decodeProgress(code) {
+      if(typeof code!=='string' || code.length>4200000)throw Error('Oversize import');
+      const compact = code.replace(/\s/g, '');
+      if (!compact || compact.length > 4000000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(compact)) throw new Error('Invalid Base64 code');
+      const binary = atob(compact);
+      let raw;
+      try { raw = new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(binary, c => c.charCodeAt(0))); }
+      catch (_) { raw = binary; } // Compatibility with earlier btoa(JSON.stringify(...)) exports.
+      const value = JSON.parse(mask(raw));
+      if(!record(value))throw Error('Invalid progress object');
+      if(own(value,'schemaVersion') && value.schemaVersion===4 && (!own(value,'bestQuiz')||!own(value,'lastTopic')))throw Error('Incomplete snapshot');
+      if(own(value,'schemaVersion')&&(!Number.isInteger(value.schemaVersion)||value.schemaVersion>4||value.schemaVersion<1))throw Error('Unsupported schema');
+      if(value.lastTopic!=null&&!safeId(value.lastTopic))throw Error('Invalid topic');
+      if(record(value.bestQuiz)&&Object.entries(value.bestQuiz).some(([k,v])=>!safeId(k)||!Number.isFinite(v)||v<0||v>100))throw Error('Invalid score');
+      if(Array.isArray(value.visited)&&!value.visited.every(safeId))throw Error('Invalid visit');
+      if(record(value.bookmarks)&&BOOKMARK_TYPES.some(k=>own(value.bookmarks,k)&&!Array.isArray(value.bookmarks[k])))throw Error('Invalid bookmarks');
+      if (!record(value) || (!own(value, 'lastTopic') && !own(value, 'bestQuiz'))) throw new Error('Invalid progress object');
+      if (own(value, 'bestQuiz') && !record(value.bestQuiz)) throw new Error('bestQuiz must be an object');
+      if (own(value, 'lastTopic') && value.lastTopic !== null && typeof value.lastTopic !== 'string') throw new Error('lastTopic must be a string or null');
+      if (own(value, 'visited') && !Array.isArray(value.visited)) throw new Error('visited must be an array');
+      if (own(value, 'mastery') && !record(value.mastery)) throw new Error('mastery must be an object');
+      if (own(value, 'missedByTopic') && !record(value.missedByTopic)) throw new Error('missedByTopic must be an object');
+      for(const field of ['levels','rootCauses','playbooks','activity','bookmarks'])if(own(value,field)&&!record(value[field]))throw new Error('Invalid '+field);
+      for(const [id, missed] of Object.entries(value.missedByTopic||{})){
+        if(!safeId(id)||!Array.isArray(missed)||missed.length>20000||!missed.every(safeId))throw Error('Invalid missed items');
+      }
+      for(const k of BOOKMARK_TYPES){
+        const items=value.bookmarks?.[k]||[];
+        if(items.length>2000 || items.some(v=>!cleanBookmark(k,v)))throw Error('Invalid bookmark');
+      }
+      const score=n=>Number.isFinite(n)&&n>=0&&n<=100;
+      const mapping=(rows,test)=>{
+        if(rows===undefined)return;
+        if(!record(rows)||Object.keys(rows).length>1000||Object.entries(rows).some(([k,v])=>!safeId(k)||!test(v,k)))throw Error('Invalid study record');
+      };
+      mapping(value.bestQuiz,score);
+      mapping(value.mastery?.items,group=>{
+        if(!record(group))return false;
+        mapping(group,r=>record(r)&&validMode(r.mode)&&LEVELS.includes(r.difficulty)&&
+          Number.isSafeInteger(r.attempts)&&r.attempts>0&&Number.isSafeInteger(r.correct)&&
+          r.correct>=0&&r.correct<=r.attempts&&[r.streak,r.box,r.last,r.due].every(x=>x==null||Number.isFinite(x)&&x>=0));
+        return true;
+      });
+      mapping(value.mastery?.best,group=>{if(!record(group))return false;mapping(group,score);return true;});
+      mapping(value.levels,group=>{
+        if(!record(group))return false;
+        mapping(group,(row,k)=>record(row)&&/^(quiz|practice|spot)_(easy|medium|hard)$/.test(k)&&
+          Array.isArray(row.completed)&&row.completed.every(n=>Number.isInteger(n)&&n>=1&&n<=10)&&
+          record(row.best)&&Object.values(row.best).every(score));
+        return true;
+      });
+      mapping(value.rootCauses, group=>{
+        if(!record(group))return false;
+        mapping(group,counts=>{
+          if(!record(counts))return false;
+          mapping(counts,n=>Number.isSafeInteger(n)&&n>=0);
+          return true;
+        });
+        return true;
+      });
+      mapping(value.activity,n=>Number.isSafeInteger(n)&&n>=0);
+      if(value.visited?.length>1000)throw Error('Too many visits');
+      const normalized = normalizeProgress(value);
+      if (own(normalized, 'bookmarks')) normalized.bookmarks = normalizeBookmarks(normalized.bookmarks);
+      return normalized;
+    }
+
+
+    // Single-tab recovery. The progress record and legacy bookmark mirror must agree.
+    function storeImport(db,raw,next,previous,rollback){
+      const progressKey='p001_progress', markKey='p001_bookmarks';
+      if(new TextEncoder().encode(raw).length>3000000)throw Error('Oversize progress');
+      const prior=db.get(markKey);
+      if(!rollback&&!db.set('p001_preimport',previous))throw Error('Backup unavailable');
+      if(!db.set(markKey,JSON.stringify(next)))throw Error('Insufficient storage');
+      if(!db.set(progressKey,raw)){
+        if(prior===null)db.remove(markKey);
+        else db.set(markKey,prior);
+        throw Error('Insufficient storage');
+      }
+    }
+    function shareMessage(topic,readerMode,link,packTitle){
+      const modes={full:'Full Reader',quick:'Quick Review',flip:'Flip Cards',cram:'Cram Mode',book:'Book'};
+
+      return mask(topic?`HALLWENG — ${topic.meta.title} (${topic.meta.subject})\n${measured(topic)?'Study notes, worked solutions and practice.':'Reading notes and practical frameworks.'} Try ${modes[readerMode]||'Full Reader'}.\nFree · No login · No ads\n${link}`:`HALLWENG — ${packTitle||'Academics, Skills and Business'}\nFree learning and practical frameworks. No login · No ads\n${link}`);
+    }
+    return Object.freeze({encodeProgress,decodeProgress,storeImport,shareMessage});
+  })();
+  const {encodeProgress,decodeProgress,storeImport,shareMessage} = Transfer;
+
+  const CatalogSearch = (() => {
+    function makeSearchFields(m, body) {
+      const field = (value, weight) => ({ value: text(value), weight });
+      return [field(m.title, 8), field(m.summary, 5), field(m.subject, 3),
+        ...list(m.key_terms).map(k => field(`${text(k.term)} ${text(k.definition)}`, 4)),
+        ...list(m.formulas).map(f => field(`${text(f.name)} ${text(f.expr)} ${text(f.when)}`, 4)),
+        ...list(m.quiz).map(q => field(q.question, 3)),
+        field(body, 1)];
+    }
+
+    function indexed(entry) {
+      const f=makeSearchFields(entry,'');
+      f.push({value:entry.keywords,weight:4},{value:entry.aliases.join(' '),weight:7},{value:entry.track,weight:3});
+      for(const field of f){
+        field.lower=field.value.toLowerCase();
+        field.words=field.lower.split(/[^a-z0-9]+/);
+      }
+      return f;
+    }
+    function editDistanceOne(a,b){
+      if(a.length<4||Math.abs(a.length-b.length)>1)return false;
+      if(a.length>b.length)return editDistanceOne(b,a);
+      let i=0,j=0,d=0;
+      while(i<a.length&&j<b.length){
+        if(a[i]===b[j]){i++;j++;continue;}
+        if(++d>1)return false;
+        if(a.length===b.length)i++;
+        j++;
+      }
+      return d+b.length-j<=1;
+    }
+    function snippet(value, query) {
+      const clean = text(value).replace(/\s+/g, ' ').trim();
+      if (clean.length <= 160) return clean;
+      const match = query ? clean.toLowerCase().indexOf(query.toLowerCase()) : -1;
+      const start = match > 55 ? match - 45 : 0;
+      return `${start ? '…' : ''}${clean.slice(start, start + 160)}${start + 160 < clean.length ? '…' : ''}`;
+    }
+
+    function rankTopics(topics,normalized,tokens){
+      return topics.flatMap(topic => {
+        if (!tokens.length) return [{ topic, score: 0, snippet: snippet(topic.meta.summary, '') }];
+        const matches = topic.searchFields;
+
+        if (!tokens.every(token => matches.some(f => f.lower.includes(token)))) {
+          if(!tokens.every(token=>matches.some(f=>f.lower.includes(token)||f.words.some(word=>editDistanceOne(token,word)))))return [];
+          return [{topic,score:tokens.some(token=>matches[0].words.some(word=>editDistanceOne(token,word)))?0.9:0.5,snippet:snippet(topic.meta.summary,'')}];
+        }
+        const score = matches.reduce((sum, f) => sum + (f.lower.includes(normalized) ? f.weight * 2 : tokens.some(token => f.lower.includes(token)) ? f.weight : 0), 0);
+        const preview = matches.filter(f => f.lower.includes(normalized)).sort((a, b) => b.weight - a.weight).find(f => f.value !== topic.meta.title && f.value !== topic.meta.subject);
+        return [{ topic, score, snippet: snippet(preview?.value || topic.meta.summary || topic.body, normalized) }];
+      }).sort((a, b) => b.score - a.score);
+    }
+    return Object.freeze({indexed,rankTopics,editDistanceOne,snippet});
+  })();
+  const {indexed,rankTopics,editDistanceOne,snippet} = CatalogSearch;
+
+  const ContentAdapter = (() => {
+    function subjectName(value) {
+      const s = text(value).trim();
+      if (/^(math|mathematics)$/i.test(s)) return SUBJECTS[0];
+      if (/^(stats|statistics|statistics\s*(?:&|and)\s*probability|probability and statistics)$/i.test(s)) return SUBJECTS[1];
+      if (/^physics$/i.test(s)) return SUBJECTS[2];
+      return s || 'Other';
+    }
+
+    function parseTopicFile(raw, path, entry={}, yaml=globalThis.jsyaml) {
+      const clean = raw.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+      const match = clean.match(/^---[ \t]*\n([\s\S]*?)^---[ \t]*(?:\n|$)([\s\S]*)/m);
+      if (!match || match.index !== 0) throw new Error('Missing YAML front matter');
+      // JSON_SCHEMA preserves ISO dates as strings and handles quoted/folded YAML scalars.
+      // Invalid unquoted colon-space values are not silently rewritten; the loader isolates that file.
+      if (match[1].length > 256000) throw Error('Topic metadata exceeds the size limit');
+      const meta = yaml.load(match[1], { schema: yaml.JSON_SCHEMA });
+      // Reject shared or cyclic YAML structures before any recursive formatting.
+      const visited = new WeakSet();
+      function checkTree(value, depth) {
+        if (!value || typeof value !== 'object') return;
+        if (depth > 25 || visited.has(value)) throw Error('Use plain nested topic metadata without shared aliases');
+        visited.add(value);
+        for (const child of Object.values(value)) checkTree(child, depth + 1);
+      }
+      checkTree(meta, 0);
+      if (!record(meta) || !safeId(meta.id) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(meta.id) || typeof meta.title !== 'string' || !meta.title.trim()) {
+        throw new Error('Topic requires a valid id and title');
+      }
+      if(entry.id!=null && entry.id!==meta.id)throw Error('Manifest/topic ID mismatch');
+      if(entry.pillar!=null&&!validPillar(entry.pillar))throw Error('Invalid manifest pillar');
+      if(entry.pillar!=null&&meta.pillar!=null&&entry.pillar!==meta.pillar)throw Error('Manifest/topic pillar mismatch');
+      if(meta.pillar!=null&&!validPillar(meta.pillar))throw Error('Invalid topic pillar');
+      meta.pillar=entry.pillar||pillarOf({meta});
+      if(entry.id && (meta.capabilities?.assessments!==entry.capabilities?.assessments||
+         entry.track!==meta.track || entry.order!==meta.order))throw Error('Inconsistent topic policy or order');
+      meta.capabilities={assessments:eligible(meta)&&entry.capabilities?.assessments!==false&&meta.capabilities?.assessments!==false};
+      if(!meta.capabilities.assessments){meta.quiz=[];meta.practice_problems=[];meta.spot_the_mistake=[];}
+      for (const field of ['key_terms', 'formulas', 'worked_problems', 'quiz', 'practice_problems', 'spot_the_mistake']) {
+        if (meta[field] != null && (!Array.isArray(meta[field]) || meta[field].some(item => !record(item)))) {
+          throw new Error(`Invalid ${field} list`);
+        }
+      }
+      // A malformed quiz should not strand learners in an unfinishable session.
+      for (const q of list(meta.quiz)) {
+        if (['identification','id'].includes(text(q.type).toLowerCase()) && text(q.question).trim() && text(q.answer).trim()) continue;
+        if (!text(q.question).trim() || list(q.choices).length < 2 || list(q.choices).length > 26 || q.choices.some(c => !text(c).trim()) || correctChoiceIndex(q) < 0) {
+          throw new Error('Quiz has an invalid question, choices or answer');
+        }
+      }
+      for (const p of list(meta.worked_problems)) {
+        if (p.steps != null && !Array.isArray(p.steps)) throw new Error('Invalid worked problem steps');
+        if(typeof p.problem!=='string'||!p.problem.trim()||!text(p.answer).trim())throw new Error('Worked problem requires a problem and answer');
+      }
+      meta.subject = subjectName(meta.subject);
+      if(typeof meta.verified_by==='string'&&meta.verified_by.trim()&&meta.verified_by.trim().length<=200&&meta.verified_by.trim().toLowerCase()!=='hallweng')verifierMasks.add(meta.verified_by.trim());
+      if(meta.verified_by)meta.verified_by='HALLWENG';
+      const body=mask(match[2]);
+      // Render-time mask: original files, IDs and licenses are unchanged.
+      function maskValues(value,depth=0){if(depth>25)throw Error('Topic metadata is too deeply nested');if(typeof value==='string')return mask(value);if(Array.isArray(value))return value.map(v=>maskValues(v,depth+1));if(record(value))return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,maskValues(v,depth+1)]));return value;}
+      const displayMeta=maskValues(meta);displayMeta.id=meta.id;
+      return { path, pdf:typeof entry.pdf==='string'?entry.pdf:null, order:Number.isInteger(entry.order)?entry.order:0, meta:displayMeta, body };
+    }
+
+    function validateCatalog(data) {
+      if(!Array.isArray(data)||!data.length)throw Error('Invalid catalog');
+      const paths=new Set(),pdfs=new Set(),seen=new Set(),slug=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+      for(const e of data){
+        if(!record(e)||!safeId(e.id)||!slug.test(e.id)||seen.has(e.id)||!validPillar(e.pillar)||
+          !/^content\/[a-z0-9/-]+\.md$/.test(e.path)||(e.pdf!=null&&!/^pdfs\/[a-z0-9/-]+\.pdf$/.test(e.pdf))||
+          ![e.title,e.subject,e.track,e.summary,e.keywords,e.last_verified,e.license].every(v=>typeof v==='string'&&v.trim())||
+          !Number.isInteger(e.order)||!Number.isInteger(e.minutes)||!['2026.12.16-r3','2026.12.16-r4'].includes(e.version)||e.minutes<=0||
+          ![e.contexts,e.aliases,e.prerequisites,e.sources].every(a=>Array.isArray(a)&&a.every(x=>typeof x==='string'))||
+          !/^[a-f0-9]{64}$/.test(e.sha256)||typeof e.capabilities?.assessments!=='boolean'||
+          e.capabilities.assessments!==eligible(e)) throw Error('Invalid or duplicate catalog entry');
+        const pdf=e.pdf||'pdfs/'+e.id+'.pdf';
+        if(paths.has(e.path)||pdfs.has(pdf)||!/^[a-f0-9]{64}$/.test(e.pdf_sha256)||
+          e.verified_by!=='HALLWENG'||e.contexts.some(c=>!['senior_high','college_broad','review_college'].includes(c)))throw Error('Invalid catalog metadata');
+        paths.add(e.path);pdfs.add(pdf);seen.add(e.id);
+      }
+      if(data.some(e=>e.prerequisites.some(id=>!seen.has(id)||id===e.id)))throw Error('Invalid prerequisite');
+      const pending=new Map(data.map(e=>[e.id,e.prerequisites]));
+      const visiting=new Set();
+      function visit(id){
+        if(visiting.has(id))throw Error('Cyclic prerequisite');
+        if(!pending.has(id))return;
+        visiting.add(id);
+        pending.get(id).forEach(visit);
+        visiting.delete(id);pending.delete(id);
+      }
+      data.forEach(e=>visit(e.id));
+      return data.filter(e=>e.status==='published');
+    }
+    return Object.freeze({subjectName,parseTopicFile,validateCatalog});
+  })();
+  const {subjectName,parseTopicFile,validateCatalog} = ContentAdapter;
+
+  const LessonLoader = (() => {
+    async function digest(raw) {
+      if(!globalThis.crypto?.subtle) throw Error('Use HTTPS or localhost to verify content');
+      const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw));
+      return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join('');
+    }
+    async function fetchChecked(path) {
+      const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+      try{const response=await fetch(path,{signal:controller.signal,redirect:'error',cache:'no-cache'});if(!response.ok)throw new Error(`HTTP ${response.status}`);const body=await response.text();return {text:async()=>body,json:async()=>JSON.parse(body)};}finally{clearTimeout(timer);}
+    }
+
+    function createQueue(limit){
+    const tasks=[];
+    let running=0;
+    function drain(){
+      while(running<limit && tasks.length){
+        running++;
+        const {run,resolve,reject}=tasks.shift();
+        Promise.resolve().then(run).then(resolve,reject).finally(()=>{running--;drain();});
+      }
+    }
+      return job=>{tasks.push(job);drain();};
+    }
+    return Object.freeze({digest,fetchChecked,createQueue});
+  })();
+  const {digest,fetchChecked,createQueue} = LessonLoader;
+
+  const Navigation = (() => {
+    // Historic links only. A real manifest ID always takes priority.
+    const legacyTopics = new Map([
+      ['stats-probability','stats-probability-counting'],
+      ['stats-random-variables','stats-discrete-distributions'],
+      ['stats-normal','stats-normal-zscores'],
+      ['stats-sampling-inference','stats-sampling-hypothesis'],
+      ['phys-kinematics','physics-units-vectors-kinematics'],
+      ['phys-dynamics','physics-newtons-laws-fbd'],
+      ['phys-energy','physics-work-energy-power'],
+      ['phys-momentum','physics-momentum-collisions'],
+      ['phys-rotation','physics-torque-rotation']
+    ]);
+    function pdfUrl(topic,base){try{const root=new URL('./',base);const url=new URL(topic.pdf||`pdfs/${encodeURIComponent(topic.meta.id)}.pdf`,root);return url.origin===root.origin&&url.pathname.startsWith(root.pathname)&&/\.pdf$/i.test(url.pathname)&&!url.username&&!url.password?url.href:null;}catch(_){return null;}}
+
+    function parseRoute(hash,hasTopic){
+      const params=new URLSearchParams(hash.replace(/^#/,''));
+      const requested=params.get('topic'), alias=legacyTopics.get(requested);
+      if(alias&&!hasTopic(requested)&&hasTopic(alias))params.set('topic',alias);
+      return {params,id:params.get('topic'),canonicalized:requested!==params.get('topic')};
+    }
+    return Object.freeze({pdfUrl,parseRoute});
+  })();
+  const {pdfUrl,parseRoute} = Navigation;
+
+  // Node uses precisely the same rules as the browser, without starting a UI.
+  if (typeof document==='undefined') {
+    if (typeof module==='object') module.exports={Assessment,StudyState,Transfer,CatalogSearch,ContentAdapter,LessonLoader,Navigation,eligible,measured};
+    return;
+  }
+
+  const RELEASE = 'hallweng-20261216-r4';
+  if (document.documentElement.dataset.p001AppRelease === RELEASE) return;
+  document.documentElement.dataset.p001AppRelease = RELEASE;
+
+  const $ = id => document.getElementById(id);
   const storage = {
     get(key) { try { return localStorage.getItem(key); } catch (_) { return null; } },
-    set(key, value) { try { localStorage.setItem(key, value); return true; } catch (_) { return false; } }
+    set(key, value) { try { localStorage.setItem(key, value); return true; } catch (_) { return false; } },
+    remove(key) { try { localStorage.removeItem(key); return true; } catch { return false; } }
   };
-  const SUBJECTS = ['Mathematics', 'Statistics and Probability', 'Physics'];
   const mobile = window.matchMedia('(max-width: 820px)');
   let toastTimer;
   let searchHits = [];
@@ -30,13 +534,11 @@
   const storedContext = storage.get('p001_student_context');
   const contextAliases = {senior_high: CONTEXTS[0], college_broad: CONTEXTS[1], review_college: CONTEXTS[2]};
   let context = CONTEXTS.includes(storedContext) ? storedContext : (own(contextAliases, storedContext) ? contextAliases[storedContext] : CONTEXTS[1]);
-  const pillars = Object.freeze(['academics', 'skills', 'business']);
   const PILLAR_INFO = Object.freeze({
     academics: { title: 'Academics', focus: 'All students & self-learners', description: 'Foundations in Mathematics, Statistics and Probability, and Physics for students across majors, entrance and board examinees, and independent learners.', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5-9 5-9-5zm4 3v6c3 3 7 3 10 0v-6m4-3v8"/></svg>', planned: [] },
     skills: { title: 'Skills', focus: 'Freelancers', description: 'A workspace for building practical, independent professional skills.', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18m-11 0v3h4v-3"/></svg>', planned: ['Service & Pricing Foundations', 'Client Communication', 'Portfolio & Proof', 'Getting Paid & Admin', 'Practical Skill Tracks'] },
     business: { title: 'Business', focus: 'Gold Standard — Aspiring Entrepreneurs', description: 'A workspace for building disciplined, evidence-based businesses.', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 16v-4h4v4m2 0V8h4v8m2 0V4h4v12"/></svg>', planned: ['Validate the Opportunity', 'Offer, Pricing & Positioning', 'Operations & Systems', 'Finance & Cashflow', 'Growth & Distribution'] }
   });
-  const validPillar = value => pillars.includes(value);
   let activePillar = validPillar(storage.get('p001_active_pillar')) ? storage.get('p001_active_pillar') : 'academics';
   // Main view is independent of the last persisted pillar. Review and bookmarks
   // are panel views: preserve the underlying reader/workspace when they open.
@@ -59,11 +561,7 @@
     indicator.textContent = '';
     indicator.classList.add('hidden');
   }
-  const pillarOf = topic => validPillar(topic?.meta?.pillar) ? topic.meta.pillar : 'academics';
-  const eligible=m=>m.pillar==='academics'||(m.pillar==='skills'&&m.subject==='English'&&m.id.startsWith('skills-english-'));
-  const measured=t=>!!t&&eligible(t.meta)&&t.meta.capabilities?.assessments===true;
   const declaredReadingOnly = new Set();
-  function pdfUrl(topic){try{const root=new URL('./',document.baseURI);const url=new URL(topic.pdf||`pdfs/${encodeURIComponent(topic.meta.id)}.pdf`,root);return url.origin===root.origin&&url.pathname.startsWith(root.pathname)&&/\.pdf$/i.test(url.pathname)&&!url.username&&!url.password?url.href:null;}catch(_){return null;}}
   function activatePillar(id) {
     if (!validPillar(id)) return;
     if (activePillar !== id) { activeBook = null; openBook = null; bookFilter = ''; panelView = 'menu'; }
@@ -83,7 +581,6 @@
 
 
   // HALLWENG extension: local-only, bounded, independently validated state.
-  const CAUSES = ['Method','Data/Measurement','Concept/Material','Execution/Machine','Assumption/Man','Context/Environment'];
   const CHECKPOINTS = ['Select the method and required result','Check given data, signs and units','Recall the concept or formula','Check arithmetic and execution','Check assumptions and domain','Check context and plausibility'];
   const readerModes = ['full','quick','flip','cram','book'];
   let readerMode = 'full', flipIndex = 0, flipRevealed = false, activePack = null;
@@ -91,22 +588,6 @@
   function reviewPageHTML(items,key,row){const n=Math.max(1,Math.ceil(items.length/20));reviewPage[key]=Math.max(0,Math.min(n-1,reviewPage[key]));const i=reviewPage[key];return items.slice(i*20,i*20+20).map(row).join('')+(n>1?`<div class="review-pagination"><button type="button" data-review-page="${key}" data-review-delta="-1" ${i===0?'disabled':''}>←</button><span>Page ${i+1} / ${n}</span><button type="button" data-review-page="${key}" data-review-delta="1" ${i===n-1?'disabled':''}>→</button></div>`:'');}
 
   let lowData = storage.get('p001_low_data') === 'true';
-  const PLAN = {
-    skills: [
-      ['Service & Pricing Foundations','Choose a service you can deliver reliably.',['Define one deliverable and its acceptance criteria','Estimate work hours, direct costs and revision risk','Compare the quote with alternatives; set a minimum viable rate','Test the offer on a small project and review actual hours']],
-      ['Client Communication','Turn ambiguous requests into agreed work.',['Summarize the client’s desired outcome','Confirm scope, deadline and feedback owner','Agree on revision boundaries and acceptance criteria','Send a concise status update and record decisions']],
-      ['Portfolio & Proof','Demonstrate capability with permission and evidence.',['Choose a representative project','Remove confidential or identifying information','Explain problem, method and verified outcome','Check that every claim is supported by evidence']],
-      ['Getting Paid & Admin','Create a repeatable delivery and payment workflow.',['Write down price, payment terms and deliverables','Set a milestone and acceptance checklist','Track invoices, expenses and due dates','Review collections and applicable local obligations']],
-      ['Practical Skill Tracks','Develop capability through small deliberate projects.',['Choose a skill with a real use case','Define one testable performance goal','Complete a small practice project','Compare results against the goal and revise the method']]
-    ],
-    business: [
-      ['Validate the Opportunity','Test the problem before committing capital.',['State the customer segment and observed problem','Gather evidence from potential customers','Test the smallest offer that can measure demand','Use evidence to continue, revise or stop']],
-      ['Offer, Pricing & Positioning','Make the offer economically and practically viable.',['Specify the customer outcome and alternatives','Calculate variable cost and contribution per sale','Test willingness to pay with a limited pilot','Review margin, demand and customer feedback together']],
-      ['Operations & Systems','Improve flow and quality without local optimization.',['Map the process from request to delivery','Identify the bottleneck, defects and rework','Test a small standard-work improvement','Compare lead time, quality and throughput after the change']],
-      ['Finance & Cashflow','Keep liquidity separate from reported profit.',['List expected cash inflows, timing and uncertainty','Separate fixed and variable expenses','Estimate a cash reserve and a downside scenario','Review actual cash movement before expanding']],
-      ['Growth & Distribution','Scale only after a repeatable value proposition.',['Identify a promising distribution channel','Define cost, conversion and retention measures','Run a small measurable distribution experiment','Compare incremental contribution and capacity before scaling']]
-    ]
-  };
   const PACKS = {
     'bsie-foundations':{title:'BSIE foundation study group',ids:['calculus-1','physics-engineers','chemistry-engineers','programming','engineering-drawing']},
     'exam-prep':{title:'Entrance test mixed review',ids:['cat-math','cat-science','cat-reading','cat-abstract']},
@@ -117,35 +598,7 @@
   // No telemetry, cookies or external script by default. Optional integration is intentionally inactive.
   const analyticsConfig = Object.freeze({enabled:false, send:null});
   function emitAggregate(event) { if(analyticsConfig.enabled && typeof analyticsConfig.send==='function' && ['view','assessment_complete'].includes(event)) {try{analyticsConfig.send({event});}catch(_){}} }
-  const verifierMasks=new Set(['Jerwin B. Hallasgo']);
-  const mask=value=>{let s=String(value);for(const name of verifierMasks)s=s.replace(new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),'HALLWENG');return s;};
   function finishLoader(){const loader=$('loading-hw');if(!loader)return;if(reducedMotion.matches||lowData){loader.classList.add('hidden');return;}loader.classList.add('hw-ready');setTimeout(()=>{if(!loading)loader.classList.add('hidden');},180);}
-  function cleanCount(value,max=1000000){return Number.isSafeInteger(value)&&value>=0?Math.min(max,value):0;}
-  function cleanDate(value){return typeof value==='number'&&Number.isFinite(value)&&value>=0&&value<=8640000000000000?value:0;}
-  function normalizeExtensions(v){
-    const levels={},causes={},playbooks={},activity={};
-    for(const [tid,rows] of Object.entries(record(v.levels)?v.levels:{}).slice(0,1000)){
-      if(!safeId(tid)||!record(rows))continue;
-      const clean={};
-      for(const [key,row] of Object.entries(rows)){
-        if(!/^(quiz|practice|spot)_(easy|medium|hard)$/.test(key)||!record(row))continue;
-        const completed=[];
-        // Only contiguous valid perfect completions count. Imported progress is local, not a credential.
-        for(let n=1;n<=10;n++){if(!list(row.completed).includes(n)||row.best?.[n]!==100)break;completed.push(n);}
-        const best={};for(const [n,pct] of Object.entries(record(row.best)?row.best:{}))if(/^(?:[1-9]|10)$/.test(n)&&typeof pct==='number'&&Number.isFinite(pct)&&pct>=0&&pct<=100)best[n]=Math.round(pct);
-        clean[key]={completed,unlocked:Math.min(10,completed.length+1),best};
-      }
-      if(Object.keys(clean).length)levels[tid]=clean;
-    }
-    for(const [tid,rows] of Object.entries(record(v.rootCauses)?v.rootCauses:{}).slice(0,1000)){
-      if(!safeId(tid)||!record(rows))continue;
-      const clean={}; for(const [mode,counts] of Object.entries(rows)){if(!['quiz','practice','spot','flip','cram','playbook'].includes(mode)||!record(counts))continue;clean[mode]={};for(const c of CAUSES)if(cleanCount(counts[c]))clean[mode][c]=cleanCount(counts[c]);}
-      if(Object.keys(clean).length)causes[tid]=clean;
-    }
-    const raw=record(v.activity)?v.activity:{};
-    for(const k of ['flipReveals','flipChecks','cramSessions'])activity[k]=cleanCount(raw[k]);
-    return {levels,rootCauses:causes,playbooks,activity};
-  }
   function levelRecord(tid,mode,difficulty,create=false){
     const key=`${mode}_${difficulty}`,rows=state.progress.levels;
     if(create){const group=rows[tid]||(rows[tid]={});return group[key]||(group[key]={completed:[],unlocked:1,best:{}});}
@@ -221,7 +674,7 @@
   function bookModePanel(topic){
     const panel=$('alternate-reader');if(!panel)return;
     let url;
-    try{const path=pdfUrl(topic);if(!path)throw Error('Invalid PDF');url=new URL(path);}catch(_){panel.innerHTML='<h2>Booklet not uploaded yet</h2>';return;}
+    try{const path=pdfUrl(topic,document.baseURI);if(!path)throw Error('Invalid PDF');url=new URL(path);}catch(_){panel.innerHTML='<h2>Booklet not uploaded yet</h2>';return;}
     panel.innerHTML='<section class="book-surface"><p class="eyebrow">BOOK / BLACK INK</p><h2>Companion PDF</h2><p id="book-status" role="status">Checking for the topic’s PDF…</p><a id="booklet-link" class="primary-btn hidden" target="_blank" rel="noopener noreferrer">Open / Download PDF ↗</a><p class="when">The file opens in your browser’s PDF viewer or downloads on supported phones. No embedded PDF engine.</p></section>';
     refreshBooklet(url.href);
   }
@@ -248,7 +701,6 @@
     if(!groups.size)return '<p class="when">No published lessons loaded yet. Try reloading the library.</p>';
     return [...groups.entries()].sort(([a],[b])=>a.localeCompare(b,'en')).map(([subject,topics])=>[subject,topics.slice().sort((a,b)=>(a.order||0)-(b.order||0)||a.meta.title.localeCompare(b.meta.title))]).map(([subject,topics])=>`<details class="reading-group" ${sidebar&&topics.some(t=>t.meta.id===state.currentId)?'open':''}><summary>${esc(subject)} <span>${topics.length} lessons</span></summary><div>${topics.map(t=>`<button type="button" class="queue-topic${t.meta.id===state.currentId?' active':''}" data-topic="${esc(t.meta.id)}"><span>${esc(t.meta.title)}</span>→</button>`).join('')}</div></details>`).join('');
   }
-  function playbookReview(){return '';}
 
   function canonicalUrl(){const url=new URL('./',location.href);url.search='';url.hash='';return url.href;}
   function topicUrl(id){return `${canonicalUrl()}#topic=${encodeURIComponent(id)}`;}
@@ -271,66 +723,6 @@
   // Assessment adapter: no network, no generated numerical answer keys. IDs are
   // deterministic across reloads; authored IDs are retained for old bookmarks.
   const ASSESSMENT_LABELS = {quiz:'Quiz',practice:'Practice Problems',spot:'Spot the Mistake',flip:'Flip Cards',cram:'Cram Mode'};
-  const LEVELS = ['easy','medium','hard'];
-  function validMode(mode) { return ['quiz','practice','spot','flip','cram'].includes(mode); }
-  function levelOf(value) { return ['easy','medium','hard'].includes(text(value).toLowerCase()) ? text(value).toLowerCase() : 'medium'; }
-  function normalizeMastery(value) {
-    const result={items:{},best:{}};
-    if(!record(value)) return result;
-    const count=(x,max=1000000)=>Number.isSafeInteger(x)&&x>=0?Math.min(x,max):0;
-    const date=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0&&x<=8640000000000000?x:0;
-    for(const [tid,entries] of Object.entries(record(value.items)?value.items:{}).slice(0,1000)){
-      if(!safeId(tid)||!record(entries))continue;
-      const clean={};
-      for(const [id,r] of Object.entries(entries).slice(0,1000)){
-        if(!safeId(id)||!record(r)||!validMode(r.mode)||!['easy','medium','hard'].includes(r.difficulty))continue;
-        const attempts=count(r.attempts); if(!attempts)continue;
-        const correct=Math.min(attempts,count(r.correct)), streak=Math.min(correct,count(r.streak));
-        clean[id]={concept:typeof r.concept==='string'?r.concept.slice(0,120):'',mode:r.mode,difficulty:r.difficulty,attempts,correct,streak,box:Math.min(3,count(r.box)),last:date(r.last),due:date(r.due),needsDiagnosis:r.needsDiagnosis===true,cleared:streak>=2&&r.needsDiagnosis!==true};
-      }
-      if(Object.keys(clean).length)result.items[tid]=clean;
-    }
-    for(const [tid,entries] of Object.entries(record(value.best)?value.best:{}).slice(0,1000)){
-      if(!safeId(tid)||!record(entries))continue;
-      const clean={};
-      for(const [key,score] of Object.entries(entries)) if(/^(quiz|spot)_(easy|medium|hard)$/.test(key)&&typeof score==='number'&&Number.isFinite(score)&&score>=0&&score<=100)clean[key]=Math.round(score);
-      if(Object.keys(clean).length)result.best[tid]=clean;
-    }
-    return result;
-  }
-  function answerKey(raw, grading = false) {
-    // Preserve signs, decimal points, units, mathematical operators, and order.
-    // Never turn -4.5 into 4.5 or 1.5 into 15 by stripping punctuation.
-    return text(raw).replace(/[²³]/g,c=>c==='²'?'^2':'^3').normalize('NFKC').toLowerCase().trim()
-      .replace(/[−–]/g,'-').replace(/[×·⋅]/g,'*').replace(/÷/g,'/')
-      .replace(/\bdelta\s*/g,'δ').replace(/δ\s*/g,'δ').replace(grading ? /[.?]+$/g : /[.!?]+$/g,'')
-      .replace(/(\d),(?=\d{3}(?:\D|$))/g,'$1')
-      .replace(/\s+/g,' ').replace(/\s*([=+*/^(),;])\s*/g,'$1').trim();
-  }
-  function matchIdentification(value,item){
-    // Keep bank deduplication and existing item IDs independent of grading.
-    const gradingKey = raw => answerKey(raw, true).replace(/\s*-\s*/g,'-');
-    const input=gradingKey(value); if(!input)return false;
-    if(item.id?.startsWith('contrast-'))return input===gradingKey(item.answer);
-    if(item.id?.startsWith('model-')){
-      const number=String(value).trim().replace(/−/g,'-');
-      return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(number)&&Math.abs(Number(number)-Number(item.answer))<1e-8;
-    }
-    const accepted=[...([item.answer].flat()),...list(item.aliases)].flatMap(a=>typeof a==='string'&&/^[a-z][a-z -]+(?: \/ [a-z][a-z -]+)+$/i.test(a)?a.split(/ \/ /):[a]);
-    if(accepted.some(a=>gradingKey(a)===input))return true;
-    const prose=x=>!/(?:^|\s)[a-z]\s*[-–]\s*[a-z](?:\s|$)/i.test(text(x))&&/^[a-z][a-z ,.'’–-]*$/i.test(text(x).trim());
-    const proseKey=x=>answerKey(x).replace(/\b(?:the|a|an)\s+/g,'').replace(/[,'’.!?-]/g,' ').replace(/\s+/g,' ').trim();
-    if(prose(value)&&accepted.some(a=>prose(a)&&proseKey(a)===proseKey(value)))return true;
-    // Numeric equivalence only for a single scalar with the same units/direction.
-    // Bare numbers accepted only where the authored expected answer is unitless.
-    const scalar=/^([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)\s*(.*)$/;
-    const x=input.match(scalar);
-    return !!x && accepted.some(a=>{const y=gradingKey(a).match(scalar);return y&&x[2]===y[2]&&Number.isFinite(+x[1])&&Number.isFinite(+y[1])&&Math.abs(+x[1]-+y[1])<=1e-9*Math.max(1,Math.abs(+y[1]));});
-  }
-  function stableItemId(mode,level,key){
-    let hash=2166136261; for(let i=0;i<key.length;i++){hash^=key.charCodeAt(i);hash=Math.imul(hash,16777619);}
-    return `derived-${mode}-${level}-${(hash>>>0).toString(36)}`;
-  }
   const banks=new WeakMap();
   function assessmentBank(topic){
     if(!measured(topic)||!topic.ready)return [];
@@ -595,29 +987,6 @@
     });
   }
 
-  function normalizeProgress(value) {
-    if (!record(value)) value = {};
-    const bestQuiz = {};
-    if (record(value.bestQuiz)) {
-      for (const [id, score] of Object.entries(value.bestQuiz).slice(0,1000)) {
-        if (safeId(id) && typeof score === 'number' && Number.isFinite(score) && score >= 0 && score <= 100) {
-          bestQuiz[id] = Math.round(score);
-        }
-      }
-    }
-    const lastTopic = safeId(value.lastTopic) ? value.lastTopic : null;
-    const visited = [...new Set([...list(value.visited).slice(0,1000).filter(safeId), ...Object.keys(bestQuiz), ...(lastTopic ? [lastTopic] : [])])];
-    const missedByTopic = {};
-    if (record(value.missedByTopic)) {
-      for (const [id, ids] of Object.entries(value.missedByTopic).slice(0,1000)) {
-        if (!safeId(id) || !Array.isArray(ids)) continue;
-        const clean = [...new Set(ids.slice(0,20000).filter(safeId))];
-        if (clean.length) missedByTopic[id] = clean;
-      }
-    }
-    return { lastTopic, bestQuiz, visited: [...new Set([...visited, ...Object.keys(missedByTopic)])], missedByTopic, schemaVersion: 4, ...normalizeExtensions(value), mastery: normalizeMastery(value.mastery), ...(record(value.bookmarks) ? {bookmarks: value.bookmarks} : {}) };
-  }
-
   function readProgress() {
     try { const raw=storage.get('p001_progress')||'{}';return normalizeProgress(raw.length<=3000000?JSON.parse(raw):null); }
     catch (_) { return normalizeProgress(null); }
@@ -627,50 +996,7 @@
 
   // Bookmarks are independent of progress imports and quiz scores.
   const BOOKMARK_KEY = 'p001_bookmarks';
-  const BOOKMARK_TYPES = ['topics', 'formulas', 'terms', 'questions'];
   const bookmarkIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg>';
-  const cleanBookmarkText = value => typeof value === 'string' ? mask(value.trim().slice(0, 12000)) : '';
-
-  function cleanBookmark(kind, item) {
-    if (kind === 'topics') return safeId(item) ? item : null;
-    if (!record(item) || !safeId(item.topicId)) return null;
-    const topicId = item.topicId;
-    if (kind === 'formulas') {
-      const name = cleanBookmarkText(item.name), expr = cleanBookmarkText(item.expr);
-      return name || expr ? { topicId, name, expr } : null;
-    }
-    if (kind === 'terms') {
-      const term = cleanBookmarkText(item.term);
-      return term ? { topicId, term } : null;
-    }
-    if (kind === 'questions' && safeId(item.questionId)) {
-      return { topicId, questionId: item.questionId, question: cleanBookmarkText(item.question) };
-    }
-    return null;
-  }
-
-  function bookmarkIdentity(kind, item) {
-    if (kind === 'topics') return item;
-    if (kind === 'formulas') return JSON.stringify([item.topicId, item.name, item.expr]);
-    if (kind === 'terms') return JSON.stringify([item.topicId, item.term]);
-    return JSON.stringify([item.topicId, item.questionId]);
-  }
-
-  function normalizeBookmarks(value) {
-    const result = { topics: [], formulas: [], questions: [], terms: [] };
-    if (!record(value)) return result;
-    for (const kind of BOOKMARK_TYPES) {
-      const seen = new Set();
-      for (const raw of list(value[kind]).slice(0,2000)) {
-        const item = cleanBookmark(kind, raw);
-        if (item === null) continue;
-        const key = bookmarkIdentity(kind, item);
-        if (!seen.has(key)) { seen.add(key); result[kind].push(item); }
-      }
-    }
-    return result;
-  }
-
   function readBookmarks() {
     try { const saved = storage.get(BOOKMARK_KEY); return normalizeBookmarks(saved === null ? state.progress.bookmarks : JSON.parse(saved)); }
     catch (_) { return normalizeBookmarks(null); }
@@ -808,104 +1134,9 @@
     state.progress.bookmarks = normalizeBookmarks(bookmarks);
     const raw = mask(JSON.stringify(state.progress));
     // Keep the previous readable snapshot if this one exceeds the import budget.
-    const saved = raw.length <= 3000000 && storage.set('p001_progress', raw);
+    const saved = new TextEncoder().encode(raw).length <= 3000000 && storage.set('p001_progress', raw);
     if (!saved) notify('Progress is available for this session only. Export a copy before leaving.');
     return saved;
-  }
-
-  function subjectName(value) {
-    const s = text(value).trim();
-    if (/^(math|mathematics)$/i.test(s)) return SUBJECTS[0];
-    if (/^(stats|statistics|statistics\s*(?:&|and)\s*probability|probability and statistics)$/i.test(s)) return SUBJECTS[1];
-    if (/^physics$/i.test(s)) return SUBJECTS[2];
-    return s || 'Other';
-  }
-
-  function choiceInfo(choice, index) {
-    const raw = text(choice).trim();
-    // Accept A. / A) / A followed by whitespace, including lowercase labels.
-    const match = raw.match(/^([a-z])(?:[.)]\s*|\s+)([\s\S]*)$/i);
-    return match ? { letter: match[1].toUpperCase(), label: match[2].trim(), raw } :
-      { letter: String.fromCharCode(65 + index), label: raw, raw };
-  }
-
-  function correctChoiceIndex(question) {
-    const choices = list(question.choices).map(choiceInfo);
-    const answer = text(question.answer).trim();
-    const letter = answer.match(/^([a-z])(?:[.)]\s*.*|\s+.*)?$/i);
-    if (letter) {
-      const i = choices.findIndex(c => c.letter === letter[1].toUpperCase());
-      if (i !== -1) return i;
-    }
-    const normalized = answer.toLowerCase();
-    return choices.findIndex(c => c.raw.toLowerCase() === normalized || c.label.toLowerCase() === normalized);
-  }
-
-  function parseTopicFile(raw, path, entry={}) {
-    const clean = raw.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
-    const match = clean.match(/^---[ \t]*\n([\s\S]*?)^---[ \t]*(?:\n|$)([\s\S]*)/m);
-    if (!match || match.index !== 0) throw new Error('Missing YAML front matter');
-    // JSON_SCHEMA preserves ISO dates as strings and handles quoted/folded YAML scalars.
-    // Invalid unquoted colon-space values are not silently rewritten; the loader isolates that file.
-    if (match[1].length > 256000) throw Error('Topic metadata exceeds the size limit');
-    const meta = window.jsyaml.load(match[1], { schema: window.jsyaml.JSON_SCHEMA });
-    // Reject shared or cyclic YAML structures before any recursive formatting.
-    const visited = new WeakSet();
-    function checkTree(value, depth) {
-      if (!value || typeof value !== 'object') return;
-      if (depth > 25 || visited.has(value)) throw Error('Use plain nested topic metadata without shared aliases');
-      visited.add(value);
-      for (const child of Object.values(value)) checkTree(child, depth + 1);
-    }
-    checkTree(meta, 0);
-    if (!record(meta) || !safeId(meta.id) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(meta.id) || typeof meta.title !== 'string' || !meta.title.trim()) {
-      throw new Error('Topic requires a valid id and title');
-    }
-    if(entry.id!=null && entry.id!==meta.id)throw Error('Manifest/topic ID mismatch');
-    if(entry.pillar!=null&&!validPillar(entry.pillar))throw Error('Invalid manifest pillar');
-    if(entry.pillar!=null&&meta.pillar!=null&&entry.pillar!==meta.pillar)throw Error('Manifest/topic pillar mismatch');
-    if(meta.pillar!=null&&!validPillar(meta.pillar))throw Error('Invalid topic pillar');
-    meta.pillar=entry.pillar||pillarOf({meta});
-    meta.capabilities={assessments:eligible(meta)&&entry.capabilities?.assessments!==false&&meta.capabilities?.assessments!==false};
-    if(!meta.capabilities.assessments){meta.quiz=[];meta.practice_problems=[];meta.spot_the_mistake=[];}
-    for (const field of ['key_terms', 'formulas', 'worked_problems', 'quiz', 'practice_problems', 'spot_the_mistake']) {
-      if (meta[field] != null && (!Array.isArray(meta[field]) || meta[field].some(item => !record(item)))) {
-        throw new Error(`Invalid ${field} list`);
-      }
-    }
-    // A malformed quiz should not strand learners in an unfinishable session.
-    for (const q of list(meta.quiz)) {
-      if (['identification','id'].includes(text(q.type).toLowerCase()) && text(q.question).trim() && text(q.answer).trim()) continue;
-      if (!text(q.question).trim() || list(q.choices).length < 2 || list(q.choices).length > 26 || q.choices.some(c => !text(c).trim()) || correctChoiceIndex(q) < 0) {
-        throw new Error('Quiz has an invalid question, choices or answer');
-      }
-    }
-    for (const p of list(meta.worked_problems)) {
-      if (p.steps != null && !Array.isArray(p.steps)) throw new Error('Invalid worked problem steps');
-      if(typeof p.problem!=='string'||!p.problem.trim()||!text(p.answer).trim())throw new Error('Worked problem requires a problem and answer');
-    }
-    meta.subject = subjectName(meta.subject);
-    if(typeof meta.verified_by==='string'&&meta.verified_by.trim()&&meta.verified_by.trim().length<=200&&meta.verified_by.trim().toLowerCase()!=='hallweng')verifierMasks.add(meta.verified_by.trim());
-    if(meta.verified_by)meta.verified_by='HALLWENG';
-    const body=mask(match[2]);
-    // Render-time mask: original files, IDs and licenses are unchanged.
-    function maskValues(value,depth=0){if(depth>25)throw Error('Topic metadata is too deeply nested');if(typeof value==='string')return mask(value);if(Array.isArray(value))return value.map(v=>maskValues(v,depth+1));if(record(value))return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,maskValues(v,depth+1)]));return value;}
-    const displayMeta=maskValues(meta);displayMeta.id=meta.id;
-    return { path, pdf:typeof entry.pdf==='string'?entry.pdf:null, order:Number.isInteger(entry.order)?entry.order:0, meta:displayMeta, body, searchFields: makeSearchFields(displayMeta, body) };
-  }
-
-  function makeSearchFields(m, body) {
-    const field = (value, weight) => ({ value: text(value), weight });
-    return [field(m.title, 8), field(m.summary, 5), field(m.subject, 3),
-      ...list(m.key_terms).map(k => field(`${text(k.term)} ${text(k.definition)}`, 4)),
-      ...list(m.formulas).map(f => field(`${text(f.name)} ${text(f.expr)} ${text(f.when)}`, 4)),
-      ...list(m.quiz).map(q => field(q.question, 3)),
-      field(body, 1)];
-  }
-
-  async function fetchChecked(path) {
-    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
-    try{const response=await fetch(path,{signal:controller.signal});if(!response.ok)throw new Error(`HTTP ${response.status}`);const body=await response.text();return {text:async()=>body,json:async()=>JSON.parse(body)};}finally{clearTimeout(timer);}
   }
 
   function showWarning(message, failed = [], retry = false) {
@@ -944,33 +1175,6 @@
   const manifestHash='f440bad6e9896274bac8eced194fb033db325a4de0b437e9957f7d0390c730d5';
   const catalog=new Map(), transfers=new Map();
   let worker, serial=0, navigation=0, faults=0;
-  async function digest(raw) {
-    if(!globalThis.crypto?.subtle) throw Error('Use HTTPS or localhost to verify content');
-    const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw));
-    return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join('');
-  }
-  function indexed(entry) {
-    const f=makeSearchFields(entry,'');
-    f.push({value:entry.keywords,weight:4},{value:entry.aliases.join(' '),weight:7},{value:entry.track,weight:3});
-    for(const field of f)field.lower=field.value.toLowerCase();
-    return f;
-  }
-  function validateCatalog(data) {
-    if(!Array.isArray(data)||!data.length)throw Error('Invalid catalog');
-    const seen=new Set(),slug=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-    for(const e of data){
-      if(!record(e)||!safeId(e.id)||!slug.test(e.id)||seen.has(e.id)||!validPillar(e.pillar)||
-        !/^content\/[a-z0-9/-]+\.md$/.test(e.path)||!/^pdfs\/[a-z0-9/-]+\.pdf$/.test(e.pdf)||
-        ![e.title,e.subject,e.track,e.summary,e.keywords,e.last_verified,e.license].every(v=>typeof v==='string'&&v.trim())||
-        !Number.isInteger(e.order)||!Number.isInteger(e.minutes)||e.version!=='2026.12.16-r3'||
-        ![e.contexts,e.aliases,e.prerequisites,e.sources].every(a=>Array.isArray(a)&&a.every(x=>typeof x==='string'))||
-        !/^[a-f0-9]{64}$/.test(e.sha256)||typeof e.capabilities?.assessments!=='boolean'||
-        e.capabilities.assessments!==eligible(e)) throw Error('Invalid or duplicate catalog entry');
-      seen.add(e.id);
-    }
-    if(data.some(e=>e.prerequisites.some(id=>!seen.has(id)||id===e.id)))throw Error('Invalid prerequisite');
-    return data.filter(e=>e.status==='published');
-  }
   function sendJob(entry,pdf=false) {
     if(!worker) {
       worker=new Worker('./catalog-worker.js?v='+RELEASE);
@@ -1003,15 +1207,7 @@
       return raw;
     }
   }
-  const tasks=[];
-  let running=0;
-  function drain(){
-    while(running<4 && tasks.length){
-      running++;
-      const {run,resolve,reject}=tasks.shift();
-      run().then(resolve,reject).finally(()=>{running--;drain();});
-    }
-  }
+  const enqueue=createQueue(4);
   function hydrate(t) {
     if(!t)return Promise.reject(Error('Unknown lesson'));
     if(t.ready)return Promise.resolve(t);
@@ -1024,7 +1220,7 @@
         Object.assign(t,parsed,{ready:true,searchFields:t.searchFields});
         return t;
       };
-      tasks.push({run,resolve,reject});drain();
+      enqueue({run,resolve,reject});
     }).finally(()=>{t.pending=null;});
     return t.pending;
   }
@@ -1098,17 +1294,13 @@
     return true;
   }
   function applyImport(imported,rollback=false){
-    flushProgress();
-    const old=JSON.stringify({...state.progress,bookmarks}), before=storage.get(BOOKMARK_KEY);
-    const next=own(imported,'bookmarks')?normalizeBookmarks(imported.bookmarks):bookmarks;
+    if(!flushProgress())throw Error('Unsaved local changes');
+    const old=mask(JSON.stringify({...state.progress,bookmarks}));
+    if(!rollback&&new TextEncoder().encode(old).length>3000000)throw Error('Snapshot exceeds the recovery budget');
+    const next=normalizeBookmarks(imported.bookmarks??bookmarks);
     next.questions=next.questions.filter(x=>!isReadingOnlyId(x.topicId));
     const clean=cleanAssessmentState({...imported,bookmarks:next});
-    const raw=mask(JSON.stringify(clean));
-    if(raw.length>3000000||(!rollback&&!storage.set(backupKey,old)))throw Error('Backup unavailable');
-    if(!storage.set(BOOKMARK_KEY,JSON.stringify(next)))throw Error('Insufficient storage');
-    if(!storage.set('p001_progress',raw)){
-      storage.set(BOOKMARK_KEY,before||JSON.stringify(bookmarks));throw Error('Insufficient storage');
-    }
+    storeImport(storage,mask(JSON.stringify(clean)),next,old,rollback);
     state.progress=clean;bookmarks=next;syncBookmarkButtons();renderSidebar();renderResume();
     if(baseView==='portfolio')renderPortfolio();
   }
@@ -1116,6 +1308,7 @@
     try{
       const raw=storage.get(backupKey);
       if(!raw)return notify('No pre-import snapshot on this device.');
+      if(raw.length>3000000)throw Error('Oversize snapshot');
       if(!confirm('Replace current progress and bookmarks with the pre-import snapshot?'))return;
       applyImport(normalizeProgress(JSON.parse(raw)),true);
       notify('Progress restored.');
@@ -1207,18 +1400,6 @@
       examTimer=setInterval(tick,500);show();
     };
   }
-  function editDistanceOne(a,b){
-    if(a.length<4||Math.abs(a.length-b.length)>1)return false;
-    if(a.length>b.length)return editDistanceOne(b,a);
-    let i=0,j=0,d=0;
-    while(i<a.length&&j<b.length){
-      if(a[i]===b[j]){i++;j++;continue;}
-      if(++d>1)return false;
-      if(a.length===b.length)i++;
-      j++;
-    }
-    return d+b.length-j<=1;
-  }
   function commands(query){
     const jobs=[
       ['Open Review Plan',prepareReview],['Toggle theme',()=>$('theme-toggle').click()],
@@ -1264,7 +1445,7 @@
             if(p.items.length<p.target)report.gaps.push([t.meta.id,d,p.items.length,p.target]);
           }}catch{report.failed.push(t.meta.id);}
           const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),7000);
-          try{const res=await fetch(pdfUrl(t),{method:'HEAD',redirect:'error',signal:ctrl.signal});
+          try{const res=await fetch(pdfUrl(t,document.baseURI),{method:'HEAD',redirect:'error',signal:ctrl.signal});
             if(!res.ok||!res.headers.get('content-type')?.includes('application/pdf'))report.missingPDF.push(t.meta.id);
           }catch{report.missingPDF.push(t.meta.id);}finally{clearTimeout(timer);}
         }
@@ -1740,30 +1921,13 @@
     return true;
   }
 
-  // Historic links only. A real manifest ID always takes priority.
-  const legacyTopics = new Map([
-    ['stats-probability','stats-probability-counting'],
-    ['stats-random-variables','stats-discrete-distributions'],
-    ['stats-normal','stats-normal-zscores'],
-    ['stats-sampling-inference','stats-sampling-hypothesis'],
-    ['phys-kinematics','physics-units-vectors-kinematics'],
-    ['phys-dynamics','physics-newtons-laws-fbd'],
-    ['phys-energy','physics-work-energy-power'],
-    ['phys-momentum','physics-momentum-collisions'],
-    ['phys-rotation','physics-torque-rotation']
-  ]);
 
   function routeFromHash(force = false) {
     cancelNavigation();
     if ($('assessment-modal').open) closeAssessment();
     if ($('cram-modal').open) endCram();
-    const params = new URLSearchParams(location.hash.slice(1));
-    let id = params.get('topic');
-    if (!topicById(id) && legacyTopics.has(id) && topicById(legacyTopics.get(id))) {
-      id = legacyTopics.get(id);
-      params.set('topic', id);
-      history.replaceState(history.state, '', '#' + params.toString());
-    }
+    const {params,id,canonicalized}=parseRoute(location.hash,topicById);
+    if(canonicalized)history.replaceState(history.state,'','#'+params.toString());
     if (id && openTopic(id, { updateHash: false, focus: false, force })) return;
     const pack=params.get('pack');
     if(pack?.startsWith('group-')&&pack.length<8000){
@@ -1782,101 +1946,106 @@
     }
   }
 
-  // A Marked inline extension avoids corrupting code fences or interpreting recall definitions as Markdown.
-  let recallTokens = [];
-  let recallExtensionReady = false;
-  function setupRecallExtension() {
-    if (recallExtensionReady) return;
-    window.marked.use({ extensions: [{
-      name: 'p001Recall', level: 'inline',
-      start(src) { const at = src.indexOf('{{'); return at < 0 ? undefined : at; },
-      tokenizer(src) {
-        const m = /^\{\{([^|{}\n]+)\|([^{}\n]+)\}\}/.exec(src);
-        if (m) return { type: 'p001Recall', raw: m[0], term: m[1].trim(), definition: m[2].trim() };
-      },
-      renderer(token) {
-        const index = recallTokens.push({ term: token.term, definition: token.definition }) - 1;
-        return `<span data-p001-recall="${index}"></span>`;
-      }
-    }] });
-    recallExtensionReady = true;
-  }
 
-  // The only permitted HTML is ordinary study content. Rebuild generated recall pills as DOM elements.
-  // No inline handlers, arbitrary styles, scripts, embedded frames or javascript: links survive.
-  function renderMarkdown(body) {
-    setupRecallExtension();
-    recallTokens = [];
-    const template = document.createElement('template');
-    template.innerHTML = window.marked.parse(mask(body || ''), { gfm: true, async: false });
-    const allowed = new Set('A P H1 H2 H3 H4 H5 H6 UL OL LI STRONG EM B I DEL S BLOCKQUOTE PRE CODE HR BR TABLE THEAD TBODY TFOOT TR TH TD IMG SPAN DIV SUP SUB KBD MARK DL DT DD INPUT'.split(' '));
-    const drop = new Set('SCRIPT STYLE IFRAME OBJECT EMBED SVG MATH LINK META BASE FORM TEXTAREA SELECT BUTTON TEMPLATE NOSCRIPT'.split(' '));
-    const safeUrl = (value, image = false) => {
-      try {
-        const u = new URL(value, location.href);
-        return ['http:', 'https:'].includes(u.protocol) || (!image && u.protocol === 'mailto:');
-      } catch (_) { return false; }
-    };
-    for (const el of [...template.content.querySelectorAll('*')]) {
-      if (!template.content.contains(el)) continue;
-      const tag = el.tagName;
-      if (drop.has(tag)) { el.remove(); continue; }
-      if (!allowed.has(tag)) { el.replaceWith(...el.childNodes); continue; }
-      if (tag === 'SPAN' && el.hasAttribute('data-p001-recall')) {
-        const token = recallTokens[Number(el.getAttribute('data-p001-recall'))];
-        if (token) {
-          const pill = document.createElement('button');
-          pill.type = 'button'; pill.className = 'recall-pill'; pill.setAttribute('aria-expanded', 'false');
-          const term = document.createElement('span'); term.className = 'pill-term'; term.textContent = token.term;
-          const def = document.createElement('span'); def.className = 'pill-def'; def.textContent = token.definition;
-          pill.append(term, def); el.replaceWith(pill); continue;
+  const ReaderMarkup = (() => {
+    // A Marked inline extension avoids corrupting code fences or interpreting recall definitions as Markdown.
+    let recallTokens = [];
+    let recallExtensionReady = false;
+    function setupRecallExtension() {
+      if (recallExtensionReady) return;
+      window.marked.use({ extensions: [{
+        name: 'p001Recall', level: 'inline',
+        start(src) { const at = src.indexOf('{{'); return at < 0 ? undefined : at; },
+        tokenizer(src) {
+          const m = /^\{\{([^|{}\n]+)\|([^{}\n]+)\}\}/.exec(src);
+          if (m) return { type: 'p001Recall', raw: m[0], term: m[1].trim(), definition: m[2].trim() };
+        },
+        renderer(token) {
+          const index = recallTokens.push({ term: token.term, definition: token.definition }) - 1;
+          return `<span data-p001-recall="${index}"></span>`;
+        }
+      }] });
+      recallExtensionReady = true;
+    }
+
+    // The only permitted HTML is ordinary study content. Rebuild generated recall pills as DOM elements.
+    // No inline handlers, arbitrary styles, scripts, embedded frames or javascript: links survive.
+    function renderMarkdown(body) {
+      setupRecallExtension();
+      recallTokens = [];
+      const template = document.createElement('template');
+      template.innerHTML = window.marked.parse(mask(body || ''), { gfm: true, async: false });
+      const allowed = new Set('A P H1 H2 H3 H4 H5 H6 UL OL LI STRONG EM B I DEL S BLOCKQUOTE PRE CODE HR BR TABLE THEAD TBODY TFOOT TR TH TD IMG SPAN DIV SUP SUB KBD MARK DL DT DD INPUT'.split(' '));
+      const drop = new Set('SCRIPT STYLE IFRAME OBJECT EMBED SVG MATH LINK META BASE FORM TEXTAREA SELECT BUTTON TEMPLATE NOSCRIPT'.split(' '));
+      const safeUrl = (value, image = false) => {
+        try {
+          const u = new URL(value, location.href);
+          if(image)return u.origin===location.origin && u.pathname.startsWith(new URL('./',location.href).pathname);
+          return ['http:', 'https:', 'mailto:'].includes(u.protocol);
+        } catch (_) { return false; }
+      };
+      for (const el of [...template.content.querySelectorAll('*')]) {
+        if (!template.content.contains(el)) continue;
+        const tag = el.tagName;
+        if (drop.has(tag)) { el.remove(); continue; }
+        if (!allowed.has(tag)) { el.replaceWith(...el.childNodes); continue; }
+        if (tag === 'SPAN' && el.hasAttribute('data-p001-recall')) {
+          const token = recallTokens[Number(el.getAttribute('data-p001-recall'))];
+          if (token) {
+            const pill = document.createElement('button');
+            pill.type = 'button'; pill.className = 'recall-pill'; pill.setAttribute('aria-expanded', 'false');
+            const term = document.createElement('span'); term.className = 'pill-term'; term.textContent = token.term;
+            const def = document.createElement('span'); def.className = 'pill-def'; def.textContent = token.definition;
+            pill.append(term, def); el.replaceWith(pill); continue;
+          }
+        }
+        for (const attr of [...el.attributes]) {
+          const name = attr.name.toLowerCase();
+          const allowedAttr = (tag === 'A' && ['href', 'title'].includes(name)) ||
+            (tag === 'IMG' && ['src', 'alt', 'title'].includes(name)) ||
+            (tag === 'OL' && name === 'start') ||
+            (['TH', 'TD'].includes(tag) && ['colspan', 'rowspan'].includes(name)) ||
+            (tag === 'INPUT' && ['type', 'checked', 'disabled'].includes(name));
+          if (!allowedAttr || (name === 'href' && !safeUrl(attr.value)) || (name === 'src' && !safeUrl(attr.value, true))) el.removeAttribute(attr.name);
+        }
+        if (tag === 'A' && el.hasAttribute('href')) {
+          const href = el.getAttribute('href');
+          if (href.startsWith('#') && !href.startsWith('#topic=')) {
+            // Heading-anchor hashes must not replace the SPA topic route.
+            el.removeAttribute('href');
+          } else if (new URL(href, location.href).origin !== location.origin) {
+            el.target = '_blank'; el.rel = 'noopener noreferrer';
+          }
+        }
+        if (tag === 'IMG') { if(lowData){const alt=document.createElement('span');alt.textContent=el.alt||'[Image omitted in low-data mode]';el.replaceWith(alt);}else{el.loading='lazy';el.decoding='async';} }
+        if (tag === 'INPUT') {
+          if (el.type !== 'checkbox') el.remove();
+          else { el.disabled = true; el.tabIndex = -1; }
         }
       }
-      for (const attr of [...el.attributes]) {
-        const name = attr.name.toLowerCase();
-        const allowedAttr = (tag === 'A' && ['href', 'title'].includes(name)) ||
-          (tag === 'IMG' && ['src', 'alt', 'title'].includes(name)) ||
-          (tag === 'OL' && name === 'start') ||
-          (['TH', 'TD'].includes(tag) && ['colspan', 'rowspan'].includes(name)) ||
-          (tag === 'INPUT' && ['type', 'checked', 'disabled'].includes(name));
-        if (!allowedAttr || (name === 'href' && !safeUrl(attr.value)) || (name === 'src' && !safeUrl(attr.value, true))) el.removeAttribute(attr.name);
+      for (const table of template.content.querySelectorAll('table')) {
+        const wrap = document.createElement('div'); wrap.className = 'table-scroll'; wrap.tabIndex = 0;
+        wrap.setAttribute('role', 'region'); wrap.setAttribute('aria-label', 'Scrollable table');
+        table.before(wrap); wrap.append(table);
       }
-      if (tag === 'A' && el.hasAttribute('href')) {
-        const href = el.getAttribute('href');
-        if (href.startsWith('#') && !href.startsWith('#topic=')) {
-          // Heading-anchor hashes must not replace the SPA topic route.
-          el.removeAttribute('href');
-        } else if (new URL(href, location.href).origin !== location.origin) {
-          el.target = '_blank'; el.rel = 'noopener noreferrer';
-        }
-      }
-      if (tag === 'IMG') { if(lowData){const alt=document.createElement('span');alt.textContent=el.alt||'[Image omitted in low-data mode]';el.replaceWith(alt);}else{el.loading='lazy';el.decoding='async';} }
-      if (tag === 'INPUT') {
-        if (el.type !== 'checkbox') el.remove();
-        else { el.disabled = true; el.tabIndex = -1; }
-      }
+      return template.content;
     }
-    for (const table of template.content.querySelectorAll('table')) {
-      const wrap = document.createElement('div'); wrap.className = 'table-scroll'; wrap.tabIndex = 0;
-      wrap.setAttribute('role', 'region'); wrap.setAttribute('aria-label', 'Scrollable table');
-      table.before(wrap); wrap.append(table);
+
+    function section(title, content, extra = '') {
+      return content ? `<section class="reader-section" ${extra}><h2>${esc(title)}</h2>${content}</section>` : '';
     }
-    return template.content;
-  }
+    return Object.freeze({renderMarkdown, section});
+  })();
+  const {renderMarkdown, section} = ReaderMarkup;
 
-  function section(title, content, extra = '') {
-    return content ? `<section class="reader-section" ${extra}><h2>${esc(title)}</h2>${content}</section>` : '';
-  }
 
-  const bookletSubjects = {'Mathematics':'math', 'Statistics and Probability':'stats', 'Physics':'physics'};
-  const bookletLevels = {'Senior High':'senior-high', 'College (Broad)':'college-broad', 'Review for Upcoming College':'upcoming-college'};
   const bookletCache = new Map();
   let bookletRequest = 0, bookletAbort;
 
   async function refreshBooklet(explicit) {
     const request=++bookletRequest;bookletAbort?.abort();if(readerMode!=='book')return;
     const topic=topicById(state.currentId),link=$('booklet-link'),status=$('book-status');if(!topic||!link||!status)return;
-    const root=new URL('./',document.baseURI),url=explicit||pdfUrl(topic);
+    const root=new URL('./',document.baseURI),url=explicit||pdfUrl(topic,document.baseURI);
     if(!url||!url.startsWith(root.href)||!/\.pdf$/i.test(new URL(url).pathname)){status.textContent='Booklet not uploaded yet';return;}
     const controller=new AbortController();bookletAbort=controller;let exists=bookletCache.get(url);
     if(exists===undefined){
@@ -1930,7 +2099,7 @@
       ${!terms && !formulas ? '<p class="sheet-empty">No formulas or key terms are listed for this topic.</p>' : ''}
       <div class="body-content" data-full-only></div>
       ${section('Step-by-step worked problems', problems ? `<button type="button" id="expand-all-problems">Expand All Steps in All Problems</button>${problems}` : '', 'id="worked-section"')}
-      <div id="alternate-reader" class="hidden"></div><button type="button" class="report-topic" data-report-topic>Report an error / Suggest correction</button><p class="print-only print-canonical">HALLWENG · ${esc(topicUrl(m.id))} · ${esc(m.license||'License not specified')}</p><section class="print-only" id="print-full-quiz">${printAuthoredQuiz(topic)}</section>`;
+      <div id="alternate-reader" class="hidden"></div><button type="button" class="report-topic" data-report-topic>Report an error / Suggest correction</button><p class="print-only print-canonical">HALLWENG · <a href="${esc(topicUrl(m.id))}">#topic=${esc(m.id)} </a> · ${esc(m.license||'License not specified')}</p><section class="print-only" id="print-full-quiz">${printAuthoredQuiz(topic)}</section>`;
     $('topic-network-slot').replaceWith($('connection-line'));
     updateNetwork();
     try { $('reader').querySelector('.body-content').append(renderMarkdown(topic.body)); }
@@ -2002,29 +2171,10 @@
   }
   function focusQuiz() { const topic=topicById(state.currentId); if(topic) openAssessment(topic,'quiz'); }
 
-  function snippet(value, query) {
-    const clean = text(value).replace(/\s+/g, ' ').trim();
-    if (clean.length <= 160) return clean;
-    const match = query ? clean.toLowerCase().indexOf(query.toLowerCase()) : -1;
-    const start = match > 55 ? match - 45 : 0;
-    return `${start ? '…' : ''}${clean.slice(start, start + 160)}${start + 160 < clean.length ? '…' : ''}`;
-  }
-
   function renderSearch(query) {
     const normalized = query.trim().toLowerCase();
     const tokens = normalized.split(/\s+/).filter(Boolean);
-    searchHits = state.topics.flatMap(topic => {
-      if (!tokens.length) return [{ topic, score: 0, snippet: snippet(topic.meta.summary, '') }];
-      const matches = topic.searchFields;
-      for (const field of matches) field.lower ??= field.value.toLowerCase();
-      if (!tokens.every(token => matches.some(f => f.lower.includes(token)))) {
-        if(!tokens.every(token=>matches.some(f=>f.lower.includes(token)||f.lower.split(/[^a-z0-9]+/).some(word=>editDistanceOne(token,word)))))return [];
-        return [{topic,score:tokens.some(token=>topic.meta.title.toLowerCase().split(/[^a-z0-9]+/).some(word=>editDistanceOne(token,word)))?0.9:0.5,snippet:snippet(topic.meta.summary,'')}];
-      }
-      const score = matches.reduce((sum, f) => sum + (f.lower.includes(normalized) ? f.weight * 2 : tokens.some(token => f.lower.includes(token)) ? f.weight : 0), 0);
-      const preview = matches.filter(f => f.lower.includes(normalized)).sort((a, b) => b.weight - a.weight).find(f => f.value !== topic.meta.title && f.value !== topic.meta.subject);
-      return [{ topic, score, snippet: snippet(preview?.value || topic.meta.summary || topic.body, normalized) }];
-    }).sort((a, b) => b.score - a.score);
+    searchHits=rankTopics(state.topics,normalized,tokens);
     const pillarHits = pillars.filter(id => !tokens.length || tokens.every(t=>`${PILLAR_INFO[id].title} ${PILLAR_INFO[id].focus} ${PILLAR_INFO[id].description} ${PILLAR_INFO[id].planned.join(' ')}`.toLowerCase().includes(t))).map(id=>({pillar:id,topic:{meta:{title:PILLAR_INFO[id].title,subject:'Workspace'}},snippet:PILLAR_INFO[id].description}));
     searchHits = [...pillarHits,...commands(normalized),...searchHits];
     const res = $('search-results');
@@ -2123,39 +2273,6 @@
     if (persist && !storage.set('p001_theme', next)) notify('Theme changed for this session only.');
   }
 
-  function encodeProgress(progress) {
-    const bytes = new TextEncoder().encode(mask(JSON.stringify({...cleanAssessmentState(normalizeProgress(progress)),bookmarks:normalizeBookmarks(bookmarks)})));
-    let binary = '';
-    for (const byte of bytes) binary += String.fromCharCode(byte);
-    return btoa(binary);
-  }
-
-  function decodeProgress(code) {
-    const compact = code.replace(/\s/g, '');
-    if (!compact || compact.length > 4000000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(compact)) throw new Error('Invalid Base64 code');
-    const binary = atob(compact);
-    let raw;
-    try { raw = new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(binary, c => c.charCodeAt(0))); }
-    catch (_) { raw = binary; } // Compatibility with earlier btoa(JSON.stringify(...)) exports.
-    const value = JSON.parse(mask(raw));
-    if(!record(value))throw Error('Invalid progress object');
-    if(own(value,'schemaVersion')&&(!Number.isInteger(value.schemaVersion)||value.schemaVersion>4||value.schemaVersion<1))throw Error('Unsupported schema');
-    if(value.lastTopic!=null&&!safeId(value.lastTopic))throw Error('Invalid topic');
-    if(record(value.bestQuiz)&&Object.entries(value.bestQuiz).some(([k,v])=>!safeId(k)||!Number.isFinite(v)||v<0||v>100))throw Error('Invalid score');
-    if(Array.isArray(value.visited)&&!value.visited.every(safeId))throw Error('Invalid visit');
-    if(record(value.bookmarks)&&BOOKMARK_TYPES.some(k=>own(value.bookmarks,k)&&!Array.isArray(value.bookmarks[k])))throw Error('Invalid bookmarks');
-    if (!record(value) || (!own(value, 'lastTopic') && !own(value, 'bestQuiz'))) throw new Error('Invalid progress object');
-    if (own(value, 'bestQuiz') && !record(value.bestQuiz)) throw new Error('bestQuiz must be an object');
-    if (own(value, 'lastTopic') && value.lastTopic !== null && typeof value.lastTopic !== 'string') throw new Error('lastTopic must be a string or null');
-    if (own(value, 'visited') && !Array.isArray(value.visited)) throw new Error('visited must be an array');
-    if (own(value, 'mastery') && !record(value.mastery)) throw new Error('mastery must be an object');
-    if (own(value, 'missedByTopic') && !record(value.missedByTopic)) throw new Error('missedByTopic must be an object');
-    for(const field of ['levels','rootCauses','playbooks','activity','bookmarks'])if(own(value,field)&&!record(value[field]))throw new Error('Invalid '+field);
-    const normalized = normalizeProgress(value);
-    if (own(normalized, 'bookmarks')) normalized.bookmarks = normalizeBookmarks(normalized.bookmarks);
-    return normalized;
-  }
-
   async function copyText(value, message) {
     value=mask(value);
     try {
@@ -2171,9 +2288,8 @@
 
   async function shareTopic() {
     const topic = topicById(state.currentId);
-    const modes={full:'Full Reader',quick:'Quick Review',flip:'Flip Cards',cram:'Cram Mode',book:'Book'};
-    const link=topic?topicUrl(topic.meta.id):activePack?`${canonicalUrl()}#pack=${activePack}`:canonicalUrl();
-    const message=mask(topic?`HALLWENG — ${topic.meta.title} (${topic.meta.subject})\n${measured(topic)?'Study notes, worked solutions and practice.':'Reading notes and practical frameworks.'} Try ${modes[readerMode]||'Full Reader'}.\nFree · No login · No ads\n${link}`:`HALLWENG — ${activePack?PACKS[activePack].title:'Academics, Skills and Business'}\nFree learning and practical frameworks. No login · No ads\n${link}`);
+    const link=topic?topicUrl(topic.meta.id):activePack?canonicalUrl()+'#pack='+activePack:canonicalUrl();
+    const message=shareMessage(topic,readerMode,link,PACKS[activePack]?.title);
     if (typeof navigator.share === 'function') {
       try { await navigator.share({ text: message }); return; }
       catch (error) { if (error?.name === 'AbortError') return; }
@@ -2369,7 +2485,7 @@
     mobile.addEventListener('change',syncViewport);
     reducedMotion.addEventListener('change',renderSidebar);
     $('theme-toggle').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'warm' ? 'white' : 'warm'));
-    $('export-btn').addEventListener('click', () => { if (mobile.matches) closeDrawer(false); const code = encodeProgress(state.progress);
+    $('export-btn').addEventListener('click', () => { if (mobile.matches) closeDrawer(false); const code = encodeProgress(cleanAssessmentState(normalizeProgress(state.progress)),bookmarks);
       if (code.length > 4000000) { notify('Progress exceeds the import limit. Remove unneeded bookmarks before exporting.'); return; }
       copyText(code, 'Progress code copied.'); });
     $('share-btn').addEventListener('click', shareTopic);
