@@ -2,14 +2,13 @@
 id: physics-work-energy-power
 subject: Physics
 title: Work, Energy, and Power
-summary: Compute work done by constant forces, apply kinetic and potential energy to conservation-of-energy problems, and calculate mechanical power and efficiency. Only the component
-  along displacement transfers energy by translation. For an aligned force the component is the whole magnitude. Use this model to find the work by that parallel force in J.
+summary: Compute work done by constant forces, apply kinetic and potential energy to conservation-of-energy problems, and calculate mechanical power and efficiency. Only the
+  component along displacement transfers energy by translation. For an aligned force the component is the whole magnitude. Use this model to find the work by that parallel
+  force in J.
 objectives:
 - Calculate work done by a force using force, displacement, and the angle between them.
 - Apply the work-energy theorem and conservation of mechanical energy to solve motion problems.
-- Explain how parallel component enters the model.
-- Calculate the work by that parallel force in J.
-- Separate an input change from a change in the assumptions.
+- Reconcile a cart’s kinetic-energy change with separate work contributions and two definitions of average power.
 prerequisites:
 - physics-newtons-laws-fbd
 - physics-units-vectors-kinematics
@@ -53,6 +52,14 @@ key_terms:
   definition: The rate at which work is done or energy is transferred, measured in watts (W = J/s).
 - term: Parallel component
   definition: Projection onto the displacement direction.
+- term: Work–energy theorem
+  definition: The net work of all forces acting on a particle equals its change in kinetic energy. Each contribution uses the displacement of the point to which the force applies
+    in the chosen model.
+- term: Dissipation
+  definition: Transfer of organized mechanical energy into internal energy through processes such as sliding friction. The mechanical subtotal can fall while total energy is
+    conserved.
+- term: Average power
+  definition: Energy transferred or work done over a specified interval divided by its duration. Name the source of the work to avoid confusing input and net power.
 quiz:
 - id: q1
   difficulty: easy
@@ -76,8 +83,8 @@ quiz:
   - C. 9.0 J
   - D. 18.0 J
   answer: C
-  explanation: 'C is correct because KE = (1/2) * m * v^2 = 0.5 * 2.0 * (3.0)^2 = 1.0 * 9.0 = 9.0 J. A forgets to square the speed (0.5 * 2 * 3 = 3). B treats speed as velocity without
-    squaring and drops 1/2. D omits the 1/2 factor entirely (2 * 9 = 18).
+  explanation: 'C is correct because KE = (1/2) * m * v^2 = 0.5 * 2.0 * (3.0)^2 = 1.0 * 9.0 = 9.0 J. A forgets to square the speed (0.5 * 2 * 3 = 3). B treats speed as velocity
+    without squaring and drops 1/2. D omits the 1/2 factor entirely (2 * 9 = 18).
 
     '
 - id: q3
@@ -89,8 +96,8 @@ quiz:
   - C. 980 J
   - D. 50 J
   answer: B
-  explanation: 'B is correct because Delta PE = m * g * h = 100 * 9.8 * 5.0 = 4900 J. A misses the height factor of 5. C uses g = 2 or divides by 5. D multiplies mass by height and ignores
-    g.
+  explanation: 'B is correct because Delta PE = m * g * h = 100 * 9.8 * 5.0 = 4900 J. A misses the height factor of 5. C uses g = 2 or divides by 5. D multiplies mass by height
+    and ignores g.
 
     '
 - id: q4
@@ -102,8 +109,8 @@ quiz:
   - C. 346 J
   - D. 0 J
   answer: A
-  explanation: 'A is correct because W = F * d * cos(theta) = 40 * 10 * 0.5 = 200 J. B ignores the angle and computes 40 * 10 = 400 J. C uses sin(60) ≈ 0.866 instead of cos(60). D assumes
-    perpendicular force (cos(90) = 0).
+  explanation: 'A is correct because W = F * d * cos(theta) = 40 * 10 * 0.5 = 200 J. B ignores the angle and computes 40 * 10 = 400 J. C uses sin(60) ≈ 0.866 instead of cos(60).
+    D assumes perpendicular force (cos(90) = 0).
 
     '
 - id: q5
@@ -115,7 +122,8 @@ quiz:
   - C. 120 W
   - D. 30 W
   answer: B
-  explanation: 'B is correct because P = W / t = 6000 / 20 = 300 W. A multiplies work and time instead of dividing. C divides by 50 or miscalculates 600/5. D drops a factor of 10.
+  explanation: 'B is correct because P = W / t = 6000 / 20 = 300 W. A multiplies work and time instead of dividing. C divides by 50 or miscalculates 600/5. D drops a factor
+    of 10.
 
     '
 - id: q6
@@ -127,14 +135,14 @@ quiz:
   - C. 500 W
   - D. 2000 W
   answer: A
-  explanation: 'A is correct because useful output power = efficiency * input power = 0.75 * 2000 = 1500 W. B divides by 0.75 instead of multiplying. C subtracts 75% of 2000 incorrectly
-    as the loss only (loss = 500 W). D ignores losses altogether.
+  explanation: 'A is correct because useful output power = efficiency * input power = 0.75 * 2000 = 1500 W. B divides by 0.75 instead of multiplying. C subtracts 75% of 2000
+    incorrectly as the loss only (loss = 500 W). D ignores losses altogether.
 
     '
 - id: model-1
   difficulty: easy
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. Use x = 2 and y = 2. Give the number only, rounded to three decimal
-    places if needed.
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. Use x = 2 and y = 2. Give the number only, rounded to
+    three decimal places if needed.
   answer: C
   explanation: Parallel work. R = x × y. 2 × 2 = 4
   concept: Parallel work
@@ -146,8 +154,8 @@ quiz:
   - D. 7
 - id: model-2
   difficulty: easy
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. Use x = 2 and y = 6. Give the number only, rounded to three decimal
-    places if needed.
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. Use x = 2 and y = 6. Give the number only, rounded to
+    three decimal places if needed.
   answer: A
   explanation: Parallel work. R = x × y. 2 × 6 = 12
   concept: Parallel work
@@ -159,8 +167,8 @@ quiz:
   - D. 24
 - id: model-3
   difficulty: easy
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. Use x = 4 and y = 9. Give the number only, rounded to three decimal
-    places if needed.
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. Use x = 4 and y = 9. Give the number only, rounded to
+    three decimal places if needed.
   answer: A
   explanation: Parallel work. R = x × y. 4 × 9 = 36
   concept: Parallel work
@@ -172,8 +180,8 @@ quiz:
   - D. 38
 - id: model-4
   difficulty: easy
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. Use x = 5 and y = 7. Give the number only, rounded to three decimal
-    places if needed.
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. Use x = 5 and y = 7. Give the number only, rounded to
+    three decimal places if needed.
   answer: C
   explanation: Parallel work. R = x × y. 5 × 7 = 35
   concept: Parallel work
@@ -185,8 +193,8 @@ quiz:
   - D. 39
 - id: model-5
   difficulty: easy
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. Use x = 9 and y = 2. Give the number only, rounded to three decimal
-    places if needed.
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. Use x = 9 and y = 2. Give the number only, rounded to
+    three decimal places if needed.
   answer: C
   explanation: Parallel work. R = x × y. 9 × 2 = 18
   concept: Parallel work
@@ -198,8 +206,8 @@ quiz:
   - D. 19
 - id: model-6
   difficulty: easy
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. Use x = 9 and y = 8. Give the number only, rounded to three decimal
-    places if needed.
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. Use x = 9 and y = 8. Give the number only, rounded to
+    three decimal places if needed.
   answer: D
   explanation: Parallel work. R = x × y. 9 × 8 = 72
   concept: Parallel work
@@ -211,8 +219,8 @@ quiz:
   - D. 72
 - id: model-7
   difficulty: easy
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. Use x = 3 and y = 7. Give the number only, rounded to three decimal
-    places if needed.
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. Use x = 3 and y = 7. Give the number only, rounded to
+    three decimal places if needed.
   answer: D
   explanation: Parallel work. R = x × y. 3 × 7 = 21
   concept: Parallel work
@@ -224,8 +232,8 @@ quiz:
   - D. 21
 - id: model-8
   difficulty: easy
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. Use x = 2 and y = 9. Give the number only, rounded to three decimal
-    places if needed.
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. Use x = 2 and y = 9. Give the number only, rounded to
+    three decimal places if needed.
   answer: C
   explanation: Parallel work. R = x × y. 2 × 9 = 18
   concept: Parallel work
@@ -237,8 +245,8 @@ quiz:
   - D. 21
 - id: model-9
   difficulty: easy
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. Use x = 9 and y = 9. Give the number only, rounded to three decimal
-    places if needed.
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. Use x = 9 and y = 9. Give the number only, rounded to
+    three decimal places if needed.
   answer: B
   explanation: Parallel work. R = x × y. 9 × 9 = 81
   concept: Parallel work
@@ -250,8 +258,8 @@ quiz:
   - D. 18
 - id: model-10
   difficulty: easy
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. Use x = 5 and y = 2. Give the number only, rounded to three decimal
-    places if needed.
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. Use x = 5 and y = 2. Give the number only, rounded to
+    three decimal places if needed.
   answer: C
   explanation: Parallel work. R = x × y. 5 × 2 = 10
   concept: Parallel work
@@ -263,8 +271,8 @@ quiz:
   - D. 9
 - id: model-11
   difficulty: medium
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 7. The original x of 4 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 7. The original x of 4 was two units
+    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: A
   explanation: Parallel work. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 7 = 14.
   concept: Parallel work
@@ -276,8 +284,8 @@ quiz:
   - D. 13
 - id: model-12
   difficulty: medium
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 8. The original x of 8 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 8. The original x of 8 was two units
+    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: C
   explanation: Parallel work. R = x × y. Correct x to 8 − 2 = 6. Then 6 × 8 = 48.
   concept: Parallel work
@@ -289,8 +297,8 @@ quiz:
   - D. 47
 - id: model-13
   difficulty: medium
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 6. The original x of 3 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 6. The original x of 3 was two units
+    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: B
   explanation: Parallel work. R = x × y. Correct x to 3 − 2 = 1. Then 1 × 6 = 6.
   concept: Parallel work
@@ -302,8 +310,8 @@ quiz:
   - D. 10
 - id: model-14
   difficulty: medium
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 8. The original x of 3 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 8. The original x of 3 was two units
+    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: B
   explanation: Parallel work. R = x × y. Correct x to 3 − 2 = 1. Then 1 × 8 = 8.
   concept: Parallel work
@@ -315,8 +323,8 @@ quiz:
   - D. 7
 - id: model-15
   difficulty: medium
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 6. The original x of 6 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 6. The original x of 6 was two units
+    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: A
   explanation: Parallel work. R = x × y. Correct x to 6 − 2 = 4. Then 4 × 6 = 24.
   concept: Parallel work
@@ -328,8 +336,8 @@ quiz:
   - D. 10
 - id: model-16
   difficulty: medium
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 1. The original x of 7 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 1. The original x of 7 was two units
+    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: B
   explanation: Parallel work. R = x × y. Correct x to 7 − 2 = 5. Then 5 × 1 = 5.
   concept: Parallel work
@@ -341,8 +349,8 @@ quiz:
   - D. 7
 - id: model-17
   difficulty: medium
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 7. The original x of 10 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 7. The original x of 10 was two units
+    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: A
   explanation: Parallel work. R = x × y. Correct x to 10 − 2 = 8. Then 8 × 7 = 56.
   concept: Parallel work
@@ -354,8 +362,8 @@ quiz:
   - D. 15
 - id: model-18
   difficulty: medium
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 6. The original x of 5 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 6. The original x of 5 was two units
+    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: D
   explanation: Parallel work. R = x × y. Correct x to 5 − 2 = 3. Then 3 × 6 = 18.
   concept: Parallel work
@@ -367,8 +375,8 @@ quiz:
   - D. 18
 - id: model-19
   difficulty: medium
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 1. The original x of 6 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 1. The original x of 6 was two units
+    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: D
   explanation: Parallel work. R = x × y. Correct x to 6 − 2 = 4. Then 4 × 1 = 4.
   concept: Parallel work
@@ -380,8 +388,8 @@ quiz:
   - D. 4
 - id: model-20
   difficulty: medium
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 2. The original x of 3 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 2. The original x of 3 was two units
+    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: B
   explanation: Parallel work. R = x × y. Correct x to 3 − 2 = 1. Then 1 × 2 = 2.
   concept: Parallel work
@@ -393,8 +401,8 @@ quiz:
   - D. 6
 - id: model-21
   difficulty: medium
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 2. The original x of 6 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 2. The original x of 6 was two units
+    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: D
   explanation: Parallel work. R = x × y. Correct x to 6 − 2 = 4. Then 4 × 2 = 8.
   concept: Parallel work
@@ -406,8 +414,8 @@ quiz:
   - D. 8
 - id: model-22
   difficulty: medium
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 4. The original x of 5 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 4. The original x of 5 was two units
+    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: A
   explanation: Parallel work. R = x × y. Correct x to 5 − 2 = 3. Then 3 × 4 = 12.
   concept: Parallel work
@@ -419,8 +427,8 @@ quiz:
   - D. 7
 - id: model-23
   difficulty: medium
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 3. The original x of 6 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 3. The original x of 6 was two units
+    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: D
   explanation: Parallel work. R = x × y. Correct x to 6 − 2 = 4. Then 4 × 3 = 12.
   concept: Parallel work
@@ -432,8 +440,8 @@ quiz:
   - D. 12
 - id: model-24
   difficulty: medium
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 9. The original x of 8 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 9. The original x of 8 was two units
+    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: A
   explanation: Parallel work. R = x × y. Correct x to 8 − 2 = 6. Then 6 × 9 = 54.
   concept: Parallel work
@@ -445,8 +453,8 @@ quiz:
   - D. 72
 - id: model-25
   difficulty: medium
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 7. The original x of 11 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 7. The original x of 11 was two units
+    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: C
   explanation: Parallel work. R = x × y. Correct x to 11 − 2 = 9. Then 9 × 7 = 63.
   concept: Parallel work
@@ -458,8 +466,8 @@ quiz:
   - D. 77
 - id: model-26
   difficulty: medium
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 3. The original x of 5 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 3. The original x of 5 was two units
+    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: A
   explanation: Parallel work. R = x × y. Correct x to 5 − 2 = 3. Then 3 × 3 = 9.
   concept: Parallel work
@@ -471,8 +479,8 @@ quiz:
   - D. 15
 - id: model-27
   difficulty: medium
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 8. The original x of 9 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 8. The original x of 9 was two units
+    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: B
   explanation: Parallel work. R = x × y. Correct x to 9 − 2 = 7. Then 7 × 8 = 56.
   concept: Parallel work
@@ -484,8 +492,8 @@ quiz:
   - D. 15
 - id: model-28
   difficulty: medium
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 2. The original x of 8 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 2. The original x of 8 was two units
+    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: C
   explanation: Parallel work. R = x × y. Correct x to 8 − 2 = 6. Then 6 × 2 = 12.
   concept: Parallel work
@@ -497,8 +505,8 @@ quiz:
   - D. 14
 - id: model-29
   difficulty: medium
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 1. The original x of 4 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 1. The original x of 4 was two units
+    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: C
   explanation: Parallel work. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 1 = 2.
   concept: Parallel work
@@ -510,8 +518,8 @@ quiz:
   - D. 4
 - id: model-30
   difficulty: medium
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 6. The original x of 10 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 6. The original x of 10 was two units
+    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: D
   explanation: Parallel work. R = x × y. Correct x to 10 − 2 = 8. Then 8 × 6 = 48.
   concept: Parallel work
@@ -523,8 +531,8 @@ quiz:
   - D. 48
 - id: model-31
   difficulty: medium
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 5. The original x of 11 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 5. The original x of 11 was two units
+    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: '45'
   explanation: Parallel work. R = x × y. Correct x to 11 − 2 = 9. Then 9 × 5 = 45.
   concept: Parallel work
@@ -532,8 +540,8 @@ quiz:
   type: identification
 - id: model-32
   difficulty: medium
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 2. The original x of 10 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 2. The original x of 10 was two units
+    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: '16'
   explanation: Parallel work. R = x × y. Correct x to 10 − 2 = 8. Then 8 × 2 = 16.
   concept: Parallel work
@@ -541,8 +549,8 @@ quiz:
   type: identification
 - id: model-33
   difficulty: medium
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 9. The original x of 3 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 9. The original x of 3 was two units
+    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: '9'
   explanation: Parallel work. R = x × y. Correct x to 3 − 2 = 1. Then 1 × 9 = 9.
   concept: Parallel work
@@ -550,8 +558,8 @@ quiz:
   type: identification
 - id: model-34
   difficulty: medium
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 5. The original x of 9 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 5. The original x of 9 was two units
+    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: '35'
   explanation: Parallel work. R = x × y. Correct x to 9 − 2 = 7. Then 7 × 5 = 35.
   concept: Parallel work
@@ -559,8 +567,8 @@ quiz:
   type: identification
 - id: model-35
   difficulty: medium
-  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 8. The original x of 6 was two units too high.
-    Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. The recorded y is 8. The original x of 6 was two units
+    too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: '32'
   explanation: Parallel work. R = x × y. Correct x to 6 − 2 = 4. Then 4 × 8 = 32.
   concept: Parallel work
@@ -568,8 +576,8 @@ quiz:
   type: identification
 - id: model-36
   difficulty: hard
-  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (3, 2) and B uses (5,
-    3) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (3, 2) and
+    B uses (5, 3) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '9'
   explanation: Parallel work. R = x × y. A gives 3 × 2 = 6. B gives 5 × 3 = 15. Subtract using unrounded values to obtain 9.
   concept: Change across cases
@@ -577,8 +585,8 @@ quiz:
   type: identification
 - id: model-37
   difficulty: hard
-  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (2, 5) and B uses (8,
-    1) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (2, 5) and
+    B uses (8, 1) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-2'
   explanation: Parallel work. R = x × y. A gives 2 × 5 = 10. B gives 8 × 1 = 8. Subtract using unrounded values to obtain -2.
   concept: Change across cases
@@ -586,8 +594,8 @@ quiz:
   type: identification
 - id: model-38
   difficulty: hard
-  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (5, 6) and B uses (6,
-    6) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (5, 6) and
+    B uses (6, 6) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '6'
   explanation: Parallel work. R = x × y. A gives 5 × 6 = 30. B gives 6 × 6 = 36. Subtract using unrounded values to obtain 6.
   concept: Change across cases
@@ -595,8 +603,8 @@ quiz:
   type: identification
 - id: model-39
   difficulty: hard
-  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (6, 5) and B uses (4,
-    5) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (6, 5) and
+    B uses (4, 5) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-10'
   explanation: Parallel work. R = x × y. A gives 6 × 5 = 30. B gives 4 × 5 = 20. Subtract using unrounded values to obtain -10.
   concept: Change across cases
@@ -604,8 +612,8 @@ quiz:
   type: identification
 - id: model-40
   difficulty: hard
-  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (8, 5) and B uses (6,
-    4) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (8, 5) and
+    B uses (6, 4) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-16'
   explanation: Parallel work. R = x × y. A gives 8 × 5 = 40. B gives 6 × 4 = 24. Subtract using unrounded values to obtain -16.
   concept: Change across cases
@@ -613,8 +621,8 @@ quiz:
   type: identification
 - id: model-41
   difficulty: hard
-  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (4, 4) and B uses (9,
-    1) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (4, 4) and
+    B uses (9, 1) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-7'
   explanation: Parallel work. R = x × y. A gives 4 × 4 = 16. B gives 9 × 1 = 9. Subtract using unrounded values to obtain -7.
   concept: Change across cases
@@ -622,8 +630,8 @@ quiz:
   type: identification
 - id: model-42
   difficulty: hard
-  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (6, 3) and B uses (7,
-    1) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (6, 3) and
+    B uses (7, 1) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-11'
   explanation: Parallel work. R = x × y. A gives 6 × 3 = 18. B gives 7 × 1 = 7. Subtract using unrounded values to obtain -11.
   concept: Change across cases
@@ -631,8 +639,8 @@ quiz:
   type: identification
 - id: model-43
   difficulty: hard
-  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (1, 5) and B uses (7,
-    4) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (1, 5) and
+    B uses (7, 4) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '23'
   explanation: Parallel work. R = x × y. A gives 1 × 5 = 5. B gives 7 × 4 = 28. Subtract using unrounded values to obtain 23.
   concept: Change across cases
@@ -640,8 +648,8 @@ quiz:
   type: identification
 - id: model-44
   difficulty: hard
-  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (3, 5) and B uses (2,
-    8) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (3, 5) and
+    B uses (2, 8) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '1'
   explanation: Parallel work. R = x × y. A gives 3 × 5 = 15. B gives 2 × 8 = 16. Subtract using unrounded values to obtain 1.
   concept: Change across cases
@@ -649,8 +657,8 @@ quiz:
   type: identification
 - id: model-45
   difficulty: hard
-  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (1, 7) and B uses (2,
-    4) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (1, 7) and
+    B uses (2, 4) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '1'
   explanation: Parallel work. R = x × y. A gives 1 × 7 = 7. B gives 2 × 4 = 8. Subtract using unrounded values to obtain 1.
   concept: Change across cases
@@ -658,8 +666,8 @@ quiz:
   type: identification
 - id: model-46
   difficulty: hard
-  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (8, 3) and B uses (9,
-    3) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (8, 3) and
+    B uses (9, 3) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '3'
   explanation: Parallel work. R = x × y. A gives 8 × 3 = 24. B gives 9 × 3 = 27. Subtract using unrounded values to obtain 3.
   concept: Change across cases
@@ -667,8 +675,8 @@ quiz:
   type: identification
 - id: model-47
   difficulty: hard
-  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (4, 7) and B uses (1,
-    4) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (4, 7) and
+    B uses (1, 4) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-24'
   explanation: Parallel work. R = x × y. A gives 4 × 7 = 28. B gives 1 × 4 = 4. Subtract using unrounded values to obtain -24.
   concept: Change across cases
@@ -676,8 +684,8 @@ quiz:
   type: identification
 - id: model-48
   difficulty: hard
-  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (7, 6) and B uses (1,
-    3) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (7, 6) and
+    B uses (1, 3) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-39'
   explanation: Parallel work. R = x × y. A gives 7 × 6 = 42. B gives 1 × 3 = 3. Subtract using unrounded values to obtain -39.
   concept: Change across cases
@@ -685,8 +693,8 @@ quiz:
   type: identification
 - id: model-49
   difficulty: hard
-  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (5, 3) and B uses (2,
-    3) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (5, 3) and
+    B uses (2, 3) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-9'
   explanation: Parallel work. R = x × y. A gives 5 × 3 = 15. B gives 2 × 3 = 6. Subtract using unrounded values to obtain -9.
   concept: Change across cases
@@ -694,8 +702,8 @@ quiz:
   type: identification
 - id: model-50
   difficulty: hard
-  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (8, 1) and B uses (3,
-    1) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (8, 1) and
+    B uses (3, 1) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-5'
   explanation: Parallel work. R = x × y. A gives 8 × 1 = 8. B gives 3 × 1 = 3. Subtract using unrounded values to obtain -5.
   concept: Change across cases
@@ -703,8 +711,8 @@ quiz:
   type: identification
 - id: model-51
   difficulty: hard
-  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (6, 6) and B uses (7,
-    3) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (6, 6) and
+    B uses (7, 3) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-15'
   explanation: Parallel work. R = x × y. A gives 6 × 6 = 36. B gives 7 × 3 = 21. Subtract using unrounded values to obtain -15.
   concept: Change across cases
@@ -712,8 +720,8 @@ quiz:
   type: identification
 - id: model-52
   difficulty: hard
-  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (4, 5) and B uses (8,
-    9) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (4, 5) and
+    B uses (8, 9) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '52'
   explanation: Parallel work. R = x × y. A gives 4 × 5 = 20. B gives 8 × 9 = 72. Subtract using unrounded values to obtain 52.
   concept: Change across cases
@@ -721,8 +729,8 @@ quiz:
   type: identification
 - id: model-53
   difficulty: hard
-  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (6, 4) and B uses (7,
-    9) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (6, 4) and
+    B uses (7, 9) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '39'
   explanation: Parallel work. R = x × y. A gives 6 × 4 = 24. B gives 7 × 9 = 63. Subtract using unrounded values to obtain 39.
   concept: Change across cases
@@ -730,8 +738,8 @@ quiz:
   type: identification
 - id: model-54
   difficulty: hard
-  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (9, 1) and B uses (5,
-    8) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (9, 1) and
+    B uses (5, 8) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '31'
   explanation: Parallel work. R = x × y. A gives 9 × 1 = 9. B gives 5 × 8 = 40. Subtract using unrounded values to obtain 31.
   concept: Change across cases
@@ -739,8 +747,8 @@ quiz:
   type: identification
 - id: model-55
   difficulty: hard
-  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (7, 1) and B uses (6,
-    1) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (7, 1) and
+    B uses (6, 1) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-1'
   explanation: Parallel work. R = x × y. A gives 7 × 1 = 7. B gives 6 × 1 = 6. Subtract using unrounded values to obtain -1.
   concept: Change across cases
@@ -748,8 +756,8 @@ quiz:
   type: identification
 - id: model-56
   difficulty: hard
-  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (7, 4) and B uses (8,
-    8) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (7, 4) and
+    B uses (8, 8) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '36'
   explanation: Parallel work. R = x × y. A gives 7 × 4 = 28. B gives 8 × 8 = 64. Subtract using unrounded values to obtain 36.
   concept: Change across cases
@@ -757,8 +765,8 @@ quiz:
   type: identification
 - id: model-57
   difficulty: hard
-  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (2, 8) and B uses (5,
-    4) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (2, 8) and
+    B uses (5, 4) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '4'
   explanation: Parallel work. R = x × y. A gives 2 × 8 = 16. B gives 5 × 4 = 20. Subtract using unrounded values to obtain 4.
   concept: Change across cases
@@ -766,8 +774,8 @@ quiz:
   type: identification
 - id: model-58
   difficulty: hard
-  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (2, 4) and B uses (7,
-    2) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (2, 4) and
+    B uses (7, 2) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '6'
   explanation: Parallel work. R = x × y. A gives 2 × 4 = 8. B gives 7 × 2 = 14. Subtract using unrounded values to obtain 6.
   concept: Change across cases
@@ -775,8 +783,8 @@ quiz:
   type: identification
 - id: model-59
   difficulty: hard
-  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (9, 3) and B uses (9,
-    4) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (9, 3) and
+    B uses (9, 4) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '9'
   explanation: Parallel work. R = x × y. A gives 9 × 3 = 27. B gives 9 × 4 = 36. Subtract using unrounded values to obtain 9.
   concept: Change across cases
@@ -784,8 +792,8 @@ quiz:
   type: identification
 - id: model-60
   difficulty: hard
-  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (1, 4) and B uses (9,
-    6) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (1, 4) and
+    B uses (9, 6) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '50'
   explanation: Parallel work. R = x × y. A gives 1 × 4 = 4. B gives 9 × 6 = 54. Subtract using unrounded values to obtain 50.
   concept: Change across cases
@@ -793,8 +801,8 @@ quiz:
   type: identification
 - id: model-61
   difficulty: hard
-  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (1, 3) and B uses (6,
-    7) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (1, 3) and
+    B uses (6, 7) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '39'
   explanation: Parallel work. R = x × y. A gives 1 × 3 = 3. B gives 6 × 7 = 42. Subtract using unrounded values to obtain 39.
   concept: Change across cases
@@ -802,8 +810,8 @@ quiz:
   type: identification
 - id: model-62
   difficulty: hard
-  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (2, 3) and B uses (5,
-    9) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (2, 3) and
+    B uses (5, 9) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '39'
   explanation: Parallel work. R = x × y. A gives 2 × 3 = 6. B gives 5 × 9 = 45. Subtract using unrounded values to obtain 39.
   concept: Change across cases
@@ -811,8 +819,8 @@ quiz:
   type: identification
 - id: model-63
   difficulty: hard
-  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (3, 1) and B uses (3,
-    9) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (3, 1) and
+    B uses (3, 9) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '24'
   explanation: Parallel work. R = x × y. A gives 3 × 1 = 3. B gives 3 × 9 = 27. Subtract using unrounded values to obtain 24.
   concept: Change across cases
@@ -820,8 +828,8 @@ quiz:
   type: identification
 - id: model-64
   difficulty: hard
-  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (7, 3) and B uses (5,
-    5) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (7, 3) and
+    B uses (5, 5) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '4'
   explanation: Parallel work. R = x × y. A gives 7 × 3 = 21. B gives 5 × 5 = 25. Subtract using unrounded values to obtain 4.
   concept: Change across cases
@@ -829,8 +837,8 @@ quiz:
   type: identification
 - id: model-65
   difficulty: hard
-  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (8, 9) and B uses (1,
-    1) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the work by that parallel force in J, find the signed change from A to B. x = constant forward force in N. y = forward displacement in m. A uses (8, 9) and
+    B uses (1, 1) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-71'
   explanation: Parallel work. R = x × y. A gives 8 × 9 = 72. B gives 1 × 1 = 1. Subtract using unrounded values to obtain -71.
   concept: Change across cases
@@ -838,7 +846,8 @@ quiz:
   type: identification
 worked_problems:
 - id: w1
-  problem: A 5.0 kg package slides down a frictionless ramp from a vertical height of 4.0 m and reaches the bottom moving horizontally. Find its speed at the bottom. (Use g = 9.8 m/s^2.)
+  problem: A 5.0 kg package slides down a frictionless ramp from a vertical height of 4.0 m and reaches the bottom moving horizontally. Find its speed at the bottom. (Use g
+    = 9.8 m/s^2.)
   given: m = 5.0 kg, h = 4.0 m, v_0 = 0 m/s, frictionless ramp, g = 9.8 m/s^2
   required: Speed v at the bottom of the ramp
   steps:
@@ -852,7 +861,8 @@ worked_problems:
 
     '
 - id: w2
-  problem: A conveyor motor lifts 20 boxes per minute, each of mass 15 kg, to a height of 3.0 m. If the motor draws 300 W of electrical power, what is its efficiency? (Use g = 10 m/s^2.)
+  problem: A conveyor motor lifts 20 boxes per minute, each of mass 15 kg, to a height of 3.0 m. If the motor draws 300 W of electrical power, what is its efficiency? (Use
+    g = 10 m/s^2.)
   given: 20 boxes/min, mass per box = 15 kg, height = 3.0 m, input power = 300 W, g = 10 m/s^2
   required: Mechanical efficiency
   steps:
@@ -861,8 +871,8 @@ worked_problems:
   - 'Compute useful output power: P_out = 9000 J / 60 s = 150 W.'
   - 'Compute efficiency: efficiency = (P_out / P_in) * 100% = (150 / 300) * 100% = 50%.'
   answer: 50%
-  common_mistakes: 'Forgetting to convert per-minute rate to per-second power (leaving 9000 W and getting 3000% efficiency), or dividing input power by output power instead of output
-    over input.
+  common_mistakes: 'Forgetting to convert per-minute rate to per-second power (leaving 9000 W and getting 3000% efficiency), or dividing input power by output power instead
+    of output over input.
 
     '
 - id: case-1
@@ -897,12 +907,12 @@ contexts:
 - senior_high
 capabilities:
   assessments: true
-version: 2026.12.16-r3
+version: 2026.12.16-r4
 curriculum_code: HALLWENG independent review
 semester: Flexible review
-minutes: 25
-verification_scope: Editorial build and structural checks only
-changelog: Expanded review and checks
+minutes: 18
+verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
+changelog: Extended applications, reasoning and glossary
 ---
 
 ## Overview
@@ -929,28 +939,22 @@ The work-energy theorem says the net work done on an object equals its change in
 - **Average power:** `P = W / t = F * v_avg` — use for work rate or constant-force moving power.
 - **Efficiency:** `efficiency = (useful output energy / total input energy) * 100%` — use to quantify losses in motors and machines.
 
-## Applied extension · Work by a steady force
+## Follow the energy through a horizontal transfer
 
-## How the model works
+An eight-kilogram cart moves at two meters per second across a level floor. A worker applies a constant thirty-newton force at an angle with cosine 0.8 relative to the displacement. The cart travels six meters while a constant resistance of eight newtons acts backward. Model the cart as a particle and ignore changes in the rotation of its wheels.
 
-Only the component along displacement transfers energy by translation. For an aligned force the component is the whole magnitude.
+Only the forward component of the applied force contributes to work along the horizontal displacement. That component is 30 × 0.8 = 24 newtons. Multiply by six meters to obtain 144 joules supplied by the worker. The resistance points opposite the displacement and does −8 × 6 = −48 joules of work. Weight and the normal force are perpendicular to the displacement, so each contributes zero work.
 
-Use **Parallel work** when the requested quantity is the work by that parallel force in J. x = constant forward force in N. y = forward displacement in m. Recall the meaning of {{Parallel component|Projection onto the displacement direction}} before using the model.
+The net work is 144 − 48 = 96 joules. Initial kinetic energy is one half times eight times two squared, or sixteen joules. Add the net work to obtain 112 joules at the end. Setting 4v² = 112 gives v² = 28. The final speed is √28, about 5.29 meters per second. Taking a square root gives a speed. The direction comes from the motion described.
 
-## Compare two decisions
+## Check with a force calculation
 
-With x = 6 and y = 3, the calculation gives `6 × 3 = 18`. Hold y at 3 and raise x to 7. The result becomes `7 × 3 = 21`. The change attributable to this one input under the stated model is **3**. If both inputs vary at once, this comparison no longer isolates x.
+The net horizontal force is 24 − 8 = 16 newtons. Dividing by eight kilograms gives acceleration of two meters per second squared. Use the constant-acceleration relation v² = u² + 2as. Substitution gives 4 + 2(2)(6) = 28 square meters per second squared. The independent calculation reaches the same speed.
 
-## Trap to avoid
+The elapsed time follows from the velocity change divided by acceleration. It is (√28 − 2)/2, about 1.646 seconds. The worker’s average mechanical power is 144 divided by this time, about 87.5 watts. The net average power is about 58.3 watts because the cart gained only 96 joules. The difference represents the average rate at which resistance removed mechanical energy.
 
-A perpendicular force contributes zero translational work even if it is large.
+## Choose the boundary before calling energy lost
 
-## Independent check
+A worksheet may ask where the missing 48 joules went. When the system is the cart’s motion alone, resistance removes mechanical energy. If the system includes the relevant surfaces and surroundings, internal energy can increase. A careful energy account identifies the chosen boundary before balancing the terms.
 
-Use x = 8 and y = 4, then exchange the two values. Predict whether the result changes before calculating.
-
-- First case gives `8 × 4 = 32`.
-- Exchanged values give `4 × 8 = 32`.
-- The two numerical results agree here. The input labels still specify different roles.
-
-Round once at the end of a calculation. Report the requested unit in written work. For the numerical drills enter the number alone.
+On a ramp the displacement has a vertical component, so gravity now contributes work. If you represent gravity through a change in potential energy, avoid also adding the same gravitational work to the other side of the balance. Draw one row per energy transfer and tick off each force exactly once. This catches double counting even when every individual multiplication is correct.

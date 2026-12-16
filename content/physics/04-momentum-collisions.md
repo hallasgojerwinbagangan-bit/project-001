@@ -2,14 +2,12 @@
 id: physics-momentum-collisions
 subject: Physics
 title: Momentum and Collisions
-summary: Calculate linear momentum and impulse, apply conservation of momentum to isolated systems, and distinguish elastic from inelastic collisions. The area under a force versus time
-  graph measures momentum change. A constant force makes that area rectangular. Use this model to find the eastward impulse in N s.
+summary: Calculate linear momentum and impulse, apply conservation of momentum to isolated systems, and distinguish elastic from inelastic collisions. The area under a force
+  versus time graph measures momentum change. A constant force makes that area rectangular. Use this model to find the eastward impulse in N s.
 objectives:
 - Compute linear momentum and impulse using vector signs consistently.
 - Apply the impulse-momentum theorem to find average impact forces over a collision time.
-- Explain how contact interval enters the model.
-- Calculate the eastward impulse in N s.
-- Separate an input change from a change in the assumptions.
+- Recover the impulse on each cart in a collision and account for the change in kinetic energy.
 prerequisites:
 - physics-newtons-laws-fbd
 - physics-work-energy-power
@@ -50,6 +48,13 @@ key_terms:
   definition: A collision in which objects stick together after impact, conserving momentum but maximizing kinetic energy loss.
 - term: Contact interval
   definition: Duration of the interaction.
+- term: External impulse
+  definition: Time integral of the net force exerted by objects outside the chosen system. A small external impulse allows an approximate momentum balance during a short interval.
+- term: Center-of-mass velocity
+  definition: Total momentum divided by total mass. Internal interactions cannot change this velocity when the external impulse vanishes.
+- term: Rebound
+  definition: Reversal of the velocity component along a specified direction. A sign change makes the magnitude of the momentum change larger than a calculation using the difference
+    of speeds.
 quiz:
 - id: q1
   difficulty: easy
@@ -72,7 +77,8 @@ quiz:
   - C. 180 N*s
   - D. 10 N*s
   answer: B
-  explanation: 'B is correct because J = F * Delta t = 30 * 2.0 = 60 N*s. A divides force by time. C multiplies by the 6.0 kg mass unnecessarily. D divides 30 by 3 instead of multiplying.
+  explanation: 'B is correct because J = F * Delta t = 30 * 2.0 = 60 N*s. A divides force by time. C multiplies by the 6.0 kg mass unnecessarily. D divides 30 by 3 instead
+    of multiplying.
 
     '
 - id: q3
@@ -84,8 +90,8 @@ quiz:
   - C. 3.0 m/s east
   - D. 4.0 m/s east
   answer: B
-  explanation: 'B is correct because momentum conservation gives v_f = (m1*v1_i) / (m1 + m2) = (2.0 * 6.0) / (2.0 + 4.0) = 12 / 6 = 2.0 m/s east. A divides by 6.0 twice or uses 1/6.
-    C averages speeds as (6 + 0)/2 = 3 without weighting by mass. D assumes the initial speed stays unchanged.
+  explanation: 'B is correct because momentum conservation gives v_f = (m1*v1_i) / (m1 + m2) = (2.0 * 6.0) / (2.0 + 4.0) = 12 / 6 = 2.0 m/s east. A divides by 6.0 twice or
+    uses 1/6. C averages speeds as (6 + 0)/2 = 3 without weighting by mass. D assumes the initial speed stays unchanged.
 
     '
 - id: q4
@@ -93,14 +99,14 @@ quiz:
   question: Which statement correctly distinguishes elastic from inelastic collisions?
   choices:
   - A. Linear momentum is conserved only in elastic collisions.
-  - B. Kinetic energy is conserved in elastic collisions, while both momentum and kinetic energy are conserved in elastic collisions and only momentum is conserved in perfectly inelastic
-    collisions.
+  - B. Kinetic energy is conserved in elastic collisions, while both momentum and kinetic energy are conserved in elastic collisions and only momentum is conserved in perfectly
+    inelastic collisions.
   - C. Both momentum and kinetic energy are conserved in all collisions.
   - D. Momentum is lost as heat in perfectly inelastic collisions.
   answer: B
-  explanation: 'B is correct because linear momentum is conserved in any isolated collision, whereas kinetic energy is conserved only in elastic collisions and lost in inelastic ones.
-    A is false because momentum is conserved in both elastic and inelastic isolated collisions. C ignores kinetic energy loss during sticking or deformation. D confuses momentum with
-    kinetic energy; momentum is never destroyed, only redistributed.
+  explanation: 'B is correct because linear momentum is conserved in any isolated collision, whereas kinetic energy is conserved only in elastic collisions and lost in inelastic
+    ones. A is false because momentum is conserved in both elastic and inelastic isolated collisions. C ignores kinetic energy loss during sticking or deformation. D confuses
+    momentum with kinetic energy; momentum is never destroyed, only redistributed.
 
     '
 - id: q5
@@ -112,9 +118,9 @@ quiz:
   - C. They cancel momentum by creating negative mass.
   - D. They eliminate all kinetic energy before impact.
   answer: B
-  explanation: 'B is correct because Delta p is fixed by stopping the passenger, and F_avg = Delta p / Delta t, so a longer stopping time Delta t produces a smaller average force. A
-    is wrong because Delta p is set by the initial speed and final rest state. C is physically impossible. D is false because kinetic energy still must be dissipated; the airbag merely
-    spreads the dissipation over more time and area.
+  explanation: 'B is correct because Delta p is fixed by stopping the passenger, and F_avg = Delta p / Delta t, so a longer stopping time Delta t produces a smaller average
+    force. A is wrong because Delta p is set by the initial speed and final rest state. C is physically impossible. D is false because kinetic energy still must be dissipated;
+    the airbag merely spreads the dissipation over more time and area.
 
     '
 - id: q6
@@ -126,14 +132,14 @@ quiz:
   - C. 2.0 m/s west
   - D. 4.0 m/s east
   answer: B
-  explanation: 'B is correct because taking east as positive: p_i = (3.0)(+4.0) + (1.0)(-4.0) = 12 - 4 = +8 kg*m/s. Total mass is 4.0 kg, so v_f = +8 / 4.0 = +2.0 m/s (east). A wrongly
-    treats the momenta as equal in magnitude and cancelling. C flips the sign of the net momentum. D fails to combine the masses or averages speeds without signs.
+  explanation: 'B is correct because taking east as positive: p_i = (3.0)(+4.0) + (1.0)(-4.0) = 12 - 4 = +8 kg*m/s. Total mass is 4.0 kg, so v_f = +8 / 4.0 = +2.0 m/s (east).
+    A wrongly treats the momenta as equal in magnitude and cancelling. C flips the sign of the net momentum. D fails to combine the masses or averages speeds without signs.
 
     '
 - id: model-1
   difficulty: easy
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. Use x = 6 and y = 5. Give the number only, rounded to three decimal places
-    if needed.
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. Use x = 6 and y = 5. Give the number only, rounded to three decimal
+    places if needed.
   answer: A
   explanation: Force impulse. R = x × y. 6 × 5 = 30
   concept: Force impulse
@@ -145,8 +151,8 @@ quiz:
   - D. 40
 - id: model-2
   difficulty: easy
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. Use x = 1 and y = 7. Give the number only, rounded to three decimal places
-    if needed.
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. Use x = 1 and y = 7. Give the number only, rounded to three decimal
+    places if needed.
   answer: A
   explanation: Force impulse. R = x × y. 1 × 7 = 7
   concept: Force impulse
@@ -158,8 +164,8 @@ quiz:
   - D. 11
 - id: model-3
   difficulty: easy
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. Use x = 6 and y = 1. Give the number only, rounded to three decimal places
-    if needed.
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. Use x = 6 and y = 1. Give the number only, rounded to three decimal
+    places if needed.
   answer: B
   explanation: Force impulse. R = x × y. 6 × 1 = 6
   concept: Force impulse
@@ -171,8 +177,8 @@ quiz:
   - D. 8
 - id: model-4
   difficulty: easy
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. Use x = 1 and y = 2. Give the number only, rounded to three decimal places
-    if needed.
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. Use x = 1 and y = 2. Give the number only, rounded to three decimal
+    places if needed.
   answer: B
   explanation: Force impulse. R = x × y. 1 × 2 = 2
   concept: Force impulse
@@ -184,8 +190,8 @@ quiz:
   - D. 4
 - id: model-5
   difficulty: easy
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. Use x = 4 and y = 4. Give the number only, rounded to three decimal places
-    if needed.
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. Use x = 4 and y = 4. Give the number only, rounded to three decimal
+    places if needed.
   answer: D
   explanation: Force impulse. R = x × y. 4 × 4 = 16
   concept: Force impulse
@@ -197,8 +203,8 @@ quiz:
   - D. 16
 - id: model-6
   difficulty: easy
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. Use x = 8 and y = 9. Give the number only, rounded to three decimal places
-    if needed.
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. Use x = 8 and y = 9. Give the number only, rounded to three decimal
+    places if needed.
   answer: A
   explanation: Force impulse. R = x × y. 8 × 9 = 72
   concept: Force impulse
@@ -210,8 +216,8 @@ quiz:
   - D. 71
 - id: model-7
   difficulty: easy
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. Use x = 3 and y = 2. Give the number only, rounded to three decimal places
-    if needed.
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. Use x = 3 and y = 2. Give the number only, rounded to three decimal
+    places if needed.
   answer: B
   explanation: Force impulse. R = x × y. 3 × 2 = 6
   concept: Force impulse
@@ -223,8 +229,8 @@ quiz:
   - D. 7
 - id: model-8
   difficulty: easy
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. Use x = 8 and y = 7. Give the number only, rounded to three decimal places
-    if needed.
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. Use x = 8 and y = 7. Give the number only, rounded to three decimal
+    places if needed.
   answer: B
   explanation: Force impulse. R = x × y. 8 × 7 = 56
   concept: Force impulse
@@ -236,8 +242,8 @@ quiz:
   - D. 55
 - id: model-9
   difficulty: easy
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. Use x = 9 and y = 2. Give the number only, rounded to three decimal places
-    if needed.
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. Use x = 9 and y = 2. Give the number only, rounded to three decimal
+    places if needed.
   answer: A
   explanation: Force impulse. R = x × y. 9 × 2 = 18
   concept: Force impulse
@@ -249,8 +255,8 @@ quiz:
   - D. 11
 - id: model-10
   difficulty: easy
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. Use x = 9 and y = 4. Give the number only, rounded to three decimal places
-    if needed.
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. Use x = 9 and y = 4. Give the number only, rounded to three decimal
+    places if needed.
   answer: B
   explanation: Force impulse. R = x × y. 9 × 4 = 36
   concept: Force impulse
@@ -262,8 +268,8 @@ quiz:
   - D. 39
 - id: model-11
   difficulty: medium
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 4. The original x of 10 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 4. The original x of 10 was two units too high.
+    Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: A
   explanation: Force impulse. R = x × y. Correct x to 10 − 2 = 8. Then 8 × 4 = 32.
   concept: Force impulse
@@ -275,8 +281,8 @@ quiz:
   - D. 36
 - id: model-12
   difficulty: medium
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 8. The original x of 4 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 8. The original x of 4 was two units too high.
+    Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: A
   explanation: Force impulse. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 8 = 16.
   concept: Force impulse
@@ -288,8 +294,8 @@ quiz:
   - D. 17
 - id: model-13
   difficulty: medium
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 2. The original x of 4 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 2. The original x of 4 was two units too high.
+    Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: A
   explanation: Force impulse. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 2 = 4.
   concept: Force impulse
@@ -301,8 +307,8 @@ quiz:
   - D. 3
 - id: model-14
   difficulty: medium
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 1. The original x of 4 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 1. The original x of 4 was two units too high.
+    Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: D
   explanation: Force impulse. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 1 = 2.
   concept: Force impulse
@@ -314,8 +320,8 @@ quiz:
   - D. 2
 - id: model-15
   difficulty: medium
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 3. The original x of 4 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 3. The original x of 4 was two units too high.
+    Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: C
   explanation: Force impulse. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 3 = 6.
   concept: Force impulse
@@ -327,8 +333,8 @@ quiz:
   - D. 9
 - id: model-16
   difficulty: medium
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 8. The original x of 9 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 8. The original x of 9 was two units too high.
+    Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: D
   explanation: Force impulse. R = x × y. Correct x to 9 − 2 = 7. Then 7 × 8 = 56.
   concept: Force impulse
@@ -340,8 +346,8 @@ quiz:
   - D. 56
 - id: model-17
   difficulty: medium
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 9. The original x of 3 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 9. The original x of 3 was two units too high.
+    Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: C
   explanation: Force impulse. R = x × y. Correct x to 3 − 2 = 1. Then 1 × 9 = 9.
   concept: Force impulse
@@ -353,8 +359,8 @@ quiz:
   - D. 8
 - id: model-18
   difficulty: medium
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 2. The original x of 8 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 2. The original x of 8 was two units too high.
+    Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: B
   explanation: Force impulse. R = x × y. Correct x to 8 − 2 = 6. Then 6 × 2 = 12.
   concept: Force impulse
@@ -366,8 +372,8 @@ quiz:
   - D. 11
 - id: model-19
   difficulty: medium
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 2. The original x of 7 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 2. The original x of 7 was two units too high.
+    Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: B
   explanation: Force impulse. R = x × y. Correct x to 7 − 2 = 5. Then 5 × 2 = 10.
   concept: Force impulse
@@ -379,8 +385,8 @@ quiz:
   - D. 9
 - id: model-20
   difficulty: medium
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 5. The original x of 10 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 5. The original x of 10 was two units too high.
+    Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: D
   explanation: Force impulse. R = x × y. Correct x to 10 − 2 = 8. Then 8 × 5 = 40.
   concept: Force impulse
@@ -392,8 +398,8 @@ quiz:
   - D. 40
 - id: model-21
   difficulty: medium
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 5. The original x of 11 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 5. The original x of 11 was two units too high.
+    Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: C
   explanation: Force impulse. R = x × y. Correct x to 11 − 2 = 9. Then 9 × 5 = 45.
   concept: Force impulse
@@ -405,8 +411,8 @@ quiz:
   - D. 49
 - id: model-22
   difficulty: medium
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 5. The original x of 7 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 5. The original x of 7 was two units too high.
+    Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: A
   explanation: Force impulse. R = x × y. Correct x to 7 − 2 = 5. Then 5 × 5 = 25.
   concept: Force impulse
@@ -418,8 +424,8 @@ quiz:
   - D. 29
 - id: model-23
   difficulty: medium
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 6. The original x of 11 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 6. The original x of 11 was two units too high.
+    Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: C
   explanation: Force impulse. R = x × y. Correct x to 11 − 2 = 9. Then 9 × 6 = 54.
   concept: Force impulse
@@ -431,8 +437,8 @@ quiz:
   - D. 58
 - id: model-24
   difficulty: medium
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 9. The original x of 9 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 9. The original x of 9 was two units too high.
+    Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: A
   explanation: Force impulse. R = x × y. Correct x to 9 − 2 = 7. Then 7 × 9 = 63.
   concept: Force impulse
@@ -444,8 +450,8 @@ quiz:
   - D. 67
 - id: model-25
   difficulty: medium
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 6. The original x of 5 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 6. The original x of 5 was two units too high.
+    Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: D
   explanation: Force impulse. R = x × y. Correct x to 5 − 2 = 3. Then 3 × 6 = 18.
   concept: Force impulse
@@ -457,8 +463,8 @@ quiz:
   - D. 18
 - id: model-26
   difficulty: medium
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 7. The original x of 6 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 7. The original x of 6 was two units too high.
+    Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: C
   explanation: Force impulse. R = x × y. Correct x to 6 − 2 = 4. Then 4 × 7 = 28.
   concept: Force impulse
@@ -470,8 +476,8 @@ quiz:
   - D. 31
 - id: model-27
   difficulty: medium
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 4. The original x of 4 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 4. The original x of 4 was two units too high.
+    Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: C
   explanation: Force impulse. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 4 = 8.
   concept: Force impulse
@@ -483,8 +489,8 @@ quiz:
   - D. 6
 - id: model-28
   difficulty: medium
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 9. The original x of 8 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 9. The original x of 8 was two units too high.
+    Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: B
   explanation: Force impulse. R = x × y. Correct x to 8 − 2 = 6. Then 6 × 9 = 54.
   concept: Force impulse
@@ -496,8 +502,8 @@ quiz:
   - D. 15
 - id: model-29
   difficulty: medium
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 7. The original x of 5 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 7. The original x of 5 was two units too high.
+    Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: A
   explanation: Force impulse. R = x × y. Correct x to 5 − 2 = 3. Then 3 × 7 = 21.
   concept: Force impulse
@@ -509,8 +515,8 @@ quiz:
   - D. 10
 - id: model-30
   difficulty: medium
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 7. The original x of 11 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 7. The original x of 11 was two units too high.
+    Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: D
   explanation: Force impulse. R = x × y. Correct x to 11 − 2 = 9. Then 9 × 7 = 63.
   concept: Force impulse
@@ -522,8 +528,8 @@ quiz:
   - D. 63
 - id: model-31
   difficulty: medium
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 7. The original x of 8 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 7. The original x of 8 was two units too high.
+    Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: '42'
   explanation: Force impulse. R = x × y. Correct x to 8 − 2 = 6. Then 6 × 7 = 42.
   concept: Force impulse
@@ -531,8 +537,8 @@ quiz:
   type: identification
 - id: model-32
   difficulty: medium
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 1. The original x of 3 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 1. The original x of 3 was two units too high.
+    Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: '1'
   explanation: Force impulse. R = x × y. Correct x to 3 − 2 = 1. Then 1 × 1 = 1.
   concept: Force impulse
@@ -540,8 +546,8 @@ quiz:
   type: identification
 - id: model-33
   difficulty: medium
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 4. The original x of 9 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 4. The original x of 9 was two units too high.
+    Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: '28'
   explanation: Force impulse. R = x × y. Correct x to 9 − 2 = 7. Then 7 × 4 = 28.
   concept: Force impulse
@@ -549,8 +555,8 @@ quiz:
   type: identification
 - id: model-34
   difficulty: medium
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 5. The original x of 9 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 5. The original x of 9 was two units too high.
+    Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: '35'
   explanation: Force impulse. R = x × y. Correct x to 9 − 2 = 7. Then 7 × 5 = 35.
   concept: Force impulse
@@ -558,8 +564,8 @@ quiz:
   type: identification
 - id: model-35
   difficulty: medium
-  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 5. The original x of 3 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. The recorded y is 5. The original x of 3 was two units too high.
+    Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: '5'
   explanation: Force impulse. R = x × y. Correct x to 3 − 2 = 1. Then 1 × 5 = 5.
   concept: Force impulse
@@ -567,8 +573,8 @@ quiz:
   type: identification
 - id: model-36
   difficulty: hard
-  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (4, 8) and B uses (8, 3) in (x, y)
-    order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (4, 8) and B uses (8, 3)
+    in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-8'
   explanation: Force impulse. R = x × y. A gives 4 × 8 = 32. B gives 8 × 3 = 24. Subtract using unrounded values to obtain -8.
   concept: Change across cases
@@ -576,8 +582,8 @@ quiz:
   type: identification
 - id: model-37
   difficulty: hard
-  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (9, 3) and B uses (2, 6) in (x, y)
-    order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (9, 3) and B uses (2, 6)
+    in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-15'
   explanation: Force impulse. R = x × y. A gives 9 × 3 = 27. B gives 2 × 6 = 12. Subtract using unrounded values to obtain -15.
   concept: Change across cases
@@ -585,8 +591,8 @@ quiz:
   type: identification
 - id: model-38
   difficulty: hard
-  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (3, 8) and B uses (1, 4) in (x, y)
-    order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (3, 8) and B uses (1, 4)
+    in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-20'
   explanation: Force impulse. R = x × y. A gives 3 × 8 = 24. B gives 1 × 4 = 4. Subtract using unrounded values to obtain -20.
   concept: Change across cases
@@ -594,8 +600,8 @@ quiz:
   type: identification
 - id: model-39
   difficulty: hard
-  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (4, 5) and B uses (4, 2) in (x, y)
-    order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (4, 5) and B uses (4, 2)
+    in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-12'
   explanation: Force impulse. R = x × y. A gives 4 × 5 = 20. B gives 4 × 2 = 8. Subtract using unrounded values to obtain -12.
   concept: Change across cases
@@ -603,8 +609,8 @@ quiz:
   type: identification
 - id: model-40
   difficulty: hard
-  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (4, 9) and B uses (3, 9) in (x, y)
-    order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (4, 9) and B uses (3, 9)
+    in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-9'
   explanation: Force impulse. R = x × y. A gives 4 × 9 = 36. B gives 3 × 9 = 27. Subtract using unrounded values to obtain -9.
   concept: Change across cases
@@ -612,8 +618,8 @@ quiz:
   type: identification
 - id: model-41
   difficulty: hard
-  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (6, 6) and B uses (2, 9) in (x, y)
-    order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (6, 6) and B uses (2, 9)
+    in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-18'
   explanation: Force impulse. R = x × y. A gives 6 × 6 = 36. B gives 2 × 9 = 18. Subtract using unrounded values to obtain -18.
   concept: Change across cases
@@ -621,8 +627,8 @@ quiz:
   type: identification
 - id: model-42
   difficulty: hard
-  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (2, 7) and B uses (9, 9) in (x, y)
-    order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (2, 7) and B uses (9, 9)
+    in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '67'
   explanation: Force impulse. R = x × y. A gives 2 × 7 = 14. B gives 9 × 9 = 81. Subtract using unrounded values to obtain 67.
   concept: Change across cases
@@ -630,8 +636,8 @@ quiz:
   type: identification
 - id: model-43
   difficulty: hard
-  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (4, 6) and B uses (7, 2) in (x, y)
-    order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (4, 6) and B uses (7, 2)
+    in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-10'
   explanation: Force impulse. R = x × y. A gives 4 × 6 = 24. B gives 7 × 2 = 14. Subtract using unrounded values to obtain -10.
   concept: Change across cases
@@ -639,8 +645,8 @@ quiz:
   type: identification
 - id: model-44
   difficulty: hard
-  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (7, 7) and B uses (3, 3) in (x, y)
-    order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (7, 7) and B uses (3, 3)
+    in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-40'
   explanation: Force impulse. R = x × y. A gives 7 × 7 = 49. B gives 3 × 3 = 9. Subtract using unrounded values to obtain -40.
   concept: Change across cases
@@ -648,8 +654,8 @@ quiz:
   type: identification
 - id: model-45
   difficulty: hard
-  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (3, 4) and B uses (5, 9) in (x, y)
-    order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (3, 4) and B uses (5, 9)
+    in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '33'
   explanation: Force impulse. R = x × y. A gives 3 × 4 = 12. B gives 5 × 9 = 45. Subtract using unrounded values to obtain 33.
   concept: Change across cases
@@ -657,8 +663,8 @@ quiz:
   type: identification
 - id: model-46
   difficulty: hard
-  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (7, 3) and B uses (1, 3) in (x, y)
-    order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (7, 3) and B uses (1, 3)
+    in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-18'
   explanation: Force impulse. R = x × y. A gives 7 × 3 = 21. B gives 1 × 3 = 3. Subtract using unrounded values to obtain -18.
   concept: Change across cases
@@ -666,8 +672,8 @@ quiz:
   type: identification
 - id: model-47
   difficulty: hard
-  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (8, 6) and B uses (8, 1) in (x, y)
-    order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (8, 6) and B uses (8, 1)
+    in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-40'
   explanation: Force impulse. R = x × y. A gives 8 × 6 = 48. B gives 8 × 1 = 8. Subtract using unrounded values to obtain -40.
   concept: Change across cases
@@ -675,8 +681,8 @@ quiz:
   type: identification
 - id: model-48
   difficulty: hard
-  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (6, 3) and B uses (6, 4) in (x, y)
-    order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (6, 3) and B uses (6, 4)
+    in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '6'
   explanation: Force impulse. R = x × y. A gives 6 × 3 = 18. B gives 6 × 4 = 24. Subtract using unrounded values to obtain 6.
   concept: Change across cases
@@ -684,8 +690,8 @@ quiz:
   type: identification
 - id: model-49
   difficulty: hard
-  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (8, 3) and B uses (1, 6) in (x, y)
-    order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (8, 3) and B uses (1, 6)
+    in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-18'
   explanation: Force impulse. R = x × y. A gives 8 × 3 = 24. B gives 1 × 6 = 6. Subtract using unrounded values to obtain -18.
   concept: Change across cases
@@ -693,8 +699,8 @@ quiz:
   type: identification
 - id: model-50
   difficulty: hard
-  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (2, 6) and B uses (3, 5) in (x, y)
-    order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (2, 6) and B uses (3, 5)
+    in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '3'
   explanation: Force impulse. R = x × y. A gives 2 × 6 = 12. B gives 3 × 5 = 15. Subtract using unrounded values to obtain 3.
   concept: Change across cases
@@ -702,8 +708,8 @@ quiz:
   type: identification
 - id: model-51
   difficulty: hard
-  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (1, 4) and B uses (7, 1) in (x, y)
-    order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (1, 4) and B uses (7, 1)
+    in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '3'
   explanation: Force impulse. R = x × y. A gives 1 × 4 = 4. B gives 7 × 1 = 7. Subtract using unrounded values to obtain 3.
   concept: Change across cases
@@ -711,8 +717,8 @@ quiz:
   type: identification
 - id: model-52
   difficulty: hard
-  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (4, 2) and B uses (5, 4) in (x, y)
-    order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (4, 2) and B uses (5, 4)
+    in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '12'
   explanation: Force impulse. R = x × y. A gives 4 × 2 = 8. B gives 5 × 4 = 20. Subtract using unrounded values to obtain 12.
   concept: Change across cases
@@ -720,8 +726,8 @@ quiz:
   type: identification
 - id: model-53
   difficulty: hard
-  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (3, 9) and B uses (9, 8) in (x, y)
-    order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (3, 9) and B uses (9, 8)
+    in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '45'
   explanation: Force impulse. R = x × y. A gives 3 × 9 = 27. B gives 9 × 8 = 72. Subtract using unrounded values to obtain 45.
   concept: Change across cases
@@ -729,8 +735,8 @@ quiz:
   type: identification
 - id: model-54
   difficulty: hard
-  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (2, 9) and B uses (8, 2) in (x, y)
-    order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (2, 9) and B uses (8, 2)
+    in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-2'
   explanation: Force impulse. R = x × y. A gives 2 × 9 = 18. B gives 8 × 2 = 16. Subtract using unrounded values to obtain -2.
   concept: Change across cases
@@ -738,8 +744,8 @@ quiz:
   type: identification
 - id: model-55
   difficulty: hard
-  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (9, 9) and B uses (5, 1) in (x, y)
-    order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (9, 9) and B uses (5, 1)
+    in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-76'
   explanation: Force impulse. R = x × y. A gives 9 × 9 = 81. B gives 5 × 1 = 5. Subtract using unrounded values to obtain -76.
   concept: Change across cases
@@ -747,8 +753,8 @@ quiz:
   type: identification
 - id: model-56
   difficulty: hard
-  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (7, 2) and B uses (2, 5) in (x, y)
-    order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (7, 2) and B uses (2, 5)
+    in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-4'
   explanation: Force impulse. R = x × y. A gives 7 × 2 = 14. B gives 2 × 5 = 10. Subtract using unrounded values to obtain -4.
   concept: Change across cases
@@ -756,8 +762,8 @@ quiz:
   type: identification
 - id: model-57
   difficulty: hard
-  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (3, 3) and B uses (5, 6) in (x, y)
-    order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (3, 3) and B uses (5, 6)
+    in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '21'
   explanation: Force impulse. R = x × y. A gives 3 × 3 = 9. B gives 5 × 6 = 30. Subtract using unrounded values to obtain 21.
   concept: Change across cases
@@ -765,8 +771,8 @@ quiz:
   type: identification
 - id: model-58
   difficulty: hard
-  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (5, 9) and B uses (6, 8) in (x, y)
-    order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (5, 9) and B uses (6, 8)
+    in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '3'
   explanation: Force impulse. R = x × y. A gives 5 × 9 = 45. B gives 6 × 8 = 48. Subtract using unrounded values to obtain 3.
   concept: Change across cases
@@ -774,8 +780,8 @@ quiz:
   type: identification
 - id: model-59
   difficulty: hard
-  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (1, 3) and B uses (6, 5) in (x, y)
-    order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (1, 3) and B uses (6, 5)
+    in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '27'
   explanation: Force impulse. R = x × y. A gives 1 × 3 = 3. B gives 6 × 5 = 30. Subtract using unrounded values to obtain 27.
   concept: Change across cases
@@ -783,8 +789,8 @@ quiz:
   type: identification
 - id: model-60
   difficulty: hard
-  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (8, 1) and B uses (5, 3) in (x, y)
-    order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (8, 1) and B uses (5, 3)
+    in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '7'
   explanation: Force impulse. R = x × y. A gives 8 × 1 = 8. B gives 5 × 3 = 15. Subtract using unrounded values to obtain 7.
   concept: Change across cases
@@ -792,8 +798,8 @@ quiz:
   type: identification
 - id: model-61
   difficulty: hard
-  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (6, 4) and B uses (8, 8) in (x, y)
-    order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (6, 4) and B uses (8, 8)
+    in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '40'
   explanation: Force impulse. R = x × y. A gives 6 × 4 = 24. B gives 8 × 8 = 64. Subtract using unrounded values to obtain 40.
   concept: Change across cases
@@ -801,8 +807,8 @@ quiz:
   type: identification
 - id: model-62
   difficulty: hard
-  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (1, 6) and B uses (9, 1) in (x, y)
-    order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (1, 6) and B uses (9, 1)
+    in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '3'
   explanation: Force impulse. R = x × y. A gives 1 × 6 = 6. B gives 9 × 1 = 9. Subtract using unrounded values to obtain 3.
   concept: Change across cases
@@ -810,8 +816,8 @@ quiz:
   type: identification
 - id: model-63
   difficulty: hard
-  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (3, 5) and B uses (7, 6) in (x, y)
-    order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (3, 5) and B uses (7, 6)
+    in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '27'
   explanation: Force impulse. R = x × y. A gives 3 × 5 = 15. B gives 7 × 6 = 42. Subtract using unrounded values to obtain 27.
   concept: Change across cases
@@ -819,8 +825,8 @@ quiz:
   type: identification
 - id: model-64
   difficulty: hard
-  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (7, 1) and B uses (5, 7) in (x, y)
-    order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (7, 1) and B uses (5, 7)
+    in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '28'
   explanation: Force impulse. R = x × y. A gives 7 × 1 = 7. B gives 5 × 7 = 35. Subtract using unrounded values to obtain 28.
   concept: Change across cases
@@ -828,8 +834,8 @@ quiz:
   type: identification
 - id: model-65
   difficulty: hard
-  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (5, 4) and B uses (1, 8) in (x, y)
-    order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the eastward impulse in N s, find the signed change from A to B. x = constant eastward net force in N. y = contact time in s. A uses (5, 4) and B uses (1, 8)
+    in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-12'
   explanation: Force impulse. R = x × y. A gives 5 × 4 = 20. B gives 1 × 8 = 8. Subtract using unrounded values to obtain -12.
   concept: Change across cases
@@ -837,8 +843,8 @@ quiz:
   type: identification
 worked_problems:
 - id: w1
-  problem: A 0.25 kg ball strikes a wall horizontally at 10 m/s and rebounds straight back at 8.0 m/s. If the contact time is 0.020 s, find the change in momentum and the average force
-    exerted by the wall on the ball.
+  problem: A 0.25 kg ball strikes a wall horizontally at 10 m/s and rebounds straight back at 8.0 m/s. If the contact time is 0.020 s, find the change in momentum and the average
+    force exerted by the wall on the ball.
   given: m = 0.25 kg, v_i = +10 m/s toward wall, v_f = -8.0 m/s away from wall, Delta t = 0.020 s
   required: Delta p and F_avg
   steps:
@@ -852,7 +858,8 @@ worked_problems:
 
     '
 - id: w2
-  problem: A 20,000 kg railcar moving at 3.0 m/s east couples with a stationary 10,000 kg railcar. Find the common speed after coupling and the kinetic energy lost during the coupling.
+  problem: A 20,000 kg railcar moving at 3.0 m/s east couples with a stationary 10,000 kg railcar. Find the common speed after coupling and the kinetic energy lost during the
+    coupling.
   given: m1 = 20,000 kg, v1_i = 3.0 m/s east, m2 = 10,000 kg, v2_i = 0 m/s
   required: Common speed v_f and kinetic energy loss Delta KE
   steps:
@@ -896,12 +903,12 @@ contexts:
 - review_college
 capabilities:
   assessments: true
-version: 2026.12.16-r3
+version: 2026.12.16-r4
 curriculum_code: HALLWENG independent review
 semester: Flexible review
-minutes: 25
-verification_scope: Editorial build and structural checks only
-changelog: Expanded review and checks
+minutes: 18
+verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
+changelog: Extended applications, reasoning and glossary
 ---
 
 ## Overview
@@ -930,28 +937,22 @@ Special 1D elastic case: if equal masses collide elastically in one dimension, t
 - **Conservation of linear momentum:** `m1*v1_i + m2*v2_i = m1*v1_f + m2*v2_f` — use along an isolated collision axis.
 - **Perfectly inelastic common velocity:** `v_f = (m1*v1_i + m2*v2_i) / (m1 + m2)` — use when objects stick together.
 
-## Applied extension · Impulse
+## Two carts share one velocity
 
-## How the model works
+Take east as positive. A two-kilogram cart travels east at five meters per second. A three-kilogram cart travels west at two meters per second. They couple during a brief encounter on a level track. Assume the net external horizontal impulse on the pair is negligible over the contact interval.
 
-The area under a force versus time graph measures momentum change. A constant force makes that area rectangular.
+The first momentum is 2 × 5 = 10 kilogram meters per second. The second is 3 × (−2) = −6 in the same units. Adding the signed momenta gives four kilogram meters per second east. Because the carts move together afterward, their combined momentum is five kilograms times their shared velocity. Dividing four by five yields 0.8 meter per second east.
 
-Use **Force impulse** when the requested quantity is the eastward impulse in N s. x = constant eastward net force in N. y = contact time in s. Recall the meaning of {{Contact interval|Duration of the interaction}} before using the model.
+A tempting calculation adds both initial momentum magnitudes and divides sixteen by five. That predicts 3.2 meters per second east and requires an extra twelve kilogram meters per second of external impulse. Nothing in this model supplies it. An explicit positive direction makes the inconsistency visible.
 
-## Compare two decisions
+## Inspect each cart separately
 
-With x = 6 and y = 3, the calculation gives `6 × 3 = 18`. Hold y at 3 and raise x to 7. The result becomes `7 × 3 = 21`. The change attributable to this one input under the stated model is **3**. If both inputs vary at once, this comparison no longer isolates x.
+The first cart ends with momentum 2 × 0.8 = 1.6. Its impulse equals 1.6 − 10 = −8.4 newton seconds. The second cart ends with momentum 3 × 0.8 = 2.4. Its impulse is 2.4 − (−6) = 8.4 newton seconds. The impulses cancel for the pair even though each cart changes motion substantially.
 
-## Trap to avoid
+Suppose contact lasts 0.12 second. Divide each impulse by that duration to obtain average forces of −70 and +70 newtons. These values describe the averages during the encounter. The maximum force cannot be recovered from the impulse and time alone because several different force histories can have the same area.
 
-An impulse is a change in momentum. Add the initial momentum to find the final value.
+## Account for the kinetic energy
 
-## Independent check
+The initial kinetic energies are 0.5 × 2 × 25 = 25 joules and 0.5 × 3 × 4 = 6 joules. The system begins with 31 joules of kinetic energy. The coupled carts have 0.5 × 5 × 0.8² = 1.6 joules afterward. The decrease is 29.4 joules. Internal deformation, vibration and heating can account for a reduction in organized motion.
 
-Use x = 8 and y = 4, then exchange the two values. Predict whether the result changes before calculating.
-
-- First case gives `8 × 4 = 32`.
-- Exchanged values give `4 × 8 = 32`.
-- The two numerical results agree here. The input labels still specify different roles.
-
-Round once at the end of a calculation. Report the requested unit in written work. For the numerical drills enter the number alone.
+What remains unchanged is the center-of-mass velocity. Initially the total momentum divided by total mass gives 4/5 meter per second. After coupling, that velocity describes both carts. In a different collision where the carts separate, the same system balance still constrains their final velocities. One equation alone would then leave two unknowns. Seek another physical condition before predicting both results.

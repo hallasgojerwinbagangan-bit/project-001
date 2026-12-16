@@ -2,15 +2,13 @@
 id: stats-sampling-hypothesis
 subject: Statistics and Probability
 title: Sampling and Introduction to Hypothesis Testing
-summary: Compute standard errors and confidence intervals, formulate null and alternative hypotheses, distinguish Type I and Type II errors, and conduct a one-sample z-test. Independent
-  observations contribute variance additively. Averaging n of them divides the variance by n, so the standard deviation falls by its square root. Use this model to find the standard
-  error of the sample mean.
+summary: Compute standard errors and confidence intervals, formulate null and alternative hypotheses, distinguish Type I and Type II errors, and conduct a one-sample z-test.
+  Independent observations contribute variance additively. Averaging n of them divides the variance by n, so the standard deviation falls by its square root. Use this model
+  to find the standard error of the sample mean.
 objectives:
 - Compute the standard error of the sample mean and construct a confidence interval.
 - State null and alternative hypotheses for a population mean and distinguish Type I from Type II errors.
-- Explain how precision enters the model.
-- Calculate the standard error of the sample mean.
-- Separate an input change from a change in the assumptions.
+- Defend an interval estimate and distinguish lack of precision from bias in the sampling frame.
 prerequisites:
 - stats-descriptive
 - stats-normal-zscores
@@ -48,6 +46,13 @@ key_terms:
   definition: The probability of observing a test statistic at least as extreme as the computed value, assuming the null hypothesis is true.
 - term: Precision
   definition: Degree to which repeated estimates cluster.
+- term: Sampling frame
+  definition: The list or mechanism through which a population can be reached. People missing from the frame cannot enter a simple random sample drawn exclusively from it.
+- term: Type II error
+  definition: Failure to reject a null hypothesis when the specified alternative holds. Its probability depends on the true effect, variability, design and rejection rule.
+- term: Margin of error
+  definition: Critical multiplier times the relevant standard error in a symmetric interval. It measures sampling uncertainty under assumptions and omits systematic measurement
+    bias.
 quiz:
 - id: q1
   difficulty: easy
@@ -58,8 +63,8 @@ quiz:
   - C. 2.5
   - D. 10.0
   answer: A
-  explanation: 'A is correct because SE = sigma / sqrt(n) = 10 / sqrt(25) = 10 / 5 = 2.0. B multiplies instead of divides. C takes the square root of sigma or n incorrectly. D reports
-    the population standard deviation instead of the standard error.
+  explanation: 'A is correct because SE = sigma / sqrt(n) = 10 / sqrt(25) = 10 / 5 = 2.0. B multiplies instead of divides. C takes the square root of sigma or n incorrectly.
+    D reports the population standard deviation instead of the standard error.
 
     '
 - id: q2
@@ -71,8 +76,8 @@ quiz:
   - C. Rejecting H0 when H0 is false.
   - D. Failing to reject H0 when H0 is true.
   answer: B
-  explanation: 'B is correct because a Type I error is a false positive: rejecting the null hypothesis when it is actually true. A describes a Type II error (false negative). C is a
-    correct decision. D is also a correct decision (true negative).
+  explanation: 'B is correct because a Type I error is a false positive: rejecting the null hypothesis when it is actually true. A describes a Type II error (false negative).
+    C is a correct decision. D is also a correct decision (true negative).
 
     '
 - id: q3
@@ -84,8 +89,8 @@ quiz:
   - C. A correct decision.
   - D. Increasing the sample size.
   answer: A
-  explanation: 'A is correct because rejecting a batch that actually meets the standard means rejecting a true H0, which is a Type I error. B occurs when a defective batch fails to be
-    rejected. C is wrong because the good batch was wrongly rejected. D is a procedural option, not an error classification.
+  explanation: 'A is correct because rejecting a batch that actually meets the standard means rejecting a true H0, which is a Type I error. B occurs when a defective batch
+    fails to be rejected. C is wrong because the good batch was wrongly rejected. D is a procedural option, not an error classification.
 
     '
 - id: q4
@@ -97,8 +102,8 @@ quiz:
   - C. Accept H0 as definitely true.
   - D. Increase alpha to 0.01.
   answer: B
-  explanation: 'B is correct because the decision rule is to reject H0 whenever p-value <= alpha; here 0.03 <= 0.05. A reverses the decision rule. C misunderstands hypothesis testing:
-    we never prove H0 is definitely true. D lowers the threshold, which would weaken the evidence against H0.
+  explanation: 'B is correct because the decision rule is to reject H0 whenever p-value <= alpha; here 0.03 <= 0.05. A reverses the decision rule. C misunderstands hypothesis
+    testing: we never prove H0 is definitely true. D lowers the threshold, which would weaken the evidence against H0.
 
     '
 - id: q5
@@ -110,28 +115,28 @@ quiz:
   - C. A distribution identical to the raw population values.
   - D. A distribution with standard deviation equal to sigma.
   answer: B
-  explanation: 'B is correct because the Central Limit Theorem states that sample means tend toward normality as n increases, even if the population is skewed or non-normal. A is false
-    for sample means. C confuses the sampling distribution with the individual raw data. D ignores the 1/sqrt(n) reduction in standard error.
+  explanation: 'B is correct because the Central Limit Theorem states that sample means tend toward normality as n increases, even if the population is skewed or non-normal.
+    A is false for sample means. C confuses the sampling distribution with the individual raw data. D ignores the 1/sqrt(n) reduction in standard error.
 
     '
 - id: q6
   difficulty: hard
-  question: A machine fills bottles with mean mu_0 = 50 mL under H0. A sample of n = 16 bottles has mean x_bar = 52 mL. Assume sigma = 4 mL and a two-tailed critical value z = +/-1.96
-    at alpha = 0.05. What is the test statistic and decision?
+  question: A machine fills bottles with mean mu_0 = 50 mL under H0. A sample of n = 16 bottles has mean x_bar = 52 mL. Assume sigma = 4 mL and a two-tailed critical value
+    z = +/-1.96 at alpha = 0.05. What is the test statistic and decision?
   choices:
   - A. z = 2.00; reject H0
   - B. z = 0.50; fail to reject H0
   - C. z = 8.00; reject H0
   - D. z = 1.50; fail to reject H0
   answer: A
-  explanation: 'A is correct because SE = 4 / sqrt(16) = 1.0, and z = (52 - 50) / 1.0 = 2.00. Since |2.00| > 1.96, H0 is rejected at alpha = 0.05. B divides by sigma instead of standard
-    error (2/4 = 0.50). C forgets to divide by sqrt(n) or uses wrong variance units. D miscalculates the standard error.
+  explanation: 'A is correct because SE = 4 / sqrt(16) = 1.0, and z = (52 - 50) / 1.0 = 2.00. Since |2.00| > 1.96, H0 is rejected at alpha = 0.05. B divides by sigma instead
+    of standard error (2/4 = 0.50). C forgets to divide by sqrt(n) or uses wrong variance units. D miscalculates the standard error.
 
     '
 - id: model-1
   difficulty: easy
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. Use x = 8 and y = 2. Give the number only, rounded
-    to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. Use x = 8 and y = 2. Give the number
+    only, rounded to three decimal places if needed.
   answer: B
   explanation: Standard error of a mean. R = x/y. 8/2 = 4
   concept: Standard error of a mean
@@ -143,8 +148,8 @@ quiz:
   - D. 10
 - id: model-2
   difficulty: easy
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. Use x = 9 and y = 4. Give the number only, rounded
-    to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. Use x = 9 and y = 4. Give the number
+    only, rounded to three decimal places if needed.
   answer: D
   explanation: Standard error of a mean. R = x/y. 9/4 = 2.25
   concept: Standard error of a mean
@@ -156,8 +161,8 @@ quiz:
   - D. 2.25
 - id: model-3
   difficulty: easy
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. Use x = 4 and y = 9. Give the number only, rounded
-    to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. Use x = 4 and y = 9. Give the number
+    only, rounded to three decimal places if needed.
   answer: C
   explanation: Standard error of a mean. R = x/y. 4/9 = 0.444
   concept: Standard error of a mean
@@ -169,8 +174,8 @@ quiz:
   - D. -0.556
 - id: model-4
   difficulty: easy
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. Use x = 6 and y = 2. Give the number only, rounded
-    to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. Use x = 6 and y = 2. Give the number
+    only, rounded to three decimal places if needed.
   answer: B
   explanation: Standard error of a mean. R = x/y. 6/2 = 3
   concept: Standard error of a mean
@@ -182,8 +187,8 @@ quiz:
   - D. 0.333
 - id: model-5
   difficulty: easy
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. Use x = 6 and y = 8. Give the number only, rounded
-    to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. Use x = 6 and y = 8. Give the number
+    only, rounded to three decimal places if needed.
   answer: D
   explanation: Standard error of a mean. R = x/y. 6/8 = 0.75
   concept: Standard error of a mean
@@ -195,8 +200,8 @@ quiz:
   - D. 0.75
 - id: model-6
   difficulty: easy
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. Use x = 9 and y = 2. Give the number only, rounded
-    to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. Use x = 9 and y = 2. Give the number
+    only, rounded to three decimal places if needed.
   answer: C
   explanation: Standard error of a mean. R = x/y. 9/2 = 4.5
   concept: Standard error of a mean
@@ -208,8 +213,8 @@ quiz:
   - D. 11
 - id: model-7
   difficulty: easy
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. Use x = 7 and y = 3. Give the number only, rounded
-    to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. Use x = 7 and y = 3. Give the number
+    only, rounded to three decimal places if needed.
   answer: D
   explanation: Standard error of a mean. R = x/y. 7/3 = 2.333
   concept: Standard error of a mean
@@ -221,8 +226,8 @@ quiz:
   - D. 2.333
 - id: model-8
   difficulty: easy
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. Use x = 6 and y = 4. Give the number only, rounded
-    to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. Use x = 6 and y = 4. Give the number
+    only, rounded to three decimal places if needed.
   answer: D
   explanation: Standard error of a mean. R = x/y. 6/4 = 1.5
   concept: Standard error of a mean
@@ -234,8 +239,8 @@ quiz:
   - D. 1.5
 - id: model-9
   difficulty: easy
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. Use x = 6 and y = 7. Give the number only, rounded
-    to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. Use x = 6 and y = 7. Give the number
+    only, rounded to three decimal places if needed.
   answer: B
   explanation: Standard error of a mean. R = x/y. 6/7 = 0.857
   concept: Standard error of a mean
@@ -247,8 +252,8 @@ quiz:
   - D. 1.167
 - id: model-10
   difficulty: easy
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. Use x = 1 and y = 7. Give the number only, rounded
-    to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. Use x = 1 and y = 7. Give the number
+    only, rounded to three decimal places if needed.
   answer: C
   explanation: Standard error of a mean. R = x/y. 1/7 = 0.143
   concept: Standard error of a mean
@@ -260,8 +265,8 @@ quiz:
   - D. 7
 - id: model-11
   difficulty: medium
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 9. The original x of 4 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 9. The original x of
+    4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: D
   explanation: Standard error of a mean. R = x/y. Correct x to 4 − 2 = 2. Then 2/9 = 0.222.
   concept: Standard error of a mean
@@ -273,8 +278,8 @@ quiz:
   - D. 0.222
 - id: model-12
   difficulty: medium
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 1. The original x of 6 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 1. The original x of
+    6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: C
   explanation: Standard error of a mean. R = x/y. Correct x to 6 − 2 = 4. Then 4/1 = 4.
   concept: Standard error of a mean
@@ -286,8 +291,8 @@ quiz:
   - D. 8
 - id: model-13
   difficulty: medium
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 4. The original x of 5 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 4. The original x of
+    5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: D
   explanation: Standard error of a mean. R = x/y. Correct x to 5 − 2 = 3. Then 3/4 = 0.75.
   concept: Standard error of a mean
@@ -299,8 +304,8 @@ quiz:
   - D. 0.75
 - id: model-14
   difficulty: medium
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 5. The original x of 8 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 5. The original x of
+    8 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: A
   explanation: Standard error of a mean. R = x/y. Correct x to 8 − 2 = 6. Then 6/5 = 1.2.
   concept: Standard error of a mean
@@ -312,8 +317,8 @@ quiz:
   - D. 11
 - id: model-15
   difficulty: medium
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 4. The original x of 4 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 4. The original x of
+    4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: C
   explanation: Standard error of a mean. R = x/y. Correct x to 4 − 2 = 2. Then 2/4 = 0.5.
   concept: Standard error of a mean
@@ -325,8 +330,8 @@ quiz:
   - D. 1
 - id: model-16
   difficulty: medium
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 2. The original x of 4 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 2. The original x of
+    4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: B
   explanation: Standard error of a mean. R = x/y. Correct x to 4 − 2 = 2. Then 2/2 = 1.
   concept: Standard error of a mean
@@ -338,8 +343,8 @@ quiz:
   - D. 0
 - id: model-17
   difficulty: medium
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 6. The original x of 6 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 6. The original x of
+    6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: B
   explanation: Standard error of a mean. R = x/y. Correct x to 6 − 2 = 4. Then 4/6 = 0.667.
   concept: Standard error of a mean
@@ -351,8 +356,8 @@ quiz:
   - D. 1
 - id: model-18
   difficulty: medium
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 5. The original x of 6 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 5. The original x of
+    6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: B
   explanation: Standard error of a mean. R = x/y. Correct x to 6 − 2 = 4. Then 4/5 = 0.8.
   concept: Standard error of a mean
@@ -364,8 +369,8 @@ quiz:
   - D. 1.2
 - id: model-19
   difficulty: medium
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 8. The original x of 9 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 8. The original x of
+    9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: A
   explanation: Standard error of a mean. R = x/y. Correct x to 9 − 2 = 7. Then 7/8 = 0.875.
   concept: Standard error of a mean
@@ -377,8 +382,8 @@ quiz:
   - D. 1.125
 - id: model-20
   difficulty: medium
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 2. The original x of 7 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 2. The original x of
+    7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: B
   explanation: Standard error of a mean. R = x/y. Correct x to 7 − 2 = 5. Then 5/2 = 2.5.
   concept: Standard error of a mean
@@ -390,8 +395,8 @@ quiz:
   - D. 7
 - id: model-21
   difficulty: medium
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 1. The original x of 9 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 1. The original x of
+    9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: B
   explanation: Standard error of a mean. R = x/y. Correct x to 9 − 2 = 7. Then 7/1 = 7.
   concept: Standard error of a mean
@@ -403,8 +408,8 @@ quiz:
   - D. 6
 - id: model-22
   difficulty: medium
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 1. The original x of 8 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 1. The original x of
+    8 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: A
   explanation: Standard error of a mean. R = x/y. Correct x to 8 − 2 = 6. Then 6/1 = 6.
   concept: Standard error of a mean
@@ -416,8 +421,8 @@ quiz:
   - D. 0.167
 - id: model-23
   difficulty: medium
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 4. The original x of 9 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 4. The original x of
+    9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: C
   explanation: Standard error of a mean. R = x/y. Correct x to 9 − 2 = 7. Then 7/4 = 1.75.
   concept: Standard error of a mean
@@ -429,8 +434,8 @@ quiz:
   - D. 2.25
 - id: model-24
   difficulty: medium
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 2. The original x of 9 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 2. The original x of
+    9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: D
   explanation: Standard error of a mean. R = x/y. Correct x to 9 − 2 = 7. Then 7/2 = 3.5.
   concept: Standard error of a mean
@@ -442,8 +447,8 @@ quiz:
   - D. 3.5
 - id: model-25
   difficulty: medium
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 7. The original x of 4 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 7. The original x of
+    4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: C
   explanation: Standard error of a mean. R = x/y. Correct x to 4 − 2 = 2. Then 2/7 = 0.286.
   concept: Standard error of a mean
@@ -455,8 +460,8 @@ quiz:
   - D. 9
 - id: model-26
   difficulty: medium
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 7. The original x of 9 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 7. The original x of
+    9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: C
   explanation: Standard error of a mean. R = x/y. Correct x to 9 − 2 = 7. Then 7/7 = 1.
   concept: Standard error of a mean
@@ -468,8 +473,8 @@ quiz:
   - D. 4
 - id: model-27
   difficulty: medium
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 2. The original x of 5 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 2. The original x of
+    5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: B
   explanation: Standard error of a mean. R = x/y. Correct x to 5 − 2 = 3. Then 3/2 = 1.5.
   concept: Standard error of a mean
@@ -481,8 +486,8 @@ quiz:
   - D. 4.5
 - id: model-28
   difficulty: medium
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 8. The original x of 10 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 8. The original x of
+    10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: D
   explanation: Standard error of a mean. R = x/y. Correct x to 10 − 2 = 8. Then 8/8 = 1.
   concept: Standard error of a mean
@@ -494,8 +499,8 @@ quiz:
   - D. 1
 - id: model-29
   difficulty: medium
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 8. The original x of 6 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 8. The original x of
+    6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: C
   explanation: Standard error of a mean. R = x/y. Correct x to 6 − 2 = 4. Then 4/8 = 0.5.
   concept: Standard error of a mean
@@ -507,8 +512,8 @@ quiz:
   - D. 0.75
 - id: model-30
   difficulty: medium
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 3. The original x of 5 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 3. The original x of
+    5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: D
   explanation: Standard error of a mean. R = x/y. Correct x to 5 − 2 = 3. Then 3/3 = 1.
   concept: Standard error of a mean
@@ -520,8 +525,8 @@ quiz:
   - D. 1
 - id: model-31
   difficulty: medium
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 8. The original x of 3 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 8. The original x of
+    3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: '0.125'
   explanation: Standard error of a mean. R = x/y. Correct x to 3 − 2 = 1. Then 1/8 = 0.125.
   concept: Standard error of a mean
@@ -529,8 +534,8 @@ quiz:
   type: identification
 - id: model-32
   difficulty: medium
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 5. The original x of 7 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 5. The original x of
+    7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: '1'
   explanation: Standard error of a mean. R = x/y. Correct x to 7 − 2 = 5. Then 5/5 = 1.
   concept: Standard error of a mean
@@ -538,8 +543,8 @@ quiz:
   type: identification
 - id: model-33
   difficulty: medium
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 7. The original x of 7 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 7. The original x of
+    7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: '0.714'
   explanation: Standard error of a mean. R = x/y. Correct x to 7 − 2 = 5. Then 5/7 = 0.714.
   concept: Standard error of a mean
@@ -547,8 +552,8 @@ quiz:
   type: identification
 - id: model-34
   difficulty: medium
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 6. The original x of 10 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 6. The original x of
+    10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: '1.333'
   explanation: Standard error of a mean. R = x/y. Correct x to 10 − 2 = 8. Then 8/6 = 1.333.
   concept: Standard error of a mean
@@ -556,8 +561,8 @@ quiz:
   type: identification
 - id: model-35
   difficulty: medium
-  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 3. The original x of 10 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. The recorded y is 3. The original x of
+    10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: '2.667'
   explanation: Standard error of a mean. R = x/y. Correct x to 10 − 2 = 8. Then 8/3 = 2.667.
   concept: Standard error of a mean
@@ -565,8 +570,8 @@ quiz:
   type: identification
 - id: model-36
   difficulty: hard
-  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A uses (2, 3)
-    and B uses (1, 2) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A
+    uses (2, 3) and B uses (1, 2) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-0.167'
   explanation: Standard error of a mean. R = x/y. A gives 2/3 = 0.667. B gives 1/2 = 0.5. Subtract using unrounded values to obtain -0.167.
   concept: Change across cases
@@ -574,8 +579,8 @@ quiz:
   type: identification
 - id: model-37
   difficulty: hard
-  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A uses (3, 8)
-    and B uses (1, 9) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A
+    uses (3, 8) and B uses (1, 9) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-0.264'
   explanation: Standard error of a mean. R = x/y. A gives 3/8 = 0.375. B gives 1/9 = 0.111. Subtract using unrounded values to obtain -0.264.
   concept: Change across cases
@@ -583,8 +588,8 @@ quiz:
   type: identification
 - id: model-38
   difficulty: hard
-  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A uses (1, 6)
-    and B uses (9, 3) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A
+    uses (1, 6) and B uses (9, 3) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '2.833'
   explanation: Standard error of a mean. R = x/y. A gives 1/6 = 0.167. B gives 9/3 = 3. Subtract using unrounded values to obtain 2.833.
   concept: Change across cases
@@ -592,8 +597,8 @@ quiz:
   type: identification
 - id: model-39
   difficulty: hard
-  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A uses (3, 1)
-    and B uses (9, 6) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A
+    uses (3, 1) and B uses (9, 6) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-1.5'
   explanation: Standard error of a mean. R = x/y. A gives 3/1 = 3. B gives 9/6 = 1.5. Subtract using unrounded values to obtain -1.5.
   concept: Change across cases
@@ -601,8 +606,8 @@ quiz:
   type: identification
 - id: model-40
   difficulty: hard
-  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A uses (8, 1)
-    and B uses (2, 6) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A
+    uses (8, 1) and B uses (2, 6) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-7.667'
   explanation: Standard error of a mean. R = x/y. A gives 8/1 = 8. B gives 2/6 = 0.333. Subtract using unrounded values to obtain -7.667.
   concept: Change across cases
@@ -610,8 +615,8 @@ quiz:
   type: identification
 - id: model-41
   difficulty: hard
-  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A uses (3, 7)
-    and B uses (6, 6) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A
+    uses (3, 7) and B uses (6, 6) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '0.571'
   explanation: Standard error of a mean. R = x/y. A gives 3/7 = 0.429. B gives 6/6 = 1. Subtract using unrounded values to obtain 0.571.
   concept: Change across cases
@@ -619,8 +624,8 @@ quiz:
   type: identification
 - id: model-42
   difficulty: hard
-  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A uses (8, 4)
-    and B uses (1, 1) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A
+    uses (8, 4) and B uses (1, 1) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-1'
   explanation: Standard error of a mean. R = x/y. A gives 8/4 = 2. B gives 1/1 = 1. Subtract using unrounded values to obtain -1.
   concept: Change across cases
@@ -628,8 +633,8 @@ quiz:
   type: identification
 - id: model-43
   difficulty: hard
-  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A uses (2, 8)
-    and B uses (5, 3) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A
+    uses (2, 8) and B uses (5, 3) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '1.417'
   explanation: Standard error of a mean. R = x/y. A gives 2/8 = 0.25. B gives 5/3 = 1.667. Subtract using unrounded values to obtain 1.417.
   concept: Change across cases
@@ -637,8 +642,8 @@ quiz:
   type: identification
 - id: model-44
   difficulty: hard
-  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A uses (5, 6)
-    and B uses (9, 9) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A
+    uses (5, 6) and B uses (9, 9) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '0.167'
   explanation: Standard error of a mean. R = x/y. A gives 5/6 = 0.833. B gives 9/9 = 1. Subtract using unrounded values to obtain 0.167.
   concept: Change across cases
@@ -646,8 +651,8 @@ quiz:
   type: identification
 - id: model-45
   difficulty: hard
-  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A uses (3, 5)
-    and B uses (5, 8) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A
+    uses (3, 5) and B uses (5, 8) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '0.025'
   explanation: Standard error of a mean. R = x/y. A gives 3/5 = 0.6. B gives 5/8 = 0.625. Subtract using unrounded values to obtain 0.025.
   concept: Change across cases
@@ -655,8 +660,8 @@ quiz:
   type: identification
 - id: model-46
   difficulty: hard
-  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A uses (4, 3)
-    and B uses (7, 6) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A
+    uses (4, 3) and B uses (7, 6) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-0.167'
   explanation: Standard error of a mean. R = x/y. A gives 4/3 = 1.333. B gives 7/6 = 1.167. Subtract using unrounded values to obtain -0.167.
   concept: Change across cases
@@ -664,8 +669,8 @@ quiz:
   type: identification
 - id: model-47
   difficulty: hard
-  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A uses (5, 9)
-    and B uses (7, 5) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A
+    uses (5, 9) and B uses (7, 5) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '0.844'
   explanation: Standard error of a mean. R = x/y. A gives 5/9 = 0.556. B gives 7/5 = 1.4. Subtract using unrounded values to obtain 0.844.
   concept: Change across cases
@@ -673,8 +678,8 @@ quiz:
   type: identification
 - id: model-48
   difficulty: hard
-  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A uses (4, 4)
-    and B uses (3, 9) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A
+    uses (4, 4) and B uses (3, 9) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-0.667'
   explanation: Standard error of a mean. R = x/y. A gives 4/4 = 1. B gives 3/9 = 0.333. Subtract using unrounded values to obtain -0.667.
   concept: Change across cases
@@ -682,8 +687,8 @@ quiz:
   type: identification
 - id: model-49
   difficulty: hard
-  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A uses (1, 2)
-    and B uses (9, 5) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A
+    uses (1, 2) and B uses (9, 5) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '1.3'
   explanation: Standard error of a mean. R = x/y. A gives 1/2 = 0.5. B gives 9/5 = 1.8. Subtract using unrounded values to obtain 1.3.
   concept: Change across cases
@@ -691,8 +696,8 @@ quiz:
   type: identification
 - id: model-50
   difficulty: hard
-  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A uses (1, 9)
-    and B uses (8, 7) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A
+    uses (1, 9) and B uses (8, 7) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '1.032'
   explanation: Standard error of a mean. R = x/y. A gives 1/9 = 0.111. B gives 8/7 = 1.143. Subtract using unrounded values to obtain 1.032.
   concept: Change across cases
@@ -700,8 +705,8 @@ quiz:
   type: identification
 - id: model-51
   difficulty: hard
-  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A uses (9, 3)
-    and B uses (9, 1) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A
+    uses (9, 3) and B uses (9, 1) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '6'
   explanation: Standard error of a mean. R = x/y. A gives 9/3 = 3. B gives 9/1 = 9. Subtract using unrounded values to obtain 6.
   concept: Change across cases
@@ -709,8 +714,8 @@ quiz:
   type: identification
 - id: model-52
   difficulty: hard
-  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A uses (9, 6)
-    and B uses (5, 1) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A
+    uses (9, 6) and B uses (5, 1) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '3.5'
   explanation: Standard error of a mean. R = x/y. A gives 9/6 = 1.5. B gives 5/1 = 5. Subtract using unrounded values to obtain 3.5.
   concept: Change across cases
@@ -718,8 +723,8 @@ quiz:
   type: identification
 - id: model-53
   difficulty: hard
-  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A uses (2, 6)
-    and B uses (8, 9) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A
+    uses (2, 6) and B uses (8, 9) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '0.556'
   explanation: Standard error of a mean. R = x/y. A gives 2/6 = 0.333. B gives 8/9 = 0.889. Subtract using unrounded values to obtain 0.556.
   concept: Change across cases
@@ -727,8 +732,8 @@ quiz:
   type: identification
 - id: model-54
   difficulty: hard
-  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A uses (6, 6)
-    and B uses (2, 1) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A
+    uses (6, 6) and B uses (2, 1) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '1'
   explanation: Standard error of a mean. R = x/y. A gives 6/6 = 1. B gives 2/1 = 2. Subtract using unrounded values to obtain 1.
   concept: Change across cases
@@ -736,8 +741,8 @@ quiz:
   type: identification
 - id: model-55
   difficulty: hard
-  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A uses (1, 1)
-    and B uses (4, 2) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A
+    uses (1, 1) and B uses (4, 2) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '1'
   explanation: Standard error of a mean. R = x/y. A gives 1/1 = 1. B gives 4/2 = 2. Subtract using unrounded values to obtain 1.
   concept: Change across cases
@@ -745,8 +750,8 @@ quiz:
   type: identification
 - id: model-56
   difficulty: hard
-  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A uses (5, 3)
-    and B uses (1, 3) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A
+    uses (5, 3) and B uses (1, 3) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-1.333'
   explanation: Standard error of a mean. R = x/y. A gives 5/3 = 1.667. B gives 1/3 = 0.333. Subtract using unrounded values to obtain -1.333.
   concept: Change across cases
@@ -754,8 +759,8 @@ quiz:
   type: identification
 - id: model-57
   difficulty: hard
-  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A uses (9, 9)
-    and B uses (7, 9) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A
+    uses (9, 9) and B uses (7, 9) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-0.222'
   explanation: Standard error of a mean. R = x/y. A gives 9/9 = 1. B gives 7/9 = 0.778. Subtract using unrounded values to obtain -0.222.
   concept: Change across cases
@@ -763,8 +768,8 @@ quiz:
   type: identification
 - id: model-58
   difficulty: hard
-  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A uses (5, 8)
-    and B uses (6, 9) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A
+    uses (5, 8) and B uses (6, 9) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '0.042'
   explanation: Standard error of a mean. R = x/y. A gives 5/8 = 0.625. B gives 6/9 = 0.667. Subtract using unrounded values to obtain 0.042.
   concept: Change across cases
@@ -772,8 +777,8 @@ quiz:
   type: identification
 - id: model-59
   difficulty: hard
-  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A uses (7, 6)
-    and B uses (2, 5) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A
+    uses (7, 6) and B uses (2, 5) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-0.767'
   explanation: Standard error of a mean. R = x/y. A gives 7/6 = 1.167. B gives 2/5 = 0.4. Subtract using unrounded values to obtain -0.767.
   concept: Change across cases
@@ -781,8 +786,8 @@ quiz:
   type: identification
 - id: model-60
   difficulty: hard
-  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A uses (7, 5)
-    and B uses (1, 4) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A
+    uses (7, 5) and B uses (1, 4) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-1.15'
   explanation: Standard error of a mean. R = x/y. A gives 7/5 = 1.4. B gives 1/4 = 0.25. Subtract using unrounded values to obtain -1.15.
   concept: Change across cases
@@ -790,8 +795,8 @@ quiz:
   type: identification
 - id: model-61
   difficulty: hard
-  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A uses (3, 9)
-    and B uses (5, 4) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A
+    uses (3, 9) and B uses (5, 4) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '0.917'
   explanation: Standard error of a mean. R = x/y. A gives 3/9 = 0.333. B gives 5/4 = 1.25. Subtract using unrounded values to obtain 0.917.
   concept: Change across cases
@@ -799,8 +804,8 @@ quiz:
   type: identification
 - id: model-62
   difficulty: hard
-  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A uses (9, 5)
-    and B uses (8, 5) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A
+    uses (9, 5) and B uses (8, 5) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-0.2'
   explanation: Standard error of a mean. R = x/y. A gives 9/5 = 1.8. B gives 8/5 = 1.6. Subtract using unrounded values to obtain -0.2.
   concept: Change across cases
@@ -808,8 +813,8 @@ quiz:
   type: identification
 - id: model-63
   difficulty: hard
-  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A uses (8, 7)
-    and B uses (3, 6) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A
+    uses (8, 7) and B uses (3, 6) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-0.643'
   explanation: Standard error of a mean. R = x/y. A gives 8/7 = 1.143. B gives 3/6 = 0.5. Subtract using unrounded values to obtain -0.643.
   concept: Change across cases
@@ -817,8 +822,8 @@ quiz:
   type: identification
 - id: model-64
   difficulty: hard
-  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A uses (9, 1)
-    and B uses (6, 3) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A
+    uses (9, 1) and B uses (6, 3) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-7'
   explanation: Standard error of a mean. R = x/y. A gives 9/1 = 9. B gives 6/3 = 2. Subtract using unrounded values to obtain -7.
   concept: Change across cases
@@ -826,8 +831,8 @@ quiz:
   type: identification
 - id: model-65
   difficulty: hard
-  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A uses (5, 1)
-    and B uses (9, 7) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the standard error of the sample mean, find the signed change from A to B. x = population standard deviation. y = square root of independent sample size. A
+    uses (5, 1) and B uses (9, 7) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-3.714'
   explanation: Standard error of a mean. R = x/y. A gives 5/1 = 5. B gives 9/7 = 1.286. Subtract using unrounded values to obtain -3.714.
   concept: Change across cases
@@ -835,8 +840,8 @@ quiz:
   type: identification
 worked_problems:
 - id: w1
-  problem: A packaging line fills bags with a known population standard deviation sigma = 8 g. A sample of n = 64 bags has mean x_bar = 250 g. Compute the standard error and a 95% confidence
-    interval for the mean, given z_0.025 = 1.96.
+  problem: A packaging line fills bags with a known population standard deviation sigma = 8 g. A sample of n = 64 bags has mean x_bar = 250 g. Compute the standard error and
+    a 95% confidence interval for the mean, given z_0.025 = 1.96.
   given: x_bar = 250 g, sigma = 8 g, n = 64, z = 1.96
   required: Standard error and 95% confidence interval
   steps:
@@ -850,8 +855,8 @@ worked_problems:
 
     '
 - id: w2
-  problem: 'A process is designed for a mean cycle time of 30 minutes (H0: mu = 30, Ha: mu != 30). A sample of n = 36 has mean x_bar = 32 minutes, with sigma = 6 minutes. Test at alpha
-    = 0.05 using critical z = +/-1.96.'
+  problem: 'A process is designed for a mean cycle time of 30 minutes (H0: mu = 30, Ha: mu != 30). A sample of n = 36 has mean x_bar = 32 minutes, with sigma = 6 minutes. Test
+    at alpha = 0.05 using critical z = +/-1.96.'
   given: mu_0 = 30, x_bar = 32, sigma = 6, n = 36, alpha = 0.05, z_crit = +/-1.96
   required: Test statistic z and hypothesis-test decision
   steps:
@@ -894,12 +899,12 @@ contexts:
 - college_broad
 capabilities:
   assessments: true
-version: 2026.12.16-r3
+version: 2026.12.16-r4
 curriculum_code: HALLWENG independent review
 semester: Flexible review
-minutes: 25
-verification_scope: Editorial build and structural checks only
-changelog: Expanded review and checks
+minutes: 19
+verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
+changelog: Extended applications, reasoning and glossary
 ---
 
 ## Overview
@@ -931,28 +936,30 @@ Errors can still occur when making decisions:
 - **One-sample z-test statistic:** `z = (x_bar - mu_0) / (sigma / sqrt(n))` — use to test a sample mean against hypothesized `mu_0`.
 - **Confidence interval for the mean:** `x_bar +/- z_(alpha/2) * (sigma / sqrt(n))` — use to estimate a plausible range for the population mean.
 
-## Applied extension · Sampling precision
+## The population can disappear before sampling begins
 
-## How the model works
+A campus office wants the average wait experienced by everyone requesting a document during a term. It randomly selects 36 completed transactions from a database. The sample mean is twelve minutes and the sample standard deviation is six minutes. The office is ready to publish an interval for everyone who requested a document.
 
-Independent observations contribute variance additively. Averaging n of them divides the variance by n, so the standard deviation falls by its square root.
+First ask what went into the database. Students who left before reaching the desk may have no completed transaction. A perfectly random draw from completed records then represents a narrower population. Increasing the number of selected receipts would improve precision for completed visits while still excluding people who abandoned the queue.
 
-Use **Standard error of a mean** when the requested quantity is the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. Recall the meaning of {{Precision|Degree to which repeated estimates cluster}} before using the model.
+Suppose the intended population is revised to completed transactions. Assume observations can be treated as independent, the sampled fraction is small and the distribution has no severe skew or influential outliers. The estimated standard error is the sample standard deviation divided by the square root of the sample size. Here it is 6/√36 = 6/6 = 1 minute.
 
-## Compare two decisions
+## Construct an interval with estimated spread
 
-With x = 6 and y = 3, the calculation gives `6/3 = 2`. Hold y at 3 and raise x to 7. The result becomes `7/3 = 2.333`. The change attributable to this one input under the stated model is **0.333**. If both inputs vary at once, this comparison no longer isolates x.
+With an unknown population standard deviation, a conventional two-sided 95 percent interval for the mean uses a Student t multiplier. There are 36 − 1 = 35 degrees of freedom. The 0.975 quantile is approximately 2.030. The upper tail contains 0.025 because the excluded five percent is split between two ends.
 
-## Trap to avoid
+Multiply 2.030 by the one-minute standard error. The margin is about 2.03 minutes. Subtract and add it to twelve to obtain approximately 9.97 to 14.03 minutes. The method has a long-run coverage interpretation under its assumptions. It does not predict that 95 percent of individual visitors will wait between those two numbers.
 
-Correlated observations can violate the independence assumption. Larger samples do not remove selection bias.
+Now test a proposed population mean of ten minutes against a two-sided alternative at the five percent level. The test statistic is (12 − 10)/1 = 2. Its magnitude falls slightly below 2.030. The test therefore fails to reject the proposed mean. Ten also lies just inside the interval. Retaining more digits matters in a case close to a decision boundary.
 
-## Independent check
+## What a larger sample could change
 
-Use x = 8 and y = 4, then exchange the two values. Predict whether the result changes before calculating.
+Imagine a second independent sample of 144 visits with exactly the same mean and standard deviation. The estimated standard error becomes 6/12 = 0.5 minute. Multiplying the sample size by four has halved the standard error. The standardized difference from ten is now (12 − 10)/0.5 = 4. The evidence against the same null value is stronger even though the estimated difference remains two minutes.
 
-- First case gives `8/4 = 2`.
-- Exchanged values give `4/8 = 0.5`.
-- The result changes. Keep each value attached to the correct label.
+Whether two minutes matters operationally depends on consequences. If the office handles many visits during a narrow break, two minutes per visit could matter greatly. A manager deciding between costly staffing options still needs arrival patterns and service capacity. A statistical threshold cannot supply those costs or preferences.
 
-Round once at the end of a calculation. Report the requested unit in written work. For the numerical drills enter the number alone.
+## A better collection plan
+
+Sample across morning and evening windows, define the start event before observing and record whether each selected request reaches completion. Use consistent rules for withdrawals. Where repeated visits by the same person or clustering within one outage are likely, account for that dependence in the design or analysis. Treating every transaction as independent can make an interval look artificially precise.
+
+When reporting the result, identify the population that actually entered the estimate, the point estimate, the interval and the main possible source of bias. The reader should be able to distinguish uncertainty that more observations could reduce from a coverage problem that calls for a different way to collect data.

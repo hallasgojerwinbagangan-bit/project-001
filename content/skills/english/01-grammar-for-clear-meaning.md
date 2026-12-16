@@ -3,14 +3,12 @@ id: skills-english-grammar-for-clear-meaning
 pillar: skills
 subject: English
 title: Grammar for clear meaning
-summary: Locate the finite verb and its subject before editing a sentence. A phrase between them can distract the eye. In The list of requests is ready, the singular head list controls
-  agreement.
+summary: A single verb can tell a reader whether one drawing or an entire set is ready for approval. Find the word controlling each verb, then check that the sentence assigns
+  the intended action to the right person. A grammatically complete sentence can still give the wrong instruction.
 objectives:
-- Explain subject–verb agreement in context.
-- Apply the practical sequence to a real situation.
-- Find the head → determine number → choose the finite verb
-- Distinguish subject head from finite verb.
-- Use evidence to compare modifier and fragment.
+- Locate the subject head when a plural noun intervenes.
+- Repair dependent clauses left standing alone and explain how the repair changes emphasis.
+- Use agreement and modifier placement to remove ambiguity in a handover message.
 prerequisites: []
 license: CC BY-NC-SA 4.0
 sources:
@@ -19,31 +17,35 @@ order: 1
 capabilities:
   assessments: true
 formulas:
-- name: Decision sequence
-  expr: Find the head → determine number → choose the finite verb
-  when: Use the steps to interpret an unfamiliar example before selecting its label.
-- name: Contrast check
-  expr: Detail → defining feature → strongest competing label
-  when: Use when two interpretations seem plausible. Name the feature that separates them.
+- name: Clause audit
+  expr: Subject head → finite verb → agreement → intended actor
+  when: Use when a long noun phrase or a relative clause stands between a subject and its verb.
 key_terms:
 - term: Subject–verb agreement
-  definition: Matching a verb form to its grammatical subject.
+  definition: The grammatical relationship between a subject and its finite verb. In the simple present, a third-person singular subject usually requires a different form from
+    a plural subject.
 - term: Subject head
-  definition: Central noun controlling agreement.
+  definition: The central word of a subject phrase. In “the box of receipts” the head is box, even though receipts stands closer to the following verb.
 - term: Finite verb
-  definition: Verb marked for tense or linked to subject agreement.
+  definition: The verb form carrying tense or serving as the finite auxiliary of a clause. In “has been checked” the form has marks present tense and singular agreement.
 - term: Modifier
-  definition: Word or phrase describing another expression.
+  definition: A word, phrase or clause giving more information about another expression. Moving it can change which person, object or action the reader understands it to describe.
 - term: Fragment
-  definition: Incomplete unit punctuated as a sentence.
+  definition: An incomplete construction presented as a full sentence. A dependent clause may contain a subject and a finite verb and still be a fragment in formal prose.
+- term: Independent clause
+  definition: A clause able to stand alone as a sentence. It can also be connected to another clause to express contrast, cause or sequence.
+- term: Subordinator
+  definition: A word such as although, because or when that introduces a dependent clause and signals its relationship to another idea.
+- term: Antecedent
+  definition: The expression to which a pronoun refers. Two equally plausible antecedents can cause confusion even when agreement is correct.
 quiz:
 - id: challenge-1
   type: identification
   difficulty: hard
   question: Choose is or are. Each of the submitted drawings ___ ready for checking. Give a one-word answer.
   answer: is
-  explanation: The subject head is each. Of the submitted drawings is a modifying phrase. The singular head requires the singular verb. The plural noun drawings is closer to the verb
-    but does not control it.
+  explanation: The subject head is each. Of the submitted drawings is a modifying phrase. The singular head requires the singular verb. The plural noun drawings is closer to
+    the verb but does not control it.
   variant: true
   concept: Grammar for clear meaning
 - id: case-mc-10
@@ -234,8 +236,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “In the report from Cebu, from Cebu describes report” Second, “In she walked, walked expresses past tense”
   answer: C
-  explanation: The defining feature of modifier is the following. Word or phrase describing another expression. The defining feature of finite verb is the following. Verb marked for
-    tense or linked to subject agreement.
+  explanation: The defining feature of modifier is the following. Word or phrase describing another expression. The defining feature of finite verb is the following. Verb marked
+    for tense or linked to subject agreement.
   concept: Modifier
   variant: true
   choices:
@@ -247,8 +249,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “In the stack of papers, stack controls agreement” Second, “Although the results looked promising.”
   answer: D
-  explanation: The defining feature of subject head is the following. Central noun controlling agreement. The defining feature of fragment is the following. Incomplete unit punctuated
-    as a sentence.
+  explanation: The defining feature of subject head is the following. Central noun controlling agreement. The defining feature of fragment is the following. Incomplete unit
+    punctuated as a sentence.
   concept: Subject head
   variant: true
   choices:
@@ -260,8 +262,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Because the office closed early.” Second, “In the team works, works marks present tense”
   answer: A
-  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence. The defining feature of finite verb is the following. Verb marked for tense
-    or linked to subject agreement.
+  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence. The defining feature of finite verb is the following. Verb marked
+    for tense or linked to subject agreement.
   concept: Fragment
   variant: true
   choices:
@@ -273,8 +275,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “In the box of files, box determines the number of the subject” Second, “Because the office closed early.”
   answer: A
-  explanation: The defining feature of subject head is the following. Central noun controlling agreement. The defining feature of fragment is the following. Incomplete unit punctuated
-    as a sentence.
+  explanation: The defining feature of subject head is the following. Central noun controlling agreement. The defining feature of fragment is the following. Incomplete unit
+    punctuated as a sentence.
   concept: Subject head
   variant: true
   choices:
@@ -286,8 +288,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “When the final bell rang.” Second, “In the red folder, red describes folder”
   answer: B
-  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence. The defining feature of modifier is the following. Word or phrase describing
-    another expression.
+  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence. The defining feature of modifier is the following. Word or phrase
+    describing another expression.
   concept: Fragment
   variant: true
   choices:
@@ -299,8 +301,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “In the stack of papers, stack controls agreement” Second, “Because the office closed early.”
   answer: D
-  explanation: The defining feature of subject head is the following. Central noun controlling agreement. The defining feature of fragment is the following. Incomplete unit punctuated
-    as a sentence.
+  explanation: The defining feature of subject head is the following. Central noun controlling agreement. The defining feature of fragment is the following. Incomplete unit
+    punctuated as a sentence.
   concept: Subject head
   variant: true
   choices:
@@ -312,8 +314,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “In he knows, knows agrees with he” Second, “In the stack of papers, stack controls agreement”
   answer: C
-  explanation: The defining feature of finite verb is the following. Verb marked for tense or linked to subject agreement. The defining feature of subject head is the following. Central
-    noun controlling agreement.
+  explanation: The defining feature of finite verb is the following. Verb marked for tense or linked to subject agreement. The defining feature of subject head is the following.
+    Central noun controlling agreement.
   concept: Finite verb
   variant: true
   choices:
@@ -325,8 +327,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “When the final bell rang.” Second, “In he knows, knows agrees with he”
   answer: D
-  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence. The defining feature of finite verb is the following. Verb marked for tense
-    or linked to subject agreement.
+  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence. The defining feature of finite verb is the following. Verb marked
+    for tense or linked to subject agreement.
   concept: Fragment
   variant: true
   choices:
@@ -338,8 +340,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “In she walked, walked expresses past tense” Second, “Because the office closed early.”
   answer: C
-  explanation: The defining feature of finite verb is the following. Verb marked for tense or linked to subject agreement. The defining feature of fragment is the following. Incomplete
-    unit punctuated as a sentence.
+  explanation: The defining feature of finite verb is the following. Verb marked for tense or linked to subject agreement. The defining feature of fragment is the following.
+    Incomplete unit punctuated as a sentence.
   concept: Finite verb
   variant: true
   choices:
@@ -351,8 +353,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “In the file on the desk, on the desk identifies the file” Second, “In the price of books, price controls agreement”
   answer: A
-  explanation: The defining feature of modifier is the following. Word or phrase describing another expression. The defining feature of subject head is the following. Central noun controlling
-    agreement.
+  explanation: The defining feature of modifier is the following. Word or phrase describing another expression. The defining feature of subject head is the following. Central
+    noun controlling agreement.
   concept: Modifier
   variant: true
   choices:
@@ -364,8 +366,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “In the red folder, red describes folder” Second, “In she walked, walked expresses past tense”
   answer: C
-  explanation: The defining feature of modifier is the following. Word or phrase describing another expression. The defining feature of finite verb is the following. Verb marked for
-    tense or linked to subject agreement.
+  explanation: The defining feature of modifier is the following. Word or phrase describing another expression. The defining feature of finite verb is the following. Verb marked
+    for tense or linked to subject agreement.
   concept: Modifier
   variant: true
   choices:
@@ -377,8 +379,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Although the results looked promising.” Second, “In the red folder, red describes folder”
   answer: C
-  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence. The defining feature of modifier is the following. Word or phrase describing
-    another expression.
+  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence. The defining feature of modifier is the following. Word or phrase
+    describing another expression.
   concept: Fragment
   variant: true
   choices:
@@ -390,8 +392,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “In the team works, works marks present tense” Second, “Although the results looked promising.”
   answer: B
-  explanation: The defining feature of finite verb is the following. Verb marked for tense or linked to subject agreement. The defining feature of fragment is the following. Incomplete
-    unit punctuated as a sentence.
+  explanation: The defining feature of finite verb is the following. Verb marked for tense or linked to subject agreement. The defining feature of fragment is the following.
+    Incomplete unit punctuated as a sentence.
   concept: Finite verb
   variant: true
   choices:
@@ -403,8 +405,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “In the price of books, price controls agreement” Second, “In he knows, knows agrees with he”
   answer: B
-  explanation: The defining feature of subject head is the following. Central noun controlling agreement. The defining feature of finite verb is the following. Verb marked for tense
-    or linked to subject agreement.
+  explanation: The defining feature of subject head is the following. Central noun controlling agreement. The defining feature of finite verb is the following. Verb marked
+    for tense or linked to subject agreement.
   concept: Subject head
   variant: true
   choices:
@@ -416,8 +418,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “In she walked, walked expresses past tense” Second, “In the stack of papers, stack controls agreement”
   answer: A
-  explanation: The defining feature of finite verb is the following. Verb marked for tense or linked to subject agreement. The defining feature of subject head is the following. Central
-    noun controlling agreement.
+  explanation: The defining feature of finite verb is the following. Verb marked for tense or linked to subject agreement. The defining feature of subject head is the following.
+    Central noun controlling agreement.
   concept: Finite verb
   variant: true
   choices:
@@ -429,8 +431,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “In the report from Cebu, from Cebu describes report” Second, “In the box of files, box determines the number of the subject”
   answer: A
-  explanation: The defining feature of modifier is the following. Word or phrase describing another expression. The defining feature of subject head is the following. Central noun controlling
-    agreement.
+  explanation: The defining feature of modifier is the following. Word or phrase describing another expression. The defining feature of subject head is the following. Central
+    noun controlling agreement.
   concept: Modifier
   variant: true
   choices:
@@ -442,8 +444,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “Although the results looked promising.” Second, “In the box of files, box determines the number of the subject”
   answer: C
-  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence. The defining feature of subject head is the following. Central noun controlling
-    agreement.
+  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence. The defining feature of subject head is the following. Central noun
+    controlling agreement.
   concept: Fragment
   variant: true
   choices:
@@ -455,8 +457,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “In the team works, works marks present tense” Second, “In the file on the desk, on the desk identifies the file”
   answer: A
-  explanation: The defining feature of finite verb is the following. Verb marked for tense or linked to subject agreement. The defining feature of modifier is the following. Word or
-    phrase describing another expression.
+  explanation: The defining feature of finite verb is the following. Verb marked for tense or linked to subject agreement. The defining feature of modifier is the following.
+    Word or phrase describing another expression.
   concept: Finite verb
   variant: true
   choices:
@@ -468,8 +470,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “In the box of files, box determines the number of the subject” Second, “In he knows, knows agrees with he”
   answer: A
-  explanation: The defining feature of subject head is the following. Central noun controlling agreement. The defining feature of finite verb is the following. Verb marked for tense
-    or linked to subject agreement.
+  explanation: The defining feature of subject head is the following. Central noun controlling agreement. The defining feature of finite verb is the following. Verb marked
+    for tense or linked to subject agreement.
   concept: Subject head
   variant: true
   choices:
@@ -481,8 +483,8 @@ quiz:
   difficulty: medium
   question: Classify both details in order. First, “When the final bell rang.” Second, “In the box of files, box determines the number of the subject”
   answer: A
-  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence. The defining feature of subject head is the following. Central noun controlling
-    agreement.
+  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence. The defining feature of subject head is the following. Central noun
+    controlling agreement.
   concept: Fragment
   variant: true
   choices:
@@ -492,301 +494,301 @@ quiz:
   - D. Finite verb / Fragment
 - id: contrast-4-2
   difficulty: hard
-  question: Classify both details in order. First, “In she walked, walked expresses past tense” Second, “In the price of books, price controls agreement” Use two reference terms separated
-    by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: Classify both details in order. First, “In she walked, walked expresses past tense” Second, “In the price of books, price controls agreement” Use two reference
+    terms separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
   answer: Finite verb / Subject head
-  explanation: The defining feature of finite verb is the following. Verb marked for tense or linked to subject agreement. The defining feature of subject head is the following. Central
-    noun controlling agreement.
+  explanation: The defining feature of finite verb is the following. Verb marked for tense or linked to subject agreement. The defining feature of subject head is the following.
+    Central noun controlling agreement.
   concept: Finite verb
   variant: true
   type: identification
 - id: contrast-11-3
   difficulty: hard
-  question: Classify both details in order. First, “When the final bell rang.” Second, “In the team works, works marks present tense” Use two reference terms separated by / . Choose
-    from Subject head, Finite verb, Modifier, Fragment.
+  question: Classify both details in order. First, “When the final bell rang.” Second, “In the team works, works marks present tense” Use two reference terms separated by /
+    . Choose from Subject head, Finite verb, Modifier, Fragment.
   answer: Fragment / Finite verb
-  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence. The defining feature of finite verb is the following. Verb marked for tense
-    or linked to subject agreement.
+  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence. The defining feature of finite verb is the following. Verb marked
+    for tense or linked to subject agreement.
   concept: Fragment
   variant: true
   type: identification
 - id: contrast-2-3
   difficulty: hard
-  question: Classify both details in order. First, “In the price of books, price controls agreement” Second, “In the team works, works marks present tense” Use two reference terms separated
-    by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: Classify both details in order. First, “In the price of books, price controls agreement” Second, “In the team works, works marks present tense” Use two reference
+    terms separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
   answer: Subject head / Finite verb
-  explanation: The defining feature of subject head is the following. Central noun controlling agreement. The defining feature of finite verb is the following. Verb marked for tense
-    or linked to subject agreement.
+  explanation: The defining feature of subject head is the following. Central noun controlling agreement. The defining feature of finite verb is the following. Verb marked
+    for tense or linked to subject agreement.
   concept: Subject head
   variant: true
   type: identification
 - id: contrast-3-8
   difficulty: hard
-  question: Classify both details in order. First, “In the team works, works marks present tense” Second, “In the report from Cebu, from Cebu describes report” Use two reference terms
-    separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: Classify both details in order. First, “In the team works, works marks present tense” Second, “In the report from Cebu, from Cebu describes report” Use two reference
+    terms separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
   answer: Finite verb / Modifier
-  explanation: The defining feature of finite verb is the following. Verb marked for tense or linked to subject agreement. The defining feature of modifier is the following. Word or
-    phrase describing another expression.
+  explanation: The defining feature of finite verb is the following. Verb marked for tense or linked to subject agreement. The defining feature of modifier is the following.
+    Word or phrase describing another expression.
   concept: Finite verb
   variant: true
   type: identification
 - id: contrast-9-7
   difficulty: hard
-  question: Classify both details in order. First, “Because the office closed early.” Second, “In the red folder, red describes folder” Use two reference terms separated by / . Choose
-    from Subject head, Finite verb, Modifier, Fragment.
+  question: Classify both details in order. First, “Because the office closed early.” Second, “In the red folder, red describes folder” Use two reference terms separated by
+    / . Choose from Subject head, Finite verb, Modifier, Fragment.
   answer: Fragment / Modifier
-  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence. The defining feature of modifier is the following. Word or phrase describing
-    another expression.
+  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence. The defining feature of modifier is the following. Word or phrase
+    describing another expression.
   concept: Fragment
   variant: true
   type: identification
 - id: contrast-2-10
   difficulty: hard
-  question: Classify both details in order. First, “In the price of books, price controls agreement” Second, “Although the results looked promising.” Use two reference terms separated
-    by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: Classify both details in order. First, “In the price of books, price controls agreement” Second, “Although the results looked promising.” Use two reference terms
+    separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
   answer: Subject head / Fragment
-  explanation: The defining feature of subject head is the following. Central noun controlling agreement. The defining feature of fragment is the following. Incomplete unit punctuated
-    as a sentence.
+  explanation: The defining feature of subject head is the following. Central noun controlling agreement. The defining feature of fragment is the following. Incomplete unit
+    punctuated as a sentence.
   concept: Subject head
   variant: true
   type: identification
 - id: contrast-8-11
   difficulty: hard
-  question: Classify both details in order. First, “In the report from Cebu, from Cebu describes report” Second, “When the final bell rang.” Use two reference terms separated by / .
-    Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: Classify both details in order. First, “In the report from Cebu, from Cebu describes report” Second, “When the final bell rang.” Use two reference terms separated
+    by / . Choose from Subject head, Finite verb, Modifier, Fragment.
   answer: Modifier / Fragment
-  explanation: The defining feature of modifier is the following. Word or phrase describing another expression. The defining feature of fragment is the following. Incomplete unit punctuated
-    as a sentence.
+  explanation: The defining feature of modifier is the following. Word or phrase describing another expression. The defining feature of fragment is the following. Incomplete
+    unit punctuated as a sentence.
   concept: Modifier
   variant: true
   type: identification
 - id: contrast-6-10
   difficulty: hard
-  question: Classify both details in order. First, “In the file on the desk, on the desk identifies the file” Second, “Although the results looked promising.” Use two reference terms
-    separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: Classify both details in order. First, “In the file on the desk, on the desk identifies the file” Second, “Although the results looked promising.” Use two reference
+    terms separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
   answer: Modifier / Fragment
-  explanation: The defining feature of modifier is the following. Word or phrase describing another expression. The defining feature of fragment is the following. Incomplete unit punctuated
-    as a sentence.
+  explanation: The defining feature of modifier is the following. Word or phrase describing another expression. The defining feature of fragment is the following. Incomplete
+    unit punctuated as a sentence.
   concept: Modifier
   variant: true
   type: identification
 - id: contrast-4-0
   difficulty: hard
-  question: Classify both details in order. First, “In she walked, walked expresses past tense” Second, “In the box of files, box determines the number of the subject” Use two reference
-    terms separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: Classify both details in order. First, “In she walked, walked expresses past tense” Second, “In the box of files, box determines the number of the subject” Use
+    two reference terms separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
   answer: Finite verb / Subject head
-  explanation: The defining feature of finite verb is the following. Verb marked for tense or linked to subject agreement. The defining feature of subject head is the following. Central
-    noun controlling agreement.
+  explanation: The defining feature of finite verb is the following. Verb marked for tense or linked to subject agreement. The defining feature of subject head is the following.
+    Central noun controlling agreement.
   concept: Finite verb
   variant: true
   type: identification
 - id: contrast-8-1
   difficulty: hard
-  question: Classify both details in order. First, “In the report from Cebu, from Cebu describes report” Second, “In the stack of papers, stack controls agreement” Use two reference
-    terms separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: Classify both details in order. First, “In the report from Cebu, from Cebu describes report” Second, “In the stack of papers, stack controls agreement” Use two
+    reference terms separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
   answer: Modifier / Subject head
-  explanation: The defining feature of modifier is the following. Word or phrase describing another expression. The defining feature of subject head is the following. Central noun controlling
-    agreement.
+  explanation: The defining feature of modifier is the following. Word or phrase describing another expression. The defining feature of subject head is the following. Central
+    noun controlling agreement.
   concept: Modifier
   variant: true
   type: identification
 - id: contrast-5-10
   difficulty: hard
-  question: Classify both details in order. First, “In he knows, knows agrees with he” Second, “Although the results looked promising.” Use two reference terms separated by / . Choose
-    from Subject head, Finite verb, Modifier, Fragment.
+  question: Classify both details in order. First, “In he knows, knows agrees with he” Second, “Although the results looked promising.” Use two reference terms separated by
+    / . Choose from Subject head, Finite verb, Modifier, Fragment.
   answer: Finite verb / Fragment
-  explanation: The defining feature of finite verb is the following. Verb marked for tense or linked to subject agreement. The defining feature of fragment is the following. Incomplete
-    unit punctuated as a sentence.
+  explanation: The defining feature of finite verb is the following. Verb marked for tense or linked to subject agreement. The defining feature of fragment is the following.
+    Incomplete unit punctuated as a sentence.
   concept: Finite verb
   variant: true
   type: identification
 - id: contrast-4-10
   difficulty: hard
-  question: Classify both details in order. First, “In she walked, walked expresses past tense” Second, “Although the results looked promising.” Use two reference terms separated by
-    / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: Classify both details in order. First, “In she walked, walked expresses past tense” Second, “Although the results looked promising.” Use two reference terms separated
+    by / . Choose from Subject head, Finite verb, Modifier, Fragment.
   answer: Finite verb / Fragment
-  explanation: The defining feature of finite verb is the following. Verb marked for tense or linked to subject agreement. The defining feature of fragment is the following. Incomplete
-    unit punctuated as a sentence.
+  explanation: The defining feature of finite verb is the following. Verb marked for tense or linked to subject agreement. The defining feature of fragment is the following.
+    Incomplete unit punctuated as a sentence.
   concept: Finite verb
   variant: true
   type: identification
 - id: contrast-1-7
   difficulty: hard
-  question: Classify both details in order. First, “In the stack of papers, stack controls agreement” Second, “In the red folder, red describes folder” Use two reference terms separated
-    by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: Classify both details in order. First, “In the stack of papers, stack controls agreement” Second, “In the red folder, red describes folder” Use two reference terms
+    separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
   answer: Subject head / Modifier
-  explanation: The defining feature of subject head is the following. Central noun controlling agreement. The defining feature of modifier is the following. Word or phrase describing
-    another expression.
+  explanation: The defining feature of subject head is the following. Central noun controlling agreement. The defining feature of modifier is the following. Word or phrase
+    describing another expression.
   concept: Subject head
   variant: true
   type: identification
 - id: contrast-1-6
   difficulty: hard
-  question: Classify both details in order. First, “In the stack of papers, stack controls agreement” Second, “In the file on the desk, on the desk identifies the file” Use two reference
-    terms separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: Classify both details in order. First, “In the stack of papers, stack controls agreement” Second, “In the file on the desk, on the desk identifies the file” Use
+    two reference terms separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
   answer: Subject head / Modifier
-  explanation: The defining feature of subject head is the following. Central noun controlling agreement. The defining feature of modifier is the following. Word or phrase describing
-    another expression.
+  explanation: The defining feature of subject head is the following. Central noun controlling agreement. The defining feature of modifier is the following. Word or phrase
+    describing another expression.
   concept: Subject head
   variant: true
   type: identification
 - id: contrast-8-9
   difficulty: hard
-  question: Classify both details in order. First, “In the report from Cebu, from Cebu describes report” Second, “Because the office closed early.” Use two reference terms separated
-    by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: Classify both details in order. First, “In the report from Cebu, from Cebu describes report” Second, “Because the office closed early.” Use two reference terms
+    separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
   answer: Modifier / Fragment
-  explanation: The defining feature of modifier is the following. Word or phrase describing another expression. The defining feature of fragment is the following. Incomplete unit punctuated
-    as a sentence.
+  explanation: The defining feature of modifier is the following. Word or phrase describing another expression. The defining feature of fragment is the following. Incomplete
+    unit punctuated as a sentence.
   concept: Modifier
   variant: true
   type: identification
 - id: contrast-4-6
   difficulty: hard
-  question: Classify both details in order. First, “In she walked, walked expresses past tense” Second, “In the file on the desk, on the desk identifies the file” Use two reference terms
-    separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: Classify both details in order. First, “In she walked, walked expresses past tense” Second, “In the file on the desk, on the desk identifies the file” Use two reference
+    terms separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
   answer: Finite verb / Modifier
-  explanation: The defining feature of finite verb is the following. Verb marked for tense or linked to subject agreement. The defining feature of modifier is the following. Word or
-    phrase describing another expression.
+  explanation: The defining feature of finite verb is the following. Verb marked for tense or linked to subject agreement. The defining feature of modifier is the following.
+    Word or phrase describing another expression.
   concept: Finite verb
   variant: true
   type: identification
 - id: contrast-3-0
   difficulty: hard
-  question: Classify both details in order. First, “In the team works, works marks present tense” Second, “In the box of files, box determines the number of the subject” Use two reference
-    terms separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: Classify both details in order. First, “In the team works, works marks present tense” Second, “In the box of files, box determines the number of the subject” Use
+    two reference terms separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
   answer: Finite verb / Subject head
-  explanation: The defining feature of finite verb is the following. Verb marked for tense or linked to subject agreement. The defining feature of subject head is the following. Central
-    noun controlling agreement.
+  explanation: The defining feature of finite verb is the following. Verb marked for tense or linked to subject agreement. The defining feature of subject head is the following.
+    Central noun controlling agreement.
   concept: Finite verb
   variant: true
   type: identification
 - id: contrast-10-8
   difficulty: hard
-  question: Classify both details in order. First, “Although the results looked promising.” Second, “In the report from Cebu, from Cebu describes report” Use two reference terms separated
-    by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: Classify both details in order. First, “Although the results looked promising.” Second, “In the report from Cebu, from Cebu describes report” Use two reference
+    terms separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
   answer: Fragment / Modifier
-  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence. The defining feature of modifier is the following. Word or phrase describing
-    another expression.
+  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence. The defining feature of modifier is the following. Word or phrase
+    describing another expression.
   concept: Fragment
   variant: true
   type: identification
 - id: contrast-9-2
   difficulty: hard
-  question: Classify both details in order. First, “Because the office closed early.” Second, “In the price of books, price controls agreement” Use two reference terms separated by /
-    . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: Classify both details in order. First, “Because the office closed early.” Second, “In the price of books, price controls agreement” Use two reference terms separated
+    by / . Choose from Subject head, Finite verb, Modifier, Fragment.
   answer: Fragment / Subject head
-  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence. The defining feature of subject head is the following. Central noun controlling
-    agreement.
+  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence. The defining feature of subject head is the following. Central noun
+    controlling agreement.
   concept: Fragment
   variant: true
   type: identification
 - id: contrast-11-4
   difficulty: hard
-  question: Classify both details in order. First, “When the final bell rang.” Second, “In she walked, walked expresses past tense” Use two reference terms separated by / . Choose from
-    Subject head, Finite verb, Modifier, Fragment.
+  question: Classify both details in order. First, “When the final bell rang.” Second, “In she walked, walked expresses past tense” Use two reference terms separated by / .
+    Choose from Subject head, Finite verb, Modifier, Fragment.
   answer: Fragment / Finite verb
-  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence. The defining feature of finite verb is the following. Verb marked for tense
-    or linked to subject agreement.
+  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence. The defining feature of finite verb is the following. Verb marked
+    for tense or linked to subject agreement.
   concept: Fragment
   variant: true
   type: identification
 - id: contrast-9-6
   difficulty: hard
-  question: Classify both details in order. First, “Because the office closed early.” Second, “In the file on the desk, on the desk identifies the file” Use two reference terms separated
-    by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: Classify both details in order. First, “Because the office closed early.” Second, “In the file on the desk, on the desk identifies the file” Use two reference terms
+    separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
   answer: Fragment / Modifier
-  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence. The defining feature of modifier is the following. Word or phrase describing
-    another expression.
+  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence. The defining feature of modifier is the following. Word or phrase
+    describing another expression.
   concept: Fragment
   variant: true
   type: identification
 - id: contrast-3-7
   difficulty: hard
-  question: Classify both details in order. First, “In the team works, works marks present tense” Second, “In the red folder, red describes folder” Use two reference terms separated
-    by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: Classify both details in order. First, “In the team works, works marks present tense” Second, “In the red folder, red describes folder” Use two reference terms
+    separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
   answer: Finite verb / Modifier
-  explanation: The defining feature of finite verb is the following. Verb marked for tense or linked to subject agreement. The defining feature of modifier is the following. Word or
-    phrase describing another expression.
+  explanation: The defining feature of finite verb is the following. Verb marked for tense or linked to subject agreement. The defining feature of modifier is the following.
+    Word or phrase describing another expression.
   concept: Finite verb
   variant: true
   type: identification
 - id: contrast-7-5
   difficulty: hard
-  question: Classify both details in order. First, “In the red folder, red describes folder” Second, “In he knows, knows agrees with he” Use two reference terms separated by / . Choose
-    from Subject head, Finite verb, Modifier, Fragment.
+  question: Classify both details in order. First, “In the red folder, red describes folder” Second, “In he knows, knows agrees with he” Use two reference terms separated by
+    / . Choose from Subject head, Finite verb, Modifier, Fragment.
   answer: Modifier / Finite verb
-  explanation: The defining feature of modifier is the following. Word or phrase describing another expression. The defining feature of finite verb is the following. Verb marked for
-    tense or linked to subject agreement.
+  explanation: The defining feature of modifier is the following. Word or phrase describing another expression. The defining feature of finite verb is the following. Verb marked
+    for tense or linked to subject agreement.
   concept: Modifier
   variant: true
   type: identification
 - id: contrast-6-5
   difficulty: hard
-  question: Classify both details in order. First, “In the file on the desk, on the desk identifies the file” Second, “In he knows, knows agrees with he” Use two reference terms separated
-    by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: Classify both details in order. First, “In the file on the desk, on the desk identifies the file” Second, “In he knows, knows agrees with he” Use two reference
+    terms separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
   answer: Modifier / Finite verb
-  explanation: The defining feature of modifier is the following. Word or phrase describing another expression. The defining feature of finite verb is the following. Verb marked for
-    tense or linked to subject agreement.
+  explanation: The defining feature of modifier is the following. Word or phrase describing another expression. The defining feature of finite verb is the following. Verb marked
+    for tense or linked to subject agreement.
   concept: Modifier
   variant: true
   type: identification
 - id: contrast-11-1
   difficulty: hard
-  question: Classify both details in order. First, “When the final bell rang.” Second, “In the stack of papers, stack controls agreement” Use two reference terms separated by / . Choose
-    from Subject head, Finite verb, Modifier, Fragment.
+  question: Classify both details in order. First, “When the final bell rang.” Second, “In the stack of papers, stack controls agreement” Use two reference terms separated
+    by / . Choose from Subject head, Finite verb, Modifier, Fragment.
   answer: Fragment / Subject head
-  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence. The defining feature of subject head is the following. Central noun controlling
-    agreement.
+  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence. The defining feature of subject head is the following. Central noun
+    controlling agreement.
   concept: Fragment
   variant: true
   type: identification
 - id: contrast-7-2
   difficulty: hard
-  question: Classify both details in order. First, “In the red folder, red describes folder” Second, “In the price of books, price controls agreement” Use two reference terms separated
-    by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: Classify both details in order. First, “In the red folder, red describes folder” Second, “In the price of books, price controls agreement” Use two reference terms
+    separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
   answer: Modifier / Subject head
-  explanation: The defining feature of modifier is the following. Word or phrase describing another expression. The defining feature of subject head is the following. Central noun controlling
-    agreement.
+  explanation: The defining feature of modifier is the following. Word or phrase describing another expression. The defining feature of subject head is the following. Central
+    noun controlling agreement.
   concept: Modifier
   variant: true
   type: identification
 - id: contrast-7-0
   difficulty: hard
-  question: Classify both details in order. First, “In the red folder, red describes folder” Second, “In the box of files, box determines the number of the subject” Use two reference
-    terms separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: Classify both details in order. First, “In the red folder, red describes folder” Second, “In the box of files, box determines the number of the subject” Use two
+    reference terms separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
   answer: Modifier / Subject head
-  explanation: The defining feature of modifier is the following. Word or phrase describing another expression. The defining feature of subject head is the following. Central noun controlling
-    agreement.
+  explanation: The defining feature of modifier is the following. Word or phrase describing another expression. The defining feature of subject head is the following. Central
+    noun controlling agreement.
   concept: Modifier
   variant: true
   type: identification
 - id: contrast-1-3
   difficulty: hard
-  question: Classify both details in order. First, “In the stack of papers, stack controls agreement” Second, “In the team works, works marks present tense” Use two reference terms separated
-    by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: Classify both details in order. First, “In the stack of papers, stack controls agreement” Second, “In the team works, works marks present tense” Use two reference
+    terms separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
   answer: Subject head / Finite verb
-  explanation: The defining feature of subject head is the following. Central noun controlling agreement. The defining feature of finite verb is the following. Verb marked for tense
-    or linked to subject agreement.
+  explanation: The defining feature of subject head is the following. Central noun controlling agreement. The defining feature of finite verb is the following. Verb marked
+    for tense or linked to subject agreement.
   concept: Subject head
   variant: true
   type: identification
 - id: contrast-8-2
   difficulty: hard
-  question: Classify both details in order. First, “In the report from Cebu, from Cebu describes report” Second, “In the price of books, price controls agreement” Use two reference terms
-    separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
+  question: Classify both details in order. First, “In the report from Cebu, from Cebu describes report” Second, “In the price of books, price controls agreement” Use two reference
+    terms separated by / . Choose from Subject head, Finite verb, Modifier, Fragment.
   answer: Modifier / Subject head
-  explanation: The defining feature of modifier is the following. Word or phrase describing another expression. The defining feature of subject head is the following. Central noun controlling
-    agreement.
+  explanation: The defining feature of modifier is the following. Word or phrase describing another expression. The defining feature of subject head is the following. Central
+    noun controlling agreement.
   concept: Modifier
   variant: true
   type: identification
 - id: contrast-9-5
   difficulty: hard
-  question: Classify both details in order. First, “Because the office closed early.” Second, “In he knows, knows agrees with he” Use two reference terms separated by / . Choose from
-    Subject head, Finite verb, Modifier, Fragment.
+  question: Classify both details in order. First, “Because the office closed early.” Second, “In he knows, knows agrees with he” Use two reference terms separated by / . Choose
+    from Subject head, Finite verb, Modifier, Fragment.
   answer: Fragment / Finite verb
-  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence. The defining feature of finite verb is the following. Verb marked for tense
-    or linked to subject agreement.
+  explanation: The defining feature of fragment is the following. Incomplete unit punctuated as a sentence. The defining feature of finite verb is the following. Verb marked
+    for tense or linked to subject agreement.
   concept: Fragment
   variant: true
   type: identification
@@ -843,65 +845,60 @@ worked_problems:
   common_mistakes: The plural noun drawings is closer to the verb but does not control it.
 track: English
 contexts: []
-version: 2026.12.16-r3
+version: 2026.12.16-r4
 curriculum_code: HALLWENG independent review
 semester: Flexible review
-minutes: 25
+minutes: 19
 verified_by: HALLWENG
 last_verified: '2026-12-16'
-verification_scope: Editorial build and structural checks only
-changelog: Expanded review and checks
+verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
+changelog: New extended reading with worked cases and glossary
 ---
 
-## Overview
+## A box can be ready while its contents are incomplete
 
-Grammar connects words and clauses so readers can identify who does what and when.
+Read this message from a drafting room. “The box of signed drawings are beside the door. Each of the drawings have a release number.” Both errors arise from a useful instinct applied in the wrong place. The writer notices the many drawings on the table and chooses plural verbs. English agreement depends on the grammatical construction used to describe them.
 
-## Key idea
+Temporarily cover “of signed drawings.” The first sentence reduces to “The box are beside the door.” Box is singular, so use is. In the second sentence remove “of the drawings.” The remaining subject is each. The correct form is “Each has a release number.” Restore the removed phrases and read the two sentences aloud without changing the corrected verbs.
 
-{{Subject–verb agreement|Matching a verb form to its grammatical subject.}}
+Now change the message to “The signed drawings in the box are beside the door.” Here the drawings control the verb. The word box sits closer to the verb but belongs to a phrase identifying which drawings. The instruction to ignore the nearest noun would be just as unreliable as an instruction to follow it. The aim is to find the head.
 
-## A practical situation
+## Locate the verb that carries the decision
 
-A message says the files was send yesterday.
+Consider “The revised plans have been approved.” Approved describes the action, but have is the finite auxiliary. Replace plans with plan. The result is “The revised plan has been approved.” Only one part of the verb group changes. A reader who identifies the action word alone may overlook the actual site of the agreement error.
 
-## How to apply it
+A modal changes the diagnostic. Compare “The plan may change” with “The plans may change.” Both use may followed by the base form change. Inserting changes after may produces an error. When a multiple-choice item offers several verb forms, identify the entire verb group before testing a familiar singular ending.
 
-Check subject–verb agreement, choose the intended tense and use the appropriate verb form: the files were sent yesterday.
+A relative clause creates another opportunity for distraction. In “The list of parts that require inspection is attached,” require belongs to the clause describing parts. The main verb is belongs to list. Mark two pairs on paper, parts with require and list with is. Trying to make both verbs agree with a single noun would damage one clause.
 
-## Common trap
+## A complete thought needs a place to land
 
-Applying grammar rules mechanically without checking the intended meaning.
+“Although the first batch passed inspection.” The construction contains a subject and a past-tense verb. The word although leads the reader to expect a contrasting main statement. Adding a period leaves that expectation unresolved.
 
-## Applied extension · Grammar for clear meaning
+One repair reads “Although the first batch passed inspection, the second required rework.” This makes the second result the main assertion. A different repair reads “The first batch passed inspection.” Removing although creates an independent statement while dropping the contrast. An editor must decide which meaning the paragraph needs before selecting the shorter version.
 
-## Reading the evidence
+Now try “The batch passed inspection, the supplier released it.” Each half can stand independently. A comma alone is insufficient in standard edited prose. Write two complete sentences if the sequence is enough. Use “The batch passed inspection, so the supplier released it” only if the writer intends to say that the result led to release. A connective adds a claim about the relationship between events.
 
-Locate the finite verb and its subject before editing a sentence. A phrase between them can distract the eye. In The list of requests is ready, the singular head list controls agreement.
+## Who was standing at the loading desk?
 
-Use the following sequence to turn a first impression into a defensible interpretation.
+“Standing at the loading desk, the delivery receipt was signed.” The opening phrase makes the reader look for someone standing at the desk. The following subject is a receipt. A passive construction has hidden the person the introduction needs.
 
-**Find the head → determine number → choose the finite verb**
+One repair is “Standing at the loading desk, the clerk signed the delivery receipt.” Another is “The delivery receipt was signed at the loading desk.” The first identifies the actor. The second retains the location and leaves the actor unspecified. If the record never identified the signer, inventing a clerk to fix the grammar would create a factual error.
 
-## A close comparison
+Placement also changes the effect of only. “Only the supervisor approved the replacement” excludes other approvers. “The supervisor approved only the replacement” limits the items approved. Ask which exclusion the message intends. Underline the expression immediately following only and compare it with the decision in the original record.
 
-Consider “In the stack of papers, stack controls agreement” alongside “In she walked, walked expresses past tense”. The first is an example of {{Subject head|Central noun controlling agreement.}}. The second illustrates **Finite verb**. Verb marked for tense or linked to subject agreement.
+## Edit a handover under deadline pressure
 
-## Test a competing interpretation
+A project assistant writes, “The folder with the revised invoices are ready. Because the supplier requested an earlier release. The analyst contacted the manager after she checked the figures.” Make three passes through the message. Resolve agreement, reconnect the reason and identify who performed the check.
 
-Compare “In the red folder, red describes folder” and “Although the results looked promising.”. Explain why reversing their labels weakens the interpretation.
+The first sentence needs is because the folder is ready. The second needs a main clause. The final she could refer to either person. Suppose the work log confirms that the analyst checked the figures and that the supplier’s request prompted the call. A possible revision is “The folder with the revised invoices is ready. After checking the figures, the analyst contacted the manager because the supplier requested an earlier release.”
 
-- The defining feature of modifier is the following. Word or phrase describing another expression. Apply this test to the first detail.
-- The defining feature of fragment is the following. Incomplete unit punctuated as a sentence. The second detail supports that description.
+If the manager checked the figures, the same revision misrepresents the record. Write “After the manager checked the figures, the analyst contacted her about the supplier’s request for earlier release.” If the log provides no answer, ask for clarification or use a construction that preserves the uncertainty. “The figures were checked before the analyst contacted the manager” establishes sequence without guessing who checked them.
 
-## Where the rule stops
+## Choose between two defensible edits
 
-A nearby plural noun can attract a plural verb incorrectly. Read the sentence with the modifying phrase temporarily removed.
+A test may offer both “The committee has issued its decision” and a construction treating committee members individually. Usage with collective nouns can vary across English varieties and intended meaning. In a situation requiring unambiguous individual action, “The committee members have submitted their separate comments” makes the intended plural explicit. In an announcement of one official decision, the singular construction makes the group’s unified role clear.
 
-In a written response, quote the smallest decisive detail, name the principle it illustrates and explain what extra evidence would change your interpretation. The ordered-pair drills use the reference labels exactly.
+Before handing over a document, circle the finite verb in each clause, draw an arrow to its subject and bracket any intervening phrase. Read the revised message from the receiver’s point of view. Identify which object is ready, which person must act and whether the timing is definite. A technically correct message that leaves two plausible instructions still needs attention.
 
-## Test the assumption
-
-Choose is or are. Each of the submitted drawings ___ ready for checking.
-
-Before looking at the worked solution, explain why the following distinction matters. The plural noun drawings is closer to the verb but does not control it.
+Carry those grammatical roles into vocabulary work. When a word appears unfamiliar, first decide whether its position calls for a noun, a verb or a description. This single observation can eliminate a tempting dictionary meaning before you inspect the surrounding clues.

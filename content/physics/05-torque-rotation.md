@@ -2,14 +2,13 @@
 id: physics-torque-rotation
 subject: Physics
 title: Torque and Basic Rotational Motion
-summary: Compute torque from force, lever arm, and angle, apply static rotational equilibrium to levers and beams, and relate angular to linear motion. The turning effect depends on
-  the shortest distance from the pivot to the force line. Sliding the point of application along that line preserves torque. Use this model to find the magnitude of torque in N m.
+summary: Compute torque from force, lever arm, and angle, apply static rotational equilibrium to levers and beams, and relate angular to linear motion. The turning effect depends
+  on the shortest distance from the pivot to the force line. Sliding the point of application along that line preserves torque. Use this model to find the magnitude of torque
+  in N m.
 objectives:
 - Calculate torque using lever arm and perpendicular force component.
 - Apply the condition for rotational equilibrium to solve seesaw, lever, and beam problems.
-- Explain how force line enters the model.
-- Calculate the magnitude of torque in N m.
-- Separate an input change from a change in the assumptions.
+- Choose a pivot for an asymmetric shelf and check the support reactions using a different pivot.
 prerequisites:
 - physics-newtons-laws-fbd
 - physics-work-energy-power
@@ -49,6 +48,12 @@ key_terms:
   definition: The rate of change of angular position, measured in radians per second (rad/s).
 - term: Force line
   definition: Infinite line along the force vector.
+- term: Moment arm
+  definition: Perpendicular distance from a chosen pivot to a force’s line of action. A large distance to the contact point can still give a small moment arm.
+- term: Support reaction
+  definition: Force exerted by a support to constrain motion. Its value follows from equilibrium and the type of contact assumed.
+- term: Static equilibrium
+  definition: State in which a body remains at rest with zero resultant force and zero resultant torque. A zero torque alone permits translation.
 quiz:
 - id: q1
   difficulty: easy
@@ -72,8 +77,8 @@ quiz:
   - C. 8.66 N*m
   - D. 20 N*m
   answer: B
-  explanation: 'B is correct because tau = r * F * sin(theta) = 0.50 * 20 * 0.5 = 5.0 N*m. A ignores the sine factor and computes 0.50 * 20 = 10 N*m. C uses cos(30) ≈ 0.866 instead of
-    sin(30). D drops the lever arm entirely.
+  explanation: 'B is correct because tau = r * F * sin(theta) = 0.50 * 20 * 0.5 = 5.0 N*m. A ignores the sine factor and computes 0.50 * 20 = 10 N*m. C uses cos(30) ≈ 0.866
+    instead of sin(30). D drops the lever arm entirely.
 
     '
 - id: q3
@@ -85,8 +90,8 @@ quiz:
   - C. 1.5 m
   - D. 2.25 m
   answer: B
-  explanation: 'B is correct because rotational equilibrium gives m1*g*r1 = m2*g*r2, so 40 * 1.5 = 60 * r2, meaning r2 = 60 / 60 = 1.0 m. A swaps the mass ratio incorrectly. C assumes
-    equal distances regardless of mass. D multiplies 1.5 by 1.5 instead of dividing by the mass ratio.
+  explanation: 'B is correct because rotational equilibrium gives m1*g*r1 = m2*g*r2, so 40 * 1.5 = 60 * r2, meaning r2 = 60 / 60 = 1.0 m. A swaps the mass ratio incorrectly.
+    C assumes equal distances regardless of mass. D multiplies 1.5 by 1.5 instead of dividing by the mass ratio.
 
     '
 - id: q4
@@ -98,8 +103,8 @@ quiz:
   - C. 0.042 m/s
   - D. 12 m/s
   answer: B
-  explanation: 'B is correct because v = r * omega = 0.50 * 12 = 6.0 m/s. A divides radius instead of multiplying or misplaces the factor. C computes r / omega instead of r * omega.
-    D ignores the radius factor.
+  explanation: 'B is correct because v = r * omega = 0.50 * 12 = 6.0 m/s. A divides radius instead of multiplying or misplaces the factor. C computes r / omega instead of r
+    * omega. D ignores the radius factor.
 
     '
 - id: q5
@@ -111,21 +116,22 @@ quiz:
   - C. 0.25 rad/s^2
   - D. 6.0 rad/s^2
   answer: B
-  explanation: 'B is correct because tau_net = I * alpha gives alpha = 8.0 / 2.0 = 4.0 rad/s^2. A multiplies I by tau. C inverts the ratio (I / tau). D subtracts instead of dividing.
+  explanation: 'B is correct because tau_net = I * alpha gives alpha = 8.0 / 2.0 = 4.0 rad/s^2. A multiplies I by tau. C inverts the ratio (I / tau). D subtracts instead of
+    dividing.
 
     '
 - id: q6
   difficulty: hard
-  question: A uniform horizontal 4.0 m boom is pivoted at its left end. It weighs 200 N acting at its center (2.0 m from pivot) and supports a 400 N load at 3.0 m from the pivot. A vertical
-    cable supports the boom at the far right end (4.0 m). What is the cable tension needed for rotational equilibrium?
+  question: A uniform horizontal 4.0 m boom is pivoted at its left end. It weighs 200 N acting at its center (2.0 m from pivot) and supports a 400 N load at 3.0 m from the
+    pivot. A vertical cable supports the boom at the far right end (4.0 m). What is the cable tension needed for rotational equilibrium?
   choices:
   - A. 200 N
   - B. 300 N
   - C. 400 N
   - D. 600 N
   answer: C
-  explanation: 'C is correct because summing torques about the pivot: T(4.0) = 200(2.0) + 400(3.0) = 400 + 1200 = 1600, so T = 1600 / 4.0 = 400 N. A considers only the boom weight divided
-    by the cable lever arm. B averages the two loads without weighting by distance. D adds 200 + 400 without accounting for the different lever arms.
+  explanation: 'C is correct because summing torques about the pivot: T(4.0) = 200(2.0) + 400(3.0) = 400 + 1200 = 1600, so T = 1600 / 4.0 = 400 N. A considers only the boom
+    weight divided by the cable lever arm. B averages the two loads without weighting by distance. D adds 200 + 400 without accounting for the different lever arms.
 
     '
 - id: model-1
@@ -250,8 +256,8 @@ quiz:
   - D. 25
 - id: model-11
   difficulty: medium
-  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 1. The original x of 4 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 1. The original x of 4 was two units too high. Use the corrected
+    x. Give the number only, rounded to three decimal places if needed.
   answer: B
   explanation: Moment arm. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 1 = 2.
   concept: Moment arm
@@ -263,8 +269,8 @@ quiz:
   - D. 5
 - id: model-12
   difficulty: medium
-  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 8. The original x of 4 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 8. The original x of 4 was two units too high. Use the corrected
+    x. Give the number only, rounded to three decimal places if needed.
   answer: A
   explanation: Moment arm. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 8 = 16.
   concept: Moment arm
@@ -276,8 +282,8 @@ quiz:
   - D. 10
 - id: model-13
   difficulty: medium
-  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 9. The original x of 11 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 9. The original x of 11 was two units too high. Use the corrected
+    x. Give the number only, rounded to three decimal places if needed.
   answer: A
   explanation: Moment arm. R = x × y. Correct x to 11 − 2 = 9. Then 9 × 9 = 81.
   concept: Moment arm
@@ -289,8 +295,8 @@ quiz:
   - D. 18
 - id: model-14
   difficulty: medium
-  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 1. The original x of 9 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 1. The original x of 9 was two units too high. Use the corrected
+    x. Give the number only, rounded to three decimal places if needed.
   answer: B
   explanation: Moment arm. R = x × y. Correct x to 9 − 2 = 7. Then 7 × 1 = 7.
   concept: Moment arm
@@ -302,8 +308,8 @@ quiz:
   - D. 8
 - id: model-15
   difficulty: medium
-  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 5. The original x of 10 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 5. The original x of 10 was two units too high. Use the corrected
+    x. Give the number only, rounded to three decimal places if needed.
   answer: C
   explanation: Moment arm. R = x × y. Correct x to 10 − 2 = 8. Then 8 × 5 = 40.
   concept: Moment arm
@@ -315,8 +321,8 @@ quiz:
   - D. 43
 - id: model-16
   difficulty: medium
-  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 8. The original x of 8 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 8. The original x of 8 was two units too high. Use the corrected
+    x. Give the number only, rounded to three decimal places if needed.
   answer: A
   explanation: Moment arm. R = x × y. Correct x to 8 − 2 = 6. Then 6 × 8 = 48.
   concept: Moment arm
@@ -328,8 +334,8 @@ quiz:
   - D. 50
 - id: model-17
   difficulty: medium
-  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 9. The original x of 4 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 9. The original x of 4 was two units too high. Use the corrected
+    x. Give the number only, rounded to three decimal places if needed.
   answer: B
   explanation: Moment arm. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 9 = 18.
   concept: Moment arm
@@ -341,8 +347,8 @@ quiz:
   - D. 20
 - id: model-18
   difficulty: medium
-  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 7. The original x of 9 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 7. The original x of 9 was two units too high. Use the corrected
+    x. Give the number only, rounded to three decimal places if needed.
   answer: C
   explanation: Moment arm. R = x × y. Correct x to 9 − 2 = 7. Then 7 × 7 = 49.
   concept: Moment arm
@@ -354,8 +360,8 @@ quiz:
   - D. 14
 - id: model-19
   difficulty: medium
-  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 2. The original x of 6 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 2. The original x of 6 was two units too high. Use the corrected
+    x. Give the number only, rounded to three decimal places if needed.
   answer: A
   explanation: Moment arm. R = x × y. Correct x to 6 − 2 = 4. Then 4 × 2 = 8.
   concept: Moment arm
@@ -367,8 +373,8 @@ quiz:
   - D. 10
 - id: model-20
   difficulty: medium
-  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 5. The original x of 5 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 5. The original x of 5 was two units too high. Use the corrected
+    x. Give the number only, rounded to three decimal places if needed.
   answer: B
   explanation: Moment arm. R = x × y. Correct x to 5 − 2 = 3. Then 3 × 5 = 15.
   concept: Moment arm
@@ -380,8 +386,8 @@ quiz:
   - D. 25
 - id: model-21
   difficulty: medium
-  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 1. The original x of 8 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 1. The original x of 8 was two units too high. Use the corrected
+    x. Give the number only, rounded to three decimal places if needed.
   answer: C
   explanation: Moment arm. R = x × y. Correct x to 8 − 2 = 6. Then 6 × 1 = 6.
   concept: Moment arm
@@ -393,8 +399,8 @@ quiz:
   - D. 5
 - id: model-22
   difficulty: medium
-  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 9. The original x of 5 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 9. The original x of 5 was two units too high. Use the corrected
+    x. Give the number only, rounded to three decimal places if needed.
   answer: A
   explanation: Moment arm. R = x × y. Correct x to 5 − 2 = 3. Then 3 × 9 = 27.
   concept: Moment arm
@@ -406,8 +412,8 @@ quiz:
   - D. 31
 - id: model-23
   difficulty: medium
-  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 3. The original x of 5 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 3. The original x of 5 was two units too high. Use the corrected
+    x. Give the number only, rounded to three decimal places if needed.
   answer: C
   explanation: Moment arm. R = x × y. Correct x to 5 − 2 = 3. Then 3 × 3 = 9.
   concept: Moment arm
@@ -419,8 +425,8 @@ quiz:
   - D. 8
 - id: model-24
   difficulty: medium
-  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 2. The original x of 7 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 2. The original x of 7 was two units too high. Use the corrected
+    x. Give the number only, rounded to three decimal places if needed.
   answer: A
   explanation: Moment arm. R = x × y. Correct x to 7 − 2 = 5. Then 5 × 2 = 10.
   concept: Moment arm
@@ -432,8 +438,8 @@ quiz:
   - D. 14
 - id: model-25
   difficulty: medium
-  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 9. The original x of 9 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 9. The original x of 9 was two units too high. Use the corrected
+    x. Give the number only, rounded to three decimal places if needed.
   answer: A
   explanation: Moment arm. R = x × y. Correct x to 9 − 2 = 7. Then 7 × 9 = 63.
   concept: Moment arm
@@ -445,8 +451,8 @@ quiz:
   - D. 65
 - id: model-26
   difficulty: medium
-  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 6. The original x of 3 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 6. The original x of 3 was two units too high. Use the corrected
+    x. Give the number only, rounded to three decimal places if needed.
   answer: B
   explanation: Moment arm. R = x × y. Correct x to 3 − 2 = 1. Then 1 × 6 = 6.
   concept: Moment arm
@@ -458,8 +464,8 @@ quiz:
   - D. 5
 - id: model-27
   difficulty: medium
-  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 6. The original x of 6 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 6. The original x of 6 was two units too high. Use the corrected
+    x. Give the number only, rounded to three decimal places if needed.
   answer: B
   explanation: Moment arm. R = x × y. Correct x to 6 − 2 = 4. Then 4 × 6 = 24.
   concept: Moment arm
@@ -471,8 +477,8 @@ quiz:
   - D. 27
 - id: model-28
   difficulty: medium
-  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 1. The original x of 11 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 1. The original x of 11 was two units too high. Use the corrected
+    x. Give the number only, rounded to three decimal places if needed.
   answer: A
   explanation: Moment arm. R = x × y. Correct x to 11 − 2 = 9. Then 9 × 1 = 9.
   concept: Moment arm
@@ -484,8 +490,8 @@ quiz:
   - D. 12
 - id: model-29
   difficulty: medium
-  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 2. The original x of 9 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 2. The original x of 9 was two units too high. Use the corrected
+    x. Give the number only, rounded to three decimal places if needed.
   answer: C
   explanation: Moment arm. R = x × y. Correct x to 9 − 2 = 7. Then 7 × 2 = 14.
   concept: Moment arm
@@ -497,8 +503,8 @@ quiz:
   - D. 18
 - id: model-30
   difficulty: medium
-  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 1. The original x of 6 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 1. The original x of 6 was two units too high. Use the corrected
+    x. Give the number only, rounded to three decimal places if needed.
   answer: B
   explanation: Moment arm. R = x × y. Correct x to 6 − 2 = 4. Then 4 × 1 = 4.
   concept: Moment arm
@@ -510,8 +516,8 @@ quiz:
   - D. 6
 - id: model-31
   difficulty: medium
-  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 4. The original x of 8 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 4. The original x of 8 was two units too high. Use the corrected
+    x. Give the number only, rounded to three decimal places if needed.
   answer: '24'
   explanation: Moment arm. R = x × y. Correct x to 8 − 2 = 6. Then 6 × 4 = 24.
   concept: Moment arm
@@ -519,8 +525,8 @@ quiz:
   type: identification
 - id: model-32
   difficulty: medium
-  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 7. The original x of 8 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 7. The original x of 8 was two units too high. Use the corrected
+    x. Give the number only, rounded to three decimal places if needed.
   answer: '42'
   explanation: Moment arm. R = x × y. Correct x to 8 − 2 = 6. Then 6 × 7 = 42.
   concept: Moment arm
@@ -528,8 +534,8 @@ quiz:
   type: identification
 - id: model-33
   difficulty: medium
-  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 7. The original x of 4 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 7. The original x of 4 was two units too high. Use the corrected
+    x. Give the number only, rounded to three decimal places if needed.
   answer: '14'
   explanation: Moment arm. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 7 = 14.
   concept: Moment arm
@@ -537,8 +543,8 @@ quiz:
   type: identification
 - id: model-34
   difficulty: medium
-  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 8. The original x of 9 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 8. The original x of 9 was two units too high. Use the corrected
+    x. Give the number only, rounded to three decimal places if needed.
   answer: '56'
   explanation: Moment arm. R = x × y. Correct x to 9 − 2 = 7. Then 7 × 8 = 56.
   concept: Moment arm
@@ -546,8 +552,8 @@ quiz:
   type: identification
 - id: model-35
   difficulty: medium
-  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 2. The original x of 4 was two units too high. Use the corrected x. Give
-    the number only, rounded to three decimal places if needed.
+  question: Find the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. The recorded y is 2. The original x of 4 was two units too high. Use the corrected
+    x. Give the number only, rounded to three decimal places if needed.
   answer: '4'
   explanation: Moment arm. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 2 = 4.
   concept: Moment arm
@@ -555,8 +561,8 @@ quiz:
   type: identification
 - id: model-36
   difficulty: hard
-  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (9, 8) and B uses (2, 4) in (x, y) order. Subtract
-    A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (9, 8) and B uses (2, 4) in (x, y) order.
+    Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-64'
   explanation: Moment arm. R = x × y. A gives 9 × 8 = 72. B gives 2 × 4 = 8. Subtract using unrounded values to obtain -64.
   concept: Change across cases
@@ -564,8 +570,8 @@ quiz:
   type: identification
 - id: model-37
   difficulty: hard
-  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (3, 2) and B uses (3, 1) in (x, y) order. Subtract
-    A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (3, 2) and B uses (3, 1) in (x, y) order.
+    Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-3'
   explanation: Moment arm. R = x × y. A gives 3 × 2 = 6. B gives 3 × 1 = 3. Subtract using unrounded values to obtain -3.
   concept: Change across cases
@@ -573,8 +579,8 @@ quiz:
   type: identification
 - id: model-38
   difficulty: hard
-  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (8, 3) and B uses (8, 6) in (x, y) order. Subtract
-    A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (8, 3) and B uses (8, 6) in (x, y) order.
+    Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '24'
   explanation: Moment arm. R = x × y. A gives 8 × 3 = 24. B gives 8 × 6 = 48. Subtract using unrounded values to obtain 24.
   concept: Change across cases
@@ -582,8 +588,8 @@ quiz:
   type: identification
 - id: model-39
   difficulty: hard
-  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (8, 9) and B uses (6, 3) in (x, y) order. Subtract
-    A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (8, 9) and B uses (6, 3) in (x, y) order.
+    Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-54'
   explanation: Moment arm. R = x × y. A gives 8 × 9 = 72. B gives 6 × 3 = 18. Subtract using unrounded values to obtain -54.
   concept: Change across cases
@@ -591,8 +597,8 @@ quiz:
   type: identification
 - id: model-40
   difficulty: hard
-  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (7, 3) and B uses (4, 8) in (x, y) order. Subtract
-    A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (7, 3) and B uses (4, 8) in (x, y) order.
+    Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '11'
   explanation: Moment arm. R = x × y. A gives 7 × 3 = 21. B gives 4 × 8 = 32. Subtract using unrounded values to obtain 11.
   concept: Change across cases
@@ -600,8 +606,8 @@ quiz:
   type: identification
 - id: model-41
   difficulty: hard
-  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (9, 6) and B uses (5, 9) in (x, y) order. Subtract
-    A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (9, 6) and B uses (5, 9) in (x, y) order.
+    Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-9'
   explanation: Moment arm. R = x × y. A gives 9 × 6 = 54. B gives 5 × 9 = 45. Subtract using unrounded values to obtain -9.
   concept: Change across cases
@@ -609,8 +615,8 @@ quiz:
   type: identification
 - id: model-42
   difficulty: hard
-  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (1, 5) and B uses (8, 2) in (x, y) order. Subtract
-    A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (1, 5) and B uses (8, 2) in (x, y) order.
+    Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '11'
   explanation: Moment arm. R = x × y. A gives 1 × 5 = 5. B gives 8 × 2 = 16. Subtract using unrounded values to obtain 11.
   concept: Change across cases
@@ -618,8 +624,8 @@ quiz:
   type: identification
 - id: model-43
   difficulty: hard
-  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (6, 2) and B uses (1, 9) in (x, y) order. Subtract
-    A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (6, 2) and B uses (1, 9) in (x, y) order.
+    Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-3'
   explanation: Moment arm. R = x × y. A gives 6 × 2 = 12. B gives 1 × 9 = 9. Subtract using unrounded values to obtain -3.
   concept: Change across cases
@@ -627,8 +633,8 @@ quiz:
   type: identification
 - id: model-44
   difficulty: hard
-  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (4, 3) and B uses (5, 3) in (x, y) order. Subtract
-    A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (4, 3) and B uses (5, 3) in (x, y) order.
+    Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '3'
   explanation: Moment arm. R = x × y. A gives 4 × 3 = 12. B gives 5 × 3 = 15. Subtract using unrounded values to obtain 3.
   concept: Change across cases
@@ -636,8 +642,8 @@ quiz:
   type: identification
 - id: model-45
   difficulty: hard
-  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (4, 5) and B uses (1, 4) in (x, y) order. Subtract
-    A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (4, 5) and B uses (1, 4) in (x, y) order.
+    Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-16'
   explanation: Moment arm. R = x × y. A gives 4 × 5 = 20. B gives 1 × 4 = 4. Subtract using unrounded values to obtain -16.
   concept: Change across cases
@@ -645,8 +651,8 @@ quiz:
   type: identification
 - id: model-46
   difficulty: hard
-  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (5, 8) and B uses (2, 6) in (x, y) order. Subtract
-    A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (5, 8) and B uses (2, 6) in (x, y) order.
+    Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-28'
   explanation: Moment arm. R = x × y. A gives 5 × 8 = 40. B gives 2 × 6 = 12. Subtract using unrounded values to obtain -28.
   concept: Change across cases
@@ -654,8 +660,8 @@ quiz:
   type: identification
 - id: model-47
   difficulty: hard
-  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (9, 5) and B uses (3, 8) in (x, y) order. Subtract
-    A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (9, 5) and B uses (3, 8) in (x, y) order.
+    Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-21'
   explanation: Moment arm. R = x × y. A gives 9 × 5 = 45. B gives 3 × 8 = 24. Subtract using unrounded values to obtain -21.
   concept: Change across cases
@@ -663,8 +669,8 @@ quiz:
   type: identification
 - id: model-48
   difficulty: hard
-  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (9, 7) and B uses (1, 2) in (x, y) order. Subtract
-    A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (9, 7) and B uses (1, 2) in (x, y) order.
+    Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-61'
   explanation: Moment arm. R = x × y. A gives 9 × 7 = 63. B gives 1 × 2 = 2. Subtract using unrounded values to obtain -61.
   concept: Change across cases
@@ -672,8 +678,8 @@ quiz:
   type: identification
 - id: model-49
   difficulty: hard
-  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (2, 4) and B uses (9, 3) in (x, y) order. Subtract
-    A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (2, 4) and B uses (9, 3) in (x, y) order.
+    Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '19'
   explanation: Moment arm. R = x × y. A gives 2 × 4 = 8. B gives 9 × 3 = 27. Subtract using unrounded values to obtain 19.
   concept: Change across cases
@@ -681,8 +687,8 @@ quiz:
   type: identification
 - id: model-50
   difficulty: hard
-  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (3, 1) and B uses (7, 6) in (x, y) order. Subtract
-    A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (3, 1) and B uses (7, 6) in (x, y) order.
+    Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '39'
   explanation: Moment arm. R = x × y. A gives 3 × 1 = 3. B gives 7 × 6 = 42. Subtract using unrounded values to obtain 39.
   concept: Change across cases
@@ -690,8 +696,8 @@ quiz:
   type: identification
 - id: model-51
   difficulty: hard
-  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (8, 6) and B uses (1, 8) in (x, y) order. Subtract
-    A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (8, 6) and B uses (1, 8) in (x, y) order.
+    Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-40'
   explanation: Moment arm. R = x × y. A gives 8 × 6 = 48. B gives 1 × 8 = 8. Subtract using unrounded values to obtain -40.
   concept: Change across cases
@@ -699,8 +705,8 @@ quiz:
   type: identification
 - id: model-52
   difficulty: hard
-  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (6, 3) and B uses (6, 6) in (x, y) order. Subtract
-    A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (6, 3) and B uses (6, 6) in (x, y) order.
+    Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '18'
   explanation: Moment arm. R = x × y. A gives 6 × 3 = 18. B gives 6 × 6 = 36. Subtract using unrounded values to obtain 18.
   concept: Change across cases
@@ -708,8 +714,8 @@ quiz:
   type: identification
 - id: model-53
   difficulty: hard
-  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (4, 8) and B uses (6, 5) in (x, y) order. Subtract
-    A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (4, 8) and B uses (6, 5) in (x, y) order.
+    Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-2'
   explanation: Moment arm. R = x × y. A gives 4 × 8 = 32. B gives 6 × 5 = 30. Subtract using unrounded values to obtain -2.
   concept: Change across cases
@@ -717,8 +723,8 @@ quiz:
   type: identification
 - id: model-54
   difficulty: hard
-  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (5, 9) and B uses (1, 1) in (x, y) order. Subtract
-    A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (5, 9) and B uses (1, 1) in (x, y) order.
+    Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-44'
   explanation: Moment arm. R = x × y. A gives 5 × 9 = 45. B gives 1 × 1 = 1. Subtract using unrounded values to obtain -44.
   concept: Change across cases
@@ -726,8 +732,8 @@ quiz:
   type: identification
 - id: model-55
   difficulty: hard
-  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (8, 2) and B uses (2, 3) in (x, y) order. Subtract
-    A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (8, 2) and B uses (2, 3) in (x, y) order.
+    Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-10'
   explanation: Moment arm. R = x × y. A gives 8 × 2 = 16. B gives 2 × 3 = 6. Subtract using unrounded values to obtain -10.
   concept: Change across cases
@@ -735,8 +741,8 @@ quiz:
   type: identification
 - id: model-56
   difficulty: hard
-  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (1, 9) and B uses (4, 9) in (x, y) order. Subtract
-    A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (1, 9) and B uses (4, 9) in (x, y) order.
+    Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '27'
   explanation: Moment arm. R = x × y. A gives 1 × 9 = 9. B gives 4 × 9 = 36. Subtract using unrounded values to obtain 27.
   concept: Change across cases
@@ -744,8 +750,8 @@ quiz:
   type: identification
 - id: model-57
   difficulty: hard
-  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (5, 3) and B uses (5, 4) in (x, y) order. Subtract
-    A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (5, 3) and B uses (5, 4) in (x, y) order.
+    Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '5'
   explanation: Moment arm. R = x × y. A gives 5 × 3 = 15. B gives 5 × 4 = 20. Subtract using unrounded values to obtain 5.
   concept: Change across cases
@@ -753,8 +759,8 @@ quiz:
   type: identification
 - id: model-58
   difficulty: hard
-  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (1, 4) and B uses (8, 1) in (x, y) order. Subtract
-    A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (1, 4) and B uses (8, 1) in (x, y) order.
+    Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '4'
   explanation: Moment arm. R = x × y. A gives 1 × 4 = 4. B gives 8 × 1 = 8. Subtract using unrounded values to obtain 4.
   concept: Change across cases
@@ -762,8 +768,8 @@ quiz:
   type: identification
 - id: model-59
   difficulty: hard
-  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (2, 6) and B uses (2, 5) in (x, y) order. Subtract
-    A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (2, 6) and B uses (2, 5) in (x, y) order.
+    Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-2'
   explanation: Moment arm. R = x × y. A gives 2 × 6 = 12. B gives 2 × 5 = 10. Subtract using unrounded values to obtain -2.
   concept: Change across cases
@@ -771,8 +777,8 @@ quiz:
   type: identification
 - id: model-60
   difficulty: hard
-  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (3, 8) and B uses (6, 9) in (x, y) order. Subtract
-    A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (3, 8) and B uses (6, 9) in (x, y) order.
+    Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '30'
   explanation: Moment arm. R = x × y. A gives 3 × 8 = 24. B gives 6 × 9 = 54. Subtract using unrounded values to obtain 30.
   concept: Change across cases
@@ -780,8 +786,8 @@ quiz:
   type: identification
 - id: model-61
   difficulty: hard
-  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (1, 2) and B uses (3, 4) in (x, y) order. Subtract
-    A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (1, 2) and B uses (3, 4) in (x, y) order.
+    Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '10'
   explanation: Moment arm. R = x × y. A gives 1 × 2 = 2. B gives 3 × 4 = 12. Subtract using unrounded values to obtain 10.
   concept: Change across cases
@@ -789,8 +795,8 @@ quiz:
   type: identification
 - id: model-62
   difficulty: hard
-  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (9, 3) and B uses (1, 7) in (x, y) order. Subtract
-    A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (9, 3) and B uses (1, 7) in (x, y) order.
+    Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-20'
   explanation: Moment arm. R = x × y. A gives 9 × 3 = 27. B gives 1 × 7 = 7. Subtract using unrounded values to obtain -20.
   concept: Change across cases
@@ -798,8 +804,8 @@ quiz:
   type: identification
 - id: model-63
   difficulty: hard
-  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (1, 3) and B uses (8, 4) in (x, y) order. Subtract
-    A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (1, 3) and B uses (8, 4) in (x, y) order.
+    Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '29'
   explanation: Moment arm. R = x × y. A gives 1 × 3 = 3. B gives 8 × 4 = 32. Subtract using unrounded values to obtain 29.
   concept: Change across cases
@@ -807,8 +813,8 @@ quiz:
   type: identification
 - id: model-64
   difficulty: hard
-  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (1, 8) and B uses (9, 2) in (x, y) order. Subtract
-    A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (1, 8) and B uses (9, 2) in (x, y) order.
+    Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '10'
   explanation: Moment arm. R = x × y. A gives 1 × 8 = 8. B gives 9 × 2 = 18. Subtract using unrounded values to obtain 10.
   concept: Change across cases
@@ -816,8 +822,8 @@ quiz:
   type: identification
 - id: model-65
   difficulty: hard
-  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (6, 6) and B uses (7, 5) in (x, y) order. Subtract
-    A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the magnitude of torque in N m, find the signed change from A to B. x = force in N. y = perpendicular arm in m. A uses (6, 6) and B uses (7, 5) in (x, y) order.
+    Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-1'
   explanation: Moment arm. R = x × y. A gives 6 × 6 = 36. B gives 7 × 5 = 35. Subtract using unrounded values to obtain -1.
   concept: Change across cases
@@ -838,8 +844,8 @@ worked_problems:
 
     '
 - id: w2
-  problem: A uniform beam 6.0 m long is pivoted at its left end and weighs 300 N at its midpoint (3.0 m from pivot). A crate weighing 500 N rests at 4.0 m from the pivot. Find the upward
-    support force at the right end (6.0 m) required for rotational equilibrium.
+  problem: A uniform beam 6.0 m long is pivoted at its left end and weighs 300 N at its midpoint (3.0 m from pivot). A crate weighing 500 N rests at 4.0 m from the pivot. Find
+    the upward support force at the right end (6.0 m) required for rotational equilibrium.
   given: Beam weight = 300 N at 3.0 m; load = 500 N at 4.0 m; support at 6.0 m
   required: Upward support force F_support at right end
   steps:
@@ -882,12 +888,12 @@ contexts:
 - college_broad
 capabilities:
   assessments: true
-version: 2026.12.16-r3
+version: 2026.12.16-r4
 curriculum_code: HALLWENG independent review
 semester: Flexible review
-minutes: 25
-verification_scope: Editorial build and structural checks only
-changelog: Expanded review and checks
+minutes: 18
+verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
+changelog: Extended applications, reasoning and glossary
 ---
 
 ## Overview
@@ -918,28 +924,24 @@ Stability and tipping problems use the same torque balance: an object tips when 
 - **Linear-angular speed relation:** `v = r * omega` — use to convert angular speed to tangential speed at radius r.
 - **Newton's second law for rotation:** `tau_net = I * alpha` — use to relate net torque to angular acceleration.
 
-## Applied extension · Moments
+## Two supports do not always share the load equally
 
-## How the model works
+Consider a uniform horizontal shelf two meters long supported at both ends. Its own weight is forty newtons acting at the midpoint. A box weighing sixty newtons rests half a meter from the left end. Model each support as providing only an upward force and neglect the dimensions of the box. Find the two reactions without assuming they are equal.
 
-The turning effect depends on the shortest distance from the pivot to the force line. Sliding the point of application along that line preserves torque.
+Draw the shelf and the box together as one system. Mark the upward reactions L and R. The downward forces total one hundred newtons. Vertical force balance therefore gives L + R = 100. This single equation admits many proposed splits. Rotational balance selects the split consistent with the positions of the loads.
 
-Use **Moment arm** when the requested quantity is the magnitude of torque in N m. x = force in N. y = perpendicular arm in m. Recall the meaning of {{Force line|Infinite line along the force vector}} before using the model.
+Take moments about the left support. A force acting through the pivot has zero perpendicular distance from it. The unknown L therefore contributes zero torque to this equation. Count counterclockwise rotation as positive. The right support contributes 2R, the shelf weight contributes −40(1) and the box contributes −60(0.5), all in newton meters.
 
-## Compare two decisions
+Add the torques and set their sum equal to zero. The result is 2R − 40 − 30 = 0. Divide seventy by two to obtain R = 35 newtons. The force equation gives L = 100 − 35 = 65 newtons. The nearer support carries more of the load, matching the sketch.
 
-With x = 6 and y = 3, the calculation gives `6 × 3 = 18`. Hold y at 3 and raise x to 7. The result becomes `7 × 3 = 21`. The change attributable to this one input under the stated model is **3**. If both inputs vary at once, this comparison no longer isolates x.
+## Change the pivot without changing the object
 
-## Trap to avoid
+Take moments about the right end. The shelf weight now gives a positive forty newton meters. The box is one and a half meters from the new pivot, contributing another ninety. The left reaction gives negative 2L. The balance is 40 + 90 − 2L = 0, yielding 65 newtons independently.
 
-The full radial distance works only when the force is perpendicular to the radius.
+If a solution changes when the pivot changes, inspect the moment arms and signs. A frequent mistake is retaining the old box distance after moving the pivot. Another is assigning every downward force a negative torque. A downward force to the left of the pivot turns the shelf in the opposite sense to one on the right.
 
-## Independent check
+## Track the box as it moves
 
-Use x = 8 and y = 4, then exchange the two values. Predict whether the result changes before calculating.
+Replace the box position by x meters from the left. The first torque equation gives R = (40 + 60x)/2 = 20 + 30x newtons when x is entered in meters. Moving the box half a meter right increases R by fifteen newtons. Since the total load stays constant, L decreases by fifteen.
 
-- First case gives `8 × 4 = 32`.
-- Exchanged values give `4 × 8 = 32`.
-- The two numerical results agree here. The input labels still specify different roles.
-
-Round once at the end of a calculation. Report the requested unit in written work. For the numerical drills enter the number alone.
+At x = 1 both reactions equal fifty newtons. At x = 2 the right reaction becomes eighty and the left still carries twenty because the shelf has its own weight. This endpoint check detects the mistake of silently dropping that weight. A model extending beyond the supports would also require checking whether the contacts can provide the calculated reaction directions.

@@ -2,14 +2,12 @@
 id: math-functions
 subject: Mathematics
 title: Functions and Their Graphs
-summary: Define functions, identify domain and range, compose functions, and interpret common graph shapes. A fixed slope of two means that one more unit of input always adds two to
-  the output. The vertical intercept tells you where counting starts. Use this model to find the value at x of f(t)=2t+y.
+summary: Define functions, identify domain and range, compose functions, and interpret common graph shapes. A fixed slope of two means that one more unit of input always adds
+  two to the output. The vertical intercept tells you where counting starts. Use this model to find the value at x of f(t)=2t+y.
 objectives:
 - Determine the domain and range of algebraic functions.
 - Evaluate and compose functions using inside-out substitution.
-- Explain how intercept enters the model.
-- Calculate the value at x of f(t)=2t+y.
-- Separate an input change from a change in the assumptions.
+- Derive the inverse of a service charge and determine which invoices could actually occur.
 prerequisites: []
 last_verified: '2026-12-16'
 verified_by: HALLWENG
@@ -39,7 +37,13 @@ key_terms:
 - term: Vertical line test
   definition: A graphical check stating that a curve represents a function if no vertical line intersects it more than once.
 - term: Intercept
-  definition: Output when the input is zero.
+  definition: A point where the graph meets a coordinate axis. The vertical intercept gives the output at zero when zero belongs to the domain.
+- term: Inverse function
+  definition: A rule that recovers the original input from each attainable output. It requires a one-to-one relationship on the chosen domain.
+- term: Image
+  definition: The particular output assigned to a specified input. The image of a set consists of all outputs reached from inputs in that set.
+- term: Piecewise function
+  definition: One function specified by different rules on different parts of its domain. Exactly one output must be determined wherever the function is defined.
 quiz:
 - id: q1
   difficulty: easy
@@ -50,8 +54,8 @@ quiz:
   - C. All real numbers greater than 3
   - D. All real numbers except 0
   answer: B
-  explanation: 'B is correct because division by zero is undefined, so x - 3 cannot equal 0, meaning x != 3. A ignores the denominator restriction. C confuses domain with an inequality
-    condition. D excludes 0 instead of 3.
+  explanation: 'B is correct because division by zero is undefined, so x - 3 cannot equal 0, meaning x != 3. A ignores the denominator restriction. C confuses domain with an
+    inequality condition. D excludes 0 instead of 3.
 
     '
 - id: q2
@@ -63,8 +67,8 @@ quiz:
   - C. 7
   - D. 10
   answer: A
-  explanation: 'A is correct because g(3) = 3^2 = 9, then f(9) = 2(9) + 1 = 19. B squares the whole sum instead of applying g first. C computes f(3) = 7 and stops. D computes 3^2 + 1
-    = 10 by dropping the factor of 2.
+  explanation: 'A is correct because g(3) = 3^2 = 9, then f(9) = 2(9) + 1 = 19. B squares the whole sum instead of applying g first. C computes f(3) = 7 and stops. D computes
+    3^2 + 1 = 10 by dropping the factor of 2.
 
     '
 - id: q3
@@ -76,8 +80,8 @@ quiz:
   - C. A graph is a function if no horizontal line crosses it more than once.
   - D. The vertical line test only applies to linear equations.
   answer: B
-  explanation: 'B is correct because a single input x must correspond to at most one output y. A reverses the condition and would allow multiple outputs for one input. C describes the
-    horizontal line test for one-to-one functions, not functions in general. D is false because the test applies to all functions.
+  explanation: 'B is correct because a single input x must correspond to at most one output y. A reverses the condition and would allow multiple outputs for one input. C describes
+    the horizontal line test for one-to-one functions, not functions in general. D is false because the test applies to all functions.
 
     '
 - id: q4
@@ -89,8 +93,8 @@ quiz:
   - 'C. Domain: x > 4; Range: y > 0'
   - 'D. Domain: all real numbers; Range: y >= 0'
   answer: A
-  explanation: 'A is correct because the radicand x - 4 must be nonnegative, so x >= 4, and a principal square root is always nonnegative, so y >= 0. B swaps domain and range concepts.
-    C wrongly excludes the boundary x = 4 and y = 0. D ignores the restriction inside the square root.
+  explanation: 'A is correct because the radicand x - 4 must be nonnegative, so x >= 4, and a principal square root is always nonnegative, so y >= 0. B swaps domain and range
+    concepts. C wrongly excludes the boundary x = 4 and y = 0. D ignores the restriction inside the square root.
 
     '
 - id: q5
@@ -102,7 +106,8 @@ quiz:
   - C. 3a + 3
   - D. 3a - 1
   answer: B
-  explanation: 'B is correct because f(a + 1) = 3(a + 1) - 2 = 3a + 3 - 2 = 3a + 1. A ignores the +1 argument. C forgets to subtract 2. D distributes 3 only to a and mishandles the constants.
+  explanation: 'B is correct because f(a + 1) = 3(a + 1) - 2 = 3a + 3 - 2 = 3a + 1. A ignores the +1 argument. C forgets to subtract 2. D distributes 3 only to a and mishandles
+    the constants.
 
     '
 - id: q6
@@ -114,8 +119,8 @@ quiz:
   - C. y = f(x + 2) - 3
   - D. y = f(x - 2) - 3
   answer: B
-  explanation: 'B is correct because shifting left by 2 replaces x with (x + 2), and shifting up by 3 adds 3 outside the function. A shifts right instead of left. C shifts left but down
-    instead of up. D shifts right and down.
+  explanation: 'B is correct because shifting left by 2 replaces x with (x + 2), and shifting up by 3 adds 3 outside the function. A shifts right instead of left. C shifts
+    left but down instead of up. D shifts right and down.
 
     '
 - id: model-1
@@ -240,8 +245,8 @@ quiz:
   - D. 17
 - id: model-11
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 9. The original x of 9 was two units too high. Use the corrected x. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 9. The original x of 9 was two units too high. Use the corrected x. Give the number
+    only, rounded to three decimal places if needed.
   answer: D
   explanation: Function value. R = 2 × x+y. Correct x to 9 − 2 = 7. Then 2 × 7+9 = 23.
   concept: Function value
@@ -253,8 +258,8 @@ quiz:
   - D. 23
 - id: model-12
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 7. The original x of 5 was two units too high. Use the corrected x. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 7. The original x of 5 was two units too high. Use the corrected x. Give the number
+    only, rounded to three decimal places if needed.
   answer: B
   explanation: Function value. R = 2 × x+y. Correct x to 5 − 2 = 3. Then 2 × 3+7 = 13.
   concept: Function value
@@ -266,8 +271,8 @@ quiz:
   - D. 15
 - id: model-13
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 8. The original x of 10 was two units too high. Use the corrected x. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 8. The original x of 10 was two units too high. Use the corrected x. Give the number
+    only, rounded to three decimal places if needed.
   answer: B
   explanation: Function value. R = 2 × x+y. Correct x to 10 − 2 = 8. Then 2 × 8+8 = 24.
   concept: Function value
@@ -279,8 +284,8 @@ quiz:
   - D. 25
 - id: model-14
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 1. The original x of 4 was two units too high. Use the corrected x. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 1. The original x of 4 was two units too high. Use the corrected x. Give the number
+    only, rounded to three decimal places if needed.
   answer: C
   explanation: Function value. R = 2 × x+y. Correct x to 4 − 2 = 2. Then 2 × 2+1 = 5.
   concept: Function value
@@ -292,8 +297,8 @@ quiz:
   - D. 2
 - id: model-15
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 6. The original x of 4 was two units too high. Use the corrected x. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 6. The original x of 4 was two units too high. Use the corrected x. Give the number
+    only, rounded to three decimal places if needed.
   answer: D
   explanation: Function value. R = 2 × x+y. Correct x to 4 − 2 = 2. Then 2 × 2+6 = 10.
   concept: Function value
@@ -305,8 +310,8 @@ quiz:
   - D. 10
 - id: model-16
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 9. The original x of 10 was two units too high. Use the corrected x. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 9. The original x of 10 was two units too high. Use the corrected x. Give the number
+    only, rounded to three decimal places if needed.
   answer: B
   explanation: Function value. R = 2 × x+y. Correct x to 10 − 2 = 8. Then 2 × 8+9 = 25.
   concept: Function value
@@ -318,8 +323,8 @@ quiz:
   - D. 72
 - id: model-17
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 6. The original x of 9 was two units too high. Use the corrected x. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 6. The original x of 9 was two units too high. Use the corrected x. Give the number
+    only, rounded to three decimal places if needed.
   answer: C
   explanation: Function value. R = 2 × x+y. Correct x to 9 − 2 = 7. Then 2 × 7+6 = 20.
   concept: Function value
@@ -331,8 +336,8 @@ quiz:
   - D. 19
 - id: model-18
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 9. The original x of 7 was two units too high. Use the corrected x. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 9. The original x of 7 was two units too high. Use the corrected x. Give the number
+    only, rounded to three decimal places if needed.
   answer: C
   explanation: Function value. R = 2 × x+y. Correct x to 7 − 2 = 5. Then 2 × 5+9 = 19.
   concept: Function value
@@ -344,8 +349,8 @@ quiz:
   - D. 22
 - id: model-19
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 7. The original x of 6 was two units too high. Use the corrected x. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 7. The original x of 6 was two units too high. Use the corrected x. Give the number
+    only, rounded to three decimal places if needed.
   answer: B
   explanation: Function value. R = 2 × x+y. Correct x to 6 − 2 = 4. Then 2 × 4+7 = 15.
   concept: Function value
@@ -357,8 +362,8 @@ quiz:
   - D. 28
 - id: model-20
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 2. The original x of 6 was two units too high. Use the corrected x. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 2. The original x of 6 was two units too high. Use the corrected x. Give the number
+    only, rounded to three decimal places if needed.
   answer: C
   explanation: Function value. R = 2 × x+y. Correct x to 6 − 2 = 4. Then 2 × 4+2 = 10.
   concept: Function value
@@ -370,8 +375,8 @@ quiz:
   - D. 8
 - id: model-21
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 5. The original x of 9 was two units too high. Use the corrected x. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 5. The original x of 9 was two units too high. Use the corrected x. Give the number
+    only, rounded to three decimal places if needed.
   answer: B
   explanation: Function value. R = 2 × x+y. Correct x to 9 − 2 = 7. Then 2 × 7+5 = 19.
   concept: Function value
@@ -383,8 +388,8 @@ quiz:
   - D. 21
 - id: model-22
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 2. The original x of 10 was two units too high. Use the corrected x. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 2. The original x of 10 was two units too high. Use the corrected x. Give the number
+    only, rounded to three decimal places if needed.
   answer: C
   explanation: Function value. R = 2 × x+y. Correct x to 10 − 2 = 8. Then 2 × 8+2 = 18.
   concept: Function value
@@ -396,8 +401,8 @@ quiz:
   - D. 17
 - id: model-23
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 9. The original x of 11 was two units too high. Use the corrected x. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 9. The original x of 11 was two units too high. Use the corrected x. Give the number
+    only, rounded to three decimal places if needed.
   answer: C
   explanation: Function value. R = 2 × x+y. Correct x to 11 − 2 = 9. Then 2 × 9+9 = 27.
   concept: Function value
@@ -409,8 +414,8 @@ quiz:
   - D. 28
 - id: model-24
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 1. The original x of 6 was two units too high. Use the corrected x. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 1. The original x of 6 was two units too high. Use the corrected x. Give the number
+    only, rounded to three decimal places if needed.
   answer: B
   explanation: Function value. R = 2 × x+y. Correct x to 6 − 2 = 4. Then 2 × 4+1 = 9.
   concept: Function value
@@ -422,8 +427,8 @@ quiz:
   - D. 4
 - id: model-25
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 3. The original x of 10 was two units too high. Use the corrected x. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 3. The original x of 10 was two units too high. Use the corrected x. Give the number
+    only, rounded to three decimal places if needed.
   answer: D
   explanation: Function value. R = 2 × x+y. Correct x to 10 − 2 = 8. Then 2 × 8+3 = 19.
   concept: Function value
@@ -435,8 +440,8 @@ quiz:
   - D. 19
 - id: model-26
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 6. The original x of 7 was two units too high. Use the corrected x. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 6. The original x of 7 was two units too high. Use the corrected x. Give the number
+    only, rounded to three decimal places if needed.
   answer: C
   explanation: Function value. R = 2 × x+y. Correct x to 7 − 2 = 5. Then 2 × 5+6 = 16.
   concept: Function value
@@ -448,8 +453,8 @@ quiz:
   - D. 17
 - id: model-27
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 3. The original x of 3 was two units too high. Use the corrected x. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 3. The original x of 3 was two units too high. Use the corrected x. Give the number
+    only, rounded to three decimal places if needed.
   answer: A
   explanation: Function value. R = 2 × x+y. Correct x to 3 − 2 = 1. Then 2 × 1+3 = 5.
   concept: Function value
@@ -461,8 +466,8 @@ quiz:
   - D. 6
 - id: model-28
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 1. The original x of 3 was two units too high. Use the corrected x. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 1. The original x of 3 was two units too high. Use the corrected x. Give the number
+    only, rounded to three decimal places if needed.
   answer: D
   explanation: Function value. R = 2 × x+y. Correct x to 3 − 2 = 1. Then 2 × 1+1 = 3.
   concept: Function value
@@ -474,8 +479,8 @@ quiz:
   - D. 3
 - id: model-29
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 7. The original x of 9 was two units too high. Use the corrected x. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 7. The original x of 9 was two units too high. Use the corrected x. Give the number
+    only, rounded to three decimal places if needed.
   answer: B
   explanation: Function value. R = 2 × x+y. Correct x to 9 − 2 = 7. Then 2 × 7+7 = 21.
   concept: Function value
@@ -487,8 +492,8 @@ quiz:
   - D. 20
 - id: model-30
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 4. The original x of 9 was two units too high. Use the corrected x. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 4. The original x of 9 was two units too high. Use the corrected x. Give the number
+    only, rounded to three decimal places if needed.
   answer: C
   explanation: Function value. R = 2 × x+y. Correct x to 9 − 2 = 7. Then 2 × 7+4 = 18.
   concept: Function value
@@ -500,8 +505,8 @@ quiz:
   - D. 19
 - id: model-31
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 1. The original x of 11 was two units too high. Use the corrected x. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 1. The original x of 11 was two units too high. Use the corrected x. Give the number
+    only, rounded to three decimal places if needed.
   answer: '19'
   explanation: Function value. R = 2 × x+y. Correct x to 11 − 2 = 9. Then 2 × 9+1 = 19.
   concept: Function value
@@ -509,8 +514,8 @@ quiz:
   type: identification
 - id: model-32
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 3. The original x of 4 was two units too high. Use the corrected x. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 3. The original x of 4 was two units too high. Use the corrected x. Give the number
+    only, rounded to three decimal places if needed.
   answer: '7'
   explanation: Function value. R = 2 × x+y. Correct x to 4 − 2 = 2. Then 2 × 2+3 = 7.
   concept: Function value
@@ -518,8 +523,8 @@ quiz:
   type: identification
 - id: model-33
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 9. The original x of 3 was two units too high. Use the corrected x. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 9. The original x of 3 was two units too high. Use the corrected x. Give the number
+    only, rounded to three decimal places if needed.
   answer: '11'
   explanation: Function value. R = 2 × x+y. Correct x to 3 − 2 = 1. Then 2 × 1+9 = 11.
   concept: Function value
@@ -527,8 +532,8 @@ quiz:
   type: identification
 - id: model-34
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 8. The original x of 3 was two units too high. Use the corrected x. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 8. The original x of 3 was two units too high. Use the corrected x. Give the number
+    only, rounded to three decimal places if needed.
   answer: '10'
   explanation: Function value. R = 2 × x+y. Correct x to 3 − 2 = 1. Then 2 × 1+8 = 10.
   concept: Function value
@@ -536,8 +541,8 @@ quiz:
   type: identification
 - id: model-35
   difficulty: medium
-  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 7. The original x of 7 was two units too high. Use the corrected x. Give the number only,
-    rounded to three decimal places if needed.
+  question: Find the value at x of f(t)=2t+y. x = input. y = fixed offset. The recorded y is 7. The original x of 7 was two units too high. Use the corrected x. Give the number
+    only, rounded to three decimal places if needed.
   answer: '17'
   explanation: Function value. R = 2 × x+y. Correct x to 7 − 2 = 5. Then 2 × 5+7 = 17.
   concept: Function value
@@ -545,8 +550,8 @@ quiz:
   type: identification
 - id: model-36
   difficulty: hard
-  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (5, 5) and B uses (1, 4) in (x, y) order. Subtract A from B. Give
-    the number only, rounded to three decimal places if needed.
+  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (5, 5) and B uses (1, 4) in (x, y) order. Subtract A from
+    B. Give the number only, rounded to three decimal places if needed.
   answer: '-9'
   explanation: Function value. R = 2 × x+y. A gives 2 × 5+5 = 15. B gives 2 × 1+4 = 6. Subtract using unrounded values to obtain -9.
   concept: Change across cases
@@ -554,8 +559,8 @@ quiz:
   type: identification
 - id: model-37
   difficulty: hard
-  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (5, 2) and B uses (3, 5) in (x, y) order. Subtract A from B. Give
-    the number only, rounded to three decimal places if needed.
+  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (5, 2) and B uses (3, 5) in (x, y) order. Subtract A from
+    B. Give the number only, rounded to three decimal places if needed.
   answer: '-1'
   explanation: Function value. R = 2 × x+y. A gives 2 × 5+2 = 12. B gives 2 × 3+5 = 11. Subtract using unrounded values to obtain -1.
   concept: Change across cases
@@ -563,8 +568,8 @@ quiz:
   type: identification
 - id: model-38
   difficulty: hard
-  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (2, 5) and B uses (9, 3) in (x, y) order. Subtract A from B. Give
-    the number only, rounded to three decimal places if needed.
+  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (2, 5) and B uses (9, 3) in (x, y) order. Subtract A from
+    B. Give the number only, rounded to three decimal places if needed.
   answer: '12'
   explanation: Function value. R = 2 × x+y. A gives 2 × 2+5 = 9. B gives 2 × 9+3 = 21. Subtract using unrounded values to obtain 12.
   concept: Change across cases
@@ -572,8 +577,8 @@ quiz:
   type: identification
 - id: model-39
   difficulty: hard
-  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (8, 1) and B uses (9, 7) in (x, y) order. Subtract A from B. Give
-    the number only, rounded to three decimal places if needed.
+  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (8, 1) and B uses (9, 7) in (x, y) order. Subtract A from
+    B. Give the number only, rounded to three decimal places if needed.
   answer: '8'
   explanation: Function value. R = 2 × x+y. A gives 2 × 8+1 = 17. B gives 2 × 9+7 = 25. Subtract using unrounded values to obtain 8.
   concept: Change across cases
@@ -581,8 +586,8 @@ quiz:
   type: identification
 - id: model-40
   difficulty: hard
-  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (9, 5) and B uses (3, 9) in (x, y) order. Subtract A from B. Give
-    the number only, rounded to three decimal places if needed.
+  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (9, 5) and B uses (3, 9) in (x, y) order. Subtract A from
+    B. Give the number only, rounded to three decimal places if needed.
   answer: '-8'
   explanation: Function value. R = 2 × x+y. A gives 2 × 9+5 = 23. B gives 2 × 3+9 = 15. Subtract using unrounded values to obtain -8.
   concept: Change across cases
@@ -590,8 +595,8 @@ quiz:
   type: identification
 - id: model-41
   difficulty: hard
-  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (2, 4) and B uses (3, 4) in (x, y) order. Subtract A from B. Give
-    the number only, rounded to three decimal places if needed.
+  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (2, 4) and B uses (3, 4) in (x, y) order. Subtract A from
+    B. Give the number only, rounded to three decimal places if needed.
   answer: '2'
   explanation: Function value. R = 2 × x+y. A gives 2 × 2+4 = 8. B gives 2 × 3+4 = 10. Subtract using unrounded values to obtain 2.
   concept: Change across cases
@@ -599,8 +604,8 @@ quiz:
   type: identification
 - id: model-42
   difficulty: hard
-  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (8, 7) and B uses (6, 2) in (x, y) order. Subtract A from B. Give
-    the number only, rounded to three decimal places if needed.
+  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (8, 7) and B uses (6, 2) in (x, y) order. Subtract A from
+    B. Give the number only, rounded to three decimal places if needed.
   answer: '-9'
   explanation: Function value. R = 2 × x+y. A gives 2 × 8+7 = 23. B gives 2 × 6+2 = 14. Subtract using unrounded values to obtain -9.
   concept: Change across cases
@@ -608,8 +613,8 @@ quiz:
   type: identification
 - id: model-43
   difficulty: hard
-  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (2, 7) and B uses (9, 8) in (x, y) order. Subtract A from B. Give
-    the number only, rounded to three decimal places if needed.
+  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (2, 7) and B uses (9, 8) in (x, y) order. Subtract A from
+    B. Give the number only, rounded to three decimal places if needed.
   answer: '15'
   explanation: Function value. R = 2 × x+y. A gives 2 × 2+7 = 11. B gives 2 × 9+8 = 26. Subtract using unrounded values to obtain 15.
   concept: Change across cases
@@ -617,8 +622,8 @@ quiz:
   type: identification
 - id: model-44
   difficulty: hard
-  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (4, 8) and B uses (1, 6) in (x, y) order. Subtract A from B. Give
-    the number only, rounded to three decimal places if needed.
+  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (4, 8) and B uses (1, 6) in (x, y) order. Subtract A from
+    B. Give the number only, rounded to three decimal places if needed.
   answer: '-8'
   explanation: Function value. R = 2 × x+y. A gives 2 × 4+8 = 16. B gives 2 × 1+6 = 8. Subtract using unrounded values to obtain -8.
   concept: Change across cases
@@ -626,8 +631,8 @@ quiz:
   type: identification
 - id: model-45
   difficulty: hard
-  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (7, 3) and B uses (1, 2) in (x, y) order. Subtract A from B. Give
-    the number only, rounded to three decimal places if needed.
+  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (7, 3) and B uses (1, 2) in (x, y) order. Subtract A from
+    B. Give the number only, rounded to three decimal places if needed.
   answer: '-13'
   explanation: Function value. R = 2 × x+y. A gives 2 × 7+3 = 17. B gives 2 × 1+2 = 4. Subtract using unrounded values to obtain -13.
   concept: Change across cases
@@ -635,8 +640,8 @@ quiz:
   type: identification
 - id: model-46
   difficulty: hard
-  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (6, 4) and B uses (1, 5) in (x, y) order. Subtract A from B. Give
-    the number only, rounded to three decimal places if needed.
+  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (6, 4) and B uses (1, 5) in (x, y) order. Subtract A from
+    B. Give the number only, rounded to three decimal places if needed.
   answer: '-9'
   explanation: Function value. R = 2 × x+y. A gives 2 × 6+4 = 16. B gives 2 × 1+5 = 7. Subtract using unrounded values to obtain -9.
   concept: Change across cases
@@ -644,8 +649,8 @@ quiz:
   type: identification
 - id: model-47
   difficulty: hard
-  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (5, 3) and B uses (2, 2) in (x, y) order. Subtract A from B. Give
-    the number only, rounded to three decimal places if needed.
+  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (5, 3) and B uses (2, 2) in (x, y) order. Subtract A from
+    B. Give the number only, rounded to three decimal places if needed.
   answer: '-7'
   explanation: Function value. R = 2 × x+y. A gives 2 × 5+3 = 13. B gives 2 × 2+2 = 6. Subtract using unrounded values to obtain -7.
   concept: Change across cases
@@ -653,8 +658,8 @@ quiz:
   type: identification
 - id: model-48
   difficulty: hard
-  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (5, 4) and B uses (4, 4) in (x, y) order. Subtract A from B. Give
-    the number only, rounded to three decimal places if needed.
+  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (5, 4) and B uses (4, 4) in (x, y) order. Subtract A from
+    B. Give the number only, rounded to three decimal places if needed.
   answer: '-2'
   explanation: Function value. R = 2 × x+y. A gives 2 × 5+4 = 14. B gives 2 × 4+4 = 12. Subtract using unrounded values to obtain -2.
   concept: Change across cases
@@ -662,8 +667,8 @@ quiz:
   type: identification
 - id: model-49
   difficulty: hard
-  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (1, 4) and B uses (6, 9) in (x, y) order. Subtract A from B. Give
-    the number only, rounded to three decimal places if needed.
+  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (1, 4) and B uses (6, 9) in (x, y) order. Subtract A from
+    B. Give the number only, rounded to three decimal places if needed.
   answer: '15'
   explanation: Function value. R = 2 × x+y. A gives 2 × 1+4 = 6. B gives 2 × 6+9 = 21. Subtract using unrounded values to obtain 15.
   concept: Change across cases
@@ -671,8 +676,8 @@ quiz:
   type: identification
 - id: model-50
   difficulty: hard
-  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (3, 5) and B uses (3, 1) in (x, y) order. Subtract A from B. Give
-    the number only, rounded to three decimal places if needed.
+  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (3, 5) and B uses (3, 1) in (x, y) order. Subtract A from
+    B. Give the number only, rounded to three decimal places if needed.
   answer: '-4'
   explanation: Function value. R = 2 × x+y. A gives 2 × 3+5 = 11. B gives 2 × 3+1 = 7. Subtract using unrounded values to obtain -4.
   concept: Change across cases
@@ -680,8 +685,8 @@ quiz:
   type: identification
 - id: model-51
   difficulty: hard
-  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (9, 3) and B uses (2, 9) in (x, y) order. Subtract A from B. Give
-    the number only, rounded to three decimal places if needed.
+  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (9, 3) and B uses (2, 9) in (x, y) order. Subtract A from
+    B. Give the number only, rounded to three decimal places if needed.
   answer: '-8'
   explanation: Function value. R = 2 × x+y. A gives 2 × 9+3 = 21. B gives 2 × 2+9 = 13. Subtract using unrounded values to obtain -8.
   concept: Change across cases
@@ -689,8 +694,8 @@ quiz:
   type: identification
 - id: model-52
   difficulty: hard
-  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (9, 7) and B uses (7, 1) in (x, y) order. Subtract A from B. Give
-    the number only, rounded to three decimal places if needed.
+  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (9, 7) and B uses (7, 1) in (x, y) order. Subtract A from
+    B. Give the number only, rounded to three decimal places if needed.
   answer: '-10'
   explanation: Function value. R = 2 × x+y. A gives 2 × 9+7 = 25. B gives 2 × 7+1 = 15. Subtract using unrounded values to obtain -10.
   concept: Change across cases
@@ -698,8 +703,8 @@ quiz:
   type: identification
 - id: model-53
   difficulty: hard
-  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (3, 9) and B uses (8, 6) in (x, y) order. Subtract A from B. Give
-    the number only, rounded to three decimal places if needed.
+  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (3, 9) and B uses (8, 6) in (x, y) order. Subtract A from
+    B. Give the number only, rounded to three decimal places if needed.
   answer: '7'
   explanation: Function value. R = 2 × x+y. A gives 2 × 3+9 = 15. B gives 2 × 8+6 = 22. Subtract using unrounded values to obtain 7.
   concept: Change across cases
@@ -707,8 +712,8 @@ quiz:
   type: identification
 - id: model-54
   difficulty: hard
-  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (3, 4) and B uses (3, 2) in (x, y) order. Subtract A from B. Give
-    the number only, rounded to three decimal places if needed.
+  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (3, 4) and B uses (3, 2) in (x, y) order. Subtract A from
+    B. Give the number only, rounded to three decimal places if needed.
   answer: '-2'
   explanation: Function value. R = 2 × x+y. A gives 2 × 3+4 = 10. B gives 2 × 3+2 = 8. Subtract using unrounded values to obtain -2.
   concept: Change across cases
@@ -716,8 +721,8 @@ quiz:
   type: identification
 - id: model-55
   difficulty: hard
-  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (6, 2) and B uses (1, 6) in (x, y) order. Subtract A from B. Give
-    the number only, rounded to three decimal places if needed.
+  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (6, 2) and B uses (1, 6) in (x, y) order. Subtract A from
+    B. Give the number only, rounded to three decimal places if needed.
   answer: '-6'
   explanation: Function value. R = 2 × x+y. A gives 2 × 6+2 = 14. B gives 2 × 1+6 = 8. Subtract using unrounded values to obtain -6.
   concept: Change across cases
@@ -725,8 +730,8 @@ quiz:
   type: identification
 - id: model-56
   difficulty: hard
-  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (9, 8) and B uses (9, 6) in (x, y) order. Subtract A from B. Give
-    the number only, rounded to three decimal places if needed.
+  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (9, 8) and B uses (9, 6) in (x, y) order. Subtract A from
+    B. Give the number only, rounded to three decimal places if needed.
   answer: '-2'
   explanation: Function value. R = 2 × x+y. A gives 2 × 9+8 = 26. B gives 2 × 9+6 = 24. Subtract using unrounded values to obtain -2.
   concept: Change across cases
@@ -734,8 +739,8 @@ quiz:
   type: identification
 - id: model-57
   difficulty: hard
-  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (7, 2) and B uses (3, 3) in (x, y) order. Subtract A from B. Give
-    the number only, rounded to three decimal places if needed.
+  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (7, 2) and B uses (3, 3) in (x, y) order. Subtract A from
+    B. Give the number only, rounded to three decimal places if needed.
   answer: '-7'
   explanation: Function value. R = 2 × x+y. A gives 2 × 7+2 = 16. B gives 2 × 3+3 = 9. Subtract using unrounded values to obtain -7.
   concept: Change across cases
@@ -743,8 +748,8 @@ quiz:
   type: identification
 - id: model-58
   difficulty: hard
-  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (1, 2) and B uses (6, 8) in (x, y) order. Subtract A from B. Give
-    the number only, rounded to three decimal places if needed.
+  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (1, 2) and B uses (6, 8) in (x, y) order. Subtract A from
+    B. Give the number only, rounded to three decimal places if needed.
   answer: '16'
   explanation: Function value. R = 2 × x+y. A gives 2 × 1+2 = 4. B gives 2 × 6+8 = 20. Subtract using unrounded values to obtain 16.
   concept: Change across cases
@@ -752,8 +757,8 @@ quiz:
   type: identification
 - id: model-59
   difficulty: hard
-  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (1, 5) and B uses (5, 1) in (x, y) order. Subtract A from B. Give
-    the number only, rounded to three decimal places if needed.
+  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (1, 5) and B uses (5, 1) in (x, y) order. Subtract A from
+    B. Give the number only, rounded to three decimal places if needed.
   answer: '4'
   explanation: Function value. R = 2 × x+y. A gives 2 × 1+5 = 7. B gives 2 × 5+1 = 11. Subtract using unrounded values to obtain 4.
   concept: Change across cases
@@ -761,8 +766,8 @@ quiz:
   type: identification
 - id: model-60
   difficulty: hard
-  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (2, 2) and B uses (4, 9) in (x, y) order. Subtract A from B. Give
-    the number only, rounded to three decimal places if needed.
+  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (2, 2) and B uses (4, 9) in (x, y) order. Subtract A from
+    B. Give the number only, rounded to three decimal places if needed.
   answer: '11'
   explanation: Function value. R = 2 × x+y. A gives 2 × 2+2 = 6. B gives 2 × 4+9 = 17. Subtract using unrounded values to obtain 11.
   concept: Change across cases
@@ -770,8 +775,8 @@ quiz:
   type: identification
 - id: model-61
   difficulty: hard
-  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (4, 4) and B uses (4, 6) in (x, y) order. Subtract A from B. Give
-    the number only, rounded to three decimal places if needed.
+  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (4, 4) and B uses (4, 6) in (x, y) order. Subtract A from
+    B. Give the number only, rounded to three decimal places if needed.
   answer: '2'
   explanation: Function value. R = 2 × x+y. A gives 2 × 4+4 = 12. B gives 2 × 4+6 = 14. Subtract using unrounded values to obtain 2.
   concept: Change across cases
@@ -779,8 +784,8 @@ quiz:
   type: identification
 - id: model-62
   difficulty: hard
-  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (6, 9) and B uses (9, 2) in (x, y) order. Subtract A from B. Give
-    the number only, rounded to three decimal places if needed.
+  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (6, 9) and B uses (9, 2) in (x, y) order. Subtract A from
+    B. Give the number only, rounded to three decimal places if needed.
   answer: '-1'
   explanation: Function value. R = 2 × x+y. A gives 2 × 6+9 = 21. B gives 2 × 9+2 = 20. Subtract using unrounded values to obtain -1.
   concept: Change across cases
@@ -788,8 +793,8 @@ quiz:
   type: identification
 - id: model-63
   difficulty: hard
-  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (3, 1) and B uses (1, 7) in (x, y) order. Subtract A from B. Give
-    the number only, rounded to three decimal places if needed.
+  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (3, 1) and B uses (1, 7) in (x, y) order. Subtract A from
+    B. Give the number only, rounded to three decimal places if needed.
   answer: '2'
   explanation: Function value. R = 2 × x+y. A gives 2 × 3+1 = 7. B gives 2 × 1+7 = 9. Subtract using unrounded values to obtain 2.
   concept: Change across cases
@@ -797,8 +802,8 @@ quiz:
   type: identification
 - id: model-64
   difficulty: hard
-  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (2, 9) and B uses (8, 5) in (x, y) order. Subtract A from B. Give
-    the number only, rounded to three decimal places if needed.
+  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (2, 9) and B uses (8, 5) in (x, y) order. Subtract A from
+    B. Give the number only, rounded to three decimal places if needed.
   answer: '8'
   explanation: Function value. R = 2 × x+y. A gives 2 × 2+9 = 13. B gives 2 × 8+5 = 21. Subtract using unrounded values to obtain 8.
   concept: Change across cases
@@ -806,8 +811,8 @@ quiz:
   type: identification
 - id: model-65
   difficulty: hard
-  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (7, 1) and B uses (9, 4) in (x, y) order. Subtract A from B. Give
-    the number only, rounded to three decimal places if needed.
+  question: For the value at x of f(t)=2t+y, find the signed change from A to B. x = input. y = fixed offset. A uses (7, 1) and B uses (9, 4) in (x, y) order. Subtract A from
+    B. Give the number only, rounded to three decimal places if needed.
   answer: '7'
   explanation: Function value. R = 2 × x+y. A gives 2 × 7+1 = 15. B gives 2 × 9+4 = 22. Subtract using unrounded values to obtain 7.
   concept: Change across cases
@@ -873,12 +878,12 @@ contexts:
 - senior_high
 capabilities:
   assessments: true
-version: 2026.12.16-r3
+version: 2026.12.16-r4
 curriculum_code: HALLWENG independent review
 semester: Flexible review
-minutes: 25
-verification_scope: Editorial build and structural checks only
-changelog: Expanded review and checks
+minutes: 18
+verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
+changelog: Extended applications, reasoning and glossary
 ---
 
 ## Overview
@@ -906,28 +911,28 @@ Graph transformations follow simple rules. Adding or subtracting inside the argu
 - **Function composition:** `(f o g)(x) = f(g(x))` — use when the output of one function becomes the input of another.
 - **Difference quotient:** `(f(x + h) - f(x)) / h` — use to find the average rate of change or as the first step in computing a derivative.
 
-## Applied extension · Linear functions
+## The gap between a line and a price list
 
-## How the model works
+A print shop charges ₱3 to open an order and ₱2 for each page. A student writes f(x) = 2x + 3 and sketches an unbroken line. The algebra is useful. The picture quietly assumes that every number on the horizontal axis represents an order the shop will accept.
 
-A fixed slope of two means that one more unit of input always adds two to the output. The vertical intercept tells you where counting starts.
+Suppose the counter accepts between one and fifty whole pages per order. The domain now consists of the integers from 1 through 50. The first order costs 2(1) + 3 = ₱5. The largest costs 2(50) + 3 = ₱103. Each additional page adds exactly two pesos because f(x + 1) − f(x) = 2x + 2 + 3 − (2x + 3) = 2. The possible charges are odd amounts from ₱5 through ₱103. Plot separate points to represent actual invoices.
 
-Use **Function value** when the requested quantity is the value at x of f(t)=2t+y. x = input. y = fixed offset. Recall the meaning of {{Intercept|Output when the input is zero}} before using the model.
+An invoice for ₱58 lies between the smallest and largest charges. Does it belong to the range? Reverse the rule. Subtract the opening charge to obtain ₱55. Divide by ₱2 per page to obtain 27.5 pages. That input violates the order rule. Merely checking the two endpoints would miss every such gap.
 
-## Compare two decisions
+## Work backward before rounding
 
-With x = 6 and y = 3, the calculation gives `2 × 6+3 = 15`. Hold y at 3 and raise x to 7. The result becomes `2 × 7+3 = 17`. The change attributable to this one input under the stated model is **2**. If both inputs vary at once, this comparison no longer isolates x.
+Let C denote the total charge in pesos. Solving C = 2x + 3 gives x = (C − 3)/2. With a budget of ₱58, the affordable page count satisfies 2x + 3 ≤ 58. The same division produces x ≤ 27.5. Here a whole-number answer exists because we are looking for a maximum under a ceiling. Twenty-seven pages cost ₱57 and twenty-eight cost ₱59. Rounding to the nearest integer would exceed the budget.
 
-## Trap to avoid
+Changing the question from an exact invoice to a spending limit changes the decision about rounding. In the first question reject ₱58 as an impossible invoice. In the second take the largest allowable integer and verify its neighbor. Write the question as an equality or inequality before pressing any calculator key.
 
-An offset is added once. Doubling the whole sum changes the intercept.
+## A discount can change the order of operations
 
-## Independent check
+A club receives a ₱2 voucher and a ten percent discount. For an invoice C, the two adjustments are v(C) = C − 2 and d(C) = 0.9C. For ten pages, C = 2(10) + 3 = ₱23. Applying the voucher first yields d(v(23)) = 0.9(21) = ₱18.90. Discounting first gives v(d(23)) = 20.70 − 2 = ₱18.70.
 
-Use x = 8 and y = 4, then exchange the two values. Predict whether the result changes before calculating.
+The twenty-cent gap is the discount on the voucher itself. It occurs because the first calculation reduces the amount eligible for the percentage adjustment. A receipt showing ₱18.70 reveals which rule fits the data, assuming there are no other charges. In a new problem write the inner operation in ordinary words before substituting its output into the next rule.
 
-- First case gives `2 × 8+4 = 20`.
-- Exchanged values give `2 × 4+8 = 16`.
-- The result changes. Keep each value attached to the correct label.
+## Can a customer recover the page count?
 
-Round once at the end of a calculation. Report the requested unit in written work. For the numerical drills enter the number alone.
+Imagine a promotional cap of ₱43. Use the ordinary rule up to twenty pages and charge ₱43 for all larger orders through fifty. At twenty pages the original rule already gives ₱43. The graph has a flat portion because many different orders have the same price. Every permitted order still receives exactly one price.
+
+Now a customer shows a receipt for ₱43. It could represent any whole order from twenty to fifty pages. The output no longer identifies a unique input. Restricting the domain to the first twenty orders restores the inverse rule. Before using an inverse in a modeling problem, state both the restriction and what information the original rule may have discarded.

@@ -2,14 +2,12 @@
 id: stats-descriptive
 subject: Statistics and Probability
 title: Descriptive Statistics - Central Tendency and Dispersion
-summary: Compute and interpret mean, median, mode, range, variance, standard deviation, and coefficient of variation for sample datasets. Redistributing the combined time equally between
-  two observations preserves their total. The mean is the equal share. Use this model to find the mean wait in minutes for these two observations.
+summary: Compute and interpret mean, median, mode, range, variance, standard deviation, and coefficient of variation for sample datasets. Redistributing the combined time equally
+  between two observations preserves their total. The mean is the equal share. Use this model to find the mean wait in minutes for these two observations.
 objectives:
 - Compute mean, median, and mode and choose the appropriate measure in the presence of outliers.
 - Calculate sample variance, sample standard deviation, and range from raw data.
-- Explain how total waiting time enters the model.
-- Calculate the mean wait in minutes for these two observations.
-- Separate an input change from a change in the assumptions.
+- Reconstruct the effect of one unusually long wait on typical service and variability.
 prerequisites: []
 last_verified: '2026-12-16'
 verified_by: HALLWENG
@@ -43,6 +41,12 @@ key_terms:
   definition: The square root of variance, expressing spread in the same units as the original data.
 - term: Total waiting time
   definition: Sum of all recorded waits.
+- term: Interquartile range
+  definition: Difference Q3 − Q1 between the upper and lower quartiles. It describes the spread of the middle portion of ordered observations.
+- term: Resistant statistic
+  definition: A summary relatively insensitive to the magnitude of a small number of extreme observations. The median resists changes in a single distant tail.
+- term: Weighted mean
+  definition: Sum of values multiplied by their weights divided by total weight. A group’s size is the appropriate weight when combining means over individual records.
 quiz:
 - id: q1
   difficulty: easy
@@ -53,8 +57,8 @@ quiz:
   - C. 6
   - D. 25
   answer: B
-  explanation: 'B is correct because the sum is 2 + 4 + 4 + 6 + 9 = 25, and 25 / 5 = 5. A is the median and mode rather than the mean. C adds incorrectly or divides by 4. D is the sum,
-    not divided by n.
+  explanation: 'B is correct because the sum is 2 + 4 + 4 + 6 + 9 = 25, and 25 / 5 = 5. A is the median and mode rather than the mean. C adds incorrectly or divides by 4. D
+    is the sum, not divided by n.
 
     '
 - id: q2
@@ -66,8 +70,8 @@ quiz:
   - C. Range
   - D. Variance
   answer: B
-  explanation: 'B is correct because the extreme value 100 pulls the mean upward to 30.4, while the median remains 14, which reflects the typical cluster of values. A is distorted by
-    the outlier. C and D measure spread, not central tendency.
+  explanation: 'B is correct because the extreme value 100 pulls the mean upward to 30.4, while the median remains 14, which reflects the typical cluster of values. A is distorted
+    by the outlier. C and D measure spread, not central tendency.
 
     '
 - id: q3
@@ -79,8 +83,8 @@ quiz:
   - C. Because the mean is always zero.
   - D. Because standard deviation is always positive.
   answer: B
-  explanation: 'B is correct because dividing squared deviations by n - 1 gives an unbiased estimator of population variance (Bessel''s correction). A is unrelated to the choice of denominator.
-    C confuses mean of deviations (which is zero) with the divisor. D describes a property of standard deviation, not the denominator.
+  explanation: 'B is correct because dividing squared deviations by n - 1 gives an unbiased estimator of population variance (Bessel''s correction). A is unrelated to the choice
+    of denominator. C confuses mean of deviations (which is zero) with the divisor. D describes a property of standard deviation, not the denominator.
 
     '
 - id: q4
@@ -92,8 +96,8 @@ quiz:
   - C. The median is 0.
   - D. The range is undefined.
   answer: B
-  explanation: 'B is correct because zero spread means every value equals the mean, so all observations are the same. A and C confuse zero spread with zero value. D is false; the range
-    is 0, not undefined.
+  explanation: 'B is correct because zero spread means every value equals the mean, so all observations are the same. A and C confuse zero spread with zero value. D is false;
+    the range is 0, not undefined.
 
     '
 - id: q5
@@ -105,8 +109,8 @@ quiz:
   - C. They are equally consistent because both have positive SD.
   - D. Cannot be determined without the sample size.
   answer: B
-  explanation: 'B is correct because CV_A = 5/50 = 10% and CV_B = 8/100 = 8%; lower CV indicates lower relative variability. A compares raw SDs despite very different means. C ignores
-    the relative scale. D is unnecessary here because CV already normalizes by the mean.
+  explanation: 'B is correct because CV_A = 5/50 = 10% and CV_B = 8/100 = 8%; lower CV indicates lower relative variability. A compares raw SDs despite very different means.
+    C ignores the relative scale. D is unnecessary here because CV already normalizes by the mean.
 
     '
 - id: q6
@@ -118,14 +122,14 @@ quiz:
   - C. 2 and 3 (bimodal)
   - D. No mode
   answer: C
-  explanation: 'C is correct because both 2 and 3 occur twice, the highest frequency, making the dataset bimodal. A and B ignore that both values tie for highest frequency. D is wrong
-    because the dataset has clear modes.
+  explanation: 'C is correct because both 2 and 3 occur twice, the highest frequency, making the dataset bimodal. A and B ignore that both values tie for highest frequency.
+    D is wrong because the dataset has clear modes.
 
     '
 - id: model-1
   difficulty: easy
-  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. Use x = 6 and y = 5. Give the number only, rounded
-    to three decimal places if needed.
+  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. Use x = 6 and y = 5. Give the number only,
+    rounded to three decimal places if needed.
   answer: C
   explanation: Equal weights. R = (x+y)/2. (6+5)/2 = 5.5
   concept: Equal weights
@@ -137,8 +141,8 @@ quiz:
   - D. 11
 - id: model-2
   difficulty: easy
-  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. Use x = 7 and y = 5. Give the number only, rounded
-    to three decimal places if needed.
+  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. Use x = 7 and y = 5. Give the number only,
+    rounded to three decimal places if needed.
   answer: D
   explanation: Equal weights. R = (x+y)/2. (7+5)/2 = 6
   concept: Equal weights
@@ -150,8 +154,8 @@ quiz:
   - D. 6
 - id: model-3
   difficulty: easy
-  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. Use x = 5 and y = 2. Give the number only, rounded
-    to three decimal places if needed.
+  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. Use x = 5 and y = 2. Give the number only,
+    rounded to three decimal places if needed.
   answer: C
   explanation: Equal weights. R = (x+y)/2. (5+2)/2 = 3.5
   concept: Equal weights
@@ -163,8 +167,8 @@ quiz:
   - D. 4.5
 - id: model-4
   difficulty: easy
-  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. Use x = 6 and y = 9. Give the number only, rounded
-    to three decimal places if needed.
+  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. Use x = 6 and y = 9. Give the number only,
+    rounded to three decimal places if needed.
   answer: B
   explanation: Equal weights. R = (x+y)/2. (6+9)/2 = 7.5
   concept: Equal weights
@@ -176,8 +180,8 @@ quiz:
   - D. 11.5
 - id: model-5
   difficulty: easy
-  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. Use x = 4 and y = 4. Give the number only, rounded
-    to three decimal places if needed.
+  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. Use x = 4 and y = 4. Give the number only,
+    rounded to three decimal places if needed.
   answer: D
   explanation: Equal weights. R = (x+y)/2. (4+4)/2 = 4
   concept: Equal weights
@@ -189,8 +193,8 @@ quiz:
   - D. 4
 - id: model-6
   difficulty: easy
-  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. Use x = 3 and y = 1. Give the number only, rounded
-    to three decimal places if needed.
+  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. Use x = 3 and y = 1. Give the number only,
+    rounded to three decimal places if needed.
   answer: B
   explanation: Equal weights. R = (x+y)/2. (3+1)/2 = 2
   concept: Equal weights
@@ -202,8 +206,8 @@ quiz:
   - D. 3
 - id: model-7
   difficulty: easy
-  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. Use x = 9 and y = 8. Give the number only, rounded
-    to three decimal places if needed.
+  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. Use x = 9 and y = 8. Give the number only,
+    rounded to three decimal places if needed.
   answer: C
   explanation: Equal weights. R = (x+y)/2. (9+8)/2 = 8.5
   concept: Equal weights
@@ -215,8 +219,8 @@ quiz:
   - D. 72
 - id: model-8
   difficulty: easy
-  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. Use x = 3 and y = 8. Give the number only, rounded
-    to three decimal places if needed.
+  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. Use x = 3 and y = 8. Give the number only,
+    rounded to three decimal places if needed.
   answer: A
   explanation: Equal weights. R = (x+y)/2. (3+8)/2 = 5.5
   concept: Equal weights
@@ -228,8 +232,8 @@ quiz:
   - D. 8.5
 - id: model-9
   difficulty: easy
-  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. Use x = 6 and y = 7. Give the number only, rounded
-    to three decimal places if needed.
+  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. Use x = 6 and y = 7. Give the number only,
+    rounded to three decimal places if needed.
   answer: A
   explanation: Equal weights. R = (x+y)/2. (6+7)/2 = 6.5
   concept: Equal weights
@@ -241,8 +245,8 @@ quiz:
   - D. 7.5
 - id: model-10
   difficulty: easy
-  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. Use x = 8 and y = 2. Give the number only, rounded
-    to three decimal places if needed.
+  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. Use x = 8 and y = 2. Give the number only,
+    rounded to three decimal places if needed.
   answer: B
   explanation: Equal weights. R = (x+y)/2. (8+2)/2 = 5
   concept: Equal weights
@@ -254,8 +258,8 @@ quiz:
   - D. 9
 - id: model-11
   difficulty: medium
-  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 9. The original x of 5 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 9. The original x of
+    5 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: D
   explanation: Equal weights. R = (x+y)/2. Correct x to 5 − 2 = 3. Then (3+9)/2 = 6.
   concept: Equal weights
@@ -267,8 +271,8 @@ quiz:
   - D. 6
 - id: model-12
   difficulty: medium
-  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 9. The original x of 6 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 9. The original x of
+    6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: B
   explanation: Equal weights. R = (x+y)/2. Correct x to 6 − 2 = 4. Then (4+9)/2 = 6.5.
   concept: Equal weights
@@ -280,8 +284,8 @@ quiz:
   - D. 7.5
 - id: model-13
   difficulty: medium
-  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 9. The original x of 10 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 9. The original x of
+    10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: C
   explanation: Equal weights. R = (x+y)/2. Correct x to 10 − 2 = 8. Then (8+9)/2 = 8.5.
   concept: Equal weights
@@ -293,8 +297,8 @@ quiz:
   - D. 17
 - id: model-14
   difficulty: medium
-  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 2. The original x of 11 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 2. The original x of
+    11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: B
   explanation: Equal weights. R = (x+y)/2. Correct x to 11 − 2 = 9. Then (9+2)/2 = 5.5.
   concept: Equal weights
@@ -306,8 +310,8 @@ quiz:
   - D. 6.5
 - id: model-15
   difficulty: medium
-  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 6. The original x of 11 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 6. The original x of
+    11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: D
   explanation: Equal weights. R = (x+y)/2. Correct x to 11 − 2 = 9. Then (9+6)/2 = 7.5.
   concept: Equal weights
@@ -319,8 +323,8 @@ quiz:
   - D. 7.5
 - id: model-16
   difficulty: medium
-  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 5. The original x of 6 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 5. The original x of
+    6 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: D
   explanation: Equal weights. R = (x+y)/2. Correct x to 6 − 2 = 4. Then (4+5)/2 = 4.5.
   concept: Equal weights
@@ -332,8 +336,8 @@ quiz:
   - D. 4.5
 - id: model-17
   difficulty: medium
-  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 8. The original x of 9 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 8. The original x of
+    9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: D
   explanation: Equal weights. R = (x+y)/2. Correct x to 9 − 2 = 7. Then (7+8)/2 = 7.5.
   concept: Equal weights
@@ -345,8 +349,8 @@ quiz:
   - D. 7.5
 - id: model-18
   difficulty: medium
-  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 7. The original x of 11 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 7. The original x of
+    11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: D
   explanation: Equal weights. R = (x+y)/2. Correct x to 11 − 2 = 9. Then (9+7)/2 = 8.
   concept: Equal weights
@@ -358,8 +362,8 @@ quiz:
   - D. 8
 - id: model-19
   difficulty: medium
-  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 3. The original x of 11 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 3. The original x of
+    11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: C
   explanation: Equal weights. R = (x+y)/2. Correct x to 11 − 2 = 9. Then (9+3)/2 = 6.
   concept: Equal weights
@@ -371,8 +375,8 @@ quiz:
   - D. 12
 - id: model-20
   difficulty: medium
-  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 9. The original x of 3 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 9. The original x of
+    3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: B
   explanation: Equal weights. R = (x+y)/2. Correct x to 3 − 2 = 1. Then (1+9)/2 = 5.
   concept: Equal weights
@@ -384,8 +388,8 @@ quiz:
   - D. 6
 - id: model-21
   difficulty: medium
-  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 3. The original x of 3 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 3. The original x of
+    3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: A
   explanation: Equal weights. R = (x+y)/2. Correct x to 3 − 2 = 1. Then (1+3)/2 = 2.
   concept: Equal weights
@@ -397,8 +401,8 @@ quiz:
   - D. 6
 - id: model-22
   difficulty: medium
-  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 8. The original x of 10 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 8. The original x of
+    10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: C
   explanation: Equal weights. R = (x+y)/2. Correct x to 10 − 2 = 8. Then (8+8)/2 = 8.
   concept: Equal weights
@@ -410,8 +414,8 @@ quiz:
   - D. 10
 - id: model-23
   difficulty: medium
-  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 3. The original x of 8 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 3. The original x of
+    8 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: B
   explanation: Equal weights. R = (x+y)/2. Correct x to 8 − 2 = 6. Then (6+3)/2 = 4.5.
   concept: Equal weights
@@ -423,8 +427,8 @@ quiz:
   - D. 3.5
 - id: model-24
   difficulty: medium
-  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 6. The original x of 10 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 6. The original x of
+    10 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: D
   explanation: Equal weights. R = (x+y)/2. Correct x to 10 − 2 = 8. Then (8+6)/2 = 7.
   concept: Equal weights
@@ -436,8 +440,8 @@ quiz:
   - D. 7
 - id: model-25
   difficulty: medium
-  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 9. The original x of 4 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 9. The original x of
+    4 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: D
   explanation: Equal weights. R = (x+y)/2. Correct x to 4 − 2 = 2. Then (2+9)/2 = 5.5.
   concept: Equal weights
@@ -449,8 +453,8 @@ quiz:
   - D. 5.5
 - id: model-26
   difficulty: medium
-  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 4. The original x of 3 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 4. The original x of
+    3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: B
   explanation: Equal weights. R = (x+y)/2. Correct x to 3 − 2 = 1. Then (1+4)/2 = 2.5.
   concept: Equal weights
@@ -462,8 +466,8 @@ quiz:
   - D. 5
 - id: model-27
   difficulty: medium
-  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 8. The original x of 7 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 8. The original x of
+    7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: A
   explanation: Equal weights. R = (x+y)/2. Correct x to 7 − 2 = 5. Then (5+8)/2 = 6.5.
   concept: Equal weights
@@ -475,8 +479,8 @@ quiz:
   - D. 7.5
 - id: model-28
   difficulty: medium
-  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 1. The original x of 7 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 1. The original x of
+    7 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: C
   explanation: Equal weights. R = (x+y)/2. Correct x to 7 − 2 = 5. Then (5+1)/2 = 3.
   concept: Equal weights
@@ -488,8 +492,8 @@ quiz:
   - D. 6
 - id: model-29
   difficulty: medium
-  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 4. The original x of 11 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 4. The original x of
+    11 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: C
   explanation: Equal weights. R = (x+y)/2. Correct x to 11 − 2 = 9. Then (9+4)/2 = 6.5.
   concept: Equal weights
@@ -501,8 +505,8 @@ quiz:
   - D. 5.5
 - id: model-30
   difficulty: medium
-  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 1. The original x of 8 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 1. The original x of
+    8 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: C
   explanation: Equal weights. R = (x+y)/2. Correct x to 8 − 2 = 6. Then (6+1)/2 = 3.5.
   concept: Equal weights
@@ -514,8 +518,8 @@ quiz:
   - D. 4.5
 - id: model-31
   difficulty: medium
-  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 6. The original x of 8 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 6. The original x of
+    8 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: '6'
   explanation: Equal weights. R = (x+y)/2. Correct x to 8 − 2 = 6. Then (6+6)/2 = 6.
   concept: Equal weights
@@ -523,8 +527,8 @@ quiz:
   type: identification
 - id: model-32
   difficulty: medium
-  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 5. The original x of 3 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 5. The original x of
+    3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: '3'
   explanation: Equal weights. R = (x+y)/2. Correct x to 3 − 2 = 1. Then (1+5)/2 = 3.
   concept: Equal weights
@@ -532,8 +536,8 @@ quiz:
   type: identification
 - id: model-33
   difficulty: medium
-  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 7. The original x of 9 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 7. The original x of
+    9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: '7'
   explanation: Equal weights. R = (x+y)/2. Correct x to 9 − 2 = 7. Then (7+7)/2 = 7.
   concept: Equal weights
@@ -541,8 +545,8 @@ quiz:
   type: identification
 - id: model-34
   difficulty: medium
-  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 4. The original x of 9 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 4. The original x of
+    9 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: '5.5'
   explanation: Equal weights. R = (x+y)/2. Correct x to 9 − 2 = 7. Then (7+4)/2 = 5.5.
   concept: Equal weights
@@ -550,8 +554,8 @@ quiz:
   type: identification
 - id: model-35
   difficulty: medium
-  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 7. The original x of 3 was two
-    units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
+  question: Find the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. The recorded y is 7. The original x of
+    3 was two units too high. Use the corrected x. Give the number only, rounded to three decimal places if needed.
   answer: '4'
   explanation: Equal weights. R = (x+y)/2. Correct x to 3 − 2 = 1. Then (1+7)/2 = 4.
   concept: Equal weights
@@ -559,8 +563,8 @@ quiz:
   type: identification
 - id: model-36
   difficulty: hard
-  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses (2, 2)
-    and B uses (8, 5) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses
+    (2, 2) and B uses (8, 5) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '4.5'
   explanation: Equal weights. R = (x+y)/2. A gives (2+2)/2 = 2. B gives (8+5)/2 = 6.5. Subtract using unrounded values to obtain 4.5.
   concept: Change across cases
@@ -568,8 +572,8 @@ quiz:
   type: identification
 - id: model-37
   difficulty: hard
-  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses (7, 1)
-    and B uses (5, 9) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses
+    (7, 1) and B uses (5, 9) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '3'
   explanation: Equal weights. R = (x+y)/2. A gives (7+1)/2 = 4. B gives (5+9)/2 = 7. Subtract using unrounded values to obtain 3.
   concept: Change across cases
@@ -577,8 +581,8 @@ quiz:
   type: identification
 - id: model-38
   difficulty: hard
-  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses (9, 9)
-    and B uses (7, 3) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses
+    (9, 9) and B uses (7, 3) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-4'
   explanation: Equal weights. R = (x+y)/2. A gives (9+9)/2 = 9. B gives (7+3)/2 = 5. Subtract using unrounded values to obtain -4.
   concept: Change across cases
@@ -586,8 +590,8 @@ quiz:
   type: identification
 - id: model-39
   difficulty: hard
-  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses (9, 5)
-    and B uses (1, 6) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses
+    (9, 5) and B uses (1, 6) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-3.5'
   explanation: Equal weights. R = (x+y)/2. A gives (9+5)/2 = 7. B gives (1+6)/2 = 3.5. Subtract using unrounded values to obtain -3.5.
   concept: Change across cases
@@ -595,8 +599,8 @@ quiz:
   type: identification
 - id: model-40
   difficulty: hard
-  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses (2, 1)
-    and B uses (6, 5) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses
+    (2, 1) and B uses (6, 5) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '4'
   explanation: Equal weights. R = (x+y)/2. A gives (2+1)/2 = 1.5. B gives (6+5)/2 = 5.5. Subtract using unrounded values to obtain 4.
   concept: Change across cases
@@ -604,8 +608,8 @@ quiz:
   type: identification
 - id: model-41
   difficulty: hard
-  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses (2, 5)
-    and B uses (2, 4) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses
+    (2, 5) and B uses (2, 4) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-0.5'
   explanation: Equal weights. R = (x+y)/2. A gives (2+5)/2 = 3.5. B gives (2+4)/2 = 3. Subtract using unrounded values to obtain -0.5.
   concept: Change across cases
@@ -613,8 +617,8 @@ quiz:
   type: identification
 - id: model-42
   difficulty: hard
-  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses (2, 7)
-    and B uses (4, 7) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses
+    (2, 7) and B uses (4, 7) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '1'
   explanation: Equal weights. R = (x+y)/2. A gives (2+7)/2 = 4.5. B gives (4+7)/2 = 5.5. Subtract using unrounded values to obtain 1.
   concept: Change across cases
@@ -622,8 +626,8 @@ quiz:
   type: identification
 - id: model-43
   difficulty: hard
-  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses (3, 7)
-    and B uses (4, 8) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses
+    (3, 7) and B uses (4, 8) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '1'
   explanation: Equal weights. R = (x+y)/2. A gives (3+7)/2 = 5. B gives (4+8)/2 = 6. Subtract using unrounded values to obtain 1.
   concept: Change across cases
@@ -631,8 +635,8 @@ quiz:
   type: identification
 - id: model-44
   difficulty: hard
-  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses (6, 8)
-    and B uses (2, 8) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses
+    (6, 8) and B uses (2, 8) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-2'
   explanation: Equal weights. R = (x+y)/2. A gives (6+8)/2 = 7. B gives (2+8)/2 = 5. Subtract using unrounded values to obtain -2.
   concept: Change across cases
@@ -640,8 +644,8 @@ quiz:
   type: identification
 - id: model-45
   difficulty: hard
-  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses (8, 3)
-    and B uses (1, 8) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses
+    (8, 3) and B uses (1, 8) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-1'
   explanation: Equal weights. R = (x+y)/2. A gives (8+3)/2 = 5.5. B gives (1+8)/2 = 4.5. Subtract using unrounded values to obtain -1.
   concept: Change across cases
@@ -649,8 +653,8 @@ quiz:
   type: identification
 - id: model-46
   difficulty: hard
-  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses (6, 4)
-    and B uses (5, 3) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses
+    (6, 4) and B uses (5, 3) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-1'
   explanation: Equal weights. R = (x+y)/2. A gives (6+4)/2 = 5. B gives (5+3)/2 = 4. Subtract using unrounded values to obtain -1.
   concept: Change across cases
@@ -658,8 +662,8 @@ quiz:
   type: identification
 - id: model-47
   difficulty: hard
-  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses (3, 2)
-    and B uses (5, 6) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses
+    (3, 2) and B uses (5, 6) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '3'
   explanation: Equal weights. R = (x+y)/2. A gives (3+2)/2 = 2.5. B gives (5+6)/2 = 5.5. Subtract using unrounded values to obtain 3.
   concept: Change across cases
@@ -667,8 +671,8 @@ quiz:
   type: identification
 - id: model-48
   difficulty: hard
-  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses (5, 4)
-    and B uses (3, 3) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses
+    (5, 4) and B uses (3, 3) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-1.5'
   explanation: Equal weights. R = (x+y)/2. A gives (5+4)/2 = 4.5. B gives (3+3)/2 = 3. Subtract using unrounded values to obtain -1.5.
   concept: Change across cases
@@ -676,8 +680,8 @@ quiz:
   type: identification
 - id: model-49
   difficulty: hard
-  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses (8, 5)
-    and B uses (3, 4) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses
+    (8, 5) and B uses (3, 4) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-3'
   explanation: Equal weights. R = (x+y)/2. A gives (8+5)/2 = 6.5. B gives (3+4)/2 = 3.5. Subtract using unrounded values to obtain -3.
   concept: Change across cases
@@ -685,8 +689,8 @@ quiz:
   type: identification
 - id: model-50
   difficulty: hard
-  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses (5, 9)
-    and B uses (4, 2) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses
+    (5, 9) and B uses (4, 2) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-4'
   explanation: Equal weights. R = (x+y)/2. A gives (5+9)/2 = 7. B gives (4+2)/2 = 3. Subtract using unrounded values to obtain -4.
   concept: Change across cases
@@ -694,8 +698,8 @@ quiz:
   type: identification
 - id: model-51
   difficulty: hard
-  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses (7, 3)
-    and B uses (6, 5) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses
+    (7, 3) and B uses (6, 5) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '0.5'
   explanation: Equal weights. R = (x+y)/2. A gives (7+3)/2 = 5. B gives (6+5)/2 = 5.5. Subtract using unrounded values to obtain 0.5.
   concept: Change across cases
@@ -703,8 +707,8 @@ quiz:
   type: identification
 - id: model-52
   difficulty: hard
-  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses (1, 6)
-    and B uses (3, 5) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses
+    (1, 6) and B uses (3, 5) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '0.5'
   explanation: Equal weights. R = (x+y)/2. A gives (1+6)/2 = 3.5. B gives (3+5)/2 = 4. Subtract using unrounded values to obtain 0.5.
   concept: Change across cases
@@ -712,8 +716,8 @@ quiz:
   type: identification
 - id: model-53
   difficulty: hard
-  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses (1, 2)
-    and B uses (7, 9) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses
+    (1, 2) and B uses (7, 9) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '6.5'
   explanation: Equal weights. R = (x+y)/2. A gives (1+2)/2 = 1.5. B gives (7+9)/2 = 8. Subtract using unrounded values to obtain 6.5.
   concept: Change across cases
@@ -721,8 +725,8 @@ quiz:
   type: identification
 - id: model-54
   difficulty: hard
-  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses (2, 4)
-    and B uses (1, 1) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses
+    (2, 4) and B uses (1, 1) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-2'
   explanation: Equal weights. R = (x+y)/2. A gives (2+4)/2 = 3. B gives (1+1)/2 = 1. Subtract using unrounded values to obtain -2.
   concept: Change across cases
@@ -730,8 +734,8 @@ quiz:
   type: identification
 - id: model-55
   difficulty: hard
-  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses (4, 7)
-    and B uses (8, 4) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses
+    (4, 7) and B uses (8, 4) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '0.5'
   explanation: Equal weights. R = (x+y)/2. A gives (4+7)/2 = 5.5. B gives (8+4)/2 = 6. Subtract using unrounded values to obtain 0.5.
   concept: Change across cases
@@ -739,8 +743,8 @@ quiz:
   type: identification
 - id: model-56
   difficulty: hard
-  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses (4, 8)
-    and B uses (7, 6) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses
+    (4, 8) and B uses (7, 6) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '0.5'
   explanation: Equal weights. R = (x+y)/2. A gives (4+8)/2 = 6. B gives (7+6)/2 = 6.5. Subtract using unrounded values to obtain 0.5.
   concept: Change across cases
@@ -748,8 +752,8 @@ quiz:
   type: identification
 - id: model-57
   difficulty: hard
-  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses (2, 8)
-    and B uses (2, 6) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses
+    (2, 8) and B uses (2, 6) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-1'
   explanation: Equal weights. R = (x+y)/2. A gives (2+8)/2 = 5. B gives (2+6)/2 = 4. Subtract using unrounded values to obtain -1.
   concept: Change across cases
@@ -757,8 +761,8 @@ quiz:
   type: identification
 - id: model-58
   difficulty: hard
-  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses (1, 8)
-    and B uses (4, 6) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses
+    (1, 8) and B uses (4, 6) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '0.5'
   explanation: Equal weights. R = (x+y)/2. A gives (1+8)/2 = 4.5. B gives (4+6)/2 = 5. Subtract using unrounded values to obtain 0.5.
   concept: Change across cases
@@ -766,8 +770,8 @@ quiz:
   type: identification
 - id: model-59
   difficulty: hard
-  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses (5, 3)
-    and B uses (8, 1) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses
+    (5, 3) and B uses (8, 1) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '0.5'
   explanation: Equal weights. R = (x+y)/2. A gives (5+3)/2 = 4. B gives (8+1)/2 = 4.5. Subtract using unrounded values to obtain 0.5.
   concept: Change across cases
@@ -775,8 +779,8 @@ quiz:
   type: identification
 - id: model-60
   difficulty: hard
-  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses (5, 6)
-    and B uses (5, 7) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses
+    (5, 6) and B uses (5, 7) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '0.5'
   explanation: Equal weights. R = (x+y)/2. A gives (5+6)/2 = 5.5. B gives (5+7)/2 = 6. Subtract using unrounded values to obtain 0.5.
   concept: Change across cases
@@ -784,8 +788,8 @@ quiz:
   type: identification
 - id: model-61
   difficulty: hard
-  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses (3, 3)
-    and B uses (2, 3) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses
+    (3, 3) and B uses (2, 3) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-0.5'
   explanation: Equal weights. R = (x+y)/2. A gives (3+3)/2 = 3. B gives (2+3)/2 = 2.5. Subtract using unrounded values to obtain -0.5.
   concept: Change across cases
@@ -793,8 +797,8 @@ quiz:
   type: identification
 - id: model-62
   difficulty: hard
-  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses (3, 4)
-    and B uses (6, 5) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses
+    (3, 4) and B uses (6, 5) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '2'
   explanation: Equal weights. R = (x+y)/2. A gives (3+4)/2 = 3.5. B gives (6+5)/2 = 5.5. Subtract using unrounded values to obtain 2.
   concept: Change across cases
@@ -802,8 +806,8 @@ quiz:
   type: identification
 - id: model-63
   difficulty: hard
-  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses (4, 2)
-    and B uses (7, 2) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses
+    (4, 2) and B uses (7, 2) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '1.5'
   explanation: Equal weights. R = (x+y)/2. A gives (4+2)/2 = 3. B gives (7+2)/2 = 4.5. Subtract using unrounded values to obtain 1.5.
   concept: Change across cases
@@ -811,8 +815,8 @@ quiz:
   type: identification
 - id: model-64
   difficulty: hard
-  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses (5, 5)
-    and B uses (8, 7) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses
+    (5, 5) and B uses (8, 7) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '2.5'
   explanation: Equal weights. R = (x+y)/2. A gives (5+5)/2 = 5. B gives (8+7)/2 = 7.5. Subtract using unrounded values to obtain 2.5.
   concept: Change across cases
@@ -820,8 +824,8 @@ quiz:
   type: identification
 - id: model-65
   difficulty: hard
-  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses (3, 5)
-    and B uses (9, 1) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the mean wait in minutes for these two observations, find the signed change from A to B. x = first waiting time in min. y = second waiting time in min. A uses
+    (3, 5) and B uses (9, 1) in (x, y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '1'
   explanation: Equal weights. R = (x+y)/2. A gives (3+5)/2 = 4. B gives (9+1)/2 = 5. Subtract using unrounded values to obtain 1.
   concept: Change across cases
@@ -886,12 +890,12 @@ contexts:
 - senior_high
 capabilities:
   assessments: true
-version: 2026.12.16-r3
+version: 2026.12.16-r4
 curriculum_code: HALLWENG independent review
 semester: Flexible review
-minutes: 25
-verification_scope: Editorial build and structural checks only
-changelog: Expanded review and checks
+minutes: 18
+verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
+changelog: Extended applications, reasoning and glossary
 ---
 
 ## Overview
@@ -917,28 +921,30 @@ Key distinctions to remember:
 - **Sample variance:** `s^2 = [sum (x_i - x_bar)^2] / (n - 1)` — use for unbiased sample spread.
 - **Coefficient of variation:** `CV = (s / x_bar) * 100%` — use to compare relative variability across datasets.
 
-## Applied extension · Arithmetic mean
+## A service counter with one long delay
 
-## How the model works
+Seven students wait 2, 3, 3, 4, 5, 6 and 33 minutes. The clerk needs one number to describe an ordinary visit and another to estimate total time lost by the group. Those decisions favor different summaries. Write minutes beside each value before doing any calculation.
 
-Redistributing the combined time equally between two observations preserves their total. The mean is the equal share.
+The total is 2 + 3 + 3 + 4 + 5 + 6 + 33 = 56 minutes. Divide by seven to get an eight-minute mean. The fourth ordered observation is four minutes, so the median is four. Three minutes occurs twice while every other duration occurs once, making three the mode. None of these answers contradicts the others. They summarize different properties of the same visits.
 
-Use **Equal weights** when the requested quantity is the mean wait in minutes for these two observations. x = first waiting time in min. y = second waiting time in min. Recall the meaning of {{Total waiting time|Sum of all recorded waits}} before using the model.
+If the last wait had been 12 minutes, the total would fall by 21 minutes. The new mean is 35/7 = 5 minutes. The median remains four because the fourth position is unchanged. Use the median to describe a middle experience. Keep the mean and count when estimating aggregate delay. Multiplying the median by seven would produce 28 minutes and miss half the actual total.
 
-## Compare two decisions
+## Flag an unusual observation without erasing it
 
-With x = 6 and y = 3, the calculation gives `(6+3)/2 = 4.5`. Hold y at 3 and raise x to 7. The result becomes `(7+3)/2 = 5`. The change attributable to this one input under the stated model is **0.5**. If both inputs vary at once, this comparison no longer isolates x.
+Use the convention that excludes the central observation when forming halves for an odd-sized sample. The lower half is 2, 3, 3, giving Q1 = 3. The upper half is 5, 6, 33, giving Q3 = 6. The interquartile range is 6 − 3 = 3 minutes. Other conventions can give different quartiles in small samples, so state the rule used.
 
-## Trap to avoid
+The upper screening fence is 6 + 1.5(3) = 10.5 minutes. The lower fence is 3 − 1.5(3) = −1.5 minutes. The 33-minute wait deserves investigation. A negative lower fence is a calculated reference boundary and does not imply that negative waiting times are possible.
 
-The mean must lie between the observed limits. Do not divide by the range.
+Check the original timestamps. If a student waited for an equipment repair, retain the event in the overall service record. A separate summary for uninterrupted periods may help staffing decisions. Label the exclusion clearly. If the entry was a transcription error, document the correction against the original record.
 
-## Independent check
+## Account for every squared deviation
 
-Use x = 8 and y = 4, then exchange the two values. Predict whether the result changes before calculating.
+Subtract the mean of eight from each observation. The deviations are −6, −5, −5, −4, −3, −2 and 25. They sum to zero. Squaring and adding gives 36 + 25 + 25 + 16 + 9 + 4 + 625 = 740 square minutes.
 
-- First case gives `(8+4)/2 = 6`.
-- Exchanged values give `(4+8)/2 = 6`.
-- The two numerical results agree here. The input labels still specify different roles.
+If these seven visits form the entire population being described, divide by seven. The population variance is approximately 105.71 square minutes and the population standard deviation is approximately 10.28 minutes. If the visits are an independent random sample used to estimate a larger population variance, divide by six. The sample variance is approximately 123.33 square minutes and the sample standard deviation is about 11.11 minutes.
 
-Round once at the end of a calculation. Report the requested unit in written work. For the numerical drills enter the number alone.
+The long delay alone contributes 625 of the 740 squared minutes. That observation explains why the standard deviation is large even though most waits are close together. The standard deviation returns to the original unit through a square root. A variance of 123.33 minutes would have the wrong units.
+
+## Combine shifts without losing the head count
+
+An afternoon shift serves three students with a mean wait of two minutes. The afternoon total is six minutes. Combine it with the earlier 56 and divide by ten students to obtain 6.2 minutes per student. Simply averaging eight and two gives five, which treats both shifts equally despite their unequal sizes. Ask whether the intended unit is a shift or a student before assigning the weights.

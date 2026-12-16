@@ -3,13 +3,12 @@ id: physics-newtons-laws-fbd
 subject: Physics
 title: Newton's Laws and Free-Body Diagrams
 summary: Construct free-body diagrams, apply Newton's three laws of motion, and solve for net force, acceleration, normal force, tension, and kinetic friction in one- and two-dimensional
-  systems. Mass measures how strongly an object resists acceleration. The net external force produces the change in velocity. Use this model to find the net rightward force in N.
+  systems. Mass measures how strongly an object resists acceleration. The net external force produces the change in velocity. Use this model to find the net rightward force
+  in N.
 objectives:
 - Draw accurate free-body diagrams showing all forces acting on an isolated object.
 - Apply F_net = m*a in both horizontal and vertical directions.
-- Explain how resultant enters the model.
-- Calculate the net rightward force in N.
-- Separate an input change from a change in the assumptions.
+- Predict whether a crate starts moving before choosing the friction law and calculating acceleration.
 prerequisites:
 - physics-units-vectors-kinematics
 last_verified: '2026-12-16'
@@ -47,6 +46,13 @@ key_terms:
   definition: The opposing force that acts when two surfaces slide past one another, proportional to the normal force.
 - term: Resultant
   definition: Vector sum of the external forces.
+- term: Static friction
+  definition: Contact force opposing the tendency to slide while two surfaces remain at rest relative to each other. Its magnitude adjusts up to a limiting value in the elementary
+    model.
+- term: Free-body diagram
+  definition: Sketch of an isolated object with the external forces exerted on it. Forces it exerts on other objects belong on their diagrams.
+- term: Limiting friction
+  definition: Largest available static friction in the simple dry-contact model. It equals the coefficient of static friction multiplied by the normal force.
 quiz:
 - id: q1
   difficulty: easy
@@ -57,8 +63,8 @@ quiz:
   - C. 0.25 m/s^2
   - D. 25 m/s^2
   answer: B
-  explanation: 'B is correct because Newton''s second law gives a = F_net / m = 20 N / 5.0 kg = 4.0 m/s^2. A multiplies force by mass instead of dividing. C inverts the division (m /
-    F). D adds force and mass instead of dividing.
+  explanation: 'B is correct because Newton''s second law gives a = F_net / m = 20 N / 5.0 kg = 4.0 m/s^2. A multiplies force by mass instead of dividing. C inverts the division
+    (m / F). D adds force and mass instead of dividing.
 
     '
 - id: q2
@@ -70,21 +76,22 @@ quiz:
   - C. 9.8 N
   - D. 0 N
   answer: B
-  explanation: 'B is correct because vertical equilibrium gives N = W = mg = 10 * 9.8 = 98 N. A confuses mass with force. C forgets to multiply by 10 kg. D wrongly assumes no normal
-    force when the box is at rest.
+  explanation: 'B is correct because vertical equilibrium gives N = W = mg = 10 * 9.8 = 98 N. A confuses mass with force. C forgets to multiply by 10 kg. D wrongly assumes
+    no normal force when the box is at rest.
 
     '
 - id: q3
   difficulty: medium
-  question: A worker pulls a 20 kg crate across a horizontal floor at constant velocity with a horizontal force of 50 N. What is the coefficient of kinetic friction? (Use g = 10 m/s^2.)
+  question: A worker pulls a 20 kg crate across a horizontal floor at constant velocity with a horizontal force of 50 N. What is the coefficient of kinetic friction? (Use g
+    = 10 m/s^2.)
   choices:
   - A. 0.25
   - B. 0.40
   - C. 2.50
   - D. 0.50
   answer: A
-  explanation: 'A is correct because constant velocity means F_net = 0, so f_k = 50 N; the normal force is N = mg = 200 N; therefore mu_k = f_k / N = 50 / 200 = 0.25. B divides 80 by
-    200 or miscalculates weight. C inverts the ratio (N / f_k = 4, not 2.5). D uses 100 N as weight instead of 200 N.
+  explanation: 'A is correct because constant velocity means F_net = 0, so f_k = 50 N; the normal force is N = mg = 200 N; therefore mu_k = f_k / N = 50 / 200 = 0.25. B divides
+    80 by 200 or miscalculates weight. C inverts the ratio (N / f_k = 4, not 2.5). D uses 100 N as weight instead of 200 N.
 
     '
 - id: q4
@@ -96,8 +103,8 @@ quiz:
   - C. 6000 N
   - D. 1000 N
   answer: C
-  explanation: 'C is correct because upward acceleration requires T - mg = ma, so T = m(g + a) = 500(10 + 2.0) = 6000 N. A uses g - a = 8 m/s^2, which corresponds to downward acceleration.
-    B ignores acceleration and gives static weight only. D computes only the net accelerating force ma = 1000 N.
+  explanation: 'C is correct because upward acceleration requires T - mg = ma, so T = m(g + a) = 500(10 + 2.0) = 6000 N. A uses g - a = 8 m/s^2, which corresponds to downward
+    acceleration. B ignores acceleration and gives static weight only. D computes only the net accelerating force ma = 1000 N.
 
     '
 - id: q5
@@ -109,27 +116,28 @@ quiz:
   - C. For every action force, there is an equal and opposite reaction force acting on a different object.
   - D. Friction always opposes motion and reduces acceleration.
   answer: C
-  explanation: 'C is correct because action-reaction pairs are equal in magnitude, opposite in direction, and act on two different objects. A is Newton''s first law. B is Newton''s second
-    law. D is an application observation, not Newton''s third law.
+  explanation: 'C is correct because action-reaction pairs are equal in magnitude, opposite in direction, and act on two different objects. A is Newton''s first law. B is Newton''s
+    second law. D is an application observation, not Newton''s third law.
 
     '
 - id: q6
   difficulty: hard
-  question: Two blocks of mass 5 kg and 3 kg are connected by a light string on a frictionless horizontal table. A horizontal force of 16 N pulls the 5 kg block to the right. What is
-    the tension in the string between them?
+  question: Two blocks of mass 5 kg and 3 kg are connected by a light string on a frictionless horizontal table. A horizontal force of 16 N pulls the 5 kg block to the right.
+    What is the tension in the string between them?
   choices:
   - A. 16 N
   - B. 10 N
   - C. 6 N
   - D. 2 N
   answer: C
-  explanation: 'C is correct because the whole system accelerates at a = F / (m1 + m2) = 16 / 8 = 2 m/s^2; the string only accelerates the trailing 3 kg block, so T = m2 * a = 3 * 2
-    = 6 N. A assumes the full pull acts on the string. B multiplies 5 * 2 (the leading block''s force requirement). D divides by total mass incorrectly.
+  explanation: 'C is correct because the whole system accelerates at a = F / (m1 + m2) = 16 / 8 = 2 m/s^2; the string only accelerates the trailing 3 kg block, so T = m2 *
+    a = 3 * 2 = 6 N. A assumes the full pull acts on the string. B multiplies 5 * 2 (the leading block''s force requirement). D divides by total mass incorrectly.
 
     '
 - id: model-1
   difficulty: easy
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². Use x = 5 and y = 8. Give the number only, rounded to three decimal places if needed.
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². Use x = 5 and y = 8. Give the number only, rounded to three decimal places
+    if needed.
   answer: D
   explanation: Translational dynamics. R = x × y. 5 × 8 = 40
   concept: Translational dynamics
@@ -141,7 +149,8 @@ quiz:
   - D. 40
 - id: model-2
   difficulty: easy
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². Use x = 6 and y = 5. Give the number only, rounded to three decimal places if needed.
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². Use x = 6 and y = 5. Give the number only, rounded to three decimal places
+    if needed.
   answer: D
   explanation: Translational dynamics. R = x × y. 6 × 5 = 30
   concept: Translational dynamics
@@ -153,7 +162,8 @@ quiz:
   - D. 30
 - id: model-3
   difficulty: easy
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². Use x = 9 and y = 8. Give the number only, rounded to three decimal places if needed.
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². Use x = 9 and y = 8. Give the number only, rounded to three decimal places
+    if needed.
   answer: D
   explanation: Translational dynamics. R = x × y. 9 × 8 = 72
   concept: Translational dynamics
@@ -165,7 +175,8 @@ quiz:
   - D. 72
 - id: model-4
   difficulty: easy
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². Use x = 7 and y = 9. Give the number only, rounded to three decimal places if needed.
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². Use x = 7 and y = 9. Give the number only, rounded to three decimal places
+    if needed.
   answer: A
   explanation: Translational dynamics. R = x × y. 7 × 9 = 63
   concept: Translational dynamics
@@ -177,7 +188,8 @@ quiz:
   - D. 16
 - id: model-5
   difficulty: easy
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². Use x = 4 and y = 2. Give the number only, rounded to three decimal places if needed.
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². Use x = 4 and y = 2. Give the number only, rounded to three decimal places
+    if needed.
   answer: C
   explanation: Translational dynamics. R = x × y. 4 × 2 = 8
   concept: Translational dynamics
@@ -189,7 +201,8 @@ quiz:
   - D. 6
 - id: model-6
   difficulty: easy
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². Use x = 7 and y = 8. Give the number only, rounded to three decimal places if needed.
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². Use x = 7 and y = 8. Give the number only, rounded to three decimal places
+    if needed.
   answer: C
   explanation: Translational dynamics. R = x × y. 7 × 8 = 56
   concept: Translational dynamics
@@ -201,7 +214,8 @@ quiz:
   - D. 15
 - id: model-7
   difficulty: easy
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². Use x = 3 and y = 9. Give the number only, rounded to three decimal places if needed.
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². Use x = 3 and y = 9. Give the number only, rounded to three decimal places
+    if needed.
   answer: C
   explanation: Translational dynamics. R = x × y. 3 × 9 = 27
   concept: Translational dynamics
@@ -213,7 +227,8 @@ quiz:
   - D. 12
 - id: model-8
   difficulty: easy
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². Use x = 8 and y = 2. Give the number only, rounded to three decimal places if needed.
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². Use x = 8 and y = 2. Give the number only, rounded to three decimal places
+    if needed.
   answer: C
   explanation: Translational dynamics. R = x × y. 8 × 2 = 16
   concept: Translational dynamics
@@ -225,7 +240,8 @@ quiz:
   - D. 10
 - id: model-9
   difficulty: easy
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². Use x = 7 and y = 4. Give the number only, rounded to three decimal places if needed.
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². Use x = 7 and y = 4. Give the number only, rounded to three decimal places
+    if needed.
   answer: D
   explanation: Translational dynamics. R = x × y. 7 × 4 = 28
   concept: Translational dynamics
@@ -237,7 +253,8 @@ quiz:
   - D. 28
 - id: model-10
   difficulty: easy
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². Use x = 4 and y = 3. Give the number only, rounded to three decimal places if needed.
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². Use x = 4 and y = 3. Give the number only, rounded to three decimal places
+    if needed.
   answer: A
   explanation: Translational dynamics. R = x × y. 4 × 3 = 12
   concept: Translational dynamics
@@ -249,8 +266,8 @@ quiz:
   - D. 7
 - id: model-11
   difficulty: medium
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 3. The original x of 10 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 3. The original x of 10 was two units too high. Use the
+    corrected x. Give the number only, rounded to three decimal places if needed.
   answer: B
   explanation: Translational dynamics. R = x × y. Correct x to 10 − 2 = 8. Then 8 × 3 = 24.
   concept: Translational dynamics
@@ -262,8 +279,8 @@ quiz:
   - D. 11
 - id: model-12
   difficulty: medium
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 9. The original x of 11 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 9. The original x of 11 was two units too high. Use the
+    corrected x. Give the number only, rounded to three decimal places if needed.
   answer: C
   explanation: Translational dynamics. R = x × y. Correct x to 11 − 2 = 9. Then 9 × 9 = 81.
   concept: Translational dynamics
@@ -275,8 +292,8 @@ quiz:
   - D. 80
 - id: model-13
   difficulty: medium
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 3. The original x of 4 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 3. The original x of 4 was two units too high. Use the
+    corrected x. Give the number only, rounded to three decimal places if needed.
   answer: C
   explanation: Translational dynamics. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 3 = 6.
   concept: Translational dynamics
@@ -288,8 +305,8 @@ quiz:
   - D. 5
 - id: model-14
   difficulty: medium
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 6. The original x of 4 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 6. The original x of 4 was two units too high. Use the
+    corrected x. Give the number only, rounded to three decimal places if needed.
   answer: C
   explanation: Translational dynamics. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 6 = 12.
   concept: Translational dynamics
@@ -301,8 +318,8 @@ quiz:
   - D. 24
 - id: model-15
   difficulty: medium
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 5. The original x of 9 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 5. The original x of 9 was two units too high. Use the
+    corrected x. Give the number only, rounded to three decimal places if needed.
   answer: D
   explanation: Translational dynamics. R = x × y. Correct x to 9 − 2 = 7. Then 7 × 5 = 35.
   concept: Translational dynamics
@@ -314,8 +331,8 @@ quiz:
   - D. 35
 - id: model-16
   difficulty: medium
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 2. The original x of 11 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 2. The original x of 11 was two units too high. Use the
+    corrected x. Give the number only, rounded to three decimal places if needed.
   answer: A
   explanation: Translational dynamics. R = x × y. Correct x to 11 − 2 = 9. Then 9 × 2 = 18.
   concept: Translational dynamics
@@ -327,8 +344,8 @@ quiz:
   - D. 17
 - id: model-17
   difficulty: medium
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 4. The original x of 4 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 4. The original x of 4 was two units too high. Use the
+    corrected x. Give the number only, rounded to three decimal places if needed.
   answer: C
   explanation: Translational dynamics. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 4 = 8.
   concept: Translational dynamics
@@ -340,8 +357,8 @@ quiz:
   - D. 6
 - id: model-18
   difficulty: medium
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 1. The original x of 5 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 1. The original x of 5 was two units too high. Use the
+    corrected x. Give the number only, rounded to three decimal places if needed.
   answer: D
   explanation: Translational dynamics. R = x × y. Correct x to 5 − 2 = 3. Then 3 × 1 = 3.
   concept: Translational dynamics
@@ -353,8 +370,8 @@ quiz:
   - D. 3
 - id: model-19
   difficulty: medium
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 4. The original x of 11 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 4. The original x of 11 was two units too high. Use the
+    corrected x. Give the number only, rounded to three decimal places if needed.
   answer: C
   explanation: Translational dynamics. R = x × y. Correct x to 11 − 2 = 9. Then 9 × 4 = 36.
   concept: Translational dynamics
@@ -366,8 +383,8 @@ quiz:
   - D. 13
 - id: model-20
   difficulty: medium
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 3. The original x of 5 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 3. The original x of 5 was two units too high. Use the
+    corrected x. Give the number only, rounded to three decimal places if needed.
   answer: B
   explanation: Translational dynamics. R = x × y. Correct x to 5 − 2 = 3. Then 3 × 3 = 9.
   concept: Translational dynamics
@@ -379,8 +396,8 @@ quiz:
   - D. 8
 - id: model-21
   difficulty: medium
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 6. The original x of 11 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 6. The original x of 11 was two units too high. Use the
+    corrected x. Give the number only, rounded to three decimal places if needed.
   answer: A
   explanation: Translational dynamics. R = x × y. Correct x to 11 − 2 = 9. Then 9 × 6 = 54.
   concept: Translational dynamics
@@ -392,8 +409,8 @@ quiz:
   - D. 56
 - id: model-22
   difficulty: medium
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 1. The original x of 6 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 1. The original x of 6 was two units too high. Use the
+    corrected x. Give the number only, rounded to three decimal places if needed.
   answer: C
   explanation: Translational dynamics. R = x × y. Correct x to 6 − 2 = 4. Then 4 × 1 = 4.
   concept: Translational dynamics
@@ -405,8 +422,8 @@ quiz:
   - D. 8
 - id: model-23
   difficulty: medium
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 7. The original x of 8 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 7. The original x of 8 was two units too high. Use the
+    corrected x. Give the number only, rounded to three decimal places if needed.
   answer: B
   explanation: Translational dynamics. R = x × y. Correct x to 8 − 2 = 6. Then 6 × 7 = 42.
   concept: Translational dynamics
@@ -418,8 +435,8 @@ quiz:
   - D. 13
 - id: model-24
   difficulty: medium
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 7. The original x of 10 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 7. The original x of 10 was two units too high. Use the
+    corrected x. Give the number only, rounded to three decimal places if needed.
   answer: B
   explanation: Translational dynamics. R = x × y. Correct x to 10 − 2 = 8. Then 8 × 7 = 56.
   concept: Translational dynamics
@@ -431,8 +448,8 @@ quiz:
   - D. 55
 - id: model-25
   difficulty: medium
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 4. The original x of 5 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 4. The original x of 5 was two units too high. Use the
+    corrected x. Give the number only, rounded to three decimal places if needed.
   answer: A
   explanation: Translational dynamics. R = x × y. Correct x to 5 − 2 = 3. Then 3 × 4 = 12.
   concept: Translational dynamics
@@ -444,8 +461,8 @@ quiz:
   - D. 13
 - id: model-26
   difficulty: medium
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 1. The original x of 11 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 1. The original x of 11 was two units too high. Use the
+    corrected x. Give the number only, rounded to three decimal places if needed.
   answer: D
   explanation: Translational dynamics. R = x × y. Correct x to 11 − 2 = 9. Then 9 × 1 = 9.
   concept: Translational dynamics
@@ -457,8 +474,8 @@ quiz:
   - D. 9
 - id: model-27
   difficulty: medium
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 5. The original x of 6 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 5. The original x of 6 was two units too high. Use the
+    corrected x. Give the number only, rounded to three decimal places if needed.
   answer: D
   explanation: Translational dynamics. R = x × y. Correct x to 6 − 2 = 4. Then 4 × 5 = 20.
   concept: Translational dynamics
@@ -470,8 +487,8 @@ quiz:
   - D. 20
 - id: model-28
   difficulty: medium
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 3. The original x of 7 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 3. The original x of 7 was two units too high. Use the
+    corrected x. Give the number only, rounded to three decimal places if needed.
   answer: B
   explanation: Translational dynamics. R = x × y. Correct x to 7 − 2 = 5. Then 5 × 3 = 15.
   concept: Translational dynamics
@@ -483,8 +500,8 @@ quiz:
   - D. 16
 - id: model-29
   difficulty: medium
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 7. The original x of 9 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 7. The original x of 9 was two units too high. Use the
+    corrected x. Give the number only, rounded to three decimal places if needed.
   answer: A
   explanation: Translational dynamics. R = x × y. Correct x to 9 − 2 = 7. Then 7 × 7 = 49.
   concept: Translational dynamics
@@ -496,8 +513,8 @@ quiz:
   - D. 53
 - id: model-30
   difficulty: medium
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 2. The original x of 7 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 2. The original x of 7 was two units too high. Use the
+    corrected x. Give the number only, rounded to three decimal places if needed.
   answer: B
   explanation: Translational dynamics. R = x × y. Correct x to 7 − 2 = 5. Then 5 × 2 = 10.
   concept: Translational dynamics
@@ -509,8 +526,8 @@ quiz:
   - D. 11
 - id: model-31
   difficulty: medium
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 8. The original x of 10 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 8. The original x of 10 was two units too high. Use the
+    corrected x. Give the number only, rounded to three decimal places if needed.
   answer: '64'
   explanation: Translational dynamics. R = x × y. Correct x to 10 − 2 = 8. Then 8 × 8 = 64.
   concept: Translational dynamics
@@ -518,8 +535,8 @@ quiz:
   type: identification
 - id: model-32
   difficulty: medium
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 7. The original x of 4 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 7. The original x of 4 was two units too high. Use the
+    corrected x. Give the number only, rounded to three decimal places if needed.
   answer: '14'
   explanation: Translational dynamics. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 7 = 14.
   concept: Translational dynamics
@@ -527,8 +544,8 @@ quiz:
   type: identification
 - id: model-33
   difficulty: medium
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 8. The original x of 4 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 8. The original x of 4 was two units too high. Use the
+    corrected x. Give the number only, rounded to three decimal places if needed.
   answer: '16'
   explanation: Translational dynamics. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 8 = 16.
   concept: Translational dynamics
@@ -536,8 +553,8 @@ quiz:
   type: identification
 - id: model-34
   difficulty: medium
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 1. The original x of 4 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 1. The original x of 4 was two units too high. Use the
+    corrected x. Give the number only, rounded to three decimal places if needed.
   answer: '2'
   explanation: Translational dynamics. R = x × y. Correct x to 4 − 2 = 2. Then 2 × 1 = 2.
   concept: Translational dynamics
@@ -545,8 +562,8 @@ quiz:
   type: identification
 - id: model-35
   difficulty: medium
-  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 6. The original x of 9 was two units too high. Use the corrected
-    x. Give the number only, rounded to three decimal places if needed.
+  question: Find the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². The recorded y is 6. The original x of 9 was two units too high. Use the
+    corrected x. Give the number only, rounded to three decimal places if needed.
   answer: '42'
   explanation: Translational dynamics. R = x × y. Correct x to 9 − 2 = 7. Then 7 × 6 = 42.
   concept: Translational dynamics
@@ -554,8 +571,8 @@ quiz:
   type: identification
 - id: model-36
   difficulty: hard
-  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (9, 3) and B uses (5, 6) in (x, y) order.
-    Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (9, 3) and B uses (5, 6) in (x,
+    y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '3'
   explanation: Translational dynamics. R = x × y. A gives 9 × 3 = 27. B gives 5 × 6 = 30. Subtract using unrounded values to obtain 3.
   concept: Change across cases
@@ -563,8 +580,8 @@ quiz:
   type: identification
 - id: model-37
   difficulty: hard
-  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (6, 2) and B uses (2, 2) in (x, y) order.
-    Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (6, 2) and B uses (2, 2) in (x,
+    y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-8'
   explanation: Translational dynamics. R = x × y. A gives 6 × 2 = 12. B gives 2 × 2 = 4. Subtract using unrounded values to obtain -8.
   concept: Change across cases
@@ -572,8 +589,8 @@ quiz:
   type: identification
 - id: model-38
   difficulty: hard
-  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (5, 4) and B uses (4, 6) in (x, y) order.
-    Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (5, 4) and B uses (4, 6) in (x,
+    y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '4'
   explanation: Translational dynamics. R = x × y. A gives 5 × 4 = 20. B gives 4 × 6 = 24. Subtract using unrounded values to obtain 4.
   concept: Change across cases
@@ -581,8 +598,8 @@ quiz:
   type: identification
 - id: model-39
   difficulty: hard
-  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (3, 6) and B uses (8, 4) in (x, y) order.
-    Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (3, 6) and B uses (8, 4) in (x,
+    y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '14'
   explanation: Translational dynamics. R = x × y. A gives 3 × 6 = 18. B gives 8 × 4 = 32. Subtract using unrounded values to obtain 14.
   concept: Change across cases
@@ -590,8 +607,8 @@ quiz:
   type: identification
 - id: model-40
   difficulty: hard
-  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (7, 2) and B uses (5, 9) in (x, y) order.
-    Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (7, 2) and B uses (5, 9) in (x,
+    y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '31'
   explanation: Translational dynamics. R = x × y. A gives 7 × 2 = 14. B gives 5 × 9 = 45. Subtract using unrounded values to obtain 31.
   concept: Change across cases
@@ -599,8 +616,8 @@ quiz:
   type: identification
 - id: model-41
   difficulty: hard
-  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (3, 8) and B uses (8, 5) in (x, y) order.
-    Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (3, 8) and B uses (8, 5) in (x,
+    y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '16'
   explanation: Translational dynamics. R = x × y. A gives 3 × 8 = 24. B gives 8 × 5 = 40. Subtract using unrounded values to obtain 16.
   concept: Change across cases
@@ -608,8 +625,8 @@ quiz:
   type: identification
 - id: model-42
   difficulty: hard
-  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (9, 5) and B uses (1, 4) in (x, y) order.
-    Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (9, 5) and B uses (1, 4) in (x,
+    y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-41'
   explanation: Translational dynamics. R = x × y. A gives 9 × 5 = 45. B gives 1 × 4 = 4. Subtract using unrounded values to obtain -41.
   concept: Change across cases
@@ -617,8 +634,8 @@ quiz:
   type: identification
 - id: model-43
   difficulty: hard
-  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (5, 7) and B uses (1, 9) in (x, y) order.
-    Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (5, 7) and B uses (1, 9) in (x,
+    y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-26'
   explanation: Translational dynamics. R = x × y. A gives 5 × 7 = 35. B gives 1 × 9 = 9. Subtract using unrounded values to obtain -26.
   concept: Change across cases
@@ -626,8 +643,8 @@ quiz:
   type: identification
 - id: model-44
   difficulty: hard
-  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (4, 7) and B uses (1, 8) in (x, y) order.
-    Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (4, 7) and B uses (1, 8) in (x,
+    y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-20'
   explanation: Translational dynamics. R = x × y. A gives 4 × 7 = 28. B gives 1 × 8 = 8. Subtract using unrounded values to obtain -20.
   concept: Change across cases
@@ -635,8 +652,8 @@ quiz:
   type: identification
 - id: model-45
   difficulty: hard
-  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (6, 6) and B uses (1, 7) in (x, y) order.
-    Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (6, 6) and B uses (1, 7) in (x,
+    y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-29'
   explanation: Translational dynamics. R = x × y. A gives 6 × 6 = 36. B gives 1 × 7 = 7. Subtract using unrounded values to obtain -29.
   concept: Change across cases
@@ -644,8 +661,8 @@ quiz:
   type: identification
 - id: model-46
   difficulty: hard
-  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (7, 1) and B uses (5, 5) in (x, y) order.
-    Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (7, 1) and B uses (5, 5) in (x,
+    y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '18'
   explanation: Translational dynamics. R = x × y. A gives 7 × 1 = 7. B gives 5 × 5 = 25. Subtract using unrounded values to obtain 18.
   concept: Change across cases
@@ -653,8 +670,8 @@ quiz:
   type: identification
 - id: model-47
   difficulty: hard
-  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (1, 2) and B uses (1, 1) in (x, y) order.
-    Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (1, 2) and B uses (1, 1) in (x,
+    y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-1'
   explanation: Translational dynamics. R = x × y. A gives 1 × 2 = 2. B gives 1 × 1 = 1. Subtract using unrounded values to obtain -1.
   concept: Change across cases
@@ -662,8 +679,8 @@ quiz:
   type: identification
 - id: model-48
   difficulty: hard
-  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (6, 3) and B uses (3, 7) in (x, y) order.
-    Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (6, 3) and B uses (3, 7) in (x,
+    y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '3'
   explanation: Translational dynamics. R = x × y. A gives 6 × 3 = 18. B gives 3 × 7 = 21. Subtract using unrounded values to obtain 3.
   concept: Change across cases
@@ -671,8 +688,8 @@ quiz:
   type: identification
 - id: model-49
   difficulty: hard
-  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (5, 6) and B uses (8, 1) in (x, y) order.
-    Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (5, 6) and B uses (8, 1) in (x,
+    y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-22'
   explanation: Translational dynamics. R = x × y. A gives 5 × 6 = 30. B gives 8 × 1 = 8. Subtract using unrounded values to obtain -22.
   concept: Change across cases
@@ -680,8 +697,8 @@ quiz:
   type: identification
 - id: model-50
   difficulty: hard
-  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (2, 2) and B uses (6, 8) in (x, y) order.
-    Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (2, 2) and B uses (6, 8) in (x,
+    y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '44'
   explanation: Translational dynamics. R = x × y. A gives 2 × 2 = 4. B gives 6 × 8 = 48. Subtract using unrounded values to obtain 44.
   concept: Change across cases
@@ -689,8 +706,8 @@ quiz:
   type: identification
 - id: model-51
   difficulty: hard
-  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (4, 6) and B uses (4, 8) in (x, y) order.
-    Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (4, 6) and B uses (4, 8) in (x,
+    y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '8'
   explanation: Translational dynamics. R = x × y. A gives 4 × 6 = 24. B gives 4 × 8 = 32. Subtract using unrounded values to obtain 8.
   concept: Change across cases
@@ -698,8 +715,8 @@ quiz:
   type: identification
 - id: model-52
   difficulty: hard
-  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (8, 4) and B uses (2, 5) in (x, y) order.
-    Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (8, 4) and B uses (2, 5) in (x,
+    y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-22'
   explanation: Translational dynamics. R = x × y. A gives 8 × 4 = 32. B gives 2 × 5 = 10. Subtract using unrounded values to obtain -22.
   concept: Change across cases
@@ -707,8 +724,8 @@ quiz:
   type: identification
 - id: model-53
   difficulty: hard
-  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (5, 9) and B uses (1, 6) in (x, y) order.
-    Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (5, 9) and B uses (1, 6) in (x,
+    y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-39'
   explanation: Translational dynamics. R = x × y. A gives 5 × 9 = 45. B gives 1 × 6 = 6. Subtract using unrounded values to obtain -39.
   concept: Change across cases
@@ -716,8 +733,8 @@ quiz:
   type: identification
 - id: model-54
   difficulty: hard
-  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (8, 5) and B uses (6, 9) in (x, y) order.
-    Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (8, 5) and B uses (6, 9) in (x,
+    y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '14'
   explanation: Translational dynamics. R = x × y. A gives 8 × 5 = 40. B gives 6 × 9 = 54. Subtract using unrounded values to obtain 14.
   concept: Change across cases
@@ -725,8 +742,8 @@ quiz:
   type: identification
 - id: model-55
   difficulty: hard
-  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (1, 4) and B uses (1, 5) in (x, y) order.
-    Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (1, 4) and B uses (1, 5) in (x,
+    y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '1'
   explanation: Translational dynamics. R = x × y. A gives 1 × 4 = 4. B gives 1 × 5 = 5. Subtract using unrounded values to obtain 1.
   concept: Change across cases
@@ -734,8 +751,8 @@ quiz:
   type: identification
 - id: model-56
   difficulty: hard
-  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (1, 9) and B uses (8, 6) in (x, y) order.
-    Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (1, 9) and B uses (8, 6) in (x,
+    y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '39'
   explanation: Translational dynamics. R = x × y. A gives 1 × 9 = 9. B gives 8 × 6 = 48. Subtract using unrounded values to obtain 39.
   concept: Change across cases
@@ -743,8 +760,8 @@ quiz:
   type: identification
 - id: model-57
   difficulty: hard
-  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (1, 8) and B uses (6, 4) in (x, y) order.
-    Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (1, 8) and B uses (6, 4) in (x,
+    y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '16'
   explanation: Translational dynamics. R = x × y. A gives 1 × 8 = 8. B gives 6 × 4 = 24. Subtract using unrounded values to obtain 16.
   concept: Change across cases
@@ -752,8 +769,8 @@ quiz:
   type: identification
 - id: model-58
   difficulty: hard
-  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (1, 7) and B uses (9, 7) in (x, y) order.
-    Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (1, 7) and B uses (9, 7) in (x,
+    y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '56'
   explanation: Translational dynamics. R = x × y. A gives 1 × 7 = 7. B gives 9 × 7 = 63. Subtract using unrounded values to obtain 56.
   concept: Change across cases
@@ -761,8 +778,8 @@ quiz:
   type: identification
 - id: model-59
   difficulty: hard
-  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (5, 5) and B uses (1, 3) in (x, y) order.
-    Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (5, 5) and B uses (1, 3) in (x,
+    y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-22'
   explanation: Translational dynamics. R = x × y. A gives 5 × 5 = 25. B gives 1 × 3 = 3. Subtract using unrounded values to obtain -22.
   concept: Change across cases
@@ -770,8 +787,8 @@ quiz:
   type: identification
 - id: model-60
   difficulty: hard
-  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (1, 1) and B uses (8, 9) in (x, y) order.
-    Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (1, 1) and B uses (8, 9) in (x,
+    y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '71'
   explanation: Translational dynamics. R = x × y. A gives 1 × 1 = 1. B gives 8 × 9 = 72. Subtract using unrounded values to obtain 71.
   concept: Change across cases
@@ -779,8 +796,8 @@ quiz:
   type: identification
 - id: model-61
   difficulty: hard
-  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (3, 7) and B uses (3, 2) in (x, y) order.
-    Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (3, 7) and B uses (3, 2) in (x,
+    y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-15'
   explanation: Translational dynamics. R = x × y. A gives 3 × 7 = 21. B gives 3 × 2 = 6. Subtract using unrounded values to obtain -15.
   concept: Change across cases
@@ -788,8 +805,8 @@ quiz:
   type: identification
 - id: model-62
   difficulty: hard
-  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (8, 1) and B uses (7, 3) in (x, y) order.
-    Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (8, 1) and B uses (7, 3) in (x,
+    y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '13'
   explanation: Translational dynamics. R = x × y. A gives 8 × 1 = 8. B gives 7 × 3 = 21. Subtract using unrounded values to obtain 13.
   concept: Change across cases
@@ -797,8 +814,8 @@ quiz:
   type: identification
 - id: model-63
   difficulty: hard
-  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (6, 8) and B uses (4, 4) in (x, y) order.
-    Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (6, 8) and B uses (4, 4) in (x,
+    y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-32'
   explanation: Translational dynamics. R = x × y. A gives 6 × 8 = 48. B gives 4 × 4 = 16. Subtract using unrounded values to obtain -32.
   concept: Change across cases
@@ -806,8 +823,8 @@ quiz:
   type: identification
 - id: model-64
   difficulty: hard
-  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (4, 8) and B uses (5, 1) in (x, y) order.
-    Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (4, 8) and B uses (5, 1) in (x,
+    y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '-27'
   explanation: Translational dynamics. R = x × y. A gives 4 × 8 = 32. B gives 5 × 1 = 5. Subtract using unrounded values to obtain -27.
   concept: Change across cases
@@ -815,8 +832,8 @@ quiz:
   type: identification
 - id: model-65
   difficulty: hard
-  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (2, 5) and B uses (3, 5) in (x, y) order.
-    Subtract A from B. Give the number only, rounded to three decimal places if needed.
+  question: For the net rightward force in N, find the signed change from A to B. x = mass in kg. y = rightward acceleration in m/s². A uses (2, 5) and B uses (3, 5) in (x,
+    y) order. Subtract A from B. Give the number only, rounded to three decimal places if needed.
   answer: '5'
   explanation: Translational dynamics. R = x × y. A gives 2 × 5 = 10. B gives 3 × 5 = 15. Subtract using unrounded values to obtain 5.
   concept: Change across cases
@@ -824,7 +841,8 @@ quiz:
   type: identification
 worked_problems:
 - id: w1
-  problem: A 20 kg crate is pulled horizontally across a factory floor by a 120 N force. If the coefficient of kinetic friction is 0.25, find the acceleration. (Use g = 9.8 m/s^2.)
+  problem: A 20 kg crate is pulled horizontally across a factory floor by a 120 N force. If the coefficient of kinetic friction is 0.25, find the acceleration. (Use g = 9.8
+    m/s^2.)
   given: m = 20 kg, F_applied = 120 N, mu_k = 0.25, g = 9.8 m/s^2
   required: Acceleration a of the crate
   steps:
@@ -883,12 +901,12 @@ contexts:
 - senior_high
 capabilities:
   assessments: true
-version: 2026.12.16-r3
+version: 2026.12.16-r4
 curriculum_code: HALLWENG independent review
 semester: Flexible review
-minutes: 25
-verification_scope: Editorial build and structural checks only
-changelog: Expanded review and checks
+minutes: 18
+verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
+changelog: Extended applications, reasoning and glossary
 ---
 
 ## Overview
@@ -920,28 +938,24 @@ For connected masses (e.g., two carts linked by a cable), solve in two steps:
 - **Kinetic friction:** `f_k = mu_k * N` — use for sliding friction with normal force `N`.
 - **Normal force with vertical acceleration:** `N = m * (g + a_y)` — use for lifts or vertical acceleration (`a_y > 0` upward).
 
-## Applied extension · Net force
+## A pull that changes two forces at once
 
-## How the model works
+A ten-kilogram crate rests on a horizontal floor. A rope pulls upward and forward at an angle whose cosine is 0.8 and sine is 0.6. For this exercise use gravitational acceleration 9.8 meters per second squared, a static friction coefficient of 0.40 and a kinetic coefficient of 0.30. Treat the rope as light and assume the crate stays in contact with the floor.
 
-Mass measures how strongly an object resists acceleration. The net external force produces the change in velocity.
+Sketch the crate alone. Earth pulls downward with magnitude 10 × 9.8 = 98 newtons. The floor supplies an upward normal force and horizontal friction. The rope exerts a diagonal tension. Its horizontal and vertical components replace the diagonal arrow when resolving forces. Counting the arrow and its components as separate forces would double the pull.
 
-Use **Translational dynamics** when the requested quantity is the net rightward force in N. x = mass in kg. y = rightward acceleration in m/s². Recall the meaning of {{Resultant|Vector sum of the external forces}} before using the model.
+Start with a tension of 30 newtons. The upward component is 0.6 × 30 = 18 newtons. Vertical acceleration is zero, so the normal force is 98 − 18 = 80 newtons. The maximum static friction is 0.40 × 80 = 32 newtons. The horizontal pull is 0.8 × 30 = 24 newtons.
 
-## Compare two decisions
+## The difference between available friction and actual friction
 
-With x = 6 and y = 3, the calculation gives `6 × 3 = 18`. Hold y at 3 and raise x to 7. The result becomes `7 × 3 = 21`. The change attributable to this one input under the stated model is **3**. If both inputs vary at once, this comparison no longer isolates x.
+The floor can supply the 24 newtons needed to balance the pull. Static friction therefore has magnitude 24 newtons and points backward. Inserting 32 newtons as the actual friction would predict a backward acceleration from a forward pull on a resting crate. The contradiction tells us to reconsider the assumed friction state.
 
-## Trap to avoid
+Find the limiting tension T by equating forward pull and maximum static friction. The equation is 0.8T = 0.4(98 − 0.6T). Expand to obtain 0.8T = 39.2 − 0.24T. Add 0.24T to both sides and divide 39.2 by 1.04. The limiting tension is approximately 37.69 newtons. A slightly greater pull would exceed static capacity under the model.
 
-A single applied force may differ from the resultant if friction acts.
+## Recalculate after sliding begins
 
-## Independent check
+Raise the tension to 50 newtons. The upward component becomes thirty newtons, so the normal force falls to 68 newtons. The horizontal pull is forty newtons and the static limit would be 27.2 newtons. The crate cannot remain at rest. Once it slides forward, kinetic friction is 0.30 × 68 = 20.4 newtons backward.
 
-Use x = 8 and y = 4, then exchange the two values. Predict whether the result changes before calculating.
+The remaining force is 40 − 20.4 = 19.6 newtons forward. Divide by ten kilograms to obtain 1.96 meters per second squared. Verify the vertical balance separately. The normal force and upward rope component add to 98 newtons, matching the weight.
 
-- First case gives `8 × 4 = 32`.
-- Exchanged values give `4 × 8 = 32`.
-- The two numerical results agree here. The input labels still specify different roles.
-
-Round once at the end of a calculation. Report the requested unit in written work. For the numerical drills enter the number alone.
+If the calculation ever gives a negative normal force for an ordinary floor, the contact assumption has failed. A floor can push this crate upward but cannot pull it down to maintain contact. Also remember that the downward force exerted by the crate on the floor belongs to a different body. Its equal and opposite partner cannot cancel the upward normal in the crate’s own equation.
