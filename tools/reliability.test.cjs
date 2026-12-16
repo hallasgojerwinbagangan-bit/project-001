@@ -1,0 +1,58 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const {Transfer, Navigation} = require('../app.js');
+const ids = new Set(require('../topics.json').map(t => t.id));
+const known = id => ids.has(id);
+const code = data => Buffer.from(JSON.stringify(data)).toString('base64');
+
+test('an unsuccessful import leaves all three prior records byte-identical', () => {
+  for (const key of ['p001_preimport', 'p001_bookmarks', 'p001_progress']) {
+    for (const absent of [true, false]) {
+      const data = new Map([['p001_progress','current']]);
+      if (!absent) {
+        data.set('p001_preimport','older');
+        data.set('p001_bookmarks','old marks');
+      }
+      const before = new Map(data);
+      const db = {get:k=>data.get(k) ?? null, remove:k=>data.delete(k),
+        set:(k,v)=>k !== key && data.set(k,v)};
+      assert.throws(()=>Transfer.storeImport(db,'new',{topics:[]},'current',false));
+      assert.deepEqual(data,before);
+    }
+  }
+});
+
+test('a v3 retired checklist survives import and re-export without reactivating grading', () => {
+  const row={done:[0,1],box:1,streak:1,last:1700000001000,due:1700086401000,weak:false,cause:null};
+  const old={schemaVersion:3,lastTopic:'math-functions',bestQuiz:{'math-functions':79},playbooks:{'skills-0':row}};
+  const first=Transfer.decodeProgress(code(old));
+  const second=Transfer.decodeProgress(Transfer.encodeProgress(first,{}));
+  assert.deepEqual(second.playbooks,old.playbooks);
+  assert.deepEqual(second.bestQuiz,old.bestQuiz);
+  assert.throws(()=>Transfer.decodeProgress(code({...old,playbooks:{'skills-0':{done:[-1]}}})));
+});
+
+test('every historical link ID resolves in packs, summary, history and bookmarks', () => {
+  for(const alias of ['phys-energy','phys-rotation','phys-kinematics','phys-dynamics','phys-momentum',
+    'stats-probability','stats-normal','stats-random-variables','stats-sampling-inference']){
+    const current=Navigation.parseRoute('#topic='+alias, known).id;
+    assert.ok(known(current));
+    assert.deepEqual(Navigation.packIds([alias,current],known),[current]);
+    const raw=Transfer.decodeProgress(code({lastTopic:alias,bestQuiz:{[alias]:87},visited:[alias],
+      missedByTopic:{[alias]:['q']},bookmarks:{topics:[alias],terms:[{topicId:alias,term:'x'}]}}));
+    const mapped=Navigation.resolveProgress(raw,known);
+    assert.equal(mapped.lastTopic,current);
+    assert.deepEqual(mapped.bestQuiz,{[current]:87});
+    assert.deepEqual(mapped.missedByTopic[current],['q']);
+    assert.deepEqual(mapped.visited,[current]);
+    assert.deepEqual(mapped.bookmarks.topics,[current]);
+    assert.equal(mapped.bookmarks.terms[0].topicId,current);
+    assert.equal(Navigation.resolveProgress(raw,()=>true).lastTopic,alias);
+  }
+  assert.throws(()=>Navigation.packIds(['phys-energy','missing'],known));
+  assert.throws(()=>Navigation.packIds([],known));
+  const both={'phys-energy':95,'physics-work-energy-power':65};
+  const mapped=Navigation.resolveProgress(Transfer.decodeProgress(code({bestQuiz:both})),known);
+  assert.deepEqual(mapped.bestQuiz,both);
+});
