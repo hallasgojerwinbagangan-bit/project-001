@@ -3,12 +3,12 @@ id: business-manage-your-time-capacity-and-time-blocking
 pillar: business
 subject: Manage Your Time
 title: Capacity and time blocking
-summary: Schedule against realistic available capacity rather than the theoretical length of a day.
+summary: Schedule against realistic available capacity rather than the theoretical length of a day. A four-hour work period also includes meals, messages and setup.
 objectives:
-- Explain capacity buffer in context.
-- Apply the practical sequence to a real situation.
-- Recognize the stated limitation or common mistake.
-prerequisites: []
+- Budget preparation and recovery inside a study block.
+- Resize a plan when interruptions consume the reserve.
+prerequisites:
+- business-manage-your-time-prioritization-and-opportunity-cost
 license: CC BY-NC-SA 4.0
 sources:
 - HALLWENG original examples and exercises
@@ -19,40 +19,34 @@ formulas: []
 key_terms:
 - term: Capacity buffer
   definition: Time reserved for variability and unexpected work.
+- term: Gross time
+  definition: Entire period between calendar boundaries.
+- term: Setup time
+  definition: Preparation before productive work can begin.
+- term: Net capacity
+  definition: Time remaining after specified deductions.
+- term: Time block
+  definition: Reserved period with a defined purpose.
+- term: Overrun
+  definition: Time used beyond the original allowance.
 quiz: []
 worked_problems: []
 track: Business
 contexts: []
-version: 2026.12.16-r3
+version: 2026.12.16-r4
 curriculum_code: HALLWENG independent review
 semester: Flexible review
-minutes: 8
+minutes: 3
 verified_by: HALLWENG
 last_verified: '2026-12-16'
-verification_scope: Editorial build and structural checks only
-changelog: Reading-only release metadata
+verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
+changelog: Revised objectives, worked case and glossary
 ---
 
-## Overview
+## Four hours on paper
 
-Schedule against realistic available capacity rather than the theoretical length of a day.
-
-## Key idea
+A four-hour gap contains 240 minutes. Travel takes 35, a meal takes 30 and opening materials takes ten. Reserving 25 for uncertainty leaves 140 minutes for focused work. Two 60-minute sessions fit with twenty minutes left for a break and notes. If travel increases by half an hour, shorten the second session before making another promise.
 
 {{Capacity buffer|Time reserved for variability and unexpected work.}}
 
-## A practical situation
-
-A four-hour work period also includes meals, messages and setup.
-
-## How to apply it
-
-Estimate focused time after interruptions, reserve a buffer, and schedule one substantial task before lower-priority work.
-
-## Common trap
-
-Treating every unallocated minute as usable productive capacity.
-
-## Takeaway
-
-Use the framework to make a concrete decision in the stated context. Revise it when the constraints or evidence change; this reading is a guide, not a universal guarantee.
+Estimate focused time after interruptions, reserve a buffer, and schedule one substantial task before lower-priority work. Avoid treating every unallocated minute as usable productive capacity.

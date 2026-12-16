@@ -3,12 +3,12 @@ id: business-management-system-bottlenecks-and-swimlanes
 pillar: business
 subject: Management System
 title: Bottlenecks and swimlanes
-summary: Overall throughput is constrained by the system's limiting step, not the fastest worker.
+summary: Overall throughput is constrained by the system's limiting step, not the fastest worker. A print service produces pages rapidly but binding accumulates a queue.
 objectives:
-- Explain bottleneck in context.
-- Apply the practical sequence to a real situation.
-- Recognize the stated limitation or common mistake.
-prerequisites: []
+- Calculate the hourly capacity of a serial print line.
+- Place the waiting queue in the correct swimlane.
+prerequisites:
+- business-management-system-pdca-and-quality-improvement
 license: CC BY-NC-SA 4.0
 sources:
 - HALLWENG original examples and exercises
@@ -19,40 +19,34 @@ formulas: []
 key_terms:
 - term: Bottleneck
   definition: A resource or process limiting overall flow.
+- term: Swimlane
+  definition: Part of a process map assigned to one role.
+- term: Capacity
+  definition: Maximum achievable output over a specified period and conditions.
+- term: Constraint
+  definition: Factor currently limiting total performance.
+- term: Starvation
+  definition: Idle time caused by missing upstream work.
+- term: Blocking
+  definition: Inability to release finished work downstream.
 quiz: []
 worked_problems: []
 track: Business
 contexts: []
-version: 2026.12.16-r3
+version: 2026.12.16-r4
 curriculum_code: HALLWENG independent review
 semester: Flexible review
-minutes: 8
+minutes: 3
 verified_by: HALLWENG
 last_verified: '2026-12-16'
-verification_scope: Editorial build and structural checks only
-changelog: Reading-only release metadata
+verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
+changelog: Revised objectives, worked case and glossary
 ---
 
-## Overview
+## Why a faster printer grows the queue
 
-Overall throughput is constrained by the system's limiting step, not the fastest worker.
-
-## Key idea
+Printing can supply 60 packets an hour, binding handles 35 and inspection handles 50. With enough work and no losses, sustained output cannot exceed 35 packets per hour. Running the printer at 60 adds 25 packets per hour before binding. Trial shorter binding setup and watch whether inspection then becomes limiting.
 
 {{Bottleneck|A resource or process limiting overall flow.}}
 
-## A practical situation
-
-A print service produces pages rapidly but binding accumulates a queue.
-
-## How to apply it
-
-Map tasks by responsible role; measure capacity and queue at each stage; test improvements at binding before increasing printing.
-
-## Common trap
-
-Producing extra upstream work that only increases inventory.
-
-## Takeaway
-
-Use the framework to make a concrete decision in the stated context. Revise it when the constraints or evidence change; this reading is a guide, not a universal guarantee.
+Map tasks by responsible role. Measure capacity and queue at each stage. Test improvements at binding before increasing printing. Avoid producing extra upstream work that only increases inventory.

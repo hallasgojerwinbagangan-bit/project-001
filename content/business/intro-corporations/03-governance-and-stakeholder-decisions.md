@@ -3,15 +3,17 @@ id: business-intro-corporations-governance-and-stakeholder-decisions
 pillar: business
 subject: Introduction to Corporations
 title: Governance and stakeholder decisions
-summary: Governance defines how owners, directors and managers exercise and oversee authority.
+summary: Governance defines how owners, directors and managers exercise and oversee authority. A growing company needs rules for approving major purchases and related-party
+  transactions.
 objectives:
-- Explain governance in context.
-- Apply the practical sequence to a real situation.
-- Recognize the stated limitation or common mistake.
-prerequisites: []
+- Identify a potential conflict before selecting a supplier.
+- Draft a purchase record that an independent reviewer can reconstruct.
+prerequisites:
+- business-intro-corporations-shares-ownership-and-financing
 license: CC BY-NC-SA 4.0
 sources:
 - HALLWENG original examples and exercises
+- Revised Corporation Code of the Philippines, Republic Act 11232. https://lawphil.net/statutes/repacts/ra2019/ra_11232_2019.html
 order: 3
 capabilities:
   assessments: false
@@ -19,44 +21,34 @@ formulas: []
 key_terms:
 - term: Governance
   definition: Structures and processes for directing and overseeing an organization.
+- term: Conflict of interest
+  definition: A personal interest capable of affecting independent judgment.
+- term: Recusal
+  definition: Stepping aside from a decision because of a potential conflict.
+- term: Board
+  definition: Body entrusted with governance functions under applicable rules.
+- term: Minutes
+  definition: Formal record of deliberations and decisions.
+- term: Stakeholder
+  definition: Party affected by an organization’s choices.
 quiz: []
 worked_problems: []
 track: Business
 contexts: []
-version: 2026.12.16-r3
+version: 2026.12.16-r4
 curriculum_code: HALLWENG independent review
 semester: Flexible review
-minutes: 8
+minutes: 3
 verified_by: HALLWENG
 last_verified: '2026-12-16'
-verification_scope: Editorial build and structural checks only
-changelog: Reading-only release metadata
+verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
+changelog: Revised objectives, worked case and glossary
 ---
 
-## Overview
+## An equipment quote from a director’s relative
 
-Governance defines how owners, directors and managers exercise and oversee authority.
-
-## Key idea
+A proposed supplier belongs to a decision maker’s relative. Disclose the relationship before choosing a vendor. Obtain comparable quotations with delivery and maintenance included. Record who participated, how the conflict was handled and why the selected offer serves the organization. Applicable law and governing documents determine the required approval process.
 
 {{Governance|Structures and processes for directing and overseeing an organization.}}
 
-## A practical situation
-
-A growing company needs rules for approving major purchases and related-party transactions.
-
-## How to apply it
-
-Define decision thresholds, disclose conflicts, record approvals and maintain reliable financial records.
-
-## Common trap
-
-Allowing one person to approve their own conflicted transaction without safeguards.
-
-## Takeaway
-
-Use the framework to make a concrete decision in the stated context. Revise it when the constraints or evidence change; this reading is a guide, not a universal guarantee.
-
-## Further reading
-
-- https://www.sec.gov.ph/faqs/
+Define decision thresholds, disclose conflicts, record approvals and maintain reliable financial records. Avoid allowing one person to approve their own conflicted transaction without safeguards.

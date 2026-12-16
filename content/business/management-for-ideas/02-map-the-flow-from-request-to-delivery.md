@@ -3,12 +3,13 @@ id: business-management-for-ideas-map-the-flow-from-request-to-delivery
 pillar: business
 subject: How to Build Management for Your Ideas
 title: Map the flow from request to delivery
-summary: A workflow is a chain of tasks, queues, handoffs and decisions, not just a list of activities.
+summary: A workflow is a chain of tasks, queues, handoffs and decisions, not just a list of activities. A freelance team delivers documents late even though editing itself
+  is fast.
 objectives:
-- Explain lead time in context.
-- Apply the practical sequence to a real situation.
-- Recognize the stated limitation or common mistake.
-prerequisites: []
+- Distinguish working time from elapsed delivery time.
+- Trace the approval wait that controls a freelance deadline.
+prerequisites:
+- business-management-for-ideas-define-ownership-before-delegation
 license: CC BY-NC-SA 4.0
 sources:
 - HALLWENG original examples and exercises
@@ -19,40 +20,34 @@ formulas: []
 key_terms:
 - term: Lead time
   definition: Elapsed time from request to completion, including waiting.
+- term: Touch time
+  definition: Time someone actively works on the request.
+- term: Queue time
+  definition: Elapsed time before a ready task begins.
+- term: Handoff
+  definition: Transfer of work or authority between people.
+- term: Rework
+  definition: Effort needed to correct or repeat an earlier step.
+- term: Process boundary
+  definition: Start and finish events that define elapsed time.
 quiz: []
 worked_problems: []
 track: Business
 contexts: []
-version: 2026.12.16-r3
+version: 2026.12.16-r4
 curriculum_code: HALLWENG independent review
 semester: Flexible review
-minutes: 8
+minutes: 3
 verified_by: HALLWENG
 last_verified: '2026-12-16'
-verification_scope: Editorial build and structural checks only
-changelog: Reading-only release metadata
+verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
+changelog: Revised objectives, worked case and glossary
 ---
 
-## Overview
+## Eight minutes of editing in a two-day job
 
-A workflow is a chain of tasks, queues, handoffs and decisions, not just a list of activities.
-
-## Key idea
+A draft arrives Monday at 9 am. Editing ends at 9.08 am. Approval arrives Tuesday at 3 pm. Delivery takes another twelve minutes. The customer experiences 30 hours 12 minutes, although active work used twenty minutes. Reserve an approval time when the request arrives and ask who can substitute if the reviewer is absent.
 
 {{Lead time|Elapsed time from request to completion, including waiting.}}
 
-## A practical situation
-
-A freelance team delivers documents late even though editing itself is fast.
-
-## How to apply it
-
-Draw order receipt, requirements, editing, review and delivery; mark wait states and approval owners; simplify the longest unnecessary handoff.
-
-## Common trap
-
-Optimizing typing speed while work waits for incomplete client inputs.
-
-## Takeaway
-
-Use the framework to make a concrete decision in the stated context. Revise it when the constraints or evidence change; this reading is a guide, not a universal guarantee.
+Draw order receipt, requirements, editing, review and delivery. Mark wait states and approval owners. Simplify the longest unnecessary handoff. Avoid optimizing typing speed while work waits for incomplete client inputs.

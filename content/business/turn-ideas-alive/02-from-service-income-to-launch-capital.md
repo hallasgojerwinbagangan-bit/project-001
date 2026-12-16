@@ -3,12 +3,12 @@ id: business-turn-ideas-alive-from-service-income-to-launch-capital
 pillar: business
 subject: Turn Ideas Alive
 title: From service income to launch capital
-summary: A small service can fund an experiment if payment, costs and time are managed transparently.
+summary: A small service can fund an experiment if payment, costs and time are managed transparently. A student offers document formatting while planning a product business.
 objectives:
-- Explain cash conversion in context.
-- Apply the practical sequence to a real situation.
-- Recognize the stated limitation or common mistake.
-prerequisites: []
+- Define a fixed formatting job with an explicit revision boundary.
+- Reconcile a client payment with the amount available for a pilot.
+prerequisites:
+- business-turn-ideas-alive-bootstrap-without-fragile-financing
 license: CC BY-NC-SA 4.0
 sources:
 - HALLWENG original examples and exercises
@@ -19,40 +19,34 @@ formulas: []
 key_terms:
 - term: Cash conversion
   definition: Movement from work or inventory to money actually received.
+- term: Scope
+  definition: The work and exclusions agreed with the client.
+- term: Deliverable
+  definition: The specific output handed over for acceptance.
+- term: Revision round
+  definition: One agreed opportunity for consolidated changes.
+- term: Receivable
+  definition: An amount owed for delivered work.
+- term: Collection date
+  definition: Day usable payment is actually received.
 quiz: []
 worked_problems: []
 track: Business
 contexts: []
-version: 2026.12.16-r3
+version: 2026.12.16-r4
 curriculum_code: HALLWENG independent review
 semester: Flexible review
-minutes: 8
+minutes: 3
 verified_by: HALLWENG
 last_verified: '2026-12-16'
-verification_scope: Editorial build and structural checks only
-changelog: Reading-only release metadata
+verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
+changelog: Revised objectives, worked case and glossary
 ---
 
-## Overview
+## From an approved draft to collected funds
 
-A small service can fund an experiment if payment, costs and time are managed transparently.
-
-## Key idea
+Offer a five-page layout, one revision and a PDF by Friday. Confirm the price and who supplies final text before opening the file. A ₱600 payment less ₱80 delivery costs and ₱120 reserved for obligations leaves ₱400 after collection. If payment is due next month, count zero from this invoice toward a purchase tonight.
 
 {{Cash conversion|Movement from work or inventory to money actually received.}}
 
-## A practical situation
-
-A student offers document formatting while planning a product business.
-
-## How to apply it
-
-Write a scope and price, track delivery costs and payment dates, and allocate only realized surplus to the experiment.
-
-## Common trap
-
-Committing all expected income before the client has paid.
-
-## Takeaway
-
-Use the framework to make a concrete decision in the stated context. Revise it when the constraints or evidence change; this reading is a guide, not a universal guarantee.
+Write a scope and price, track delivery costs and payment dates, and allocate only realized surplus to the experiment. Avoid committing all expected income before the client has paid.

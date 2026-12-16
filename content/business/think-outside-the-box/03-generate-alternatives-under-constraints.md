@@ -3,12 +3,12 @@ id: business-think-outside-the-box-generate-alternatives-under-constraints
 pillar: business
 subject: How to Think Outside the Box
 title: Generate alternatives under constraints
-summary: A systematic idea search expands options before selecting one using explicit criteria.
+summary: A systematic idea search expands options before selecting one using explicit criteria. A campus group needs a low-cost way to distribute printed reviewers.
 objectives:
-- Explain morphological analysis in context.
-- Apply the practical sequence to a real situation.
-- Recognize the stated limitation or common mistake.
-prerequisites: []
+- Build a choice matrix for print and digital distribution.
+- Eliminate an option that fails a student access requirement.
+prerequisites:
+- business-think-outside-the-box-borrow-mechanisms-across-industries
 license: CC BY-NC-SA 4.0
 sources:
 - HALLWENG original examples and exercises
@@ -19,40 +19,34 @@ formulas: []
 key_terms:
 - term: Morphological analysis
   definition: Combining alternative choices across distinct dimensions of a problem.
+- term: Design variable
+  definition: A feature that can vary independently in a proposal.
+- term: Compatibility
+  definition: Whether chosen features can operate together.
+- term: Hard requirement
+  definition: A condition whose failure rules out a design.
+- term: Trade-off
+  definition: A gain in one objective purchased with a loss elsewhere.
+- term: Hybrid option
+  definition: A combination serving users with different needs.
 quiz: []
 worked_problems: []
 track: Business
 contexts: []
-version: 2026.12.16-r3
+version: 2026.12.16-r4
 curriculum_code: HALLWENG independent review
 semester: Flexible review
-minutes: 8
+minutes: 3
 verified_by: HALLWENG
 last_verified: '2026-12-16'
-verification_scope: Editorial build and structural checks only
-changelog: Reading-only release metadata
+verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
+changelog: Revised objectives, worked case and glossary
 ---
 
-## Overview
+## Three ways to deliver a reviewer
 
-A systematic idea search expands options before selecting one using explicit criteria.
-
-## Key idea
+Cross two channels, paper and digital, with two timing choices, advance and on demand. Four combinations emerge. For learners without reliable data, exclude a digital-only plan even if it looks cheapest. Compare the remaining options by cost per collected copy and time to obtain it. A downloadable file with a small shared print reserve can address both constraints.
 
 {{Morphological analysis|Combining alternative choices across distinct dimensions of a problem.}}
 
-## A practical situation
-
-A campus group needs a low-cost way to distribute printed reviewers.
-
-## How to apply it
-
-Vary delivery channel, batch size and ownership separately; compare a shared print run, digital download and on-demand copies for accessibility and cost.
-
-## Common trap
-
-Choosing the first novel idea without considering simple existing alternatives.
-
-## Takeaway
-
-Use the framework to make a concrete decision in the stated context. Revise it when the constraints or evidence change; this reading is a guide, not a universal guarantee.
+Vary delivery channel, batch size and ownership separately. Compare a shared print run, digital download and on-demand copies for accessibility and cost. Avoid choosing the first novel idea without considering simple existing alternatives.

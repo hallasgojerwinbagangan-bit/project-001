@@ -3,12 +3,13 @@ id: business-making-business-ideas-build-a-minimum-viable-test
 pillar: business
 subject: Making Business Ideas
 title: Build a minimum viable test
-summary: An MVP is the smallest ethical test that resolves a major uncertainty; it need not be a software product.
+summary: An MVP is the smallest ethical test that resolves a major uncertainty. It need not be a software product. A freelancer wants to launch a scheduling app but has not
+  established whether clients need reminders.
 objectives:
-- Explain build–measure–learn in context.
-- Apply the practical sequence to a real situation.
-- Recognize the stated limitation or common mistake.
-prerequisites: []
+- Test scheduling demand before writing automation.
+- Identify which failure in a reminder trial software could plausibly prevent.
+prerequisites:
+- business-making-business-ideas-test-problem-solution-fit
 license: CC BY-NC-SA 4.0
 sources:
 - HALLWENG original examples and exercises
@@ -19,40 +20,34 @@ formulas: []
 key_terms:
 - term: Build–Measure–Learn
   definition: Iteration from a testable solution through evidence to a decision.
+- term: Minimum viable product
+  definition: Smallest usable offer capable of testing a consequential assumption.
+- term: Concierge test
+  definition: Manual delivery of a service whose future version might be automated.
+- term: Hypothesis
+  definition: A prediction that evidence could contradict.
+- term: Opt-in
+  definition: Active permission to participate under stated terms.
+- term: Pivot
+  definition: A change in the central approach prompted by learning.
 quiz: []
 worked_problems: []
 track: Business
 contexts: []
-version: 2026.12.16-r3
+version: 2026.12.16-r4
 curriculum_code: HALLWENG independent review
 semester: Flexible review
-minutes: 8
+minutes: 3
 verified_by: HALLWENG
 last_verified: '2026-12-16'
-verification_scope: Editorial build and structural checks only
-changelog: Reading-only release metadata
+verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
+changelog: Revised objectives, worked case and glossary
 ---
 
-## Overview
+## Run the reminder service by hand
 
-An MVP is the smallest ethical test that resolves a major uncertainty; it need not be a software product.
-
-## Key idea
+Five volunteers opt into a reminder. Four messages arrive on time, three recipients confirm and two attend. A delivery log identifies one dispatch failure. It cannot tell you why the other people missed their appointments. Ask whether the time had changed before paying to automate delivery. Delete contact details when the agreed trial ends.
 
 {{Build–Measure–Learn|Iteration from a testable solution through evidence to a decision.}}
 
-## A practical situation
-
-A freelancer wants to launch a scheduling app but has not established whether clients need reminders.
-
-## How to apply it
-
-Manually deliver reminders with consent for a few clients, record failures and decide whether automation solves a demonstrated bottleneck.
-
-## Common trap
-
-Building a feature-rich application before validating the underlying need.
-
-## Takeaway
-
-Use the framework to make a concrete decision in the stated context. Revise it when the constraints or evidence change; this reading is a guide, not a universal guarantee.
+Manually deliver reminders with consent for a few clients, record failures and decide whether automation solves a demonstrated bottleneck. Avoid building a feature-rich application before validating the underlying need.

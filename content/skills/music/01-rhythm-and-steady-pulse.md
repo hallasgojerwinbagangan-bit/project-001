@@ -3,11 +3,10 @@ id: skills-music-rhythm-and-steady-pulse
 pillar: skills
 subject: Music
 title: Rhythm and steady pulse
-summary: Pulse provides the time reference; rhythm organizes durations and accents against it.
+summary: Pulse provides the time reference. Rhythm organizes durations and accents against it. A beginner can play notes but speeds up during easy passages.
 objectives:
-- Explain subdivision in context.
-- Apply the practical sequence to a real situation.
-- Recognize the stated limitation or common mistake.
+- Divide a steady pulse into equal subdivisions.
+- Identify the transition where a phrase begins to accelerate.
 prerequisites: []
 license: CC BY-NC-SA 4.0
 sources:
@@ -19,40 +18,34 @@ formulas: []
 key_terms:
 - term: Subdivision
   definition: Dividing a beat into smaller equal time units.
+- term: Pulse
+  definition: Recurring underlying beat.
+- term: Tempo
+  definition: Rate of the beat.
+- term: Meter
+  definition: Organization of beats into recurring groups.
+- term: Rest
+  definition: Written duration without a played note.
+- term: Syncopation
+  definition: Emphasis that challenges the expected pattern of strong beats.
 quiz: []
 worked_problems: []
 track: Skills
 contexts: []
-version: 2026.12.16-r3
+version: 2026.12.16-r4
 curriculum_code: HALLWENG independent review
 semester: Flexible review
-minutes: 8
+minutes: 3
 verified_by: HALLWENG
 last_verified: '2026-12-16'
-verification_scope: Editorial build and structural checks only
-changelog: Reading-only release metadata
+verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
+changelog: Revised objectives, worked case and glossary
 ---
 
-## Overview
+## Keep the beat through a silent measure
 
-Pulse provides the time reference; rhythm organizes durations and accents against it.
-
-## Key idea
+At sixty beats per minute each beat lasts one second. Count “one and two and” so adjacent syllables fall half a second apart. Clap only on the numbers, then keep counting through four silent beats. Rejoin the reference pulse. If the return arrives early, repeat the final sounding beat and the silent transition slowly.
 
 {{Subdivision|Dividing a beat into smaller equal time units.}}
 
-## A practical situation
-
-A beginner can play notes but speeds up during easy passages.
-
-## How to apply it
-
-Clap a slow steady pulse, subdivide evenly, isolate a difficult measure and return to the complete phrase.
-
-## Common trap
-
-Increasing tempo before the rhythm is stable.
-
-## Takeaway
-
-Use the framework to make a concrete decision in the stated context. Revise it when the constraints or evidence change; this reading is a guide, not a universal guarantee.
+Clap a slow steady pulse, subdivide evenly, isolate a difficult measure and return to the complete phrase. Avoid increasing tempo before the rhythm is stable.

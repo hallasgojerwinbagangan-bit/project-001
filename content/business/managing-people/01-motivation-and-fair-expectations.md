@@ -3,11 +3,11 @@ id: business-managing-people-motivation-and-fair-expectations
 pillar: business
 subject: Managing People
 title: Motivation and fair expectations
-summary: Effective support addresses ability, resources, clarity and incentives rather than assuming poor intent.
+summary: Effective support addresses ability, resources, clarity and incentives rather than assuming poor intent. An employee misses a target after receiving unclear priorities
+  and inadequate equipment.
 objectives:
-- Explain performance gap in context.
-- Apply the practical sequence to a real situation.
-- Recognize the stated limitation or common mistake.
+- Compare assigned output with available equipment time.
+- Separate a training need from a resource shortage.
 prerequisites: []
 license: CC BY-NC-SA 4.0
 sources:
@@ -19,40 +19,34 @@ formulas: []
 key_terms:
 - term: Performance gap
   definition: Difference between agreed and observed outcomes.
+- term: Expectation
+  definition: A stated result under specified conditions.
+- term: Resource gap
+  definition: Difference between necessary and available inputs.
+- term: Capability
+  definition: Ability to perform with suitable support.
+- term: Equity
+  definition: Fair consideration of differing circumstances and needs.
+- term: Recognition
+  definition: Specific acknowledgment of a contribution.
 quiz: []
 worked_problems: []
 track: Business
 contexts: []
-version: 2026.12.16-r3
+version: 2026.12.16-r4
 curriculum_code: HALLWENG independent review
 semester: Flexible review
-minutes: 8
+minutes: 3
 verified_by: HALLWENG
 last_verified: '2026-12-16'
-verification_scope: Editorial build and structural checks only
-changelog: Reading-only release metadata
+verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
+changelog: Revised objectives, worked case and glossary
 ---
 
-## Overview
+## Investigate the target before judging effort
 
-Effective support addresses ability, resources, clarity and incentives rather than assuming poor intent.
-
-## Key idea
+A station is expected to handle 60 requests in three hours. A system outage removes 45 minutes. At the normal pace of twenty requests per hour, 135 available minutes support about 45 requests. Ask what happened during the outage and agree on a recovery plan. A lecture on motivation cannot restore lost machine time.
 
 {{Performance gap|Difference between agreed and observed outcomes.}}
 
-## A practical situation
-
-An employee misses a target after receiving unclear priorities and inadequate equipment.
-
-## How to apply it
-
-Discuss the observed gap privately, ask about obstacles, agree on feasible expectations and provide resources.
-
-## Common trap
-
-Interpreting every performance gap as laziness.
-
-## Takeaway
-
-Use the framework to make a concrete decision in the stated context. Revise it when the constraints or evidence change; this reading is a guide, not a universal guarantee.
+Discuss the observed gap privately, ask about obstacles, agree on feasible expectations and provide resources. Avoid interpreting every performance gap as laziness.

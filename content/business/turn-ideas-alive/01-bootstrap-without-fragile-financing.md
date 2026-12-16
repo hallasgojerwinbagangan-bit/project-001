@@ -3,11 +3,11 @@ id: business-turn-ideas-alive-bootstrap-without-fragile-financing
 pillar: business
 subject: Turn Ideas Alive
 title: Bootstrap without fragile financing
-summary: Match the size of an experiment to affordable loss and distinguish cash from profit.
+summary: Match the size of an experiment to affordable loss and distinguish cash from profit. A seller has limited cash and wants to buy an entire week's inventory before testing
+  demand.
 objectives:
-- Explain bootstrapping in context.
-- Apply the practical sequence to a real situation.
-- Recognize the stated limitation or common mistake.
+- Protect essential funds when deciding how much inventory to buy.
+- Calculate the cash left when part of a pilot batch remains unsold.
 prerequisites: []
 license: CC BY-NC-SA 4.0
 sources:
@@ -19,40 +19,34 @@ formulas: []
 key_terms:
 - term: Bootstrapping
   definition: Starting with available resources and revenue rather than depending on large external funding.
+- term: Working capital
+  definition: Current assets less current liabilities.
+- term: Cash reserve
+  definition: Money set aside for identified needs or uncertainty.
+- term: Sell-through
+  definition: Share of available units sold during a period.
+- term: Replenishment
+  definition: Restoring supply after use or sale.
+- term: Inventory exposure
+  definition: Resources tied to goods that may go unsold.
 quiz: []
 worked_problems: []
 track: Business
 contexts: []
-version: 2026.12.16-r3
+version: 2026.12.16-r4
 curriculum_code: HALLWENG independent review
 semester: Flexible review
-minutes: 8
+minutes: 3
 verified_by: HALLWENG
 last_verified: '2026-12-16'
-verification_scope: Editorial build and structural checks only
-changelog: Reading-only release metadata
+verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
+changelog: Revised objectives, worked case and glossary
 ---
 
-## Overview
+## The second batch must earn its place
 
-Match the size of an experiment to affordable loss and distinguish cash from profit.
-
-## Key idea
+A fictional seller reserves ₱700 of ₱1,000 for necessities. Ten units at ₱25 leave ₱50 available. Six sales at ₱40 return ₱240, giving ₱290 in available cash. Four units remain on the shelf. Reordering ten more would leave only ₱40. Check whether remaining stock can cover tomorrow before treating receipts as permission to buy.
 
 {{Bootstrapping|Starting with available resources and revenue rather than depending on large external funding.}}
 
-## A practical situation
-
-A seller has limited cash and wants to buy an entire week's inventory before testing demand.
-
-## How to apply it
-
-Separate essential household funds, estimate maximum loss, buy one small batch and decide in advance when to stop or replenish.
-
-## Common trap
-
-Counting borrowed money as revenue or relying on an unconfirmed payment.
-
-## Takeaway
-
-Use the framework to make a concrete decision in the stated context. Revise it when the constraints or evidence change; this reading is a guide, not a universal guarantee.
+Separate essential household funds, estimate maximum loss, buy one small batch and decide in advance when to stop or replenish. Avoid counting borrowed money as revenue or relying on an unconfirmed payment.

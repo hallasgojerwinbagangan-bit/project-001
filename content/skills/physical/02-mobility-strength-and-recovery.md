@@ -3,15 +3,16 @@ id: skills-physical-mobility-strength-and-recovery
 pillar: skills
 subject: Physical
 title: Mobility, strength and recovery
-summary: Movement range, strength and recovery are complementary; discomfort is not a target.
+summary: Movement range, strength and recovery are complementary. Discomfort is not a target. A student sits for long periods and feels stiff after classes.
 objectives:
-- Explain recovery in context.
-- Apply the practical sequence to a real situation.
-- Recognize the stated limitation or common mistake.
-prerequisites: []
+- Identify a practical break between seated tasks.
+- Distinguish an easy mobility session from a demanding strength session.
+prerequisites:
+- skills-physical-build-a-sustainable-activity-routine
 license: CC BY-NC-SA 4.0
 sources:
 - HALLWENG original examples and exercises
+- WHO guidelines on physical activity and sedentary behaviour. https://iris.who.int/bitstream/handle/10665/336656/9789240015128-eng.pdf
 order: 2
 capabilities:
   assessments: false
@@ -19,44 +20,34 @@ formulas: []
 key_terms:
 - term: Recovery
   definition: The time and processes that allow the body to adapt after activity.
+- term: Mobility
+  definition: Ability to move through a usable range with control.
+- term: Strength
+  definition: Capacity to produce force against resistance.
+- term: Range of motion
+  definition: Extent of movement available at a joint.
+- term: Training load
+  definition: Combined demands of activity over a period.
+- term: Rest interval
+  definition: Time allowed between bouts of effort.
 quiz: []
 worked_problems: []
 track: Skills
 contexts: []
-version: 2026.12.16-r3
+version: 2026.12.16-r4
 curriculum_code: HALLWENG independent review
 semester: Flexible review
-minutes: 8
+minutes: 3
 verified_by: HALLWENG
 last_verified: '2026-12-16'
-verification_scope: Editorial build and structural checks only
-changelog: Reading-only release metadata
+verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
+changelog: Revised objectives, worked case and glossary
 ---
 
-## Overview
+## Separate stiffness after sitting from training demand
 
-Movement range, strength and recovery are complementary; discomfort is not a target.
-
-## Key idea
+After a long lecture, choose a comfortable position change or a brief walk if appropriate. A difficult strength session places different demands on the body. Plan recovery around the whole day, including activity outside formal exercise. Avoid forcing a painful range. Persistent or concerning symptoms warrant appropriate clinical advice instead of trying to diagnose them from a routine.
 
 {{Recovery|The time and processes that allow the body to adapt after activity.}}
 
-## A practical situation
-
-A student sits for long periods and feels stiff after classes.
-
-## How to apply it
-
-Include short movement breaks, practice comfortable ranges and allow recovery between demanding sessions; stop with concerning pain or symptoms.
-
-## Common trap
-
-Forcing painful positions or interpreting every soreness as progress.
-
-## Takeaway
-
-Use the framework to make a concrete decision in the stated context. Revise it when the constraints or evidence change; this reading is a guide, not a universal guarantee.
-
-## Further reading
-
-- https://www.who.int/initiatives/behealthy/physical-activity/
+Include short movement breaks, practice comfortable ranges and allow recovery between demanding sessions. Stop with concerning pain or symptoms. Avoid forcing painful positions or interpreting every soreness as progress.

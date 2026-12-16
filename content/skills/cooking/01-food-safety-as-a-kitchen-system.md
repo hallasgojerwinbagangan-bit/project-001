@@ -3,15 +3,15 @@ id: skills-cooking-food-safety-as-a-kitchen-system
 pillar: skills
 subject: Cooking
 title: Food safety as a kitchen system
-summary: Prevent contamination through clean handling, separation, sufficient cooking and safe storage.
+summary: Prevent contamination through clean handling, separation, sufficient cooking and safe storage. Raw poultry and ready-to-eat vegetables share a small kitchen.
 objectives:
-- Explain cross-contamination in context.
-- Apply the practical sequence to a real situation.
-- Recognize the stated limitation or common mistake.
+- Map a contamination risk through hands and shared surfaces.
+- Design separate work zones when counter space is limited.
 prerequisites: []
 license: CC BY-NC-SA 4.0
 sources:
 - HALLWENG original examples and exercises
+- WHO, Five keys to safer food. https://www.who.int/docs/default-source/food-safety/five-keys-to-safer-food-poster/5keys-en.pdf
 order: 1
 capabilities:
   assessments: false
@@ -19,44 +19,34 @@ formulas: []
 key_terms:
 - term: Cross-contamination
   definition: Transfer of harmful material or microorganisms between food, hands or surfaces.
+- term: Ready-to-eat food
+  definition: Food intended for consumption without a further cooking step.
+- term: Food contact surface
+  definition: Any surface that directly touches food.
+- term: Cleaning
+  definition: Removal of food residue and visible soil.
+- term: Safe water
+  definition: Water suitable for its intended food preparation use.
+- term: Separation
+  definition: Keeping raw materials and their juices away from prepared food.
 quiz: []
 worked_problems: []
 track: Skills
 contexts: []
-version: 2026.12.16-r3
+version: 2026.12.16-r4
 curriculum_code: HALLWENG independent review
 semester: Flexible review
-minutes: 8
+minutes: 3
 verified_by: HALLWENG
 last_verified: '2026-12-16'
-verification_scope: Editorial build and structural checks only
-changelog: Reading-only release metadata
+verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
+changelog: Revised objectives, worked case and glossary
 ---
 
-## Overview
+## Trace a route from raw food to salad
 
-Prevent contamination through clean handling, separation, sufficient cooking and safe storage.
-
-## Key idea
+Trace a hand from a raw poultry package to the refrigerator handle and then to a bowl of salad. The route can remain even after the cutting board is put away. Prepare ready-to-eat ingredients separately with clean equipment, cover them and keep them apart from raw items. Include handles in the cleaning routine and wash hands between tasks.
 
 {{Cross-contamination|Transfer of harmful material or microorganisms between food, hands or surfaces.}}
 
-## A practical situation
-
-Raw poultry and ready-to-eat vegetables share a small kitchen.
-
-## How to apply it
-
-Prepare ready-to-eat foods separately, clean hands and surfaces, cook thoroughly and use safe refrigeration and food sources.
-
-## Common trap
-
-Relying on smell or appearance to establish food safety.
-
-## Takeaway
-
-Use the framework to make a concrete decision in the stated context. Revise it when the constraints or evidence change; this reading is a guide, not a universal guarantee.
-
-## Further reading
-
-- https://www.who.int/activities/promoting-safe-food-handling/
+Prepare ready-to-eat foods separately, clean hands and surfaces, cook thoroughly and use safe refrigeration and food sources. Avoid relying on smell or appearance to establish food safety.

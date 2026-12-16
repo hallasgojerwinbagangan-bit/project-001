@@ -3,12 +3,12 @@ id: business-manage-your-time-limit-work-in-progress
 pillar: business
 subject: Manage Your Time
 title: Limit work in progress
-summary: Finishing fewer active tasks can reduce switching and hidden queues.
+summary: Finishing fewer active tasks can reduce switching and hidden queues. A freelancer opens five projects and repeatedly waits for revisions.
 objectives:
-- Explain work in progress in context.
-- Apply the practical sequence to a real situation.
-- Recognize the stated limitation or common mistake.
-prerequisites: []
+- Separate blocked jobs from work ready to finish.
+- Choose a rule for starting a new client file.
+prerequisites:
+- business-manage-your-time-capacity-and-time-blocking
 license: CC BY-NC-SA 4.0
 sources:
 - HALLWENG original examples and exercises
@@ -19,40 +19,34 @@ formulas: []
 key_terms:
 - term: Work in progress
   definition: Tasks started but not yet completed.
+- term: Pull system
+  definition: Starting work when downstream capacity becomes available.
+- term: Blocker
+  definition: A condition preventing the next action.
+- term: Throughput
+  definition: Completed units per time period.
+- term: Work age
+  definition: Elapsed time since an unfinished task began.
+- term: Expedite policy
+  definition: Rule identifying which urgent work may bypass a queue.
 quiz: []
 worked_problems: []
 track: Business
 contexts: []
-version: 2026.12.16-r3
+version: 2026.12.16-r4
 curriculum_code: HALLWENG independent review
 semester: Flexible review
-minutes: 8
+minutes: 3
 verified_by: HALLWENG
 last_verified: '2026-12-16'
-verification_scope: Editorial build and structural checks only
-changelog: Reading-only release metadata
+verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
+changelog: Revised objectives, worked case and glossary
 ---
 
-## Overview
+## The project waiting in someone else’s inbox
 
-Finishing fewer active tasks can reduce switching and hidden queues.
-
-## Key idea
+Of five open jobs, two await client comments, one awaits a missing file and two need final checks. Cap active editing at two while tracking all five commitments. Send dated follow-ups for missing inputs. If three approvals arrive together, finish the nearest promised delivery and renegotiate any impossible dates before accepting a sixth job.
 
 {{Work in progress|Tasks started but not yet completed.}}
 
-## A practical situation
-
-A freelancer opens five projects and repeatedly waits for revisions.
-
-## How to apply it
-
-Set a limit on active tasks, separate waiting-for-client items, and finish the next ready deliverable before pulling another.
-
-## Common trap
-
-Starting new work merely to feel busy.
-
-## Takeaway
-
-Use the framework to make a concrete decision in the stated context. Revise it when the constraints or evidence change; this reading is a guide, not a universal guarantee.
+Set a limit on active tasks, separate waiting-for-client items, and finish the next ready deliverable before pulling another. Avoid starting new work merely to feel busy.

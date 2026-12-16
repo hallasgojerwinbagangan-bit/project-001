@@ -3,12 +3,13 @@ id: business-leadership-build-coordination-and-psychological-safety
 pillar: business
 subject: Leadership
 title: Build coordination and psychological safety
-summary: Teams need clarity and the ability to surface errors without fear of unfair retaliation.
+summary: Teams need clarity and the ability to surface errors without fear of unfair retaliation. A worker notices a process defect but remains silent because previous reports
+  caused blame.
 objectives:
-- Explain psychological safety in context.
-- Apply the practical sequence to a real situation.
-- Recognize the stated limitation or common mistake.
-prerequisites: []
+- Separate reporting behavior from the underlying defect rate.
+- Design a response that protects a person raising a concern.
+prerequisites:
+- business-leadership-make-decisions-under-uncertainty
 license: CC BY-NC-SA 4.0
 sources:
 - HALLWENG original examples and exercises
@@ -19,40 +20,34 @@ formulas: []
 key_terms:
 - term: Psychological safety
   definition: A shared expectation that people can raise concerns and questions without interpersonal punishment.
+- term: Near miss
+  definition: An event that could have caused harm but did not.
+- term: Retaliation
+  definition: Adverse treatment because someone raised a concern.
+- term: Escalation
+  definition: A route to someone with greater authority.
+- term: Feedback loop
+  definition: Returning action and outcomes to the people who supplied information.
+- term: Just culture
+  definition: An approach considering system conditions and individual conduct fairly.
 quiz: []
 worked_problems: []
 track: Business
 contexts: []
-version: 2026.12.16-r3
+version: 2026.12.16-r4
 curriculum_code: HALLWENG independent review
 semester: Flexible review
-minutes: 8
+minutes: 3
 verified_by: HALLWENG
 last_verified: '2026-12-16'
-verification_scope: Editorial build and structural checks only
-changelog: Reading-only release metadata
+verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
+changelog: Revised objectives, worked case and glossary
 ---
 
-## Overview
+## When defect reports suddenly increase
 
-Teams need clarity and the ability to surface errors without fear of unfair retaliation.
-
-## Key idea
+Reports rise from two to eight after an anonymous channel opens. Inspect a comparable sample of finished work in both periods. If observed defects stay similar, the increase may reflect earlier silence. Thank the reporting group, explain what can remain confidential and publish the process change without disclosing the reporter.
 
 {{Psychological safety|A shared expectation that people can raise concerns and questions without interpersonal punishment.}}
 
-## A practical situation
-
-A worker notices a process defect but remains silent because previous reports caused blame.
-
-## How to apply it
-
-Define a safe reporting channel, investigate the process before assigning blame, and close the loop with corrective action.
-
-## Common trap
-
-Confusing psychological safety with absence of accountability.
-
-## Takeaway
-
-Use the framework to make a concrete decision in the stated context. Revise it when the constraints or evidence change; this reading is a guide, not a universal guarantee.
+Define a safe reporting channel, investigate the process before assigning blame, and close the loop with corrective action. Avoid confusing psychological safety with absence of accountability.

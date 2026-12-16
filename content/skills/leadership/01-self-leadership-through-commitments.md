@@ -3,11 +3,10 @@ id: skills-leadership-self-leadership-through-commitments
 pillar: skills
 subject: Leadership
 title: Self-leadership through commitments
-summary: Reliable self-leadership means making realistic commitments and honoring or renegotiating them.
+summary: Reliable self-leadership means making realistic commitments and honoring or renegotiating them. A freelancer accepts more work than can fit the week.
 objectives:
-- Explain self-leadership in context.
-- Apply the practical sequence to a real situation.
-- Recognize the stated limitation or common mistake.
+- Reconcile promised work with hours actually available.
+- Offer a smaller deliverable without hiding a delay.
 prerequisites: []
 license: CC BY-NC-SA 4.0
 sources:
@@ -19,40 +18,34 @@ formulas: []
 key_terms:
 - term: Self-leadership
   definition: Deliberately directing one's own decisions and behavior toward a goal.
+- term: Commitment
+  definition: A result another person can reasonably rely on.
+- term: Capacity
+  definition: Work achievable with available resources.
+- term: Buffer
+  definition: Reserved time for ordinary uncertainty.
+- term: Boundary
+  definition: A limit on the work or availability offered.
+- term: Renegotiation
+  definition: Mutual revision of an existing agreement.
 quiz: []
 worked_problems: []
 track: Skills
 contexts: []
-version: 2026.12.16-r3
+version: 2026.12.16-r4
 curriculum_code: HALLWENG independent review
 semester: Flexible review
-minutes: 8
+minutes: 3
 verified_by: HALLWENG
 last_verified: '2026-12-16'
-verification_scope: Editorial build and structural checks only
-changelog: Reading-only release metadata
+verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
+changelog: Revised objectives, worked case and glossary
 ---
 
-## Overview
+## Decline a deadline before it slips
 
-Reliable self-leadership means making realistic commitments and honoring or renegotiating them.
-
-## Key idea
+Three assignments require two, four and five hours. Eight hours remain after class and rest. The gap is three hours before any rework. Tell the third client what can be delivered reliably and offer either a later final file or a smaller first draft. Obtain agreement before moving an existing deadline.
 
 {{Self-leadership|Deliberately directing one's own decisions and behavior toward a goal.}}
 
-## A practical situation
-
-A freelancer accepts more work than can fit the week.
-
-## How to apply it
-
-Inventory commitments, identify constraints, decline or renegotiate excess work early and protect recovery time.
-
-## Common trap
-
-Equating working longer with responsible leadership.
-
-## Takeaway
-
-Use the framework to make a concrete decision in the stated context. Revise it when the constraints or evidence change; this reading is a guide, not a universal guarantee.
+Inventory commitments, identify constraints, decline or renegotiate excess work early and protect recovery time. Avoid equating working longer with responsible leadership.

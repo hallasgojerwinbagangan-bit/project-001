@@ -3,15 +3,16 @@ id: skills-physical-build-a-sustainable-activity-routine
 pillar: skills
 subject: Physical
 title: Build a sustainable activity routine
-summary: Regular activity can improve health; exercise should match individual capability and increase gradually.
+summary: Regular activity can improve health. Exercise should match individual capability and increase gradually. A previously inactive person wants to start exercising without
+  expensive equipment.
 objectives:
-- Explain progressive overload in context.
-- Apply the practical sequence to a real situation.
-- Recognize the stated limitation or common mistake.
+- Find a manageable opportunity for movement in a class schedule.
+- Adjust one aspect of an activity routine at a time.
 prerequisites: []
 license: CC BY-NC-SA 4.0
 sources:
 - HALLWENG original examples and exercises
+- WHO guidelines on physical activity and sedentary behaviour. https://iris.who.int/bitstream/handle/10665/336656/9789240015128-eng.pdf
 order: 1
 capabilities:
   assessments: false
@@ -19,44 +20,34 @@ formulas: []
 key_terms:
 - term: Progressive overload
   definition: Gradually increasing training demand as capacity and recovery allow.
+- term: Frequency
+  definition: How often an activity occurs.
+- term: Duration
+  definition: Time spent in an activity.
+- term: Intensity
+  definition: How demanding the effort feels or measures.
+- term: Baseline
+  definition: Current level of activity and tolerance.
+- term: Progression
+  definition: Gradual change in demand as capacity permits.
 quiz: []
 worked_problems: []
 track: Skills
 contexts: []
-version: 2026.12.16-r3
+version: 2026.12.16-r4
 curriculum_code: HALLWENG independent review
 semester: Flexible review
-minutes: 8
+minutes: 3
 verified_by: HALLWENG
 last_verified: '2026-12-16'
-verification_scope: Editorial build and structural checks only
-changelog: Reading-only release metadata
+verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
+changelog: Revised objectives, worked case and glossary
 ---
 
-## Overview
+## Choose an activity that fits the commute
 
-Regular activity can improve health; exercise should match individual capability and increase gradually.
-
-## Key idea
+A student has a short gap after a morning class and a longer one before an evening commute. Try a comfortable walk in the shorter gap on a suitable route. Notice whether the timing and effort remain manageable on a busy day. A covered alternative can preserve the routine during rain. Adapt plans to ability and relevant professional advice.
 
 {{Progressive overload|Gradually increasing training demand as capacity and recovery allow.}}
 
-## A practical situation
-
-A previously inactive person wants to start exercising without expensive equipment.
-
-## How to apply it
-
-Begin with manageable walking and basic comfortable movements, increase gradually, and seek medical guidance when symptoms or relevant conditions require it.
-
-## Common trap
-
-Trying to compensate for inactivity with an extreme first session.
-
-## Takeaway
-
-Use the framework to make a concrete decision in the stated context. Revise it when the constraints or evidence change; this reading is a guide, not a universal guarantee.
-
-## Further reading
-
-- https://www.who.int/initiatives/behealthy/physical-activity/
+Begin with manageable walking and basic comfortable movements, increase gradually, and seek medical guidance when symptoms or relevant conditions require it. Avoid trying to compensate for inactivity with an extreme first session.

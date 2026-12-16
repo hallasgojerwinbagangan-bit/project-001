@@ -3,11 +3,10 @@ id: business-manage-your-time-prioritization-and-opportunity-cost
 pillar: business
 subject: Manage Your Time
 title: Prioritization and opportunity cost
-summary: Urgency is not the same as importance; commitments compete for limited capacity.
+summary: Urgency is not the same as importance. Commitments compete for limited capacity. A student has a deadline tomorrow and a nonurgent website redesign.
 objectives:
-- Explain priority in context.
-- Apply the practical sequence to a real situation.
-- Recognize the stated limitation or common mistake.
+- Rank a deadline against a discretionary redesign.
+- Identify the last safe starting time for an upload.
 prerequisites: []
 license: CC BY-NC-SA 4.0
 sources:
@@ -19,40 +18,34 @@ formulas: []
 key_terms:
 - term: Priority
   definition: Relative importance given goals, constraints and consequences.
+- term: Deadline
+  definition: Latest acceptable completion time.
+- term: Slack
+  definition: Time a task can slip before affecting a commitment.
+- term: Dependency
+  definition: Work that relies on another event.
+- term: Deferral
+  definition: A deliberate move to a later review date.
+- term: Consequence
+  definition: What changes if work is delayed or omitted.
 quiz: []
 worked_problems: []
 track: Business
 contexts: []
-version: 2026.12.16-r3
+version: 2026.12.16-r4
 curriculum_code: HALLWENG independent review
 semester: Flexible review
-minutes: 8
+minutes: 3
 verified_by: HALLWENG
 last_verified: '2026-12-16'
-verification_scope: Editorial build and structural checks only
-changelog: Reading-only release metadata
+verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
+changelog: Revised objectives, worked case and glossary
 ---
 
-## Overview
+## Protect the submission window
 
-Urgency is not the same as importance; commitments compete for limited capacity.
-
-## Key idea
+A report is due at 5 pm. Reserve twenty minutes for submission and another ten for a connection problem. With forty minutes of editing left, start by 3.50 pm. A color change taking twenty minutes now displaces work with a real deadline. Save a screenshot of the redesign idea and close the editor.
 
 {{Priority|Relative importance given goals, constraints and consequences.}}
 
-## A practical situation
-
-A student has a deadline tomorrow and a nonurgent website redesign.
-
-## How to apply it
-
-List deadlines and consequences, identify the smallest next action, reserve time for sleep and obligations, and defer optional polishing.
-
-## Common trap
-
-Filling the calendar with attractive low-impact tasks.
-
-## Takeaway
-
-Use the framework to make a concrete decision in the stated context. Revise it when the constraints or evidence change; this reading is a guide, not a universal guarantee.
+List deadlines and consequences, identify the smallest next action, reserve time for sleep and obligations, and defer optional polishing. Avoid filling the calendar with attractive low-impact tasks.

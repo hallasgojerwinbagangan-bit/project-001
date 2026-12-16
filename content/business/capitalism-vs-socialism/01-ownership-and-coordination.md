@@ -3,15 +3,16 @@ id: business-capitalism-vs-socialism-ownership-and-coordination
 pillar: business
 subject: Capitalism vs Socialism
 title: Ownership and coordination
-summary: Economic systems differ in ownership, allocation mechanisms and the role of collective institutions; real economies are usually mixed.
+summary: Economic systems differ in ownership, allocation mechanisms and the role of collective institutions. Real economies are usually mixed. Compare a privately owned store,
+  worker cooperative and publicly operated utility.
 objectives:
-- Explain resource allocation in context.
-- Apply the practical sequence to a real situation.
-- Recognize the stated limitation or common mistake.
+- Map ownership and operating discretion separately.
+- Compare the routes available to customers challenging a closure.
 prerequisites: []
 license: CC BY-NC-SA 4.0
 sources:
 - HALLWENG original examples and exercises
+- Stanford Encyclopedia of Philosophy, Socialism. https://plato.stanford.edu/entries/socialism/
 order: 1
 capabilities:
   assessments: false
@@ -19,44 +20,34 @@ formulas: []
 key_terms:
 - term: Resource allocation
   definition: How society directs scarce resources toward different uses.
+- term: Private property
+  definition: Assets held by individuals or private entities.
+- term: Collective ownership
+  definition: Assets held jointly or through a common institution.
+- term: Control right
+  definition: Authority to decide a particular use of an asset.
+- term: Price signal
+  definition: Information conveyed by a change in exchange terms.
+- term: Public provision
+  definition: Supply organized by a public authority.
 quiz: []
 worked_problems: []
 track: Business
 contexts: []
-version: 2026.12.16-r3
+version: 2026.12.16-r4
 curriculum_code: HALLWENG independent review
 semester: Flexible review
-minutes: 8
+minutes: 3
 verified_by: HALLWENG
 last_verified: '2026-12-16'
-verification_scope: Editorial build and structural checks only
-changelog: Reading-only release metadata
+verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
+changelog: Revised objectives, worked case and glossary
 ---
 
-## Overview
+## Who sets the evening service hours?
 
-Economic systems differ in ownership, allocation mechanisms and the role of collective institutions; real economies are usually mixed.
-
-## Key idea
+A private store, a member-owned shop and a municipal outlet all close at six. Ask who could authorize an extra hour and who would pay for it. A cooperative vote may bind members while excluding customers. A public hearing may include customers while leaving the final budget elsewhere. Identify the actual veto before predicting responsiveness.
 
 {{Resource allocation|How society directs scarce resources toward different uses.}}
 
-## A practical situation
-
-Compare a privately owned store, worker cooperative and publicly operated utility.
-
-## How to apply it
-
-Separate who owns assets, who decides output, how prices are set and how benefits are distributed.
-
-## Common trap
-
-Treating every public service as socialism or every market transaction as laissez-faire capitalism.
-
-## Takeaway
-
-Use the framework to make a concrete decision in the stated context. Revise it when the constraints or evidence change; this reading is a guide, not a universal guarantee.
-
-## Further reading
-
-- https://www.imf.org/en/Publications/fandd/issues/Series/Back-to-Basics/Capitalism
+Separate who owns assets, who decides output, how prices are set and how benefits are distributed. Avoid treating every public service as socialism or every market transaction as laissez-faire capitalism.
