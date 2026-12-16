@@ -12,14 +12,21 @@
   <title>HALLWENG — Academics · Skills · Business</title>
   <script>try { if (localStorage.getItem('p001_theme') === 'warm') document.documentElement.dataset.theme = 'warm'; } catch (_) {}</script>
   <style>svg{width:19px;height:19px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.skip-link:not(:focus){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.hidden{display:none!important}</style>
+  <style>
+    /* The fallback page and final reader use different header heights. Only
+       expose the requested view once its layout is available. */
+    html[data-starting] body > :is(.topbar,.layout,.skip-link,#progress-bar){visibility:hidden}
+    html[data-starting] #loading-hw{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  </style>
   <template id="release-files">
     <link rel="stylesheet" href="./style.css?v=hallweng-20261217-r4g" integrity="sha384-nGNwO4gypZtyF90VYZHriz02rzChmdjhOvKeVU5FvG5EfE8BE43AqRDM+PwIRwIC">
     <script defer src="./vendor/js-yaml-4.3.3.min.js" integrity="sha384-ZEeSHfvJKG+PnrXFTi/PguKM6OSYNByT/g9YWQe5tTK8InaSetTpbVDP2PKxm90p"></script>
     <script defer src="./vendor/marked-12.0.2.min.js" integrity="sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi"></script>
-    <script defer src="./app.js?v=hallweng-20261217-r4g" integrity="sha384-+UNalv8CyK4FaE2fdOFUeGTG7JfTd55Avndpi/MvbPAENy+/J5dDA0G1k76AvJFj"></script>
+    <script defer src="./app.js?v=hallweng-20261217-r4g" integrity="sha384-r/Rl3mpAfSpWYQ7bUJ9aZSpUKjWd5a8bk6KmqPr+R9/1wY2I3chdGJ0LCqOzVhiB"></script>
   </template>
   <script>
     (() => {
+      document.documentElement.dataset.starting = '';
       const expected = 'hallweng-20261217-r4g';
       const url = new URL(location.href);
       const retry = url.searchParams.get('release-retry');
@@ -75,6 +82,7 @@
         document.dispatchEvent(new Event('hallweng-ready'));
       }).catch(async error => {
         await domReady;
+        delete document.documentElement.dataset.starting;
         document.getElementById('release-reason').textContent = error.message;
         document.getElementById('release-warning').classList.remove('hidden');
         document.getElementById('loading-hw').classList.add('hidden');

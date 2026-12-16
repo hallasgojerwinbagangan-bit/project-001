@@ -373,7 +373,9 @@
     function rankTopics(topics,normalized,tokens){
       return topics.flatMap(topic => {
         if (!tokens.length) return [{ topic, score: 0, snippet: snippet(topic.meta.summary, '') }];
-        const matches = topic.searchFields;
+        // Search only indexes verified catalog metadata. Never index lesson
+        // bodies or quiz answers just because the student opened a lesson.
+        const matches = topic.searchFields || (topic.searchFields=indexed(topic.entry || topic.meta));
 
         if (!tokens.every(token => matches.some(f => f.lower.includes(token)))) {
           if(!tokens.every(token=>matches.some(f=>f.lower.includes(token)||f.words.some(word=>editDistanceOne(token,word)))))return [];
@@ -669,7 +671,18 @@
   // No telemetry, cookies or external script by default. Optional integration is intentionally inactive.
   const analyticsConfig = Object.freeze({enabled:false, send:null});
   function emitAggregate(event) { if(analyticsConfig.enabled && typeof analyticsConfig.send==='function' && ['view','assessment_complete'].includes(event)) {try{analyticsConfig.send({event});}catch(_){}} }
-  function finishLoader(){const loader=$('loading-hw');if(!loader)return;if(reducedMotion.matches||lowData){loader.classList.add('hidden');return;}loader.classList.add('hw-ready');setTimeout(()=>{if(!loading)loader.classList.add('hidden');},180);}
+  function finishLoader() {
+    const root=document.documentElement;
+    if (!root.hasAttribute('data-starting')) return;
+    root.style.setProperty('--header-height', $('topbar').offsetHeight+'px');
+    delete root.dataset.starting;
+    const loader=$('loading-hw');
+    if (reducedMotion.matches || lowData) loader.classList.add('hidden');
+    else {
+      loader.classList.add('hw-ready');
+      setTimeout(()=>loader.classList.add('hidden'),180);
+    }
+  }
   function levelRecord(tid,mode,difficulty,create=false){
     const key=`${mode}_${difficulty}`,rows=state.progress.levels;
     if(create){const group=rows[tid]||(rows[tid]={});return group[key]||(group[key]={completed:[],unlocked:1,best:{}});}
@@ -1554,6 +1567,10 @@
       return raw;
     }
   }
+  // Give input and painting a turn between validation, indexing and rendering.
+  // Never defer a student save or hold the storage lock across a yield.
+  const yieldUI=()=>window.scheduler?.yield ? window.scheduler.yield() :
+    new Promise(resolve=>setTimeout(resolve,0));
   const enqueue=createQueue(4);
   function hydrate(t) {
     if(!t)return Promise.reject(Error('Unknown lesson'));
@@ -1856,7 +1873,7 @@
     const ticket=navigation;
     $('reader').setAttribute('aria-busy','true');
     if(mobile.matches)closeDrawer(false);
-    try{await hydrate(t);}
+    try{await hydrate(t); await yieldUI();}
     catch(error){
       if(ticket===navigation){
         const target=new URLSearchParams(location.hash.slice(1)).get('topic');
@@ -1870,8 +1887,14 @@
         b.onclick=()=>requestLesson(t,action);$('load-warning').append(b);$('load-warning').dataset.lesson='true';
       }
       return;
-    } finally{if(ticket===navigation)$('reader').setAttribute('aria-busy','false');}
-    if(ticket===navigation)action();
+    } finally {
+      if (ticket===navigation) {
+        $('reader').setAttribute('aria-busy','false');
+        // The synchronous action below runs before the next paint.
+        queueMicrotask(finishLoader);
+      }
+    }
+    if (ticket===navigation) action();
   }
   async function loadAllTopics() {
     if(loading)return;
@@ -1894,11 +1917,13 @@
         }catch(err){if(attempt)throw err;await new Promise(r=>setTimeout(r,350));}
       }
       const entries=validateCatalog(JSON.parse(raw));
+      await yieldUI();
       catalog.clear();declaredReadingOnly.clear();
       for(const e of entries){
         if(!e.capabilities.assessments)declaredReadingOnly.add(e.id);
-        catalog.set(e.id,{entry:e,meta:e,body:'',path:e.path,pdf:e.pdf,order:e.order,ready:false,searchFields:indexed(e)});
+        catalog.set(e.id,{entry:e,meta:e,body:'',path:e.path,pdf:e.pdf,order:e.order,ready:false,searchFields:null});
       }
+      await yieldUI();
       state.topics=[...catalog.values()];
       loaded=true;incompleteLibrary=false;
       // Aliases become unambiguous only after verifying the actual catalog.
@@ -1916,8 +1941,12 @@
         location.replace(url.href);
       } : true);
     } finally{
-      loading=false;finishLoader();updateNetwork();
-      if(![...catalog.values()].some(t=>t.pending))$('reader').setAttribute('aria-busy','false');
+      loading=false;
+      updateNetwork();
+      if (![...catalog.values()].some(t=>t.pending)) {
+        $('reader').setAttribute('aria-busy','false');
+        finishLoader();
+      }
       if($('search-modal').open)renderSearch($('search-input').value);
       updateProgress();
     }
@@ -2324,6 +2353,7 @@
     clearTimeout(shelfScrollTimer);
     const nav = $('topic-nav');
     syncView();
+    if (mobile.matches && $('sidebar').inert) return;
     $('sidebar').dataset.view = panelView;
     const academic = hasAcademicContext();
     const neutral = ['landing','trust','portfolio'].includes(baseView);
@@ -2563,7 +2593,7 @@
       panelView = 'menu'; openBook = null; bookFilter = '';
     }
     if (updateHash) setHash(id);
-    if (mobile.matches) closeDrawer(false);
+    if (mobile.matches && !$('sidebar').inert) closeDrawer(false);
     if (state.currentId === id && !force) {
       if (GUIDED_CASE_PILOT && readerMode === 'full') GuidedCases.mount(topic);
       renderSidebar(); renderResume();
@@ -2812,7 +2842,7 @@
       ${!terms && !formulas ? '<p class="sheet-empty">No formulas or key terms are listed for this topic.</p>' : ''}
       <div class="body-content" data-full-only></div>
       ${section('Step-by-step worked problems', problems ? `<button type="button" id="expand-all-problems">Expand All Steps in All Problems</button>${problems}` : '', 'id="worked-section"')}
-      <div id="alternate-reader" class="hidden"></div><button type="button" class="report-topic" data-report-topic>Copy correction template</button><p class="print-only print-canonical">HALLWENG · #topic=${esc(m.id)} · ${esc(m.license||'License not specified')}</p><section class="print-only" id="print-full-quiz">${printAuthoredQuiz(topic)}</section>`;
+      <div id="alternate-reader" class="hidden"></div><button type="button" class="report-topic" data-report-topic>Copy correction template</button><p class="print-only print-canonical">HALLWENG · #topic=${esc(m.id)} · ${esc(m.license||'License not specified')}</p><section class="print-only" id="print-full-quiz"></section>`;
     $('topic-network-slot').replaceWith($('connection-line'));
     updateNetwork();
     try { $('reader').querySelector('.body-content').append(renderMarkdown(topic.body)); }
@@ -2976,10 +3006,10 @@
   function openDrawer(focus = true) {
     const subject = topicById(state.currentId)?.meta.subject;
     if (groupedTopics().some(([name]) => name === subject)) activeBook = subject;
-    resetMenu();
     $('sidebar').classList.add('is-open');
     $('study-layout').classList.add('library-open');
     $('sidebar').inert = false;
+    resetMenu();
     for (const id of ['menu-toggle','rail-toggle']) $(id).setAttribute('aria-expanded','true');
     $('menu-toggle').setAttribute('aria-label','Close menu');
     if (mobile.matches) {
@@ -3275,6 +3305,10 @@
     $('print-close').addEventListener('click', () => closeDialog($('print-modal')));
     $('print-full').addEventListener('click', () => printTopic(false));
     $('print-sheet').addEventListener('click', () => printTopic(true));
+    window.addEventListener('beforeprint',()=>{
+      const section=$('print-full-quiz'), topic=topicById(state.currentId);
+      if (section && topic && !section.childNodes.length) section.innerHTML=printAuthoredQuiz(topic);
+    });
     window.addEventListener('afterprint', clearPrintMode);
     window.addEventListener('online', () => { updateNetwork(); if(state.currentId) refreshBooklet(); });
     window.addEventListener('offline', updateNetwork);
@@ -3356,6 +3390,8 @@
   }
 
   function init() {
+    // Keep navigation available even if the initial network request stalls.
+    setTimeout(finishLoader,15000);
     readStored();
     window.addEventListener('pagehide',saveSeparateCopy);
     document.addEventListener('visibilitychange',()=>{
@@ -3387,6 +3423,6 @@
   }
 
   // Only matching, integrity-checked assets can start a session or write saved work.
-  function safeInit(){try{init();}catch(error){$('loading-hw')?.classList.add('hidden');$('reader')?.setAttribute('aria-busy','false');showWarning('The workspace could not initialize. Reload to retry; saved data has not been cleared.',[],false);console.warn('HALLWENG initialization failed',error);}}
+  function safeInit(){try{init();}catch(error){delete document.documentElement.dataset.starting;$('loading-hw')?.classList.add('hidden');$('reader')?.setAttribute('aria-busy','false');showWarning('The workspace could not initialize. Reload to retry; saved data has not been cleared.',[],false);console.warn('HALLWENG initialization failed',error);}}
   document.addEventListener('hallweng-ready',safeInit,{once:true});
 })();

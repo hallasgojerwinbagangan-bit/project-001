@@ -209,6 +209,82 @@ class StudyHub(unittest.TestCase):
         p.wait_for_function("!!localStorage.p001_progress")
         self.assertEqual(p.evaluate("JSON.parse(localStorage.p001_progress).lastTopic"),'math-functions')
 
+    def test_all_lesson_files_and_booklet_headers(self):
+        p=self.p
+        p.goto(self.url+'?qa=1')
+        p.click('#pilot summary')
+        p.click('#audit-run')
+        p.wait_for_selector('#audit-save:enabled',timeout=45000)
+        report=json.loads(p.inner_text('#audit-result'))
+        self.assertEqual(report['topics'],144)
+        self.assertEqual(report['runtimeErrors'],0)
+        for field in ['failed','missingPDF','unconfirmedPDF','gaps']:
+            self.assertEqual(report[field],[])
+
+    def test_keyboard_and_reader_at_phone_boundaries(self):
+        p=self.p
+        p.goto(self.url+'#topic=phys-energy')
+        p.wait_for_selector('.topic-heading')
+        for width in [320,390,820,821,1280]:
+            p.set_viewport_size({'width':width,'height':844})
+            if width<=820:
+                p.locator('#menu-toggle').press('Enter')
+                self.assertEqual(p.evaluate('document.activeElement.id'),'drawer-close')
+                p.keyboard.press('Escape')
+                self.assertEqual(p.evaluate('document.activeElement.id'),'menu-toggle')
+            for mode in ['quick','flip','cram','book','full']:
+                if p.is_visible('#mobile-reader-mode'):
+                    p.select_option('#mobile-reader-mode',mode)
+                else:
+                    p.click('[data-mode='+mode+']')
+                p.wait_for_selector('#reader[data-reader-mode='+mode+']')
+                if mode=='book':
+                    p.wait_for_selector('#booklet-link')
+                self.assertLessEqual(p.evaluate('document.documentElement.scrollWidth-innerWidth'),0)
+
+    def test_print_and_bookmark(self):
+        import fitz
+        p=self.p
+        p.goto(self.url+'#topic=math-functions')
+        p.locator('#reader .bookmark-toggle:visible').first.click()
+        p.wait_for_function("localStorage.p001_bookmarks && JSON.parse(localStorage.p001_bookmarks).topics.includes('math-functions')")
+        p.reload()
+        p.wait_for_selector('.topic-heading')
+        self.assertEqual(p.locator('#reader .bookmark-toggle:visible').first.get_attribute('aria-pressed'),'true')
+        p.evaluate("document.body.classList.add('print-full')")
+        with fitz.open(stream=p.pdf(format='A4'),filetype='pdf') as doc:
+            text=' '.join(page.get_text() for page in doc)
+        self.assertIn('Independent review questions',' '.join(text.split()))
+
+    def test_v3_round_trip_and_quota_failure(self):
+        p=self.p
+        p.goto(self.url)
+        self.ready()
+        record={'schemaVersion':3,'lastTopic':'math-functions','bestQuiz':{'math-functions':78},
+                'playbooks':{'skills-0':{'done':[0,1],'box':1,'streak':1,'last':0,'due':0,'weak':False,'cause':None}}}
+        self.submit(record)
+        self.assertEqual(p.evaluate("JSON.parse(localStorage.p001_progress).playbooks"),record['playbooks'])
+        before=p.evaluate('[localStorage.p001_progress,localStorage.p001_bookmarks,localStorage.p001_preimport]')
+        p.evaluate("""() => {
+          const save = Storage.prototype.setItem;
+          Storage.prototype.setItem=function(key,value) {
+            if (key==='p001_progress') throw new DOMException('Test quota','QuotaExceededError');
+            save.call(this,key,value);
+          };
+        }""")
+        self.submit({'lastTopic':None,'bestQuiz':{},'bookmarks':{'topics':['math-quadratics']}},False)
+        p.click('#import-confirm')
+        p.wait_for_selector('#import-error')
+        self.assertEqual(p.evaluate('[localStorage.p001_progress,localStorage.p001_bookmarks,localStorage.p001_preimport]'),before)
+
+    def test_wrong_catalog_then_recover(self):
+        p=self.p
+        self.server.failures['/project-001/topics.json']='corrupt'
+        p.goto(self.url+'#topic=math-functions')
+        p.wait_for_selector('.topic-heading')
+        self.assertTrue(any('topics.json?' in x and 'reload=' in x for x in self.server.requests))
+        self.assertFalse(p.is_visible('#load-warning'))
+
     def test_navigation_failure_and_retry(self):
         p = self.p
         p.goto(self.url+'#topic=math-functions')
