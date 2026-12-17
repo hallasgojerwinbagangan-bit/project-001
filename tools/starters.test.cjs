@@ -99,3 +99,32 @@ test('general mathematics uses new decisions in level one, keeping old rotations
     assert.deepEqual(ids(t),ids(prev));
   }
 });
+
+test('Functions replaces only the two repeated rounds and retains every earlier item',()=>{
+  const t=topics.find(t=>t.meta.id==='math-functions');
+  const before={...t,meta:{...t.meta,quiz:t.meta.quiz.filter(q=>!q.transfer)}};
+  const previous=assessmentBank(before), now=new Map(assessmentBank(t).map(q=>[q.id,q]));
+  for(const old of previous)assert.deepEqual(now.get(old.id),old,old.id);
+  assert.equal(now.size,previous.length+55);
+  for(const d of ['easy','medium','hard'])for(let n=1;n<=10;n++){
+    const round=topic=>levelPlan(topic,'quiz',d,n).items;
+    if(n>1||d==='easy'){
+      assert.deepEqual(round(t),round(before));
+      continue;
+    }
+    const items=round(t);
+    assert.equal(items.length,d==='medium'?25:30);
+    assert.equal(new Set(items.map(q=>stem(q.question))).size,items.length);
+    assert.equal(new Set(items.map(q=>q.concept)).size,items.length);
+    assert.ok(items.every(q=>q.source==='Application'));
+    const letters=items.filter(q=>q.type==='mc').map(q=>'ABCD'[q.choices.indexOf(q.answer)]).join('');
+    assert.equal(letters,d==='medium'?'BDACCADBBADCACBDDBCA':'');
+    for(const q of items.filter(q=>q.type==='id')){
+      const {Assessment}=require('../study-hub/app.js');
+      assert.ok(Assessment.matchIdentification(q.answer.replace('-','−')+'.00',q));
+      for(const bad of [String(Number(q.answer)+1),q.answer+' pages',q.answer+'?',q.answer+'e999']){
+        assert.ok(!Assessment.matchIdentification(bad,q),bad);
+      }
+    }
+  }
+});

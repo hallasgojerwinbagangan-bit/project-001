@@ -342,9 +342,6 @@ class StudyHub(unittest.TestCase):
         self.assertLessEqual(p.evaluate("JSON.parse(localStorage.p001_progress).levels?.['general-math']?.quiz_easy?.unlocked||1"),1)
 
     def test_print_quote_rounds_restore_separate_levels(self):
-        p=self.p
-        p.set_viewport_size({'width':320,'height':740})
-        p.goto(self.url+'#topic=general-math')
         # Independent values and choice order are checked in starters.test.cjs.
         rounds = {
             'easy':list('DABCCBADBA'),
@@ -352,6 +349,19 @@ class StudyHub(unittest.TestCase):
             'hard':[25,9,36,33,30,25,3,10,61,6,36,8,8,27,26,24,90,30,108,108,
                     -8,16,3,24,19,5,25,14,38,5],
         }
+        self.check_first_rounds('general-math', rounds)
+
+    def test_graph_rounds_restore_separate_levels(self):
+        self.check_first_rounds('math-functions', {
+            'medium':list('BDACCADBBADCACBDDBCA')+[-2,11,24,10,7],
+            'hard':[31,1,8,51,-1,-5,20,5,5,-5,-11,7,6,-4,17,8,5,10,-7,-4,
+                    8,18,-7,17,5,6,2,101,15,-3],
+        })
+
+    def check_first_rounds(self, topic, rounds):
+        p=self.p
+        p.set_viewport_size({'width':320,'height':740})
+        p.goto(self.url+'#topic='+topic)
         for level,answers in rounds.items():
             p.click('#jump-quiz')
             if level!='easy':
@@ -365,15 +375,22 @@ class StudyHub(unittest.TestCase):
                     card.locator('.quiz-choice').nth('ABCD'.index(answer)).click()
                 else:
                     self.assertNotIn('symbols and units',card.inner_text())
-                    card.locator('input').fill(str(answer))
+                    if topic=='math-functions' and answer==31:
+                        box=card.locator('input')
+                        box.fill('31 pages')
+                        box.press('Enter')
+                        self.assertTrue(box.is_enabled())
+                        self.assertTrue(box.evaluate("e=>!e.validity.valid"))
+                        self.assertFalse(card.locator('.retry-now').count())
+                    card.locator('input').fill(str(answer).replace('-', '−'))
                     card.locator('input').press('Enter')
-            p.wait_for_function("""d=>JSON.parse(localStorage.p001_progress).levels?.['general-math']
-                ?.['quiz_'+d]?.unlocked===2""",arg=level)
+            p.wait_for_function("""params=>JSON.parse(localStorage.p001_progress).levels?.[params.topic]
+                ?.['quiz_'+params.level]?.unlocked===2""",arg=dict(topic=topic, level=level))
             self.assertLessEqual(p.evaluate("document.documentElement.scrollWidth"),320)
             p.keyboard.press('Escape')
         p.reload()
         p.wait_for_selector('.topic-heading')
-        records=p.evaluate("JSON.parse(localStorage.p001_progress).levels['general-math']")
+        records=p.evaluate("topic=>JSON.parse(localStorage.p001_progress).levels[topic]",topic)
         for level in rounds:
             self.assertEqual(records['quiz_'+level]['unlocked'],2)
 

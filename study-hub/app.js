@@ -29,7 +29,19 @@
         .replace(/(\d),(?=\d{3}(?:\D|$))/g,'$1')
         .replace(/\s+/g,' ').replace(/\s*([=+*/^(),;])\s*/g,'$1').trim();
     }
+    // Validate a complete number before grading. Do not strip punctuation
+    // from a typed calculation as we do for an ordinary written answer.
+    function parseCalculation(raw){
+      const value=String(raw).normalize('NFKC').trim().replace(/[−–]/g,'-');
+      if(value.length>120 || !/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(value))return null;
+      return Number.isFinite(Number(value)) ? Number(value) : null;
+    }
+    function isCalculation(item){
+      return item.type==='id' && item.source==='Application' &&
+        /\bnumber only\b/i.test(item.question) && parseCalculation(item.answer)!==null;
+    }
     function matchIdentification(value,item){
+      if(isCalculation(item))return parseCalculation(value)===parseCalculation(item.answer);
       // Keep bank deduplication and existing item IDs independent of grading.
       const gradingKey = raw => answerKey(raw, true).replace(/\b[Dd]elta\s*|Δ\s*/g,'δ').replace(/\s*-\s*/g,'-');
       const input=gradingKey(value); if(!input || input.length>12000)return false;
@@ -75,7 +87,7 @@
       return choices.findIndex(c => c.raw.toLowerCase() === normalized || c.label.toLowerCase() === normalized);
     }
 
-    return Object.freeze({answerKey,matchIdentification,stableItemId,choiceInfo,correctChoiceIndex});
+    return Object.freeze({parseCalculation,isCalculation,answerKey,matchIdentification,stableItemId,choiceInfo,correctChoiceIndex});
   })();
   const {answerKey,matchIdentification,stableItemId,choiceInfo,correctChoiceIndex} = Assessment;
 
@@ -473,7 +485,7 @@
         if(!record(e)||!safeId(e.id)||!slug.test(e.id)||seen.has(e.id)||!validPillar(e.pillar)||
           !/^content\/[a-z0-9/-]+\.md$/.test(e.path)||(e.pdf!=null&&!/^pdfs\/[a-z0-9/-]+\.pdf$/.test(e.pdf))||
           ![e.title,e.subject,e.track,e.summary,e.keywords,e.last_verified,e.license].every(v=>typeof v==='string'&&v.trim())||
-          !Number.isInteger(e.order)||!Number.isInteger(e.minutes)||!['2026.12.16-r3','2026.12.16-r4','2026.12.16-r4b','2026.12.17-r5'].includes(e.version)||e.minutes<=0||
+          !Number.isInteger(e.order)||!Number.isInteger(e.minutes)||!['2026.12.16-r3','2026.12.16-r4','2026.12.16-r4b','2026.12.17-r5','2026.12.17-r6'].includes(e.version)||e.minutes<=0||
           ![e.contexts,e.aliases,e.prerequisites,e.sources].every(a=>Array.isArray(a)&&a.every(x=>typeof x==='string'))||
           !/^[a-f0-9]{64}$/.test(e.sha256)||typeof e.capabilities?.assessments!=='boolean'||
           e.capabilities.assessments!==eligible(e)) throw Error('Invalid or duplicate catalog entry');
@@ -601,7 +613,7 @@
     return;
   }
 
-  const RELEASE = 'hallweng-20261217-imprint5';
+  const RELEASE = 'hallweng-20261217-imprint6';
   const GUIDED_CASE_PILOT = false;
   const HOME_STARTER_ENABLED = false; // Independent opt-in, never enabled by a query parameter.
   if (document.documentElement.dataset.p001AppRelease === RELEASE) return;
@@ -1245,7 +1257,22 @@
           inputs.querySelector('input').placeholder='Number only';
           inputs.querySelector('.when').textContent='Enter just the value. Include a minus sign for a negative result.';
         }
-        const form=inputs.querySelector('form'),input=form.querySelector('input');form.onsubmit=e=>{e.preventDefault();if(card.dataset.done||!input.value.trim())return;const ok=matchIdentification(input.value,item);form.querySelectorAll('input,button').forEach(b=>b.disabled=true);showFeedback(ok,`Accepted answer: ${item.answer}. ${item.explanation||''}`);finish(card,item,ok);};
+        const form=inputs.querySelector('form'),input=form.querySelector('input');
+        input.oninput=()=>input.setCustomValidity('');
+        form.onsubmit=e=>{
+          e.preventDefault();
+          if(card.dataset.done)return;
+          if(Assessment.isCalculation(item) && Assessment.parseCalculation(input.value)===null){
+            input.setCustomValidity('Enter a number without units, such as 12 or −3.5. This attempt has not been scored.');
+            input.reportValidity();
+            return;
+          }
+          if(!input.value.trim())return;
+          const ok=matchIdentification(input.value,item);
+          form.querySelectorAll('input,button').forEach(b=>b.disabled=true);
+          showFeedback(ok,`Accepted answer: ${item.answer}. ${item.explanation||''}`);
+          finish(card,item,ok);
+        };
       }else if(item.type==='practice'){
         inputs.innerHTML=`<p class="when">${esc(item.task)}</p><dl class="problem-data"><dt>Given</dt><dd>${esc(item.given||'See problem statement')}</dd><dt>Required</dt><dd>${esc(item.required||'Final answer')}</dd></dl><form class="practice-verify identification-form"><label>Optional: enter final answer before revealing steps<input required autocomplete="off" spellcheck="false"></label><button type="submit">Check independent answer</button></form><div class="practice-steps">${item.steps.map((step,j)=>`<div class="step-item"><strong>Step ${j+1}</strong>${esc(step)}</div>`).join('')}</div><button type="button" class="primary-btn practice-reveal">${item.steps.length?'Reveal Next Step':'Reveal Answer'}</button><div class="practice-answer hidden"><p><strong>Final answer:</strong> ${esc(item.answer)}</p>${item.note?`<p><strong>Common mistakes:</strong> ${esc(item.note)}</p>`:''}<p>How did you do?</p><div class="self-check"><button type="button" data-self="yes">Solved independently</button><button type="button" data-self="no">Need more practice</button></div></div>`;
         const verify=inputs.querySelector('.practice-verify'),reveal=inputs.querySelector('.practice-reveal');
@@ -1631,7 +1658,7 @@
     }
   }
 
-  const manifestHash='f415db1b93700b5a24f536462b65c32a079af761db78f1b47158a22e8ba01030';
+  const manifestHash='3c1f23f9a7d44bb4fdc879d827fdd634d4bbb29cacd9c7d1e856f6841ffd3d44';
   const catalog=new Map(), transfers=new Map();
   let worker, serial=0, navigation=0, faults=0;
   function sendJob(entry,pdf=false) {
@@ -1708,9 +1735,9 @@
   const GuidedCases = (() => {
     const bindings = new Map([
       ["math-functions", {subject: "Mathematics", model: "printCost", revision: 1,
-        lessonSha256: "f1f913e71af2a97e094452be2e792510df97ae7272971c3e4db8d82d6a87e8d0",
+        lessonSha256: "0b29b9b8ae395a256d37a2380ca9120c0851a1938618c088554b93caf8e5a05b",
         path: "guided-cases/math-functions.json",
-        sha256: "66b09206656c4d0751326e65686f574b250907a9d5ee448020aa8ea74322d09e"}],
+        sha256: "ab800a3b1cad664cfe6f5350bff2abf4bd2a9f80e15e7d2b3d36ffdd90b9f911"}],
       ["production-planning", {subject: "Industrial Engineering", model: "linePace", revision: 1,
         lessonSha256: "26ed3a6bc6db3e8301b56de7ea65f87e676fc18bb4c7e88a23ea0f6ee0f64c09",
         path: "guided-cases/production-planning.json",

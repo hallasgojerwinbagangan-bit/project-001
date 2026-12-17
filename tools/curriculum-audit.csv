@@ -1,5 +1,5 @@
 Topic ID,Version,Words,Prerequisites,PDF pages,Formulas,Worked examples,Quiz keys,Recomputed variants,Recomputed examples,Paired keys,Easy peak,Medium peak,Hard peak,PDF text checks,Next review
-math-functions,2026.12.16-r4,1567,0,6,3,4,81,65,2,0,1,17,30,PASS,Review round variety
+math-functions,2026.12.17-r6,1567,0,6,3,4,136,65,2,0,1,1,1,PASS,Review distractors and feedback
 math-quadratics,2026.12.16-r4,1479,1,6,4,4,71,65,2,0,8,17,30,PASS,Review round variety
 math-systems-linear,2026.12.17-r5,1447,1,6,4,4,81,65,2,0,1,17,30,PASS,Review round variety
 math-trigonometry,2026.12.16-r4,1538,1,6,4,4,71,65,2,0,8,17,30,PASS,Review round variety

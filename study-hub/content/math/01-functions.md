@@ -939,6 +939,536 @@ quiz:
   - D. It has no negative outputs
   answer: A
   explanation: An inverse must recover exactly one input for each attainable output. The output 4 has two possible inputs.
+- id: graph-mc-1
+  difficulty: medium
+  transfer: true
+  concept: Domain after cancellation
+  question: A student cancels (x − 4) in (x² − 16)/(x − 4). What must stay on the graph of the original rule?
+  choices:
+  - A. A filled point at (4, 8)
+  - B. A hole at (4, 8)
+  - C. A hole at (−4, 0)
+  - D. A vertical line at x = 4
+  answer: B
+  explanation: Factoring gives (x − 4)(x + 4). The line y = x + 4 describes every allowed input, but the original denominator still excludes 4.
+- id: graph-mc-2
+  difficulty: medium
+  transfer: true
+  concept: Discrete range
+  question: A shop charges ₱3 plus ₱2 per whole page, from 1 through 50 pages. With a ₱58 budget, which exact bill can you pay for an allowed order?
+  choices:
+  - A. ₱3
+  - B. ₱58
+  - C. ₱59
+  - D. ₱57
+  answer: D
+  explanation: Exactly ₱58 would require 27.5 pages. You can afford 27 whole pages for ₱57. A ₱3 bill would require zero pages and ₱59 exceeds the budget.
+- id: graph-mc-3
+  difficulty: medium
+  transfer: true
+  concept: Reading a translated graph
+  question: The only peak of f is at (2, 7). Where is the peak of g(x) = f(x − 3) + 1?
+  choices:
+  - A. (5, 8)
+  - B. (−1, 8)
+  - C. (5, 6)
+  - D. (2, 11)
+  answer: A
+  explanation: The argument must still equal 2, so x − 3 = 2. The outside addition raises 7 to 8.
+- id: graph-mc-4
+  difficulty: medium
+  transfer: true
+  concept: Order of operations
+  question: A voucher removes ₱5 and a discount multiplies a price by 0.8. Which expression gives the price if the voucher is applied first to a ₱50 order?
+  choices:
+  - A. 0.8 × 50 − 5
+  - B. 50 − 0.8 × 5
+  - C. 0.8 × (50 − 5)
+  - D. 0.8 × (50 + 5)
+  answer: C
+  explanation: The discount acts on the remaining ₱45. Discounting the original price first would give ₱35 instead of ₱36.
+- id: graph-mc-5
+  difficulty: medium
+  transfer: true
+  concept: Inverse on a branch
+  question: The rule f(x) = x² is restricted to x ≤ 0. Which rule recovers the input from any allowed output y?
+  choices:
+  - A. y/2
+  - B. √y
+  - C. −√y
+  - D. −y²
+  answer: C
+  explanation: The square has two possible signs before restriction. Only the nonpositive root belongs to the chosen domain.
+- id: graph-mc-6
+  difficulty: medium
+  transfer: true
+  concept: Closed endpoint
+  question: For real x, h(x) = x + 3 when x < 2 and h(x) = 9 when x ≥ 2. What is drawn at x = 2?
+  choices:
+  - A. Open at 5, filled at 9
+  - B. Filled at 5, open at 9
+  - C. Filled at both 5 and 9
+  - D. Open at both 5 and 9
+  answer: A
+  explanation: The first branch stops short of 2. Equality belongs to the constant branch, so the point at height 9 is included.
+- id: graph-mc-7
+  difficulty: medium
+  transfer: true
+  concept: Rate from two readings
+  question: A tank contains 46 L at minute 2 and 22 L at minute 8. Which value is the signed average rate of change of the amount inside?
+  choices:
+  - A. −24 L/min
+  - B. 4 L/min
+  - C. −3 L/min
+  - D. −4 L/min
+  answer: D
+  explanation: The change is 22 − 46 = −24 L over 8 − 2 = 6 minutes. The negative sign records the decrease.
+- id: graph-mc-8
+  difficulty: medium
+  transfer: true
+  concept: Vertical line test
+  question: Which set of ordered pairs fails to give a function of the first coordinate?
+  choices:
+  - A. (1, 5), (2, 5)
+  - B. (1, 5), (1, 6)
+  - C. (−1, 1), (1, 1)
+  - D. (2, 1), (1, 2)
+  answer: B
+  explanation: The input 1 would need two outputs, 5 and 6. Different inputs may share the same output.
+- id: graph-mc-9
+  difficulty: medium
+  transfer: true
+  concept: Composition domain
+  question: For f(u) = √u and g(x) = 5 − x, which real inputs allow f(g(x))?
+  choices:
+  - A. x ≥ 5
+  - B. x ≤ 5
+  - C. x < 5
+  - D. All real x
+  answer: B
+  explanation: The square root needs 5 − x ≥ 0. Zero under the root is allowed, so 5 belongs.
+- id: graph-mc-10
+  difficulty: medium
+  transfer: true
+  concept: Equal changes
+  question: For C(n) = 3 + 2n pesos, why does doubling a positive page count add less than the original bill?
+  choices:
+  - A. The setup charge is paid once.
+  - B. The rate drops to ₱1 per page.
+  - C. Doubling removes the setup charge.
+  - D. The second group of pages is free.
+  answer: A
+  explanation: The difference C(2n) − C(n) is 2n pesos. A second separate order would also have a ₱3 charge.
+- id: graph-mc-11
+  difficulty: medium
+  transfer: true
+  concept: Image of a set
+  question: Apply f(x) = x² − 1 to the inputs −2, 0 and 2. Which set lists exactly the distinct outputs?
+  choices:
+  - A. {−2, 0, 2}
+  - B. {0, 4}
+  - C. {−1, 1, 3}
+  - D. {−1, 3}
+  answer: D
+  explanation: Both signs of 2 give 3, and zero gives −1. A set records 3 once.
+- id: graph-mc-12
+  difficulty: medium
+  transfer: true
+  concept: Intercept versus prediction
+  question: Only orders of 1 to 50 pages are accepted. On the extended line y = 2x + 3, what does (0, 3) tell the cashier?
+  choices:
+  - A. A zero-page order is allowed.
+  - B. The minimum bill is ₱3.
+  - C. The fixed part of the price is ₱3.
+  - D. The rate is ₱3 per page.
+  answer: C
+  explanation: The line separates a fixed charge of 3 from a slope of 2. The first actual order is one page for ₱5.
+- id: graph-mc-13
+  difficulty: medium
+  transfer: true
+  concept: Input or output reflection
+  question: A graph contains (−2, 5). Which point must be on y = −f(x) if the original graph is y = f(x)?
+  choices:
+  - A. (−2, −5)
+  - B. (2, 5)
+  - C. (2, −5)
+  - D. (5, −2)
+  answer: A
+  explanation: The minus sign acts on the output. Keep the input −2 and change 5 to −5.
+- id: graph-mc-14
+  difficulty: medium
+  transfer: true
+  concept: Reading a lookup table
+  question: A table gives f(1) = 4, f(2) = 1 and f(4) = 7. What is f(f(2))?
+  choices:
+  - A. 7
+  - B. 1
+  - C. 4
+  - D. 2
+  answer: C
+  explanation: Start at 2, read the output 1, then use 1 as the new input to get 4.
+- id: graph-mc-15
+  difficulty: medium
+  transfer: true
+  concept: Missing input
+  question: A machine accepts only the codes 2, 4 and 6. A rule sends them to 1, 2 and 3 respectively. Why is a second application impossible for code 6?
+  choices:
+  - A. Two inputs share the output 3.
+  - B. The first result is outside the input set.
+  - C. Code 6 has no first result.
+  - D. All functions must be applied once only.
+  answer: B
+  explanation: Code 6 produces 3. There is no instruction for code 3. Code 4, in contrast, produces 2 and can be used again.
+- id: graph-mc-16
+  difficulty: medium
+  transfer: true
+  concept: Minimum output
+  question: Which is the exact range of f(x) = (x + 1)² − 4 for real x?
+  choices:
+  - A. y ≤ −4
+  - B. y > −4
+  - C. y ≥ −1
+  - D. y ≥ −4
+  answer: D
+  explanation: A square is nonnegative and reaches zero at x = −1. Every output from −4 upward can be reached.
+- id: graph-mc-17
+  difficulty: medium
+  transfer: true
+  concept: Input recovery
+  question: A scale displays d = 3m + 6 for a mass m. Which procedure recovers the mass?
+  choices:
+  - A. Divide d by 3, then subtract 6.
+  - B. Subtract 3, then divide by 6.
+  - C. Multiply d by 3, then add 6.
+  - D. Subtract 6, then divide by 3.
+  answer: D
+  explanation: Reverse the last operation first. Removing 6 leaves three times the mass.
+- id: graph-mc-18
+  difficulty: medium
+  transfer: true
+  concept: Comparing two graphs
+  question: The lines for two pricing rules meet at (12, 45), with pages on the horizontal axis and pesos on the vertical. What follows?
+  choices:
+  - A. The firms have identical rates.
+  - B. Both charge ₱45 for 12 pages.
+  - C. Both charge ₱12 for 45 pages.
+  - D. Both charge ₱45 for every order.
+  answer: B
+  explanation: An intersection gives one shared input and its matching output. It says nothing about equal slopes.
+- id: graph-mc-19
+  difficulty: medium
+  transfer: true
+  concept: Difference quotient restriction
+  question: For f(x) = 3x + 2, a classmate simplifies (f(x + h) − f(x))/h to 3. Which condition belongs with the original quotient?
+  choices:
+  - A. x must be positive.
+  - B. h must be positive.
+  - C. h must be nonzero.
+  - D. x must be nonzero.
+  answer: C
+  explanation: The numerator is 3h. Cancellation works for either sign of h, but division by zero was never defined.
+- id: graph-mc-20
+  difficulty: medium
+  transfer: true
+  concept: Capped prices
+  question: A shop charges the smaller of 3 + 2n and 43 pesos for whole page counts 1 to 50. Which change makes the page count recoverable from every receipt in
+    the revised range?
+  choices:
+  - A. Allow only 1 to 20 pages.
+  - B. Allow only 20 to 50 pages.
+  - C. Allow only even page counts from 2 to 50.
+  - D. Allow all orders of at least 10 pages up to 50.
+  answer: A
+  explanation: Through 20 pages each bill increases by ₱2. Every other proposed domain contains at least two orders priced at ₱43.
+- id: graph-id-1
+  type: identification
+  difficulty: medium
+  transfer: true
+  concept: Read the inner table
+  question: A table gives f(−2) = 5 and f(5) = 9. If g(x) = 3 − x, what is g(f(−2))? Enter the number only.
+  answer: '-2'
+  explanation: The inner lookup gives 5. Subtract that result from 3 to obtain −2.
+- id: graph-id-2
+  type: identification
+  difficulty: medium
+  transfer: true
+  concept: Recover a fixed fee
+  question: A linear bill rises by ₱4 per item. The total at 7 items is ₱39. What is the fixed fee in pesos? Enter the number only.
+  answer: '11'
+  explanation: Seven items account for 28 pesos. The balance is 39 − 28 = 11 pesos.
+- id: graph-id-3
+  type: identification
+  difficulty: medium
+  transfer: true
+  concept: Choose the correct branch
+  question: For orders up to 8 pages the fee is ₱15. Each additional page costs ₱3. How many pesos does an 11-page order cost? Enter the number only.
+  answer: '24'
+  explanation: The first 8 pages cost 15 pesos together. Only 3 more pages incur a charge, giving 15 + 9 = 24.
+- id: graph-id-4
+  type: identification
+  difficulty: medium
+  transfer: true
+  concept: Missing point
+  question: The graph y = (x² − 25)/(x − 5) has a hole. What is the vertical coordinate of that hole? Enter the number only.
+  answer: '10'
+  explanation: Cancel x − 5 away from 5. The line x + 5 would have height 10 at the excluded input.
+- id: graph-id-5
+  type: identification
+  difficulty: medium
+  transfer: true
+  concept: Boundary input
+  question: What is the smallest real x allowed by f(x) = √(2x − 14)? Enter the number only.
+  answer: '7'
+  explanation: Set 2x − 14 ≥ 0. The endpoint 7 gives a square root of zero.
+- id: graph-id-6
+  type: identification
+  difficulty: hard
+  transfer: true
+  concept: Multiplicity at a cap
+  question: A print shop takes 1 through 50 whole pages and charges the smaller of 3 + 2n and 43 pesos. How many distinct orders by page count cost exactly ₱43?
+    Enter the number only.
+  answer: '31'
+  explanation: The first match is n = 20. Include both ends of 20 through 50 to get 50 − 20 + 1 = 31.
+- id: graph-id-7
+  type: identification
+  difficulty: hard
+  transfer: true
+  concept: Moving a peak
+  question: A sensor trace f has its unique maximum at input 7. At what x does g(x) = 4f(2x + 5) − 3 reach its maximum? Enter the number only.
+  answer: '1'
+  explanation: The positive outer multiplier preserves the peak. Its argument must be 7, so 2x + 5 = 7 gives x = 1.
+- id: graph-id-8
+  type: identification
+  difficulty: hard
+  transfer: true
+  concept: Nested root restriction
+  question: Let f(u) = √(6 − u) and g(x) = 2x − 10. What is the largest real input to f(g(x))? Enter the number only.
+  answer: '8'
+  explanation: The outer rule requires 2x − 10 ≤ 6. At x = 8 the root is zero, and larger inputs make it nonreal.
+- id: graph-id-9
+  type: identification
+  difficulty: hard
+  transfer: true
+  concept: Reverse two adjustments
+  question: An invoice is reduced by a ₱6 voucher and then by 20 percent of the remaining amount. The final price is ₱36. What was the invoice in pesos before both
+    changes? Enter the number only.
+  answer: '51'
+  explanation: Undo the percentage by dividing 36 by 0.8 to get 45. Restore the voucher to obtain 51.
+- id: graph-id-10
+  type: identification
+  difficulty: hard
+  transfer: true
+  concept: Rate across a turn
+  question: A height is h(t) = 16 − (t − 4)² meters for 0 ≤ t ≤ 8 seconds. What is the signed average change in meters per second from t = 2 to t = 7? Enter the
+    number only.
+  answer: '-1'
+  explanation: The heights are 12 and 7 meters. The net change of −5 over 5 seconds gives −1, even though the height rises at first.
+- id: graph-id-11
+  type: identification
+  difficulty: hard
+  transfer: true
+  concept: Two forbidden inputs
+  question: For f(x) = (x − 3)/((x − 3)(x + 8)), what is the sum of all distinct real inputs excluded from its original domain? Enter the number only.
+  answer: '-5'
+  explanation: The original denominator vanishes at 3 and −8. Simplifying cannot restore 3. Their sum is −5.
+- id: graph-id-12
+  type: identification
+  difficulty: hard
+  transfer: true
+  concept: Budget with batches
+  question: A shop charges ₱9 per order plus ₱2 per page. Pages must come in bundles of 4. What is the greatest page count affordable with ₱55? Enter the number
+    only.
+  answer: '20'
+  explanation: After the fee, 46 pesos could pay for 23 individual pages. Only five complete bundles fit. The next would cost 57 pesos in total.
+- id: graph-id-13
+  type: identification
+  difficulty: hard
+  transfer: true
+  concept: Count distinct outputs
+  question: For whole numbers n from 0 through 8, how many distinct values does (n − 4)² take? Enter the number only.
+  answer: '5'
+  explanation: The distances from 4 are 0 through 4. Squaring gives the five values 0, 1, 4, 9 and 16.
+- id: graph-id-14
+  type: identification
+  difficulty: hard
+  transfer: true
+  concept: Match two branches
+  question: For x < 3 use 2x + k. For x ≥ 3 use 5x − 4. Choose k so the two straight pieces meet without a jump at 3. Enter the number only.
+  answer: '5'
+  explanation: The right branch starts at 11. The other line must approach the same height, so 6 + k = 11.
+- id: graph-id-15
+  type: identification
+  difficulty: hard
+  transfer: true
+  concept: Trace an inverse
+  question: The rule f(x) = (x − 1)² is restricted to x ≤ 1. Which input gives the output 36? Enter the number only.
+  answer: '-5'
+  explanation: The distance to 1 is 6. Of the candidates −5 and 7, only −5 is in the domain.
+- id: graph-id-16
+  type: identification
+  difficulty: hard
+  transfer: true
+  concept: Output after reflection
+  question: The only information about f is f(−3) = 8. If g(x) = 5 − 2f(x − 4), what is g(1)? Enter the number only.
+  answer: '-11'
+  explanation: At x = 1 the argument is −3. The outside operations give 5 − 2 × 8 = −11.
+- id: graph-id-17
+  type: identification
+  difficulty: hard
+  transfer: true
+  concept: Infer a linear rule
+  question: A linear function has f(−2) = 11 and f(4) = −1. Where does its graph meet the vertical axis? Give the vertical coordinate. Enter the number only.
+  answer: '7'
+  explanation: The slope is −12/6 = −2. From x = −2 to x = 0 the output drops by 4, from 11 to 7.
+- id: graph-id-18
+  type: identification
+  difficulty: hard
+  transfer: true
+  concept: Count attainable bills
+  question: Receipts follow C(n) = 3 + 2n pesos for whole n from 1 to 50. How many different receipt totals lie strictly between ₱22 and ₱34? Enter the number only.
+  answer: '6'
+  explanation: The possible odd totals are 23, 25, 27, 29, 31 and 33. Each has a valid page count.
+- id: graph-id-19
+  type: identification
+  difficulty: hard
+  transfer: true
+  concept: Equality of compositions
+  question: Let f(x) = 2x + b and g(x) = 3x − 8. Find b if f(g(x)) and g(f(x)) agree for every real x. Enter the number only.
+  answer: '-4'
+  explanation: The constants after composition must match. Solve b − 16 = 3b − 8 to obtain b = −4. Both slopes are 6.
+- id: graph-id-20
+  type: identification
+  difficulty: hard
+  transfer: true
+  concept: Crossing a threshold
+  question: A machine bills ₱32 for up to 10 copies and ₱3 for each extra copy. What is the smallest whole copy count whose bill exceeds ₱50? Enter the number only.
+  answer: '17'
+  explanation: Six extras give exactly 50 pesos. Seven extras are required to exceed it, for 17 copies.
+- id: graph-id-21
+  type: identification
+  difficulty: hard
+  transfer: true
+  concept: Quotient backward
+  question: For f(x) = x², the average rate of change from x = 3 to x = b is 11, with b > 3. Find b. Enter the number only.
+  answer: '8'
+  explanation: The quotient (b² − 9)/(b − 3) simplifies to b + 3 because b differs from 3. Solve b + 3 = 11.
+- id: graph-id-22
+  type: identification
+  difficulty: hard
+  transfer: true
+  concept: Restrict an inner table
+  question: For integer x from −4 through 4, how many inputs make √(9 − x²) real and strictly positive? Enter the number only.
+  answer: '5'
+  explanation: Zero is excluded. The inequality x² < 9 allows just −2, −1, 0, 1 and 2.
+- id: graph-id-23
+  type: identification
+  difficulty: hard
+  transfer: true
+  concept: Read a two-stage bill
+  question: One printer charges P(n) = 4 + 3n pesos. A courier doubles that bill and adds ₱7. A student paid ₱75 in all. How many pages were printed? Enter the
+    number only.
+  answer: '10'
+  explanation: Reverse the courier rule to get (75 − 7)/2 = 34 pesos. The printing rule then gives (34 − 4)/3 = 10.
+- id: graph-id-24
+  type: identification
+  difficulty: hard
+  transfer: true
+  concept: Find the other input
+  question: The graph y = (x + 3)² + 2 passes through (1, 18). What other x has that same height? Enter the number only.
+  answer: '-7'
+  explanation: The center is at x = −3. Move four units left from the center to match the point four units to its right.
+- id: graph-id-25
+  type: identification
+  difficulty: hard
+  transfer: true
+  concept: Identify a missing reading
+  question: The graph of y = f(x) passes through (2, 3). The graph of y = f(x) + ax passes through (2, −5). Find a. Enter the number only.
+  answer: '-4'
+  explanation: At input 2 the adjustment is −5 − 3 = −8. Thus 2a = −8.
+- id: graph-id-26
+  type: identification
+  difficulty: hard
+  transfer: true
+  concept: Select a restricted maximum
+  question: For −3 ≤ x ≤ 1, what is the maximum output of y = 9 − (x − 2)²? Enter the number only.
+  answer: '8'
+  explanation: The unrestricted peak at 2 is outside the interval. The nearest allowed input is 1, giving 9 − 1 = 8.
+- id: graph-id-27
+  type: identification
+  difficulty: hard
+  transfer: true
+  concept: Page count after a discount
+  question: An order of n whole pages costs 3 + 2n pesos before a 25 percent discount on the entire bill. What is the most pages ₱30 can buy? Enter the number only.
+  answer: '18'
+  explanation: The original charge can be at most 30/0.75 = 40 pesos. At 18 pages it is 39. At 19 it is 41 and exceeds the limit.
+- id: graph-id-28
+  type: identification
+  difficulty: hard
+  transfer: true
+  concept: Rate from a composed graph
+  question: A temperature changes at a constant −3 degrees per minute. A graph uses seconds as input. What is the signed temperature change over 140 seconds? Enter
+    the number only.
+  answer: '-7'
+  explanation: Convert time first. Multiplying 140/60 minutes by −3 gives −7 degrees.
+- id: graph-id-29
+  type: identification
+  difficulty: hard
+  transfer: true
+  concept: Intersection with a cap
+  question: For whole n ≥ 1, A charges the smaller of 10 + 4n and 34 pesos. B charges 2n pesos. At what page count are the prices equal? Enter the number only.
+  answer: '17'
+  explanation: Before the cap, 10 + 4n is always above 2n. On the capped part set 2n = 34. At 17 pages the cap applies.
+- id: graph-id-30
+  type: identification
+  difficulty: hard
+  transfer: true
+  concept: Recover an inner shift
+  question: The graph of f has exactly one zero, at input −6. If g(x) = −3f(4 − 2x), at what x is g(x) zero? Enter the number only.
+  answer: '5'
+  explanation: The factor −3 cannot create a zero. Solve 4 − 2x = −6 for x = 5.
+- id: graph-id-31
+  type: identification
+  difficulty: hard
+  transfer: true
+  concept: Evaluate a piecewise composition
+  question: Let f(x) = x + 4 for x < 0 and f(x) = 3x for x ≥ 0. What is f(f(−2))? Enter the number only.
+  answer: '6'
+  explanation: The first branch sends −2 to 2. Now change branches because 2 is nonnegative, giving 3 × 2 = 6.
+- id: graph-id-32
+  type: identification
+  difficulty: hard
+  transfer: true
+  concept: Domain of a quotient
+  question: Let g(x) = (x − 2)². How many real inputs make 1/(g(x) − 9) undefined? Enter the number only.
+  answer: '2'
+  explanation: The denominator vanishes when (x − 2)² = 9. Both −1 and 5 are possible, giving two exclusions.
+- id: graph-id-33
+  type: identification
+  difficulty: hard
+  transfer: true
+  concept: Plan around capacity
+  question: Each print job holds 1 to 20 pages and costs ₱5 plus ₱2 per page. What is the minimum total in pesos for 43 pages split across jobs? Enter the number
+    only.
+  answer: '101'
+  explanation: Two jobs hold at most 40 pages. Three suffice, for instance 20, 20 and 3. Pay three setup fees and 86 pesos for pages.
+- id: graph-id-34
+  type: identification
+  difficulty: hard
+  transfer: true
+  concept: Difference between discount orders
+  question: A fixed voucher is worth v pesos. On a ₱100 bill, applying the voucher before a 20 percent discount costs ₱3 more than using it afterward. Find v in
+    pesos. Enter the number only.
+  answer: '15'
+  explanation: The totals are 80 − 0.8v and 80 − v. Their gap is 0.2v, so 0.2v = 3 and v = 15.
+- id: graph-id-35
+  type: identification
+  difficulty: hard
+  transfer: true
+  concept: Check a round trip
+  question: A rule doubles an input and adds 6. A proposed inverse halves its input and then subtracts 6. Starting from any x, what is the final result minus x
+    after both rules in that order? Enter the number only.
+  answer: '-3'
+  explanation: The proposed inverse returns (2x + 6)/2 − 6 = x − 3. Subtracting x leaves −3. A true inverse would give zero.
 worked_problems:
 - id: w1
   problem: If f(x) = 2x + 1 and g(x) = x^2, find (f o g)(3) step by step.
@@ -999,12 +1529,12 @@ contexts:
 - senior_high
 capabilities:
   assessments: true
-version: 2026.12.16-r4
+version: 2026.12.17-r6
 curriculum_code: HALLWENG independent review
 semester: Flexible review
 minutes: 18
 verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
-changelog: Extended applications, reasoning and glossary
+changelog: New first-round Functions questions on graphs, domains, prices and inverse rules. The printed lesson is unchanged.
 ---
 
 ## Overview
