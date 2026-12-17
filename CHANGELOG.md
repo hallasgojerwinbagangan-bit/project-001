@@ -1,3 +1,9 @@
+# Changes in 2026.12.18-brand1
+
+- Rename HALLWENG to KitePorch on the homepage, Study Hub, installed app, classroom materials and 144 printable lesson booklets. The folded kite returns to the homepage with the existing motion and reduced-motion behavior.
+- Keep existing URLs, topic IDs, saved progress and bookmarks. Read both generations of classroom codes. New exports use KitePorch.
+- Carry previously opened lessons into the updated offline cache only when the renamed copy matches its new SHA-256 digest. Close older Study Hub tabs to let the update take effect.
+
 # Changes in 2026.12.17-imprint8
 
 - Group About me and Trust Charter in the menu footer. Each row has a short description and a touch target at least 48 CSS pixels tall. Trust Charter supports opening in a new tab.

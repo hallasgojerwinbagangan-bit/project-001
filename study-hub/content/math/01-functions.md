@@ -10,10 +10,10 @@ objectives:
 - Derive the inverse of a service charge and determine which invoices could actually occur.
 prerequisites: []
 last_verified: '2026-12-16'
-verified_by: HALLWENG
+verified_by: KitePorch
 license: CC BY-NC-SA 4.0
 sources:
-- HALLWENG original examples and exercises
+- KitePorch original examples and exercises
 formulas:
 - name: Function composition
   expr: (f o g)(x) = f(g(x))
@@ -1530,10 +1530,10 @@ contexts:
 capabilities:
   assessments: true
 version: 2026.12.17-r6
-curriculum_code: HALLWENG independent review
+curriculum_code: KitePorch independent review
 semester: Flexible review
 minutes: 18
-verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
+verification_scope: KitePorch editorial and automated structural checks. Independent study material.
 changelog: New first-round Functions questions on graphs, domains, prices and inverse rules. The printed lesson is unchanged.
 ---
 

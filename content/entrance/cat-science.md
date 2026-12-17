@@ -798,17 +798,17 @@ contexts:
 capabilities:
   assessments: true
 version: 2026.12.17-r5
-curriculum_code: HALLWENG independent review
+curriculum_code: KitePorch independent review
 semester: Flexible review
 minutes: 13
 prerequisites:
 - physical-science
-verified_by: HALLWENG
+verified_by: KitePorch
 last_verified: '2026-12-17'
-verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
+verification_scope: KitePorch editorial and automated structural checks. Independent study material.
 sources:
 - https://upcat.up.edu.ph/htmls/aboutupcat.html
-- HALLWENG original examples and exercises
+- KitePorch original examples and exercises
 license: CC BY-NC-SA 4.0
 changelog: Corrected case-sensitive notation in two worked examples
 ---

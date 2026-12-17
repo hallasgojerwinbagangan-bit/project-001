@@ -13,7 +13,7 @@ prerequisites:
 - business-intro-economics-scarcity-and-opportunity-cost
 license: CC BY-NC-SA 4.0
 sources:
-- HALLWENG original illustrative calculations. All prices and quantities in these cases are hypothetical.
+- KitePorch original illustrative calculations. All prices and quantities in these cases are hypothetical.
 - OpenStax, Principles of Economics 3e, section 3.1. https://openstax.org/books/principles-economics-3e/pages/3-1-demand-supply-and-equilibrium-in-markets-for-goods-and-services
 - OpenStax, Principles of Economics 3e, section 5.1. https://openstax.org/books/principles-economics-3e/pages/5-1-price-elasticity-of-demand-and-price-elasticity-of-supply
 order: 2
@@ -49,12 +49,12 @@ worked_problems: []
 track: Business
 contexts: []
 version: 2026.12.16-r4b
-curriculum_code: HALLWENG independent review
+curriculum_code: KitePorch independent review
 semester: Flexible review
 minutes: 12
-verified_by: HALLWENG
+verified_by: KitePorch
 last_verified: '2026-12-16'
-verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
+verification_scope: KitePorch editorial and automated structural checks. Independent study material.
 changelog: Added a lunch market model, elasticity calculation and batch decision.
 ---
 

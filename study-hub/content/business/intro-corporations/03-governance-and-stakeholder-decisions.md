@@ -12,7 +12,7 @@ prerequisites:
 - business-intro-corporations-shares-ownership-and-financing
 license: CC BY-NC-SA 4.0
 sources:
-- HALLWENG original examples and exercises
+- KitePorch original examples and exercises
 - Revised Corporation Code of the Philippines, Republic Act 11232. https://lawphil.net/statutes/repacts/ra2019/ra_11232_2019.html
 order: 3
 capabilities:
@@ -36,12 +36,12 @@ worked_problems: []
 track: Business
 contexts: []
 version: 2026.12.16-r4
-curriculum_code: HALLWENG independent review
+curriculum_code: KitePorch independent review
 semester: Flexible review
 minutes: 3
-verified_by: HALLWENG
+verified_by: KitePorch
 last_verified: '2026-12-16'
-verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
+verification_scope: KitePorch editorial and automated structural checks. Independent study material.
 changelog: Revised objectives, worked case and glossary
 ---
 

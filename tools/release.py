@@ -81,7 +81,7 @@ def check(online, destination, sync_legacy=False):
     # The two display faces only render fixed lettering in Study Hub.
     subsets = {
         "fonts/italic.woff2": "5674c05226fc0afbcba6cc7145b54d039bb7af14fce16e331b9aa6be30371174",
-        "fonts/spacegrotesk.woff2": "9d510597b1d9babc35be4b0c7c40ef63ee2449712dc20e2a8e7f94e61ce8b0ea",
+        "fonts/spacegrotesk.woff2": "23b87c014099b7ddc7362057e803ab90b2bb01d6b5b4aeea3c4bf449c5f4efe8",
     }
     for font in sorted(f for f in home if f.startswith("fonts/")):
         expected = subsets.get(font) or hashlib.sha256((REPO / font).read_bytes()).hexdigest()

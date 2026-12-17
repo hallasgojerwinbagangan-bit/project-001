@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "HALLWENG Topic Manifest",
+  "title": "KitePorch Topic Manifest",
   "type": "array",
   "items": {
     "type": "object",
@@ -173,7 +173,7 @@
         "format": "date"
       },
       "verified_by": {
-        "const": "HALLWENG"
+        "const": "KitePorch"
       }
     },
     "additionalProperties": true,

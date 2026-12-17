@@ -66,7 +66,7 @@ def check_assets(root, catalog):
 
 
 def check_book(book, topic):
-    if book.metadata.get("author") != "HALLWENG":
+    if book.metadata.get("author") != "KitePorch":
         raise ValueError(f"{topic}: unexpected PDF author")
     for page in book:
         if f"#topic={topic}" not in page.get_text():

@@ -2,6 +2,7 @@
 importScripts('./offline-map.js');
 
 const scope = self.registration.scope;
+// Keep the original cache namespace for upgrades from earlier installations.
 const prefix = 'hallweng:' + scope + ':shell:';
 const shellName = prefix + VERSION;
 // Reuse a lesson across releases only when its exact bytes are unchanged.
@@ -47,7 +48,24 @@ self.addEventListener('activate', event => event.waitUntil((async () => {
   for (const name of names) if (name.startsWith(prefix) && name !== shellName) await caches.delete(name);
   const cache = await caches.open(lessonName);
   const valid = new Set(Object.keys(LESSONS).map(lessonKey));
-  for (const request of await cache.keys()) if (!valid.has(request.url)) await cache.delete(request);
+  const paths = new Map(Object.keys(LESSONS).map(path => [urlFor(path), path]));
+  for (const request of await cache.keys()) {
+    if (valid.has(request.url)) continue;
+    // Carry opened lessons across the imprint change only if the resulting
+    // bytes exactly match this release. Never serve an old or altered lesson.
+    const [url, query] = request.url.split('?');
+    const path = paths.get(url);
+    if (path && /^sha256=[a-f0-9]{64}$/.test(query)) {
+      try {
+        const previous = await cache.match(request);
+        const raw = (await previous.text()).replace(/HALLWENG/g, 'KitePorch');
+        if (await matches(new TextEncoder().encode(raw), LESSONS[path])) {
+          await cache.put(lessonKey(path), new Response(raw, {headers:{'Content-Type':'text/plain;charset=utf-8'}}));
+        }
+      } catch { /* An unreadable cache entry must not prevent activation. */ }
+    }
+    await cache.delete(request);
+  }
 })()));
 
 // Cache only lessons the application has parsed, including first visits before
@@ -82,7 +100,7 @@ async function serveShell(path) {
     return fresh;
   } catch {
     if (path !== 'index.html') return Response.error();
-    return new Response('<!doctype html><html lang="en"><meta name="viewport" content="width=device-width"><title>Study Hub unavailable</title><h1>Study Hub is unavailable</h1><p>Reconnect and reload this page. Keep your browser data to protect your progress.</p><a href="../">HALLWENG home</a></html>',
+    return new Response('<!doctype html><html lang="en"><meta name="viewport" content="width=device-width"><title>Study Hub unavailable</title><h1>Study Hub is unavailable</h1><p>Reconnect and reload this page. Keep your browser data to protect your progress.</p><a href="../">KitePorch home</a></html>',
       {status:503, headers:{'Content-Type':'text/html;charset=utf-8'}});
   }
 }

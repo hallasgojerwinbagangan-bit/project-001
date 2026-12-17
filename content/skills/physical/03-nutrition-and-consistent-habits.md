@@ -12,7 +12,7 @@ prerequisites:
 - skills-physical-mobility-strength-and-recovery
 license: CC BY-NC-SA 4.0
 sources:
-- HALLWENG original examples and exercises
+- KitePorch original examples and exercises
 - WHO, Five keys to safer food. https://www.who.int/docs/default-source/food-safety/five-keys-to-safer-food-poster/5keys-en.pdf
 - WHO, Healthy diet. https://www.who.int/news-room/fact-sheets/detail/healthy-diet
 order: 3
@@ -37,12 +37,12 @@ worked_problems: []
 track: Skills
 contexts: []
 version: 2026.12.16-r4
-curriculum_code: HALLWENG independent review
+curriculum_code: KitePorch independent review
 semester: Flexible review
 minutes: 3
-verified_by: HALLWENG
+verified_by: KitePorch
 last_verified: '2026-12-16'
-verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
+verification_scope: KitePorch editorial and automated structural checks. Independent study material.
 changelog: Revised objectives, worked case and glossary
 ---
 

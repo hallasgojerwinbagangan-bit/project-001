@@ -13,7 +13,7 @@ prerequisites:
 - business-intro-economics-supply-demand-and-incentives
 license: CC BY-NC-SA 4.0
 sources:
-- HALLWENG original illustrative calculations. All prices and quantities in these cases are hypothetical.
+- KitePorch original illustrative calculations. All prices and quantities in these cases are hypothetical.
 - OpenStax, Principles of Economics 3e, section 8.1. https://openstax.org/books/principles-economics-3e/pages/8-1-perfect-competition-and-why-it-matters
 - OpenStax, Principles of Economics 3e, section 9.1. https://openstax.org/books/principles-economics-3e/pages/9-1-how-monopolies-form-barriers-to-entry
 - OpenStax, Principles of Economics 3e, section 10.1. https://openstax.org/books/principles-economics-3e/pages/10-1-monopolistic-competition
@@ -49,12 +49,12 @@ worked_problems: []
 track: Business
 contexts: []
 version: 2026.12.16-r4b
-curriculum_code: HALLWENG independent review
+curriculum_code: KitePorch independent review
 semester: Flexible review
 minutes: 12
-verified_by: HALLWENG
+verified_by: KitePorch
 last_verified: '2026-12-16'
-verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
+verification_scope: KitePorch editorial and automated structural checks. Independent study material.
 changelog: Added supplier comparisons, entry conditions and buying-power scenarios.
 ---
 

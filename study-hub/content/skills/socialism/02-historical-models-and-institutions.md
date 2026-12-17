@@ -14,7 +14,7 @@ prerequisites:
 - skills-socialism-socialist-traditions-and-core-ideas
 license: CC BY-NC-SA 4.0
 sources:
-- HALLWENG original examples and exercises
+- KitePorch original examples and exercises
 - Stanford Encyclopedia of Philosophy, Socialism. https://plato.stanford.edu/entries/socialism/
 - IMF, Developments in the Domestic Economy, Hungary. https://www.elibrary.imf.org/display/book/9781451963830/ch002.xml
 order: 2
@@ -48,12 +48,12 @@ worked_problems: []
 track: Skills
 contexts: []
 version: 2026.12.16-r4
-curriculum_code: HALLWENG independent review
+curriculum_code: KitePorch independent review
 semester: Flexible review
 minutes: 12
-verified_by: HALLWENG
+verified_by: KitePorch
 last_verified: '2026-12-16'
-verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
+verification_scope: KitePorch editorial and automated structural checks. Independent study material.
 changelog: New extended reading with worked cases and glossary
 ---
 

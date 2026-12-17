@@ -11,7 +11,7 @@ prerequisites:
 - skills-computer-literacy-files-folders-and-backups
 license: CC BY-NC-SA 4.0
 sources:
-- HALLWENG original examples and exercises
+- KitePorch original examples and exercises
 - CISA, Secure Our World. https://www.cisa.gov/sites/default/files/2024-09/Secure-Our-World-4-Easy-Ways-Stay-Safe-Online-Tip-Sheet.pdf
 order: 2
 capabilities:
@@ -35,12 +35,12 @@ worked_problems: []
 track: Skills
 contexts: []
 version: 2026.12.16-r4
-curriculum_code: HALLWENG independent review
+curriculum_code: KitePorch independent review
 semester: Flexible review
 minutes: 3
-verified_by: HALLWENG
+verified_by: KitePorch
 last_verified: '2026-12-16'
-verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
+verification_scope: KitePorch editorial and automated structural checks. Independent study material.
 changelog: Revised objectives, worked case and glossary
 ---
 

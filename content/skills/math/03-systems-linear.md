@@ -13,10 +13,10 @@ objectives:
 prerequisites:
 - math-functions
 last_verified: '2026-12-16'
-verified_by: HALLWENG
+verified_by: KitePorch
 license: CC BY-NC-SA 4.0
 sources:
-- HALLWENG original examples and exercises
+- KitePorch original examples and exercises
 formulas:
 - name: Determinant of a 2x2 system
   expr: D = a1*b2 - a2*b1
@@ -878,7 +878,7 @@ contexts:
 capabilities:
   assessments: true
 version: 2026.12.16-r3
-curriculum_code: HALLWENG independent review
+curriculum_code: KitePorch independent review
 semester: Flexible review
 minutes: 25
 verification_scope: Editorial build and structural checks only

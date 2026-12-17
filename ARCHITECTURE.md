@@ -2,7 +2,7 @@
 
 ## Step 4 · 17 December 2026
 
-The root and Study Hub are independent static entries. The header link returns to the Hub landing page. The menu and Hub landing page also offer HALLWENG home. A fixed path handles old fragments. The root never reads the study database. All registration URLs, the manifest identity, the scope and Hub assets resolve inside the Hub folder.
+The root and Study Hub are independent static entries. The header link returns to the Hub landing page. The menu and Hub landing page also offer KitePorch home. A fixed path handles old fragments. The root never reads the study database. All registration URLs, the manifest identity, the scope and Hub assets resolve inside the Hub folder.
 
 ### Decision log
 
@@ -51,7 +51,7 @@ The audit baseline is commit `077b53f`. The published repository contains five o
 | Medium | Repeated word splitting and an unused full-body index increased browser work. | Cache lower-case search fields and their token arrays once. Retain catalog order and defer hydration. |
 | Medium | One controller mixed rule code with UI side effects. | Seven isolated rule modules and a reader markup module share one download. UI event handling still lives in the page controller. |
 | Medium | Catalog references and capability conflicts could be accepted too early. | Check duplicate paths, PDF hashes, prerequisite cycles, policy flags and per-file identity. Digest checks detect accidental drift on a trusted origin. |
-| Medium | Link and print identity can reveal a repository username. | The editorial label is HALLWENG. Booklets use a host-independent topic reference. Shared site links still include the browsing origin. |
+| Medium | Link and print identity can reveal a repository username. | The editorial label is KitePorch. Booklets use a host-independent topic reference. Shared site links still include the browsing origin. |
 
 ## Module boundaries
 

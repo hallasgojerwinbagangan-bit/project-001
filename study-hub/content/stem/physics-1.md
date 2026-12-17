@@ -778,12 +778,12 @@ semester: Flexible review
 minutes: 12
 prerequisites:
 - physics-work-energy-power
-verified_by: HALLWENG
+verified_by: KitePorch
 last_verified: '2026-12-16'
-verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
+verification_scope: KitePorch editorial and automated structural checks. Independent study material.
 sources:
 - https://www.deped.gov.ph/wp-content/uploads/5_4_2026_SSHS-Key-Features.pdf
-- HALLWENG original examples and exercises
+- KitePorch original examples and exercises
 license: CC BY-NC-SA 4.0
 changelog: New worked analysis and transfer examples
 ---

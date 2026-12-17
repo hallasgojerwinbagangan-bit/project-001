@@ -1,8 +1,16 @@
+# KitePorch · 18 December 2026
+
+Runtime marker `kiteporch-20261218-brand1`. Checked locally against [the preceding release](https://github.com/hallasgojerwinbagangan-bit/project-001/tree/9eddc6711f159c7f20c1a5dc68342faef43931f2).
+
+- Content checks retained 144 topics, including 84 measured topics. Compared the text of all 451 PDF pages to the preceding release after normalizing whitespace, the publisher name and the initials. All matched.
+- Passed 23 Node tests, 30 Study Hub browser tests and 27 staged site tests. Chromium 158 ran the browser checks, including both classroom code formats and the return animation. Checked layouts at 320, 390 and 1280 CSS pixels.
+- In a separate upgrade test, opened and bookmarked Functions on the previous release. Served the new release on the same origin, updated the service worker and closed the old tab. The bookmark and checkpoint were unchanged. The lesson reopened offline under KitePorch.
+
 # Study Hub · Checkpoint 242 · 17 December 2026
 
 ## Imprint8 · Study Hub information controls
 
-Current runtime marker `hallweng-20261217-imprint8`. The sidebar test in `tools/site_test.py` checks both controls at 320, 390 and 1280 CSS pixels, including keyboard focus, the profile dialog, charter navigation and browser Back. The original [sidebar revision](https://github.com/hallasgojerwinbagangan-bit/project-001/commit/30b2c25f650bd4b1b9b9386810aaa986d87eece9) had a mismatched stylesheet digest. Regenerate the integrity and offline files together with `python -B tools/seal_assets.py` after changing the shell.
+Previous runtime marker `hallweng-20261217-imprint8`. The sidebar test in `tools/site_test.py` checks both controls at 320, 390 and 1280 CSS pixels, including keyboard focus, the profile dialog, charter navigation and browser Back. The original [sidebar revision](https://github.com/hallasgojerwinbagangan-bit/project-001/commit/30b2c25f650bd4b1b9b9386810aaa986d87eece9) had a mismatched stylesheet digest. Regenerate the integrity and offline files together with `python -B tools/seal_assets.py` after changing the shell.
 
 The existing `test_brand_settles_before_main_home` failed in Chrome 151 both on the previous layout with only the integrity files regenerated and on Imprint8. The logo and its test are unchanged.
 

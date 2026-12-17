@@ -77,7 +77,7 @@ def book(e):
     m = yaml.safe_load(m)
     def footer(c, d):
         c.setFont("B", 9)
-        c.drawString(45, 803, "HW   /   HALLWENG     •     STUDY COMPANION")
+        c.drawString(45, 803, "KP   /   KitePorch     •     STUDY COMPANION")
         c.drawRightString(
             550, 803, str(e["track"]).upper() + "     /     " + str(d.page).zfill(2)
         )
@@ -87,7 +87,7 @@ def book(e):
         c.drawString(
             45,
             46,
-            "HALLWENG    /    "
+            "KitePorch    /    "
             + e["license"]
             + "    /    "
             + __import__("datetime")
@@ -106,7 +106,7 @@ def book(e):
         leftMargin=41,
         rightMargin=41,
         title=e["title"],
-        author="HALLWENG",
+        author="KitePorch",
     )
     story = [
         p(e["subject"].upper() + "    /    " + str(e["minutes"]) + " MIN STUDY GUIDE", "tag"),
@@ -183,7 +183,7 @@ def book(e):
         )
     doc.build(story, onFirstPage=footer, onLaterPages=footer)
     with fitz.open(stream=out.getvalue(), filetype="pdf") as doc:
-        assert all("HALLWENG" in page.get_text() for page in doc)
+        assert all("KitePorch" in page.get_text() for page in doc)
         assert len(doc) >= 1
         pages = len(doc)
     path.write_bytes(out.getvalue())

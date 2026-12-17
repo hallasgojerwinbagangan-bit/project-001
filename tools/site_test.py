@@ -341,6 +341,8 @@ class Site(unittest.TestCase):
         p.wait_for_selector(".topic-heading")
         self.assertEqual(p.url, self.hub + "#topic=math-functions")
         manifest = self.ctx.request.get(self.hub+"manifest.webmanifest").json()
+        self.assertEqual(manifest["name"], "KitePorch Study Hub")
+        self.assertEqual(manifest["short_name"], "KitePorch")
         for field in ("id","scope","start_url"):
             self.assertEqual(manifest[field], "./")
         for icon in manifest["icons"]:
@@ -355,7 +357,7 @@ class Site(unittest.TestCase):
                 self.ready()
                 if width <= 820:
                     p.locator("#menu-toggle").press("Enter")
-                group = p.get_by_role("group", name="HALLWENG information")
+                group = p.get_by_role("group", name="KitePorch information")
                 about = group.get_by_role("button", name="About me", exact=True)
                 charter = group.get_by_role("link", name="Trust Charter", exact=True)
                 p.evaluate("document.fonts.ready")
@@ -594,6 +596,21 @@ class Site(unittest.TestCase):
             finally:
                 context.close()
 
+    def test_kiteporch_identity(self):
+        p = self.p
+        p.goto(self.home)
+        self.assertIn("KitePorch", p.title())
+        self.assertEqual(p.inner_text("header .brand"), "KitePorch")
+        artwork = p.inner_html("header .brand svg")
+        p.click(".primary")
+        self.ready()
+        self.assertIn("KitePorch", p.title())
+        self.assertEqual(p.text_content("#home-btn .brand-name > span"), "KitePorch")
+        self.assertEqual(p.inner_html("#home-btn svg"), artwork)
+        self.assertEqual(p.inner_html("#loading-hw svg"), artwork)
+        self.assertEqual(p.locator("#home-btn svg path").count(), 4)
+        self.assertNotIn("HALLWENG", p.locator("body").text_content())
+
     def test_brand_settles_before_main_home(self):
         p = self.p
         p.set_viewport_size({"width":1280, "height":800})
@@ -715,7 +732,7 @@ class Site(unittest.TestCase):
         p.goto(self.hub + "?private=never-copy#topic=math-systems-linear")
         p.wait_for_selector(".topic-heading")
         p.click("[data-report-topic]")
-        wait_until_true(p, "async()=> (await navigator.clipboard.readText()).includes('HALLWENG')")
+        wait_until_true(p, "async()=> (await navigator.clipboard.readText()).includes('KitePorch')")
         report = p.evaluate("navigator.clipboard.readText()")
         for part in ("Systems of Linear Equations","Section","Issue","math-systems-linear",
                      "Lesson version",p.evaluate("document.documentElement.dataset.p001AppRelease")):
@@ -806,6 +823,19 @@ class Site(unittest.TestCase):
         wait_until_true(p, "async()=>!!await caches.match('content/math/01-functions.md',{ignoreSearch:true})")
         p.wait_for_function("!!localStorage.p001_checkpoint_v1")
         before = p.evaluate("localStorage.p001_checkpoint_v1")
+        # Seed old publisher labels in a second lesson, plus a tampered lesson.
+        # The unchanged functions lesson still exercises regular cache reuse.
+        p.evaluate("""async () => {
+          const cache = await caches.open((await caches.keys()).find(n => n.endsWith(':lessons')));
+          for (const slug of ['02-quadratics', '03-systems-linear']) {
+            const path = 'content/math/' + slug + '.md';
+            const current = await (await fetch(path)).text();
+            const old = current.replaceAll('KitePorch','HALLWENG') + (slug.startsWith('03') ? 'tampered' : '');
+            const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(old));
+            const hash = [...new Uint8Array(bytes)].map(n => n.toString(16).padStart(2,'0')).join('');
+            await cache.put(path+'?sha256='+hash, new Response(old));
+          }
+        }""")
         self.server.later = False
         p.evaluate("navigator.serviceWorker.ready.then(r=>r.update()).then(()=>true)")
         wait_until_true(p, "async()=>!!(await navigator.serviceWorker.ready).waiting")
@@ -820,6 +850,14 @@ class Site(unittest.TestCase):
             !(await caches.keys()).some(name=>name.includes(':shell:next-'));
         }""")
         self.assertEqual(observer.evaluate("localStorage.p001_checkpoint_v1"),before)
+        cached = observer.evaluate("""async () => {
+          const cache = await caches.open((await caches.keys()).find(n => n.endsWith(':lessons')));
+          const read = slug => cache.match('./study-hub/content/math/'+slug+'.md',{ignoreSearch:true});
+          const migrated = await read('02-quadratics');
+          return [!!migrated && (await migrated.text()).includes('verified_by: KitePorch'),
+                  !!await read('03-systems-linear')];
+        }""")
+        self.assertEqual(cached, [True, False])
         self.ctx.set_offline(True)
         observer.goto(self.hub + "#topic=math-functions")
         observer.wait_for_selector(".topic-heading")

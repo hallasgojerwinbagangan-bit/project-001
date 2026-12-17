@@ -1,4 +1,4 @@
-/* HALLWENG — static study space. No server-side services required. */
+/* KitePorch — static study space. No server-side services required. */
 (() => {
   'use strict';
   const list = value => Array.isArray(value) ? value : [];
@@ -351,7 +351,7 @@
     function shareMessage(topic,readerMode,link,packTitle){
       const modes={full:'Full Reader',quick:'Quick Review',flip:'Flip Cards',cram:'Cram Mode',book:'Book'};
 
-      return topic?`HALLWENG — ${topic.meta.title} (${topic.meta.subject})\n${measured(topic)?'Study notes, worked solutions and practice.':'Reading notes and practical frameworks.'} Try ${modes[readerMode]||'Full Reader'}.\nFree · No login · No ads\n${link}`:`HALLWENG — ${packTitle||'Academics, Skills and Business'}\nFree learning and practical frameworks. No login · No ads\n${link}`;
+      return topic?`KitePorch — ${topic.meta.title} (${topic.meta.subject})\n${measured(topic)?'Study notes, worked solutions and practice.':'Reading notes and practical frameworks.'} Try ${modes[readerMode]||'Full Reader'}.\nFree · No login · No ads\n${link}`:`KitePorch — ${packTitle||'Academics, Skills and Business'}\nFree learning and practical frameworks. No login · No ads\n${link}`;
     }
     return Object.freeze({encodeProgress,decodeProgress,validateProgress,storeImport,shareMessage});
   })();
@@ -491,7 +491,7 @@
           e.capabilities.assessments!==eligible(e)) throw Error('Invalid or duplicate catalog entry');
         const pdf=e.pdf||'pdfs/'+e.id+'.pdf';
         if(paths.has(e.path)||pdfs.has(pdf)||!/^[a-f0-9]{64}$/.test(e.pdf_sha256)||
-          e.verified_by!=='HALLWENG'||e.contexts.some(c=>!['senior_high','college_broad','review_college'].includes(c)))throw Error('Invalid catalog metadata');
+          e.verified_by!=='KitePorch'||e.contexts.some(c=>!['senior_high','college_broad','review_college'].includes(c)))throw Error('Invalid catalog metadata');
         paths.add(e.path);pdfs.add(pdf);seen.add(e.id);
       }
       if(data.some(e=>e.prerequisites.some(id=>!seen.has(id)||id===e.id)))throw Error('Invalid prerequisite');
@@ -613,7 +613,7 @@
     return;
   }
 
-  const RELEASE = 'hallweng-20261218-shelf1';
+  const RELEASE = 'kiteporch-20261218-brand1';
   const GUIDED_CASE_PILOT = false;
   const HOME_STARTER_ENABLED = false; // Independent opt-in, never enabled by a query parameter.
   if (document.documentElement.dataset.p001AppRelease === RELEASE) return;
@@ -690,7 +690,7 @@
   let shelfScrollTimer;
 
 
-  // HALLWENG extension: local-only, bounded, independently validated state.
+  // KitePorch extension: local-only, bounded, independently validated state.
   const CHECKPOINTS = ['Select the method and required result','Check given data, signs and units','Recall the concept or formula','Check arithmetic and execution','Check assumptions and domain','Check context and plausibility'];
   const readerModes = ['full','quick','flip','cram','book'];
   let readerMode = 'full', flipIndex = 0, flipRevealed = false, activePack = null;
@@ -892,14 +892,14 @@
 
   function canonicalUrl(){const url=new URL('./',location.href);url.search='';url.hash='';return url.href;}
   function topicUrl(id){return `${canonicalUrl()}#topic=${encodeURIComponent(id)}`;}
-  function openPack(id,{updateHash=true}={}){if(!own(PACKS,id))return false;openPillar('academics',{updateHash:false,focus:false});activePack=id;const pack=PACKS[id];if(updateHash){const u=new URL(location.href);u.hash=`pack=${id}`;history.pushState(null,'',u);}const available=pack.ids.map(topicById).filter(Boolean);$('reader').innerHTML=`<div class="welcome-hub"><button type="button" data-home class="pillar-back">← Back to home</button><p class="eyebrow">CLASSROOM STUDY PACK</p><h1>${esc(pack.title)}</h1><p>${available.length} of ${pack.ids.length} curated topics loaded. This pack is a selection of foundation lessons, not an official syllabus endorsement.</p>${available.map(t=>`<button type="button" class="queue-topic" data-topic="${esc(t.meta.id)}"><span>${esc(t.meta.title)}</span>→</button>`).join('')}<button type="button" data-copy-pack="${id}">Copy pack link</button></div>`;document.title=`${pack.title} — HALLWENG`;return true;}
+  function openPack(id,{updateHash=true}={}){if(!own(PACKS,id))return false;openPillar('academics',{updateHash:false,focus:false});activePack=id;const pack=PACKS[id];if(updateHash){const u=new URL(location.href);u.hash=`pack=${id}`;history.pushState(null,'',u);}const available=pack.ids.map(topicById).filter(Boolean);$('reader').innerHTML=`<div class="welcome-hub"><button type="button" data-home class="pillar-back">← Back to home</button><p class="eyebrow">CLASSROOM STUDY PACK</p><h1>${esc(pack.title)}</h1><p>${available.length} of ${pack.ids.length} curated topics loaded. This pack is a selection of foundation lessons, not an official syllabus endorsement.</p>${available.map(t=>`<button type="button" class="queue-topic" data-topic="${esc(t.meta.id)}"><span>${esc(t.meta.title)}</span>→</button>`).join('')}<button type="button" data-copy-pack="${id}">Copy pack link</button></div>`;document.title=`${pack.title} — KitePorch`;return true;}
   function impactData(){const records=state.progress;const academicOnly=obj=>Object.fromEntries(Object.entries(obj).filter(([id])=>measured(topicById(id))));return {schemaVersion:4,concepts:concepts(),topicsVisited:records.visited.filter(id=>measured(topicById(id))).length,bestQuiz:academicOnly(records.bestQuiz),levels:academicOnly(records.levels),mastery:{best:academicOnly(records.mastery.best),cleared:Object.fromEntries(Object.entries(academicOnly(records.mastery.items)).map(([id,items])=>[id,{attempted:Object.keys(items).length,cleared:Object.values(items).filter(r=>r.cleared).length}]))},rootCauses:academicOnly(records.rootCauses),activity:records.activity,bookmarkCounts:Object.fromEntries(BOOKMARK_TYPES.map(k=>[k,bookmarks[k].length]))};}
   function renderTrust(){
-    restoreConnectionLine();state.currentId=null;activePack=null;readerMode='full';$('reader').classList.remove('quick-review');$('reader').dataset.readerMode='full';++bookletRequest;bookletAbort?.abort();$('study-layout').dataset.page='home';document.title='Trust & adoption — HALLWENG';
-    $('reader').innerHTML=`<div class="trust-page"><div class="charter-nav"><button type="button" data-home class="pillar-back">← Back to home</button><button type="button" class="trust-link" aria-haspopup="dialog" aria-controls="about-modal" data-about>About me</button></div><p class="eyebrow">HALLWENG / TRUST & GOVERNANCE</p><h1>Trust Charter</h1><div class="summary"><strong>Free forever · No login · No ads · No personal data collection by the app · Openly licensed educational content where indicated.</strong><p>Progress stays in this browser unless you export or share it. GitHub Pages serves the site and both JavaScript libraries. It may process ordinary network requests. No analytics integration is enabled. UI branding does not change original authorship or license obligations.</p></div><h2>Accessibility & control</h2><label class="check-label"><input type="checkbox" id="low-data" ${lowData?'checked':''}> Low-data / reduced visual effects mode</label><p class="when">The Hub can save opened lessons for offline reading in supported browsers. Copies may expire. Download PDFs in Book mode while connected.</p><button type="button" data-clear-local>Clear my HALLWENG data</button><h2>Local impact & portfolio</h2><p>Export Academic and English mastery, root-cause counts and activity without account data. English includes practice. Other Skills and Business lessons are reading-only.</p><button type="button" data-info="portfolio">Open Impact Ledger →</button><h2>School adoption & study packs</h2><p>Use curated topic links, printable reviewers and available companion PDFs. Confirm alignment with your own syllabus. Content retains the license declared in each topic; preserve attribution when redistributing. Report corrections with topic ID and section. Review changes through GitHub pull requests, update verification metadata, and validate schema and answer keys before publishing.</p>${Object.entries(PACKS).map(([id,p])=>`<button class="queue-topic" type="button" data-pack="${id}"><span>${esc(p.title)}</span>→</button>`).join('')}<h2>V2 gate</h2><p>A native app, community contributions and expanded tracks are deferred. Evaluate actual learning outcomes, content accuracy and device performance before expanding.</p><p class="when">Public Markdown and repository URLs can identify their author. Shared links contain this site’s public address. Earlier revisions remain in Git history.</p></div>`;
+    restoreConnectionLine();state.currentId=null;activePack=null;readerMode='full';$('reader').classList.remove('quick-review');$('reader').dataset.readerMode='full';++bookletRequest;bookletAbort?.abort();$('study-layout').dataset.page='home';document.title='Trust & adoption — KitePorch';
+    $('reader').innerHTML=`<div class="trust-page"><div class="charter-nav"><button type="button" data-home class="pillar-back">← Back to home</button><button type="button" class="trust-link" aria-haspopup="dialog" aria-controls="about-modal" data-about>About me</button></div><p class="eyebrow">KitePorch / TRUST & GOVERNANCE</p><h1>Trust Charter</h1><div class="summary"><strong>Free forever · No login · No ads · No personal data collection by the app · Openly licensed educational content where indicated.</strong><p>Progress stays in this browser unless you export or share it. GitHub Pages serves the site and both JavaScript libraries. It may process ordinary network requests. No analytics integration is enabled. UI branding does not change original authorship or license obligations.</p></div><h2>Accessibility & control</h2><label class="check-label"><input type="checkbox" id="low-data" ${lowData?'checked':''}> Low-data / reduced visual effects mode</label><p class="when">The Hub can save opened lessons for offline reading in supported browsers. Copies may expire. Download PDFs in Book mode while connected.</p><button type="button" data-clear-local>Clear my KitePorch data</button><h2>Local impact & portfolio</h2><p>Export Academic and English mastery, root-cause counts and activity without account data. English includes practice. Other Skills and Business lessons are reading-only.</p><button type="button" data-info="portfolio">Open Impact Ledger →</button><h2>School adoption & study packs</h2><p>Use curated topic links, printable reviewers and available companion PDFs. Confirm alignment with your own syllabus. Content retains the license declared in each topic; preserve attribution when redistributing. Report corrections with topic ID and section. Review changes through GitHub pull requests, update verification metadata, and validate schema and answer keys before publishing.</p>${Object.entries(PACKS).map(([id,p])=>`<button class="queue-topic" type="button" data-pack="${id}"><span>${esc(p.title)}</span>→</button>`).join('')}<h2>V2 gate</h2><p>A native app, community contributions and expanded tracks are deferred. Evaluate actual learning outcomes, content accuracy and device performance before expanding.</p><p class="when">Public Markdown and repository URLs can identify their author. Shared links contain this site’s public address. Earlier revisions remain in Git history.</p></div>`;
   }
   function renderPortfolio(){
-    restoreConnectionLine();state.currentId=null;activePack=null;readerMode='full';$('reader').classList.remove('quick-review');$('reader').dataset.readerMode='full';++bookletRequest;bookletAbort?.abort();$('study-layout').dataset.page='home';document.title='Impact Ledger — HALLWENG';const d=impactData();
+    restoreConnectionLine();state.currentId=null;activePack=null;readerMode='full';$('reader').classList.remove('quick-review');$('reader').dataset.readerMode='full';++bookletRequest;bookletAbort?.abort();$('study-layout').dataset.page='home';document.title='Impact Ledger — KitePorch';const d=impactData();
     const reached=Object.entries(d.levels).flatMap(([tid,rows])=>Object.entries(rows).map(([key,r])=>({tid,key,level:r.unlocked,done:r.completed.length})));const selected=new Set([...state.progress.visited,...bookmarks.topics]);
     $('reader').innerHTML=`<div class="trust-page"><button type="button" data-info="trust" class="pillar-back">← Back to Trust Charter</button><p class="eyebrow">LOCAL / IDENTITY-FREE</p><h1>Impact Ledger</h1><p class="when">Self-reported activity is not a credential or a measurement of institutional impact.</p><div class="queue-stats"><div><strong>${d.topicsVisited}</strong><small>Visited</small></div><div><strong>${d.activity.cramSessions}</strong><small>Cram sessions</small></div><div><strong>${bookmarkCount()}</strong><small>Bookmarks</small></div></div><h2>Levels reached</h2>${reached.length?reached.map(r=>`<p>${esc(topicById(r.tid)?.meta.title||r.tid)} · ${esc(r.key)} · Level ${r.level} (${r.done} complete)</p>`).join(''):'<p class="when">No completed levels yet.</p>'}${paretoHtml()}<button type="button" data-impact-copy>Copy Impact Ledger JSON</button><button type="button" data-impact-download>Download JSON</button><h2>Study Pack Code</h2><p class="when">Select topics to share. The pack includes topic links, saved-item references and optional local progress counts; no personal fields or free-text notes.</p><div class="pack-choices">${state.topics.map(t=>`<label class="check-label"><input type="checkbox" data-pack-topic="${esc(t.meta.id)}" ${selected.has(t.meta.id)?'checked':''}> ${esc(t.meta.title)}</label>`).join('')||'<p>No loaded topics.</p>'}</div><label class="check-label"><input id="pack-progress" type="checkbox"> Include selected topics’ best quiz scores</label><button type="button" data-study-pack-copy>Copy Study Pack Code</button></div>`;
   }
@@ -925,12 +925,12 @@
       $('reader-level-name').textContent = studyLevels[context];
       setTheme('white',false);
       goHome();
-      notify('Local HALLWENG data cleared.');
+      notify('Local KitePorch data cleared.');
     } catch {
       notify('Could not reset safely. Check other tabs and storage access.');
     }
   }
-  function copyStudyPack(){const ids=[...$('reader').querySelectorAll('[data-pack-topic]:checked')].map(x=>x.dataset.packTopic).filter(id=>topicById(id));if(!ids.length){notify('Select at least one topic.');return;}const include=$('pack-progress')?.checked;const p={version:1,brand:'HALLWENG',site:canonicalUrl(),topics:ids.map(id=>({id,url:topicUrl(id)})),bookmarks:{topics:bookmarks.topics.filter(id=>ids.includes(id)),formulas:bookmarks.formulas.filter(x=>ids.includes(x.topicId)&&list(topicById(x.topicId)?.meta.formulas).some(f=>text(f.name)===x.name&&text(f.expr)===x.expr)).map(x=>({topicId:x.topicId,name:x.name})),terms:bookmarks.terms.filter(x=>ids.includes(x.topicId)&&list(topicById(x.topicId)?.meta.key_terms).some(k=>text(k.term)===x.term)),questions:bookmarks.questions.filter(x=>ids.includes(x.topicId)&&assessmentBank(topicById(x.topicId)).some(q=>q.id===x.questionId)).map(x=>({topicId:x.topicId,questionId:x.questionId}))},...(include?{bestQuiz:Object.fromEntries(ids.filter(id=>measured(topicById(id))&&own(state.progress.bestQuiz,id)).map(id=>[id,state.progress.bestQuiz[id]]))}:{})};copyText(JSON.stringify(p),'Study Pack Code copied.');}
+  function copyStudyPack(){const ids=[...$('reader').querySelectorAll('[data-pack-topic]:checked')].map(x=>x.dataset.packTopic).filter(id=>topicById(id));if(!ids.length){notify('Select at least one topic.');return;}const include=$('pack-progress')?.checked;const p={version:1,brand:'KitePorch',site:canonicalUrl(),topics:ids.map(id=>({id,url:topicUrl(id)})),bookmarks:{topics:bookmarks.topics.filter(id=>ids.includes(id)),formulas:bookmarks.formulas.filter(x=>ids.includes(x.topicId)&&list(topicById(x.topicId)?.meta.formulas).some(f=>text(f.name)===x.name&&text(f.expr)===x.expr)).map(x=>({topicId:x.topicId,name:x.name})),terms:bookmarks.terms.filter(x=>ids.includes(x.topicId)&&list(topicById(x.topicId)?.meta.key_terms).some(k=>text(k.term)===x.term)),questions:bookmarks.questions.filter(x=>ids.includes(x.topicId)&&assessmentBank(topicById(x.topicId)).some(q=>q.id===x.questionId)).map(x=>({topicId:x.topicId,questionId:x.questionId}))},...(include?{bestQuiz:Object.fromEntries(ids.filter(id=>measured(topicById(id))&&own(state.progress.bestQuiz,id)).map(id=>[id,state.progress.bestQuiz[id]]))}:{})};copyText(JSON.stringify(p),'Study Pack Code copied.');}
 
   // Assessment adapter: no network, no generated numerical answer keys. IDs are
   // deterministic across reloads; authored IDs are retained for old bookmarks.
@@ -939,7 +939,7 @@
     if(!measured(topic)||!topic.ready)return [];
     if(banks.has(topic))return banks.get(topic);
     try {return deriveAssessmentBank(topic);}
-    catch(error){console.warn('HALLWENG: assessment bank could not be prepared',topic.meta.id,error);banks.set(topic,[]);return [];}
+    catch(error){console.warn('KitePorch: assessment bank could not be prepared',topic.meta.id,error);banks.set(topic,[]);return [];}
   }
   function deriveAssessmentBank(topic){
     const m=topic.meta,items=[],ids=new Set(),questions=new Set();
@@ -1588,7 +1588,7 @@
       button('Download stored data',()=>{
         try {
           const [progress,marks]=storedPair();
-          downloadCopy(JSON.stringify({progress,bookmarks:marks,previous:records.get(backupKey),protected:records.get(checkpointKey)}),'hallweng-recovery.json');
+          downloadCopy(JSON.stringify({progress,bookmarks:marks,previous:records.get(backupKey),protected:records.get(checkpointKey)}),'kiteporch-recovery.json');
         } catch {notify('This browser is blocking access to stored data.');}
       });
     }
@@ -1599,7 +1599,7 @@
         try {
           const p=readSnapshot(raw);
           copyText(encodeProgress(p,p.bookmarks),'Recovery code copied. Keep it private.');
-        } catch {downloadCopy(raw,'hallweng-session.txt');}
+        } catch {downloadCopy(raw,'kiteporch-session.txt');}
       });
       if (key!==recoveryKey) button('Remove copy from '+date,()=>{
         if (!confirm('Remove only this separate session? Keep an export first.')) return;
@@ -1666,7 +1666,7 @@
     if (mobile.matches) closeDrawer(false);
     const code=encodeProgress(state.progress,bookmarks);
     if (code.length>4000000) {
-      downloadCopy(snapshot(),'hallweng-large-session.json');
+      downloadCopy(snapshot(),'kiteporch-large-session.json');
       notify('This session exceeds the code limit. Keep the downloaded file for recovery.');
       return;
     }
@@ -1709,7 +1709,7 @@
     }
   }
 
-  const manifestHash='3c1f23f9a7d44bb4fdc879d827fdd634d4bbb29cacd9c7d1e856f6841ffd3d44';
+  const manifestHash='fff72865038bb7bea6adb79e2014f892f5badb59417ec98ee9f4c00bb9a1bc22';
   const catalog=new Map(), transfers=new Map();
   let worker, serial=0, navigation=0, faults=0;
   function sendJob(entry,pdf=false) {
@@ -1786,17 +1786,17 @@
   const GuidedCases = (() => {
     const bindings = new Map([
       ["math-functions", {subject: "Mathematics", model: "printCost", revision: 1,
-        lessonSha256: "0b29b9b8ae395a256d37a2380ca9120c0851a1938618c088554b93caf8e5a05b",
+        lessonSha256: "2ca3cf6b06e9211e9e27737e4d49d180abcf4a6076372874f6022008b47fad41",
         path: "guided-cases/math-functions.json",
-        sha256: "ab800a3b1cad664cfe6f5350bff2abf4bd2a9f80e15e7d2b3d36ffdd90b9f911"}],
+        sha256: "262cd40c942bc6a1b132bfc474cad28f6d040885c5fdba9b82161b10a9500ef8"}],
       ["production-planning", {subject: "Industrial Engineering", model: "linePace", revision: 1,
-        lessonSha256: "26ed3a6bc6db3e8301b56de7ea65f87e676fc18bb4c7e88a23ea0f6ee0f64c09",
+        lessonSha256: "971f90611d8e704b71675d652513d31f2c7b920a5e1fd70fefe9235ad714280c",
         path: "guided-cases/production-planning.json",
-        sha256: "751c3c7f9c3175f874becb872a6a85e151873533ca97e69d577d11df09128474"}],
+        sha256: "e9abd9a41afe6fd8b4aee502005ab2db4d2e4e4531e1bd95be3101d85f37aacc"}],
       ["business-turn-ideas-alive-unit-economics-and-pilot-launch", {subject: "Business", model: "lunchMargin", revision: 1,
-        lessonSha256: "61398e81c9f2cc4a01844ec8132e55c24087a1feb88f30113a92645b6e86c038",
+        lessonSha256: "9f5a8b9066f409e23dd7b9b6da8942705bfae5e959f48a05b716196bed08ad22",
         path: "guided-cases/business-turn-ideas-alive-unit-economics-and-pilot-launch.json",
-        sha256: "6d42d27a1201461ed0639078541b86d5972699a4b16b6bd6f035bbfaadea71ce"}]
+        sha256: "60e436c606867d5ca365cf0f16dfc02a55dd8375eda23bbc3ba8a2d924c4e32a"}]
     ]);
 
     // Pure, closed registry. All parameters refer to reviewed cases, never source expressions.
@@ -1885,7 +1885,7 @@
     }
     function paper(c){
      let d=el('div',undefined,'worksheet');
-     d.append(el('div','HW   /   HALLWENG     ·     '+c.subject+'     /     '+(c.model==='lunchMargin'?'Ungraded guide':'Practice sheet'),'tag'),el('h2',c.title),el('p',c.intro),el('p',c.concept),el('h3',c.rule),el('p',c.units),el('h3','Predict and compare'),el('p',c.prediction),table(c));
+     d.append(el('div','KP   /   KitePorch     ·     '+c.subject+'     /     '+(c.model==='lunchMargin'?'Ungraded guide':'Practice sheet'),'tag'),el('h2',c.title),el('p',c.intro),el('p',c.concept),el('h3',c.rule),el('p',c.units),el('h3','Predict and compare'),el('p',c.prediction),table(c));
      if(c.model==='linePace')d.append(el('p','Flow in minutes per kit — Cut 4 → Pack as shown → Seal 5.'));
      d.append(el('h3','Worked example'));
      c.steps.forEach(([title,txt],i)=>d.append(el('p',(i+1)+'. '+title+' — '+txt)));d.append(el('h3',c.model==='lunchMargin'?'Discuss a change':'Try it on paper'),el('p',c.prompt),el('div',undefined,'write'),el('div',undefined,'write'),el('p',c.later),el('div',undefined,'write'));
@@ -2320,12 +2320,12 @@
       const raw=$('pack-code').value.trim();
       if(raw.length>200000)throw Error();
       const input=JSON.parse(raw);
-      if(input.brand!=='HALLWENG'||input.version!==1||!Array.isArray(input.topics))throw Error();
+      if(!['KitePorch','HALLWENG'].includes(input.brand)||input.version!==1||!Array.isArray(input.topics))throw Error();
       const ids=Navigation.packIds(input.topics.map(t=>t.id),topicById);
       closeDialog($('pack-modal'));$('pack-code').value='';
       const code='group-'+ids.join('.');
       PACKS[code]={title:'Classroom review',ids};openPack(code);
-    }catch{$('pack-error').textContent='Paste a valid HALLWENG classroom code containing available study topics.';}
+    }catch{$('pack-error').textContent='Paste a valid KitePorch classroom code containing available study topics.';}
   }
   function installQA(){
     if($('pilot'))return;
@@ -2357,7 +2357,7 @@
       report.progressBytes=new Blob([storage.get('p001_progress')||'']).size;report.runtimeErrors=faults;
       result.textContent=JSON.stringify(report,null,2);run.disabled=false;
       const save=$('audit-save');save.disabled=false;
-      save.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([result.textContent],{type:'application/json'}));a.download='hallweng-qa.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
+      save.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([result.textContent],{type:'application/json'}));a.download='kiteporch-qa.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
     };
   }
   function groupedTopics() {
@@ -2631,7 +2631,7 @@
     const neutral = ['landing','trust','portfolio'].includes(baseView);
     const panelTitle = panelView === 'review' ? 'Review Plan' : panelView === 'bookmarks' ? 'Bookmarks' : neutral ? 'Study space' : PILLAR_INFO[activePillar].title;
     $('panel-title').textContent = panelTitle;
-    $('panel-eyebrow').textContent = panelView === 'review' ? 'LOCAL PRACTICE' : panelView === 'bookmarks' ? 'SAVED FOR LATER' : academic ? 'YOUR LIBRARY' : neutral ? 'HALLWENG' : 'YOUR WORKSPACE';
+    $('panel-eyebrow').textContent = panelView === 'review' ? 'LOCAL PRACTICE' : panelView === 'bookmarks' ? 'SAVED FOR LATER' : academic ? 'YOUR LIBRARY' : neutral ? 'KitePorch' : 'YOUR WORKSPACE';
     const count = $('library-count');
     count.classList.toggle('hidden', !academic || !['menu','library'].includes(panelView));
     if (!academic) count.textContent = '';
@@ -2672,7 +2672,7 @@
       if (selected) pos = 'front';
       else if (groups.length > 2 && i === (index - 1 + groups.length) % groups.length) pos = 'left';
       else if (i === (index + 1) % groups.length) pos = 'right';
-      return `<button type="button" class="book-cover cover-${coverStyle(subject)} ${pos}" data-book-index="${i}" ${selected ? 'aria-current="true"' : ''} ${!flat && (pos === 'offstage' || (mobile.matches && !selected)) ? 'tabindex="-1" aria-hidden="true"' : ''}><span class="cover-series">HALLWENG / STUDY LIBRARY</span><span class="cover-rule"></span><span class="cover-title">${esc(displaySubject(subject))}</span><span class="cover-count">${topics.length} ${topics.length === 1 ? 'topic' : 'topics'}</span><span class="cover-progress"><span class="cover-track"><span style="width:${visited/topics.length*100}%"></span></span><span>${visited}/${topics.length} visited</span></span><span class="sr-only"> Open topics</span></button>`;
+      return `<button type="button" class="book-cover cover-${coverStyle(subject)} ${pos}" data-book-index="${i}" ${selected ? 'aria-current="true"' : ''} ${!flat && (pos === 'offstage' || (mobile.matches && !selected)) ? 'tabindex="-1" aria-hidden="true"' : ''}><span class="cover-series">KitePorch / STUDY LIBRARY</span><span class="cover-rule"></span><span class="cover-title">${esc(displaySubject(subject))}</span><span class="cover-count">${topics.length} ${topics.length === 1 ? 'topic' : 'topics'}</span><span class="cover-progress"><span class="cover-track"><span style="width:${visited/topics.length*100}%"></span></span><span>${visited}/${topics.length} visited</span></span><span class="sr-only"> Open topics</span></button>`;
     }).join('')}</div><div class="shelf-controls"><button type="button" id="book-prev" aria-label="Previous book" ${groups.length<2?'disabled':''}>←</button><span id="shelf-position" class="sr-only" aria-live="polite">${index+1} / ${groups.length}</span>${groups.length>4?'<select id="choose-book" aria-label="Choose a book">'+groups.map(([subject],i)=>'<option value="'+i+'" '+(i===index?'selected':'')+'>'+esc(displaySubject(subject))+'</option>').join('')+'</select>':''}<div class="shelf-dots ${groups.length>4?'hidden':''}" aria-label="Choose a book">${groups.map(([subject],i)=>`<button type="button" data-book-dot="${i}" aria-label="Select ${esc(displaySubject(subject))}" aria-pressed="${i===index}"><span></span></button>`).join('')}</div><button type="button" id="book-next" aria-label="Next book" ${groups.length<2?'disabled':''}>→</button></div><button type="button" id="open-book" class="primary-btn">Open ${esc(displaySubject(activeBook))}</button><p class="shelf-hint">Swipe or use the arrows to browse.</p>`;
     renderMenu(nav);
     if (flat) {
@@ -2805,7 +2805,7 @@
     readerMode='full';quickReview=false;$('reader').dataset.readerMode='full';$('reader').classList.remove('quick-review');
     const info = workspacePillar() ? PILLAR_INFO[workspacePillar()] : null;
     $('study-layout').dataset.page = info ? 'pillar' : 'home';
-    document.title = info ? `${info.title} — HALLWENG` : 'HALLWENG — Academics · Skills · Business';
+    document.title = info ? `${info.title} — KitePorch` : 'KitePorch — Academics · Skills · Business';
     if (!info) {
       // Keep the live landing DOM when asynchronous topic loading completes.
       // This preserves keyboard focus and avoids replaying the entrance animation.
@@ -2816,7 +2816,7 @@
           <div id="home-actions" hidden></div>
           <button type="button" class="primary-btn landing-search" data-find-lesson>Find a lesson <span aria-hidden="true">→</span></button>
           ${pillarButtons()}
-          <a class="back-to-site" href="../">← HALLWENG home</a></div>`;
+          <a class="back-to-site" href="../">← KitePorch home</a></div>`;
       }
     } else {
       const workspace = workspacePillar() === 'academics'
@@ -3451,7 +3451,7 @@
       return source + message + list.map(rowMarkup).join('') + (college() ? `<div class="bs-note">
         ${program?.edition ? 'Years follow the linked edition.' : program ? 'These subjects follow CHED guidance. QCU sequencing may differ.' :
         'Program shelves preview selected subjects. Choose a program to browse its full list.'}
-        HALLWENG lessons cover individual topics. Coming Soon titles have no lesson yet.
+        KitePorch lessons cover individual topics. Coming Soon titles have no lesson yet.
         <a href="https://qcu.edu.ph/about/history/" target="_blank" rel="noopener noreferrer">QCU program list ↗</a></div>` : '');
     }
 
@@ -3488,7 +3488,7 @@
       const selectedCode = program?.code || 'all';
       const hash = '#pillar=academics&shelf='+selectedCode;
       if (push && location.hash !== hash) history.pushState(null,'',hash);
-      document.title = 'Bookshelf — HALLWENG';
+      document.title = 'Bookshelf — KitePorch';
       $('reader').innerHTML = `<div id="bookshelf" class="bs-view">
         <div class="bs-trail"><button type="button" data-pillar="academics">Academics</button>
           <span aria-hidden="true">›</span><h1>${college() ? 'College' : esc(studyLevels[context])} Bookshelf</h1>
@@ -3592,23 +3592,13 @@
     play(mark, [rest, {...raised,offset:.22}, {...raised,offset:.74}, rest], 960);
     play(svg, [{transform:'rotate(0deg)'}, {transform:'rotate(360deg)'}], 840, 60);
 
-    // The original three outlines float apart, hold for 20 ms, then rejoin.
-    const shifts = ['-2px, 1px', '2px, 1px', '0, -2.5px'];
-    const original = svg.firstElementChild;
-    const outlines = original.getAttribute('d').match(/M[^Z]+Z/g);
-    if (outlines?.length === shifts.length) {
-      const pieces = outlines.map(d => {
-        const path = original.cloneNode(false);
-        path.setAttribute('d', d);
-        return path;
-      });
-      svg.replaceChildren(...pieces);
-      pieces.forEach((piece,i) => {
-        const apart = {transform:`translate(${shifts[i]})`};
-        play(piece, [{transform:'none'}, {...apart,offset:120/300},
-          {...apart,offset:140/300}, {transform:'none'}], 300);
-      });
-    }
+    // The four kite panels separate briefly, then settle before navigation.
+    const shifts = ['-2px,-1.5px', '2px,-1.5px', '-2px,1.5px', '2px,1.5px'];
+    svg.querySelectorAll('path').forEach((piece, i) => {
+      const apart = {transform: `translate(${shifts[i]})`};
+      play(piece, [{transform:'none'}, {...apart,offset:120/300},
+        {...apart,offset:140/300}, {transform:'none'}], 300);
+    });
 
     // Wipe each line independently. The compact header only shows its subtitle in motion.
     const [name, subtitle] = button.querySelector('.brand-name').children;
@@ -3629,8 +3619,6 @@
     const navigate = () => navigator.onLine === false ? goHome() : location.assign('../');
     if (reducedMotion.matches || !button.animate) return navigate();
 
-    const svg = button.querySelector('svg');
-    const artwork = svg.firstElementChild;
     const animations = [];
     const cancel = () => animations.forEach(a => a.cancel());
     let leaving = false;
@@ -3644,7 +3632,6 @@
       await Promise.allSettled(animations.map(a => a.finished));
     } finally {
       cancel();
-      svg.replaceChildren(artwork);
       reducedMotion.removeEventListener('change', onMotion);
       // Paint the original artwork before leaving, even on a slow frame.
       if (!leaving) await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
@@ -3692,7 +3679,7 @@
     try {
       renderTopic(topic);
     } catch (error) {
-      console.warn('HALLWENG: unable to render topic', id, error);
+      console.warn('KitePorch: unable to render topic', id, error);
       // A damaged lesson must not prevent access to the rest of the library.
       state.currentId = null;
       if (updateHash) history.replaceState(history.state, '', location.pathname + location.search);
@@ -3704,7 +3691,7 @@
     state.progress.lastTopic = id;
     if (measured(topic) && !state.progress.visited.includes(id)) state.progress.visited.push(id);
     saveProgress();
-    document.title = `${topic.meta.title} — HALLWENG`;
+    document.title = `${topic.meta.title} — KitePorch`;
     storage.set('p001_visited','true');
     renderSidebar(); renderResume(); resetScroll();
     if (focus) $('reader').focus({ preventScroll: true });
@@ -3923,7 +3910,7 @@
       const steps = list(p.steps);
       return `<div class="problem-card" data-problem="${esc(p.id || index + 1)}" data-problem-index="${index}"><div class="card-kicker"><span>Worked problem ${String(index + 1).padStart(2, '0')}</span><span>${steps.length} ${steps.length === 1 ? 'step' : 'steps'}</span></div><h3>${esc(p.problem)}</h3><dl class="problem-data"><dt>Given</dt><dd>${esc(p.given) || '—'}</dd><dt>Required</dt><dd>${esc(p.required) || '—'}</dd></dl><div class="steps-wrap" id="steps-${index}">${steps.map((s, i) => `<div class="step-item" data-step="${i}"><strong>Step ${i + 1}</strong>${esc(s)}</div>`).join('')}</div><div class="step-actions"><button type="button" class="reveal-next" aria-controls="steps-${index} answer-${index}">${steps.length ? 'Reveal Next Step' : 'Reveal Answer'} <span aria-hidden="true">→</span></button><button type="button" class="expand-steps" aria-controls="steps-${index} answer-${index}">Expand All Steps</button><button type="button" class="copy-solution">Copy solution</button><span class="when step-count" aria-live="polite">${steps.length ? `0 of ${steps.length} steps` : 'Solution available'}</span></div><div id="answer-${index}" class="problem-answer hidden" aria-live="polite"><p><strong>Final answer</strong><br>${esc(p.answer)}</p>${text(p.common_mistakes) ? `<p class="mistake-note"><strong>Common mistakes:</strong> ${esc(p.common_mistakes)}</p>` : ''}</div></div>`;
     }).join('');
-    const meta = [m.last_verified ? `Last verified: ${text(m.last_verified)}` : 'Last verified: Not specified', m.verified_by ? 'Verified by: HALLWENG' : 'Verifier not specified', `License: ${text(m.license) || 'Not specified'}`];
+    const meta = [m.last_verified ? `Last verified: ${text(m.last_verified)}` : 'Last verified: Not specified', m.verified_by ? 'Verified by: KitePorch' : 'Verifier not specified', `License: ${text(m.license) || 'Not specified'}`];
     const modeOptions = [['full','Full Reader'],['quick','Quick Review'],['flip','Flip Cards'],['cram','Cram Mode'],['book','Book']];
     const prereqs = list(m.prerequisites).map(id => topicById(id)).filter(Boolean);
     $('reader').classList.toggle('quick-review', quickReview);
@@ -3939,12 +3926,12 @@
       ${!terms && !formulas ? '<p class="sheet-empty">No formulas or key terms are listed for this topic.</p>' : ''}
       <div class="body-content" data-full-only></div>
       ${section('Step-by-step worked problems', problems ? `<button type="button" id="expand-all-problems">Expand All Steps in All Problems</button>${problems}` : '', 'id="worked-section"')}
-      <div id="alternate-reader" class="hidden"></div><button type="button" class="report-topic" data-report-topic>Copy correction template</button><p class="print-only print-canonical">HALLWENG · #topic=${esc(m.id)} · ${esc(m.license||'License not specified')}</p><section class="print-only" id="print-full-quiz"></section>`;
+      <div id="alternate-reader" class="hidden"></div><button type="button" class="report-topic" data-report-topic>Copy correction template</button><p class="print-only print-canonical">KitePorch · #topic=${esc(m.id)} · ${esc(m.license||'License not specified')}</p><section class="print-only" id="print-full-quiz"></section>`;
     $('topic-network-slot').replaceWith($('connection-line'));
     updateNetwork();
     try { $('reader').querySelector('.body-content').append(renderMarkdown(topic.body)); }
     catch (error) {
-      console.warn('HALLWENG: Markdown rendering failed', error);
+      console.warn('KitePorch: Markdown rendering failed', error);
       const p = document.createElement('p'); p.textContent = topic.body; p.style.whiteSpace = 'pre-wrap';
       $('reader').querySelector('.body-content').append(p);
       notify('Markdown formatting was unavailable. Plain text is shown instead.');
@@ -4004,7 +3991,7 @@
     const topic = topicById(state.currentId);
     const problem = list(topic?.meta.worked_problems)[Number(card.dataset.problemIndex)];
     if (!problem) return;
-    const message = [`HALLWENG — ${topic.meta.title}`, `Problem: ${text(problem.problem)}`, `Given: ${text(problem.given)}`, `Required: ${text(problem.required)}`, ...list(problem.steps).map((step,i) => `Step ${i+1}: ${text(step)}`), `Answer: ${text(problem.answer)}`, ...(text(problem.common_mistakes) ? [`Common mistakes: ${text(problem.common_mistakes)}`] : []), location.href].join('\n');
+    const message = [`KitePorch — ${topic.meta.title}`, `Problem: ${text(problem.problem)}`, `Given: ${text(problem.given)}`, `Required: ${text(problem.required)}`, ...list(problem.steps).map((step,i) => `Step ${i+1}: ${text(step)}`), `Answer: ${text(problem.answer)}`, ...(text(problem.common_mistakes) ? [`Common mistakes: ${text(problem.common_mistakes)}`] : []), location.href].join('\n');
     copyText(message, 'Worked solution copied.');
   }
 
@@ -4268,9 +4255,9 @@
       else if(e.target.closest('[data-pack]'))openPack(e.target.closest('[data-pack]').dataset.pack);
       else if(e.target.closest('[data-copy-pack]'))copyText(`${canonicalUrl()}#pack=${e.target.closest('[data-copy-pack]').dataset.copyPack}`,'Study pack link copied.');
       else if(e.target.closest('[data-impact-copy]'))copyText(JSON.stringify(impactData(),null,2),'Impact Ledger copied.');
-      else if(e.target.closest('[data-impact-download]')){const u=URL.createObjectURL(new Blob([JSON.stringify(impactData(),null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='hallweng-impact.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+      else if(e.target.closest('[data-impact-download]')){const u=URL.createObjectURL(new Blob([JSON.stringify(impactData(),null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='kiteporch-impact.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
       else if(e.target.closest('[data-study-pack-copy]'))copyStudyPack();
-      else if(e.target.closest('[data-report-topic]')){const t=topicById(state.currentId);if(t)copyText(`HALLWENG correction report\nLesson: ${t.meta.title}\nTopic: ${t.meta.id}\nLesson version: ${t.meta.version}\nHub: ${RELEASE}\nView: ${readerMode}\nSection or question: [specify]\nIssue: [describe]\nSuggested correction and evidence: [optional]\n${topicUrl(t.meta.id)}`,'Template copied. Fill it in and share it separately. Nothing has been sent.');}
+      else if(e.target.closest('[data-report-topic]')){const t=topicById(state.currentId);if(t)copyText(`KitePorch correction report\nLesson: ${t.meta.title}\nTopic: ${t.meta.id}\nLesson version: ${t.meta.version}\nHub: ${RELEASE}\nView: ${readerMode}\nSection or question: [specify]\nIssue: [describe]\nSuggested correction and evidence: [optional]\n${topicUrl(t.meta.id)}`,'Template copied. Fill it in and share it separately. Nothing has been sent.');}
       else if(e.target.closest('[data-assessment]')) {const topic=topicById(state.currentId); if(topic)openAssessment(topic,e.target.closest('[data-assessment]').dataset.assessment);}
       else if (mode) setReaderMode(mode.dataset.mode);
       else if (practice) openPractice(practice.dataset.practice);
@@ -4592,6 +4579,6 @@
   }
 
   // Only matching, integrity-checked assets can start a session or write saved work.
-  function safeInit(){try{init();}catch(error){delete document.documentElement.dataset.starting;$('loading-hw')?.classList.add('hidden');$('reader')?.setAttribute('aria-busy','false');showWarning('The workspace could not initialize. Reload to retry; saved data has not been cleared.',[],false);console.warn('HALLWENG initialization failed',error);}}
+  function safeInit(){try{init();}catch(error){delete document.documentElement.dataset.starting;$('loading-hw')?.classList.add('hidden');$('reader')?.setAttribute('aria-busy','false');showWarning('The workspace could not initialize. Reload to retry; saved data has not been cleared.',[],false);console.warn('KitePorch initialization failed',error);}}
   document.addEventListener('hallweng-ready',safeInit,{once:true});
 })();

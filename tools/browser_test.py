@@ -33,7 +33,7 @@ class Server(SimpleHTTPRequestHandler):
             return
         body = Path(self.translate_path(path)).read_bytes()
         if fault == 'stale':
-            body = body.replace(b'hallweng-', b'previous-')
+            body = body.replace(b'kiteporch-', b'previous-')
         elif fault == 'corrupt':
             body += b' changed'
         self.send_response(200)
@@ -222,12 +222,18 @@ class StudyHub(unittest.TestCase):
             self.assertTrue(p.is_visible('#save-warning'))
 
     def test_pack_alias_and_scores(self):
+        self.check_pack_alias('HALLWENG')
+
+    def test_kiteporch_pack_alias_and_scores(self):
+        self.check_pack_alias('KitePorch')
+
+    def check_pack_alias(self, brand):
         p = self.p
         p.goto(self.url)
         self.ready()
         self.menu()
         p.click('#open-pack')
-        p.fill('#pack-code',json.dumps({'brand':'HALLWENG','version':1,
+        p.fill('#pack-code',json.dumps({'brand':brand,'version':1,
             'topics':[{'id':'phys-energy'}],'bestQuiz':{'phys-energy':99}}))
         p.click('#pack-submit')
         self.assertTrue(p.url.endswith('#pack=group-physics-work-energy-power'))

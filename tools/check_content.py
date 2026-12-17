@@ -108,7 +108,7 @@ def check():
             "license",
         ):
             require(e[k] == m[k], name + " " + k)
-        require(e["verified_by"] == "HALLWENG", name + " attribution")
+        require(e["verified_by"] == "KitePorch", name + " attribution")
         check_entry(e, m, body)
         count = words(m, body)
         terms = m["key_terms"]
@@ -161,7 +161,7 @@ def check():
                     abs(page.rect.width - 595) < 1 and abs(page.rect.height - 842) < 1,
                     name + " paper size",
                 )
-                require("HALLWENG" in plain[-1], name + " footer")
+                require("KitePorch" in plain[-1], name + " footer")
                 require(
                     all(
                         s["color"] == 0

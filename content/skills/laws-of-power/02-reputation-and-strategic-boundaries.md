@@ -15,7 +15,7 @@ license: CC BY-NC-SA 4.0
 sources:
 - 'National Society of Professional Engineers. Code of Ethics for Engineers, revised July 2019. Sections II.5.a, III.3, III.4 and III.9. https://www.nspe.org/sites/default/files/resources/pdfs/Ethics/CodeofEthics/NSPECodeofEthicsforEngineers.pdf'
 - 'Australian Bureau of Statistics. Correlation and causation. 2 February 2023. https://www.abs.gov.au/statistics/understanding-statistics/statistical-terms-and-concepts/correlation-and-causation'
-- 'HALLWENG original fictional examples and exercises. All situations and numerical values are hypothetical.'
+- 'KitePorch original fictional examples and exercises. All situations and numerical values are hypothetical.'
 order: 2
 capabilities:
   assessments: false
@@ -38,12 +38,12 @@ worked_problems: []
 track: Skills
 contexts: []
 version: 2026.12.16-r4b
-curriculum_code: HALLWENG independent review
+curriculum_code: KitePorch independent review
 semester: Flexible review
 minutes: 11
-verified_by: HALLWENG
+verified_by: KitePorch
 last_verified: '2026-12-16'
-verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
+verification_scope: KitePorch editorial and automated structural checks. Independent study material.
 changelog: Expanded evidence evaluation, attribution, confidentiality and boundary-setting with three worked cases and two independent applications.
 ---
 
@@ -71,7 +71,7 @@ An individual contribution is a defined part of the work. A collective achieveme
 
 Confidentiality protects entrusted details. An omission becomes misleading when it hides a fact that would materially change how the audience interprets the claim. You can disclose that other changes occurred during a reporting period while keeping client records private. A boundary sets a limit on what you will do. Retaliation tries to punish someone for applying pressure.
 
-Use this HALLWENG decision method.
+Use this KitePorch decision method.
 
 1. Identify the claim, including what it implies.
 2. Identify the audience to understand which limitations affect its decision.

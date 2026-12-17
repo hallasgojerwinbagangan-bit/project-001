@@ -17,7 +17,7 @@ h1,h2,h3,p{margin:0}
 html{--nav-height:72px;scroll-padding-top:var(--nav-height)}
 header{position:sticky;top:0;background:var(--bg);z-index:5}
 .topbar{min-height:var(--nav-height);flex-wrap:wrap;border-bottom:1px solid var(--line)}
-.brand{gap:11px;font:750 23px/1 spacegrotesk,Arial,sans-serif;letter-spacing:.04em}
+.brand{gap:11px;font:700 25px/1 spacegrotesk,Arial,sans-serif;letter-spacing:-.04em;color:#172f3b}
 .brand svg{width:40px;height:40px;display:block}
 /* Match the subject icons below. The label and icon form one full-size target. */
 .links{gap:8px;font-size:15px}
@@ -70,6 +70,7 @@ h2{font-family:var(--display),Arial,sans-serif;font-size:clamp(24px,2.25vw,32px)
 .subject b{display:block;font-family:var(--display),Arial,sans-serif;font-weight:750;font-size:20px;letter-spacing:-.035em}
 .subject small{display:block;margin-top:4px;color:var(--muted);font-size:14px;font-weight:550}
 footer{border-top:1px solid var(--line);justify-content:flex-start;padding:14px 0 24px;font-size:14px;font-weight:500;color:var(--muted);gap:8px}
+footer strong{display:block;font-size:16px;letter-spacing:-.02em;color:var(--text);margin-bottom:3px}
 footer button{margin-left:auto}
 #close{border:1px solid var(--line);border-radius:var(--radius);font-weight:650}
 .subject{border:none;border-radius:0;background:none;padding:12px 18px 12px 0}
