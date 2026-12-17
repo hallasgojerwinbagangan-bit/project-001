@@ -24,7 +24,8 @@ def sealed(root, html):
 
 
 def offline_map(root):
-    files = FILES | {"index.html", "catalog-worker.js", "topics.json", "icon.svg",
+    files = FILES | {"fonts/manrope.woff2", "fonts/spacegrotesk.woff2", "fonts/italic.woff2",
+                     "index.html", "catalog-worker.js", "topics.json", "icon.svg",
                      "apple-touch-icon.png", "icon-192.png", "icon-512.png", "manifest.webmanifest"}
     shell = {name: hashlib.sha256((root / name).read_bytes()).hexdigest() for name in sorted(files)}
     lessons = {t["path"]: t["sha256"] for t in json.loads((root / "topics.json").read_bytes())}

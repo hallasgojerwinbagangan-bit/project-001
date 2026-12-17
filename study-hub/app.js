@@ -817,11 +817,54 @@
     refreshBooklet(url.href);
   }
   function flashItems(topic){if(measured(topic))return assessmentBank(topic).filter(i=>i.mode==='flip');return list(topic.meta.key_terms).map((k,i)=>({id:`reading-term-${i}`,term:text(k.term),answer:text(k.definition)})).filter(k=>k.term&&k.answer);}
+  // A comparison is private practice. No quiz attempt, rating or progress
+  // event is created, even when the original card belongs to a due review.
+  function addComparison(panel, items, current){
+    const others=items.filter(i=>i.term.trim().toLowerCase()!==current.term.trim().toLowerCase());
+    if(!others.length)return;
+    const original=panel.querySelector('.flip-workspace');
+    const compare=document.createElement('button');
+    compare.type='button';
+    compare.className='compare-terms';
+    compare.textContent='Compare two terms';
+    original.append(compare);
+    compare.onclick=()=>{
+      const practice=document.createElement('section');
+      practice.className='flip-workspace compare-workspace';
+      practice.innerHTML=`<button type="button" class="pillar-back">← Back to card</button>
+        <h2>${esc(current.term)}</h2>
+        <label>Compare with<select></select></label>
+        <p>Explain each term from memory. What example would help a classmate tell them apart?</p>
+        <details><summary>Check both definitions</summary>
+          <dl><dt>${esc(current.term)}</dt><dd>${esc(current.answer)}</dd>
+          <dt></dt><dd></dd></dl>
+        </details><p class="when">Practice only. No score is recorded.</p>`;
+      const select=practice.querySelector('select');
+      select.setAttribute('aria-label','Compare with another term for '+current.term);
+      others.forEach((item,n)=>select.add(new Option(item.term,String(n))));
+      const update=()=>{
+        const other=others[select.selectedIndex];
+        practice.querySelector('details').open=false;
+        practice.querySelector('dt:last-of-type').textContent=other.term;
+        practice.querySelector('dd:last-of-type').textContent=other.answer;
+      };
+      select.onchange=update;
+      update();
+      practice.querySelector('button').onclick=()=>{
+        practice.replaceWith(original);
+        compare.focus();
+      };
+      original.replaceWith(practice);
+      select.focus();
+    };
+  }
+
   function renderFlip(topic){
     const panel=$('alternate-reader'),items=flashItems(topic);if(!panel)return;
     if(!items.length){panel.innerHTML='<h2>Flip Cards</h2><p>No key terms are listed in this lesson yet.</p>';return;}
     flipIndex=(flipIndex+items.length)%items.length;const item=items[flipIndex];flipRevealed=false;
     panel.innerHTML=`<section class="flip-workspace"><p class="eyebrow">TERM RECALL · ${flipIndex+1} / ${items.length}</p><button type="button" id="flip-card" class="flip-card" aria-pressed="false"><span class="flip-front"><strong>${esc(item.term)}</strong><small>Tap or press Space to reveal</small></span><span class="flip-back" hidden>${esc(item.answer)}</span></button><div class="flip-controls"><button type="button" id="flip-prev">← Previous</button><span>${flipIndex+1} / ${items.length}</span><button type="button" id="flip-next">Next →</button></div>${measured(topic)?'<div id="flip-check" class="self-check hidden"><button type="button" data-flip-check="yes">Remembered</button><button type="button" data-flip-check="no">Need review</button></div><p class="when" id="flip-result" aria-live="polite">Self-checks are not graded quiz scores.</p>':'<p class="when">Recall at your own pace. No results are recorded.</p>'}</section>`;
+    addComparison(panel,items,item);
     const card=$('flip-card');card.onclick=()=>{const show=card.getAttribute('aria-pressed')!=='true';card.setAttribute('aria-pressed',String(show));card.querySelector('.flip-front').hidden=show;card.querySelector('.flip-back').hidden=!show;if(show&&!flipRevealed&&measured(topic)){flipRevealed=true;state.progress.activity.flipReveals++;saveProgress();$('flip-check').classList.remove('hidden');}};
     const move=delta=>{flipIndex+=delta;renderFlip(topic);$('flip-card')?.focus();};$('flip-prev').onclick=()=>move(-1);$('flip-next').onclick=()=>move(1);
     card.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(e.key==='ArrowLeft'?-1:1);}};
@@ -2698,10 +2741,20 @@
   }
 
   function pillarButtons() {
-    const previews = {academics:['Students · Courses · Entrance prep','81 topics · Bookshelf · Quizzes'],skills:['Freelancers · Practical capability','English · Speaking · Computing'],business:['Entrepreneurship and business decisions','Validation · Pricing · Operations']};
+    const previews = {
+      academics:'Math, science and entrance exam practice',
+      skills:'English, computing and practical skills',
+      business:'Test ideas, set prices and plan operations'
+    };
     return `<nav class="pillar-access" aria-label="Learning pillars">${pillars.map(id => {
-      const info = PILLAR_INFO[id]; const [audience,preview] = previews[id];
-      return `<div class="pillar-choice"><button type="button" class="pillar-button" data-pillar="${id}" aria-label="${esc(info.title+' — '+audience)}"${!workspacePillar() && id==='academics'?' id="start-first"':''}${workspacePillar()===id?' aria-current="page"':''}>${info.icon}<strong>${esc(info.title)}</strong><span class="pillar-arrow" aria-hidden="true">→</span></button><span class="pillar-preview">${esc(preview)}</span></div>`;
+      const info = PILLAR_INFO[id];
+      return `<button type="button" class="pillar-button" data-pillar="${id}"
+        ${!workspacePillar() && id==='academics'?'id="start-first"':''}
+        ${workspacePillar()===id?'aria-current="page"':''}>
+        <span class="pillar-icon" aria-hidden="true">${info.icon}</span>
+        <span><strong>${esc(info.title)}</strong><span class="pillar-preview">${previews[id]}</span></span>
+        <svg class="pillar-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+      </button>`;
     }).join('')}</nav>`;
   }
 
@@ -2717,7 +2770,13 @@
       // Keep the live landing DOM when asynchronous topic loading completes.
       // This preserves keyboard focus and avoids replaying the entrance animation.
       if (!$('reader').querySelector('.minimal-landing .pillar-button:not(:disabled)')) {
-        $('reader').innerHTML = `<div class="empty-state welcome-hub pillar-hub minimal-landing"><h1>Learn with HALLWENG</h1><p class="pillar-prompt">Free review lessons, practice and printable guides for academics, practical skills and business.</p><div id="home-actions" hidden></div>${pillarButtons(true)}<button type="button" class="primary-btn landing-search" data-find-lesson>Find a lesson</button><a class="back-to-site" href="../">← HALLWENG home</a></div>`;
+        $('reader').innerHTML = `<div class="empty-state welcome-hub pillar-hub minimal-landing"><p class="imprint-label">Study Hub</p>
+          <h1>What will you <em>study?</em></h1>
+          <p class="pillar-prompt">Choose a subject or find a lesson by name.</p>
+          <div id="home-actions" hidden></div>
+          <button type="button" class="primary-btn landing-search" data-find-lesson>Find a lesson <span aria-hidden="true">→</span></button>
+          ${pillarButtons()}
+          <a class="back-to-site" href="../">← HALLWENG home</a></div>`;
       }
     } else {
       const academicCount = state.topics.filter(t => pillarOf(t)==='academics' && topicRelevant(t)).length;

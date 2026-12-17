@@ -50,6 +50,10 @@ def check(online, destination):
         LESSON-AUDIT.csv icon-192.png icon-512.png manifest.webmanifest sw.js offline-map.js
         hallweng.manifest.schema.json hallweng_taxonomy.json vendor/js-yaml-LICENSE.txt
         vendor/marked-LICENSE.md content/apple-touch-icon.png""".split())
+    for font in sorted(f for f in home if f.startswith("fonts/")):
+        if (ROOT / font).read_bytes() != (REPO / font).read_bytes():
+            raise ValueError(f"Study Hub must carry its own identical copy of {font}")
+        names.add(font)
     # Preserve historical direct file URLs even outside the active catalog.
     names.update({"assets/jerwin-hallasgo.webp", "content/text.txt", "pdfs/test.txt"})
     names.update(f"content/skills/math/{n}.md" for n in (

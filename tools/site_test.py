@@ -250,6 +250,40 @@ class Site(unittest.TestCase):
             p.wait_for_selector(".topic-heading")
             self.assertTrue(p.url.endswith("#topic=" + lesson))
 
+    def test_compare_terms_without_changing_scores(self):
+        p = self.p
+        p.set_viewport_size({"width":320,"height":780})
+        for topic in ("math-functions", "business-intro-economics-scarcity-and-opportunity-cost"):
+            p.goto(self.hub + "?comparison=" + topic + "#topic=" + topic)
+            p.wait_for_selector(".topic-heading")
+            p.select_option("#mobile-reader-mode", "flip")
+            p.wait_for_selector("#flip-card")
+            p.locator("#flip-next").press("Enter")
+            term = p.inner_text("#flip-card strong")
+            stored = p.evaluate("localStorage.p001_progress")
+            p.locator(".compare-terms").press("Enter")
+            pane = p.locator(".compare-workspace")
+            self.assertEqual(pane.locator("h2").inner_text(), term)
+            self.assertTrue(pane.locator("select").evaluate("e=>e===document.activeElement"))
+            self.assertFalse(pane.locator("dd").first.is_visible())
+            pane.locator("summary").press("Enter")
+            self.assertEqual(pane.locator("dt").first.inner_text(), term)
+            prev = pane.locator("dd").last.inner_text()
+            self.assertTrue(prev)
+            pane.locator("select").select_option(index=1)
+            self.assertFalse(pane.locator("dd").last.is_visible())
+            pane.locator("summary").press("Enter")
+            self.assertNotEqual(prev, pane.locator("dd").last.inner_text())
+            self.assertEqual(pane.locator("dt").last.inner_text(), pane.locator("option:checked").text_content())
+            self.assertLessEqual(p.evaluate("document.documentElement.scrollWidth"), 320)
+            pane.locator(".pillar-back").press("Enter")
+            self.assertTrue(p.locator(".compare-terms").evaluate("e=>e===document.activeElement"))
+            self.assertEqual(p.inner_text("#flip-card strong"), term)
+            self.assertEqual(p.get_attribute("#flip-card","aria-pressed"), "false")
+            self.assertEqual(p.evaluate("localStorage.p001_progress"), stored)
+            p.locator("#flip-card").press("Space")
+            self.assertTrue(p.is_visible("#flip-card .flip-back"))
+
     def test_book_offline_then_reconnect(self):
         p = self.p
         p.goto(self.hub + "#topic=math-functions")
