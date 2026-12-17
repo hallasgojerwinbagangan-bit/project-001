@@ -357,7 +357,7 @@ textarea {display:block;width:100%;max-width:100%;min-height:110px;resize:vertic
 /* Bookshelf edition — isolated presentation layer. Edit cover colors below. */
 .sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .context-control {display:flex;align-items:center;gap:8px;min-width:0;flex-shrink:0}
-.context-control label {font-size:11px;color:var(--muted);font-weight:650;white-space:nowrap}
+.context-control #reader-level-label {font-size:11px;color:var(--muted);font-weight:650;white-space:nowrap}
 #student-context {min-height:44px;max-width:100%;width:220px;font:600 12px/1.4 var(--ui);color:var(--accent);border:1px solid var(--border);border-radius:9px;background:var(--accent-soft);padding:8px 10px;cursor:pointer}
 .library-count {font-size:12px;color:var(--muted);line-height:1.5;margin:0 8px 16px}
 .library-rail {display:none}
@@ -433,7 +433,7 @@ textarea {display:block;width:100%;max-width:100%;min-height:110px;resize:vertic
 }
 @media screen and (max-width:820px) {
   .context-control {grid-column:1/5;grid-row:3;display:flex;justify-content:space-between;gap:8px;padding-bottom:1px}
-  .context-control label {font-size:11px;flex-shrink:0}
+  .context-control #reader-level-label {font-size:11px;flex-shrink:0}
   #student-context {width:auto;min-width:0;flex:0 1 245px;font-size:12px}
   .sidebar {width:min(360px,92vw);padding:18px 15px 14px}
   .shelf-stage {--cover-w:174px;--peek:0px;height:262px}
@@ -502,7 +502,7 @@ textarea {display:block;width:100%;max-width:100%;min-height:110px;resize:vertic
 .cram-return {width:100%;margin-top:12px;color:var(--accent);font-weight:600}
 
 /* Menu consistency release: desktop and mobile share the same panel state. */
-:root { --p001-release: hallweng-20261217-imprint8; }
+:root { --p001-release: hallweng-20261217-imprint9; }
 #save-warning button {margin:8px 8px 0 0;min-height:44px;overflow-wrap:anywhere;max-width:100%}
 #save-warning p {margin:0}
 #import-preview {border-left:3px solid var(--accent);padding:10px 12px;background:var(--note-bg)}
@@ -563,7 +563,7 @@ textarea {display:block;width:100%;max-width:100%;min-height:110px;resize:vertic
   #search-trigger {grid-column:1/-1;grid-row:2;width:100%;max-width:none;min-width:0;margin:0;min-height:44px;border-radius:12px}
   #search-trigger kbd {display:none}
   .context-control {grid-column:1/-1;grid-row:3;min-width:0;justify-content:space-between;gap:8px;padding:0}
-  .context-control label {flex:0 0 auto;font-size:11px}
+  .context-control #reader-level-label {flex:0 0 auto;font-size:11px}
   #student-context {flex:0 1 245px;min-width:0;width:100%;max-width:100%;min-height:44px;border-radius:22px;font-size:12px;padding:8px 10px}
 }
 @media screen and (max-width:360px) {
@@ -660,7 +660,7 @@ html[data-theme="warm"] {
 @media screen and (min-width:821px) and (max-width:1050px) {
   .topbar {gap:8px;padding-inline:14px}
   .context-control {gap:5px}
-  .context-control label {display:none}
+  .context-control #reader-level-label {display:none}
   .context-control #student-context {width:190px}
   .top-actions button {padding-inline:7px}
   .search-btn kbd {display:none}
@@ -841,10 +841,6 @@ html[data-theme="warm"] {
   .minimal-landing .pillar-prompt {margin:0 0 clamp(26px,4vw,42px);font-size:clamp(19px,2.4vw,25px)}
   .minimal-landing .pillar-access {width:min(100%,450px);gap:clamp(8px,2vw,22px);margin:0;justify-self:center}
   .pillar-button {border:1px solid var(--border);box-shadow:0 3px 10px #1f4e3d0a;transition:transform .16s ease,background .16s ease,border-color .16s ease;overflow-wrap:normal}
-  .pillar-workspace-page .pillar-back {margin-bottom:10px}
-  .academic-workspace {display:grid;gap:12px;justify-items:start}
-  .academic-workspace > p {margin:0}
-  .academic-workspace select {width:100%;min-width:0;min-height:44px;border:1px solid var(--border);border-radius:24px;background:var(--accent-soft);color:var(--accent);font:600 13px var(--ui);padding:8px 12px}
   /* Resume lives in the sidebar, never in the main landing. */
   .sidebar[data-view="menu"] #resume-banner:not(.hidden) {order:0;margin:12px 0 8px;flex-shrink:0}
   .sidebar[data-view="menu"] #resume-banner button {text-align:left;white-space:normal}
@@ -1036,7 +1032,7 @@ html[data-low-data="true"] .hw-ink,html[data-low-data="true"] .flip-back {animat
 }
 @media print{#pilot,dialog,.menu-utilities,.reader-utilities,.topic-anchors{display:none!important}}
 
-#student-context,#home-context,.level-select select,.spot-form select,.diagnosis-form select{font-family:Arial,sans-serif;line-height:1.35;height:44px;padding-block:0}
+.level-select select,.spot-form select,.diagnosis-form select{font-family:Arial,sans-serif;line-height:1.35;height:44px;padding-block:0}
 @media screen{
  .topic-title-row>h1{overflow-wrap:anywhere}
  .reader-section p,.reader-section li,.summary,.quiz-card,.topic-title-row,.assessment-count,.assessment-box{overflow-wrap:anywhere;min-width:0}
@@ -1257,11 +1253,88 @@ html[data-low-data="true"] .hw-ink,html[data-low-data="true"] .flip-back {animat
   .pillar-icon {display:grid;place-items:center;background:var(--peach);color:var(--rust);border-radius:50%;width:48px;height:48px}
   .pillar-icon svg {width:25px;height:25px}
   .pillar-hub .pillar-arrow {width:21px;height:21px}
-  .pillar-workspace-page .pillar-access {display:flex;flex-wrap:wrap;gap:6px;border:0;margin:20px 0}
-  .pillar-workspace-page .pillar-button {display:block;border:1px solid var(--border);border-radius:24px;padding:8px 12px;width:auto;min-height:44px}
-  .pillar-workspace-page .pillar-button strong {font-size:14px}
-  .pillar-workspace-page .pillar-button[aria-current=page] {background:var(--peach);border-color:var(--rust);color:#843018}
+  /* A single study level control, adjacent to the Bookshelf it filters. */
+  .layout[data-page=pillar] #connection-line[data-offline=false] {display:none}
+  .pillar-workspace-page {max-width:34rem;margin-inline:auto;padding-top:0}
+  .workspace-title,.level-heading {display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .workspace-title h1 {margin:0;font-size:clamp(34px,9vw,50px);letter-spacing:-.055em}
+  .workspace-title em {font:italic 1.09em/1 italic,Georgia,serif;color:var(--rust)}
+  .workspace-title .book-stack {width:clamp(62px,20vw,94px);height:auto;stroke:none}
+  .pillar-workspace-page .pillar-access {
+    display:flex;align-items:stretch;gap:8px;border:0;border-bottom:1px solid var(--border);margin:14px 0 24px;
+  }
+  .pillar-workspace-page .pillar-button {
+    display:block;position:relative;flex:1 1 auto;width:auto;min-height:48px;
+    text-align:center;padding:8px 2px;border:0;color:var(--muted);
+  }
+  .pillar-workspace-page .pillar-button strong {font:650 clamp(14px,3.9vw,16px)/1.4 var(--ui)}
+  .pillar-workspace-page .pillar-button[aria-current=page]::after {
+    content:"";position:absolute;inset:auto 0 0;height:3px;border-radius:3px;background:currentColor;
+  }
+  .pillar-workspace-page .pillar-back {margin:12px auto 0;color:var(--muted)}
+  .level-heading {flex-wrap:wrap;font-size:15px;font-weight:750;line-height:1.45;margin-bottom:8px}
+  #level-summary {color:var(--muted);font-size:14px;font-weight:550;font-variant-numeric:tabular-nums}
+  .study-level-trigger {
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    background:var(--accent-soft);color:var(--accent);border:1px solid var(--muted);text-align:left;
+  }
+  .study-level-trigger::after {content:"";flex:none;width:8px;height:8px;margin:-4px 4px 0 0;
+    border:solid currentColor;border-width:0 1.75px 1.75px 0;transform:rotate(45deg)}
+  #home-context,#home-shelf {width:100%;min-height:50px;font-size:16px}
+  #home-context {font-weight:700;border-radius:12px;padding:10px 16px}
+  #home-shelf {display:flex;gap:12px;align-items:center;justify-content:center;margin-top:16px}
+  #home-shelf svg {width:21px;height:21px}
+  #topbar #student-context {font-weight:700;font-size:13px;border-color:var(--muted);padding-inline:14px}
+  #topbar #reader-level-label {font-size:12px}
+
+  .pillar-workspace-page .pillar-button[aria-current=page] {background:transparent;color:var(--rust)}
   .pillar-workspace-page :is(.pillar-arrow,.pillar-icon,.pillar-preview) {display:none}
+
+  /* Reuse the site's native dialog, with one-tap choices and a visible current level. */
+  html:has(#study-level-modal[open]) {overflow:hidden}
+  #study-level-modal {
+    width:min(440px,calc(100% - 28px));margin:auto;border-radius:24px;
+    max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);overscroll-behavior:contain;
+  }
+  #study-level-modal::backdrop {background:rgb(15 32 25 / 48%)}
+  .level-panel {padding:clamp(16px,5vw,24px)}
+  .level-panel .modal-heading {margin:0 0 6px}
+  #level-title {font:800 clamp(21px,5.7vw,26px)/1.17 var(--ui);letter-spacing:-.04em}
+  #level-close {width:44px;height:44px;border:1px solid var(--border);border-radius:50%;background:var(--surface);flex:none}
+  #level-hint {color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 18px;text-wrap:pretty}
+  #level-choices {display:grid;gap:10px}
+  .level-choice {
+    display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;
+    min-height:72px;text-align:left;padding:11px 14px;border-radius:16px;background:var(--surface);
+    font:750 16px/1.3 var(--ui);touch-action:manipulation;
+  }
+  .level-choice:focus-visible {outline-offset:2px}
+  .level-choice small {display:block;font:550 13px/1.4 var(--ui);margin-top:3px;color:var(--muted)}
+  .level-icon {display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--peach);color:var(--rust)}
+  .level-icon svg {width:22px;height:22px;stroke-width:1.8}
+  .level-choice[aria-current=true] {border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+  .level-choice .level-check {visibility:hidden}
+  .level-choice[aria-current=true] .level-check {
+    visibility:visible;width:22px;height:22px;border-radius:50%;padding:2px;
+    background:var(--accent);color:var(--on-accent);stroke-width:2.6;
+  }
+}
+@media screen and (max-width:540px) {
+  #study-level-modal {
+    margin:auto auto max(10px,env(safe-area-inset-bottom));width:calc(100% - 20px);max-width:none;
+    max-height:calc(100dvh - 20px - env(safe-area-inset-bottom));
+  }
+}
+@media screen and (max-width:360px) {
+  .level-choice {font-size:15px;gap:9px;padding-inline:10px}
+  .level-icon {width:34px;height:34px}
+  #topbar #student-context {font-size:12px;padding-inline:10px}
+}
+@media (forced-colors:active) {
+  .level-choice[aria-current=true] {border:2px solid Highlight}
+  .pillar-workspace-page .pillar-button[aria-current=page] {text-decoration:underline}
+}
+@media screen {
   .compare-terms,.compare-workspace summary {background:none;color:var(--rust);font:750 15px/1.5 var(--ui);cursor:pointer;border:0;padding:11px 0;min-height:46px}
   .compare-terms {text-decoration:underline;text-underline-offset:4px}
   .compare-workspace {overflow-wrap:anywhere}
@@ -1277,8 +1350,6 @@ html[data-low-data="true"] .hw-ink,html[data-low-data="true"] .flip-back {animat
   .minimal-landing .pillar-button strong {font-size:17px}
   .minimal-landing .pillar-preview {font-size:13px}
   .pillar-icon {width:42px;height:42px}
-  .pillar-workspace-page .pillar-button {padding:8px}
-  .pillar-workspace-page .pillar-button strong {font-size:13px}
 }
 
 

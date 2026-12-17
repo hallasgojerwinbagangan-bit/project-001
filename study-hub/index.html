@@ -21,15 +21,15 @@
     html[data-starting] #loading-hw{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
   </style>
   <template id="release-files">
-    <link rel="stylesheet" href="./style.css?v=hallweng-20261217-imprint8" integrity="sha384-M8NcTHZ/HqgMPBZnl/FYj+ELR41ijydUaPg2FxwP/+Q75it7ywY4RjvfBwkROMAj">
+    <link rel="stylesheet" href="./style.css?v=hallweng-20261217-imprint9" integrity="sha384-ZT3dHJ98Shz6/nODK1ahfdPMW8k5vbf1tfHz2Xsk+/Jl4jM4xmPDpGgFg1XTR7rf">
     <script defer src="./vendor/js-yaml-4.3.3.min.js" integrity="sha384-ZEeSHfvJKG+PnrXFTi/PguKM6OSYNByT/g9YWQe5tTK8InaSetTpbVDP2PKxm90p"></script>
     <script defer src="./vendor/marked-12.0.2.min.js" integrity="sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi"></script>
-    <script defer src="./app.js?v=hallweng-20261217-imprint8" integrity="sha384-KZHdplteGdQ+JkurDeEuLiF4tXUfTZKoc34WcGGakVibCnWmJe4BljM+iZeh5jmV"></script>
+    <script defer src="./app.js?v=hallweng-20261217-imprint9" integrity="sha384-874awS/+SuwAYzSfkEVs3F7ghoJzCMP33hhaRws0+TmsAZo4UUMh84w1s0nlYDXW"></script>
   </template>
   <script>
     (() => {
       document.documentElement.dataset.starting = '';
-      const expected = 'hallweng-20261217-imprint8';
+      const expected = 'hallweng-20261217-imprint9';
       const url = new URL(location.href);
       const retry = url.searchParams.get('release-retry');
       // Reuse a verified replacement through ordinary reloads. A new release
@@ -133,7 +133,11 @@
       </button>
     </div>
     
-    <div class="context-control hidden"><label for="student-context">Study level</label><select id="student-context" aria-label="Student context"><option>Senior High</option><option selected>College (Broad)</option><option>Review for Upcoming College</option></select></div>
+    <div class="context-control hidden">
+      <span id="reader-level-label">Study level</span>
+      <button id="student-context" type="button" class="study-level-trigger" aria-haspopup="dialog"
+              aria-controls="study-level-modal" aria-labelledby="reader-level-label reader-level-name"><span id="reader-level-name"></span></button>
+    </div>
     <div id="pillar-indicator" class="pillar-indicator hidden" aria-live="polite"></div>
     <div class="top-actions" aria-label="Study tools">
       <button id="search-trigger" class="search-btn" type="button" aria-label="Search lessons (Ctrl+K or /)" title="Search lessons (Ctrl+K or /)" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><span class="sr-only">Search lessons</span><kbd id="shortcut-label" class="sr-only">Ctrl K</kbd></button>
@@ -186,6 +190,18 @@
       <footer class="reader-footer">HALLWENG <span>Export copies a progress code. Paste it on another phone/browser to continue where you left off.</span></footer>
     </main>
   </div>
+  <dialog id="study-level-modal" class="modal hidden" aria-labelledby="level-title" aria-describedby="level-hint">
+    <div class="level-panel">
+      <div class="modal-heading">
+        <h2 id="level-title">Choose study level</h2>
+        <button id="level-close" type="button" class="icon-btn" aria-label="Close study level">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <p id="level-hint">Your level filters the Bookshelf. Search still covers all topics.</p>
+      <div id="level-choices"></div>
+    </div>
+  </dialog>
   <dialog id="about-modal" class="modal hidden" aria-labelledby="about-title">
     <div class="about-card">
       <div class="about-cover">
@@ -246,9 +262,7 @@
   <dialog class="modal hidden" id="exam-modal" aria-labelledby="exam-heading"><div class="modal-box"><div class="modal-heading"><h2 id="exam-heading">Mixed exam simulation</h2><button type="button" id="exam-close" aria-label="Close exam">×</button></div><div id="exam-body"></div></div></dialog>
   <dialog class="modal hidden" id="pack-modal" aria-labelledby="pack-heading"><div class="modal-box"><div class="modal-heading"><h2 id="pack-heading">Classroom study pack</h2><button id="pack-close" aria-label="Close">×</button></div><label>Paste a HALLWENG pack code<textarea id="pack-code" rows="5" maxlength="200000"></textarea></label><p id="pack-error" role="alert"></p><button id="pack-submit" class="primary-btn">Open study group</button></div></dialog>
   <noscript><p class="noscript">HALLWENG needs JavaScript to load topics and run quizzes.</p></noscript>
-  <!-- Cross-browser logo return: CSS animation is the fallback for desktop browsers
-       whose Web Animations API or system motion preferences skip the original effect.
-       Kept inline so the pinned Study Hub script and its integrity hash stay intact. -->
+  <!-- Keep the CSS fallback for browsers without Web Animations. -->
   <style>
     @keyframes hw-return-spin {from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
     @keyframes hw-return-lift {0%,100%{transform:none;filter:none}22%,74%{transform:translateY(-2px) scale(1.12);filter:drop-shadow(0 3px 3px rgba(56,32,19,.24))}}
@@ -264,15 +278,15 @@
     #home-btn.hw-returning .brand-name>small{animation:hw-return-word 920ms ease-in-out both}
   </style>
   <script>
-    // Run the same logo-to-home transition on desktop and touch devices.
-    // A single CSS timeline avoids Web Animations API rejection/early redirects.
     (() => {
+      if (typeof document.getElementById('home-btn').animate === 'function') return;
       let leaving = false;
       document.addEventListener('click', event => {
         const button = event.target.closest?.('#home-btn');
-        if (!button || leaving || navigator.onLine === false) return;
+        if (!button || navigator.onLine === false || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         event.preventDefault();
         event.stopImmediatePropagation();
+        if (leaving) return;
         leaving = true;
         button.classList.add('hw-returning');
         const svg = button.querySelector('.brand-mark svg');

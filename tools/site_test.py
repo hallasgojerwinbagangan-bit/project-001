@@ -223,7 +223,8 @@ class Site(unittest.TestCase):
         p.locator(".primary").press("Enter")
         p.wait_for_selector(".minimal-landing")
         self.assertEqual(p.url, self.hub)
-        p.locator(".minimal-landing .back-to-site").press("Enter")
+        self.assertTrue(p.is_hidden(".minimal-landing .back-to-site"))
+        p.locator("#sidebar .back-to-site").press("Enter")
         p.wait_for_url(self.home)
         p.wait_for_selector(".primary")
         self.assertFalse(p.evaluate("!!navigator.serviceWorker.controller"))
@@ -351,6 +352,71 @@ class Site(unittest.TestCase):
                 p.go_back()
                 p.wait_for_selector(".minimal-landing")
                 self.assertEqual(p.url, self.hub)
+
+    def test_study_level_modal_and_bookshelf(self):
+        p = self.p
+        p.goto(self.hub)
+        self.ready()
+        p.locator("#start-first").click()
+        trigger = p.locator("button#home-context")
+        trigger.wait_for()
+        self.assertTrue(p.locator("#sidebar").evaluate("el => el.inert"))
+        self.assertEqual(p.inner_text("#home-level-name"), "College (Broad)")
+        self.assertEqual(p.inner_text("#level-summary"), "38 of 81 topics")
+        modal = p.locator("#study-level-modal[open]")
+        for width, height in ((320, 568), (390, 844), (820, 800), (1280, 800)):
+            with self.subTest(width=width):
+                p.set_viewport_size({"width": width, "height": height})
+                self.assertEqual(p.locator(".study-level-trigger:visible").count(), 1)
+                trigger.press("Enter")
+                modal.wait_for()
+                self.assertEqual(modal.locator("[data-study-level]").count(), 3)
+                self.assertTrue(modal.locator("[aria-current=true]:focus").is_visible())
+                self.assertTrue(modal.evaluate("""el => el.scrollWidth <= el.clientWidth &&
+                    [...el.querySelectorAll('button')].every(button => {
+                        const r = button.getBoundingClientRect();
+                        return r.width >= 44 && r.height >= 44 && r.top >= 0 &&
+                            r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth;
+                    })"""))
+                p.locator("#level-close").press("Shift+Tab")
+                self.assertTrue(p.is_visible("[data-study-level=review_college]:focus"))
+                p.keyboard.press("Tab")
+                self.assertEqual(p.evaluate("document.activeElement.id"), "level-close")
+                p.keyboard.press("Escape")
+                self.assertEqual(p.evaluate("document.activeElement.id"), "home-context")
+                self.assertLessEqual(p.evaluate("document.documentElement.scrollWidth"), width)
+
+        p.set_viewport_size({"width": 390, "height": 844})
+        p.wait_for_function("document.querySelector('#sidebar').inert")
+        p.locator("#theme-toggle").click()
+        trigger.click()
+        p.mouse.click(3, 3)
+        self.assertFalse(modal.is_visible())
+        self.assertEqual(p.inner_text("#home-level-name"), "College (Broad)")
+        trigger.click()
+        modal.locator("[data-study-level=senior_high]").click()
+        self.assertEqual(p.inner_text("#level-summary"), "49 of 81 topics")
+        self.assertEqual(p.evaluate("localStorage.p001_student_context"), "senior_high")
+        p.locator("#home-shelf").click()
+        p.wait_for_selector("#shelf-stage")
+        self.assertEqual(p.inner_text("#library-count"), "49 of 81 topics · Senior High")
+        p.locator("#drawer-close").click()
+        p.reload()
+        self.ready()
+        self.assertEqual(p.inner_text("#home-level-name"), "Senior High")
+        for pillar in ("skills", "business"):
+            p.locator(f"#reader [data-pillar={pillar}]").click()
+            self.assertEqual(p.locator(".study-level-trigger:visible").count(), 0)
+        p.goto(self.hub + "#topic=math-functions")
+        p.wait_for_selector(".topic-heading")
+        p.locator("button#student-context").click()
+        modal.locator("[data-study-level=review_college]").click()
+        self.assertTrue(p.is_visible(".topic-heading"))
+        self.assertEqual(p.inner_text("#reader-level-name"), "College entrance review")
+        self.assertEqual(p.evaluate("document.activeElement.id"), "student-context")
+        p.goto(self.hub + "#pillar=academics")
+        trigger.wait_for()
+        self.assertEqual(p.inner_text("#level-summary"), "16 of 81 topics")
 
     def test_keyboard_focus_survives_menu_breakpoint_and_dialogs(self):
         p = self.p

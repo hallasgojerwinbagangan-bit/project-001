@@ -613,7 +613,7 @@
     return;
   }
 
-  const RELEASE = 'hallweng-20261217-imprint8';
+  const RELEASE = 'hallweng-20261217-imprint9';
   const GUIDED_CASE_PILOT = false;
   const HOME_STARTER_ENABLED = false; // Independent opt-in, never enabled by a query parameter.
   if (document.documentElement.dataset.p001AppRelease === RELEASE) return;
@@ -633,10 +633,16 @@
   let loaded = false;
   let incompleteLibrary = true;
   let quickReview = false;
-  const CONTEXTS = ['Senior High', 'College (Broad)', 'Review for Upcoming College'];
+  const studyLevels = {
+    senior_high: 'Senior High',
+    college_broad: 'College (Broad)',
+    review_college: 'College entrance review'
+  };
+  // Older browsers may have a display label instead of a catalog key.
   const storedContext = storage.get('p001_student_context');
-  const contextAliases = {senior_high: CONTEXTS[0], college_broad: CONTEXTS[1], review_college: CONTEXTS[2]};
-  let context = CONTEXTS.includes(storedContext) ? storedContext : (own(contextAliases, storedContext) ? contextAliases[storedContext] : CONTEXTS[1]);
+  let context = own(studyLevels, storedContext) ? storedContext
+    : storedContext === 'Review for Upcoming College' ? 'review_college'
+    : Object.keys(studyLevels).find(key => studyLevels[key] === storedContext) || 'college_broad';
   const PILLAR_INFO = Object.freeze({
     academics: { title: 'Academics', focus: 'All students & self-learners', description: 'Focused review in school subjects, engineering foundations and entrance preparation. Browse by study level or search all topics.', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5-9 5-9-5zm4 3v6c3 3 7 3 10 0v-6m4-3v8"/></svg>', planned: [] },
     skills: { title: 'Skills', focus: 'Freelancers', description: 'A workspace for building practical, independent professional skills.', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18m-11 0v3h4v-3"/></svg>', planned: ['Service & Pricing Foundations', 'Client Communication', 'Portfolio & Proof', 'Getting Paid & Admin', 'Practical Skill Tracks'] },
@@ -654,7 +660,8 @@
     const root = document.documentElement;
     root.dataset.currentView = currentView;
     root.dataset.workspaceView = baseView;
-    const showStudyLevel = hasAcademicContext() && (currentView==='academics'||currentView==='topic');
+    // The Academics page owns its picker. Only lessons need a header trigger.
+    const showStudyLevel = currentView === 'topic' && activePillar === 'academics';
     root.dataset.academicContext = String(showStudyLevel);
     root.dataset.activePillar = activePillar;
     document.querySelector('.context-control').classList.toggle('hidden', !showStudyLevel);
@@ -911,11 +918,11 @@
         adopt(normalizeProgress({}),storedPair());
       });
       showSaveWarning();
-      context=CONTEXTS[1];
+      context='college_broad';
       activePillar='academics';
       lowData=false;
       document.documentElement.dataset.lowData='false';
-      $('student-context').value=context;
+      $('reader-level-name').textContent = studyLevels[context];
       setTheme('white',false);
       goHome();
       notify('Local HALLWENG data cleared.');
@@ -2145,7 +2152,7 @@
     }
   }
   function topicRelevant(t){
-    return pillarOf(t)!=='academics'||t.entry.contexts.includes(Object.keys(contextAliases).find(k=>contextAliases[k]===context));
+    return pillarOf(t)!=='academics'||t.entry.contexts.includes(context);
   }
 
   // Preview a decoded record. Any edit or concurrent save invalidates consent.
@@ -2361,14 +2368,45 @@
     return [...groups.entries()].map(([name,items])=>[name,items.sort((a,b)=>a.order-b.order)]).sort((a,b) => a[0].localeCompare(b[0], 'en'));
   }
 
+  function levelSummary() {
+    const all = state.topics.filter(t => pillarOf(t) === 'academics');
+    return loaded ? `${all.filter(topicRelevant).length} of ${all.length} topics` : 'Loading topics…';
+  }
+
+  function openStudyLevels(trigger) {
+    const icons = {
+      senior_high: 'M2 8l10-5 10 5-10 5L2 8zm4 2v6q6 5 12 0v-6m4-2v8',
+      college_broad: 'M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1V5zm9 1v14',
+      review_college: 'M5 4h9m-9 5h6m-6 5h3m-3 6h14M11 16l1-4 7-7 3 3-7 7zM17 7l3 3'
+    };
+    const academic = state.topics.filter(t => pillarOf(t) === 'academics');
+    $('level-choices').innerHTML = Object.entries(studyLevels).map(([key, label]) => {
+      const count = academic.filter(t => t.entry.contexts.includes(key)).length;
+      return `<button type="button" class="level-choice" data-study-level="${key}" aria-current="${key === context}">
+        <span class="level-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[key]}"/></svg></span>
+        <span>${esc(label)}<small>${loaded ? count + (count === 1 ? ' topic' : ' topics') : 'Loading topics…'}</small></span>
+        <svg class="level-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L19 7"/></svg>
+      </button>`;
+    }).join('');
+    trigger.focus({preventScroll:true});
+    const dialog = $('study-level-modal');
+    showDialog(dialog, true);
+    dialog.scrollTop = 0;
+    dialog.querySelector('[aria-current="true"]').focus();
+  }
+
   function setContext(value) {
-    if (!CONTEXTS.includes(value) || !hasAcademicContext()) return;
+    if (!own(studyLevels, value) || !hasAcademicContext()) return;
     context = value;
-    $('student-context').value = context;
-    if (!storage.set('p001_student_context', Object.keys(contextAliases).find(k=>contextAliases[k]===context))) notify('Study level changed for this session only.');
+    $('reader-level-name').textContent = studyLevels[context];
+    if ($('home-level-name')) {
+      $('home-level-name').textContent = studyLevels[context];
+      $('level-summary').textContent = levelSummary();
+    }
+    if (!storage.set('p001_student_context', context)) notify('Study level changed for this session only.');
     bookFilter = '';
-    if (!state.currentId) {if(activePack)openPack(activePack,{updateHash:false});else renderLanding(false);}
-    else { renderSidebar(); refreshBooklet(); }
+    renderSidebar();
+    if (state.currentId) refreshBooklet();
   }
 
   function topicById(id) { return catalog.get(id); }
@@ -2611,7 +2649,7 @@
     const back = ''; // The shelf is the default menu; only topic lists need Back to shelf.
     const total = groups.reduce((sum, [,topics]) => sum + topics.length, 0);
     const pillarTotal = state.topics.filter(t => pillarOf(t) === activePillar).length;
-    $('library-count').textContent = loaded ? (activePillar === 'academics' ? `${total} of ${pillarTotal} topics · ${context}` : `${pillarTotal} published ${pillarTotal === 1 ? 'topic' : 'topics'} · ${PILLAR_INFO[activePillar].focus}`) : 'Loading your library…';
+    $('library-count').textContent = loaded ? `${total} of ${pillarTotal} topics · ${studyLevels[context]}` : 'Loading your library…';
     if (!groups.some(([subject]) => subject === activeBook)) activeBook = groups[Math.min(1, groups.length-1)]?.[0] || null;
     if (!groups.some(([subject]) => subject === openBook)) { openBook = null; bookFilter = ''; }
     if (!groups.length) { nav.innerHTML = `${back}<div class="pillar-sidebar-empty">${PILLAR_INFO[activePillar].icon}<p>${loaded ? (activePillar === 'academics' ? 'No topics available at this study level.' : 'New modules will appear here when published.') : 'Loading topics…'}</p><button type="button" data-pillar="academics" ${activePillar === 'academics' ? 'class="hidden"' : ''}>Explore Academics →</button></div>`; renderMenu(nav); return; }
@@ -2779,13 +2817,43 @@
           <a class="back-to-site" href="../">← HALLWENG home</a></div>`;
       }
     } else {
-      const academicCount = state.topics.filter(t => pillarOf(t)==='academics' && topicRelevant(t)).length;
-      const academicTotal = state.topics.filter(t => pillarOf(t)==='academics').length;
-      const published = state.topics.filter(t => pillarOf(t)===workspacePillar()).length;
       const workspace = workspacePillar() === 'academics'
-        ? `<section class="pillar-workspace academic-workspace"><p class="eyebrow">YOUR STUDY LEVEL</p><label class="sr-only" for="home-context">Choose study level</label><select id="home-context">${CONTEXTS.map(c=>`<option${c===context?' selected':''}>${esc(c)}</option>`).join('')}</select><p class="when">${academicCount} of ${academicTotal} loaded academic topics available at this level.</p><button type="button" id="home-shelf" class="primary-btn">Open Bookshelf →</button></section>`
+        ? `<section class="academic-workspace" aria-label="Bookshelf">
+            <div class="level-heading">
+              <span id="home-level-label">Study level</span>
+              <output id="level-summary" for="home-context" aria-live="polite">${levelSummary()}</output>
+            </div>
+            <button type="button" id="home-context" class="study-level-trigger" aria-haspopup="dialog"
+              aria-controls="study-level-modal" aria-labelledby="home-level-label home-level-name" aria-describedby="level-summary">
+              <span id="home-level-name">${esc(studyLevels[context])}</span>
+            </button>
+            <button type="button" id="home-shelf" class="primary-btn" aria-controls="sidebar">
+              Open Bookshelf <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </button>
+          </section>`
         : `<section class="pillar-workspace"><p class="eyebrow">READING LIBRARY</p><p class="muted">${workspacePillar()==='skills'?'Read practical guides. English also offers quizzes and review.':'Read practical guides without grades or scores.'}</p>${readingLibrary(workspacePillar())}</section>`;
-      $('reader').innerHTML = `<div class="empty-state welcome-hub pillar-hub pillar-workspace-page"><button type="button" class="pillar-back" data-home>← Back to home</button><p class="eyebrow">HALLWENG / ${esc(info.title.toUpperCase())}</p><h1>${esc(info.title)}</h1><p class="pillar-prompt">${esc(info.focus)}</p>${pillarButtons()}<p class="intro">${esc(info.description)}</p>${workspace}</div>`;
+      $('reader').innerHTML = `<div class="empty-state welcome-hub pillar-hub pillar-workspace-page">
+        <div class="workspace-title">
+          <h1>Study <em>Hub</em><span class="sr-only"> — ${esc(info.title)}</span></h1>
+          <svg class="book-stack" viewBox="0 0 82 60" aria-hidden="true">
+            <circle cx="53" cy="25" r="23" fill="var(--peach)"/>
+            <g transform="rotate(-5 41 33)">
+              <path fill="#1b513f" d="M70 41H17a7 7 0 0 0 0 14h53Z"/>
+              <path fill="#fffbec" d="M70 44H23a4 4 0 0 0 0 8h47Z"/>
+              <path fill="#c88b38" d="M18 28h46a6.5 6.5 0 0 1 0 13H18Z"/>
+              <path fill="#fffbec" d="M18 31h41a3.5 3.5 0 0 1 0 7H18Z"/>
+              <g transform="rotate(-5 38 28)">
+                <path fill="#b73b1b" d="M60 15H20a6.5 6.5 0 0 0 0 13h40Z"/>
+                <path fill="#fffbec" d="M60 18H25a3.5 3.5 0 0 0 0 7h35Z"/>
+              </g>
+              <path fill="#b73b1b" d="M48 45h7v14l-3.5-3-3.5 3Z"/>
+            </g>
+          </svg>
+        </div>
+        ${pillarButtons()}
+        ${workspace}
+        <button type="button" class="pillar-back" data-home>← Back to home</button>
+      </div>`;
     }
     renderHomeActions();
     storage.set('p001_visited', 'true');
@@ -2807,8 +2875,7 @@
     activatePillar(id); baseView = id;activePack=null;
     if (updateHash) {const url=new URL(location.href); url.hash=`pillar=${encodeURIComponent(id)}`; if(url.href!==location.href) history.pushState(null,'',url);}
     resetMenu(); renderLanding();
-    if (focus && id === 'academics') showHomePanel();
-    else if (focus) $('reader').focus({preventScroll:true});
+    if (focus) $('reader').focus({preventScroll:true});
     return true;
   }
 
@@ -2951,6 +3018,7 @@
 
   function routeFromHash(force = false) {
     cancelNavigation();
+    if ($('study-level-modal').open) closeDialog($('study-level-modal'));
     if ($('assessment-modal').open) closeAssessment();
     if ($('cram-modal').open) endCram();
     const {params,id,canonicalized}=parseRoute(location.hash,topicById);
@@ -3466,7 +3534,6 @@
     $('reader').addEventListener('change', e => {
       
       if(e.target.id==='low-data'){lowData=e.target.checked;storage.set('p001_low_data',String(lowData));document.documentElement.dataset.lowData=String(lowData);renderSidebar();}
-      else if (e.target.id === 'home-context') { setContext(e.target.value); $('home-context')?.focus({preventScroll:true}); }
     });
     // Use native button keyboard activation; never synthesize a second click.
     $('reader').addEventListener('keydown', e => {
@@ -3511,6 +3578,7 @@
       else if (pillar && !pillar.disabled) { openPillar(pillar.dataset.pillar); }
       else if (e.target.closest('button[data-pillar]')) openPillar(e.target.closest('button[data-pillar]').dataset.pillar);
       else if (e.target.closest('[data-home]')) goHome();
+      else if (e.target.closest('#home-context')) openStudyLevels($('home-context'));
       else if (e.target.closest('#home-shelf')) exploreAcademics();
       else if (e.target.closest('[data-open-workspace]')) showHomePanel();
       else if (homeBook) { openDrawer(); drillBook(homeBook.dataset.homeBook); }
@@ -3612,7 +3680,15 @@
         $('topic-nav').querySelectorAll('[data-book-dot]').forEach((d,j)=>d.setAttribute('aria-pressed',String(i===j)));
       },100);
     },true);
-    $('student-context').addEventListener('change',e=>setContext(e.target.value));
+    const levelDialog = $('study-level-modal');
+    $('student-context').addEventListener('click', e => openStudyLevels(e.currentTarget));
+    $('level-close').addEventListener('click', () => closeDialog(levelDialog));
+    $('level-choices').addEventListener('click', e => {
+      const choice = e.target.closest('[data-study-level]');
+      if (!choice) return;
+      closeDialog(levelDialog);
+      setContext(choice.dataset.studyLevel);
+    });
     for(const id of ['menu-toggle','rail-toggle']) $(id).addEventListener('click',()=> $('sidebar').classList.contains('is-open')?closeDrawer():openDrawer());
     $('drawer-close').addEventListener('click',()=>closeDrawer());
     $('drawer-backdrop').addEventListener('click',()=>closeDrawer());
@@ -3721,6 +3797,14 @@
         const dialog = document.querySelector('dialog[open]');
         if (dialog) { e.preventDefault(); if(dialog.id==='exam-modal')exitExam();else if(dialog.id==='cram-modal')endCram();else if(dialog.id==='assessment-modal')closeAssessment();else closeDialog(dialog); return; }
       }
+      if (levelDialog.open) {
+        if (e.key === 'Tab') {
+          const first = $('level-close'), last = $('level-choices').lastElementChild;
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+        return;
+      }
       // The profile is above the drawer. Keep Tab and study shortcuts inside it.
       if (about.open) {
         if (e.key === 'Tab') {
@@ -3792,7 +3876,7 @@
     syncView();
     syncViewport();
     window.addEventListener('pageshow', e => { if (e.persisted) syncViewport(); });
-    $('student-context').value = context;
+    $('reader-level-name').textContent = studyLevels[context];
     setTheme(storage.get('p001_theme'), false);
     updateNetwork();
     renderHome(false);
