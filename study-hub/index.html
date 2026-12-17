@@ -234,5 +234,50 @@
   <dialog class="modal hidden" id="exam-modal" aria-labelledby="exam-heading"><div class="modal-box"><div class="modal-heading"><h2 id="exam-heading">Mixed exam simulation</h2><button type="button" id="exam-close" aria-label="Close exam">×</button></div><div id="exam-body"></div></div></dialog>
   <dialog class="modal hidden" id="pack-modal" aria-labelledby="pack-heading"><div class="modal-box"><div class="modal-heading"><h2 id="pack-heading">Classroom study pack</h2><button id="pack-close" aria-label="Close">×</button></div><label>Paste a HALLWENG pack code<textarea id="pack-code" rows="5" maxlength="200000"></textarea></label><p id="pack-error" role="alert"></p><button id="pack-submit" class="primary-btn">Open study group</button></div></dialog>
   <noscript><p class="noscript">HALLWENG needs JavaScript to load topics and run quizzes.</p></noscript>
+  <!-- Cross-browser logo return: CSS animation is the fallback for desktop browsers
+       whose Web Animations API or system motion preferences skip the original effect.
+       Kept inline so the pinned Study Hub script and its integrity hash stay intact. -->
+  <style>
+    @keyframes hw-return-spin {from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+    @keyframes hw-return-lift {0%,100%{transform:none;filter:none}22%,74%{transform:translateY(-2px) scale(1.12);filter:drop-shadow(0 3px 3px rgba(56,32,19,.24))}}
+    @keyframes hw-return-piece {0%,100%{transform:none}40%,47%{transform:translate(var(--hw-x),var(--hw-y))}}
+    @keyframes hw-return-word {0%{opacity:1;clip-path:inset(0)}10%,16%{opacity:0;clip-path:inset(0 100% 0 0)}100%{opacity:1;clip-path:inset(0)}}
+    #home-btn.hw-returning .brand-mark{animation:hw-return-lift 960ms ease-in-out both}
+    #home-btn.hw-returning .brand-mark svg{animation:hw-return-spin 840ms 60ms ease-in-out both;transform-origin:center}
+    #home-btn.hw-returning .brand-mark svg path{animation:hw-return-piece 300ms ease-in-out both}
+    #home-btn.hw-returning .brand-mark svg path:nth-child(1){--hw-x:-2px;--hw-y:1px}
+    #home-btn.hw-returning .brand-mark svg path:nth-child(2){--hw-x:2px;--hw-y:1px}
+    #home-btn.hw-returning .brand-mark svg path:nth-child(3){--hw-x:0px;--hw-y:-2.5px}
+    #home-btn.hw-returning .brand-name>span{animation:hw-return-word 710ms ease-in-out both}
+    #home-btn.hw-returning .brand-name>small{animation:hw-return-word 920ms ease-in-out both}
+  </style>
+  <script>
+    // Run the same logo-to-home transition on desktop and touch devices.
+    // A single CSS timeline avoids Web Animations API rejection/early redirects.
+    (() => {
+      let leaving = false;
+      document.addEventListener('click', event => {
+        const button = event.target.closest?.('#home-btn');
+        if (!button || leaving || navigator.onLine === false) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        leaving = true;
+        button.classList.add('hw-returning');
+        const svg = button.querySelector('.brand-mark svg');
+        const original = svg?.firstElementChild;
+        const outlines = original?.getAttribute('d')?.match(/M[^Z]+Z/g);
+        if (outlines?.length === 3) {
+          svg.replaceChildren(...outlines.map(d => {
+            const piece = original.cloneNode(false);
+            piece.setAttribute('d', d);
+            return piece;
+          }));
+        }
+        const navigate = () => location.assign('../');
+        // Timer is a safety fallback even when animationend never fires.
+        setTimeout(navigate, 1050);
+      }, true);
+    })();
+  </script>
 </body>
 </html>
