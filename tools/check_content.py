@@ -5,7 +5,9 @@ from pathlib import Path
 import fitz
 import yaml
 import jsonschema
-from editorial import check_assets, check_book, check_entry
+from editorial import check_assets, check_book, check_entry, print_questions
+import subprocess
+import unicodedata
 
 root = Path(__file__).resolve().parents[1] / 'study-hub'
 
@@ -59,6 +61,14 @@ def check():
         report = {r["ID"]: r for r in csv.DictReader(stream)}
     require(set(ordered) == set(report), "Audit inventory")
     check_assets(root, catalog)
+    if "--audit" in sys.argv:
+        audit = {row["id"]: row for row in json.loads(subprocess.check_output(
+            ["node", str(root.parent / "tools/audit.cjs")]))}
+        writer = csv.writer(sys.stdout, lineterminator="\n")
+        writer.writerow(["Topic ID", "Version", "Words", "Prerequisites", "PDF pages",
+                         "Formulas", "Worked examples", "Quiz keys", "Recomputed variants",
+                         "Recomputed examples", "Paired keys", "Easy peak", "Medium peak",
+                         "Hard peak", "PDF text checks", "Next review"])
     depth = []
     pages = graded = 0
     for e in catalog:
@@ -172,9 +182,37 @@ def check():
             def key(s):
                 return re.sub("[^a-z0-9]", "", s.lower())
 
+            def compact(s):
+                clean = re.sub(r"\{\{([^|]+)\|[^}]+\}\}", r"\1", str(s))
+                clean = clean.replace("**", "").replace(chr(96), "")
+                return re.sub(r"\s+", "", unicodedata.normalize("NFKC", clean))
+
             full = key(" ".join(plain))
+            printed = compact("".join(plain))
+            require(book.metadata["title"] == m["title"] and "�" not in printed, name + " PDF title or glyph")
+            parts = [m["title"], m["summary"], *m["objectives"]]
+            parts += [t["definition"] for t in terms]
+            parts += [f[k] for f in m["formulas"] for k in ("name", "expr", "when")]
+            examples = m.get("worked_problems", [])
+            parts += [value for w in examples for value in [w["problem"], *w["steps"], w["answer"]]]
+            if measured:
+                for number, q in enumerate(print_questions(m), 1):
+                    parts.extend([q["question"], *q.get("choices", []),
+                                  f'{number}. {q["answer"]} {q["explanation"]}'])
+            for part in parts:
+                require(compact(part) in printed, name + " PDF mismatch " + str(part)[:90])
+            if "--audit" in sys.argv:
+                row = audit[name]
+                peaks = row["peaks"]
+                flag = ("Review round variety" if max(peaks, default=0) > 3 else
+                        "Review distractors and feedback" if measured else "Review claims and examples")
+                writer.writerow([name, m["version"], count, len(m["prerequisites"]), len(book),
+                                 len(m["formulas"]), len(examples), row["questions"], row["calculated"],
+                                 row["worked"], row["pairs"], *(peaks or [""]*3), "PASS", flag])
             for label in [k["term"] for k in terms] + re.findall("^## (.*)$", body, re.M):
                 require(key(label) in full, name + " missing print text " + label)
+    if "--audit" in sys.argv:
+        return
     print(
         f"{len(catalog)} lessons, {graded} measured, {pages} A4 pages. {len(depth)} below 1,500 words."
     )

@@ -75,3 +75,17 @@ def check_book(book, topic):
             raise ValueError(f"{topic}: account-specific link in a booklet")
         if any(image["bbox"][1] >= page.rect.height - 66 for image in page.get_image_info()):
             raise ValueError(f"{topic}: keep host-specific QR codes out of the booklet footer")
+
+
+def print_questions(lesson):
+    """Use curated examples where specified and preserve earlier booklet choices elsewhere."""
+    quiz = lesson["quiz"]
+    difficulties = ["easy", "medium", "hard"]
+    if "booklet_quiz" in lesson:
+        by_id = {item["id"]: item for item in quiz}
+        items = [by_id[key] for key in lesson["booklet_quiz"]]
+        if [item["difficulty"] for item in items] != difficulties:
+            raise ValueError(lesson["id"] + " booklet difficulty sequence")
+        return items
+    return [next(item for item in quiz if item["difficulty"] == d and item.get("variant"))
+            for d in difficulties]

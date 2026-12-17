@@ -1,6 +1,6 @@
 # Easy Level 1 assessment standard
 
-Apply this gate to each proposed starter before adding the lesson to `tools/starters.test.cjs`. The current pilot covers Functions and Their Graphs, Production Planning and Control, and Descriptive Statistics. The optional homepage question is controlled separately by `HOME_STARTER_ENABLED`, which defaults to false. Due reviews take priority when the switch is enabled. Guided cases have their own disabled switch.
+Apply this gate to each proposed starter before adding the lesson to `tools/starters.test.cjs`. The current pilot covers Functions and Their Graphs, Systems of Linear Equations, Production Planning and Control, and Descriptive Statistics. The optional homepage question is controlled separately by `HOME_STARTER_ENABLED`, which defaults to false. Due reviews take priority when the switch is enabled. Guided cases have their own disabled switch.
 
 ## Design and review
 
@@ -15,3 +15,15 @@ Apply this gate to each proposed starter before adding the lesson to `tools/star
 Run `node --test tools/*.test.cjs` and `python -B tools/check_content.py`. Check Easy Level 1 in a fresh browser and on a returning profile. Confirm that a wrong first answer followed by a correct immediate retry leaves one recorded attempt, zero correct, the original due date and no level unlock. A later scheduled review may update item history. It must leave the best full-quiz grade unchanged.
 
 Before wider rollout, use a voluntary, supervised learner test with unseen transfer questions. Record first-attempt accuracy, the distractors chosen, retry success and delayed transfer accuracy separately. Review ambiguous wording and distractors with learners. Report sample sizes and uncertainty. Avoid inferring learning gains from stem counts or retry scores. No telemetry is required.
+
+## 17 December 2026 review
+
+Regenerate the per-topic evidence with `python -B tools/check_content.py --audit > tools/curriculum-audit.csv`. The report uses the actual Study Hub question selector. Each peak is the highest number of first-round questions with identical wording after lowercasing, replacing numbers and collapsing whitespace. Empty peaks mean a reading-only topic. A peak above three triggers editorial review. A peak of one cannot rule out repetitive reasoning.
+
+The first round contains ten Easy items, twenty multiple-choice and five typed Medium items, and thirty typed Hard items. Before this batch, 49 Easy and 19 Hard rounds had a single normalized stem. That narrow measure misses rounds where 29 of 30 prompts use the same template. After the Systems starter, 61 Easy, 65 Medium and 65 Hard rounds exceed the three-use screen. The counts of entirely uniform Easy and Hard rounds are unchanged. The next priority is an application and error-diagnosis set for General Mathematics.
+
+The gate checks all authored quiz IDs, choice uniqueness, response acceptance and ten rounds per difficulty. Separate equations recompute 4,225 numerical keys, their final explanation values and 130 worked results. The comparison allows half a unit in the last displayed decimal for three-place rounding. It never reads the lesson formula as executable code. This tolerance is for editorial checking only. The app still requires the requested rounded value. The 950 paired classifications are compared with their component cases. Fixed reference keys catch unintended changes to the other reviewed items. These checks cannot settle ambiguity or validate every claim. The CSV records a next review for every topic.
+
+Corrections to a worked prompt can change its generated practice, diagnostic and review identifiers. The affected lessons carry exact mappings from generated IDs to the earlier IDs. Check all prior IDs and modes on every content edit. Existing canonical quiz IDs stay fixed. The print check compares titles, headings, objectives, summaries, terms, equations, worked solutions and three selected practice questions with answers. It does not certify all visual rendering.
+
+References for this batch include the [NIST SI tables](https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-4-two-classes-si-units-and-si-prefixes), [OpenStax on collisions](https://openstax.org/books/physics/pages/8-3-elastic-and-inelastic-collisions) and the [IES practice guide](https://ies.ed.gov/ncee/WWC/PracticeGuide/1) on alternating worked solutions and practice. Learning outcomes for HALLWENG users remain unmeasured.

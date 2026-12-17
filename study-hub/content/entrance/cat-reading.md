@@ -76,21 +76,27 @@ worked_problems:
   - Both conditions hold without a repeat visit, so repetition is not logically necessary.
   answer: 'No'
   common_mistakes: A possibility is weaker than a necessary conclusion.
+booklet_quiz: [case-mc-7, case-id-4, challenge-1]
 quiz:
 - id: challenge-1
   type: identification
   difficulty: hard
-  question: The passage reports more morning visits and unchanged distinct weekly visitors. Must some visitor have attended twice that week? Give a one-word answer.
+  question: The passage reports more morning visits and unchanged distinct weekly visitors. Must some visitor have attended twice that week? Give a one-word
+    answer.
   answer: 'No'
-  explanation: Construct a week with ten people attending once each, two in the morning. In the next week let ten people attend once each, five in the morning. Both conditions
-    hold without a repeat visit, so repetition is not logically necessary. A possibility is weaker than a necessary conclusion.
+  explanation: Construct a week with ten people attending once each, two in the morning. In the next week let ten people attend once each, five in the morning.
+    Both conditions hold without a repeat visit, so repetition is not logically necessary. A possibility is weaker than a necessary conclusion.
   variant: true
   concept: Entrance Reading
 - id: case-mc-7
   difficulty: easy
-  question: Which lesson concept best fits this detail? “Exam stress alone produced the observed rise”
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Which lesson concept best fits this detail? “Exam stress alone produced the observed rise”'
   answer: D
-  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence.
+  explanation: The report contains no measure of stress and cannot separate its effect from that of the new hours.
   concept: Unsupported cause
   variant: true
   choices:
@@ -100,17 +106,25 @@ quiz:
   - D. Unsupported cause
 - id: case-id-7
   difficulty: medium
-  question: Name the lesson concept illustrated by “Exam stress alone produced the observed rise”. Use the reference term.
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Name the lesson concept illustrated by “Exam stress alone produced the observed rise”. Use the reference term.'
   answer: Unsupported cause
-  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence.
+  explanation: The report contains no measure of stress and cannot separate its effect from that of the new hours.
   concept: Unsupported cause
   variant: true
   type: identification
 - id: case-mc-0
   difficulty: easy
-  question: Which lesson concept best fits this detail? “The director deferred the permanent change”
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Which lesson concept best fits this detail? “The director deferred the permanent change”'
   answer: D
-  explanation: The defining feature of explicit detail is the following. Information stated directly in the passage.
+  explanation: The last sentence directly reports the director’s decision.
   concept: Explicit detail
   variant: true
   choices:
@@ -120,17 +134,25 @@ quiz:
   - D. Explicit detail
 - id: case-id-0
   difficulty: medium
-  question: Name the lesson concept illustrated by “The director deferred the permanent change”. Use the reference term.
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Name the lesson concept illustrated by “The director deferred the permanent change”. Use the reference term.'
   answer: Explicit detail
-  explanation: The defining feature of explicit detail is the following. Information stated directly in the passage.
+  explanation: The last sentence directly reports the director’s decision.
   concept: Explicit detail
   variant: true
   type: identification
 - id: case-mc-9
   difficulty: easy
-  question: Which lesson concept best fits this detail? “Every library in the country would show the same response”
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Which lesson concept best fits this detail? “Every library in the country would show the same response”'
   answer: B
-  explanation: The defining feature of scope error is the following. Conclusion extending beyond the population or period described.
+  explanation: One library cannot establish a nationwide pattern.
   concept: Scope error
   variant: true
   choices:
@@ -140,17 +162,25 @@ quiz:
   - D. Unsupported cause
 - id: case-id-9
   difficulty: medium
-  question: Name the lesson concept illustrated by “Every library in the country would show the same response”. Use the reference term.
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Name the lesson concept illustrated by “Every library in the country would show the same response”. Use the reference term.'
   answer: Scope error
-  explanation: The defining feature of scope error is the following. Conclusion extending beyond the population or period described.
+  explanation: One library cannot establish a nationwide pattern.
   concept: Scope error
   variant: true
   type: identification
 - id: case-mc-4
   difficulty: easy
-  question: Which lesson concept best fits this detail? “The two measured counts did not both increase”
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Which lesson concept best fits this detail? “The two measured counts did not both increase”'
   answer: B
-  explanation: The defining feature of necessary inference is the following. Conclusion forced by the stated facts.
+  explanation: Only the morning count rose. A constant weekly count rules out both counts increasing.
   concept: Necessary inference
   variant: true
   choices:
@@ -160,17 +190,25 @@ quiz:
   - D. Explicit detail
 - id: case-id-4
   difficulty: medium
-  question: Name the lesson concept illustrated by “The two measured counts did not both increase”. Use the reference term.
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Name the lesson concept illustrated by “The two measured counts did not both increase”. Use the reference term.'
   answer: Necessary inference
-  explanation: The defining feature of necessary inference is the following. Conclusion forced by the stated facts.
+  explanation: Only the morning count rose. A constant weekly count rules out both counts increasing.
   concept: Necessary inference
   variant: true
   type: identification
 - id: case-mc-11
   difficulty: easy
-  question: Which lesson concept best fits this detail? “The same trend is certain every exam week for the next decade”
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Which lesson concept best fits this detail? “The same trend is certain every exam week for the next decade”'
   answer: C
-  explanation: The defining feature of scope error is the following. Conclusion extending beyond the population or period described.
+  explanation: One exam week cannot establish what will happen in ten future years.
   concept: Scope error
   variant: true
   choices:
@@ -180,17 +218,25 @@ quiz:
   - D. Explicit detail
 - id: case-id-11
   difficulty: medium
-  question: Name the lesson concept illustrated by “The same trend is certain every exam week for the next decade”. Use the reference term.
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Name the lesson concept illustrated by “The same trend is certain every exam week for the next decade”. Use the reference term.'
   answer: Scope error
-  explanation: The defining feature of scope error is the following. Conclusion extending beyond the population or period described.
+  explanation: One exam week cannot establish what will happen in ten future years.
   concept: Scope error
   variant: true
   type: identification
 - id: case-mc-10
   difficulty: easy
-  question: Which lesson concept best fits this detail? “All public services will experience the same increase”
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Which lesson concept best fits this detail? “All public services will experience the same increase”'
   answer: C
-  explanation: The defining feature of scope error is the following. Conclusion extending beyond the population or period described.
+  explanation: The evidence covers library visits at a single site. It says nothing about other public services.
   concept: Scope error
   variant: true
   choices:
@@ -200,9 +246,13 @@ quiz:
   - D. Necessary inference
 - id: case-mc-3
   difficulty: easy
-  question: Which lesson concept best fits this detail? “The increase in morning visits did not require an increase in the weekly count of distinct visitors”
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Which lesson concept best fits this detail? “The increase in morning visits did not require an increase in the weekly count of distinct visitors”'
   answer: C
-  explanation: The defining feature of necessary inference is the following. Conclusion forced by the stated facts.
+  explanation: Morning visits went up while the count of different visitors stayed fixed. This example shows that the two counts can move differently.
   concept: Necessary inference
   variant: true
   choices:
@@ -212,9 +262,13 @@ quiz:
   - D. Explicit detail
 - id: case-mc-5
   difficulty: easy
-  question: Which lesson concept best fits this detail? “The decision to make the schedule permanent was still pending”
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Which lesson concept best fits this detail? “The decision to make the schedule permanent was still pending”'
   answer: A
-  explanation: The defining feature of necessary inference is the following. Conclusion forced by the stated facts.
+  explanation: A deferred decision leaves the permanent schedule undecided.
   concept: Necessary inference
   variant: true
   choices:
@@ -224,9 +278,13 @@ quiz:
   - D. Scope error
 - id: case-mc-6
   difficulty: easy
-  question: Which lesson concept best fits this detail? “Opening earlier was the sole cause of increased morning visits”
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Which lesson concept best fits this detail? “Opening earlier was the sole cause of increased morning visits”'
   answer: A
-  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence.
+  explanation: The hours and the exam period changed together. This comparison cannot isolate the effect of earlier opening.
   concept: Unsupported cause
   variant: true
   choices:
@@ -236,9 +294,13 @@ quiz:
   - D. Explicit detail
 - id: case-mc-8
   difficulty: easy
-  question: Which lesson concept best fits this detail? “The director delayed the decision exclusively because of cost”
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Which lesson concept best fits this detail? “The director delayed the decision exclusively because of cost”'
   answer: C
-  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence.
+  explanation: The director gave no reason in this passage. Cost is a guess.
   concept: Unsupported cause
   variant: true
   choices:
@@ -248,9 +310,13 @@ quiz:
   - D. Necessary inference
 - id: case-mc-1
   difficulty: easy
-  question: Which lesson concept best fits this detail? “Morning visits increased during exam week”
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Which lesson concept best fits this detail? “Morning visits increased during exam week”'
   answer: B
-  explanation: The defining feature of explicit detail is the following. Information stated directly in the passage.
+  explanation: The passage states that morning visits increased during exam week.
   concept: Explicit detail
   variant: true
   choices:
@@ -260,9 +326,13 @@ quiz:
   - D. Necessary inference
 - id: case-mc-2
   difficulty: easy
-  question: Which lesson concept best fits this detail? “The number of distinct weekly visitors stayed constant”
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Which lesson concept best fits this detail? “The number of distinct weekly visitors stayed constant”'
   answer: C
-  explanation: The defining feature of explicit detail is the following. Information stated directly in the passage.
+  explanation: The weekly count of different visitors is reported as unchanged.
   concept: Explicit detail
   variant: true
   choices:
@@ -272,11 +342,15 @@ quiz:
   - D. Necessary inference
 - id: contrast-1-3
   difficulty: medium
-  question: Classify both details in order. First, “Morning visits increased during exam week” Second, “The increase in morning visits did not require an increase in the weekly
-    count of distinct visitors”
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “Morning visits increased during exam week” Second, “The increase in morning visits did not require an increase in
+    the weekly count of distinct visitors”'
   answer: A
-  explanation: The defining feature of explicit detail is the following. Information stated directly in the passage. The defining feature of necessary inference is the following.
-    Conclusion forced by the stated facts.
+  explanation: The passage states that morning visits increased during exam week. Morning visits went up while the count of different visitors stayed fixed.
+    This example shows that the two counts can move differently.
   concept: Explicit detail
   variant: true
   choices:
@@ -286,11 +360,15 @@ quiz:
   - D. Necessary inference / Scope error
 - id: contrast-3-7
   difficulty: medium
-  question: Classify both details in order. First, “The increase in morning visits did not require an increase in the weekly count of distinct visitors” Second, “Exam stress
-    alone produced the observed rise”
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “The increase in morning visits did not require an increase in the weekly count of distinct visitors” Second, “Exam
+    stress alone produced the observed rise”'
   answer: B
-  explanation: The defining feature of necessary inference is the following. Conclusion forced by the stated facts. The defining feature of unsupported cause is the following.
-    Explanation asserting causation without adequate evidence.
+  explanation: Morning visits went up while the count of different visitors stayed fixed. This example shows that the two counts can move differently. The report
+    contains no measure of stress and cannot separate its effect from that of the new hours.
   concept: Necessary inference
   variant: true
   choices:
@@ -300,11 +378,15 @@ quiz:
   - D. Explicit detail / Unsupported cause
 - id: contrast-3-8
   difficulty: medium
-  question: Classify both details in order. First, “The increase in morning visits did not require an increase in the weekly count of distinct visitors” Second, “The director
-    delayed the decision exclusively because of cost”
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “The increase in morning visits did not require an increase in the weekly count of distinct visitors” Second, “The
+    director delayed the decision exclusively because of cost”'
   answer: B
-  explanation: The defining feature of necessary inference is the following. Conclusion forced by the stated facts. The defining feature of unsupported cause is the following.
-    Explanation asserting causation without adequate evidence.
+  explanation: Morning visits went up while the count of different visitors stayed fixed. This example shows that the two counts can move differently. The director
+    gave no reason in this passage. Cost is a guess.
   concept: Necessary inference
   variant: true
   choices:
@@ -314,10 +396,14 @@ quiz:
   - D. Necessary inference / Scope error
 - id: contrast-10-1
   difficulty: medium
-  question: Classify both details in order. First, “All public services will experience the same increase” Second, “Morning visits increased during exam week”
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “All public services will experience the same increase” Second, “Morning visits increased during exam week”'
   answer: B
-  explanation: The defining feature of scope error is the following. Conclusion extending beyond the population or period described. The defining feature of explicit detail
-    is the following. Information stated directly in the passage.
+  explanation: The evidence covers library visits at a single site. It says nothing about other public services. The passage states that morning visits increased
+    during exam week.
   concept: Scope error
   variant: true
   choices:
@@ -327,10 +413,14 @@ quiz:
   - D. Explicit detail / Unsupported cause
 - id: contrast-1-7
   difficulty: medium
-  question: Classify both details in order. First, “Morning visits increased during exam week” Second, “Exam stress alone produced the observed rise”
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “Morning visits increased during exam week” Second, “Exam stress alone produced the observed rise”'
   answer: D
-  explanation: The defining feature of explicit detail is the following. Information stated directly in the passage. The defining feature of unsupported cause is the following.
-    Explanation asserting causation without adequate evidence.
+  explanation: The passage states that morning visits increased during exam week. The report contains no measure of stress and cannot separate its effect from
+    that of the new hours.
   concept: Explicit detail
   variant: true
   choices:
@@ -340,10 +430,14 @@ quiz:
   - D. Explicit detail / Unsupported cause
 - id: contrast-0-7
   difficulty: medium
-  question: Classify both details in order. First, “The director deferred the permanent change” Second, “Exam stress alone produced the observed rise”
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “The director deferred the permanent change” Second, “Exam stress alone produced the observed rise”'
   answer: C
-  explanation: The defining feature of explicit detail is the following. Information stated directly in the passage. The defining feature of unsupported cause is the following.
-    Explanation asserting causation without adequate evidence.
+  explanation: The last sentence directly reports the director’s decision. The report contains no measure of stress and cannot separate its effect from that
+    of the new hours.
   concept: Explicit detail
   variant: true
   choices:
@@ -353,10 +447,14 @@ quiz:
   - D. Necessary inference / Explicit detail
 - id: contrast-10-4
   difficulty: medium
-  question: Classify both details in order. First, “All public services will experience the same increase” Second, “The two measured counts did not both increase”
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “All public services will experience the same increase” Second, “The two measured counts did not both increase”'
   answer: B
-  explanation: The defining feature of scope error is the following. Conclusion extending beyond the population or period described. The defining feature of necessary inference
-    is the following. Conclusion forced by the stated facts.
+  explanation: The evidence covers library visits at a single site. It says nothing about other public services. Only the morning count rose. A constant weekly
+    count rules out both counts increasing.
   concept: Scope error
   variant: true
   choices:
@@ -366,11 +464,15 @@ quiz:
   - D. Unsupported cause / Necessary inference
 - id: contrast-3-2
   difficulty: medium
-  question: Classify both details in order. First, “The increase in morning visits did not require an increase in the weekly count of distinct visitors” Second, “The number
-    of distinct weekly visitors stayed constant”
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “The increase in morning visits did not require an increase in the weekly count of distinct visitors” Second, “The
+    number of distinct weekly visitors stayed constant”'
   answer: C
-  explanation: The defining feature of necessary inference is the following. Conclusion forced by the stated facts. The defining feature of explicit detail is the following.
-    Information stated directly in the passage.
+  explanation: Morning visits went up while the count of different visitors stayed fixed. This example shows that the two counts can move differently. The weekly
+    count of different visitors is reported as unchanged.
   concept: Necessary inference
   variant: true
   choices:
@@ -380,11 +482,14 @@ quiz:
   - D. Explicit detail / Unsupported cause
 - id: contrast-11-8
   difficulty: medium
-  question: Classify both details in order. First, “The same trend is certain every exam week for the next decade” Second, “The director delayed the decision exclusively because
-    of cost”
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “The same trend is certain every exam week for the next decade” Second, “The director delayed the decision exclusively
+    because of cost”'
   answer: C
-  explanation: The defining feature of scope error is the following. Conclusion extending beyond the population or period described. The defining feature of unsupported cause
-    is the following. Explanation asserting causation without adequate evidence.
+  explanation: One exam week cannot establish what will happen in ten future years. The director gave no reason in this passage. Cost is a guess.
   concept: Scope error
   variant: true
   choices:
@@ -394,11 +499,15 @@ quiz:
   - D. Necessary inference / Explicit detail
 - id: contrast-3-11
   difficulty: medium
-  question: Classify both details in order. First, “The increase in morning visits did not require an increase in the weekly count of distinct visitors” Second, “The same trend
-    is certain every exam week for the next decade”
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “The increase in morning visits did not require an increase in the weekly count of distinct visitors” Second, “The
+    same trend is certain every exam week for the next decade”'
   answer: B
-  explanation: The defining feature of necessary inference is the following. Conclusion forced by the stated facts. The defining feature of scope error is the following. Conclusion
-    extending beyond the population or period described.
+  explanation: Morning visits went up while the count of different visitors stayed fixed. This example shows that the two counts can move differently. One exam
+    week cannot establish what will happen in ten future years.
   concept: Necessary inference
   variant: true
   choices:
@@ -408,11 +517,14 @@ quiz:
   - D. Unsupported cause / Necessary inference
 - id: contrast-2-8
   difficulty: medium
-  question: Classify both details in order. First, “The number of distinct weekly visitors stayed constant” Second, “The director delayed the decision exclusively because of
-    cost”
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “The number of distinct weekly visitors stayed constant” Second, “The director delayed the decision exclusively because
+    of cost”'
   answer: A
-  explanation: The defining feature of explicit detail is the following. Information stated directly in the passage. The defining feature of unsupported cause is the following.
-    Explanation asserting causation without adequate evidence.
+  explanation: The weekly count of different visitors is reported as unchanged. The director gave no reason in this passage. Cost is a guess.
   concept: Explicit detail
   variant: true
   choices:
@@ -422,11 +534,14 @@ quiz:
   - D. Necessary inference / Scope error
 - id: contrast-5-9
   difficulty: medium
-  question: Classify both details in order. First, “The decision to make the schedule permanent was still pending” Second, “Every library in the country would show the same
-    response”
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “The decision to make the schedule permanent was still pending” Second, “Every library in the country would show the
+    same response”'
   answer: B
-  explanation: The defining feature of necessary inference is the following. Conclusion forced by the stated facts. The defining feature of scope error is the following. Conclusion
-    extending beyond the population or period described.
+  explanation: A deferred decision leaves the permanent schedule undecided. One library cannot establish a nationwide pattern.
   concept: Necessary inference
   variant: true
   choices:
@@ -436,11 +551,14 @@ quiz:
   - D. Explicit detail / Scope error
 - id: contrast-8-5
   difficulty: medium
-  question: Classify both details in order. First, “The director delayed the decision exclusively because of cost” Second, “The decision to make the schedule permanent was
-    still pending”
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “The director delayed the decision exclusively because of cost” Second, “The decision to make the schedule permanent
+    was still pending”'
   answer: C
-  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence. The defining feature of necessary inference
-    is the following. Conclusion forced by the stated facts.
+  explanation: The director gave no reason in this passage. Cost is a guess. A deferred decision leaves the permanent schedule undecided.
   concept: Unsupported cause
   variant: true
   choices:
@@ -450,11 +568,15 @@ quiz:
   - D. Necessary inference / Scope error
 - id: contrast-3-0
   difficulty: medium
-  question: Classify both details in order. First, “The increase in morning visits did not require an increase in the weekly count of distinct visitors” Second, “The director
-    deferred the permanent change”
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “The increase in morning visits did not require an increase in the weekly count of distinct visitors” Second, “The
+    director deferred the permanent change”'
   answer: C
-  explanation: The defining feature of necessary inference is the following. Conclusion forced by the stated facts. The defining feature of explicit detail is the following.
-    Information stated directly in the passage.
+  explanation: Morning visits went up while the count of different visitors stayed fixed. This example shows that the two counts can move differently. The last
+    sentence directly reports the director’s decision.
   concept: Necessary inference
   variant: true
   choices:
@@ -464,10 +586,14 @@ quiz:
   - D. Explicit detail / Necessary inference
 - id: contrast-7-4
   difficulty: medium
-  question: Classify both details in order. First, “Exam stress alone produced the observed rise” Second, “The two measured counts did not both increase”
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “Exam stress alone produced the observed rise” Second, “The two measured counts did not both increase”'
   answer: B
-  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence. The defining feature of necessary inference
-    is the following. Conclusion forced by the stated facts.
+  explanation: The report contains no measure of stress and cannot separate its effect from that of the new hours. Only the morning count rose. A constant weekly
+    count rules out both counts increasing.
   concept: Unsupported cause
   variant: true
   choices:
@@ -477,10 +603,13 @@ quiz:
   - D. Necessary inference / Unsupported cause
 - id: contrast-1-9
   difficulty: medium
-  question: Classify both details in order. First, “Morning visits increased during exam week” Second, “Every library in the country would show the same response”
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “Morning visits increased during exam week” Second, “Every library in the country would show the same response”'
   answer: A
-  explanation: The defining feature of explicit detail is the following. Information stated directly in the passage. The defining feature of scope error is the following. Conclusion
-    extending beyond the population or period described.
+  explanation: The passage states that morning visits increased during exam week. One library cannot establish a nationwide pattern.
   concept: Explicit detail
   variant: true
   choices:
@@ -490,11 +619,15 @@ quiz:
   - D. Explicit detail / Unsupported cause
 - id: contrast-6-3
   difficulty: medium
-  question: Classify both details in order. First, “Opening earlier was the sole cause of increased morning visits” Second, “The increase in morning visits did not require
-    an increase in the weekly count of distinct visitors”
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “Opening earlier was the sole cause of increased morning visits” Second, “The increase in morning visits did not require
+    an increase in the weekly count of distinct visitors”'
   answer: B
-  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence. The defining feature of necessary inference
-    is the following. Conclusion forced by the stated facts.
+  explanation: The hours and the exam period changed together. This comparison cannot isolate the effect of earlier opening. Morning visits went up while the
+    count of different visitors stayed fixed. This example shows that the two counts can move differently.
   concept: Unsupported cause
   variant: true
   choices:
@@ -504,10 +637,14 @@ quiz:
   - D. Scope error / Explicit detail
 - id: contrast-5-2
   difficulty: medium
-  question: Classify both details in order. First, “The decision to make the schedule permanent was still pending” Second, “The number of distinct weekly visitors stayed constant”
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “The decision to make the schedule permanent was still pending” Second, “The number of distinct weekly visitors stayed
+    constant”'
   answer: A
-  explanation: The defining feature of necessary inference is the following. Conclusion forced by the stated facts. The defining feature of explicit detail is the following.
-    Information stated directly in the passage.
+  explanation: A deferred decision leaves the permanent schedule undecided. The weekly count of different visitors is reported as unchanged.
   concept: Necessary inference
   variant: true
   choices:
@@ -517,10 +654,13 @@ quiz:
   - D. Explicit detail / Necessary inference
 - id: contrast-1-5
   difficulty: medium
-  question: Classify both details in order. First, “Morning visits increased during exam week” Second, “The decision to make the schedule permanent was still pending”
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “Morning visits increased during exam week” Second, “The decision to make the schedule permanent was still pending”'
   answer: A
-  explanation: The defining feature of explicit detail is the following. Information stated directly in the passage. The defining feature of necessary inference is the following.
-    Conclusion forced by the stated facts.
+  explanation: The passage states that morning visits increased during exam week. A deferred decision leaves the permanent schedule undecided.
   concept: Explicit detail
   variant: true
   choices:
@@ -530,10 +670,14 @@ quiz:
   - D. Necessary inference / Unsupported cause
 - id: contrast-0-10
   difficulty: medium
-  question: Classify both details in order. First, “The director deferred the permanent change” Second, “All public services will experience the same increase”
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “The director deferred the permanent change” Second, “All public services will experience the same increase”'
   answer: C
-  explanation: The defining feature of explicit detail is the following. Information stated directly in the passage. The defining feature of scope error is the following. Conclusion
-    extending beyond the population or period described.
+  explanation: The last sentence directly reports the director’s decision. The evidence covers library visits at a single site. It says nothing about other public
+    services.
   concept: Explicit detail
   variant: true
   choices:
@@ -543,301 +687,409 @@ quiz:
   - D. Scope error / Unsupported cause
 - id: contrast-6-10
   difficulty: hard
-  question: Classify both details in order. First, “Opening earlier was the sole cause of increased morning visits” Second, “All public services will experience the same increase”
-    Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “Opening earlier was the sole cause of increased morning visits” Second, “All public services will experience the
+    same increase” Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.'
   answer: Unsupported cause / Scope error
-  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence. The defining feature of scope error is
-    the following. Conclusion extending beyond the population or period described.
+  explanation: The hours and the exam period changed together. This comparison cannot isolate the effect of earlier opening. The evidence covers library visits
+    at a single site. It says nothing about other public services.
   concept: Unsupported cause
   variant: true
   type: identification
 - id: contrast-10-7
   difficulty: hard
-  question: Classify both details in order. First, “All public services will experience the same increase” Second, “Exam stress alone produced the observed rise” Use two reference
-    terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “All public services will experience the same increase” Second, “Exam stress alone produced the observed rise” Use
+    two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.'
   answer: Scope error / Unsupported cause
-  explanation: The defining feature of scope error is the following. Conclusion extending beyond the population or period described. The defining feature of unsupported cause
-    is the following. Explanation asserting causation without adequate evidence.
+  explanation: The evidence covers library visits at a single site. It says nothing about other public services. The report contains no measure of stress and
+    cannot separate its effect from that of the new hours.
   concept: Scope error
   variant: true
   type: identification
 - id: contrast-0-8
   difficulty: hard
-  question: Classify both details in order. First, “The director deferred the permanent change” Second, “The director delayed the decision exclusively because of cost” Use
-    two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “The director deferred the permanent change” Second, “The director delayed the decision exclusively because of cost”
+    Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.'
   answer: Explicit detail / Unsupported cause
-  explanation: The defining feature of explicit detail is the following. Information stated directly in the passage. The defining feature of unsupported cause is the following.
-    Explanation asserting causation without adequate evidence.
+  explanation: The last sentence directly reports the director’s decision. The director gave no reason in this passage. Cost is a guess.
   concept: Explicit detail
   variant: true
   type: identification
 - id: contrast-9-2
   difficulty: hard
-  question: Classify both details in order. First, “Every library in the country would show the same response” Second, “The number of distinct weekly visitors stayed constant”
-    Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “Every library in the country would show the same response” Second, “The number of distinct weekly visitors stayed
+    constant” Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.'
   answer: Scope error / Explicit detail
-  explanation: The defining feature of scope error is the following. Conclusion extending beyond the population or period described. The defining feature of explicit detail
-    is the following. Information stated directly in the passage.
+  explanation: One library cannot establish a nationwide pattern. The weekly count of different visitors is reported as unchanged.
   concept: Scope error
   variant: true
   type: identification
 - id: contrast-2-6
   difficulty: hard
-  question: Classify both details in order. First, “The number of distinct weekly visitors stayed constant” Second, “Opening earlier was the sole cause of increased morning
-    visits” Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “The number of distinct weekly visitors stayed constant” Second, “Opening earlier was the sole cause of increased
+    morning visits” Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.'
   answer: Explicit detail / Unsupported cause
-  explanation: The defining feature of explicit detail is the following. Information stated directly in the passage. The defining feature of unsupported cause is the following.
-    Explanation asserting causation without adequate evidence.
+  explanation: The weekly count of different visitors is reported as unchanged. The hours and the exam period changed together. This comparison cannot isolate
+    the effect of earlier opening.
   concept: Explicit detail
   variant: true
   type: identification
 - id: contrast-7-9
   difficulty: hard
-  question: Classify both details in order. First, “Exam stress alone produced the observed rise” Second, “Every library in the country would show the same response” Use two
-    reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “Exam stress alone produced the observed rise” Second, “Every library in the country would show the same response”
+    Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.'
   answer: Unsupported cause / Scope error
-  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence. The defining feature of scope error is
-    the following. Conclusion extending beyond the population or period described.
+  explanation: The report contains no measure of stress and cannot separate its effect from that of the new hours. One library cannot establish a nationwide
+    pattern.
   concept: Unsupported cause
   variant: true
   type: identification
 - id: contrast-7-2
   difficulty: hard
-  question: Classify both details in order. First, “Exam stress alone produced the observed rise” Second, “The number of distinct weekly visitors stayed constant” Use two reference
-    terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “Exam stress alone produced the observed rise” Second, “The number of distinct weekly visitors stayed constant” Use
+    two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.'
   answer: Unsupported cause / Explicit detail
-  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence. The defining feature of explicit detail
-    is the following. Information stated directly in the passage.
+  explanation: The report contains no measure of stress and cannot separate its effect from that of the new hours. The weekly count of different visitors is
+    reported as unchanged.
   concept: Unsupported cause
   variant: true
   type: identification
 - id: contrast-0-9
   difficulty: hard
-  question: Classify both details in order. First, “The director deferred the permanent change” Second, “Every library in the country would show the same response” Use two
-    reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “The director deferred the permanent change” Second, “Every library in the country would show the same response” Use
+    two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.'
   answer: Explicit detail / Scope error
-  explanation: The defining feature of explicit detail is the following. Information stated directly in the passage. The defining feature of scope error is the following. Conclusion
-    extending beyond the population or period described.
+  explanation: The last sentence directly reports the director’s decision. One library cannot establish a nationwide pattern.
   concept: Explicit detail
   variant: true
   type: identification
 - id: contrast-9-3
   difficulty: hard
-  question: Classify both details in order. First, “Every library in the country would show the same response” Second, “The increase in morning visits did not require an increase
-    in the weekly count of distinct visitors” Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “Every library in the country would show the same response” Second, “The increase in morning visits did not require
+    an increase in the weekly count of distinct visitors” Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported
+    cause, Scope error.'
   answer: Scope error / Necessary inference
-  explanation: The defining feature of scope error is the following. Conclusion extending beyond the population or period described. The defining feature of necessary inference
-    is the following. Conclusion forced by the stated facts.
+  explanation: One library cannot establish a nationwide pattern. Morning visits went up while the count of different visitors stayed fixed. This example shows
+    that the two counts can move differently.
   concept: Scope error
   variant: true
   type: identification
 - id: contrast-9-4
   difficulty: hard
-  question: Classify both details in order. First, “Every library in the country would show the same response” Second, “The two measured counts did not both increase” Use two
-    reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “Every library in the country would show the same response” Second, “The two measured counts did not both increase”
+    Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.'
   answer: Scope error / Necessary inference
-  explanation: The defining feature of scope error is the following. Conclusion extending beyond the population or period described. The defining feature of necessary inference
-    is the following. Conclusion forced by the stated facts.
+  explanation: One library cannot establish a nationwide pattern. Only the morning count rose. A constant weekly count rules out both counts increasing.
   concept: Scope error
   variant: true
   type: identification
 - id: contrast-0-5
   difficulty: hard
-  question: Classify both details in order. First, “The director deferred the permanent change” Second, “The decision to make the schedule permanent was still pending” Use
-    two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “The director deferred the permanent change” Second, “The decision to make the schedule permanent was still pending”
+    Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.'
   answer: Explicit detail / Necessary inference
-  explanation: The defining feature of explicit detail is the following. Information stated directly in the passage. The defining feature of necessary inference is the following.
-    Conclusion forced by the stated facts.
+  explanation: The last sentence directly reports the director’s decision. A deferred decision leaves the permanent schedule undecided.
   concept: Explicit detail
   variant: true
   type: identification
 - id: contrast-10-5
   difficulty: hard
-  question: Classify both details in order. First, “All public services will experience the same increase” Second, “The decision to make the schedule permanent was still pending”
-    Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “All public services will experience the same increase” Second, “The decision to make the schedule permanent was still
+    pending” Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.'
   answer: Scope error / Necessary inference
-  explanation: The defining feature of scope error is the following. Conclusion extending beyond the population or period described. The defining feature of necessary inference
-    is the following. Conclusion forced by the stated facts.
+  explanation: The evidence covers library visits at a single site. It says nothing about other public services. A deferred decision leaves the permanent schedule
+    undecided.
   concept: Scope error
   variant: true
   type: identification
 - id: contrast-6-4
   difficulty: hard
-  question: Classify both details in order. First, “Opening earlier was the sole cause of increased morning visits” Second, “The two measured counts did not both increase”
-    Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “Opening earlier was the sole cause of increased morning visits” Second, “The two measured counts did not both increase”
+    Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.'
   answer: Unsupported cause / Necessary inference
-  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence. The defining feature of necessary inference
-    is the following. Conclusion forced by the stated facts.
+  explanation: The hours and the exam period changed together. This comparison cannot isolate the effect of earlier opening. Only the morning count rose. A constant
+    weekly count rules out both counts increasing.
   concept: Unsupported cause
   variant: true
   type: identification
 - id: contrast-8-1
   difficulty: hard
-  question: Classify both details in order. First, “The director delayed the decision exclusively because of cost” Second, “Morning visits increased during exam week” Use two
-    reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “The director delayed the decision exclusively because of cost” Second, “Morning visits increased during exam week”
+    Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.'
   answer: Unsupported cause / Explicit detail
-  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence. The defining feature of explicit detail
-    is the following. Information stated directly in the passage.
+  explanation: The director gave no reason in this passage. Cost is a guess. The passage states that morning visits increased during exam week.
   concept: Unsupported cause
   variant: true
   type: identification
 - id: contrast-4-1
   difficulty: hard
-  question: Classify both details in order. First, “The two measured counts did not both increase” Second, “Morning visits increased during exam week” Use two reference terms
-    separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “The two measured counts did not both increase” Second, “Morning visits increased during exam week” Use two reference
+    terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.'
   answer: Necessary inference / Explicit detail
-  explanation: The defining feature of necessary inference is the following. Conclusion forced by the stated facts. The defining feature of explicit detail is the following.
-    Information stated directly in the passage.
+  explanation: Only the morning count rose. A constant weekly count rules out both counts increasing. The passage states that morning visits increased during
+    exam week.
   concept: Necessary inference
   variant: true
   type: identification
 - id: contrast-0-11
   difficulty: hard
-  question: Classify both details in order. First, “The director deferred the permanent change” Second, “The same trend is certain every exam week for the next decade” Use
-    two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “The director deferred the permanent change” Second, “The same trend is certain every exam week for the next decade”
+    Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.'
   answer: Explicit detail / Scope error
-  explanation: The defining feature of explicit detail is the following. Information stated directly in the passage. The defining feature of scope error is the following. Conclusion
-    extending beyond the population or period described.
+  explanation: The last sentence directly reports the director’s decision. One exam week cannot establish what will happen in ten future years.
   concept: Explicit detail
   variant: true
   type: identification
 - id: contrast-10-2
   difficulty: hard
-  question: Classify both details in order. First, “All public services will experience the same increase” Second, “The number of distinct weekly visitors stayed constant”
-    Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “All public services will experience the same increase” Second, “The number of distinct weekly visitors stayed constant”
+    Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.'
   answer: Scope error / Explicit detail
-  explanation: The defining feature of scope error is the following. Conclusion extending beyond the population or period described. The defining feature of explicit detail
-    is the following. Information stated directly in the passage.
+  explanation: The evidence covers library visits at a single site. It says nothing about other public services. The weekly count of different visitors is reported
+    as unchanged.
   concept: Scope error
   variant: true
   type: identification
 - id: contrast-11-2
   difficulty: hard
-  question: Classify both details in order. First, “The same trend is certain every exam week for the next decade” Second, “The number of distinct weekly visitors stayed constant”
-    Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “The same trend is certain every exam week for the next decade” Second, “The number of distinct weekly visitors stayed
+    constant” Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.'
   answer: Scope error / Explicit detail
-  explanation: The defining feature of scope error is the following. Conclusion extending beyond the population or period described. The defining feature of explicit detail
-    is the following. Information stated directly in the passage.
+  explanation: One exam week cannot establish what will happen in ten future years. The weekly count of different visitors is reported as unchanged.
   concept: Scope error
   variant: true
   type: identification
 - id: contrast-5-11
   difficulty: hard
-  question: Classify both details in order. First, “The decision to make the schedule permanent was still pending” Second, “The same trend is certain every exam week for the
-    next decade” Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “The decision to make the schedule permanent was still pending” Second, “The same trend is certain every exam week
+    for the next decade” Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.'
   answer: Necessary inference / Scope error
-  explanation: The defining feature of necessary inference is the following. Conclusion forced by the stated facts. The defining feature of scope error is the following. Conclusion
-    extending beyond the population or period described.
+  explanation: A deferred decision leaves the permanent schedule undecided. One exam week cannot establish what will happen in ten future years.
   concept: Necessary inference
   variant: true
   type: identification
 - id: contrast-2-4
   difficulty: hard
-  question: Classify both details in order. First, “The number of distinct weekly visitors stayed constant” Second, “The two measured counts did not both increase” Use two
-    reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “The number of distinct weekly visitors stayed constant” Second, “The two measured counts did not both increase” Use
+    two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.'
   answer: Explicit detail / Necessary inference
-  explanation: The defining feature of explicit detail is the following. Information stated directly in the passage. The defining feature of necessary inference is the following.
-    Conclusion forced by the stated facts.
+  explanation: The weekly count of different visitors is reported as unchanged. Only the morning count rose. A constant weekly count rules out both counts increasing.
   concept: Explicit detail
   variant: true
   type: identification
 - id: contrast-7-11
   difficulty: hard
-  question: Classify both details in order. First, “Exam stress alone produced the observed rise” Second, “The same trend is certain every exam week for the next decade” Use
-    two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “Exam stress alone produced the observed rise” Second, “The same trend is certain every exam week for the next decade”
+    Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.'
   answer: Unsupported cause / Scope error
-  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence. The defining feature of scope error is
-    the following. Conclusion extending beyond the population or period described.
+  explanation: The report contains no measure of stress and cannot separate its effect from that of the new hours. One exam week cannot establish what will happen
+    in ten future years.
   concept: Unsupported cause
   variant: true
   type: identification
 - id: contrast-6-9
   difficulty: hard
-  question: Classify both details in order. First, “Opening earlier was the sole cause of increased morning visits” Second, “Every library in the country would show the same
-    response” Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “Opening earlier was the sole cause of increased morning visits” Second, “Every library in the country would show
+    the same response” Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.'
   answer: Unsupported cause / Scope error
-  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence. The defining feature of scope error is
-    the following. Conclusion extending beyond the population or period described.
+  explanation: The hours and the exam period changed together. This comparison cannot isolate the effect of earlier opening. One library cannot establish a nationwide
+    pattern.
   concept: Unsupported cause
   variant: true
   type: identification
 - id: contrast-7-5
   difficulty: hard
-  question: Classify both details in order. First, “Exam stress alone produced the observed rise” Second, “The decision to make the schedule permanent was still pending” Use
-    two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “Exam stress alone produced the observed rise” Second, “The decision to make the schedule permanent was still pending”
+    Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.'
   answer: Unsupported cause / Necessary inference
-  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence. The defining feature of necessary inference
-    is the following. Conclusion forced by the stated facts.
+  explanation: The report contains no measure of stress and cannot separate its effect from that of the new hours. A deferred decision leaves the permanent schedule
+    undecided.
   concept: Unsupported cause
   variant: true
   type: identification
 - id: contrast-4-11
   difficulty: hard
-  question: Classify both details in order. First, “The two measured counts did not both increase” Second, “The same trend is certain every exam week for the next decade” Use
-    two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “The two measured counts did not both increase” Second, “The same trend is certain every exam week for the next decade”
+    Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.'
   answer: Necessary inference / Scope error
-  explanation: The defining feature of necessary inference is the following. Conclusion forced by the stated facts. The defining feature of scope error is the following. Conclusion
-    extending beyond the population or period described.
+  explanation: Only the morning count rose. A constant weekly count rules out both counts increasing. One exam week cannot establish what will happen in ten
+    future years.
   concept: Necessary inference
   variant: true
   type: identification
 - id: contrast-5-6
   difficulty: hard
-  question: Classify both details in order. First, “The decision to make the schedule permanent was still pending” Second, “Opening earlier was the sole cause of increased
-    morning visits” Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “The decision to make the schedule permanent was still pending” Second, “Opening earlier was the sole cause of increased
+    morning visits” Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.'
   answer: Necessary inference / Unsupported cause
-  explanation: The defining feature of necessary inference is the following. Conclusion forced by the stated facts. The defining feature of unsupported cause is the following.
-    Explanation asserting causation without adequate evidence.
+  explanation: A deferred decision leaves the permanent schedule undecided. The hours and the exam period changed together. This comparison cannot isolate the
+    effect of earlier opening.
   concept: Necessary inference
   variant: true
   type: identification
 - id: contrast-6-11
   difficulty: hard
-  question: Classify both details in order. First, “Opening earlier was the sole cause of increased morning visits” Second, “The same trend is certain every exam week for the
-    next decade” Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “Opening earlier was the sole cause of increased morning visits” Second, “The same trend is certain every exam week
+    for the next decade” Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.'
   answer: Unsupported cause / Scope error
-  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence. The defining feature of scope error is
-    the following. Conclusion extending beyond the population or period described.
+  explanation: The hours and the exam period changed together. This comparison cannot isolate the effect of earlier opening. One exam week cannot establish what
+    will happen in ten future years.
   concept: Unsupported cause
   variant: true
   type: identification
 - id: contrast-11-1
   difficulty: hard
-  question: Classify both details in order. First, “The same trend is certain every exam week for the next decade” Second, “Morning visits increased during exam week” Use two
-    reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “The same trend is certain every exam week for the next decade” Second, “Morning visits increased during exam week”
+    Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.'
   answer: Scope error / Explicit detail
-  explanation: The defining feature of scope error is the following. Conclusion extending beyond the population or period described. The defining feature of explicit detail
-    is the following. Information stated directly in the passage.
+  explanation: One exam week cannot establish what will happen in ten future years. The passage states that morning visits increased during exam week.
   concept: Scope error
   variant: true
   type: identification
 - id: contrast-8-9
   difficulty: hard
-  question: Classify both details in order. First, “The director delayed the decision exclusively because of cost” Second, “Every library in the country would show the same
-    response” Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “The director delayed the decision exclusively because of cost” Second, “Every library in the country would show the
+    same response” Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.'
   answer: Unsupported cause / Scope error
-  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence. The defining feature of scope error is
-    the following. Conclusion extending beyond the population or period described.
+  explanation: The director gave no reason in this passage. Cost is a guess. One library cannot establish a nationwide pattern.
   concept: Unsupported cause
   variant: true
   type: identification
 - id: contrast-10-8
   difficulty: hard
-  question: Classify both details in order. First, “All public services will experience the same increase” Second, “The director delayed the decision exclusively because of
-    cost” Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “All public services will experience the same increase” Second, “The director delayed the decision exclusively because
+    of cost” Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.'
   answer: Scope error / Unsupported cause
-  explanation: The defining feature of scope error is the following. Conclusion extending beyond the population or period described. The defining feature of unsupported cause
-    is the following. Explanation asserting causation without adequate evidence.
+  explanation: The evidence covers library visits at a single site. It says nothing about other public services. The director gave no reason in this passage.
+    Cost is a guess.
   concept: Scope error
   variant: true
   type: identification
 - id: contrast-8-4
   difficulty: hard
-  question: Classify both details in order. First, “The director delayed the decision exclusively because of cost” Second, “The two measured counts did not both increase” Use
-    two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.
+  question: 'A library opened earlier during exam week. Morning visits increased. The number of distinct weekly visitors stayed constant. The director deferred
+    the permanent change.
+
+
+    Classify both details in order. First, “The director delayed the decision exclusively because of cost” Second, “The two measured counts did not both increase”
+    Use two reference terms separated by / . Choose from Explicit detail, Necessary inference, Unsupported cause, Scope error.'
   answer: Unsupported cause / Necessary inference
-  explanation: The defining feature of unsupported cause is the following. Explanation asserting causation without adequate evidence. The defining feature of necessary inference
-    is the following. Conclusion forced by the stated facts.
+  explanation: The director gave no reason in this passage. Cost is a guess. Only the morning count rose. A constant weekly count rules out both counts increasing.
   concept: Unsupported cause
   variant: true
   type: identification
@@ -847,20 +1099,20 @@ contexts:
 - review_college
 capabilities:
   assessments: true
-version: 2026.12.16-r4
+version: 2026.12.17-r5
 curriculum_code: HALLWENG independent review
 semester: Flexible review
 minutes: 14
 prerequisites:
 - reading-writing
 verified_by: HALLWENG
-last_verified: '2026-12-16'
+last_verified: '2026-12-17'
 verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
 sources:
 - https://upcat.up.edu.ph/htmls/aboutupcat.html
 - HALLWENG original examples and exercises
 license: CC BY-NC-SA 4.0
-changelog: New worked analysis and transfer examples
+changelog: Included the source passage and claim-specific feedback in reading assessments
 ---
 
 ## The tempting conclusion about shorter lines

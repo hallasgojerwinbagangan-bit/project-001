@@ -11,7 +11,7 @@ prerequisites:
 - physics-newtons-laws-fbd
 - physics-work-energy-power
 - math-trigonometry
-last_verified: '2026-12-16'
+last_verified: '2026-12-17'
 verified_by: HALLWENG
 license: CC BY-NC-SA 4.0
 sources:
@@ -49,6 +49,25 @@ key_terms:
   definition: Force exerted by a support to constrain motion. Its value follows from equilibrium and the type of contact assumed.
 - term: Static equilibrium
   definition: State in which a body remains at rest with zero resultant force and zero resultant torque. A zero torque alone permits translation.
+legacy_item_ids:
+  derived-quiz-medium-1165fbq: derived-quiz-medium-qzw6
+  derived-quiz-medium-j49se7: derived-quiz-medium-1vfefa7
+  derived-quiz-hard-1c96tnt: derived-quiz-hard-16erzk9
+  derived-practice-easy-1vouf8t: derived-practice-easy-1tuhqbx
+  derived-practice-medium-1vouf8t: derived-practice-medium-1tuhqbx
+  derived-practice-hard-1vouf8t: derived-practice-hard-1tuhqbx
+  derived-spot-easy-8em598: derived-spot-easy-1t83th8
+  derived-spot-medium-pzcz63: derived-spot-medium-9vxywb
+  derived-spot-hard-yy878y: derived-spot-hard-io3ogi
+  derived-quiz-medium-s4qyxp: derived-quiz-medium-1irv22l
+  derived-quiz-medium-18nsijz: derived-quiz-medium-j5azbj
+  derived-quiz-hard-54v7qa: derived-quiz-hard-vg69z6
+  derived-practice-easy-6gouhp: derived-practice-easy-1l4pwe5
+  derived-practice-medium-6gouhp: derived-practice-medium-1l4pwe5
+  derived-practice-hard-6gouhp: derived-practice-hard-1l4pwe5
+  derived-spot-easy-14b88lo: derived-spot-easy-1c9itf0
+  derived-spot-medium-j59ssb: derived-spot-medium-1gy32sb
+  derived-spot-hard-t748ea: derived-spot-hard-mhriaq
 quiz:
 - id: q1
   difficulty: easy
@@ -854,7 +873,7 @@ worked_problems:
 
     '
 - id: case-1
-  problem: Find the magnitude of torque in N m. Force in n = 6. Perpendicular arm in m = 3.
+  problem: Find the magnitude of torque in N m. Force in N = 6. Perpendicular arm in m = 3.
   given: x = 6, y = 3
   required: magnitude of torque in N m
   steps:
@@ -865,7 +884,7 @@ worked_problems:
   answer: '18'
   common_mistakes: The full radial distance works only when the force is perpendicular to the radius.
 - id: case-2
-  problem: Find the magnitude of torque in N m. Force in n = 4. Perpendicular arm in m = 5.
+  problem: Find the magnitude of torque in N m. Force in N = 4. Perpendicular arm in m = 5.
   given: x = 4, y = 5
   required: magnitude of torque in N m
   steps:
@@ -883,12 +902,12 @@ contexts:
 - college_broad
 capabilities:
   assessments: true
-version: 2026.12.16-r4
+version: 2026.12.17-r5
 curriculum_code: HALLWENG independent review
 semester: Flexible review
 minutes: 18
 verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
-changelog: Extended applications, reasoning and glossary
+changelog: Corrected case-sensitive notation in two worked examples
 ---
 
 ## Overview

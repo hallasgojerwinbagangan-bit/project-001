@@ -26,7 +26,7 @@ key_terms:
   definition: Passage of wave energy into a second region.
 worked_problems:
 - id: case-1
-  problem: Find the wave speed in m/s. Frequency in hz = 6. Wavelength in m = 3.
+  problem: Find the wave speed in m/s. Frequency in Hz = 6. Wavelength in m = 3.
   given: x = 6, y = 3
   required: wave speed in m/s
   steps:
@@ -37,7 +37,7 @@ worked_problems:
   answer: '18'
   common_mistakes: Frequency and wavelength adjust together at fixed speed. Amplitude is a different property.
 - id: case-2
-  problem: Find the wave speed in m/s. Frequency in hz = 4. Wavelength in m = 5.
+  problem: Find the wave speed in m/s. Frequency in Hz = 4. Wavelength in m = 5.
   given: x = 4, y = 5
   required: wave speed in m/s
   steps:
@@ -58,6 +58,25 @@ worked_problems:
   - Divide 9 m/s by 3 cycles/s.
   answer: '3'
   common_mistakes: Retaining wavelength would change frequency.
+legacy_item_ids:
+  derived-quiz-medium-12y4k0f: derived-quiz-medium-wuyijz
+  derived-quiz-medium-1yxbhs9: derived-quiz-medium-1jvcfu1
+  derived-quiz-hard-ou02ux: derived-quiz-hard-1q67snt
+  derived-practice-easy-1proqey: derived-practice-easy-w9efq2
+  derived-practice-medium-1proqey: derived-practice-medium-w9efq2
+  derived-practice-hard-1proqey: derived-practice-hard-w9efq2
+  derived-spot-easy-9d3ohv: derived-spot-easy-1mtjkf7
+  derived-spot-medium-16ffnik: derived-spot-medium-1i5e7g
+  derived-spot-hard-lbvfc5: derived-spot-hard-4jc05h
+  derived-quiz-medium-4hoau4: derived-quiz-medium-g8okqk
+  derived-quiz-medium-10dn2s1: derived-quiz-medium-gpaqpd
+  derived-quiz-hard-1a0fonq: derived-quiz-hard-t8aovq
+  derived-practice-easy-19snxma: derived-practice-easy-59tck2
+  derived-practice-medium-19snxma: derived-practice-medium-59tck2
+  derived-practice-hard-19snxma: derived-practice-hard-59tck2
+  derived-spot-easy-1tqy2sr: derived-spot-easy-14zd7rf
+  derived-spot-medium-10gr7v8: derived-spot-medium-1aqcgok
+  derived-spot-hard-ajeerh: derived-spot-hard-6mrbq5
 quiz:
 - id: challenge-1
   type: identification
@@ -770,20 +789,20 @@ contexts:
 - senior_high
 capabilities:
   assessments: true
-version: 2026.12.16-r4
+version: 2026.12.17-r5
 curriculum_code: DepEd SHS · subject crosswalk
 semester: Flexible review
 minutes: 12
 prerequisites:
 - math-functions
 verified_by: HALLWENG
-last_verified: '2026-12-16'
+last_verified: '2026-12-17'
 verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
 sources:
 - https://www.deped.gov.ph/wp-content/uploads/5_4_2026_SSHS-Key-Features.pdf
 - HALLWENG original examples and exercises
 license: CC BY-NC-SA 4.0
-changelog: New worked analysis and transfer examples
+changelog: Corrected case-sensitive notation in two worked examples
 ---
 
 ## Follow one crest through two media

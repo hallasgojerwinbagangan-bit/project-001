@@ -1,7 +1,7 @@
 ID,Track,Revision,Words before,Words after,Terms before,Terms after
 math-functions,Core,Core extension,1181,1567,5,8
 math-quadratics,Core,Core extension,1128,1479,5,8
-math-systems-linear,Core,Core extension,1087,1455,5,8
+math-systems-linear,Core,Core extension,1087,1447,5,8
 math-trigonometry,Core,Core extension,1198,1538,5,8
 math-limits-derivatives,Core,Core extension,1127,1461,5,8
 stats-descriptive,Core,Core extension,1197,1576,5,8
@@ -22,7 +22,7 @@ physical-science,STEM,Study module,656,596,3,6
 precalculus,STEM,Study module,661,611,3,6
 basic-calculus,STEM,Study module,780,690,3,6
 biology-1,STEM,Study module,709,642,3,6
-biology-2,STEM,Study module,728,660,3,6
+biology-2,STEM,Study module,728,666,3,6
 physics-1,STEM,Study module,676,610,3,6
 physics-2,STEM,Study module,666,593,3,6
 chemistry-1,STEM,Study module,678,639,3,6
@@ -33,7 +33,7 @@ empowerment-tech,TVL,Study module,634,564,3,6
 ict,TVL,Study module,715,645,3,6
 home-economics,TVL,Study module,709,638,3,6
 agri-fishery,TVL,Study module,663,579,3,6
-industrial-arts,TVL,Study module,697,619,3,6
+industrial-arts,TVL,Study module,697,615,3,6
 calculus-1,BSIE,Study module,745,702,3,6
 calculus-2,BSIE,Study module,765,685,3,6
 physics-engineers,BSIE,Study module,669,604,3,6

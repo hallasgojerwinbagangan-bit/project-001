@@ -1,4 +1,5 @@
 from pathlib import Path
+from editorial import print_questions
 from datetime import date
 from reportlab import rl_config
 
@@ -158,10 +159,7 @@ def book(e):
                 ),
             ]
         )
-        checks = [
-            next(i for i in m["quiz"] if i["difficulty"] == d and i.get("variant"))
-            for d in ["easy", "medium", "hard"]
-        ]
+        checks = print_questions(m)
         for i, q in enumerate(checks):
             story.append(
                 KeepTogether(

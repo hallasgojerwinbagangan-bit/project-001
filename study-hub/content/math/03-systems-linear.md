@@ -10,7 +10,7 @@ objectives:
 - Classify a changing pair of production constraints and recover an integer solution from a feasible segment.
 prerequisites:
 - math-functions
-last_verified: '2026-12-16'
+last_verified: '2026-12-17'
 verified_by: HALLWENG
 license: CC BY-NC-SA 4.0
 sources:
@@ -45,6 +45,27 @@ key_terms:
   definition: A leading nonzero entry used to eliminate a variable from other rows. An absent pivot can leave a variable free when the system remains consistent.
 - term: Free variable
   definition: A variable whose value may be chosen within applicable restrictions after elimination. Other variables can depend on that choice.
+legacy_item_ids:
+  derived-quiz-medium-1v4k50w: derived-quiz-medium-12w3ioi
+  derived-quiz-medium-1u8c72d: derived-quiz-medium-n8l9gy
+  derived-quiz-medium-11kclbc: derived-quiz-medium-ghe5um
+  derived-quiz-hard-18ctquj: derived-quiz-hard-pmm9bw
+  derived-practice-easy-uc3so5: derived-practice-easy-1r9wzxc
+  derived-practice-medium-uc3so5: derived-practice-medium-1r9wzxc
+  derived-practice-hard-uc3so5: derived-practice-hard-1r9wzxc
+  derived-spot-easy-m6csp0: derived-spot-easy-c7wl5
+  derived-spot-medium-18vy703: derived-spot-medium-116dfjy
+  derived-spot-hard-mdlhsa: derived-spot-hard-pen7vf
+  derived-quiz-medium-1ks2rjz: derived-quiz-medium-p2rzjw
+  derived-quiz-medium-15divs4: derived-quiz-medium-s8ekka
+  derived-quiz-hard-d0hswd: derived-quiz-hard-20pobu
+  derived-practice-easy-4hhtx5: derived-practice-easy-lynsc4
+  derived-practice-medium-4hhtx5: derived-practice-medium-lynsc4
+  derived-practice-hard-4hhtx5: derived-practice-hard-lynsc4
+  derived-spot-easy-5k3nqw: derived-spot-easy-1ftvdm5
+  derived-spot-medium-140uagv: derived-spot-medium-f852qy
+  derived-spot-hard-10rhjrq: derived-spot-hard-4f9znr
+booklet_quiz: [starter-4, q3, model-36]
 quiz:
 - id: q1
   difficulty: easy
@@ -81,10 +102,8 @@ quiz:
   - C. x = 4, y = 4/3
   - D. x = 3, y = 3
   answer: A
-  explanation: 'A is correct because from the second equation x = y + 1; substituting gives 2(y + 1) + 3y = 12, so 5y = 10, y = 2, x = 3. B fails the second equation. C fails
-    the first equation. D gives 2(3) + 3(3) = 15, not 12.
-
-    '
+  explanation: Substituting x = y + 1 gives 5y + 2 = 12, so y = 2 and x = 3. Check both equations. Choice C satisfies the first equation but gives
+    4 − 4/3 = 8/3 in the second, where the difference must be 1. B gives a difference of −1 and D gives 0.
 - id: q4
   difficulty: medium
   question: Classify the system y = 2x + 1 and y = 2x - 3.
@@ -100,17 +119,15 @@ quiz:
     '
 - id: q5
   difficulty: medium
-  question: A system has infinitely many solutions. Which statement must be true?
+  question: A system representing two lines in the plane has infinitely many real solutions. What follows?
   choices:
-  - A. The equations represent distinct parallel lines.
-  - B. The equations represent the same line (or planes that coincide).
-  - C. The determinant must be nonzero.
-  - D. The system has exactly one point of intersection.
+  - A. The lines are distinct and parallel.
+  - B. Both equations describe the same line.
+  - C. The coefficient determinant is nonzero.
+  - D. There is exactly one intersection.
   answer: B
-  explanation: 'B is correct because infinitely many solutions occur when the equations are dependent and describe the same geometric set. A describes an inconsistent system.
-    C contradicts dependence. D describes an independent consistent system.
-
-    '
+  explanation: Two distinct lines in a plane share at most one point. Infinitely many shared points mean the lines coincide. A zero determinant alone would also allow
+    distinct parallel lines.
 - id: q6
   difficulty: hard
   question: Tickets cost 50 pesos for students and 80 pesos for adults. A group of 10 people pays 620 pesos. How many students and adults are there?
@@ -126,7 +143,7 @@ quiz:
     '
 - id: model-1
   difficulty: easy
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. Use x = 2 and y = 2. Choose the best answer. Round to three decimal places if needed.
+  question: Find the value of 3a. Use a + b = x and a − 2b = y. Use x = 2 and y = 2. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Elimination. R = 2 × x+y. 2 × 2+2 = 6
   concept: Elimination
@@ -138,7 +155,7 @@ quiz:
   - D. 10
 - id: model-2
   difficulty: easy
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. Use x = 3 and y = 1. Choose the best answer. Round to three decimal places if needed.
+  question: Find the value of 3a. Use a + b = x and a − 2b = y. Use x = 3 and y = 1. Choose the best answer. Round to three decimal places if needed.
   answer: A
   explanation: Elimination. R = 2 × x+y. 2 × 3+1 = 7
   concept: Elimination
@@ -150,7 +167,7 @@ quiz:
   - D. 9
 - id: model-3
   difficulty: easy
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. Use x = 4 and y = 6. Choose the best answer. Round to three decimal places if needed.
+  question: Find the value of 3a. Use a + b = x and a − 2b = y. Use x = 4 and y = 6. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Elimination. R = 2 × x+y. 2 × 4+6 = 14
   concept: Elimination
@@ -162,7 +179,7 @@ quiz:
   - D. 24
 - id: model-4
   difficulty: easy
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. Use x = 7 and y = 4. Choose the best answer. Round to three decimal places if needed.
+  question: Find the value of 3a. Use a + b = x and a − 2b = y. Use x = 7 and y = 4. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Elimination. R = 2 × x+y. 2 × 7+4 = 18
   concept: Elimination
@@ -174,7 +191,7 @@ quiz:
   - D. 15
 - id: model-5
   difficulty: easy
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. Use x = 8 and y = 2. Choose the best answer. Round to three decimal places if needed.
+  question: Find the value of 3a. Use a + b = x and a − 2b = y. Use x = 8 and y = 2. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Elimination. R = 2 × x+y. 2 × 8+2 = 18
   concept: Elimination
@@ -186,7 +203,7 @@ quiz:
   - D. 12
 - id: model-6
   difficulty: easy
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. Use x = 2 and y = 8. Choose the best answer. Round to three decimal places if needed.
+  question: Find the value of 3a. Use a + b = x and a − 2b = y. Use x = 2 and y = 8. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Elimination. R = 2 × x+y. 2 × 2+8 = 12
   concept: Elimination
@@ -198,7 +215,7 @@ quiz:
   - D. 12
 - id: model-7
   difficulty: easy
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. Use x = 9 and y = 9. Choose the best answer. Round to three decimal places if needed.
+  question: Find the value of 3a. Use a + b = x and a − 2b = y. Use x = 9 and y = 9. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Elimination. R = 2 × x+y. 2 × 9+9 = 27
   concept: Elimination
@@ -210,7 +227,7 @@ quiz:
   - D. 81
 - id: model-8
   difficulty: easy
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. Use x = 2 and y = 4. Choose the best answer. Round to three decimal places if needed.
+  question: Find the value of 3a. Use a + b = x and a − 2b = y. Use x = 2 and y = 4. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Elimination. R = 2 × x+y. 2 × 2+4 = 8
   concept: Elimination
@@ -222,7 +239,7 @@ quiz:
   - D. 6
 - id: model-9
   difficulty: easy
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. Use x = 9 and y = 7. Choose the best answer. Round to three decimal places if needed.
+  question: Find the value of 3a. Use a + b = x and a − 2b = y. Use x = 9 and y = 7. Choose the best answer. Round to three decimal places if needed.
   answer: B
   explanation: Elimination. R = 2 × x+y. 2 × 9+7 = 25
   concept: Elimination
@@ -234,7 +251,7 @@ quiz:
   - D. 29
 - id: model-10
   difficulty: easy
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. Use x = 3 and y = 7. Choose the best answer. Round to three decimal places if needed.
+  question: Find the value of 3a. Use a + b = x and a − 2b = y. Use x = 3 and y = 7. Choose the best answer. Round to three decimal places if needed.
   answer: D
   explanation: Elimination. R = 2 × x+y. 2 × 3+7 = 13
   concept: Elimination
@@ -246,7 +263,7 @@ quiz:
   - D. 13
 - id: model-11
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 4. The original x of 6 was two units too high. Use the corrected x. Choose the best
+  question: Find the value of 3a. Use a + b = x and a − 2b = y. The recorded y is 4. The original x of 6 was two units too high. Use the corrected x. Choose the best
     answer. Round to three decimal places if needed.
   answer: D
   explanation: Elimination. R = 2 × x+y. Correct x to 6 − 2 = 4. Then 2 × 4+4 = 12.
@@ -259,7 +276,7 @@ quiz:
   - D. 12
 - id: model-12
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 6. The original x of 7 was two units too high. Use the corrected x. Choose the best
+  question: Find the value of 3a. Use a + b = x and a − 2b = y. The recorded y is 6. The original x of 7 was two units too high. Use the corrected x. Choose the best
     answer. Round to three decimal places if needed.
   answer: D
   explanation: Elimination. R = 2 × x+y. Correct x to 7 − 2 = 5. Then 2 × 5+6 = 16.
@@ -272,7 +289,7 @@ quiz:
   - D. 16
 - id: model-13
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 7. The original x of 9 was two units too high. Use the corrected x. Choose the best
+  question: Find the value of 3a. Use a + b = x and a − 2b = y. The recorded y is 7. The original x of 9 was two units too high. Use the corrected x. Choose the best
     answer. Round to three decimal places if needed.
   answer: D
   explanation: Elimination. R = 2 × x+y. Correct x to 9 − 2 = 7. Then 2 × 7+7 = 21.
@@ -285,7 +302,7 @@ quiz:
   - D. 21
 - id: model-14
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 4. The original x of 5 was two units too high. Use the corrected x. Choose the best
+  question: Find the value of 3a. Use a + b = x and a − 2b = y. The recorded y is 4. The original x of 5 was two units too high. Use the corrected x. Choose the best
     answer. Round to three decimal places if needed.
   answer: A
   explanation: Elimination. R = 2 × x+y. Correct x to 5 − 2 = 3. Then 2 × 3+4 = 10.
@@ -298,7 +315,7 @@ quiz:
   - D. 11
 - id: model-15
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 1. The original x of 9 was two units too high. Use the corrected x. Choose the best
+  question: Find the value of 3a. Use a + b = x and a − 2b = y. The recorded y is 1. The original x of 9 was two units too high. Use the corrected x. Choose the best
     answer. Round to three decimal places if needed.
   answer: C
   explanation: Elimination. R = 2 × x+y. Correct x to 9 − 2 = 7. Then 2 × 7+1 = 15.
@@ -311,7 +328,7 @@ quiz:
   - D. 19
 - id: model-16
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 6. The original x of 8 was two units too high. Use the corrected x. Choose the best
+  question: Find the value of 3a. Use a + b = x and a − 2b = y. The recorded y is 6. The original x of 8 was two units too high. Use the corrected x. Choose the best
     answer. Round to three decimal places if needed.
   answer: B
   explanation: Elimination. R = 2 × x+y. Correct x to 8 − 2 = 6. Then 2 × 6+6 = 18.
@@ -324,7 +341,7 @@ quiz:
   - D. 12
 - id: model-17
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 9. The original x of 5 was two units too high. Use the corrected x. Choose the best
+  question: Find the value of 3a. Use a + b = x and a − 2b = y. The recorded y is 9. The original x of 5 was two units too high. Use the corrected x. Choose the best
     answer. Round to three decimal places if needed.
   answer: D
   explanation: Elimination. R = 2 × x+y. Correct x to 5 − 2 = 3. Then 2 × 3+9 = 15.
@@ -337,7 +354,7 @@ quiz:
   - D. 15
 - id: model-18
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 9. The original x of 7 was two units too high. Use the corrected x. Choose the best
+  question: Find the value of 3a. Use a + b = x and a − 2b = y. The recorded y is 9. The original x of 7 was two units too high. Use the corrected x. Choose the best
     answer. Round to three decimal places if needed.
   answer: B
   explanation: Elimination. R = 2 × x+y. Correct x to 7 − 2 = 5. Then 2 × 5+9 = 19.
@@ -350,7 +367,7 @@ quiz:
   - D. 45
 - id: model-19
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 5. The original x of 4 was two units too high. Use the corrected x. Choose the best
+  question: Find the value of 3a. Use a + b = x and a − 2b = y. The recorded y is 5. The original x of 4 was two units too high. Use the corrected x. Choose the best
     answer. Round to three decimal places if needed.
   answer: C
   explanation: Elimination. R = 2 × x+y. Correct x to 4 − 2 = 2. Then 2 × 2+5 = 9.
@@ -363,7 +380,7 @@ quiz:
   - D. 10
 - id: model-20
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 6. The original x of 3 was two units too high. Use the corrected x. Choose the best
+  question: Find the value of 3a. Use a + b = x and a − 2b = y. The recorded y is 6. The original x of 3 was two units too high. Use the corrected x. Choose the best
     answer. Round to three decimal places if needed.
   answer: B
   explanation: Elimination. R = 2 × x+y. Correct x to 3 − 2 = 1. Then 2 × 1+6 = 8.
@@ -376,7 +393,7 @@ quiz:
   - D. 13
 - id: model-21
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 4. The original x of 10 was two units too high. Use the corrected x. Choose the best
+  question: Find the value of 3a. Use a + b = x and a − 2b = y. The recorded y is 4. The original x of 10 was two units too high. Use the corrected x. Choose the best
     answer. Round to three decimal places if needed.
   answer: D
   explanation: Elimination. R = 2 × x+y. Correct x to 10 − 2 = 8. Then 2 × 8+4 = 20.
@@ -389,7 +406,7 @@ quiz:
   - D. 20
 - id: model-22
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 3. The original x of 10 was two units too high. Use the corrected x. Choose the best
+  question: Find the value of 3a. Use a + b = x and a − 2b = y. The recorded y is 3. The original x of 10 was two units too high. Use the corrected x. Choose the best
     answer. Round to three decimal places if needed.
   answer: A
   explanation: Elimination. R = 2 × x+y. Correct x to 10 − 2 = 8. Then 2 × 8+3 = 19.
@@ -402,7 +419,7 @@ quiz:
   - D. 11
 - id: model-23
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 7. The original x of 7 was two units too high. Use the corrected x. Choose the best
+  question: Find the value of 3a. Use a + b = x and a − 2b = y. The recorded y is 7. The original x of 7 was two units too high. Use the corrected x. Choose the best
     answer. Round to three decimal places if needed.
   answer: D
   explanation: Elimination. R = 2 × x+y. Correct x to 7 − 2 = 5. Then 2 × 5+7 = 17.
@@ -415,7 +432,7 @@ quiz:
   - D. 17
 - id: model-24
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 1. The original x of 3 was two units too high. Use the corrected x. Choose the best
+  question: Find the value of 3a. Use a + b = x and a − 2b = y. The recorded y is 1. The original x of 3 was two units too high. Use the corrected x. Choose the best
     answer. Round to three decimal places if needed.
   answer: C
   explanation: Elimination. R = 2 × x+y. Correct x to 3 − 2 = 1. Then 2 × 1+1 = 3.
@@ -428,7 +445,7 @@ quiz:
   - D. 4
 - id: model-25
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 5. The original x of 11 was two units too high. Use the corrected x. Choose the best
+  question: Find the value of 3a. Use a + b = x and a − 2b = y. The recorded y is 5. The original x of 11 was two units too high. Use the corrected x. Choose the best
     answer. Round to three decimal places if needed.
   answer: D
   explanation: Elimination. R = 2 × x+y. Correct x to 11 − 2 = 9. Then 2 × 9+5 = 23.
@@ -441,7 +458,7 @@ quiz:
   - D. 23
 - id: model-26
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 2. The original x of 3 was two units too high. Use the corrected x. Choose the best
+  question: Find the value of 3a. Use a + b = x and a − 2b = y. The recorded y is 2. The original x of 3 was two units too high. Use the corrected x. Choose the best
     answer. Round to three decimal places if needed.
   answer: A
   explanation: Elimination. R = 2 × x+y. Correct x to 3 − 2 = 1. Then 2 × 1+2 = 4.
@@ -454,7 +471,7 @@ quiz:
   - D. 8
 - id: model-27
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 8. The original x of 3 was two units too high. Use the corrected x. Choose the best
+  question: Find the value of 3a. Use a + b = x and a − 2b = y. The recorded y is 8. The original x of 3 was two units too high. Use the corrected x. Choose the best
     answer. Round to three decimal places if needed.
   answer: D
   explanation: Elimination. R = 2 × x+y. Correct x to 3 − 2 = 1. Then 2 × 1+8 = 10.
@@ -467,7 +484,7 @@ quiz:
   - D. 10
 - id: model-28
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 4. The original x of 7 was two units too high. Use the corrected x. Choose the best
+  question: Find the value of 3a. Use a + b = x and a − 2b = y. The recorded y is 4. The original x of 7 was two units too high. Use the corrected x. Choose the best
     answer. Round to three decimal places if needed.
   answer: C
   explanation: Elimination. R = 2 × x+y. Correct x to 7 − 2 = 5. Then 2 × 5+4 = 14.
@@ -480,7 +497,7 @@ quiz:
   - D. 13
 - id: model-29
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 5. The original x of 7 was two units too high. Use the corrected x. Choose the best
+  question: Find the value of 3a. Use a + b = x and a − 2b = y. The recorded y is 5. The original x of 7 was two units too high. Use the corrected x. Choose the best
     answer. Round to three decimal places if needed.
   answer: B
   explanation: Elimination. R = 2 × x+y. Correct x to 7 − 2 = 5. Then 2 × 5+5 = 15.
@@ -493,7 +510,7 @@ quiz:
   - D. 25
 - id: model-30
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 5. The original x of 10 was two units too high. Use the corrected x. Choose the best
+  question: Find the value of 3a. Use a + b = x and a − 2b = y. The recorded y is 5. The original x of 10 was two units too high. Use the corrected x. Choose the best
     answer. Round to three decimal places if needed.
   answer: D
   explanation: Elimination. R = 2 × x+y. Correct x to 10 − 2 = 8. Then 2 × 8+5 = 21.
@@ -506,7 +523,7 @@ quiz:
   - D. 21
 - id: model-31
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 6. The original x of 5 was two units too high. Use the corrected x. Give the number
+  question: Find the value of 3a. Use a + b = x and a − 2b = y. The recorded y is 6. The original x of 5 was two units too high. Use the corrected x. Give the number
     only, rounded to three decimal places if needed.
   answer: '12'
   explanation: Elimination. R = 2 × x+y. Correct x to 5 − 2 = 3. Then 2 × 3+6 = 12.
@@ -515,7 +532,7 @@ quiz:
   type: identification
 - id: model-32
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 6. The original x of 11 was two units too high. Use the corrected x. Give the number
+  question: Find the value of 3a. Use a + b = x and a − 2b = y. The recorded y is 6. The original x of 11 was two units too high. Use the corrected x. Give the number
     only, rounded to three decimal places if needed.
   answer: '24'
   explanation: Elimination. R = 2 × x+y. Correct x to 11 − 2 = 9. Then 2 × 9+6 = 24.
@@ -524,7 +541,7 @@ quiz:
   type: identification
 - id: model-33
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 5. The original x of 9 was two units too high. Use the corrected x. Give the number
+  question: Find the value of 3a. Use a + b = x and a − 2b = y. The recorded y is 5. The original x of 9 was two units too high. Use the corrected x. Give the number
     only, rounded to three decimal places if needed.
   answer: '19'
   explanation: Elimination. R = 2 × x+y. Correct x to 9 − 2 = 7. Then 2 × 7+5 = 19.
@@ -533,7 +550,7 @@ quiz:
   type: identification
 - id: model-34
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 5. The original x of 5 was two units too high. Use the corrected x. Give the number
+  question: Find the value of 3a. Use a + b = x and a − 2b = y. The recorded y is 5. The original x of 5 was two units too high. Use the corrected x. Give the number
     only, rounded to three decimal places if needed.
   answer: '11'
   explanation: Elimination. R = 2 × x+y. Correct x to 5 − 2 = 3. Then 2 × 3+5 = 11.
@@ -542,7 +559,7 @@ quiz:
   type: identification
 - id: model-35
   difficulty: medium
-  question: Find the value of 3a. x = total in a+b=. y = value in a−2b=. The recorded y is 7. The original x of 10 was two units too high. Use the corrected x. Give the number
+  question: Find the value of 3a. Use a + b = x and a − 2b = y. The recorded y is 7. The original x of 10 was two units too high. Use the corrected x. Give the number
     only, rounded to three decimal places if needed.
   answer: '23'
   explanation: Elimination. R = 2 × x+y. Correct x to 10 − 2 = 8. Then 2 × 8+7 = 23.
@@ -551,7 +568,7 @@ quiz:
   type: identification
 - id: model-36
   difficulty: hard
-  question: For the value of 3a, find the signed change from A to B. x = total in a+b=. y = value in a−2b=. A uses (2, 9) and B uses (8, 1) in (x, y) order. Subtract A from
+  question: For the value of 3a, find the signed change from A to B. Use a + b = x and a − 2b = y. A uses (2, 9) and B uses (8, 1) in (x, y) order. Subtract A from
     B. Give the number only, rounded to three decimal places if needed.
   answer: '4'
   explanation: Elimination. R = 2 × x+y. A gives 2 × 2+9 = 13. B gives 2 × 8+1 = 17. Subtract using unrounded values to obtain 4.
@@ -560,7 +577,7 @@ quiz:
   type: identification
 - id: model-37
   difficulty: hard
-  question: For the value of 3a, find the signed change from A to B. x = total in a+b=. y = value in a−2b=. A uses (6, 7) and B uses (4, 5) in (x, y) order. Subtract A from
+  question: For the value of 3a, find the signed change from A to B. Use a + b = x and a − 2b = y. A uses (6, 7) and B uses (4, 5) in (x, y) order. Subtract A from
     B. Give the number only, rounded to three decimal places if needed.
   answer: '-6'
   explanation: Elimination. R = 2 × x+y. A gives 2 × 6+7 = 19. B gives 2 × 4+5 = 13. Subtract using unrounded values to obtain -6.
@@ -569,7 +586,7 @@ quiz:
   type: identification
 - id: model-38
   difficulty: hard
-  question: For the value of 3a, find the signed change from A to B. x = total in a+b=. y = value in a−2b=. A uses (9, 1) and B uses (3, 2) in (x, y) order. Subtract A from
+  question: For the value of 3a, find the signed change from A to B. Use a + b = x and a − 2b = y. A uses (9, 1) and B uses (3, 2) in (x, y) order. Subtract A from
     B. Give the number only, rounded to three decimal places if needed.
   answer: '-11'
   explanation: Elimination. R = 2 × x+y. A gives 2 × 9+1 = 19. B gives 2 × 3+2 = 8. Subtract using unrounded values to obtain -11.
@@ -578,7 +595,7 @@ quiz:
   type: identification
 - id: model-39
   difficulty: hard
-  question: For the value of 3a, find the signed change from A to B. x = total in a+b=. y = value in a−2b=. A uses (7, 6) and B uses (7, 3) in (x, y) order. Subtract A from
+  question: For the value of 3a, find the signed change from A to B. Use a + b = x and a − 2b = y. A uses (7, 6) and B uses (7, 3) in (x, y) order. Subtract A from
     B. Give the number only, rounded to three decimal places if needed.
   answer: '-3'
   explanation: Elimination. R = 2 × x+y. A gives 2 × 7+6 = 20. B gives 2 × 7+3 = 17. Subtract using unrounded values to obtain -3.
@@ -587,7 +604,7 @@ quiz:
   type: identification
 - id: model-40
   difficulty: hard
-  question: For the value of 3a, find the signed change from A to B. x = total in a+b=. y = value in a−2b=. A uses (7, 8) and B uses (9, 8) in (x, y) order. Subtract A from
+  question: For the value of 3a, find the signed change from A to B. Use a + b = x and a − 2b = y. A uses (7, 8) and B uses (9, 8) in (x, y) order. Subtract A from
     B. Give the number only, rounded to three decimal places if needed.
   answer: '4'
   explanation: Elimination. R = 2 × x+y. A gives 2 × 7+8 = 22. B gives 2 × 9+8 = 26. Subtract using unrounded values to obtain 4.
@@ -596,7 +613,7 @@ quiz:
   type: identification
 - id: model-41
   difficulty: hard
-  question: For the value of 3a, find the signed change from A to B. x = total in a+b=. y = value in a−2b=. A uses (6, 8) and B uses (4, 9) in (x, y) order. Subtract A from
+  question: For the value of 3a, find the signed change from A to B. Use a + b = x and a − 2b = y. A uses (6, 8) and B uses (4, 9) in (x, y) order. Subtract A from
     B. Give the number only, rounded to three decimal places if needed.
   answer: '-3'
   explanation: Elimination. R = 2 × x+y. A gives 2 × 6+8 = 20. B gives 2 × 4+9 = 17. Subtract using unrounded values to obtain -3.
@@ -605,7 +622,7 @@ quiz:
   type: identification
 - id: model-42
   difficulty: hard
-  question: For the value of 3a, find the signed change from A to B. x = total in a+b=. y = value in a−2b=. A uses (7, 2) and B uses (5, 1) in (x, y) order. Subtract A from
+  question: For the value of 3a, find the signed change from A to B. Use a + b = x and a − 2b = y. A uses (7, 2) and B uses (5, 1) in (x, y) order. Subtract A from
     B. Give the number only, rounded to three decimal places if needed.
   answer: '-5'
   explanation: Elimination. R = 2 × x+y. A gives 2 × 7+2 = 16. B gives 2 × 5+1 = 11. Subtract using unrounded values to obtain -5.
@@ -614,7 +631,7 @@ quiz:
   type: identification
 - id: model-43
   difficulty: hard
-  question: For the value of 3a, find the signed change from A to B. x = total in a+b=. y = value in a−2b=. A uses (9, 4) and B uses (8, 8) in (x, y) order. Subtract A from
+  question: For the value of 3a, find the signed change from A to B. Use a + b = x and a − 2b = y. A uses (9, 4) and B uses (8, 8) in (x, y) order. Subtract A from
     B. Give the number only, rounded to three decimal places if needed.
   answer: '2'
   explanation: Elimination. R = 2 × x+y. A gives 2 × 9+4 = 22. B gives 2 × 8+8 = 24. Subtract using unrounded values to obtain 2.
@@ -623,7 +640,7 @@ quiz:
   type: identification
 - id: model-44
   difficulty: hard
-  question: For the value of 3a, find the signed change from A to B. x = total in a+b=. y = value in a−2b=. A uses (3, 8) and B uses (1, 7) in (x, y) order. Subtract A from
+  question: For the value of 3a, find the signed change from A to B. Use a + b = x and a − 2b = y. A uses (3, 8) and B uses (1, 7) in (x, y) order. Subtract A from
     B. Give the number only, rounded to three decimal places if needed.
   answer: '-5'
   explanation: Elimination. R = 2 × x+y. A gives 2 × 3+8 = 14. B gives 2 × 1+7 = 9. Subtract using unrounded values to obtain -5.
@@ -632,7 +649,7 @@ quiz:
   type: identification
 - id: model-45
   difficulty: hard
-  question: For the value of 3a, find the signed change from A to B. x = total in a+b=. y = value in a−2b=. A uses (4, 3) and B uses (5, 2) in (x, y) order. Subtract A from
+  question: For the value of 3a, find the signed change from A to B. Use a + b = x and a − 2b = y. A uses (4, 3) and B uses (5, 2) in (x, y) order. Subtract A from
     B. Give the number only, rounded to three decimal places if needed.
   answer: '1'
   explanation: Elimination. R = 2 × x+y. A gives 2 × 4+3 = 11. B gives 2 × 5+2 = 12. Subtract using unrounded values to obtain 1.
@@ -641,7 +658,7 @@ quiz:
   type: identification
 - id: model-46
   difficulty: hard
-  question: For the value of 3a, find the signed change from A to B. x = total in a+b=. y = value in a−2b=. A uses (2, 3) and B uses (2, 7) in (x, y) order. Subtract A from
+  question: For the value of 3a, find the signed change from A to B. Use a + b = x and a − 2b = y. A uses (2, 3) and B uses (2, 7) in (x, y) order. Subtract A from
     B. Give the number only, rounded to three decimal places if needed.
   answer: '4'
   explanation: Elimination. R = 2 × x+y. A gives 2 × 2+3 = 7. B gives 2 × 2+7 = 11. Subtract using unrounded values to obtain 4.
@@ -650,7 +667,7 @@ quiz:
   type: identification
 - id: model-47
   difficulty: hard
-  question: For the value of 3a, find the signed change from A to B. x = total in a+b=. y = value in a−2b=. A uses (9, 2) and B uses (8, 9) in (x, y) order. Subtract A from
+  question: For the value of 3a, find the signed change from A to B. Use a + b = x and a − 2b = y. A uses (9, 2) and B uses (8, 9) in (x, y) order. Subtract A from
     B. Give the number only, rounded to three decimal places if needed.
   answer: '5'
   explanation: Elimination. R = 2 × x+y. A gives 2 × 9+2 = 20. B gives 2 × 8+9 = 25. Subtract using unrounded values to obtain 5.
@@ -659,7 +676,7 @@ quiz:
   type: identification
 - id: model-48
   difficulty: hard
-  question: For the value of 3a, find the signed change from A to B. x = total in a+b=. y = value in a−2b=. A uses (6, 5) and B uses (3, 3) in (x, y) order. Subtract A from
+  question: For the value of 3a, find the signed change from A to B. Use a + b = x and a − 2b = y. A uses (6, 5) and B uses (3, 3) in (x, y) order. Subtract A from
     B. Give the number only, rounded to three decimal places if needed.
   answer: '-8'
   explanation: Elimination. R = 2 × x+y. A gives 2 × 6+5 = 17. B gives 2 × 3+3 = 9. Subtract using unrounded values to obtain -8.
@@ -668,7 +685,7 @@ quiz:
   type: identification
 - id: model-49
   difficulty: hard
-  question: For the value of 3a, find the signed change from A to B. x = total in a+b=. y = value in a−2b=. A uses (8, 1) and B uses (8, 6) in (x, y) order. Subtract A from
+  question: For the value of 3a, find the signed change from A to B. Use a + b = x and a − 2b = y. A uses (8, 1) and B uses (8, 6) in (x, y) order. Subtract A from
     B. Give the number only, rounded to three decimal places if needed.
   answer: '5'
   explanation: Elimination. R = 2 × x+y. A gives 2 × 8+1 = 17. B gives 2 × 8+6 = 22. Subtract using unrounded values to obtain 5.
@@ -677,7 +694,7 @@ quiz:
   type: identification
 - id: model-50
   difficulty: hard
-  question: For the value of 3a, find the signed change from A to B. x = total in a+b=. y = value in a−2b=. A uses (4, 5) and B uses (4, 1) in (x, y) order. Subtract A from
+  question: For the value of 3a, find the signed change from A to B. Use a + b = x and a − 2b = y. A uses (4, 5) and B uses (4, 1) in (x, y) order. Subtract A from
     B. Give the number only, rounded to three decimal places if needed.
   answer: '-4'
   explanation: Elimination. R = 2 × x+y. A gives 2 × 4+5 = 13. B gives 2 × 4+1 = 9. Subtract using unrounded values to obtain -4.
@@ -686,7 +703,7 @@ quiz:
   type: identification
 - id: model-51
   difficulty: hard
-  question: For the value of 3a, find the signed change from A to B. x = total in a+b=. y = value in a−2b=. A uses (3, 2) and B uses (4, 2) in (x, y) order. Subtract A from
+  question: For the value of 3a, find the signed change from A to B. Use a + b = x and a − 2b = y. A uses (3, 2) and B uses (4, 2) in (x, y) order. Subtract A from
     B. Give the number only, rounded to three decimal places if needed.
   answer: '2'
   explanation: Elimination. R = 2 × x+y. A gives 2 × 3+2 = 8. B gives 2 × 4+2 = 10. Subtract using unrounded values to obtain 2.
@@ -695,7 +712,7 @@ quiz:
   type: identification
 - id: model-52
   difficulty: hard
-  question: For the value of 3a, find the signed change from A to B. x = total in a+b=. y = value in a−2b=. A uses (7, 3) and B uses (4, 7) in (x, y) order. Subtract A from
+  question: For the value of 3a, find the signed change from A to B. Use a + b = x and a − 2b = y. A uses (7, 3) and B uses (4, 7) in (x, y) order. Subtract A from
     B. Give the number only, rounded to three decimal places if needed.
   answer: '-2'
   explanation: Elimination. R = 2 × x+y. A gives 2 × 7+3 = 17. B gives 2 × 4+7 = 15. Subtract using unrounded values to obtain -2.
@@ -704,7 +721,7 @@ quiz:
   type: identification
 - id: model-53
   difficulty: hard
-  question: For the value of 3a, find the signed change from A to B. x = total in a+b=. y = value in a−2b=. A uses (9, 8) and B uses (6, 2) in (x, y) order. Subtract A from
+  question: For the value of 3a, find the signed change from A to B. Use a + b = x and a − 2b = y. A uses (9, 8) and B uses (6, 2) in (x, y) order. Subtract A from
     B. Give the number only, rounded to three decimal places if needed.
   answer: '-12'
   explanation: Elimination. R = 2 × x+y. A gives 2 × 9+8 = 26. B gives 2 × 6+2 = 14. Subtract using unrounded values to obtain -12.
@@ -713,7 +730,7 @@ quiz:
   type: identification
 - id: model-54
   difficulty: hard
-  question: For the value of 3a, find the signed change from A to B. x = total in a+b=. y = value in a−2b=. A uses (4, 9) and B uses (6, 1) in (x, y) order. Subtract A from
+  question: For the value of 3a, find the signed change from A to B. Use a + b = x and a − 2b = y. A uses (4, 9) and B uses (6, 1) in (x, y) order. Subtract A from
     B. Give the number only, rounded to three decimal places if needed.
   answer: '-4'
   explanation: Elimination. R = 2 × x+y. A gives 2 × 4+9 = 17. B gives 2 × 6+1 = 13. Subtract using unrounded values to obtain -4.
@@ -722,7 +739,7 @@ quiz:
   type: identification
 - id: model-55
   difficulty: hard
-  question: For the value of 3a, find the signed change from A to B. x = total in a+b=. y = value in a−2b=. A uses (5, 1) and B uses (4, 8) in (x, y) order. Subtract A from
+  question: For the value of 3a, find the signed change from A to B. Use a + b = x and a − 2b = y. A uses (5, 1) and B uses (4, 8) in (x, y) order. Subtract A from
     B. Give the number only, rounded to three decimal places if needed.
   answer: '5'
   explanation: Elimination. R = 2 × x+y. A gives 2 × 5+1 = 11. B gives 2 × 4+8 = 16. Subtract using unrounded values to obtain 5.
@@ -731,7 +748,7 @@ quiz:
   type: identification
 - id: model-56
   difficulty: hard
-  question: For the value of 3a, find the signed change from A to B. x = total in a+b=. y = value in a−2b=. A uses (8, 8) and B uses (5, 3) in (x, y) order. Subtract A from
+  question: For the value of 3a, find the signed change from A to B. Use a + b = x and a − 2b = y. A uses (8, 8) and B uses (5, 3) in (x, y) order. Subtract A from
     B. Give the number only, rounded to three decimal places if needed.
   answer: '-11'
   explanation: Elimination. R = 2 × x+y. A gives 2 × 8+8 = 24. B gives 2 × 5+3 = 13. Subtract using unrounded values to obtain -11.
@@ -740,7 +757,7 @@ quiz:
   type: identification
 - id: model-57
   difficulty: hard
-  question: For the value of 3a, find the signed change from A to B. x = total in a+b=. y = value in a−2b=. A uses (1, 7) and B uses (9, 3) in (x, y) order. Subtract A from
+  question: For the value of 3a, find the signed change from A to B. Use a + b = x and a − 2b = y. A uses (1, 7) and B uses (9, 3) in (x, y) order. Subtract A from
     B. Give the number only, rounded to three decimal places if needed.
   answer: '12'
   explanation: Elimination. R = 2 × x+y. A gives 2 × 1+7 = 9. B gives 2 × 9+3 = 21. Subtract using unrounded values to obtain 12.
@@ -749,7 +766,7 @@ quiz:
   type: identification
 - id: model-58
   difficulty: hard
-  question: For the value of 3a, find the signed change from A to B. x = total in a+b=. y = value in a−2b=. A uses (5, 2) and B uses (2, 6) in (x, y) order. Subtract A from
+  question: For the value of 3a, find the signed change from A to B. Use a + b = x and a − 2b = y. A uses (5, 2) and B uses (2, 6) in (x, y) order. Subtract A from
     B. Give the number only, rounded to three decimal places if needed.
   answer: '-2'
   explanation: Elimination. R = 2 × x+y. A gives 2 × 5+2 = 12. B gives 2 × 2+6 = 10. Subtract using unrounded values to obtain -2.
@@ -758,7 +775,7 @@ quiz:
   type: identification
 - id: model-59
   difficulty: hard
-  question: For the value of 3a, find the signed change from A to B. x = total in a+b=. y = value in a−2b=. A uses (2, 7) and B uses (6, 4) in (x, y) order. Subtract A from
+  question: For the value of 3a, find the signed change from A to B. Use a + b = x and a − 2b = y. A uses (2, 7) and B uses (6, 4) in (x, y) order. Subtract A from
     B. Give the number only, rounded to three decimal places if needed.
   answer: '5'
   explanation: Elimination. R = 2 × x+y. A gives 2 × 2+7 = 11. B gives 2 × 6+4 = 16. Subtract using unrounded values to obtain 5.
@@ -767,7 +784,7 @@ quiz:
   type: identification
 - id: model-60
   difficulty: hard
-  question: For the value of 3a, find the signed change from A to B. x = total in a+b=. y = value in a−2b=. A uses (8, 9) and B uses (5, 8) in (x, y) order. Subtract A from
+  question: For the value of 3a, find the signed change from A to B. Use a + b = x and a − 2b = y. A uses (8, 9) and B uses (5, 8) in (x, y) order. Subtract A from
     B. Give the number only, rounded to three decimal places if needed.
   answer: '-7'
   explanation: Elimination. R = 2 × x+y. A gives 2 × 8+9 = 25. B gives 2 × 5+8 = 18. Subtract using unrounded values to obtain -7.
@@ -776,7 +793,7 @@ quiz:
   type: identification
 - id: model-61
   difficulty: hard
-  question: For the value of 3a, find the signed change from A to B. x = total in a+b=. y = value in a−2b=. A uses (3, 3) and B uses (1, 3) in (x, y) order. Subtract A from
+  question: For the value of 3a, find the signed change from A to B. Use a + b = x and a − 2b = y. A uses (3, 3) and B uses (1, 3) in (x, y) order. Subtract A from
     B. Give the number only, rounded to three decimal places if needed.
   answer: '-4'
   explanation: Elimination. R = 2 × x+y. A gives 2 × 3+3 = 9. B gives 2 × 1+3 = 5. Subtract using unrounded values to obtain -4.
@@ -785,7 +802,7 @@ quiz:
   type: identification
 - id: model-62
   difficulty: hard
-  question: For the value of 3a, find the signed change from A to B. x = total in a+b=. y = value in a−2b=. A uses (8, 6) and B uses (1, 9) in (x, y) order. Subtract A from
+  question: For the value of 3a, find the signed change from A to B. Use a + b = x and a − 2b = y. A uses (8, 6) and B uses (1, 9) in (x, y) order. Subtract A from
     B. Give the number only, rounded to three decimal places if needed.
   answer: '-11'
   explanation: Elimination. R = 2 × x+y. A gives 2 × 8+6 = 22. B gives 2 × 1+9 = 11. Subtract using unrounded values to obtain -11.
@@ -794,7 +811,7 @@ quiz:
   type: identification
 - id: model-63
   difficulty: hard
-  question: For the value of 3a, find the signed change from A to B. x = total in a+b=. y = value in a−2b=. A uses (4, 1) and B uses (6, 9) in (x, y) order. Subtract A from
+  question: For the value of 3a, find the signed change from A to B. Use a + b = x and a − 2b = y. A uses (4, 1) and B uses (6, 9) in (x, y) order. Subtract A from
     B. Give the number only, rounded to three decimal places if needed.
   answer: '12'
   explanation: Elimination. R = 2 × x+y. A gives 2 × 4+1 = 9. B gives 2 × 6+9 = 21. Subtract using unrounded values to obtain 12.
@@ -803,7 +820,7 @@ quiz:
   type: identification
 - id: model-64
   difficulty: hard
-  question: For the value of 3a, find the signed change from A to B. x = total in a+b=. y = value in a−2b=. A uses (4, 2) and B uses (6, 3) in (x, y) order. Subtract A from
+  question: For the value of 3a, find the signed change from A to B. Use a + b = x and a − 2b = y. A uses (4, 2) and B uses (6, 3) in (x, y) order. Subtract A from
     B. Give the number only, rounded to three decimal places if needed.
   answer: '5'
   explanation: Elimination. R = 2 × x+y. A gives 2 × 4+2 = 10. B gives 2 × 6+3 = 15. Subtract using unrounded values to obtain 5.
@@ -812,13 +829,134 @@ quiz:
   type: identification
 - id: model-65
   difficulty: hard
-  question: For the value of 3a, find the signed change from A to B. x = total in a+b=. y = value in a−2b=. A uses (4, 7) and B uses (7, 9) in (x, y) order. Subtract A from
+  question: For the value of 3a, find the signed change from A to B. Use a + b = x and a − 2b = y. A uses (4, 7) and B uses (7, 9) in (x, y) order. Subtract A from
     B. Give the number only, rounded to three decimal places if needed.
   answer: '8'
   explanation: Elimination. R = 2 × x+y. A gives 2 × 4+7 = 15. B gives 2 × 7+9 = 23. Subtract using unrounded values to obtain 8.
   concept: Change across cases
   variant: true
   type: identification
+- id: starter-1
+  difficulty: easy
+  starter: concept
+  concept: Meaning of a solution
+  question: What must a solution of two linear equations in x and y do?
+  choices:
+  - A. Make either equation true
+  - B. Make both equations true for the same pair
+  - C. Give two different values of x
+  - D. Make both constants zero
+  answer: B
+  explanation: Use the same pair in both equations. A point on just one line can fail the other equation.
+- id: starter-2
+  difficulty: easy
+  starter: calculation
+  concept: Check a proposed point
+  question: Which pair satisfies x + y = 9 and x − y = 3?
+  choices:
+  - A. (3, 6)
+  - B. (5, 4)
+  - C. (9, 0)
+  - D. (6, 3)
+  answer: D
+  explanation: For (6, 3), the sum is 9 and the difference is 3. The other pairs have the right sum but the wrong difference.
+- id: starter-3
+  difficulty: easy
+  starter: application
+  concept: Translate a total
+  question: A class sold 30 tickets. Adult tickets cost 80 pesos and student tickets cost 50 pesos. Let a count adult tickets and s count student tickets. Now, which system models
+    receipts of 1,800 pesos?
+  choices:
+  - A. a + s = 30 and 80a + 50s = 1800
+  - B. a + s = 1800 and 80a + 50s = 30
+  - C. a + s = 30 and 50a + 80s = 1800
+  - D. a − s = 30 and 80a + 50s = 1800
+  answer: A
+  explanation: Add ticket counts to get 30. Multiply each count by its own price to get pesos. The two totals have different units.
+- id: starter-4
+  difficulty: easy
+  starter: error
+  concept: Scale the entire equation
+  question: To eliminate y, Kai doubles x − y = 4 and writes 2x − 2y = 4. What needs to change?
+  choices:
+  - A. Keep y unchanged
+  - B. Change the minus sign to plus
+  - C. Double the right side to 8
+  - D. Halve the right side to 2
+  answer: C
+  explanation: Multiply every term on both sides by 2. The equivalent equation is 2x − 2y = 8.
+- id: starter-5
+  difficulty: easy
+  starter: concept
+  concept: Read a graph
+  question: Two nonvertical lines have equal slopes and different vertical intercepts. How many points do they share?
+  choices:
+  - A. None
+  - B. One
+  - C. Two
+  - D. Infinitely many
+  answer: A
+  explanation: The slopes are equal, so the separation is constant. Different intercepts keep the two lines apart.
+- id: starter-6
+  difficulty: easy
+  starter: calculation
+  concept: Eliminate a variable
+  question: Adding 2x + y = 11 to x − y = 1 gives 3x = 12. What is x?
+  choices:
+  - A. 3
+  - B. 4
+  - C. 6
+  - D. 12
+  answer: B
+  explanation: The y terms cancel. Divide both sides of 3x = 12 by 3 to get x = 4.
+- id: starter-7
+  difficulty: easy
+  starter: error
+  concept: Interpret a zero row
+  question: Reducing x + y = 7 and 2x + 2y = 14 gives 0 = 0 in the second row. A student concludes x and y must both be zero. What does that row tell you?
+  choices:
+  - A. The lines are parallel and distinct
+  - B. Only the origin works
+  - C. The first equation can also be discarded
+  - D. The second equation adds no restriction
+  answer: D
+  explanation: The second equation is twice the first. Every point on x + y = 7 works. The origin fails that equation.
+- id: starter-8
+  difficulty: easy
+  starter: application
+  concept: Require whole objects
+  question: A model gives 2.5 buses and 1.5 vans as its only real solution. What should the organizer do if only whole vehicles can be hired?
+  choices:
+  - A. Round both quantities up
+  - B. Accept the real solution as a booking
+  - C. Recheck the constraints because no whole-number solution fits them
+  - D. Round the two quantities in opposite directions
+  answer: C
+  explanation: An exact booking needs whole counts. Rounding a unique noninteger solution changes at least one of the original equalities.
+- id: starter-9
+  difficulty: easy
+  starter: calculation
+  concept: Substitute a rule
+  question: Given y = 2x and x + y = 15, how much is y?
+  choices:
+  - A. 5
+  - B. 10
+  - C. 15
+  - D. 30
+  answer: B
+  explanation: Substitution gives 3x = 15, so x = 5. The requested value is y = 2(5) = 10.
+- id: starter-10
+  difficulty: easy
+  starter: concept
+  concept: Read a contradiction
+  question: Elimination leaves the equation 0 = 6. What does this establish?
+  choices:
+  - A. There is no solution
+  - B. The solution is (0, 6)
+  - C. One variable is free
+  - D. The equations describe the same line
+  answer: A
+  explanation: No choice of variables can make 0 equal 6. Check the arithmetic first. If the row is correct, the constraints are inconsistent.
 worked_problems:
 - id: w1
   problem: Solve the system 3x + 2y = 16 and 2x - y = 6 by elimination.
@@ -847,23 +985,23 @@ worked_problems:
 
     '
 - id: case-1
-  problem: Find the value of 3a. Total in a+b= = 6. Value in a−2b= = 3.
+  problem: Find the value of 3a. Use a + b = 6 and a − 2b = 3.
   given: x = 6, y = 3
   required: value of 3a
   steps:
   - Double the first equality and add the second. The b terms cancel while two copies of a and one more copy remain.
-  - x = total in a+b=. y = value in a−2b=.
+  - Use a + b = x and a − 2b = y.
   - Substitute into R = 2 × x+y.
   - Calculate R = 2 × 6+3 = 15.
   answer: '15'
   common_mistakes: The result is three times a. Divide only if asked for a itself.
 - id: case-2
-  problem: Find the value of 3a. Total in a+b= = 4. Value in a−2b= = 5.
+  problem: Find the value of 3a. Use a + b = 4 and a − 2b = 5.
   given: x = 4, y = 5
   required: value of 3a
   steps:
   - Double the first equality and add the second. The b terms cancel while two copies of a and one more copy remain.
-  - x = total in a+b=. y = value in a−2b=.
+  - Use a + b = x and a − 2b = y.
   - Substitute into R = 2 × x+y.
   - Calculate R = 2 × 4+5 = 13.
   - Check against the first case. The signed change is 13 − (15) = -2.
@@ -878,12 +1016,12 @@ contexts:
 - senior_high
 capabilities:
   assessments: true
-version: 2026.12.16-r4
+version: 2026.12.17-r5
 curriculum_code: HALLWENG independent review
 semester: Flexible review
 minutes: 17
 verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
-changelog: Extended applications, reasoning and glossary
+changelog: Clarified the two-line model and added ten distinct starter decisions
 ---
 
 ## Overview

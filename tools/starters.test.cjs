@@ -11,6 +11,7 @@ const catalog = require('../study-hub/topics.json');
 const keys = new Map([
   ['math-functions','BCADBACDCA'],
   ['production-planning','CBDACBDACB'],
+  ['math-systems-linear','BDACABDCBA'],
   ['stats-descriptive','BDACBDACBA']
 ]);
 const stem = q => q.toLowerCase().replace(/\d+(?:\.\d+)?/g,'#').replace(/\s+/g,' ').trim();

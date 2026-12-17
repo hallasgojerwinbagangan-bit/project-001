@@ -27,7 +27,7 @@ key_terms:
   definition: Amount already present when observation starts.
 worked_problems:
 - id: case-1
-  problem: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. Ending time in min = 6. Starting rate in l/min = 3.
+  problem: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. Ending time in min = 6. Starting rate in L/min = 3.
   given: x = 6, y = 3
   required: litres accumulated from 0 to x with rate r(t)=2t+y in minute units
   steps:
@@ -38,7 +38,7 @@ worked_problems:
   answer: '54'
   common_mistakes: A zero starting time removes the lower term here. Other intervals require both endpoints.
 - id: case-2
-  problem: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. Ending time in min = 4. Starting rate in l/min = 5.
+  problem: Find the litres accumulated from 0 to x with rate r(t)=2t+y in minute units. Ending time in min = 4. Starting rate in L/min = 5.
   given: x = 4, y = 5
   required: litres accumulated from 0 to x with rate r(t)=2t+y in minute units
   steps:
@@ -59,6 +59,25 @@ worked_problems:
   - At the upper endpoint compute 4−8/3. The lower endpoint contributes zero.
   answer: 4/3
   common_mistakes: If curves cross inside the interval, split the integral.
+legacy_item_ids:
+  derived-quiz-medium-1u12cui: derived-quiz-medium-a71i7e
+  derived-quiz-medium-18piehq: derived-quiz-medium-198wbzy
+  derived-quiz-hard-151vowa: derived-quiz-hard-14fg2wa
+  derived-practice-easy-1170zxt: derived-practice-easy-16qyvyp
+  derived-practice-medium-1170zxt: derived-practice-medium-16qyvyp
+  derived-practice-hard-1170zxt: derived-practice-hard-16qyvyp
+  derived-spot-easy-1sxoe3k: derived-spot-easy-1xj7ruo
+  derived-spot-medium-1xzbjwn: derived-spot-medium-b2s7on
+  derived-spot-hard-i05bqm: derived-spot-hard-taf9qm
+  derived-quiz-medium-bn2zuq: derived-quiz-medium-taqkiq
+  derived-quiz-medium-1gdeovi: derived-quiz-medium-nhlij2
+  derived-quiz-hard-9lh4mq: derived-quiz-hard-gdrimq
+  derived-practice-easy-16px49t: derived-practice-easy-1xwnsld
+  derived-practice-medium-16px49t: derived-practice-medium-1xwnsld
+  derived-practice-hard-16px49t: derived-practice-hard-1xwnsld
+  derived-spot-easy-ljc040: derived-spot-easy-rp13jk
+  derived-spot-medium-1727aif: derived-spot-medium-r5mx07
+  derived-spot-hard-3ku45a: derived-spot-hard-d1qzha
 quiz:
 - id: challenge-1
   type: identification
@@ -780,21 +799,21 @@ contexts:
 - college_broad
 capabilities:
   assessments: true
-version: 2026.12.16-r4
+version: 2026.12.17-r5
 curriculum_code: CHED CMO 96 s. 2017
 semester: Flexible review
 minutes: 13
 prerequisites:
 - calculus-1
 verified_by: HALLWENG
-last_verified: '2026-12-16'
+last_verified: '2026-12-17'
 verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
 sources:
 - https://ched.gov.ph/wp-content/uploads/2018/04/CMO-96-s.-2017-BS-Industrial-Engineering.pdf
 - https://qcu.edu.ph/academics/colleges-and-courses-offered/college-of-engineering/
 - HALLWENG original examples and exercises
 license: CC BY-NC-SA 4.0
-changelog: New worked analysis and transfer examples
+changelog: Corrected case-sensitive notation in two worked examples
 ---
 
 ## An inflow can change sign

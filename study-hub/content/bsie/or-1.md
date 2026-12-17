@@ -27,7 +27,7 @@ key_terms:
   definition: Corner of the feasible polygon where active boundaries meet.
 worked_problems:
 - id: case-1
-  problem: Find the labor hours consumed if A takes three hours and B takes two. Units of product a = 6. Units of product b = 3.
+  problem: Find the labor hours consumed if A takes three hours and B takes two. Units of product A = 6. Units of product B = 3.
   given: x = 6, y = 3
   required: labor hours consumed if A takes three hours and B takes two
   steps:
@@ -39,7 +39,7 @@ worked_problems:
   answer: '24'
   common_mistakes: A feasible point need not maximize profit. For integer quantities, rounding a continuous solution can violate capacity.
 - id: case-2
-  problem: Find the labor hours consumed if A takes three hours and B takes two. Units of product a = 4. Units of product b = 5.
+  problem: Find the labor hours consumed if A takes three hours and B takes two. Units of product A = 4. Units of product B = 5.
   given: x = 4, y = 5
   required: labor hours consumed if A takes three hours and B takes two
   steps:
@@ -61,6 +61,25 @@ worked_problems:
   - The largest value occurs at (5,3). Its constraints are satisfied.
   answer: '21'
   common_mistakes: The separate maximum bounds on both variables cannot be used simultaneously.
+legacy_item_ids:
+  derived-quiz-medium-1hz08bq: derived-quiz-medium-8ojg4m
+  derived-quiz-medium-1iqd8jy: derived-quiz-medium-1v2o6dq
+  derived-quiz-hard-130hewl: derived-quiz-hard-ef3s1h
+  derived-practice-easy-8p8cao: derived-practice-easy-10byydc
+  derived-practice-medium-8p8cao: derived-practice-medium-10byydc
+  derived-practice-hard-8p8cao: derived-practice-hard-10byydc
+  derived-spot-easy-meupzt: derived-spot-easy-10j1krd
+  derived-spot-medium-151ud7i: derived-spot-medium-1gyy0m6
+  derived-spot-hard-1gj4s1n: derived-spot-hard-1ct48qj
+  derived-quiz-medium-12dncgc: derived-quiz-medium-1k6f5ak
+  derived-quiz-medium-1pjred2: derived-quiz-medium-1jnwnau
+  derived-quiz-hard-1ckloez: derived-quiz-hard-145mezf
+  derived-practice-easy-10ngx48: derived-practice-easy-1vrzgo8
+  derived-practice-medium-10ngx48: derived-practice-medium-1vrzgo8
+  derived-practice-hard-10ngx48: derived-practice-hard-1vrzgo8
+  derived-spot-easy-1vjs07l: derived-spot-easy-pxsb5
+  derived-spot-medium-91m3hy: derived-spot-medium-a8th2u
+  derived-spot-hard-aoljvn: derived-spot-hard-1kadi77
 quiz:
 - id: challenge-1
   type: identification
@@ -782,21 +801,21 @@ contexts:
 - college_broad
 capabilities:
   assessments: true
-version: 2026.12.16-r4
+version: 2026.12.17-r5
 curriculum_code: CHED CMO 96 s. 2017
 semester: Flexible review
 minutes: 13
 prerequisites:
 - math-systems-linear
 verified_by: HALLWENG
-last_verified: '2026-12-16'
+last_verified: '2026-12-17'
 verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
 sources:
 - https://ched.gov.ph/wp-content/uploads/2018/04/CMO-96-s.-2017-BS-Industrial-Engineering.pdf
 - https://qcu.edu.ph/academics/colleges-and-courses-offered/college-of-engineering/
 - HALLWENG original examples and exercises
 license: CC BY-NC-SA 4.0
-changelog: New worked analysis and transfer examples
+changelog: Corrected case-sensitive notation in two worked examples
 ---
 
 ## Test every corner of a production region

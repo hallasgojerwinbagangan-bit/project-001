@@ -26,7 +26,7 @@ key_terms:
   definition: Decrease in concentration through addition of solvent while solute amount stays fixed.
 worked_problems:
 - id: case-1
-  problem: Find the final concentration in mmol/L for a nonreacting solute. Conserved solute amount in mmol = 6. Final solution volume in l = 3.
+  problem: Find the final concentration in mmol/L for a nonreacting solute. Conserved solute amount in mmol = 6. Final solution volume in L = 3.
   given: x = 6, y = 3
   required: final concentration in mmol/L for a nonreacting solute
   steps:
@@ -37,7 +37,7 @@ worked_problems:
   answer: '2'
   common_mistakes: Added solvent volume alone is not the final volume. A reaction would invalidate the conserved amount assumption.
 - id: case-2
-  problem: Find the final concentration in mmol/L for a nonreacting solute. Conserved solute amount in mmol = 4. Final solution volume in l = 5.
+  problem: Find the final concentration in mmol/L for a nonreacting solute. Conserved solute amount in mmol = 4. Final solution volume in L = 5.
   given: x = 4, y = 5
   required: final concentration in mmol/L for a nonreacting solute
   steps:
@@ -58,6 +58,25 @@ worked_problems:
   - Divide the unchanged 0.20 mol by 1.00 L.
   answer: '0.2'
   common_mistakes: Concentration halves while amount stays fixed.
+legacy_item_ids:
+  derived-quiz-medium-sry2y7: derived-quiz-medium-168j5jj
+  derived-quiz-medium-3e3gtp: derived-quiz-medium-11p4gi5
+  derived-quiz-hard-k7fu9z: derived-quiz-hard-1qfd9k7
+  derived-practice-easy-1nqbihp: derived-practice-easy-4mupa5
+  derived-practice-medium-1nqbihp: derived-practice-medium-4mupa5
+  derived-practice-hard-1nqbihp: derived-practice-hard-4mupa5
+  derived-spot-easy-1xrgtjg: derived-spot-easy-6aj3jg
+  derived-spot-medium-1fkytq3: derived-spot-medium-2m2skb
+  derived-spot-hard-zrr62q: derived-spot-hard-v1odcy
+  derived-quiz-medium-1n79e9r: derived-quiz-medium-17ev6e7
+  derived-quiz-medium-1hw5h55: derived-quiz-medium-jibgvd
+  derived-quiz-hard-h5a2jz: derived-quiz-hard-1enshqn
+  derived-practice-easy-plbjzt: derived-practice-easy-1yvenmh
+  derived-practice-medium-plbjzt: derived-practice-medium-1yvenmh
+  derived-practice-hard-plbjzt: derived-practice-hard-1yvenmh
+  derived-spot-easy-lvrqw: derived-spot-easy-sas6zc
+  derived-spot-medium-1u8n0e7: derived-spot-medium-1o63ba7
+  derived-spot-hard-1f05jme: derived-spot-hard-i5iuuu
 quiz:
 - id: challenge-1
   type: identification
@@ -778,20 +797,20 @@ contexts:
 - senior_high
 capabilities:
   assessments: true
-version: 2026.12.16-r4
+version: 2026.12.17-r5
 curriculum_code: DepEd SHS · subject crosswalk
 semester: Flexible review
 minutes: 13
 prerequisites:
 - chemistry-1
 verified_by: HALLWENG
-last_verified: '2026-12-16'
+last_verified: '2026-12-17'
 verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
 sources:
 - https://www.deped.gov.ph/wp-content/uploads/5_4_2026_SSHS-Key-Features.pdf
 - HALLWENG original examples and exercises
 license: CC BY-NC-SA 4.0
-changelog: New worked analysis and transfer examples
+changelog: Corrected case-sensitive notation in two worked examples
 ---
 
 ## The denominator belongs to the whole solution

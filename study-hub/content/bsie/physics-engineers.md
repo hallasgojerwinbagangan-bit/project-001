@@ -26,7 +26,7 @@ key_terms:
   definition: Energy supplied per unit time at the chosen system boundary.
 worked_problems:
 - id: case-1
-  problem: Find the mechanical power in W for aligned rotation. Constant torque in n m = 6. Angular speed in rad/s = 3.
+  problem: Find the mechanical power in W for aligned rotation. Constant torque in N m = 6. Angular speed in rad/s = 3.
   given: x = 6, y = 3
   required: mechanical power in W for aligned rotation
   steps:
@@ -37,7 +37,7 @@ worked_problems:
   answer: '18'
   common_mistakes: Convert revolutions per minute to radians per second before using this model.
 - id: case-2
-  problem: Find the mechanical power in W for aligned rotation. Constant torque in n m = 4. Angular speed in rad/s = 5.
+  problem: Find the mechanical power in W for aligned rotation. Constant torque in N m = 4. Angular speed in rad/s = 5.
   given: x = 4, y = 5
   required: mechanical power in W for aligned rotation
   steps:
@@ -58,6 +58,25 @@ worked_problems:
   - Multiply by 100.
   answer: '75'
   common_mistakes: Check that the model does not create energy.
+legacy_item_ids:
+  derived-quiz-medium-3dq4cd: derived-quiz-medium-1qvtwd9
+  derived-quiz-medium-1oucg7z: derived-quiz-medium-melypr
+  derived-quiz-hard-8rsbpu: derived-quiz-hard-16nidv6
+  derived-practice-easy-1ucw3o4: derived-practice-easy-3q5hx0
+  derived-practice-medium-1ucw3o4: derived-practice-medium-3q5hx0
+  derived-practice-hard-1ucw3o4: derived-practice-hard-3q5hx0
+  derived-spot-easy-ydtix9: derived-spot-easy-1fiedf1
+  derived-spot-medium-1dg6xl6: derived-spot-medium-z4fawa
+  derived-spot-hard-16h82zr: derived-spot-hard-ga1nrb
+  derived-quiz-medium-1tspun2: derived-quiz-medium-1rg4g3i
+  derived-quiz-medium-11pmtqv: derived-quiz-medium-23w35j
+  derived-quiz-hard-ksxabt: derived-quiz-hard-mz5kkp
+  derived-practice-easy-1p2faik: derived-practice-easy-e4fsd8
+  derived-practice-medium-1p2faik: derived-practice-medium-e4fsd8
+  derived-practice-hard-1p2faik: derived-practice-hard-e4fsd8
+  derived-spot-easy-ng7gf9: derived-spot-easy-1emn5mt
+  derived-spot-medium-11935mq: derived-spot-medium-2ppy8y
+  derived-spot-hard-k34jan: derived-spot-hard-1uqmxov
 quiz:
 - id: challenge-1
   type: identification
@@ -778,21 +797,21 @@ contexts:
 - college_broad
 capabilities:
   assessments: true
-version: 2026.12.16-r4
+version: 2026.12.17-r5
 curriculum_code: CHED CMO 96 s. 2017
 semester: Flexible review
 minutes: 12
 prerequisites:
 - physics-torque-rotation
 verified_by: HALLWENG
-last_verified: '2026-12-16'
+last_verified: '2026-12-17'
 verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
 sources:
 - https://ched.gov.ph/wp-content/uploads/2018/04/CMO-96-s.-2017-BS-Industrial-Engineering.pdf
 - https://qcu.edu.ph/academics/colleges-and-courses-offered/college-of-engineering/
 - HALLWENG original examples and exercises
 license: CC BY-NC-SA 4.0
-changelog: New worked analysis and transfer examples
+changelog: Corrected case-sensitive notation in two worked examples
 ---
 
 ## A rotating shaft reports revolutions per minute

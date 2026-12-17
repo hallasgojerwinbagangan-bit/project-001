@@ -10,7 +10,7 @@ objectives:
 prerequisites:
 - stats-descriptive
 - stats-normal-zscores
-last_verified: '2026-12-16'
+last_verified: '2026-12-17'
 verified_by: HALLWENG
 license: CC BY-NC-SA 4.0
 sources:
@@ -48,6 +48,9 @@ key_terms:
 - term: Margin of error
   definition: Critical multiplier times the relevant standard error in a symmetric interval. It measures sampling uncertainty under assumptions and omits systematic measurement
     bias.
+legacy_item_ids:
+  derived-quiz-medium-1t4jrfq: derived-quiz-medium-12fypee
+  derived-quiz-hard-q79lm6: derived-quiz-hard-q46pm5
 quiz:
 - id: q1
   difficulty: easy
@@ -103,31 +106,27 @@ quiz:
     '
 - id: q5
   difficulty: medium
-  question: 'According to the Central Limit Theorem, as sample size n becomes sufficiently large, the sampling distribution of the sample mean approaches:'
+  question: For independent draws from the same population with finite positive variance, which distribution approximates the sample mean for sufficiently large samples?
   choices:
-  - A. A uniform distribution regardless of the population.
-  - B. A normal distribution regardless of the population shape.
-  - C. A distribution identical to the raw population values.
-  - D. A distribution with standard deviation equal to sigma.
+  - A. A uniform distribution
+  - B. A normal distribution
+  - C. The original population distribution in every case
+  - D. A distribution with standard deviation equal to the population standard deviation
   answer: B
-  explanation: 'B is correct because the Central Limit Theorem states that sample means tend toward normality as n increases, even if the population is skewed or non-normal.
-    A is false for sample means. C confuses the sampling distribution with the individual raw data. D ignores the 1/sqrt(n) reduction in standard error.
-
-    '
+  explanation: For these draws, the central limit theorem gives an approximately normal sample mean with standard error σ/√n. Strong skew can require a much larger sample.
+    The individual observations keep their original distribution.
 - id: q6
   difficulty: hard
-  question: A machine fills bottles with mean mu_0 = 50 mL under H0. A sample of n = 16 bottles has mean x_bar = 52 mL. Assume sigma = 4 mL and a two-tailed critical value
-    z = +/-1.96 at alpha = 0.05. What is the test statistic and decision?
+  question: An independent random sample of 16 fills from a normal population has mean 52 mL. The known population standard deviation is 4 mL. Test a mean of 50 mL against
+    a two-sided alternative at 5% significance using critical values ±1.96. Which result is correct?
   choices:
   - A. z = 2.00; reject H0
   - B. z = 0.50; fail to reject H0
   - C. z = 8.00; reject H0
   - D. z = 1.50; fail to reject H0
   answer: A
-  explanation: 'A is correct because SE = 4 / sqrt(16) = 1.0, and z = (52 - 50) / 1.0 = 2.00. Since |2.00| > 1.96, H0 is rejected at alpha = 0.05. B divides by sigma instead
-    of standard error (2/4 = 0.50). C forgets to divide by sqrt(n) or uses wrong variance units. D miscalculates the standard error.
-
-    '
+  explanation: The standard error is 4/√16 = 1 mL. The sample mean is 2 mL above the hypothesized value, so z = 2/1 = 2.00. Since 2.00 exceeds 1.96, reject the null hypothesis.
+    Dividing by 4 instead would standardize an individual fill.
 - id: model-1
   difficulty: easy
   question: Find the standard error of the sample mean. x = population standard deviation. y = square root of independent sample size. Use x = 8 and y = 2. Choose the best
@@ -894,12 +893,12 @@ contexts:
 - college_broad
 capabilities:
   assessments: true
-version: 2026.12.16-r4
+version: 2026.12.17-r5
 curriculum_code: HALLWENG independent review
 semester: Flexible review
 minutes: 19
 verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
-changelog: Extended applications, reasoning and glossary
+changelog: Specified sampling assumptions for normal approximation and the z-test
 ---
 
 ## Overview

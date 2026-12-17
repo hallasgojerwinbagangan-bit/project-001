@@ -26,7 +26,7 @@ key_terms:
   definition: Deferring a resource request until the user needs it.
 worked_problems:
 - id: case-1
-  problem: Find the uncompressed total in MB excluding overhead. Number of media files = 6. Size in decimal mb each = 3.
+  problem: Find the uncompressed total in MB excluding overhead. Number of media files = 6. Size in decimal MB each = 3.
   given: x = 6, y = 3
   required: uncompressed total in MB excluding overhead
   steps:
@@ -37,7 +37,7 @@ worked_problems:
   answer: '18'
   common_mistakes: A megabyte represents eight megabits. Network overhead and variable rates affect actual transfer time.
 - id: case-2
-  problem: Find the uncompressed total in MB excluding overhead. Number of media files = 4. Size in decimal mb each = 5.
+  problem: Find the uncompressed total in MB excluding overhead. Number of media files = 4. Size in decimal MB each = 5.
   given: x = 4, y = 5
   required: uncompressed total in MB excluding overhead
   steps:
@@ -58,6 +58,25 @@ worked_problems:
   - Divide 12 by 3.
   answer: '4'
   common_mistakes: Real loading can also include request delays.
+legacy_item_ids:
+  derived-quiz-medium-18gajd6: derived-quiz-medium-1bfo3ii
+  derived-quiz-medium-1qwszqi: derived-quiz-medium-e2biga
+  derived-quiz-hard-1scayer: derived-quiz-hard-jfazub
+  derived-practice-easy-1ojqqa1: derived-practice-easy-lm3vih
+  derived-practice-medium-1ojqqa1: derived-practice-medium-lm3vih
+  derived-practice-hard-1ojqqa1: derived-practice-hard-lm3vih
+  derived-spot-easy-1s5qcco: derived-spot-easy-1vmh8o
+  derived-spot-medium-oinqmn: derived-spot-medium-10mfkun
+  derived-spot-hard-5f9bnq: derived-spot-hard-15x6qdi
+  derived-quiz-medium-14hh3e1: derived-quiz-medium-17wwzop
+  derived-quiz-medium-1qqbvki: derived-quiz-medium-q1uej6
+  derived-quiz-hard-1ksvz2s: derived-quiz-hard-fj9x3o
+  derived-practice-easy-vag975: derived-practice-easy-1f6dcsx
+  derived-practice-medium-vag975: derived-practice-medium-1f6dcsx
+  derived-practice-hard-vag975: derived-practice-hard-1f6dcsx
+  derived-spot-easy-231wxs: derived-spot-easy-1bzhyf4
+  derived-spot-medium-krch7r: derived-spot-medium-1b52mqv
+  derived-spot-hard-bmt1zi: derived-spot-hard-1fjhyoe
 quiz:
 - id: challenge-1
   type: identification
@@ -778,20 +797,20 @@ contexts:
 - senior_high
 capabilities:
   assessments: true
-version: 2026.12.16-r4
+version: 2026.12.17-r5
 curriculum_code: DepEd SHS · subject crosswalk
 semester: Flexible review
 minutes: 12
 prerequisites: []
 verified_by: HALLWENG
-last_verified: '2026-12-16'
+last_verified: '2026-12-17'
 verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
 sources:
 - https://www.deped.gov.ph/wp-content/uploads/5_4_2026_SSHS-Key-Features.pdf
 - https://www.tesda.gov.ph/About/TESDA/85
 - HALLWENG original examples and exercises
 license: CC BY-NC-SA 4.0
-changelog: New worked analysis and transfer examples
+changelog: Corrected case-sensitive notation in two worked examples
 ---
 
 ## Calculate the data cost of an unnecessary preview

@@ -9,7 +9,7 @@ objectives:
 - Choose a count model from the observation process and check the effect of sampling without replacement.
 prerequisites:
 - stats-probability-counting
-last_verified: '2026-12-16'
+last_verified: '2026-12-17'
 verified_by: HALLWENG
 license: CC BY-NC-SA 4.0
 sources:
@@ -47,6 +47,9 @@ key_terms:
   definition: Expected event count per specified amount of exposure. Multiply by the observation interval in corresponding units to obtain a Poisson mean.
 - term: Hypergeometric model
   definition: Distribution of the number of marked objects in a uniform sample drawn without replacement from a finite population with a fixed number of marked objects.
+legacy_item_ids:
+  derived-quiz-medium-56ao7s: derived-quiz-medium-1agruxn
+  derived-quiz-hard-lgrzfu: derived-quiz-hard-11zjhq1
 quiz:
 - id: q1
   difficulty: easy
@@ -89,15 +92,15 @@ quiz:
     '
 - id: q4
   difficulty: medium
-  question: Calls arrive at a help desk at an average rate of 3 per hour. What is the probability of exactly 2 calls in one hour?
+  question: A help desk models incoming calls as a Poisson process with a mean of 3 calls per hour. What is the probability of exactly 2 calls in one hour?
   choices:
   - A. (3^2 * e^-3) / 2!
   - B. 3C2 * (0.5)^2 * (0.5)^1
   - C. (2^3 * e^-2) / 3!
   - D. e^-3 / 2!
   answer: A
-  explanation: 'A is correct because lambda = 3 and k = 2 in the Poisson formula P(X = k) = (lambda^k * e^-lambda) / k!. B incorrectly applies a binomial formula with p = 0.5.
-    C swaps lambda and k. D omits the lambda^k term.
+  explanation: 'A is correct because lambda = 3 and k = 2 in the Poisson formula P(X = k) = (lambda^k * e^-lambda) / k!. B incorrectly applies a binomial formula with
+    p = 0.5. C swaps lambda and k. D omits the lambda^k term.
 
     '
 - id: q5
@@ -107,26 +110,20 @@ quiz:
   - A. 2
   - B. 4
   - C. 16
-  - D. sqrt(4)
+  - D. 0.25
   answer: B
-  explanation: 'B is correct because for a Poisson distribution, variance equals the mean: sigma^2 = lambda = 4. A confuses variance with standard deviation. C squares the
-    mean unnecessarily. D is the standard deviation, not the variance.
-
-    '
+  explanation: The Poisson variance equals its mean, 4. Its standard deviation is √4 = 2. Squaring the mean gives 16 and taking its reciprocal gives 0.25.
 - id: q6
   difficulty: hard
-  question: A machine produces defective parts 2% of the time. In a batch of 10 parts, what is the probability of at most 1 defective part?
+  question: Ten parts are independently defective with probability 0.02 each. What is the probability that at most one is defective? Round to four decimal places.
   choices:
   - A. 0.9838
   - B. 0.0162
-  - C. 0.8131
-  - D. 0.1829
+  - C. 0.8171
+  - D. 0.1667
   answer: A
-  explanation: 'A is correct because P(X <= 1) = P(X = 0) + P(X = 1) = (0.98)^10 + 10(0.02)(0.98)^9 ≈ 0.8171 + 0.1667 = 0.9838. B is P(X = 1) alone (≈ 0.1667? No, 0.0162 is
-    closer to 0.02 * 0.81, a common calculation error or P(exactly 2) misstep). C is P(X = 0) alone, forgetting the "at most 1" includes exactly 1. D reverses the complement
-    to P(X >= 2).
-
-    '
+  explanation: At most one includes zero and one. P(X = 0) = 0.98^10 ≈ 0.8171 and P(X = 1) = 10 × 0.02 × 0.98^9 ≈ 0.1667. Their sum rounds to 0.9838. The complement, 0.0162,
+    is the probability of two or more defects.
 - id: model-1
   difficulty: easy
   question: Find the expected gross payout in pesos per uniform draw with losing payout zero. x = number of winning tickets among ten. y = gross prize in pesos. Use x = 9 and
@@ -890,12 +887,12 @@ contexts:
 - college_broad
 capabilities:
   assessments: true
-version: 2026.12.16-r4
+version: 2026.12.17-r5
 curriculum_code: HALLWENG independent review
 semester: Flexible review
 minutes: 18
 verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
-changelog: Extended applications, reasoning and glossary
+changelog: Specified count models and corrected the binomial distractor explanations
 ---
 
 ## Overview

@@ -473,7 +473,7 @@
         if(!record(e)||!safeId(e.id)||!slug.test(e.id)||seen.has(e.id)||!validPillar(e.pillar)||
           !/^content\/[a-z0-9/-]+\.md$/.test(e.path)||(e.pdf!=null&&!/^pdfs\/[a-z0-9/-]+\.pdf$/.test(e.pdf))||
           ![e.title,e.subject,e.track,e.summary,e.keywords,e.last_verified,e.license].every(v=>typeof v==='string'&&v.trim())||
-          !Number.isInteger(e.order)||!Number.isInteger(e.minutes)||!['2026.12.16-r3','2026.12.16-r4','2026.12.16-r4b'].includes(e.version)||e.minutes<=0||
+          !Number.isInteger(e.order)||!Number.isInteger(e.minutes)||!['2026.12.16-r3','2026.12.16-r4','2026.12.16-r4b','2026.12.17-r5'].includes(e.version)||e.minutes<=0||
           ![e.contexts,e.aliases,e.prerequisites,e.sources].every(a=>Array.isArray(a)&&a.every(x=>typeof x==='string'))||
           !/^[a-f0-9]{64}$/.test(e.sha256)||typeof e.capabilities?.assessments!=='boolean'||
           e.capabilities.assessments!==eligible(e)) throw Error('Invalid or duplicate catalog entry');
@@ -601,7 +601,7 @@
     return;
   }
 
-  const RELEASE = 'hallweng-20261217-imprint2';
+  const RELEASE = 'hallweng-20261217-imprint3';
   const GUIDED_CASE_PILOT = false;
   const HOME_STARTER_ENABLED = false; // Independent opt-in, never enabled by a query parameter.
   if (document.documentElement.dataset.p001AppRelease === RELEASE) return;
@@ -878,6 +878,12 @@
   function deriveAssessmentBank(topic){
     const m=topic.meta,items=[],ids=new Set(),questions=new Set();
     function add(item){
+      // Earlier versions hashed worked-example text. Preserve those exact
+      // progress keys across reviewed corrections without showing stale copy.
+      if (item.id.startsWith('derived-') && record(m.legacy_item_ids) && own(m.legacy_item_ids,item.id)) {
+        const prior=m.legacy_item_ids[item.id];
+        if (safeId(prior) && prior.startsWith('derived-'+item.mode+'-'+item.difficulty+'-')) item.id=prior;
+      }
       if(!text(item.question).trim()||!safeId(item.id)||ids.has(item.id))return;
       if(item.type==='mc' && (item.choices.length<2||item.choices.filter(c=>c===item.answer).length!==1))return;
       if(item.type==='id'&&!text(item.answer).trim())return;
@@ -1608,7 +1614,7 @@
     }
   }
 
-  const manifestHash='a519f18407b51a3998751adb54c84b762a2b008ca3e29e0387d7f69bff4b1271';
+  const manifestHash='ce964be3bdea9353c21a175a5a33d29f378d3a7760242c9b79a9b7eebbc11162';
   const catalog=new Map(), transfers=new Map();
   let worker, serial=0, navigation=0, faults=0;
   function sendJob(entry,pdf=false) {

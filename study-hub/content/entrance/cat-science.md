@@ -26,7 +26,7 @@ key_terms:
   definition: Comparison designed to vary the factor of interest while holding relevant alternatives fixed.
 worked_problems:
 - id: case-1
-  problem: Find the mean sample density in g/mL. Sample mass in g = 6. Displaced volume in ml = 3.
+  problem: Find the mean sample density in g/mL. Sample mass in g = 6. Displaced volume in mL = 3.
   given: x = 6, y = 3
   required: mean sample density in g/mL
   steps:
@@ -37,7 +37,7 @@ worked_problems:
   answer: '2'
   common_mistakes: Use the change in liquid reading. The final cylinder reading includes the original liquid.
 - id: case-2
-  problem: Find the mean sample density in g/mL. Sample mass in g = 4. Displaced volume in ml = 5.
+  problem: Find the mean sample density in g/mL. Sample mass in g = 4. Displaced volume in mL = 5.
   given: x = 4, y = 5
   required: mean sample density in g/mL
   steps:
@@ -58,6 +58,25 @@ worked_problems:
   - Divide 7V by 2V.
   answer: '3.5'
   common_mistakes: Equal masses instead of equal volumes would give a different mean.
+legacy_item_ids:
+  derived-quiz-medium-evkp6w: derived-quiz-medium-1jm8mi0
+  derived-quiz-medium-1k6r57e: derived-quiz-medium-16nfzwa
+  derived-quiz-hard-10wonjv: derived-quiz-hard-1vf450b
+  derived-practice-easy-1vnj43i: derived-practice-easy-g7cy5a
+  derived-practice-medium-1vnj43i: derived-practice-medium-g7cy5a
+  derived-practice-hard-1vnj43i: derived-practice-hard-g7cy5a
+  derived-spot-easy-xn5gk7: derived-spot-easy-1tq8rqv
+  derived-spot-medium-1alvt4: derived-spot-medium-1ug8td4
+  derived-spot-hard-cy8qy9: derived-spot-hard-1lya2tt
+  derived-quiz-medium-agwxgk: derived-quiz-medium-fsnlhg
+  derived-quiz-medium-wfqe66: derived-quiz-medium-cnkw7y
+  derived-quiz-hard-d6ph1v: derived-quiz-hard-z48pbn
+  derived-practice-easy-1y1rbgi: derived-practice-easy-uwnkte
+  derived-practice-medium-1y1rbgi: derived-practice-medium-uwnkte
+  derived-practice-hard-1y1rbgi: derived-practice-hard-uwnkte
+  derived-spot-easy-1fh9y63: derived-spot-easy-d1f5i3
+  derived-spot-medium-1je35d0: derived-spot-medium-1mr298k
+  derived-spot-hard-z2xdkd: derived-spot-hard-l9pa31
 quiz:
 - id: challenge-1
   type: identification
@@ -778,20 +797,20 @@ contexts:
 - review_college
 capabilities:
   assessments: true
-version: 2026.12.16-r4
+version: 2026.12.17-r5
 curriculum_code: HALLWENG independent review
 semester: Flexible review
 minutes: 13
 prerequisites:
 - physical-science
 verified_by: HALLWENG
-last_verified: '2026-12-16'
+last_verified: '2026-12-17'
 verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
 sources:
 - https://upcat.up.edu.ph/htmls/aboutupcat.html
 - HALLWENG original examples and exercises
 license: CC BY-NC-SA 4.0
-changelog: New worked analysis and transfer examples
+changelog: Corrected case-sensitive notation in two worked examples
 ---
 
 ## Can a hollow object share a material density?

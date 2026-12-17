@@ -10,7 +10,7 @@ objectives:
 prerequisites:
 - physics-newtons-laws-fbd
 - physics-work-energy-power
-last_verified: '2026-12-16'
+last_verified: '2026-12-17'
 verified_by: HALLWENG
 license: CC BY-NC-SA 4.0
 sources:
@@ -51,6 +51,25 @@ key_terms:
 - term: Rebound
   definition: Reversal of the velocity component along a specified direction. A sign change makes the magnitude of the momentum change larger than a calculation using the difference
     of speeds.
+legacy_item_ids:
+  derived-quiz-medium-db9s34: derived-quiz-medium-mnqkr4
+  derived-quiz-medium-ibbt2r: derived-quiz-medium-11kbn0z
+  derived-quiz-hard-1fpbnye: derived-quiz-hard-hptvmu
+  derived-practice-easy-jyeecb: derived-practice-easy-1e53i7v
+  derived-practice-medium-jyeecb: derived-practice-medium-1e53i7v
+  derived-practice-hard-jyeecb: derived-practice-hard-1e53i7v
+  derived-spot-easy-1bf3fxu: derived-spot-easy-mustaq
+  derived-spot-medium-wdga5h: derived-spot-medium-5im2it
+  derived-spot-hard-yqxfy0: derived-spot-hard-17sq2mw
+  derived-quiz-medium-131xl7j: derived-quiz-medium-1lrol33
+  derived-quiz-medium-hn2jyf: derived-quiz-medium-g1usmf
+  derived-quiz-hard-ko3sph: derived-quiz-hard-2jr5dh
+  derived-practice-easy-15yr88v: derived-practice-easy-3e9syn
+  derived-practice-medium-15yr88v: derived-practice-medium-3e9syn
+  derived-practice-hard-15yr88v: derived-practice-hard-3e9syn
+  derived-spot-easy-19g2l52: derived-spot-easy-b75qsm
+  derived-spot-medium-f2hlkx: derived-spot-medium-1l0omw1
+  derived-spot-hard-1r10mac: derived-spot-hard-g8idys
 quiz:
 - id: q1
   difficulty: easy
@@ -92,19 +111,15 @@ quiz:
     '
 - id: q4
   difficulty: medium
-  question: Which statement correctly distinguishes elastic from inelastic collisions?
+  question: Which statement correctly compares elastic and inelastic collisions in an isolated two-body system?
   choices:
-  - A. Linear momentum is conserved only in elastic collisions.
-  - B. Kinetic energy is conserved in elastic collisions, while both momentum and kinetic energy are conserved in elastic collisions and only momentum is conserved in perfectly
-    inelastic collisions.
-  - C. Both momentum and kinetic energy are conserved in all collisions.
-  - D. Momentum is lost as heat in perfectly inelastic collisions.
+  - A. Momentum is conserved only in elastic collisions.
+  - B. Momentum is conserved in both types. Total kinetic energy is conserved only in elastic collisions.
+  - C. Both momentum and kinetic energy are conserved in every collision.
+  - D. In a perfectly inelastic collision, some momentum becomes heat.
   answer: B
-  explanation: 'B is correct because linear momentum is conserved in any isolated collision, whereas kinetic energy is conserved only in elastic collisions and lost in inelastic
-    ones. A is false because momentum is conserved in both elastic and inelastic isolated collisions. C ignores kinetic energy loss during sticking or deformation. D confuses
-    momentum with kinetic energy; momentum is never destroyed, only redistributed.
-
-    '
+  explanation: With no net external impulse, total momentum stays constant. An elastic collision also preserves kinetic energy. When the bodies stick, some kinetic energy
+    can become internal energy while total momentum remains unchanged.
 - id: q5
   difficulty: medium
   question: Why do vehicle airbags reduce injury during a crash if the passenger's change in momentum is fixed by the crash?
@@ -869,7 +884,7 @@ worked_problems:
 
     '
 - id: case-1
-  problem: Find the eastward impulse in N s. Constant eastward net force in n = 6. Contact time in s = 3.
+  problem: Find the eastward impulse in N s. Constant eastward net force in N = 6. Contact time in s = 3.
   given: x = 6, y = 3
   required: eastward impulse in N s
   steps:
@@ -880,7 +895,7 @@ worked_problems:
   answer: '18'
   common_mistakes: An impulse is a change in momentum. Add the initial momentum to find the final value.
 - id: case-2
-  problem: Find the eastward impulse in N s. Constant eastward net force in n = 4. Contact time in s = 5.
+  problem: Find the eastward impulse in N s. Constant eastward net force in N = 4. Contact time in s = 5.
   given: x = 4, y = 5
   required: eastward impulse in N s
   steps:
@@ -899,12 +914,12 @@ contexts:
 - review_college
 capabilities:
   assessments: true
-version: 2026.12.16-r4
+version: 2026.12.17-r5
 curriculum_code: HALLWENG independent review
 semester: Flexible review
 minutes: 18
 verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
-changelog: Extended applications, reasoning and glossary
+changelog: Distinguished momentum from kinetic energy and corrected force symbols
 ---
 
 ## Overview

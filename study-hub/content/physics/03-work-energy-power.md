@@ -10,7 +10,7 @@ objectives:
 prerequisites:
 - physics-newtons-laws-fbd
 - physics-units-vectors-kinematics
-last_verified: '2026-12-16'
+last_verified: '2026-12-17'
 verified_by: HALLWENG
 license: CC BY-NC-SA 4.0
 sources:
@@ -55,6 +55,25 @@ key_terms:
     conserved.
 - term: Average power
   definition: Energy transferred or work done over a specified interval divided by its duration. Name the source of the work to avoid confusing input and net power.
+legacy_item_ids:
+  derived-quiz-medium-nkvwre: derived-quiz-medium-1fb0xtm
+  derived-quiz-medium-1mubm3z: derived-quiz-medium-1kq14b3
+  derived-quiz-hard-x2lpb4: derived-quiz-hard-1o7g3r4
+  derived-practice-easy-1bxn7dl: derived-practice-easy-1b44um1
+  derived-practice-medium-1bxn7dl: derived-practice-medium-1b44um1
+  derived-practice-hard-1bxn7dl: derived-practice-hard-1b44um1
+  derived-spot-easy-twtyl4: derived-spot-easy-u0jy9k
+  derived-spot-medium-1yfrlr3: derived-spot-medium-166j933
+  derived-spot-hard-5ena9i: derived-spot-hard-fbv992
+  derived-quiz-medium-1wob6ax: derived-quiz-medium-1aukfd5
+  derived-quiz-medium-1mh9kg7: derived-quiz-medium-le6o4n
+  derived-quiz-hard-v8n8hb: derived-quiz-hard-1ygn9sf
+  derived-practice-easy-1jay5hd: derived-practice-easy-lfcrz5
+  derived-practice-medium-1jay5hd: derived-practice-medium-lfcrz5
+  derived-practice-hard-1jay5hd: derived-practice-hard-lfcrz5
+  derived-spot-easy-ezl69c: derived-spot-easy-1h7ci8g
+  derived-spot-medium-c0ktp3: derived-spot-medium-1r6jrnb
+  derived-spot-hard-1nlfbha: derived-spot-hard-1gjbzge
 quiz:
 - id: q1
   difficulty: easy
@@ -871,7 +890,7 @@ worked_problems:
 
     '
 - id: case-1
-  problem: Find the work by that parallel force in J. Constant forward force in n = 6. Forward displacement in m = 3.
+  problem: Find the work by that parallel force in J. Constant forward force in N = 6. Forward displacement in m = 3.
   given: x = 6, y = 3
   required: work by that parallel force in J
   steps:
@@ -882,7 +901,7 @@ worked_problems:
   answer: '18'
   common_mistakes: A perpendicular force contributes zero translational work even if it is large.
 - id: case-2
-  problem: Find the work by that parallel force in J. Constant forward force in n = 4. Forward displacement in m = 5.
+  problem: Find the work by that parallel force in J. Constant forward force in N = 4. Forward displacement in m = 5.
   given: x = 4, y = 5
   required: work by that parallel force in J
   steps:
@@ -902,12 +921,12 @@ contexts:
 - senior_high
 capabilities:
   assessments: true
-version: 2026.12.16-r4
+version: 2026.12.17-r5
 curriculum_code: HALLWENG independent review
 semester: Flexible review
 minutes: 18
 verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
-changelog: Extended applications, reasoning and glossary
+changelog: Corrected case-sensitive notation in two worked examples
 ---
 
 ## Overview

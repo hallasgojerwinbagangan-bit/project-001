@@ -26,7 +26,7 @@ key_terms:
   definition: A constant displacement of readings from the proposed reference.
 worked_problems:
 - id: case-1
-  problem: Find the potential difference in V in an ideal resistor model. Current in a = 6. Resistance in ohms = 3.
+  problem: Find the potential difference in V in an ideal resistor model. Current in A = 6. Resistance in ohms = 3.
   given: x = 6, y = 3
   required: potential difference in V in an ideal resistor model
   steps:
@@ -37,7 +37,7 @@ worked_problems:
   answer: '18'
   common_mistakes: A changing temperature can change the slope. A nonlinear component needs a different model.
 - id: case-2
-  problem: Find the potential difference in V in an ideal resistor model. Current in a = 4. Resistance in ohms = 5.
+  problem: Find the potential difference in V in an ideal resistor model. Current in A = 4. Resistance in ohms = 5.
   given: x = 4, y = 5
   required: potential difference in V in an ideal resistor model
   steps:
@@ -58,6 +58,25 @@ worked_problems:
   - Add the two branch currents.
   answer: '6'
   common_mistakes: Adding resistances directly applies to a series arrangement.
+legacy_item_ids:
+  derived-quiz-medium-1njhppi: derived-quiz-medium-5j4k3q
+  derived-quiz-medium-11am9x3: derived-quiz-medium-1wqrxlj
+  derived-quiz-hard-165w9hz: derived-quiz-hard-6zkf93
+  derived-practice-easy-17afuj1: derived-practice-easy-dbc6st
+  derived-practice-medium-17afuj1: derived-practice-medium-dbc6st
+  derived-practice-hard-17afuj1: derived-practice-hard-dbc6st
+  derived-spot-easy-w5i118: derived-spot-easy-9x14nw
+  derived-spot-medium-ohi6jv: derived-spot-medium-4bml6z
+  derived-spot-hard-qou79u: derived-spot-hard-7xsos2
+  derived-quiz-medium-xrr23d: derived-quiz-medium-lly61
+  derived-quiz-medium-usve6z: derived-quiz-medium-1urgbln
+  derived-quiz-hard-1558vf4: derived-quiz-hard-1qqdtf4
+  derived-practice-easy-1mhn789: derived-practice-easy-1nex5dl
+  derived-practice-medium-1mhn789: derived-practice-medium-1nex5dl
+  derived-practice-hard-1mhn789: derived-practice-hard-1nex5dl
+  derived-spot-easy-1fza7iw: derived-spot-easy-bmgek8
+  derived-spot-medium-je4wm7: derived-spot-medium-1afqslb
+  derived-spot-hard-lwfx86: derived-spot-hard-1xymjo6
 quiz:
 - id: challenge-1
   type: identification
@@ -779,20 +798,20 @@ contexts:
 - senior_high
 capabilities:
   assessments: true
-version: 2026.12.16-r4
+version: 2026.12.17-r5
 curriculum_code: DepEd SHS · subject crosswalk
 semester: Flexible review
 minutes: 12
 prerequisites:
 - math-functions
 verified_by: HALLWENG
-last_verified: '2026-12-16'
+last_verified: '2026-12-17'
 verification_scope: HALLWENG editorial and automated structural checks. Independent study material.
 sources:
 - https://www.deped.gov.ph/wp-content/uploads/5_4_2026_SSHS-Key-Features.pdf
 - HALLWENG original examples and exercises
 license: CC BY-NC-SA 4.0
-changelog: New worked analysis and transfer examples
+changelog: Corrected case-sensitive notation in two worked examples
 ---
 
 ## A graph with a nonzero intercept
