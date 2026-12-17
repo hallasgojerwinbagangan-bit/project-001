@@ -161,7 +161,7 @@ class Site(unittest.TestCase):
         pending = []
         self.p.route(self.home, fallback)
         self.p.route("**/home.js", lambda route: route.abort())
-        self.p.route("**/assets/print-cat.jpg", lambda route: pending.append(route))
+        self.p.route("**/assets/print-cat.jpg*", lambda route: pending.append(route))
         self.p.goto(self.home, wait_until="domcontentloaded")
         self.p.evaluate("document.fonts.ready.then(() => true)")
         frame = self.p.locator(".proof picture")
@@ -173,7 +173,34 @@ class Site(unittest.TestCase):
         self.p.wait_for_load_state()
         self.assertEqual(frame.bounding_box(), before)
         self.assertTrue(self.p.locator(".proof img").evaluate(
-            "img => img.currentSrc.endsWith('.jpg') && img.naturalWidth > 0"))
+            "img => new URL(img.currentSrc).pathname.endsWith('.jpg') && img.naturalWidth > 0"))
+
+    def test_home_header_actions(self):
+        p = self.p
+        p.goto(self.home)
+        p.evaluate("document.fonts.ready.then(() => true)")
+        for width in (320, 360, 389, 390, 430, 525, 526, 680, 681, 820, 821, 1024, 1280):
+            with self.subTest(width=width):
+                p.set_viewport_size({"width": width, "height": 740})
+                boxes = p.locator("header .brand, header nav > *").evaluate_all("""nodes => nodes.map(node => {
+                    const {left, right, top, width, height} = node.getBoundingClientRect();
+                    return {left, right, middle:top + height/2, width, height};
+                })""")
+                self.assertEqual(len(boxes), 4)
+                for previous, action in zip(boxes, boxes[1:]):
+                    self.assertGreaterEqual(min(action["width"], action["height"]), 48)
+                    self.assertAlmostEqual(previous["middle"], action["middle"], delta=1)
+                    self.assertLessEqual(previous["right"], action["left"])
+                    self.assertLessEqual(action["right"], width)
+        p.set_viewport_size({"width": 320, "height": 640})
+        p.locator("header .brand").focus()
+        for selector in ("header .hub-link", "header .tool-link", "header [data-about]"):
+            p.keyboard.press("Tab")
+            self.assertTrue(p.locator(selector).evaluate("el => el === document.activeElement"))
+        p.keyboard.press("Enter")
+        self.assertTrue(p.is_visible("#panel[open]"))
+        p.keyboard.press("Escape")
+        self.assertTrue(p.locator("header [data-about]").evaluate("el => el === document.activeElement"))
 
     def test_receipt_keyboard_and_home_roundtrip(self):
         p = self.p

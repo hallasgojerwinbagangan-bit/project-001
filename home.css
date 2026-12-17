@@ -16,16 +16,52 @@ h1,h2,h3,p{margin:0}
 .topbar,.links,.brand,.rowhead,footer,.phead,.stubtop,.adjust,.line{display:flex;align-items:center;justify-content:space-between}
 html{--nav-height:92px;scroll-padding-top:var(--nav-height)}
 header{position:sticky;top:0;background:var(--bg);z-index:5}
-.topbar{height:var(--nav-height);border-bottom:1px solid var(--line)}
-.tool-link{color:var(--accent);gap:.25em}
-.tool-link:hover{text-decoration:underline;text-underline-offset:4px}
+.topbar{min-height:var(--nav-height);flex-wrap:wrap;border-bottom:1px solid var(--line)}
 .brand{gap:11px;font:750 23px/1 spacegrotesk,Arial,sans-serif;letter-spacing:.04em}
 .brand svg{width:40px;height:40px;display:block}
-.links{gap:36px;font-size:15px}
-.outline{border:1px solid var(--line);padding:0 18px;background:var(--panel);border-radius:var(--radius)}
-.outline .icon{width:18px}
-.outline .ARR,.subject .ARR{transform:rotate(-45deg)}
-.outline .BOOK{color:var(--accent)}
+/* The book, receipt and guide share a ticket with perforated seams. */
+.links{
+ --edge:13px;--paper:#fffdf6;
+ background:var(--paper);border-radius:var(--edge);font-size:15px;
+ box-shadow:0 0 0 1px #c7c6af,0 3px 0 #e5ddc6;
+}
+.links>*{
+ position:relative;display:flex;align-items:center;justify-content:center;
+ gap:10px;min-height:52px;min-width:48px;padding:0 21px;border:0;
+ color:var(--text);background:transparent;line-height:1.2;font-weight:730;
+ white-space:nowrap;text-decoration:none;cursor:pointer;
+}
+.links svg{
+ display:block;width:23px;height:23px;flex:none;
+ fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;
+}
+.links .hub-link{background:var(--text);color:var(--paper);border-radius:var(--edge) 0 0 var(--edge)}
+.links [data-about]{border-radius:0 var(--edge) var(--edge) 0}
+.links:has(.tool-link[hidden]):has([data-about][hidden]) .hub-link{border-radius:var(--edge)}
+.links .short-name{display:none}
+.links>*+*::before{
+ content:"";position:absolute;z-index:1;pointer-events:none;left:-7px;top:-4px;bottom:-4px;width:14px;
+ background:radial-gradient(circle at 50% 3px,var(--bg) 5px,#c7c6af 5.5px 6px,transparent 6.5px) top/100% 11px no-repeat,
+            radial-gradient(circle at 50% calc(100% - 3px),var(--bg) 5px,#c7c6af 5.5px 6px,transparent 6.5px) bottom/100% 11px no-repeat;
+}
+.links [data-about]::after{
+ content:"";position:absolute;left:0;top:9px;bottom:9px;border-left:1px dashed #b5b59c;
+}
+.links>*:focus-visible{z-index:2;box-shadow:0 0 0 2px var(--paper);outline:3px solid var(--accent);outline-offset:2px}
+.links>*:active{box-shadow:inset 0 2px 5px #17392f36}
+@media(hover:hover){
+ .links>*:hover{background-color:#faecd6}
+ .links .hub-link:hover{background-color:#285343}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .links svg{transition:transform .16s ease-out}
+ .links>*:hover svg{transform:translateY(-1px) rotate(-6deg)}
+}
+@media(forced-colors:active){
+ .links>*{border:1px solid ButtonText}
+ .links>*+*::before,.links [data-about]::after{display:none}
+}
+.subject .ARR{transform:rotate(-45deg)}
 .eyebrow,.stubtop,.phead small{display:flex;align-items:center;text-transform:uppercase;font-size:12px;line-height:1.5;letter-spacing:.12em;font-weight:800;gap:12px;color:var(--accent)}
 .eyebrow i{width:27px;height:3px;background:currentColor}
 .hero{display:grid;grid-template-columns:1fr 1.08fr;gap:1%;align-items:center;padding:clamp(44px,4.6vw,72px) 0}
@@ -40,13 +76,13 @@ h1{word-spacing:.02em}h1 span,em{color:var(--accent)}
 /* Keep the 300 × 344 print area. A tiny preview shows through until the photo paints. */
 .proof picture{
  display:block;position:relative;overflow:hidden;padding-top:114.6667%;
- background:#302c28 url("data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCcZGBYWGDAiJBwnOTI8OzgyNzY/R1pMP0NVRDY3TmtPVV1gZWZlPUtvd25idlpjZWH/2wBDARESEhgVGC4ZGS5hQTdBYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWH/wAARCAAQAAwDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAABgT/xAAjEAABAwMCBwAAAAAAAAAAAAABAgMRAAQSITEFBhNBQlFh/8QAFAEBAAAAAAAAAAAAAAAAAAAAAf/EABURAQEAAAAAAAAAAAAAAAAAAAAR/9oADAMBAAIRAxEAPwAs7wq7ctHb5DctIUQtPkn6R613qEDemfL7jVtdOoXGC04wrXIdwZoldNdC5cbgQFHGNiJ0igyP/9k=") center bottom/100% auto no-repeat;
+ background:#f8ce91 url("data:image/jpeg;base64,/9j/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAQAAwDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABAAF/8QAJBAAAgEDAwMFAAAAAAAAAAAAAQIDAAQRBRIhEzFBFCJRcYH/xAAVAQEBAAAAAAAAAAAAAAAAAAAEBf/EABgRAAIDAAAAAAAAAAAAAAAAAAECABIh/9oADAMBAAIRAxEAPwBdhbW6J6vosI1wSfK8eR8c96WuoQRNIEZ2DMW9zHjNWiXMfUkjldcbAu0jAI7ftYsyokrqI4yFJAwcjH3U/Dpi6spqpE//2Q==") center top/100% auto no-repeat;
 }
-.proof img{position:absolute;bottom:0;left:0;display:block;width:100%;height:auto}
+.proof img{position:absolute;top:0;right:0;display:block;width:100%;height:auto}
 /* Keep both eyes clear of the receipt on narrow phones. */
 @media(max-width:350px){
- .proof picture{background-size:118% auto;background-position:right 76%}
- .proof img{width:118%;left:-18%;bottom:-9%}
+ .proof picture{background-size:120% auto;background-position:right top}
+ .proof img{width:120%}
 }
 .collection{border-top:1px solid var(--line);padding:26px 0 42px}
 .rowhead{gap:15px;margin-bottom:18px}
@@ -94,8 +130,8 @@ body:has(dialog[open]){overflow:hidden}
 .pbody p:last-child{margin-bottom:0}
 @media(hover:hover){
  .primary:hover{filter:brightness(.91)}
- .subject:hover,.outline:hover{border-color:var(--accent);color:var(--accent)}
- .quiet:hover:hover,.all:hover,footer button:hover,summary:hover{text-decoration:underline;text-underline-offset:5px}
+ .subject:hover{border-color:var(--accent);color:var(--accent)}
+ .all:hover,footer button:hover,summary:hover{text-decoration:underline;text-underline-offset:5px}
 }
 @media(min-width:821px) and (max-width:1050px){
  .bound{width:92%}.subject{padding:16px;gap:10px}.pic{height:44px;width:44px}.subject b{font-size:18px}
@@ -104,8 +140,6 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:820px){
  .bound{width:min(89.6%,600px)}
- html{--nav-height:68px}.links{gap:14px;font-size:14px}.brand{font-size:19px;gap:8px}.brand svg{width:33px;height:33px}
- .links .quiet{display:none}
  .hero{grid-template-columns:minmax(0,1fr);gap:25px;padding:40px 0 25px}
  h1{font-size:clamp(42px,11.9vw,72px);margin:16px 0 18px;letter-spacing:-.045em}
  h1{font-size:clamp(36px,10.35vw,61px)}
@@ -124,13 +158,12 @@ body:has(dialog[open]){overflow:hidden}
  .phead,.pbody{padding:18px}
 }
 @media(max-width:560px){
- .outline{padding:0 12px;font-size:14px;gap:8px}.outline .ARR{display:none}
  .rowhead h2{font-size:21px}
  .stub{margin-top:32%}
  .press{min-height:300px}
 }
 @media(max-width:370px){
- .outline .BOOK{display:none}.brand{font-size:17px}.eyebrow{letter-spacing:.08em}
+ .eyebrow{letter-spacing:.08em}
  .rowhead{flex-wrap:wrap}.rowhead h2{font-size:19px}.all{font-size:12px}.all svg{display:none}
  .trust{font-size:12px}
  .adjust{font-size:13px}
@@ -154,18 +187,36 @@ dialog:not([open]){display:none}
  .stub{transform:translateY(var(--receipt-y,0px)) rotate(var(--tilt,3deg))}
 }
 @media(max-width:820px){.stub{--tilt:2deg}}
-@media(max-height:510px){html{--nav-height:58px}}
-@media(max-width:560px){
- .tool-link span{display:none}
- .tool-link{text-transform:capitalize}
- .links{gap:10px}
+/* Preserve the same actions and tab order when space is tight. */
+@media(max-width:820px){
+ html{--nav-height:76px}
+ .brand{font-size:19px;gap:8px}
+ .brand svg{width:33px;height:33px}
+ .links{font-size:14px;--edge:11px}
+ .links>*{min-height:48px;gap:7px;padding:0 12px}
+ .links svg{width:21px;height:21px}
 }
-@media(max-width:430px){.outline .BOOK{display:none}}
-@media(max-width:370px){
- .links{font-size:13px;gap:5px}
- .outline{font-size:13px;padding:0 9px}
+@media(max-width:680px){
+ .links{font-size:13px}
+ .links>*{flex-direction:column;gap:3px;padding:0 11px;min-height:54px}
+}
+@media(max-width:525px){
+ .brand{font-size:17px;gap:6px}
+ .brand svg{width:30px;height:30px}
+ .links>*{padding:0 10px}
+ .links .full-name{display:none}
+ .links .short-name{display:block}
+}
+@media(max-width:389px){
+ .topbar{width:93%}
+ .links{font-size:12px}
+ .links>*{padding:0 7px;min-width:49px;min-height:52px}
  .brand{font-size:15px;gap:5px}
- .brand svg{width:27px}
+ .brand svg{width:27px;height:27px}
+}
+@media(max-height:510px){
+ html{--nav-height:60px}
+ .links>*{min-height:48px}
 }
 
 /* Freelance calculator and its printable-paper style preview. */
