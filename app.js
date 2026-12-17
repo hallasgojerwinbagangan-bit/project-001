@@ -515,7 +515,7 @@
     return;
   }
 
-  const RELEASE = 'hallweng-20261217-r4f';
+  const RELEASE = 'hallweng-20261217-r4f-profile';
   const GUIDED_CASE_PILOT = false;
   const HOME_STARTER_ENABLED = false; // Independent opt-in, never enabled by a query parameter.
   if (document.documentElement.dataset.p001AppRelease === RELEASE) return;
@@ -733,7 +733,7 @@
   function impactData(){const records=state.progress;const academicOnly=obj=>Object.fromEntries(Object.entries(obj).filter(([id])=>measured(topicById(id))));return {schemaVersion:4,concepts:concepts(),topicsVisited:records.visited.filter(id=>measured(topicById(id))).length,bestQuiz:academicOnly(records.bestQuiz),levels:academicOnly(records.levels),mastery:{best:academicOnly(records.mastery.best),cleared:Object.fromEntries(Object.entries(academicOnly(records.mastery.items)).map(([id,items])=>[id,{attempted:Object.keys(items).length,cleared:Object.values(items).filter(r=>r.cleared).length}]))},rootCauses:academicOnly(records.rootCauses),activity:records.activity,bookmarkCounts:Object.fromEntries(BOOKMARK_TYPES.map(k=>[k,bookmarks[k].length]))};}
   function renderTrust(){
     restoreConnectionLine();state.currentId=null;activePack=null;readerMode='full';$('reader').classList.remove('quick-review');$('reader').dataset.readerMode='full';++bookletRequest;bookletAbort?.abort();$('study-layout').dataset.page='home';document.title='Trust & adoption — HALLWENG';
-    $('reader').innerHTML=`<div class="trust-page"><button type="button" data-home class="pillar-back">← Back to home</button><p class="eyebrow">HALLWENG / TRUST & GOVERNANCE</p><h1>Trust Charter</h1><div class="summary"><strong>Free forever · No login · No ads · No personal data collection by the app · Openly licensed educational content where indicated.</strong><p>Progress stays in this browser unless you export or share it. GitHub Pages serves the site and both JavaScript libraries. It may process ordinary network requests. No analytics integration is enabled. UI branding does not change original authorship or license obligations.</p></div><h2>Accessibility & control</h2><label class="check-label"><input type="checkbox" id="low-data" ${lowData?'checked':''}> Low-data / reduced visual effects mode</label><p class="when">Text-first lessons; PDFs are checked only when Book mode is selected. This is not an offline PWA.</p><button type="button" data-clear-local>Clear my HALLWENG data</button><h2>Local impact & portfolio</h2><p>Export Academic and English mastery, root-cause counts and activity without account data. English includes practice. Other Skills and Business lessons are reading-only.</p><button type="button" data-info="portfolio">Open Impact Ledger →</button><h2>School adoption & study packs</h2><p>Use curated topic links, printable reviewers and available companion PDFs. Confirm alignment with your own syllabus. Content retains the license declared in each topic; preserve attribution when redistributing. Report corrections with topic ID and section. Review changes through GitHub pull requests, update verification metadata, and validate schema and answer keys before publishing.</p>${Object.entries(PACKS).map(([id,p])=>`<button class="queue-topic" type="button" data-pack="${id}"><span>${esc(p.title)}</span>→</button>`).join('')}<h2>V2 gate</h2><p>Offline PWA/APK, community contributions and expanded tracks are deferred. Evaluate actual learning outcomes, content accuracy and device performance before expanding.</p><p class="when">Public Markdown and repository URLs can identify their author. Shared links contain this site’s public address. Earlier revisions remain in Git history.</p></div>`;
+    $('reader').innerHTML=`<div class="trust-page"><div class="charter-nav"><button type="button" data-home class="pillar-back">← Back to home</button><button type="button" class="trust-link" aria-haspopup="dialog" aria-controls="about-modal" data-about>About me</button></div><p class="eyebrow">HALLWENG / TRUST & GOVERNANCE</p><h1>Trust Charter</h1><div class="summary"><strong>Free forever · No login · No ads · No personal data collection by the app · Openly licensed educational content where indicated.</strong><p>Progress stays in this browser unless you export or share it. GitHub Pages serves the site and both JavaScript libraries. It may process ordinary network requests. No analytics integration is enabled. UI branding does not change original authorship or license obligations.</p></div><h2>Accessibility & control</h2><label class="check-label"><input type="checkbox" id="low-data" ${lowData?'checked':''}> Low-data / reduced visual effects mode</label><p class="when">Text-first lessons; PDFs are checked only when Book mode is selected. This is not an offline PWA.</p><button type="button" data-clear-local>Clear my HALLWENG data</button><h2>Local impact & portfolio</h2><p>Export Academic and English mastery, root-cause counts and activity without account data. English includes practice. Other Skills and Business lessons are reading-only.</p><button type="button" data-info="portfolio">Open Impact Ledger →</button><h2>School adoption & study packs</h2><p>Use curated topic links, printable reviewers and available companion PDFs. Confirm alignment with your own syllabus. Content retains the license declared in each topic; preserve attribution when redistributing. Report corrections with topic ID and section. Review changes through GitHub pull requests, update verification metadata, and validate schema and answer keys before publishing.</p>${Object.entries(PACKS).map(([id,p])=>`<button class="queue-topic" type="button" data-pack="${id}"><span>${esc(p.title)}</span>→</button>`).join('')}<h2>V2 gate</h2><p>Offline PWA/APK, community contributions and expanded tracks are deferred. Evaluate actual learning outcomes, content accuracy and device performance before expanding.</p><p class="when">Public Markdown and repository URLs can identify their author. Shared links contain this site’s public address. Earlier revisions remain in Git history.</p></div>`;
   }
   function renderPortfolio(){
     restoreConnectionLine();state.currentId=null;activePack=null;readerMode='full';$('reader').classList.remove('quick-review');$('reader').dataset.readerMode='full';++bookletRequest;bookletAbort?.abort();$('study-layout').dataset.page='home';document.title='Impact Ledger — HALLWENG';const d=impactData();
@@ -2685,9 +2685,9 @@
     if(hit.pillar) openPillar(hit.pillar); else openTopic(hit.topic.meta.id);
   }
 
-  function showDialog(dialog) {
+  function showDialog(dialog, keepDrawer = false) {
     if (dialog.open) return;
-    if (mobile.matches) closeDrawer(false);
+    if (mobile.matches && !keepDrawer) closeDrawer(false);
     dialog.classList.remove('hidden');
     dialog.showModal();
   }
@@ -2695,6 +2695,21 @@
   function closeDialog(dialog) {
     if (dialog.open) dialog.close();
     dialog.classList.add('hidden');
+  }
+
+  function openAbout(trigger) {
+    const photo = $('about-photo');
+    const dialog = $('about-modal');
+    if (lowData || navigator.connection?.saveData) {
+      photo.hidden = true;
+    } else {
+      if (!photo.hasAttribute('src')) photo.src = './assets/jerwin-hallasgo.webp';
+      photo.hidden = !photo.naturalWidth;
+    }
+    // Keep the menu and the reader in place, even halfway through a lesson.
+    trigger.focus({preventScroll:true});
+    showDialog(dialog, true);
+    dialog.scrollTop = 0;
   }
 
   function openSearch() {
@@ -2854,7 +2869,8 @@
       const homeBook = e.target.closest('[data-home-book]');
       const expand = e.target.closest('.expand-steps');
       const copy = e.target.closest('.copy-solution');
-      if(e.target.closest('[data-info]'))openInfo(e.target.closest('[data-info]').dataset.info);
+      if(e.target.closest('[data-about]'))openAbout(e.target.closest('[data-about]'));
+      else if(e.target.closest('[data-info]'))openInfo(e.target.closest('[data-info]').dataset.info);
       else if(e.target.closest('[data-find-lesson]'))openSearch();
       else if(e.target.closest('[data-clear-local]'))clearLocal();
       else if(e.target.closest('[data-pack]'))openPack(e.target.closest('[data-pack]').dataset.pack);
@@ -2901,7 +2917,8 @@
       const practice = e.target.closest('[data-queue-practice]');
       const savedOpen = e.target.closest('[data-bookmark-open]');
       const savedRemove = e.target.closest('[data-bookmark-remove]');
-      if(e.target.closest('[data-info]'))openInfo(e.target.closest('[data-info]').dataset.info);
+      if(e.target.closest('[data-about]'))openAbout(e.target.closest('[data-about]'));
+      else if(e.target.closest('[data-info]'))openInfo(e.target.closest('[data-info]').dataset.info);
       else if (e.target.closest('button[data-pillar]')) openPillar(e.target.closest('button[data-pillar]').dataset.pillar);
       else if (e.target.closest('[data-home]')) goHome();
       else if (savedOpen) bookmarkAction(savedOpen.dataset.bookmarkOpen, false);
@@ -3040,6 +3057,13 @@
         $('import-text').focus();
       }
     });
+    const about = $('about-modal');
+    $('about-photo').addEventListener('load', e => { e.target.hidden = lowData || !!navigator.connection?.saveData; });
+    $('about-close').addEventListener('click', () => closeDialog(about));
+    $('about-return').addEventListener('click', () => {
+      closeDialog(about);
+      if (mobile.matches && $('sidebar').classList.contains('is-open')) closeDrawer();
+    });
     for (const dialog of document.querySelectorAll('dialog.modal')) {
       dialog.addEventListener('cancel', e => { e.preventDefault(); if(dialog.id==='exam-modal')exitExam();else if(dialog.id==='cram-modal')endCram();else if(dialog.id==='assessment-modal')closeAssessment();else closeDialog(dialog); });
       dialog.addEventListener('click', e => { if (e.target === dialog) {if(dialog.id==='exam-modal')exitExam();else if(dialog.id==='cram-modal')endCram();else if(dialog.id==='assessment-modal')closeAssessment();else closeDialog(dialog);} });
@@ -3052,6 +3076,15 @@
       if (e.key === 'Escape') {
         const dialog = document.querySelector('dialog[open]');
         if (dialog) { e.preventDefault(); if(dialog.id==='exam-modal')exitExam();else if(dialog.id==='cram-modal')endCram();else if(dialog.id==='assessment-modal')closeAssessment();else closeDialog(dialog); return; }
+      }
+      // The profile is above the drawer. Keep Tab and study shortcuts inside it.
+      if (about.open) {
+        if (e.key === 'Tab') {
+          const first = $('about-close'), last = $('about-return');
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+        return;
       }
       if ($('sidebar').classList.contains('is-open')) {
         if (e.key === 'Escape' && mobile.matches) { e.preventDefault(); closeDrawer(); return; }

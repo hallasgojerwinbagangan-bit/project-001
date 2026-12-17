@@ -12,13 +12,13 @@
   <title>HALLWENG — Academics · Skills · Business</title>
   <script>try { if (localStorage.getItem('p001_theme') === 'warm') document.documentElement.dataset.theme = 'warm'; } catch (_) {}</script>
   <style>svg{width:19px;height:19px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.skip-link:not(:focus){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.hidden{display:none!important}</style>
-  <link rel="stylesheet" href="./style.css?v=hallweng-20261217-r4f">
+  <link rel="stylesheet" href="./style.css?v=hallweng-20261217-r4f-profile">
   <script defer src="./vendor/js-yaml-4.1.0.min.js" integrity="sha384-+pxiN6T7yvpryuJmE1gM9PX7yQit15auDb+ZwwvJOd/4be2Cie5/IuVXgQb/S9du"></script>
   <script defer src="./vendor/marked-12.0.2.min.js" integrity="sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi"></script>
-  <script defer src="./app.js?v=hallweng-20261217-r4f"></script>
+  <script defer src="./app.js?v=hallweng-20261217-r4f-profile"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
-      const expected = 'hallweng-20261217-r4f';
+      const expected = 'hallweng-20261217-r4f-profile';
       const css = getComputedStyle(document.documentElement).getPropertyValue('--p001-release').trim();
       const js = document.documentElement.dataset.p001AppRelease;
       if (css !== expected || js !== expected) {
@@ -65,7 +65,13 @@
         <p class="when">Export copies a progress code. Paste it on another phone/browser to continue where you left off.</p>
       </details>
       <div id="resume-banner" class="resume hidden"></div>
-      <div class="sidebar-footer"><span class="status-dot"></span> HALLWENG · Free to learn. <button type="button" class="trust-link" data-info="trust">Trust Charter / About</button></div>
+      <div class="sidebar-footer">
+        <span class="status-dot"></span> HALLWENG · Free to learn.
+        <div class="sidebar-links">
+          <button type="button" class="trust-link" data-info="trust">Trust Charter</button>
+          <button type="button" class="trust-link" data-about aria-haspopup="dialog" aria-controls="about-modal">About me</button>
+        </div>
+      </div>
     </aside>
     <button id="drawer-backdrop" class="drawer-backdrop hidden" type="button" tabindex="-1" aria-label="Close menu"></button>
     <main class="reader-wrap" id="main-content">
@@ -77,6 +83,44 @@
       <footer class="reader-footer">HALLWENG <span>Export copies a progress code. Paste it on another phone/browser to continue where you left off.</span></footer>
     </main>
   </div>
+  <dialog id="about-modal" class="modal hidden" aria-labelledby="about-title">
+    <div class="about-card">
+      <div class="about-cover">
+        <svg class="about-pages" aria-hidden="true" viewBox="0 0 360 128" preserveAspectRatio="xMaxYMid slice">
+          <defs>
+            <path id="page-curve" d="M0 145C102 134 164 10 253 39S327 114 410 32"/>
+            <g id="page-stack">
+              <use href="#page-curve"/>
+              <use href="#page-curve" transform="translate(3 5)"/>
+              <use href="#page-curve" transform="translate(6 10)"/>
+              <use href="#page-curve" transform="translate(9 15)"/>
+              <use href="#page-curve" transform="translate(12 20)"/>
+            </g>
+          </defs>
+          <use href="#page-stack" transform="translate(-15 -25)"/>
+          <use href="#page-stack"/>
+          <use href="#page-stack" transform="translate(15 25)"/>
+          <use href="#page-stack" transform="translate(30 50)"/>
+          <use href="#page-stack" transform="translate(45 75)"/>
+        </svg>
+        <span>Behind HALLWENG</span>
+        <button type="button" class="icon-btn" id="about-close" aria-label="Close profile" autofocus>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="about-copy">
+        <div class="about-portrait" aria-hidden="true">
+          JH
+          <img id="about-photo" alt="" width="288" height="288" decoding="async" hidden>
+        </div>
+        <h2 id="about-title">Jerwin Hallasgo</h2>
+        <p class="about-school">Industrial Engineering student<br>Quezon City University</p>
+        <p>I wrote my first “Hello, World!” in Grade 10. Now I’m building HALLWENG around the way I study calculus. I follow a worked example, try a problem on my own, then go back to the step I missed.</p>
+        <p>When I surveyed 50 people, some told me how frustrating it was to pay for reviewers based on freely available material. That’s why you can study here for free, without signing in.</p>
+        <button type="button" id="about-return">Back to studying</button>
+      </div>
+    </div>
+  </dialog>
   <dialog id="search-modal" class="modal hidden" aria-labelledby="search-title">
     <div class="modal-box search-box">
       <div class="modal-heading"><h2 id="search-title">Search lessons and commands</h2><button class="icon-btn" id="search-close" type="button" aria-label="Close search">×</button></div>
