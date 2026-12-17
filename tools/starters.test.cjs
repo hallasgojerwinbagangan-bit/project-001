@@ -3,9 +3,9 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const {readFileSync} = require('node:fs');
 const {resolve} = require('node:path');
-const yaml = require('../vendor/js-yaml-4.3.3.min.js');
-const {ContentAdapter, assessmentBank, levelPlan, measured} = require('../app.js');
-const catalog = require('../topics.json');
+const yaml = require('../study-hub/vendor/js-yaml-4.3.3.min.js');
+const {ContentAdapter, assessmentBank, levelPlan, measured} = require('../study-hub/app.js');
+const catalog = require('../study-hub/topics.json');
 
 // Review the decisions, distractors and key before adding a lesson here.
 const keys = new Map([
@@ -15,7 +15,7 @@ const keys = new Map([
 ]);
 const stem = q => q.toLowerCase().replace(/\d+(?:\.\d+)?/g,'#').replace(/\s+/g,' ').trim();
 const topics = catalog.map(entry=>{
-  const raw=readFileSync(resolve(__dirname,'..',entry.path),'utf8');
+  const raw=readFileSync(resolve(__dirname,'..','study-hub',entry.path),'utf8');
   return {...ContentAdapter.parseTopicFile(raw,entry.path,entry,yaml),ready:true};
 });
 test('only reviewed lessons use the starter path and every eligible quiz has a full first round',()=>{

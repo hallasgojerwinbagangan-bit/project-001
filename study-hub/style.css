@@ -1184,3 +1184,10 @@ html[data-low-data="true"] .hw-ink,html[data-low-data="true"] .flip-back {animat
   }
   #about-return:hover {border-color:currentColor}
 }
+
+/* The Hub carries its own copy of the site identity. */
+.brand .brand-mark {background:none;border:none;box-shadow:none}
+.brand .brand-mark svg {width:100%;height:100%;stroke:none}
+.hw-loader span::after {content:none}
+.back-to-site {display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:inherit;font:600 14px var(--ui);text-decoration:underline;text-underline-offset:4px}
+.sidebar .back-to-site {align-self:flex-start;margin:0 16px}

@@ -1633,6 +1633,14 @@
   const yieldUI=()=>window.scheduler?.yield ? window.scheduler.yield() :
     new Promise(resolve=>setTimeout(resolve,0));
   const enqueue=createQueue(4);
+  let offlineReady;
+  function enableOffline() {
+    if (!('serviceWorker' in navigator) || offlineReady) return;
+    offlineReady = navigator.serviceWorker.register('./sw.js', {scope:'./',updateViaCache:'none'})
+      .then(() => navigator.serviceWorker.ready)
+      .catch(() => null);
+  }
+
   function hydrate(t) {
     if(!t)return Promise.reject(Error('Unknown lesson'));
     if(t.ready)return Promise.resolve(t);
@@ -1643,6 +1651,7 @@
         if(parsed.meta.title!==e.title||parsed.meta.subject!==e.subject||parsed.meta.version!==e.version||
            measured(parsed)!==measured(t))throw Error('Lesson metadata differs from catalog');
         Object.assign(t,parsed,{ready:true,searchFields:t.searchFields});
+        offlineReady?.then(reg => reg?.active?.postMessage({path:e.path,raw})).catch(()=>{});
         return t;
       };
       enqueue({run,resolve,reject});
@@ -1987,6 +1996,7 @@
       await yieldUI();
       state.topics=[...catalog.values()];
       loaded=true;incompleteLibrary=false;
+      enableOffline();
       // Aliases become unambiguous only after verifying the actual catalog.
       adopt(Navigation.resolveProgress({...state.progress,bookmarks},topicById),baseline);
       followOtherTab();
@@ -2267,7 +2277,7 @@
     const pill = $('network-status');
     pill.textContent = offline ? 'Offline' : 'Online';
     pill.classList.toggle('offline', offline);
-    $('network-detail').textContent = offline ? (state.topics.length ? 'Loaded topics still work. Keep this page open.' : 'No catalog available yet. Reconnect to load the library.') : 'Study at your own pace.';
+    $('network-detail').textContent = offline ? (state.topics.length ? 'Keep this tab open. Previously saved lessons may also be available.' : 'No catalog available yet. Reconnect to load the library.') : 'Study at your own pace.';
   }
 
   function displaySubject(subject) {
@@ -2587,7 +2597,7 @@
       // Keep the live landing DOM when asynchronous topic loading completes.
       // This preserves keyboard focus and avoids replaying the entrance animation.
       if (!$('reader').querySelector('.minimal-landing .pillar-button:not(:disabled)')) {
-        $('reader').innerHTML = `<div class="empty-state welcome-hub pillar-hub minimal-landing"><h1>Learn with HALLWENG</h1><p class="pillar-prompt">Free review lessons, practice and printable guides for academics, practical skills and business.</p><div id="home-actions" hidden></div>${pillarButtons(true)}<button type="button" class="primary-btn landing-search" data-find-lesson>Find a lesson</button></div>`;
+        $('reader').innerHTML = `<div class="empty-state welcome-hub pillar-hub minimal-landing"><h1>Learn with HALLWENG</h1><p class="pillar-prompt">Free review lessons, practice and printable guides for academics, practical skills and business.</p><div id="home-actions" hidden></div>${pillarButtons(true)}<button type="button" class="primary-btn landing-search" data-find-lesson>Find a lesson</button><a class="back-to-site" href="../">← HALLWENG home</a></div>`;
       }
     } else {
       const academicCount = state.topics.filter(t => pillarOf(t)==='academics' && topicRelevant(t)).length;

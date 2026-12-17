@@ -1,8 +1,8 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const {Assessment,StudyState,Transfer,ContentAdapter,Navigation,CatalogSearch,LessonLoader,eligible} = require('../app.js');
-const catalog = require('../topics.json');
+const {Assessment,StudyState,Transfer,ContentAdapter,Navigation,CatalogSearch,LessonLoader,eligible} = require('../study-hub/app.js');
+const catalog = require('../study-hub/topics.json');
 test('identification preserves mathematical operators and SI prefixes', () => {
   const check = (typed, answer, aliases=[]) => Assessment.matchIdentification(typed,{answer,aliases});
   for(const [typed,key] of [['5','5!'],['n','n!'],['x + 4','x - 4'],['4.5','-4.5'],['3 mW','3 MW'],['3','3 N'],['Pa','pA'],['-1','1'],['0','1e-12']])assert.equal(check(typed,key),false,typed);

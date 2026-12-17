@@ -7,7 +7,7 @@ import yaml
 import jsonschema
 from editorial import check_assets, check_book, check_entry
 
-root = Path(__file__).resolve().parents[1]
+root = Path(__file__).resolve().parents[1] / 'study-hub'
 
 
 def require(ok, reason):

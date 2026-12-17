@@ -4,7 +4,7 @@ import hashlib
 import json
 import re
 
-root = Path(__file__).resolve().parents[1]
+root = Path(__file__).resolve().parents[1] / 'study-hub'
 manifest = root / 'topics.json'
 app = root / 'app.js'
 data = json.loads(manifest.read_bytes())

@@ -9,7 +9,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1] / 'study-hub'
 
 
 class Server(SimpleHTTPRequestHandler):
@@ -17,7 +17,7 @@ class Server(SimpleHTTPRequestHandler):
         pass
 
     def translate_path(self, path):
-        relative = urlsplit(path).path.removeprefix('/project-001/')
+        relative = urlsplit(path).path.removeprefix('/project-001/study-hub/')
         target = (ROOT / relative).resolve()
         return str(target if target.is_relative_to(ROOT) else ROOT / 'missing')
 
@@ -47,7 +47,7 @@ class StudyHub(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.server = ThreadingHTTPServer(('127.0.0.1', 0), Server)
-        cls.url = f'http://127.0.0.1:{cls.server.server_port}/project-001/'
+        cls.url = f'http://127.0.0.1:{cls.server.server_port}/project-001/study-hub/'
         threading.Thread(target=cls.server.serve_forever, daemon=True).start()
         cls.pw = sync_playwright().start()
         cls.browser = cls.pw.chromium.launch(executable_path=os.environ.get('CHROME_BIN'))
@@ -62,7 +62,7 @@ class StudyHub(unittest.TestCase):
     def setUp(self):
         self.server.failures = {}
         self.server.requests = []
-        self.ctx = self.browser.new_context(viewport={'width':390,'height':844}, reduced_motion='reduce')
+        self.ctx = self.browser.new_context(service_workers='block', viewport={'width':390,'height':844}, reduced_motion='reduce')
         self.addCleanup(self.ctx.close)
         self.ctx.set_default_timeout(4500)
         self.errors = []
@@ -321,7 +321,7 @@ class StudyHub(unittest.TestCase):
 
     def test_wrong_catalog_then_recover(self):
         p=self.p
-        self.server.failures['/project-001/topics.json']='corrupt'
+        self.server.failures['/project-001/study-hub/topics.json']='corrupt'
         p.goto(self.url+'#topic=math-functions')
         p.wait_for_selector('.topic-heading')
         self.assertTrue(any('topics.json?' in x and 'reload=' in x for x in self.server.requests))
@@ -357,7 +357,7 @@ class StudyHub(unittest.TestCase):
         self.assertIn('app.js',p.inner_text('#release-warning'))
         self.assertFalse(p.is_visible('#loading-hw'))
         self.assertIsNone(p.evaluate("localStorage.getItem('p001_progress')"))
-        self.assertEqual(sum(urlsplit(r).path=='/project-001/' for r in self.server.requests),2)
+        self.assertEqual(sum(urlsplit(r).path=='/project-001/study-hub/' for r in self.server.requests),2)
 
     def test_retry_stale_css(self):
         self.retry_case('style.css','stale')
@@ -370,7 +370,7 @@ class StudyHub(unittest.TestCase):
 
     def retry_case(self,name,kind):
         p = self.p
-        path = '/project-001/'+name
+        path = '/project-001/study-hub/'+name
         self.server.failures[path] = kind
         p.goto(self.url+'#topic=math-functions')
         p.wait_for_selector('#retry-release-assets')

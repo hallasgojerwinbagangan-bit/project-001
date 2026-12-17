@@ -4,11 +4,13 @@ import hashlib
 import json
 import re
 import shutil
+from seal_assets import offline_map
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import urlopen
 
-ROOT = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[1]
+ROOT = REPO / 'study-hub'
 PINS = {
     "js-yaml": ("4.3.3", "51ab4b7f187cc9b410a061a2e28d5800cac6b43a69d4a5fa8f6ce6f02b2f83a1"),
     "marked": ("12.0.2", "15fabce5b65898b32b03f5ed25e9f891a729ad4c0d6d877110a7744aa847a894"),
@@ -37,9 +39,15 @@ def check(online, destination):
     for switch in ("GUIDED_CASE_PILOT", "HOME_STARTER_ENABLED"):
         if f"const {switch} = false;" not in app:
             raise ValueError(f"Unapproved pilot switch {switch}")
+    if (ROOT / "offline-map.js").read_text() != offline_map(ROOT):
+        raise ValueError("Stale offline release inventory")
+    home = set("""index.html home.css home.js icon.svg apple-touch-icon.png
+        fonts/manrope.woff2 fonts/spacegrotesk.woff2 fonts/italic.woff2
+        fonts/manrope-OFL.txt fonts/spacegrotesk-OFL.txt fonts/newsreader-OFL.txt
+        .nojekyll LICENSING.md README.md COVERAGE.csv CURRICULUM.md
+        ASSESSMENT-QUALITY.md VERIFICATION.md ARCHITECTURE.md CHANGELOG.md CONTENT-ADAPTER.md""".split())
     names = set("""index.html style.css app.js catalog-worker.js topics.json icon.svg apple-touch-icon.png
-        .nojekyll LICENSING.md README.md COVERAGE.csv CURRICULUM.md LESSON-AUDIT.csv
-        ASSESSMENT-QUALITY.md VERIFICATION.md ARCHITECTURE.md CHANGELOG.md CONTENT-ADAPTER.md
+        LESSON-AUDIT.csv icon-192.png icon-512.png manifest.webmanifest sw.js offline-map.js
         hallweng.manifest.schema.json hallweng_taxonomy.json vendor/js-yaml-LICENSE.txt
         vendor/marked-LICENSE.md content/apple-touch-icon.png""".split())
     # Preserve historical direct file URLs even outside the active catalog.
@@ -55,11 +63,19 @@ def check(online, destination):
         if online:
             check_advisories(pkg, version)
         names.add(name)
+    # The only source of truth is the nested folder. Publish legacy direct
+    # paths for existing downloads, bookmarks and already running old tabs.
+    inventory = {name: REPO / name for name in home}
+    for name in names:
+        inventory["study-hub/" + name] = ROOT / name
+        if name not in home and name not in {"sw.js", "offline-map.js", "manifest.webmanifest",
+                                           "icon-192.png", "icon-512.png"}:
+            inventory[name] = ROOT / name
     if destination:
         destination.mkdir(parents=True, exist_ok=False)
-    for name in sorted(names):
-        src = (ROOT / name).resolve()
-        if not src.is_relative_to(ROOT) or src != ROOT / name or not src.is_file():
+    for name, original in sorted(inventory.items()):
+        src = original.resolve()
+        if not src.is_relative_to(REPO) or src != original or not src.is_file():
             raise ValueError(f"Invalid release path {name}")
         if src.suffix not in {".png", ".pdf"} and SECRETS.search(src.read_bytes()):
             raise ValueError(f"Review possible credential in {name}")
@@ -69,7 +85,7 @@ def check(online, destination):
             shutil.copyfile(src, target)
             if target.read_bytes() != src.read_bytes():
                 raise ValueError(f"Staging mismatch for {name}")
-    print(f"{len(names)} public files, {len(ids)} topics, {len(measured)} graded, both pilots off")
+    print(f"{len(inventory)} public files, {len(ids)} topics, {len(measured)} graded, both pilots off")
 
 
 if __name__ == "__main__":

@@ -1,8 +1,8 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const {Transfer, Navigation} = require('../app.js');
-const ids = new Set(require('../topics.json').map(t => t.id));
+const {Transfer, Navigation} = require('../study-hub/app.js');
+const ids = new Set(require('../study-hub/topics.json').map(t => t.id));
 const known = id => ids.has(id);
 const code = data => Buffer.from(JSON.stringify(data)).toString('base64');
 

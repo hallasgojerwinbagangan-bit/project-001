@@ -19,7 +19,7 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.colors import black
 import sys
 
-root = Path(__file__).resolve().parents[1]
+root = Path(__file__).resolve().parents[1] / 'study-hub'
 for name, path in [("R", "Sans"), ("B", "Sans-Bold"), ("S", "Serif-Bold")]:
     pdfmetrics.registerFont(
         TTFont(name, "/usr/share/fonts/truetype/dejavu/DejaVu" + path + ".ttf")

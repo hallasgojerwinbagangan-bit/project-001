@@ -1,214 +1,70 @@
 <!doctype html>
-<html lang="en" data-theme="white" data-current-view="landing" data-workspace-view="landing" data-academic-context="false">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A free learning workspace for academics, freelance skills and aspiring entrepreneurs.">
-  <meta name="color-scheme" content="light">
-  <meta property="og:type" content="website"><meta property="og:title" content="HALLWENG — Learn, build, grow"><meta property="og:description" content="Free academic study, freelance skills and entrepreneurship frameworks. No login.">
-  <meta name="twitter:card" content="summary"><meta name="twitter:title" content="HALLWENG"><meta name="twitter:description" content="Free learning and practical frameworks.">
-  <meta name="theme-color" content="#F9F8F4"><meta name="apple-mobile-web-app-title" content="HALLWENG">
-  <link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./apple-touch-icon.png">
-  <title>HALLWENG — Academics · Skills · Business</title>
-  <script>try { if (localStorage.getItem('p001_theme') === 'warm') document.documentElement.dataset.theme = 'warm'; } catch (_) {}</script>
-  <style>svg{width:19px;height:19px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.skip-link:not(:focus){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.hidden{display:none!important}</style>
-  <style>
-    /* The fallback page and final reader use different header heights. Only
-       expose the requested view once its layout is available. */
-    html[data-starting] body > :is(.topbar,.layout,.skip-link,#progress-bar){visibility:hidden}
-    html[data-starting] #loading-hw{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-  </style>
-  <template id="release-files">
-    <link rel="stylesheet" href="./style.css?v=hallweng-20261217-imprint1" integrity="sha384-UE1mM8haobNeiCgFDe9JvRQxWkgLuuItE62ngaNbLEbyDa3Bh1RC1lk+LXeVYPpZ">
-    <script defer src="./vendor/js-yaml-4.3.3.min.js" integrity="sha384-ZEeSHfvJKG+PnrXFTi/PguKM6OSYNByT/g9YWQe5tTK8InaSetTpbVDP2PKxm90p"></script>
-    <script defer src="./vendor/marked-12.0.2.min.js" integrity="sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi"></script>
-    <script defer src="./app.js?v=hallweng-20261217-imprint1" integrity="sha384-r6EN6rLQXd48zfYo1+5pZBhlDT+rafeuBrsmEPPCKDz5dwUG1vx4b2MzCnO+kI3d"></script>
-  </template>
-  <script>
-    (() => {
-      document.documentElement.dataset.starting = '';
-      const expected = 'hallweng-20261217-imprint1';
-      const url = new URL(location.href);
-      const retry = url.searchParams.get('release-retry');
-      // Reuse a verified replacement through ordinary reloads. A new release
-      // ignores the previous counter. No learner identifier enters a URL.
-      const key = 'p001_asset_repair';
-      let last = history.state?.hallwengAssets;
-      try { last = localStorage.getItem(key) || last; } catch {}
-      let counter = 0;
-      if (typeof last === 'string' && last.startsWith(expected + '/')) {
-        const value = last.slice(expected.length+1);
-        if (/^[0-9]{1,8}$/.test(value)) counter = Number(value);
-      }
-      if (retry) counter = Math.max(counter+1, /^[0-9]{1,8}$/.test(retry) ? Number(retry) : 1);
-      const domReady = new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve, {once:true}));
-      const files = document.getElementById('release-files').content.children;
-      // The template is inert. Start all four transfers together, using fresh
-      // asset URLs on explicit retry. Never accept code with different bytes.
-      function load(source) {
-        return new Promise((resolve, reject) => {
-          const css = source.tagName === 'LINK';
-          const file = document.createElement(css ? 'link' : 'script');
-          const key = css ? 'href' : 'src';
-          const path = new URL(source.getAttribute(key), document.baseURI);
-          if (counter) path.searchParams.set('retry',counter);
-          if (css) {
-            file.rel = 'stylesheet';
-            file.setAttribute('blocking','render');
-          } else file.async = false;
-          file.integrity = source.integrity;
-          file.onload = resolve;
-          file.onerror = () => reject(new Error('Could not load or verify ' + path.pathname.split('/').pop() + '.'));
-          file[key] = path.href;
-          document.head.append(file);
-        });
-      }
-      let timer;
-      const deadline = new Promise((_, reject) => {
-        timer = setTimeout(() => reject(new Error('Loading took too long.')),15000);
-      });
-      Promise.race([Promise.all([domReady,...Array.from(files,load)]),deadline]).then(() => {
-        const root = document.documentElement;
-        if (getComputedStyle(root).getPropertyValue('--p001-release').trim() !== expected ||
-            root.dataset.p001AppRelease !== expected) throw new Error('These website files are from different releases.');
-        if (!window.jsyaml?.load || !window.marked?.parse) throw new Error('A reading tool did not start.');
-        if (retry) {
-          const current = new URL(location.href);
-          current.searchParams.delete('release-retry');
-          const replacement = expected + '/' + counter;
-          try { localStorage.setItem(key,replacement); } catch {}
-          history.replaceState({...history.state,hallwengAssets:replacement},'',current.href);
-        }
-        document.dispatchEvent(new Event('hallweng-ready'));
-      }).catch(async error => {
-        await domReady;
-        delete document.documentElement.dataset.starting;
-        document.getElementById('release-reason').textContent = error.message;
-        document.getElementById('release-warning').classList.remove('hidden');
-        document.getElementById('loading-hw').classList.add('hidden');
-        document.getElementById('reader').setAttribute('aria-busy','false');
-        document.getElementById('topbar').inert = true;
-        document.getElementById('rail-toggle').disabled = true;
-        document.getElementById('network-status').textContent = 'Study Hub unavailable';
-        document.getElementById('retry-release-assets').onclick = () => {
-          const current = new URL(location.href);
-          current.searchParams.set('release-retry', counter+1);
-          location.replace(current.href);
-        };
-      }).finally(() => clearTimeout(timer));
-    })();
-  </script>
+  <meta name="theme-color" content="#faf6ea">
+  <meta name="description" content="Learn with HALLWENG. Explore free lessons for school, practical skills and business in Study Hub. No account needed.">
+  <title>HALLWENG · Free lessons for school, skills and business</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="preload" href="./fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./home.css">
+  <script defer src="./home.js"></script>
 </head>
 <body>
-  <div id="loading-hw" class="hw-loader" role="status" aria-label="Loading HALLWENG"><span aria-hidden="true"><i class="hw-soft">HW</i><i class="hw-ink">HW</i></span><small>Preparing your workspace</small></div>
-  <noscript><style>#loading-hw{display:none!important}</style><p>Turn on JavaScript to open lessons and quizzes. Saved progress stays in this browser.</p></noscript>
-  <a class="skip-link" href="#reader">Skip to reading area</a>
-  <div id="progress-bar" role="progressbar" aria-label="Page scroll progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
-  <header class="topbar" id="topbar">
-    <div class="brand-group">
-      <button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button>
-      <button id="home-btn" class="brand" type="button"><span class="brand-mark" aria-hidden="true">HW</span> <span class="brand-name">HALLWENG <small>THE STUDY SPACE</small></span><span class="sr-only"> Home</span></button>
-    </div>
-    <button id="search-trigger" class="search-btn" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><span>Search anything</span><kbd id="shortcut-label">Ctrl K</kbd></button>
-    <div class="context-control hidden"><label for="student-context">Study level</label><select id="student-context" aria-label="Student context"><option>Senior High</option><option selected>College (Broad)</option><option>Review for Upcoming College</option></select></div>
-    <div id="pillar-indicator" class="pillar-indicator hidden" aria-live="polite"></div>
-    <div class="top-actions" aria-label="Study tools">
-      <button id="theme-toggle" type="button" title="Switch reading theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span id="theme-label">White</span></button>
-      <button id="share-btn" type="button" title="Share reviewer" aria-label="Share reviewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 13 4-4m-6 7-1 1a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m0 12a4 4 0 0 0 6 0l5-5a4 4 0 0 0-6-6l-1 1" transform="translate(1 0) scale(.92)"/></svg><span>Share</span></button>
-    </div>
-  </header>
-  <div class="layout" id="study-layout" data-page="home">
-    <div class="library-rail"><button type="button" id="rail-toggle" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button></div>
-    <aside id="sidebar" class="sidebar" data-view="menu" inert aria-label="HALLWENG menu">
-      <div class="sidebar-heading"><div><p class="eyebrow" id="panel-eyebrow">HALLWENG</p><h2 id="panel-title">Study space</h2></div><button id="drawer-close" class="icon-btn drawer-close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
-      <p id="library-count" class="library-count hidden" aria-live="polite"></p>
-      <nav id="topic-nav" aria-label="Study menu"><p class="workspace-hint">Choose a pillar to open its workspace.</p></nav>
-      <details class="menu-utilities"><summary>Progress tools</summary>
-        <button id="export-btn" type="button" title="Export progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg><span>Export Progress</span></button>
-        <button id="import-btn" type="button" title="Import progress" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Import Progress</span></button>
-        <button type="button" id="undo-import">Restore pre-import snapshot</button>
-        <button type="button" id="open-pack">Open study pack code</button>
-        <p class="when">Export copies a progress code. Paste it on another phone/browser to continue where you left off.</p>
-      </details>
-      <div id="resume-banner" class="resume hidden"></div>
-      <div class="sidebar-footer">
-        <span class="status-dot"></span> HALLWENG · Free to learn.
-        <div class="sidebar-links">
-          <button type="button" class="trust-link" data-info="trust">Trust Charter</button>
-          <button type="button" class="trust-link" data-about aria-haspopup="dialog" aria-controls="about-modal">About me</button>
-        </div>
-      </div>
-    </aside>
-    <button id="drawer-backdrop" class="drawer-backdrop hidden" type="button" tabindex="-1" aria-label="Close menu"></button>
-    <main class="reader-wrap" id="main-content">
-      <div class="connection-line" id="connection-line"><span id="network-status" class="network-pill" role="status">Checking connection</span><span id="network-detail"></span></div>
-      <div id="release-warning" class="hidden" role="alert"><span id="release-reason"></span> Check your connection and retry. Your saved progress is untouched. <button id="retry-release-assets" type="button">Reload website files</button></div>
-      <div id="save-warning" class="load-warning hidden" role="alert"></div>
-      <div id="load-warning" class="load-warning hidden" role="status"></div>
-      <div id="mobile-resume" class="resume mobile-resume hidden"></div>
-      <article id="reader" class="reader" tabindex="-1" aria-busy="true"><div class="empty-state welcome-hub pillar-hub minimal-landing"><h1>Learn with HALLWENG</h1><p class="pillar-prompt">Free review lessons, practice and printable guides for academics, practical skills and business.</p><nav class="pillar-access" aria-label="Learning pillars"><button type="button" class="pillar-button" id="start-first" data-pillar="academics" aria-label="Academics — Students" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5-9 5-9-5zm4 3v6c3 3 7 3 10 0v-6m4-3v8"/></svg><strong>Academics</strong></button><button type="button" class="pillar-button" data-pillar="skills" aria-label="Skills — Freelancers" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18m-11 0v3h4v-3"/></svg><strong>Skills</strong></button><button type="button" class="pillar-button" data-pillar="business" aria-label="Business — Aspiring Entrepreneurs" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 16v-4h4v4m2 0V8h4v8m2 0V4h4v12"/></svg><strong>Business</strong></button></nav></div></article>
-      <footer class="reader-footer">HALLWENG <span>Export copies a progress code. Paste it on another phone/browser to continue where you left off.</span></footer>
-    </main>
+ <header class="bound">
+  <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 32 32" aria-hidden="true"><path fill="#be4022" d="M1 5Q10 5 14.5 12V28Q1 23 1 5ZM17.5 12Q22 5 31 5Q31 23 17.5 28ZM16 1L20 5 16 9 12 5Z"/></svg><span>HALLWENG</span></div>
+  <div class="links"><button class="quiet" data-about hidden>How it works</button><a class="outline" href="./study-hub/"><svg class="icon BOOK" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 6Q8 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q16 3 12 6V21"/></svg> Study Hub <svg class="icon ARR" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div>
+ </header>
+ <main class="bound">
+ <section class="hero">
+  <div class="intro">
+   <div class="eyebrow"><i></i> A lesson from the print shop</div>
+   <h1>What does one<br>more page <em>cost?</em></h1>
+   <p>A print shop charges ₱3 to start an order and ₱2 per page. <span id="hint">Ten pages cost ₱23, including the setup fee.</span></p>
+   <a class="primary" href="./study-hub/">Open Study Hub <svg class="icon ARR" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
+   <div class="trust"><svg class="icon CHECK" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M7.5 12l3 3 6-6"/></svg> 144 free lessons. No sign-up.</div>
   </div>
-  <dialog id="about-modal" class="modal hidden" aria-labelledby="about-title">
-    <div class="about-card">
-      <div class="about-cover">
-        <svg class="about-pages" aria-hidden="true" viewBox="0 0 360 128" preserveAspectRatio="xMaxYMid slice">
-          <defs>
-            <path id="page-curve" d="M0 145C102 134 164 10 253 39S327 114 410 32"/>
-            <g id="page-stack">
-              <use href="#page-curve"/>
-              <use href="#page-curve" transform="translate(3 5)"/>
-              <use href="#page-curve" transform="translate(6 10)"/>
-              <use href="#page-curve" transform="translate(9 15)"/>
-              <use href="#page-curve" transform="translate(12 20)"/>
-            </g>
-          </defs>
-          <use href="#page-stack" transform="translate(-15 -25)"/>
-          <use href="#page-stack"/>
-          <use href="#page-stack" transform="translate(15 25)"/>
-          <use href="#page-stack" transform="translate(30 50)"/>
-          <use href="#page-stack" transform="translate(45 75)"/>
-        </svg>
-        <span>Behind HALLWENG</span>
-        <button type="button" class="icon-btn" id="about-close" aria-label="Close profile" autofocus>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
-        </button>
-      </div>
-      <div class="about-copy">
-        <div class="about-portrait" aria-hidden="true">
-          JH
-          <img id="about-photo" alt="" width="288" height="288" decoding="async" hidden>
-        </div>
-        <h2 id="about-title">Jerwin Hallasgo</h2>
-        <p class="about-school">Industrial Engineering student<br>Quezon City University</p>
-        <p>I wrote my first “Hello, World!” in Grade 10. Now I’m building HALLWENG around the way I study calculus. I follow a worked example, try a problem on my own, then go back to the step I missed.</p>
-        <p>When I surveyed 50 people, some told me how frustrating it was to pay for reviewers based on freely available material. That’s why you can study here for free, without signing in.</p>
-        <button type="button" id="about-return">Back to studying</button>
-      </div>
-    </div>
-  </dialog>
-  <dialog id="search-modal" class="modal hidden" aria-labelledby="search-title">
-    <div class="modal-box search-box">
-      <div class="modal-heading"><h2 id="search-title">Search lessons and commands</h2><button class="icon-btn" id="search-close" type="button" aria-label="Close search">×</button></div>
-      <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="search-input" type="search" placeholder="Topics, formulas, questions…" autocomplete="off" spellcheck="false" role="combobox" aria-label="Search the topic library" aria-autocomplete="list" aria-expanded="true" aria-controls="search-results"></div>
-      <div id="search-count" class="search-count" role="status"></div>
-      <div id="search-results" class="search-results" role="listbox" aria-label="Lessons, workspaces and commands"></div>
-      <div class="search-footer"><span><kbd>↑</kbd> <kbd>↓</kbd> Navigate</span><span><kbd>Enter</kbd> Open</span><span><kbd>Esc</kbd> Close</span></div>
-    </div>
-  </dialog>
-  <dialog id="import-modal" class="modal hidden" aria-labelledby="import-title">
-    <form class="modal-box" id="import-form"><div class="modal-heading"><h2 id="import-title">Import progress</h2><button id="import-close" class="icon-btn" type="button" aria-label="Close import">×</button></div><p class="muted">Export copies a progress code. Paste it on another phone/browser to continue where you left off. Import replaces the progress in this browser, including on shared devices.</p><label for="import-text">Progress code</label><textarea id="import-text" rows="5" placeholder="Paste your code here…" spellcheck="false" required></textarea><p id="import-preview" role="status" tabindex="-1" class="hidden"></p><p id="import-error" class="form-error hidden" role="alert"></p><div class="modal-actions"><button id="import-cancel" type="button">Cancel</button><button id="import-confirm" class="primary-btn" type="submit">Review import</button></div></form>
-  </dialog>
-  <dialog id="print-modal" class="modal hidden" aria-labelledby="print-title"><div class="modal-box"><div class="modal-heading"><h2 id="print-title">Print / Save PDF</h2><button id="print-close" class="icon-btn" type="button" aria-label="Close print options">×</button></div><p class="muted">Choose a black-and-white layout. Select Save as PDF in your browser's print screen to keep a copy.</p><div class="print-options"><button id="print-full" type="button" class="primary-btn">Print Full Topic</button><button id="print-sheet" type="button">Print Formula + Key Terms Sheet Only</button></div></div></dialog>
-  <dialog id="copy-modal" class="modal hidden" aria-labelledby="copy-title"><div class="modal-box"><div class="modal-heading"><h2 id="copy-title">Copy manually</h2><button id="copy-close" type="button" class="icon-btn" aria-label="Close copy dialog">×</button></div><p>Automatic clipboard access is unavailable. Select and copy the text below.</p><textarea id="copy-text" rows="4" readonly aria-label="Text to copy"></textarea></div></dialog>
-  <dialog id="cram-modal" class="modal hidden" aria-labelledby="cram-title">
-    <div class="modal-box cram-box"><div class="modal-heading"><div><p class="eyebrow">REVIEW PLAN / QUICK PRACTICE</p><h2 id="cram-title">5-Minute Cram</h2></div><button id="cram-close" class="icon-btn" type="button" aria-label="Close cram drill">×</button></div><div id="cram-content"></div></div>
-  </dialog>
-  <dialog id="assessment-modal" class="modal hidden assessment-modal" aria-labelledby="assessment-title"><div class="modal-box assessment-box"><div class="modal-heading"><div><p class="eyebrow" id="assessment-topic">ASSESSMENT</p><h2 id="assessment-title">Study practice</h2></div><button type="button" class="icon-btn" id="assessment-close" aria-label="Close assessment">×</button></div><div id="assessment-content"></div></div></dialog>
-  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
-  <dialog class="modal hidden" id="exam-modal" aria-labelledby="exam-heading"><div class="modal-box"><div class="modal-heading"><h2 id="exam-heading">Mixed exam simulation</h2><button type="button" id="exam-close" aria-label="Close exam">×</button></div><div id="exam-body"></div></div></dialog>
-  <dialog class="modal hidden" id="pack-modal" aria-labelledby="pack-heading"><div class="modal-box"><div class="modal-heading"><h2 id="pack-heading">Classroom study pack</h2><button id="pack-close" aria-label="Close">×</button></div><label>Paste a HALLWENG pack code<textarea id="pack-code" rows="5" maxlength="200000"></textarea></label><p id="pack-error" role="alert"></p><button id="pack-submit" class="primary-btn">Open study group</button></div></dialog>
-  <noscript><p class="noscript">HALLWENG needs JavaScript to load topics and run quizzes.</p></noscript>
+  <div class="press reveal" role="group" aria-label="Sample print order">
+   <div class="print" aria-hidden="true"><div class="proof"><svg viewBox="0 0 300 344" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="box"><path d="M0 0H300V344H0Z"/></clipPath>
+ <pattern id="grain" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".62" fill="#163d31" opacity=".3"/></pattern></defs>
+ <rect width="300" height="344" fill="#f8ddad"/>
+ <g clip-path="url(#box)">
+ <circle cx="182" cy="110" r="77" fill="#ec532a"/>
+ <path d="M110 71H0M50 79H0M220 108H300M242 129H300M79 95H123" stroke="#fff1d0" stroke-width="3"/>
+ <path d="M-10 188L38 145 55 150 107 115 140 139 172 120 228 161 251 149 311 177V251H0Z" fill="#d58555"/>
+ <path d="M-10 188L38 145 55 150 107 115 140 139 172 120 228 161 251 149 311 177V251H0Z" fill="url(#grain)"/>
+ <path d="M0 121L54 139 86 164 114 166 142 189 172 173 201 176 244 141 262 144 305 109V344H0Z" fill="#518477"/>
+ <path d="M0 173Q88 136 148 209L0 263ZM300 155Q171 163 155 215L300 248Z" fill="#224b40"/>
+ <path d="M0 170Q66 162 136 208T310 226V350H0Z" fill="#e3b95b"/><path d="M320 162 C241 153 212 210 127 210 L160 340H330Z" fill="#ebb457" stroke="#173f34" stroke-width="4"/><path d="M320 173 C241 163 212 219 127 219 L160 340H330Z" fill="#ebb457" stroke="#173f34" stroke-width="4"/><path d="M320 184 C241 173 212 228 127 228 L160 340H330Z" fill="#ebb457" stroke="#173f34" stroke-width="4"/><path d="M320 195 C241 183 212 237 127 237 L160 340H330Z" fill="#ebb457" stroke="#173f34" stroke-width="4"/><path d="M320 206 C241 193 212 246 127 246 L160 340H330Z" fill="#ebb457" stroke="#173f34" stroke-width="4"/><path d="M320 217 C241 203 212 255 127 255 L160 340H330Z" fill="#ebb457" stroke="#173f34" stroke-width="4"/><path d="M320 228 C241 213 212 264 127 264 L160 340H330Z" fill="#ebb457" stroke="#173f34" stroke-width="4"/><path d="M320 239 C241 223 212 273 127 273 L160 340H330Z" fill="#ebb457" stroke="#173f34" stroke-width="4"/><path d="M320 250 C241 233 212 282 127 282 L160 340H330Z" fill="#ebb457" stroke="#173f34" stroke-width="4"/><path d="M-10 179C113 154 102 216 155 223 S269 250 320 230 V370H-10Z" fill="#adba71" stroke="#193f34" stroke-width="4.2"/><path d="M-10 189C116 163 107 225 160 232 S269 259 320 240 V370H-10Z" fill="#adba71" stroke="#193f34" stroke-width="4.2"/><path d="M-10 199C119 172 112 234 165 241 S269 268 320 250 V370H-10Z" fill="#adba71" stroke="#193f34" stroke-width="4.2"/><path d="M-10 209C122 181 117 243 170 250 S269 277 320 260 V370H-10Z" fill="#adba71" stroke="#193f34" stroke-width="4.2"/><path d="M-10 219C125 190 122 252 175 259 S269 286 320 270 V370H-10Z" fill="#adba71" stroke="#193f34" stroke-width="4.2"/><path d="M-10 229C128 199 127 261 180 268 S269 295 320 280 V370H-10Z" fill="#adba71" stroke="#193f34" stroke-width="4.2"/><path d="M-10 239C131 208 132 270 185 277 S269 304 320 290 V370H-10Z" fill="#adba71" stroke="#193f34" stroke-width="4.2"/><path d="M-10 249C134 217 137 279 190 286 S269 313 320 300 V370H-10Z" fill="#adba71" stroke="#193f34" stroke-width="4.2"/><path d="M-10 259C137 226 142 288 195 295 S269 322 320 310 V370H-10Z" fill="#adba71" stroke="#193f34" stroke-width="4.2"/><path d="M-10 269C140 235 147 297 200 304 S269 331 320 320 V370H-10Z" fill="#adba71" stroke="#193f34" stroke-width="4.2"/><path d="M-10 291C83 254 135 273 175 288S281 247 335 223L339 350H0Z" fill="#183e32"/><path d="M-20 313C139 232 128 377 310 255" stroke="#e5b561" stroke-width="3"/><path d="M-20 324C139 242 128 392 310 266" stroke="#e5b561" stroke-width="3"/><path d="M-20 335C139 252 128 407 310 277" stroke="#e5b561" stroke-width="3"/><path d="M-20 346C139 262 128 422 310 288" stroke="#e5b561" stroke-width="3"/><path d="M-20 357C139 272 128 437 310 299" stroke="#e5b561" stroke-width="3"/><path d="M-20 368C139 282 128 452 310 310" stroke="#e5b561" stroke-width="3"/><path d="M-20 379C139 292 128 467 310 321" stroke="#e5b561" stroke-width="3"/><path d="M-20 390C139 302 128 482 310 332" stroke="#e5b561" stroke-width="3"/><g transform="translate(39 115) scale(1)" fill="#153b31"><path d="M1 0Q15 49 1 88H-6Q10 55 -1 0Z"/><g transform="scale(-1 1)"><path d="M0 0Q23 -25 46 1L22 -5 25 -2 9 -4 13 -2Z M0 0Q31 -3 35 29L22 13 21 16 13 8 14 11Z M0 0Q18 -4 14 35L3 12 4 16Z M0 0Q-3 -29 25 -33L12 -20 16 -21Z"/></g><g transform="scale(1 1)"><path d="M0 0Q23 -25 46 1L22 -5 25 -2 9 -4 13 -2Z M0 0Q31 -3 35 29L22 13 21 16 13 8 14 11Z M0 0Q18 -4 14 35L3 12 4 16Z M0 0Q-3 -29 25 -33L12 -20 16 -21Z"/></g></g><g transform="translate(57 155) scale(0.7)" fill="#153b31"><path d="M1 0Q15 49 1 88H-6Q10 55 -1 0Z"/><g transform="scale(-1 1)"><path d="M0 0Q23 -25 46 1L22 -5 25 -2 9 -4 13 -2Z M0 0Q31 -3 35 29L22 13 21 16 13 8 14 11Z M0 0Q18 -4 14 35L3 12 4 16Z M0 0Q-3 -29 25 -33L12 -20 16 -21Z"/></g><g transform="scale(1 1)"><path d="M0 0Q23 -25 46 1L22 -5 25 -2 9 -4 13 -2Z M0 0Q31 -3 35 29L22 13 21 16 13 8 14 11Z M0 0Q18 -4 14 35L3 12 4 16Z M0 0Q-3 -29 25 -33L12 -20 16 -21Z"/></g></g><g transform="translate(278 169) scale(0.63)" fill="#153b31"><path d="M1 0Q15 49 1 88H-6Q10 55 -1 0Z"/><g transform="scale(-1 1)"><path d="M0 0Q23 -25 46 1L22 -5 25 -2 9 -4 13 -2Z M0 0Q31 -3 35 29L22 13 21 16 13 8 14 11Z M0 0Q18 -4 14 35L3 12 4 16Z M0 0Q-3 -29 25 -33L12 -20 16 -21Z"/></g><g transform="scale(1 1)"><path d="M0 0Q23 -25 46 1L22 -5 25 -2 9 -4 13 -2Z M0 0Q31 -3 35 29L22 13 21 16 13 8 14 11Z M0 0Q18 -4 14 35L3 12 4 16Z M0 0Q-3 -29 25 -33L12 -20 16 -21Z"/></g></g><path transform="translate(146 74) scale(0.7)" d="M-11 -5Q-4 -6 0 0Q6 -6 11 -5" stroke="#243b31" stroke-width="2.5"/><path transform="translate(163 61) scale(0.9)" d="M-11 -5Q-4 -6 0 0Q6 -6 11 -5" stroke="#243b31" stroke-width="2.5"/><path transform="translate(218 114) scale(0.58)" d="M-11 -5Q-4 -6 0 0Q6 -6 11 -5" stroke="#243b31" stroke-width="2.5"/></g></svg></div></div>
+   <div class="stub"><div class="stubtop">Print order <span>Sample</span></div>
+    <div class="adjust">Pages <div><button id="less" hidden aria-label="One fewer page">−</button><b id="qty">10</b><button id="more" hidden aria-label="One more page">+</button></div></div>
+    <div class="line">Setup <b>₱3</b></div><div class="line"><span id="mult">10 × ₱2</span><b id="amount">₱20</b></div>
+    <div class="line total">Total <b id="total">₱23</b><output class="sr" id="summary">10 pages cost ₱23</output></div>
+   </div>
+  </div>
+ </section>
+ <section class="collection reveal" aria-labelledby="collection-title">
+   <div class="rowhead"><h2 id="collection-title">Inside Study Hub</h2><a class="all" href="./study-hub/">All 144 lessons <svg class="icon ARR" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div>
+   <div class="items"><a class="subject" href="./study-hub/#pillar=academics"><span class="pic"><svg class="icon pict" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M3 6L10 3 14 17 7 20ZM14 3H20V20H14Z"/></svg></span><span><b>Academics</b><small>81 lessons</small></span><svg class="icon ARR" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a><a class="subject" href="./study-hub/#pillar=skills"><span class="pic"><svg class="icon pict" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M2 6l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></span><span><b>Skills</b><small>30 lessons</small></span><svg class="icon ARR" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a><a class="subject" href="./study-hub/#pillar=business"><span class="pic"><svg class="icon pict" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M3 20V13H7V20ZM10 20V9H14V20ZM17 20V4H21V20Z"/></svg></span><span><b>Business</b><small>33 lessons</small></span><svg class="icon ARR" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a></div>
+ </section>
+ </main>
+ <footer class="bound">Free to use <span>·</span> Study Hub saves progress in your browser <button data-about hidden>How it works <svg class="icon INFO" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v5m0-9v.3"/></svg></button></footer>
+
+ <dialog id="panel" aria-labelledby="ptitle">
+   <div class="phead">
+     <h2 id="ptitle">How Study Hub works</h2>
+     <button id="close" aria-label="Close" autofocus>×</button>
+   </div>
+   <div class="pbody">
+     <h3>Choose a lesson</h3>
+     <p>Search by topic or browse Academics, Skills and Business. Each lesson includes a printable PDF.</p>
+     <h3>Try it yourself</h3>
+     <p>For the print order, add one page. Which line changes on the receipt? The <a href="./study-hub/#topic=math-functions">lesson on functions</a> explains why the total changes by ₱2.</p>
+     <h3>Keep a copy of your progress</h3>
+     <p>Your work stays in this browser. Before switching phones or clearing site data, open the Study Hub menu and use Progress tools to export a code. Import it in another browser to continue.</p>
+   </div>
+ </dialog>
 </body>
 </html>
