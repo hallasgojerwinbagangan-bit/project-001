@@ -102,6 +102,16 @@
         const clean={}; for(const [mode,counts] of Object.entries(rows)){if(!['quiz','practice','spot','flip','cram','playbook'].includes(mode)||!record(counts))continue;clean[mode]={};for(const c of CAUSES)if(cleanCount(counts[c]))clean[mode][c]=cleanCount(counts[c]);}
         if(Object.keys(clean).length)causes[tid]=clean;
       }
+      // Historical v3 checklists are portable data only. They never affect grades.
+      for (const [key,row] of Object.entries(record(v.playbooks) ? v.playbooks : {})) {
+        if (!/^(skills|business)-[0-4]$/.test(key) || !record(row)) continue;
+        playbooks[key] = {
+          done:[...new Set(list(row.done).filter(n=>Number.isInteger(n) && n>=0 && n<4))],
+          box:cleanCount(row.box,3), streak:cleanCount(row.streak),
+          last:cleanDate(row.last), due:cleanDate(row.due), weak:row.weak===true,
+          cause:CAUSES.includes(row.cause) ? row.cause : null
+        };
+      }
       const raw=record(v.activity)?v.activity:{};
       for(const k of ['flipReveals','flipChecks','cramSessions'])activity[k]=cleanCount(raw[k]);
       return {levels,rootCauses:causes,playbooks,activity};
@@ -216,7 +226,10 @@
       let raw;
       try { raw = new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(binary, c => c.charCodeAt(0))); }
       catch (_) { raw = binary; } // Compatibility with earlier btoa(JSON.stringify(...)) exports.
-      const value = JSON.parse(raw);
+      return validateProgress(JSON.parse(raw));
+    }
+
+    function validateProgress(value) {
       if(!record(value))throw Error('Invalid progress object');
       if(own(value,'schemaVersion') && value.schemaVersion===4 && (!own(value,'bestQuiz')||!own(value,'lastTopic')))throw Error('Incomplete snapshot');
       if(own(value,'schemaVersion')&&(!Number.isInteger(value.schemaVersion)||value.schemaVersion>4||value.schemaVersion<1))throw Error('Unsupported schema');
@@ -269,6 +282,9 @@
         return true;
       });
       mapping(value.activity,n=>Number.isSafeInteger(n)&&n>=0);
+      mapping(value.playbooks,(r,k)=>/^(skills|business)-[0-4]$/.test(k) && record(r) &&
+        Array.isArray(r.done) && r.done.every(n=>Number.isInteger(n) && n>=0 && n<4) &&
+        [r.box,r.streak,r.last,r.due].every(n=>n==null || Number.isSafeInteger(n) && n>=0));
       if(value.visited?.length>1000)throw Error('Too many visits');
       const normalized = normalizeProgress(value);
       if (own(normalized, 'bookmarks')) normalized.bookmarks = normalizeBookmarks(normalized.bookmarks);
@@ -276,17 +292,30 @@
     }
 
 
-    // Single-tab recovery. The progress record and legacy bookmark mirror must agree.
-    function storeImport(db,raw,next,previous,rollback){
-      const progressKey='p001_progress', markKey='p001_bookmarks';
-      if(new TextEncoder().encode(raw).length>3000000)throw Error('Oversize progress');
-      const prior=db.get(markKey);
-      if(!rollback&&!db.set('p001_preimport',previous))throw Error('Backup unavailable');
-      if(!db.set(markKey,JSON.stringify(next)))throw Error('Insufficient storage');
-      if(!db.set(progressKey,raw)){
-        if(prior===null)db.remove(markKey);
-        else db.set(markKey,prior);
-        throw Error('Insufficient storage');
+    // Capture every touched key, including an older undo snapshot. Reverse a
+    // failed write in reverse order, restoring both values and absent keys.
+    function storeImport(db,raw,next,previous,rollback) {
+      const changes = [
+        ...(!rollback ? [['p001_preimport',previous]] : []),
+        ['p001_bookmarks',JSON.stringify(next)],
+        ['p001_progress',raw]
+      ];
+      if (changes.some(([,value])=>new TextEncoder().encode(value).length>3000000))
+        throw Error('Oversize progress');
+      const undo = [];
+      try {
+        for (const [key,value] of changes) {
+          const prior = db.get(key);
+          if (prior === value) continue;
+          if (!db.set(key,value)) throw Error('Insufficient storage');
+          undo.push([key,prior]);
+        }
+      } catch (error) {
+        for (const [key,prior] of undo.reverse()) {
+          if (prior == null) db.remove(key);
+          else db.set(key,prior);
+        }
+        throw error;
       }
     }
     function shareMessage(topic,readerMode,link,packTitle){
@@ -294,7 +323,7 @@
 
       return topic?`HALLWENG — ${topic.meta.title} (${topic.meta.subject})\n${measured(topic)?'Study notes, worked solutions and practice.':'Reading notes and practical frameworks.'} Try ${modes[readerMode]||'Full Reader'}.\nFree · No login · No ads\n${link}`:`HALLWENG — ${packTitle||'Academics, Skills and Business'}\nFree learning and practical frameworks. No login · No ads\n${link}`;
     }
-    return Object.freeze({encodeProgress,decodeProgress,storeImport,shareMessage});
+    return Object.freeze({encodeProgress,decodeProgress,validateProgress,storeImport,shareMessage});
   })();
   const {encodeProgress,decodeProgress,storeImport,shareMessage} = Transfer;
 
@@ -344,7 +373,9 @@
     function rankTopics(topics,normalized,tokens){
       return topics.flatMap(topic => {
         if (!tokens.length) return [{ topic, score: 0, snippet: snippet(topic.meta.summary, '') }];
-        const matches = topic.searchFields;
+        // Search only indexes verified catalog metadata. Never index lesson
+        // bodies or quiz answers just because the student opened a lesson.
+        const matches = topic.searchFields || (topic.searchFields=indexed(topic.entry || topic.meta));
 
         if (!tokens.every(token => matches.some(f => f.lower.includes(token)))) {
           if(!tokens.every(token=>matches.some(f=>f.lower.includes(token)||f.words.some(word=>editDistanceOne(token,word)))))return [];
@@ -498,13 +529,50 @@
     ]);
     function pdfUrl(topic,base){try{const root=new URL('./',base);const url=new URL(topic.pdf||`pdfs/${encodeURIComponent(topic.meta.id)}.pdf`,root);return url.origin===root.origin&&url.pathname.startsWith(root.pathname)&&/\.pdf$/i.test(url.pathname)&&!url.username&&!url.password?url.href:null;}catch(_){return null;}}
 
+    function resolveId(id,hasTopic) {
+      const alias = legacyTopics.get(id);
+      return alias && !hasTopic(id) && hasTopic(alias) ? alias : id;
+    }
+    function packIds(ids,hasTopic) {
+      if (!Array.isArray(ids) || !ids.length || ids.length>1000) throw Error('Invalid pack');
+      const resolved = ids.map(id=>resolveId(id,hasTopic));
+      if (!resolved.every(id=>safeId(id) && hasTopic(id))) throw Error('Unknown topic');
+      return [...new Set(resolved)];
+    }
+    function resolveProgress(progress,hasTopic) {
+      const resolve = id=>resolveId(id,hasTopic);
+      const migrate = table=>{
+        const next = {...table};
+        for (const old of legacyTopics.keys()) {
+          const current = resolve(old);
+          // Keep conflicting entries for export. The actual current ID wins in the UI.
+          if (own(next,old) && !own(next,current)) {
+            next[current] = next[old];
+            delete next[old];
+          }
+        }
+        return next;
+      };
+      const p = {...progress, lastTopic:resolve(progress.lastTopic),
+        visited:[...new Set(progress.visited.map(resolve))]};
+      for (const key of ['bestQuiz','missedByTopic','levels','rootCauses']) p[key]=migrate(progress[key]);
+      p.mastery = {items:migrate(progress.mastery.items),best:migrate(progress.mastery.best)};
+      if (progress.bookmarks) {
+        const marks = normalizeBookmarks(progress.bookmarks);
+        marks.topics = marks.topics.map(resolve);
+        for (const kind of ['questions','terms','formulas'])
+          for (const item of marks[kind]) item.topicId = resolve(item.topicId);
+        p.bookmarks = normalizeBookmarks(marks);
+      }
+      return p;
+    }
     function parseRoute(hash,hasTopic){
       const params=new URLSearchParams(hash.replace(/^#/,''));
-      const requested=params.get('topic'), alias=legacyTopics.get(requested);
-      if(alias&&!hasTopic(requested)&&hasTopic(alias))params.set('topic',alias);
-      return {params,id:params.get('topic'),canonicalized:requested!==params.get('topic')};
+      const requested=params.get('topic'), id=resolveId(requested,hasTopic);
+      if (id!==requested) params.set('topic',id);
+      return {params,id,canonicalized:requested!==id};
     }
-    return Object.freeze({pdfUrl,parseRoute});
+    return Object.freeze({pdfUrl,parseRoute,packIds,resolveProgress});
   })();
   const {pdfUrl,parseRoute} = Navigation;
 
@@ -515,7 +583,7 @@
     return;
   }
 
-  const RELEASE = 'hallweng-20261217-r4f-profile';
+  const RELEASE = 'hallweng-20261217-imprint1';
   const GUIDED_CASE_PILOT = false;
   const HOME_STARTER_ENABLED = false; // Independent opt-in, never enabled by a query parameter.
   if (document.documentElement.dataset.p001AppRelease === RELEASE) return;
@@ -603,7 +671,18 @@
   // No telemetry, cookies or external script by default. Optional integration is intentionally inactive.
   const analyticsConfig = Object.freeze({enabled:false, send:null});
   function emitAggregate(event) { if(analyticsConfig.enabled && typeof analyticsConfig.send==='function' && ['view','assessment_complete'].includes(event)) {try{analyticsConfig.send({event});}catch(_){}} }
-  function finishLoader(){const loader=$('loading-hw');if(!loader)return;if(reducedMotion.matches||lowData){loader.classList.add('hidden');return;}loader.classList.add('hw-ready');setTimeout(()=>{if(!loading)loader.classList.add('hidden');},180);}
+  function finishLoader() {
+    const root=document.documentElement;
+    if (!root.hasAttribute('data-starting')) return;
+    root.style.setProperty('--header-height', $('topbar').offsetHeight+'px');
+    delete root.dataset.starting;
+    const loader=$('loading-hw');
+    if (reducedMotion.matches || lowData) loader.classList.add('hidden');
+    else {
+      loader.classList.add('hw-ready');
+      setTimeout(()=>loader.classList.add('hidden'),180);
+    }
+  }
   function levelRecord(tid,mode,difficulty,create=false){
     const key=`${mode}_${difficulty}`,rows=state.progress.levels;
     if(create){const group=rows[tid]||(rows[tid]={});return group[key]||(group[key]={completed:[],unlocked:1,best:{}});}
@@ -742,7 +821,31 @@
   }
   function openInfo(view,{updateHash=true}={}){
     cancelNavigation();if(!['trust','portfolio'].includes(view))return;restoreConnectionLine();if(mobile.matches)closeDrawer(false);baseView=view;panelView='menu';openBook=null;bookFilter='';if(updateHash){const u=new URL(location.href);u.hash=`view=${view}`;history.pushState(null,'',u);}if(view==='trust')renderTrust();else renderPortfolio();renderSidebar();renderResume();resetScroll();$('reader').focus({preventScroll:true});}
-  function clearLocal(){if(!window.confirm('Clear HALLWENG progress, bookmarks, study levels and preferences on this browser? This cannot be undone. Export first if you want a backup.'))return;clearTimeout(pendingWrite);pendingWrite=0;for(const k of [backupKey,'p001_progress','p001_bookmarks','p001_theme','p001_student_context','p001_active_pillar','p001_visited','p001_low_data'])try{localStorage.removeItem(k);}catch(_){}state.progress=normalizeProgress({});bookmarks=normalizeBookmarks({});context=CONTEXTS[1];activePillar='academics';lowData=false;document.documentElement.dataset.lowData='false';$('student-context').value=context;setTheme('white',false);goHome();notify('Local HALLWENG data cleared.');}
+  async function clearLocal() {
+    if (!confirm('Clear progress, bookmarks, separate sessions and preferences in this browser? This cannot be undone. Export first to keep a copy.')) return;
+    try {
+      await exclusive(()=>{
+        if (pendingWrite || dirty || !samePair(storedPair(),baseline)) throw Error('Changed');
+        for (const key of [...recoveries(),backupKey,PROGRESS_KEY,BOOKMARK_KEY,'p001_theme',
+          'p001_student_context','p001_active_pillar','p001_visited','p001_low_data']) {
+          if (!storage.remove(key)) throw Error('Unavailable');
+        }
+        blocked='';
+        adopt(normalizeProgress({}),storedPair());
+      });
+      showSaveWarning();
+      context=CONTEXTS[1];
+      activePillar='academics';
+      lowData=false;
+      document.documentElement.dataset.lowData='false';
+      $('student-context').value=context;
+      setTheme('white',false);
+      goHome();
+      notify('Local HALLWENG data cleared.');
+    } catch {
+      notify('Could not reset safely. Check other tabs and storage access.');
+    }
+  }
   function copyStudyPack(){const ids=[...$('reader').querySelectorAll('[data-pack-topic]:checked')].map(x=>x.dataset.packTopic).filter(id=>topicById(id));if(!ids.length){notify('Select at least one topic.');return;}const include=$('pack-progress')?.checked;const p={version:1,brand:'HALLWENG',site:canonicalUrl(),topics:ids.map(id=>({id,url:topicUrl(id)})),bookmarks:{topics:bookmarks.topics.filter(id=>ids.includes(id)),formulas:bookmarks.formulas.filter(x=>ids.includes(x.topicId)&&list(topicById(x.topicId)?.meta.formulas).some(f=>text(f.name)===x.name&&text(f.expr)===x.expr)).map(x=>({topicId:x.topicId,name:x.name})),terms:bookmarks.terms.filter(x=>ids.includes(x.topicId)&&list(topicById(x.topicId)?.meta.key_terms).some(k=>text(k.term)===x.term)),questions:bookmarks.questions.filter(x=>ids.includes(x.topicId)&&assessmentBank(topicById(x.topicId)).some(q=>q.id===x.questionId)).map(x=>({topicId:x.topicId,questionId:x.questionId}))},...(include?{bestQuiz:Object.fromEntries(ids.filter(id=>measured(topicById(id))&&own(state.progress.bestQuiz,id)).map(id=>[id,state.progress.bestQuiz[id]]))}:{})};copyText(JSON.stringify(p),'Study Pack Code copied.');}
 
   // Assessment adapter: no network, no generated numerical answer keys. IDs are
@@ -1120,23 +1223,41 @@
     batch.forEach((item,index)=>$('assessment-items').append(buildCard(item,session.offset+index)));
   }
 
-  function readProgress() {
-    try { const raw=storage.get('p001_progress')||'{}';return normalizeProgress(raw.length<=3000000?JSON.parse(raw):null); }
-    catch (_) { return normalizeProgress(null); }
+  const PROGRESS_KEY='p001_progress', BOOKMARK_KEY='p001_bookmarks', backupKey='p001_preimport';
+  const recoveryPrefix='p001_recovery_';
+  const recoveryKey=recoveryPrefix+Date.now()+'_'+Math.random().toString(36).slice(2);
+  const state = { topics: [], currentId: null, progress: normalizeProgress({}) };
+  let bookmarks=normalizeBookmarks(null);
+  let baseline, pendingWrite=null, dirty=false, blocked='', revision=0;
+
+  // A denied read must never look like a new profile during a write.
+  const records={...storage, get:key=>localStorage.getItem(key)};
+  const storedPair=()=>[records.get(PROGRESS_KEY),records.get(BOOKMARK_KEY)];
+  const samePair=(a,b)=>a && b && a[0]===b[0] && a[1]===b[1];
+  const snapshot=()=>JSON.stringify({...state.progress,bookmarks});
+  function readSnapshot(raw,mirror=null) {
+    if (raw?.length>3000000 || mirror?.length>3000000) throw Error('Large record');
+    const value=raw===null ? {lastTopic:null,bestQuiz:{}} : JSON.parse(raw);
+    if (!record(value)) throw Error('Unreadable progress');
+    if (mirror!==null) value.bookmarks=JSON.parse(mirror);
+    const checked=Transfer.validateProgress(value);
+    return Navigation.resolveProgress(checked,topicById);
   }
-
-  const state = { topics: [], currentId: null, progress: readProgress() };
-
-  // Bookmarks are independent of progress imports and quiz scores.
-  const BOOKMARK_KEY = 'p001_bookmarks';
+  function adopt(progress,pair) {
+    state.progress=progress;
+    bookmarks=normalizeBookmarks(progress.bookmarks);
+    baseline=pair;
+    revision++;
+  }
+  function readStored() {
+    try {
+      const pair=storedPair();
+      if (!samePair(baseline,pair)) adopt(readSnapshot(...pair),pair);
+    } catch {
+      blocked='This browser’s saved data could not be read safely. It has been left untouched. Download a recovery copy before making any changes.';
+    }
+  }
   const bookmarkIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg>';
-  function readBookmarks() {
-    try { const saved = storage.get(BOOKMARK_KEY); return normalizeBookmarks(saved === null ? state.progress.bookmarks : JSON.parse(saved)); }
-    catch (_) { return normalizeBookmarks(null); }
-  }
-  let bookmarks = readBookmarks();
-  if (own(state.progress, 'bookmarks')) state.progress.bookmarks = normalizeBookmarks(state.progress.bookmarks);
-  if (storage.get(BOOKMARK_KEY) === null && record(state.progress.bookmarks)) storage.set(BOOKMARK_KEY, JSON.stringify(bookmarks));
   const bookmarkCount = () => BOOKMARK_TYPES.reduce((sum, kind) => sum + bookmarks[kind].length, 0);
   const bookmarkIndex = (kind, item) => bookmarks[kind].findIndex(saved => bookmarkIdentity(kind, saved) === bookmarkIdentity(kind, item));
   const bookmarkLabel = kind => ({ topics: 'topic', formulas: 'formula', terms: 'key term', questions: 'question' })[kind];
@@ -1176,15 +1297,14 @@
     if (index >= 0) bookmarks[kind].splice(index, 1);
     else if (!removeOnly) bookmarks[kind].push(item);
     else return;
-    const saved = storage.set(BOOKMARK_KEY, JSON.stringify(bookmarks));
-    if (own(state.progress, 'bookmarks')) saveProgress();
+    const saved = saveProgress();
     syncBookmarkButtons();
     if (panelView === 'bookmarks') {
       const scroll = $('sidebar').scrollTop;
       renderSidebar(); $('sidebar').scrollTop = scroll;
       if (removeOnly) ($('topic-nav').querySelector('[data-bookmark-remove]') || $('back-menu'))?.focus({preventScroll:true});
     }
-    notify(saved ? (index >= 0 ? 'Bookmark removed.' : 'Bookmark saved on this browser.') : 'Bookmark changed for this session only. Local storage is unavailable.');
+    saved.then(ok=>notify(ok ? (index >= 0 ? 'Bookmark removed.' : 'Bookmark saved on this browser.') : 'Bookmark changed in this tab only. See the save warning.'));
   }
 
   function renderBookmarks(nav) {
@@ -1198,7 +1318,7 @@
       const topic = topicById(topicId);
       const title = topic?.meta.title || topicId;
       const detail = kind === 'formulas' ? `<strong>${esc(item.name)}</strong><code>${esc(item.expr)}</code>` : kind === 'terms' ? `<strong>${esc(item.term)}</strong>` : kind === 'questions' ? `<p>${esc(item.question || 'Saved question')}</p>` : '';
-      const action = kind === 'topics' ? 'Open' : kind === 'questions' ? 'Go to quiz' : 'Open topic';
+      const action = kind === 'topics' ? 'Open' : kind === 'questions' && measured(topic) ? 'Go to quiz' : 'Open topic';
       return `<article class="bookmark-row"><h4>${esc(title)}</h4><small>${esc(topic?.meta.subject || 'Topic currently unavailable')}${topic && !topicRelevant(topic) ? ' · Outside study level' : ''}</small>${detail}<div class="bookmark-row-actions"><button type="button" data-bookmark-open="${kind}:${index}" ${topic ? '' : 'disabled'}>${action}</button><button type="button" data-bookmark-remove="${kind}:${index}" aria-label="Remove ${esc(bookmarkLabel(kind))} bookmark from ${esc(title)}">Remove</button></div></article>`;
     };
     nav.innerHTML = `<button type="button" id="back-menu" class="back-shelf">← Back to Menu</button><p class="menu-intro">Saved on this browser. Bookmarks stay available across study levels.</p>${bookmarkCount() ? groups.map(([title,kinds]) => `<section class="bookmark-section"><h3>${title}</h3>${kinds.map(kind => bookmarks[kind].map((item,i) => row(kind,item,i)).join('')).join('') || '<p class="when">Nothing saved in this section yet.</p>'}</section>`).join('') : `<div class="bookmark-empty">${bookmarkIcon}<p>No bookmarks yet — tap the bookmark icon on any topic, formula, or quiz question to save it here for quick review.</p><button type="button" id="bookmark-library">Browse Library</button></div>`}`;
@@ -1213,7 +1333,8 @@
     const id = kind === 'topics' ? item : item.topicId;
     const topic = topicById(id);
     if(topic&&!topic.ready)return requestLesson(topic,()=>bookmarkAction(value,remove));
-    if (!topic || (kind==='questions'&&!measured(topic)) || !openTopic(id)) return;
+    if (!topic || !openTopic(id)) return;
+    if (kind==='questions' && !measured(topic)) return;
     if (kind === 'topics') { resetScroll(); return; }
     if(kind==='questions'){const q=assessmentBank(topic).find(q=>q.id===item.questionId); if(q){openAssessment(topic,q.mode,[q]);}else notify('This saved question is no longer available.');return;}
     if(!['full','quick'].includes(readerMode))setReaderMode('full');
@@ -1242,34 +1363,137 @@
     toastTimer = setTimeout(() => box.classList.add('hidden'), 4000);
   }
 
-  // Remove legacy assessment records for reading-only pillars. Unknown academic
-  // IDs survive a partial/offline load; known non-academic IDs never score.
-  function isReadingOnlyId(id){
-    const t=topicById(id);
-    return t?!measured(t):/^(skills|business)(?:-|$)/i.test(id)&&!id.startsWith('skills-english-');
+  // A clean tab follows the other writer. Never silently rebase an active
+  // quiz or an unsaved change onto an import or restore from elsewhere.
+  function followOtherTab() {
+    if (dirty || blocked || !loaded || assessmentSession || $('cram-modal').open || $('exam-modal').open) return;
+    const before=revision;
+    readStored();
+    if (revision!==before) refreshProgress();
+    if (blocked) showSaveWarning();
   }
-  function cleanAssessmentState(progress) {
-    const blocked=isReadingOnlyId;
-    for(const table of [progress.bestQuiz,progress.missedByTopic,progress.levels,progress.rootCauses,progress.mastery.items,progress.mastery.best])
-      for(const id of Object.keys(table||{}))if(blocked(id))delete table[id];
-    progress.visited=list(progress.visited).filter(id=>!blocked(id));
-    // Earlier blueprint versions stored graded non-academic playbooks here.
-    progress.playbooks={};
-    return progress;
+  function refreshProgress() {
+    syncBookmarkButtons();
+    renderSidebar();
+    renderResume();
+    renderHomeActions();
+    if (baseView==='portfolio') renderPortfolio();
   }
-  function saveProgress(now=false) {
-    clearTimeout(pendingWrite);pendingWrite=0;
-    if(!now){pendingWrite=setTimeout(()=>{pendingWrite=0;saveProgress(true);},150);return true;}
-    cleanAssessmentState(state.progress);
-    const questionCount=bookmarks.questions.length;
-    bookmarks.questions=bookmarks.questions.filter(item=>!isReadingOnlyId(item.topicId));
-    if(questionCount!==bookmarks.questions.length)storage.set(BOOKMARK_KEY,JSON.stringify(bookmarks));
-    state.progress.bookmarks = normalizeBookmarks(bookmarks);
-    const raw = JSON.stringify(state.progress);
-    // Keep the previous readable snapshot if this one exceeds the import budget.
-    const saved = new TextEncoder().encode(raw).length <= 3000000 && storage.set('p001_progress', raw);
-    if (!saved) notify('Progress is available for this session only. Export a copy before leaving.');
-    return saved;
+  function recoveries() {
+    try {return Object.keys(localStorage).filter(k=>/^p001_recovery_[0-9]+_[a-z0-9]+$/.test(k));}
+    catch {return [];}
+  }
+  function saveSeparateCopy() {
+    if (!dirty) return;
+    try {storage.set(recoveryKey,snapshot());} catch {}
+  }
+  function downloadCopy(data,name) {
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}));
+    link.download=name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+  }
+  function showSaveWarning() {
+    const box=$('save-warning'), copies=recoveries();
+    box.replaceChildren();
+    box.classList.toggle('hidden',!blocked && !copies.length);
+    if (!blocked && !copies.length) return;
+    const text=document.createElement('p');
+    text.textContent=blocked || 'A separate study session is available. Copy its progress code before choosing which session to keep.';
+    box.append(text);
+    const button=(label,action)=>{
+      const b=document.createElement('button');
+      b.type='button'; b.textContent=label; b.onclick=action; box.append(b);
+    };
+    if (blocked) {
+      button('Export this tab',exportProgress);
+      button('Download stored data',()=>{
+        try {
+          const [progress,marks]=storedPair();
+          downloadCopy(JSON.stringify({progress,bookmarks:marks,previous:records.get(backupKey)}),'hallweng-recovery.json');
+        } catch {notify('This browser is blocking access to stored data.');}
+      });
+    }
+    for (const key of copies) {
+      const date=new Date(Number(key.split('_')[2])).toLocaleString();
+      const raw=storage.get(key);
+      button('Copy session from '+date,()=>{
+        try {
+          const p=readSnapshot(raw);
+          copyText(encodeProgress(p,p.bookmarks),'Recovery code copied. Keep it private.');
+        } catch {downloadCopy(raw,'hallweng-session.txt');}
+      });
+      if (key!==recoveryKey) button('Remove copy from '+date,()=>{
+        if (!confirm('Remove only this separate session? Keep an export first.')) return;
+        if (storage.get(key)===raw) storage.remove(key);
+        showSaveWarning();
+      });
+    }
+  }
+  function pauseSaving(reason) {
+    blocked=reason;
+    saveSeparateCopy();
+    showSaveWarning();
+    return false;
+  }
+  const conflict='Progress changed in another tab. This tab has paused saving. Export this tab before reloading to see the other changes.';
+  const unavailable='Unable to save changes to this browser. Export this tab before leaving.';
+  // The lock only surrounds synchronous read/compare/write operations. There
+  // is no user prompt or network work inside it.
+  function exclusive(action) {
+    if (navigator.locks?.request) return navigator.locks.request('hallweng-progress',action);
+    // Older browsers serialize via an overlapping read/write transaction.
+    // No progress data is stored in this lock database.
+    return new Promise((resolve,reject)=>{
+      const request=indexedDB.open('hallweng-write-lock',1);
+      request.onupgradeneeded=()=>request.result.createObjectStore('lock');
+      request.onerror=()=>reject(Error('Storage lock unavailable'));
+      request.onblocked=()=>{
+        request.onsuccess=()=>request.result.close();
+        reject(Error('Storage lock busy'));
+      };
+      request.onsuccess=()=>{
+        const db=request.result;
+        const tx=db.transaction('lock','readwrite');
+        db.close();
+        tx.onabort=()=>reject(Error('Storage lock interrupted'));
+        tx.objectStore('lock').get(0).onsuccess=()=>{
+          try {resolve(action());} catch (err) {reject(err);}
+        };
+      };
+    });
+  }
+  function saveProgress() {
+    dirty=true;
+    if (pendingWrite) return pendingWrite;
+    if (blocked) {
+      if (baseline) return Promise.resolve(pauseSaving(blocked));
+      // Unreadable data must stay byte-for-byte intact. Keep new work available separately.
+      showSaveWarning();
+      return Promise.resolve(false);
+    }
+    pendingWrite=exclusive(()=>{
+      if (!samePair(storedPair(),baseline)) return pauseSaving(conflict);
+      const raw=snapshot();
+      storeImport(records,raw,bookmarks,null,true);
+      baseline=[raw,JSON.stringify(bookmarks)];
+      dirty=false;
+      revision++;
+      storage.remove(recoveryKey);
+      return true;
+    }).catch(()=>pauseSaving(unavailable)).finally(()=>{pendingWrite=null;});
+    return pendingWrite;
+  }
+  function exportProgress() {
+    if (mobile.matches) closeDrawer(false);
+    const code=encodeProgress(state.progress,bookmarks);
+    if (code.length>4000000) {
+      downloadCopy(snapshot(),'hallweng-large-session.json');
+      notify('This session exceeds the code limit. Keep the downloaded file for recovery.');
+      return;
+    }
+    copyText(code,'Progress code copied.');
   }
 
   function showWarning(message, failed = [], retry = false) {
@@ -1343,6 +1567,10 @@
       return raw;
     }
   }
+  // Give input and painting a turn between validation, indexing and rendering.
+  // Never defer a student save or hold the storage lock across a yield.
+  const yieldUI=()=>window.scheduler?.yield ? window.scheduler.yield() :
+    new Promise(resolve=>setTimeout(resolve,0));
   const enqueue=createQueue(4);
   function hydrate(t) {
     if(!t)return Promise.reject(Error('Unknown lesson'));
@@ -1645,16 +1873,28 @@
     const ticket=navigation;
     $('reader').setAttribute('aria-busy','true');
     if(mobile.matches)closeDrawer(false);
-    try{await hydrate(t);}
+    try{await hydrate(t); await yieldUI();}
     catch(error){
       if(ticket===navigation){
-        showWarning('This lesson could not load. '+error.message);
+        const target=new URLSearchParams(location.hash.slice(1)).get('topic');
+        if (target===t.meta.id && state.currentId && state.currentId!==target) {
+          history.replaceState(history.state,'','#topic='+encodeURIComponent(state.currentId));
+        }
+        const previous=topicById(state.currentId);
+        const detail=previous && previous!==t ? ' Still showing '+previous.meta.title+'.' : '';
+        showWarning('Could not open '+t.meta.title+'.'+detail+' '+error.message);
         const b=document.createElement('button');b.type='button';b.textContent='Retry lesson';
         b.onclick=()=>requestLesson(t,action);$('load-warning').append(b);$('load-warning').dataset.lesson='true';
       }
       return;
-    } finally{if(ticket===navigation)$('reader').setAttribute('aria-busy','false');}
-    if(ticket===navigation)action();
+    } finally {
+      if (ticket===navigation) {
+        $('reader').setAttribute('aria-busy','false');
+        // The synchronous action below runs before the next paint.
+        queueMicrotask(finishLoader);
+      }
+    }
+    if (ticket===navigation) action();
   }
   async function loadAllTopics() {
     if(loading)return;
@@ -1677,14 +1917,19 @@
         }catch(err){if(attempt)throw err;await new Promise(r=>setTimeout(r,350));}
       }
       const entries=validateCatalog(JSON.parse(raw));
+      await yieldUI();
       catalog.clear();declaredReadingOnly.clear();
       for(const e of entries){
         if(!e.capabilities.assessments)declaredReadingOnly.add(e.id);
-        catalog.set(e.id,{entry:e,meta:e,body:'',path:e.path,pdf:e.pdf,order:e.order,ready:false,searchFields:indexed(e)});
+        catalog.set(e.id,{entry:e,meta:e,body:'',path:e.path,pdf:e.pdf,order:e.order,ready:false,searchFields:null});
       }
+      await yieldUI();
       state.topics=[...catalog.values()];
       loaded=true;incompleteLibrary=false;
-      cleanAssessmentState(state.progress);
+      // Aliases become unambiguous only after verifying the actual catalog.
+      adopt(Navigation.resolveProgress({...state.progress,bookmarks},topicById),baseline);
+      followOtherTab();
+      showSaveWarning();
       loading=false;
       routeFromHash(true);
       if(new URLSearchParams(location.search).has('qa'))installQA();
@@ -1696,8 +1941,12 @@
         location.replace(url.href);
       } : true);
     } finally{
-      loading=false;finishLoader();updateNetwork();
-      if(![...catalog.values()].some(t=>t.pending))$('reader').setAttribute('aria-busy','false');
+      loading=false;
+      updateNetwork();
+      if (![...catalog.values()].some(t=>t.pending)) {
+        $('reader').setAttribute('aria-busy','false');
+        finishLoader();
+      }
       if($('search-modal').open)renderSearch($('search-input').value);
       updateProgress();
     }
@@ -1706,34 +1955,62 @@
     return pillarOf(t)!=='academics'||t.entry.contexts.includes(Object.keys(contextAliases).find(k=>contextAliases[k]===context));
   }
 
-  // v4 only stores local study state. Never import active code or UI markup.
-  const backupKey='p001_preimport';
-  let pendingWrite=0;
-  function flushProgress(){
-    if(pendingWrite){clearTimeout(pendingWrite);pendingWrite=0;return saveProgress(true);}
-    return true;
+  // Preview a decoded record. Any edit or concurrent save invalidates consent.
+  let preview=null;
+  function resetPreview() {
+    preview=null;
+    $('import-preview').classList.add('hidden');
+    $('import-error').classList.add('hidden');
+    $('import-confirm').textContent='Review import';
   }
-  function applyImport(imported,rollback=false){
-    if(!flushProgress())throw Error('Unsaved local changes');
-    const old=JSON.stringify({...state.progress,bookmarks});
-    if(!rollback&&new TextEncoder().encode(old).length>3000000)throw Error('Snapshot exceeds the recovery budget');
-    const next=normalizeBookmarks(imported.bookmarks??bookmarks);
-    next.questions=next.questions.filter(x=>!isReadingOnlyId(x.topicId));
-    const clean=cleanAssessmentState({...imported,bookmarks:next});
-    storeImport(storage,JSON.stringify(clean),next,old,rollback);
-    state.progress=clean;bookmarks=next;syncBookmarkButtons();renderSidebar();renderResume();
-    renderHomeActions();
-    if(baseView==='portfolio')renderPortfolio();
+  function reviewImport(raw) {
+    const imported=Navigation.resolveProgress(decodeProgress(raw),topicById);
+    const scores=Object.keys(imported.bestQuiz).length;
+    const seen=imported.visited.length;
+    const marks=imported.bookmarks ? BOOKMARK_TYPES.reduce((n,k)=>n+imported.bookmarks[k].length,0) : null;
+    const unknown=new Set([...imported.visited,...Object.keys(imported.levels),...Object.keys(imported.mastery.items)]
+      .filter(id=>!topicById(id)));
+    const summary=[
+      seen+' visited topics and '+scores+' best scores in this code.',
+      marks===null ? 'Your bookmarks will stay.' : marks+' bookmarks will replace your current bookmarks.',
+      'This replaces the '+Object.keys(state.progress.bestQuiz).length+' best scores in this browser. You can undo the latest import.'
+    ];
+    if (!seen && !scores) summary.unshift('Warning — this code has no visits or quiz scores.');
+    if (unknown.size) summary.push('Some IDs are unavailable. Their records will stay in your export.');
+    preview={raw,imported,revision};
+    const box=$('import-preview');
+    box.textContent=summary.join(' ');
+    box.classList.remove('hidden');
+    $('import-confirm').textContent='Replace my progress';
+    box.focus();
   }
-  function rollbackImport(){
-    try{
-      const raw=storage.get(backupKey);
-      if(!raw)return notify('No pre-import snapshot on this device.');
-      if(raw.length>3000000)throw Error('Oversize snapshot');
-      if(!confirm('Replace current progress and bookmarks with the pre-import snapshot?'))return;
-      applyImport(normalizeProgress(JSON.parse(raw)),true);
+  async function applyImport(imported,expectedRevision,restoreRaw=null) {
+    if (pendingWrite) await pendingWrite;
+    if (!loaded || dirty || blocked) throw Error('Saving unavailable');
+    const old=snapshot();
+    const next=imported.bookmarks ?? bookmarks;
+    const clean={...imported,bookmarks:next};
+    const raw=JSON.stringify(clean);
+    await exclusive(()=>{
+      if (dirty || blocked || revision!==expectedRevision || !samePair(storedPair(),baseline) ||
+          (restoreRaw===null && (!$('import-modal').open || preview?.imported!==imported)) ||
+          (restoreRaw!==null && records.get(backupKey)!==restoreRaw)) throw Error('Progress changed');
+      // A restore also saves the outgoing session so an accidental restore can be undone.
+      storeImport(records,raw,next,old,false);
+      adopt(clean,[raw,JSON.stringify(next)]);
+    });
+    refreshProgress();
+  }
+  async function rollbackImport() {
+    try {
+      if (pendingWrite) await pendingWrite;
+      const raw=records.get(backupKey);
+      if (raw===null) return notify('No pre-import snapshot on this device.');
+      const prior=readSnapshot(raw);
+      if (!confirm('Restore the previous progress and bookmarks? Your current session will become the recovery copy.')) return;
+      await applyImport(prior,revision,raw);
       notify('Progress restored.');
-    }catch{notify('Restore failed. Check storage space.');}
+    } catch {notify('Restore stopped. Check storage and other tabs before trying again.');}
   }
   function concepts(){
     const rows=[];
@@ -1842,8 +2119,7 @@
       if(raw.length>200000)throw Error();
       const input=JSON.parse(raw);
       if(input.brand!=='HALLWENG'||input.version!==1||!Array.isArray(input.topics))throw Error();
-      const ids=[...new Set(input.topics.map(t=>t.id))];
-      if(!ids.length||ids.some(id=>!topicById(id)))throw Error();
+      const ids=Navigation.packIds(input.topics.map(t=>t.id),topicById);
       closeDialog($('pack-modal'));$('pack-code').value='';
       const code='group-'+ids.join('.');
       PACKS[code]={title:'Classroom review',ids};openPack(code);
@@ -2077,6 +2353,7 @@
     clearTimeout(shelfScrollTimer);
     const nav = $('topic-nav');
     syncView();
+    if (mobile.matches && $('sidebar').inert) return;
     $('sidebar').dataset.view = panelView;
     const academic = hasAcademicContext();
     const neutral = ['landing','trust','portfolio'].includes(baseView);
@@ -2305,8 +2582,9 @@
     const topic = topicById(id);
     if (!topic) return false;
     if (!topic.ready) {
-      if(updateHash)setHash(id);
-      requestLesson(topic,()=>openTopic(id,{updateHash:false,focus,force}));
+      // Only commit a new route once the lesson can be displayed. A history
+      // traversal may have already changed the URL before this call.
+      requestLesson(topic,()=>openTopic(id,{updateHash:updateHash || location.hash!=='#topic='+id,focus,force}));
       return true;
     }
     cancelNavigation();
@@ -2315,7 +2593,7 @@
       panelView = 'menu'; openBook = null; bookFilter = '';
     }
     if (updateHash) setHash(id);
-    if (mobile.matches) closeDrawer(false);
+    if (mobile.matches && !$('sidebar').inert) closeDrawer(false);
     if (state.currentId === id && !force) {
       if (GUIDED_CASE_PILOT && readerMode === 'full') GuidedCases.mount(topic);
       renderSidebar(); renderResume();
@@ -2354,10 +2632,22 @@
     const {params,id,canonicalized}=parseRoute(location.hash,topicById);
     if(canonicalized)history.replaceState(history.state,'','#'+params.toString());
     if (id && openTopic(id, { updateHash: false, focus: false, force })) return;
-    const pack=params.get('pack');
-    if(pack?.startsWith('group-')&&pack.length<8000){
-      const ids=[...new Set(pack.slice(6).split('.'))];
-      if(ids.length&&ids.every(id=>topicById(id)))PACKS[pack]={title:'Classroom review',ids};
+    let pack=params.get('pack');
+    if (!id && pack?.startsWith('group-') && pack.length<8000) {
+      try {
+        const ids=Navigation.packIds(pack.slice(6).split('.'),topicById);
+        const canonical='group-'+ids.join('.');
+        if (canonical!==pack) {
+          params.set('pack',canonical);
+          history.replaceState(history.state,'','#'+params.toString());
+          pack=canonical;
+        }
+        PACKS[pack]={title:'Classroom review',ids};
+      } catch {
+        renderHome();
+        notify('This pack contains an unavailable lesson. Check the original code.');
+        return;
+      }
     }
     if(!id&&pack&&openPack(pack,{updateHash:false}))return;
     const view=params.get('view');if(!id&&['trust','portfolio'].includes(view)){openInfo(view,{updateHash:false});return;}
@@ -2552,7 +2842,7 @@
       ${!terms && !formulas ? '<p class="sheet-empty">No formulas or key terms are listed for this topic.</p>' : ''}
       <div class="body-content" data-full-only></div>
       ${section('Step-by-step worked problems', problems ? `<button type="button" id="expand-all-problems">Expand All Steps in All Problems</button>${problems}` : '', 'id="worked-section"')}
-      <div id="alternate-reader" class="hidden"></div><button type="button" class="report-topic" data-report-topic>Report an error / Suggest correction</button><p class="print-only print-canonical">HALLWENG · #topic=${esc(m.id)} · ${esc(m.license||'License not specified')}</p><section class="print-only" id="print-full-quiz">${printAuthoredQuiz(topic)}</section>`;
+      <div id="alternate-reader" class="hidden"></div><button type="button" class="report-topic" data-report-topic>Copy correction template</button><p class="print-only print-canonical">HALLWENG · #topic=${esc(m.id)} · ${esc(m.license||'License not specified')}</p><section class="print-only" id="print-full-quiz"></section>`;
     $('topic-network-slot').replaceWith($('connection-line'));
     updateNetwork();
     try { $('reader').querySelector('.body-content').append(renderMarkdown(topic.body)); }
@@ -2693,6 +2983,7 @@
   }
 
   function closeDialog(dialog) {
+    if (dialog.id==='import-modal') {resetPreview(); $('import-text').value='';}
     if (dialog.open) dialog.close();
     dialog.classList.add('hidden');
   }
@@ -2730,10 +3021,10 @@
   function openDrawer(focus = true) {
     const subject = topicById(state.currentId)?.meta.subject;
     if (groupedTopics().some(([name]) => name === subject)) activeBook = subject;
-    resetMenu();
     $('sidebar').classList.add('is-open');
     $('study-layout').classList.add('library-open');
     $('sidebar').inert = false;
+    resetMenu();
     for (const id of ['menu-toggle','rail-toggle']) $(id).setAttribute('aria-expanded','true');
     $('menu-toggle').setAttribute('aria-label','Close menu');
     if (mobile.matches) {
@@ -2815,10 +3106,10 @@
       if (entry) changeBookmark(entry.kind, entry.item);
     });
     window.addEventListener('storage', e => {
-      if (e.key !== BOOKMARK_KEY && e.key !== null) return;
-      bookmarks = readBookmarks(); syncBookmarkButtons();
-      if (panelView === 'bookmarks') renderSidebar();
+      if (e.key===null || e.key===BOOKMARK_KEY || e.key===PROGRESS_KEY) followOtherTab();
+      if (e.key?.startsWith(recoveryPrefix)) showSaveWarning();
     });
+    window.addEventListener('pageshow',followOtherTab);
     $('home-btn').addEventListener('click', goHome);
     $('search-trigger').addEventListener('click', openSearch);
     $('search-close').addEventListener('click', () => closeDialog($('search-modal')));
@@ -2878,7 +3169,7 @@
       else if(e.target.closest('[data-impact-copy]'))copyText(JSON.stringify(impactData(),null,2),'Impact Ledger copied.');
       else if(e.target.closest('[data-impact-download]')){const u=URL.createObjectURL(new Blob([JSON.stringify(impactData(),null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='hallweng-impact.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
       else if(e.target.closest('[data-study-pack-copy]'))copyStudyPack();
-      else if(e.target.closest('[data-report-topic]')){const t=topicById(state.currentId);if(t)copyText(`HALLWENG correction report\nTopic: ${t.meta.id}\nSection: [specify]\nIssue: [describe]\nSuggested correction and evidence: [optional]\n${topicUrl(t.meta.id)}`,'Correction report template copied.');}
+      else if(e.target.closest('[data-report-topic]')){const t=topicById(state.currentId);if(t)copyText(`HALLWENG correction report\nTopic: ${t.meta.id}\nSection: [specify]\nIssue: [describe]\nSuggested correction and evidence: [optional]\n${topicUrl(t.meta.id)}`,'Template copied. Fill it in and share it separately. Nothing has been sent.');}
       else if(e.target.closest('[data-assessment]')) {const topic=topicById(state.currentId); if(topic)openAssessment(topic,e.target.closest('[data-assessment]').dataset.assessment);}
       else if (mode) setReaderMode(mode.dataset.mode);
       else if (practice) openPractice(practice.dataset.practice);
@@ -3026,36 +3317,44 @@
     }
     reducedMotion.addEventListener('change',renderSidebar);
     $('theme-toggle').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'warm' ? 'white' : 'warm'));
-    $('export-btn').addEventListener('click', () => { if (mobile.matches) closeDrawer(false); const code = encodeProgress(cleanAssessmentState(normalizeProgress(state.progress)),bookmarks);
-      if (code.length > 4000000) { notify('Progress exceeds the import limit. Remove unneeded bookmarks before exporting.'); return; }
-      copyText(code, 'Progress code copied.'); });
+    $('export-btn').addEventListener('click',exportProgress);
     $('share-btn').addEventListener('click', shareTopic);
     $('print-close').addEventListener('click', () => closeDialog($('print-modal')));
     $('print-full').addEventListener('click', () => printTopic(false));
     $('print-sheet').addEventListener('click', () => printTopic(true));
+    window.addEventListener('beforeprint',()=>{
+      const section=$('print-full-quiz'), topic=topicById(state.currentId);
+      if (section && topic && !section.childNodes.length) section.innerHTML=printAuthoredQuiz(topic);
+    });
     window.addEventListener('afterprint', clearPrintMode);
     window.addEventListener('online', () => { updateNetwork(); if(state.currentId) refreshBooklet(); });
     window.addEventListener('offline', updateNetwork);
     $('import-btn').addEventListener('click', () => {
-      $('import-text').value = ''; $('import-error').classList.add('hidden');
+      $('import-text').value = ''; resetPreview();
       showDialog($('import-modal')); $('import-text').focus();
     });
     for (const id of ['import-cancel', 'import-close']) $(id).addEventListener('click', () => closeDialog($('import-modal')));
     $('cram-close').addEventListener('click', endCram);
     $('assessment-close').addEventListener('click', closeAssessment);
     $('copy-close').addEventListener('click', () => closeDialog($('copy-modal')));
-    $('import-form').addEventListener('submit', e => {
+    $('import-text').addEventListener('input',resetPreview);
+    $('import-form').addEventListener('submit', async e => {
       e.preventDefault();
+      if ($('import-confirm').disabled) return;
       try {
-        const imported = decodeProgress($('import-text').value);
-        applyImport(imported);
+        const raw=$('import-text').value;
+        if (!loaded || blocked) throw Error('Unavailable');
+        if (!preview || preview.raw!==raw) return reviewImport(raw);
+        $('import-confirm').disabled=true;
+        await applyImport(preview.imported,preview.revision);
         closeDialog($('import-modal'));
         notify('Imported. Restore the previous snapshot from the menu if needed.');
-      } catch (_) {
-        $('import-error').textContent = 'Import failed. Check the code and available storage. Your previous progress is retained.';
+      } catch {
+        resetPreview();
+        $('import-error').textContent='Import stopped. Check the code, storage space and changes from other tabs. Review it again before replacing progress.';
         $('import-error').classList.remove('hidden');
         $('import-text').focus();
-      }
+      } finally { $('import-confirm').disabled=false; }
     });
     const about = $('about-modal');
     $('about-photo').addEventListener('load', e => { e.target.hidden = lowData || !!navigator.connection?.saveData; });
@@ -3124,11 +3423,14 @@
   }
 
   function init() {
-    window.addEventListener('pagehide',flushProgress);
+    // Keep navigation available even if the initial network request stalls.
+    setTimeout(finishLoader,15000);
+    readStored();
+    window.addEventListener('pagehide',saveSeparateCopy);
     document.addEventListener('visibilitychange',()=>{
       if(!document.hidden && baseView==='landing')renderHomeActions();
     });
-    document.addEventListener('visibilitychange',()=>{if(document.hidden)flushProgress();});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)saveSeparateCopy();else followOtherTab();});
     $('exam-close').onclick=exitExam;
     $('pack-submit').onclick=openPackCode;
     $('pack-close').onclick=()=>closeDialog($('pack-modal'));
@@ -3141,11 +3443,6 @@
     bindEvents();
     window.addEventListener('error',event=>{if(event.error){faults++;$('loading-hw')?.classList.add('hidden');notify('A tool encountered an error. Return home or reload; saved data has not been cleared.');}});
     window.addEventListener('unhandledrejection',()=>{faults++;$('loading-hw')?.classList.add('hidden');notify('A request could not finish. Try again when connected.');});
-    const currentUrl = new URL(location.href);
-    if (currentUrl.searchParams.has('release-retry')) {
-      currentUrl.searchParams.delete('release-retry');
-      history.replaceState(history.state,'',currentUrl.href);
-    }
     baseView = 'landing';
     syncView();
     syncViewport();
@@ -3158,7 +3455,7 @@
     loadAllTopics();
   }
 
-  // The scripts are deferred, but this also works if app.js is loaded at the end of body.
-  function safeInit(){try{init();}catch(error){$('loading-hw')?.classList.add('hidden');$('reader')?.setAttribute('aria-busy','false');showWarning('The workspace could not initialize. Reload to retry; saved data has not been cleared.',[],false);console.warn('HALLWENG initialization failed',error);}}
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',safeInit,{once:true});else safeInit();
+  // Only matching, integrity-checked assets can start a session or write saved work.
+  function safeInit(){try{init();}catch(error){delete document.documentElement.dataset.starting;$('loading-hw')?.classList.add('hidden');$('reader')?.setAttribute('aria-busy','false');showWarning('The workspace could not initialize. Reload to retry; saved data has not been cleared.',[],false);console.warn('HALLWENG initialization failed',error);}}
+  document.addEventListener('hallweng-ready',safeInit,{once:true});
 })();

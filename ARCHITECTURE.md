@@ -37,7 +37,9 @@ The reader is a series of named closures in app.js. Assessment handles symbolic 
 
 ## Implementation
 
-The shell loads js-yaml 4.1.0 and marked 12.0.2 from the local vendor directory. The browser checks each file against its pinned SHA-384 digest. YAML uses JSON_SCHEMA. Static catalog metadata supplies the sidebar, conditional study levels and cross-pillar search. Name, summary, term, formula, alias and track fields are lowercased once. Fuzzy matching accepts a single insertion, deletion or substitution in longer words. The full lesson bodies are outside the initial index.
+The shell loads js-yaml 4.3.3 and marked 12.0.2 from the local vendor directory. The browser checks each file against its pinned SHA-384 digest. YAML uses JSON_SCHEMA. Static catalog metadata supplies the sidebar, conditional study levels and cross-pillar search. The first text query indexes catalog metadata once per topic. Opening a lesson never changes the search index. Fuzzy matching accepts a single insertion, deletion or substitution in longer words. The full lesson bodies are outside the initial index.
+
+An inert HTML template lists the stylesheet, app and two vendor scripts. The bootstrap requests the four files together. The browser checks SHA-384 before use. A single readiness event starts the app after version agreement. Failure or timeout leaves retry available. An explicit retry changes the asset URLs. A verified replacement counter in p001_asset_repair is scoped to the release and reused on refresh. It contains no learner information. Regenerate reviewed asset hashes with `python -B tools/seal_assets.py` after editing these files, including after rehashing the manifest. CI only verifies hashes.
 
 The page validates topics.json, preserves entry order, and hydrates a selected topic on demand. catalog-worker.js fetches and hashes lesson bytes. A four-job queue shares in-flight work. The page retries a failed fetch after backoff and parses verified YAML under a per-lesson error boundary. Selecting a different route invalidates stale rendering work. Hashed files detect accidental mismatch. Their trust boundary is still the published origin and app.js. The worker is a regular Web Worker, with no installation or persistent network interception.
 
@@ -47,9 +49,11 @@ The DOM controller coordinates the reader, modal controls and sidebar with the r
 
 ## Data and recovery
 
-The p001_progress key stores schema version 4 with existing score, question, level and activity structures. Earlier entries are normalized and unknown assessment fields are discarded. Theme, study level, bookmarks, selected pillar, visit and reduced-data preferences keep their p001 keys. Progress writes are coalesced for 150 ms and flushed on page hide and when the tab becomes hidden.
+The p001_progress key retains version 4. Its bookmark copy and p001_bookmarks are written together under an origin-scoped Web Lock. If Web Locks are unavailable, overlapping IndexedDB read/write transactions serialize the same critical section. The lock database contains no learner data. A storage event can update an idle tab. A tab with unsaved changes or an active assessment cannot silently replace another tab's snapshot. Each write compares both raw values under the lock. A conflict pauses writes to the main pair and offers export. When possible a separate p001_recovery_ record preserves the tab's work across reload. A browser that denies storage access can still support session work and export.
 
-Import validates the envelope, checks the version and normalizes the nested structures. It saves p001_preimport before replacing progress. If a local write fails the interface reports failure. Separate browser storage keys cannot provide database transactions across tabs. Restore is a single-device snapshot and can itself run out of quota. Prefer one editing tab and a separate exported copy. Clear data removes the saved snapshot.
+An import requires a preview and explicit replacement. Edits to the input and intervening changes invalidate consent. p001_preimport retains one undo snapshot. Restore also backs up the outgoing session. Failed writes attempt to restore all touched keys in reverse order, including a prior backup. Separate localStorage keys cannot provide crash-atomic transactions if the browser process dies or storage access changes during a write. Already-open older releases do not participate in the new lock. Keep a separate private export, especially on shared devices.
+
+All nine historic aliases resolve against the verified catalog. A real current ID wins. Conflicting old and new entries stay in the exported maps. Unknown study-pack IDs reject the whole selection. Retired version 3 checklists remain available for re-export without activating retired activities. Graded views use the measured-topic predicate. The catalog, lesson files, PDFs, assessment eligibility and both disabled pilot switches are unchanged.
 
 ## Residual risks
 
