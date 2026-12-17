@@ -447,6 +447,89 @@ class Site(unittest.TestCase):
         trigger.wait_for()
         self.assertEqual(p.inner_text("#level-summary"), "16 of 81 topics")
 
+    def test_college_bookshelf_catalog_and_history(self):
+        p = self.p
+        p.goto(self.hub + "#pillar=academics")
+        self.ready()
+        p.locator("#home-shelf").press("Enter")
+        shelf = p.locator("#bookshelf")
+        self.assertEqual(shelf.locator("[data-program]").count(), 13)
+        self.assertEqual(shelf.locator(".bs-soon:is(button,a),.bs-soon [data-topic]").count(), 0)
+        self.assertTrue(shelf.locator('.bs-soon').first.is_visible())
+        self.assertEqual(shelf.locator(".bs-mobile [data-topic]").get_attribute("data-topic"), "programming")
+        self.assertEqual(shelf.locator(".bs-mobile .bs-kicker").inner_text().lower(), "featured lesson")
+        expected = {t["id"] for t in json.loads((SITE / "study-hub/topics.json").read_bytes())
+                    if t["pillar"] == "academics" and "college_broad" in t["contexts"]}
+        def lesson_ids():
+            return set(shelf.locator(".bs-item[data-topic]").evaluate_all("items=>items.map(b=>b.dataset.topic)"))
+        found = lesson_ids()
+        for code in ("BSIT", "BSIE", "BSECE", "BSIS", "BSCS", "BSCpE", "BSEE", "BSA", "BSMA",
+                     "BSEntrep", "BECEd", "BSNEd"):
+            with self.subTest(program=code):
+                chip = shelf.locator(f'button[data-program="{code}"]')
+                chip.click()
+                self.assertEqual(chip.get_attribute("aria-pressed"), "true")
+                self.assertTrue(shelf.locator(".bs-source a").is_visible())
+                self.assertEqual(shelf.locator(".bs-item").count(), shelf.locator(".bs-item .bs-cover svg").count())
+                self.assertTrue(shelf.locator(".bs-soon").count() > 0)
+                self.assertIn("Coming Soon", shelf.locator(".bs-soon").first.inner_text())
+                self.assertFalse(shelf.locator(".bs-soon[data-topic]").count())
+                self.assertEqual("CHED" in shelf.locator(".bs-source a").inner_text(), code in ("BSCpE", "BSEE", "BSNEd"))
+                found.update(lesson_ids())
+        self.assertEqual(found, expected)
+        shelf.locator('button[data-program="BSIT"]').click()
+        shelf.locator('[data-bs-expand]').first.click()
+        self.assertTrue(shelf.locator(".bs-expanded .bs-track").evaluate("e=>e.scrollWidth<=e.clientWidth+1"))
+        shelf.locator('#bs-available').check()
+        self.assertEqual(shelf.locator('.bs-soon').count(), 0)
+        shelf.locator('.bs-item[data-topic="programming"]').click()
+        p.wait_for_selector(".topic-heading")
+        self.assertTrue(p.url.endswith("#topic=programming"))
+        p.go_back()
+        p.wait_for_selector('#bookshelf button[data-program="BSIT"][aria-pressed=true]')
+        self.assertEqual(shelf.locator(".bs-mobile .bs-kicker").inner_text().lower(), "continue reading")
+        p.reload()
+        self.ready()
+        self.assertEqual(shelf.locator(".bs-mobile progress").get_attribute("value"), "1")
+        shelf.locator(".bs-mobile [data-bs-plan]").click()
+        p.wait_for_selector('#sidebar[data-view=review]')
+        self.assertGreaterEqual(p.locator('#sidebar').bounding_box()['y'], p.locator('#topbar').bounding_box()['height'])
+        p.keyboard.press("Escape")
+        p.locator('.bs-trail button').click()
+        p.wait_for_selector('#home-shelf')
+
+    def test_bookshelf_responsive_controls(self):
+        p = self.p
+        p.goto(self.hub + "#pillar=academics")
+        self.ready()
+        p.locator("#home-shelf").click()
+        for width in (320, 390, 768, 820, 821, 1024, 1366, 1440):
+            with self.subTest(width=width):
+                p.set_viewport_size({"width":width, "height":800})
+                p.wait_for_function("mobile => document.querySelector('#sidebar').inert === mobile", arg=width <= 820)
+                self.assertLessEqual(p.evaluate("document.documentElement.scrollWidth"), width)
+                self.assertGreaterEqual(p.locator("#bookshelf").bounding_box()["y"],
+                                        p.locator("#topbar").bounding_box()["height"])
+                self.assertEqual(p.locator(".bs-mobile .bs-feature").is_visible(), width <= 820)
+                self.assertTrue(p.locator('#bookshelf').evaluate("""s => [...s.querySelectorAll('button')]
+                    .every(b => !b.offsetWidth || b.offsetHeight >= 44 && b.offsetWidth >= 44)"""))
+        p.locator('.bs-filters [data-turn="1"]').click()
+        p.wait_for_function("document.querySelector('.bs-chips').scrollLeft > 0")
+        p.locator('.bs-row [data-turn="1"]').first.click()
+        p.wait_for_function("document.querySelector('.bs-track').scrollLeft > 0")
+        p.locator('.bs-row [data-browse="BSIE"]').click()
+        self.assertTrue(p.locator('button[data-program="BSIE"]:focus').is_visible())
+        p.locator("#bs-subject").select_option("Mathematics")
+        p.wait_for_selector("#book-topic-list [data-topic]")
+        p.locator("#back-shelf").click()
+        p.wait_for_selector(".bs-side")
+        p.locator(".bs-side [data-bs-plan]").click()
+        p.wait_for_selector('#sidebar[data-view=review]')
+        p.locator("#back-menu").press("Enter")
+        p.wait_for_selector(".bs-side")
+        p.locator("#drawer-close").click()
+        self.assertTrue(p.locator(".bs-mobile .bs-feature").is_visible())
+
     def test_keyboard_focus_survives_menu_breakpoint_and_dialogs(self):
         p = self.p
         p.goto(self.hub + "#topic=math-functions")

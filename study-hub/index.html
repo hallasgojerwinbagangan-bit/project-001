@@ -21,15 +21,15 @@
     html[data-starting] #loading-hw{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
   </style>
   <template id="release-files">
-    <link rel="stylesheet" href="./style.css?v=hallweng-20261217-imprint10" integrity="sha384-w6RMDK0UAUTUBsnNhmsXdEhDmURuYS9wGr4vQ714xzIgA3TTYSm7Ho4G4Wf+WL22">
+    <link rel="stylesheet" href="./style.css?v=hallweng-20261218-shelf1" integrity="sha384-qTAYTigLHdy/Kq1lRbkxdjNMInL0tsZDBq2oVQpOXYRF0pfYWpz1q4gduMKprjd3">
     <script defer src="./vendor/js-yaml-4.3.3.min.js" integrity="sha384-ZEeSHfvJKG+PnrXFTi/PguKM6OSYNByT/g9YWQe5tTK8InaSetTpbVDP2PKxm90p"></script>
     <script defer src="./vendor/marked-12.0.2.min.js" integrity="sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi"></script>
-    <script defer src="./app.js?v=hallweng-20261217-imprint10" integrity="sha384-aFSuR3Wj4+oeHyOPekHRi5DuyiuvJpqGvdCRzvTwkZN+qmv4iCAiWN7z0A1h9iNB"></script>
+    <script defer src="./app.js?v=hallweng-20261218-shelf1" integrity="sha384-zuSy48vhiusZssiuK08WzWtirdPmCF40UY6oNAn+kFZZbA19rDgYMB2hSF5SabbJ"></script>
   </template>
   <script>
     (() => {
       document.documentElement.dataset.starting = '';
-      const expected = 'hallweng-20261217-imprint10';
+      const expected = 'hallweng-20261218-shelf1';
       const url = new URL(location.href);
       const retry = url.searchParams.get('release-retry');
       // Reuse a verified replacement through ordinary reloads. A new release
