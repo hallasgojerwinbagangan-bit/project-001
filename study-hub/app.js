@@ -613,7 +613,7 @@
     return;
   }
 
-  const RELEASE = 'hallweng-20261217-imprint6';
+  const RELEASE = 'hallweng-20261217-imprint7';
   const GUIDED_CASE_PILOT = false;
   const HOME_STARTER_ENABLED = false; // Independent opt-in, never enabled by a query parameter.
   if (document.documentElement.dataset.p001AppRelease === RELEASE) return;
@@ -2817,6 +2817,80 @@
     showHomePanel();
   }
 
+  function animateBrand(button, animations) {
+    function play(node, frames, duration, delay=0) {
+      const keyframes = frames.map(frame => ({...frame, easing:'ease-in-out'}));
+      animations.push(node.animate(keyframes, {duration, delay}));
+    }
+    const mark = button.querySelector('.brand-mark');
+    const svg = mark.querySelector('svg');
+    const rest = { transform:'none', filter:'none' };
+    const raised = { transform:'translateY(-2px) scale(1.12)', filter:'drop-shadow(0 3px 3px rgba(56,32,19,.24))' };
+    play(mark, [rest, {...raised,offset:.22}, {...raised,offset:.74}, rest], 960);
+    play(svg, [{transform:'rotate(0deg)'}, {transform:'rotate(360deg)'}], 840, 60);
+
+    // The original three outlines float apart, hold for 20 ms, then rejoin.
+    const shifts = ['-2px, 1px', '2px, 1px', '0, -2.5px'];
+    const original = svg.firstElementChild;
+    const outlines = original.getAttribute('d').match(/M[^Z]+Z/g);
+    if (outlines?.length === shifts.length) {
+      const pieces = outlines.map(d => {
+        const path = original.cloneNode(false);
+        path.setAttribute('d', d);
+        return path;
+      });
+      svg.replaceChildren(...pieces);
+      pieces.forEach((piece,i) => {
+        const apart = {transform:`translate(${shifts[i]})`};
+        play(piece, [{transform:'none'}, {...apart,offset:120/300},
+          {...apart,offset:140/300}, {transform:'none'}], 300);
+      });
+    }
+
+    // Wipe each line independently. The compact header only shows its subtitle in motion.
+    const [name, subtitle] = button.querySelector('.brand-name').children;
+    const visible = {opacity:1, clipPath:'inset(0 0% 0 0)', transform:'none'};
+    const start = {opacity:0, clipPath:'inset(0 100% 0 0)', transform:mobile.matches ? 'translateX(-2px)' : 'translateX(-5px)'};
+    const reveal = (offset) => [visible, {...visible,opacity:0,offset:.1},
+      {...start,offset}, {...start,opacity:1,offset:offset+.01}];
+    play(name, [...reveal(.16), visible], 710);
+    play(subtitle, mobile.matches
+      ? [{...start,offset:.27}, {...start,opacity:1,offset:.28}, {...visible,offset:.84},
+         {...visible,opacity:0}]
+      : [...reveal(.27), visible], 920);
+  }
+
+  async function returnToSite(event) {
+    const button = event.currentTarget;
+    if (button.classList.contains('is-returning')) return;
+    const navigate = () => navigator.onLine === false ? goHome() : location.assign('../');
+    if (reducedMotion.matches || !button.animate) return navigate();
+
+    const svg = button.querySelector('svg');
+    const artwork = svg.firstElementChild;
+    const animations = [];
+    const cancel = () => animations.forEach(a => a.cancel());
+    let leaving = false;
+    const onHide = () => { leaving = true; cancel(); };
+    const onMotion = () => { if (reducedMotion.matches) cancel(); };
+    button.classList.add('is-returning');
+    window.addEventListener('pagehide', onHide, {once:true});
+    reducedMotion.addEventListener('change', onMotion);
+    try {
+      animateBrand(button, animations);
+      await Promise.allSettled(animations.map(a => a.finished));
+    } finally {
+      cancel();
+      svg.replaceChildren(artwork);
+      reducedMotion.removeEventListener('change', onMotion);
+      // Paint the original artwork before leaving, even on a slow frame.
+      if (!leaving) await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      window.removeEventListener('pagehide', onHide);
+      button.classList.remove('is-returning');
+      if (!leaving) navigate();
+    }
+  }
+
   function goHome() {
     if($('assessment-modal').open)closeAssessment();
     setHash(null);
@@ -3370,7 +3444,7 @@
       if (e.key?.startsWith(recoveryPrefix)) showSaveWarning();
     });
     window.addEventListener('pageshow',followOtherTab);
-    $('home-btn').addEventListener('click', goHome);
+    $('home-btn').addEventListener('click', returnToSite);
     $('search-trigger').addEventListener('click', openSearch);
     $('search-close').addEventListener('click', () => closeDialog($('search-modal')));
     $('search-input').addEventListener('input', e => renderSearch(e.target.value));

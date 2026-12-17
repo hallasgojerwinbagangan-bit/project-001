@@ -1,3 +1,7 @@
+# Changes in 2026.12.17-imprint7
+
+- Return to the main HALLWENG homepage from the Study Hub brand. The symbol lifts, opens briefly, turns once at up to 112% size and settles while the lettering reveals from left to right. Reduced motion skips the effect. Offline users stay inside the Hub.
+
 # Changes in 2026.12.17-imprint6
 
 - Extend Design C to the standalone Hub. Replace the circular subject buttons and separate captions with full-width choices that keep the examples visible on narrow phones. Use compact subject buttons inside a section. Keep the home link, search, resume and offline controls.

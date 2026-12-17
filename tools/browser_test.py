@@ -331,7 +331,8 @@ class StudyHub(unittest.TestCase):
         self.assertIn("Correct on retry",first.locator('.retry-note').inner_text())
         self.assertEqual(p.evaluate(row),original)
         p.keyboard.press('Escape')
-        p.click('#home-btn')
+        p.keyboard.press('Escape')  # Back to the Hub without leaving this standalone fixture.
+        p.wait_for_selector('.minimal-landing')
         p.reload()
         self.ready()
         self.assertTrue(p.is_visible('[data-resume]'))

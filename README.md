@@ -1,4 +1,4 @@
-# HALLWENG · 2026.12.17-imprint6
+# HALLWENG · 2026.12.17-imprint7
 
 A free, static study site for phones and desktop browsers. Try the sample print order, then open [Study Hub](study-hub/) to search or browse the library. No account, server application, installation or payment is required.
 

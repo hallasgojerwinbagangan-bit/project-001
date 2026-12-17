@@ -1,8 +1,12 @@
 # Study Hub · Checkpoint 242 · 17 December 2026
 
+## Imprint7 · Study Hub logo
+
+Current runtime marker `hallweng-20261217-imprint7`. The [pre-animation release](https://github.com/hallasgojerwinbagangan-bit/project-001/tree/5351eb3676e8f2e7ec8b2b826d9ada97b075d986) is the rollback point. Check the return to the main homepage with motion enabled and disabled. The internal Back to home controls and Escape still return to the Hub landing.
+
 ## Imprint6 · release record
 
-Current runtime marker `hallweng-20261217-imprint6`. Start from the actual current main SHA. The [last pre-change commit](https://github.com/hallasgojerwinbagangan-bit/project-001/tree/22552b9835911f6fc71f75cdc412d6c3ca9ef47a) is a restorable reference. The five incoming commits after the approved Imprint design already covered storage recovery, 17 lessons and booklets, Systems, saved navigation, keyboard fixes and General Mathematics. The pre-change checkout passed 22 Node tests, 28 browser tests and 13 staged tests. Those corrections are retained.
+Previous runtime marker `hallweng-20261217-imprint6`. Start from the actual current main SHA. The [last pre-change commit](https://github.com/hallasgojerwinbagangan-bit/project-001/tree/22552b9835911f6fc71f75cdc412d6c3ca9ef47a) is a restorable reference. The five incoming commits after the approved Imprint design already covered storage recovery, 17 lessons and booklets, Systems, saved navigation, keyboard fixes and General Mathematics. The pre-change checkout passed 22 Node tests, 28 browser tests and 13 staged tests. Those corrections are retained.
 
 ### Checks on the new build
 

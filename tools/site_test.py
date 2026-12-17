@@ -315,6 +315,45 @@ class Site(unittest.TestCase):
             finally:
                 context.close()
 
+    def test_brand_settles_before_main_home(self):
+        p = self.p
+        p.set_viewport_size({"width":1280, "height":800})
+        p.emulate_media(reduced_motion="no-preference")
+        p.goto(self.hub)
+        self.ready()
+        p.wait_for_selector("#loading-hw.hidden", state="attached")
+        p.evaluate("document.fonts.ready")
+        # Scrub the click rather than depending on the speed of the test machine.
+        snapshot = p.locator("#home-btn").evaluate("""button => {
+            const mark = button.querySelector('.brand-mark');
+            const svg = mark.querySelector('svg');
+            const width = () => mark.getBoundingClientRect().width;
+            const initial = width(), artwork = svg.innerHTML;
+            const motion = () => button.getAnimations({subtree:true}).filter(a => !(a instanceof CSSTransition));
+            button.click();
+            const effects = motion();
+            button.click();
+            const single = effects.length > 0 && motion().length === effects.length;
+            for (const a of effects) { a.pause(); a.currentTime = 420; }
+            const upright = Array.from(button.querySelector('.brand-name').children).every(line => {
+                const style = getComputedStyle(line);
+                const matrix = new DOMMatrix(style.transform);
+                return matrix.b === 0 && matrix.c === 0 && matrix.e < 0 && style.clipPath !== 'none';
+            });
+            window.addEventListener('pagehide', () => {
+                sessionStorage.setItem('settled', JSON.stringify(artwork === svg.innerHTML &&
+                    width() === initial && motion().length === 0));
+            }, {once:true});
+            window.finishTurn = () => effects.forEach(a => a.play());
+            return [single, upright, getComputedStyle(svg).transform !== 'none', width()/initial];
+        }""")
+        self.assertEqual(snapshot[:3], [True, True, True])
+        self.assertAlmostEqual(snapshot[3], 1.12, places=3)
+        self.assertEqual(p.url, self.hub)
+        p.evaluate("finishTurn()")
+        p.wait_for_url(self.home)
+        self.assertEqual(p.evaluate("sessionStorage.getItem('settled')"), "true")
+
     def test_resume_after_return_and_reload(self):
         p = self.p
         p.set_viewport_size({"width":320,"height":700})
@@ -326,6 +365,8 @@ class Site(unittest.TestCase):
             p.wait_for_selector(".topic-heading")
             p.wait_for_function("id=>JSON.parse(localStorage.p001_checkpoint_v1||'null') && JSON.parse(localStorage.p001_progress).lastTopic===id", arg=lesson)
             p.click("#home-btn")
+            p.wait_for_url(self.home)
+            p.locator(".primary").press("Enter")
             p.wait_for_selector(".minimal-landing")
             p.reload()
             self.ready()
