@@ -40,12 +40,13 @@ jobs:
           node --check study-hub/catalog-worker.js
           node --test tools/*.test.cjs
           python -B tools/check_content.py
-          python -B tools/release.py
+          python -B tools/release.py --stage _site
       - name: Exercise real browser storage, bad input, quiz and recovery
         run: |
           export CHROME_BIN="$(command -v google-chrome)"
           test -x "$CHROME_BIN"
           python -B tools/browser_test.py
+          python -B tools/site_test.py
       - name: Check the exact revision, dependencies and public files
         if: github.event_name == 'workflow_dispatch'
         env:
@@ -55,7 +56,8 @@ jobs:
           test "$GITHUB_SHA" = "$APPROVED_SHA"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           git diff --exit-code HEAD
-          python -B tools/release.py --online --stage _site
+          python -B tools/release.py --online --stage _checked
+          diff -qr _site _checked
       - name: Upload verified Pages artifact
         if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0

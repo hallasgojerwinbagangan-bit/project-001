@@ -62,6 +62,8 @@ class StudyHub(unittest.TestCase):
     def setUp(self):
         self.server.failures = {}
         self.server.requests = []
+        # Bypass offline storage here so network faults always reach the loader.
+        # site_test.py runs the staged site with real service workers.
         self.ctx = self.browser.new_context(service_workers='block', viewport={'width':390,'height':844}, reduced_motion='reduce')
         self.addCleanup(self.ctx.close)
         self.ctx.set_default_timeout(4500)
@@ -93,6 +95,53 @@ class StudyHub(unittest.TestCase):
             p.click('#import-confirm')
         if accept:
             p.wait_for_selector('#import-modal',state='hidden')
+
+    def test_explicit_reset_removes_checkpoint_only_after_confirmation(self):
+        p=self.p
+        p.goto(self.url+'#topic=math-functions')
+        p.wait_for_selector('.topic-heading')
+        p.wait_for_function('!!localStorage.p001_checkpoint_v1')
+        before=p.evaluate('localStorage.p001_checkpoint_v1')
+        p.evaluate("location.hash='view=trust'")
+        p.once('dialog',lambda d:d.dismiss())
+        p.click('[data-clear-local]')
+        self.assertEqual(p.evaluate('localStorage.p001_checkpoint_v1'),before)
+        p.once('dialog',lambda d:d.accept())
+        p.click('[data-clear-local]')
+        p.wait_for_selector('.minimal-landing')
+        p.reload()
+        self.ready()
+        self.assertEqual(p.evaluate('[localStorage.p001_progress,localStorage.p001_bookmarks,localStorage.p001_checkpoint_v1]'),[None]*3)
+        self.assertTrue(p.is_hidden('#save-warning'))
+
+    def test_checkpoint_quota_failure_preserves_prior_record(self):
+        p=self.p
+        p.goto(self.url+'#topic=math-functions')
+        p.wait_for_selector('.topic-heading')
+        p.wait_for_function('!!localStorage.p001_checkpoint_v1')
+        read='[localStorage.p001_progress,localStorage.p001_bookmarks,localStorage.p001_checkpoint_v1]'
+        before=p.evaluate(read)
+        p.evaluate("""()=>{
+          const save=Storage.prototype.setItem;
+          Storage.prototype.setItem=function(key,value){
+            if(key==='p001_checkpoint_v1')throw new DOMException('Full','QuotaExceededError');
+            save.call(this,key,value);
+          };
+        }""")
+        p.locator('#reader .bookmark-toggle:visible').first.click()
+        p.wait_for_selector('#save-warning:not(.hidden)')
+        self.assertEqual(p.evaluate(read),before)
+        self.assertIn('Export this tab',p.inner_text('#save-warning'))
+
+    def test_denied_storage_keeps_reading_and_export(self):
+        p=self.p
+        p.add_init_script("""Object.defineProperty(window,'localStorage',{
+          get(){throw new DOMException('Denied','SecurityError')}
+        })""")
+        p.goto(self.url+'#topic=math-functions')
+        p.wait_for_selector('.topic-heading')
+        p.wait_for_selector('#save-warning:not(.hidden)')
+        self.assertIn('Export this tab',p.inner_text('#save-warning'))
 
     def test_legacy_tab_cannot_erase_protected_session(self):
         p = self.p
