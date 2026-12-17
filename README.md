@@ -1,4 +1,4 @@
-# HALLWENG · 2026.12.17-imprint5
+# HALLWENG · 2026.12.17-imprint6
 
 A free, static study site for phones and desktop browsers. Try the sample print order, then open [Study Hub](study-hub/) to search or browse the library. No account, server application, installation or payment is required.
 
@@ -6,7 +6,7 @@ A free, static study site for phones and desktop browsers. Try the sample print 
 
 - The homepage at `/project-001/` uses only its own HTML, CSS, JavaScript, icons and local fonts. The print order is a sample. It never places an order or stores a result.
 - Open `/project-001/study-hub/` directly or add it to your home screen. A shortcut to the old bare project address opens the new homepage. A link with a lesson, study pack, area or information fragment opens Study Hub when scripting is available.
-- See [the test record](VERIFICATION.md) for staging. Use the staged directory to test old downloads. A source checkout contains only one copy of each lesson and PDF.
+- See [the test record](VERIFICATION.md) for staging. Edit lessons and PDFs only in `study-hub/`. After sealing changes there, run `python -B tools/release.py --sync-legacy` and review the generated files. Both the branch and staged site retain the original download addresses. Verification rejects missing or different copies.
 
 ## Reading depth and limits
 
@@ -25,6 +25,9 @@ See [the per-lesson audit](study-hub/LESSON-AUDIT.csv), [assessment audit](https
 Local preview from this directory uses `python -m http.server 8000 --bind 127.0.0.1` and http://127.0.0.1:8000/. Use HTTPS for remote phones. Opening index.html directly from the file manager will not run the fetch and integrity workflow. Both pinned JavaScript libraries load from the site’s vendor directory.
 
 ## Student guide
+
+- Open a topic and choose **Flip Cards**. Choose **Compare two terms**, select a second term and try giving an example of each. **Check both definitions** shows the answers. **Back to card** returns to your place. Comparing terms leaves your score and review plan untouched.
+- In **Functions and Their Graphs**, the first Medium and Hard rounds mix problems. For a number-only response, leave off units and enter the sign when needed. A format warning lets you fix the response before grading.
 
 - Choose About me at the bottom of the menu or in the Trust Charter to meet the student behind HALLWENG. The portrait loads only on request. Low-data mode shows initials instead.
 - On a phone, open the menu to browse the shelf. On a larger display, the sidebar opens by default. The study-level filter applies to the academic shelf. Search and review work across levels.

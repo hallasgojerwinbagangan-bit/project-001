@@ -1,3 +1,11 @@
+# Changes in 2026.12.17-imprint6
+
+- Extend Design C to the standalone Hub. Replace the circular subject buttons and separate captions with full-width choices that keep the examples visible on narrow phones. Use compact subject buttons inside a section. Keep the home link, search, resume and offline controls.
+- Add an ungraded term comparison inside Flip Cards. No new account, analytics, goal or storage field.
+- Replace repetition in the first Medium and Hard Functions rounds with 55 new questions. Retain every previous item, later rotation, printed page and score. Reject malformed number-only application responses before grading them.
+- Restore old data and booklet links for the branch publisher. Staging still uses the nested originals. Reject stale root copies during verification. No new root service worker.
+- Trim two display font files used only for fixed lettering. The original licensed fonts remain on the homepage. No features, lesson IDs, PDFs, saved records, code formats or pilot safeguards were removed.
+
 # Changes in 2026.12.17-imprint1 · review branch
 
 - Combine the on-demand profile and prior reliability repairs. Preserve the Trust Charter, low-data initials and all 144 source and PDF pairs.

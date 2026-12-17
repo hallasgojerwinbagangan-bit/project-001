@@ -1,6 +1,36 @@
 # Study Hub · Checkpoint 242 · 17 December 2026
 
-## Current release
+## Imprint6 · release record
+
+Current runtime marker `hallweng-20261217-imprint6`. Start from the actual current main SHA. The [last pre-change commit](https://github.com/hallasgojerwinbagangan-bit/project-001/tree/22552b9835911f6fc71f75cdc412d6c3ca9ef47a) is a restorable reference. The five incoming commits after the approved Imprint design already covered storage recovery, 17 lessons and booklets, Systems, saved navigation, keyboard fixes and General Mathematics. The pre-change checkout passed 22 Node tests, 28 browser tests and 13 staged tests. Those corrections are retained.
+
+### Checks on the new build
+
+- **PASS** 23 Node tests, 29 browser tests and 15 staged tests including a negative test for legacy files. Tested in a disposable Chrome 151 environment. Reproduce with the commands below. Regenerating the audit with `python -B tools/check_content.py --audit` matched `tools/curriculum-audit.csv`. Workflow syntax and JavaScript syntax passed locally.
+- **PASS** Compared the previous generated banks to the candidate, item by item. All 12,251 prior records matched. The 55 additions bring the total to 12,306. No changes to 144 IDs, 84 graded topics or any of the 144 PDF files. Source text for 143 lessons is byte-identical. All 451 PDF pages were checked by the existing gate. Both pilots are disabled.
+- **PASS** The per-topic audit covers 5,798 quiz keys, 4,225 recalculated variants, 130 worked results and 950 paired keys. The new Functions checks also validate 20 choices and 35 typed results. At 320 CSS pixels the browser completed both first rounds and recovered the unlocked levels on reload. Tested malformed input, code import, interrupted saves, conflicting tabs, damaged downloads, old links, offline use and rollback. See [the editorial decision log and remaining rounds](ASSESSMENT-QUALITY.md).
+- **PASS** Keyboard comparison in a graded and an ungraded lesson preserved the card, returned focus and left saved progress unchanged. The first axe scan found low contrast on the selected desktop subject. The corrected build had zero automated findings and no page overflow in 25 checks across 320, 390, 820, 821 and 1280 CSS pixels. Five views per width covered Hub entry, Academics, Functions, term comparison and its warm theme.
+- **PASS in the lab** Three cold Lighthouse 13.8 mobile simulations per route on a local gzip server with 150 ms latency, 1,638.4 kbps throughput and 4× CPU slowdown. Fixed-letter font subsets reduced two transfers from 58,980 to 3,816 bytes. The original simulated median Functions LCP of 2.512 s prompted the change.
+
+| Route | Median LCP | Median total blocking time | Largest CLS in these runs |
+| --- | ---: | ---: | ---: |
+| Home | 0.754 s | 39 ms | 0.0003 |
+| Hub | 2.323 s | 28 ms | 0 |
+| Functions | 2.316 s | 173 ms | 0 |
+
+**Open checks** include independent review, the remaining topic-by-topic teaching and distractor review, real Android and iOS shortcut updates, assistive technology, full WCAG 2.2 AA, field performance including INP, trademark clearance and delayed learner outcomes. The 1,500-word diagnostic still flags 123 readings. It is not a completion test. There is no analytics collection.
+
+### Publishing and recovery
+
+The staged release previously contained working old URLs while two direct live requests returned 404. Until the owner switches publishing sources, keep 299 generated downloads in the root of the repository. The branch and staged copies must match the standalone Hub. Use `python -B tools/release.py --sync-legacy` only after reviewed source edits. The read-only verification command fails on missing, stale or linked copies. It never regenerates a file. Do not start another worker at the root.
+
+The existing branch publisher runs separately from verification. A passing run does not enforce the order. The owner must choose GitHub Actions in [Pages settings](https://github.com/hallasgojerwinbagangan-bit/project-001/settings/pages) and run [Study Hub](https://github.com/hallasgojerwinbagangan-bit/project-001/actions/workflows/study-hub.yml) on main with its current full SHA to use the gated publisher. Confirm that a separate branch deployment no longer appears. See [GitHub, publishing sources, accessed 2026](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) and [GitHub, custom workflows, accessed 2026](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+
+After a deployment, compare the actual Hub, catalog and old book URLs to the checked bytes. If a regression occurs, make a targeted forward correction on the current main, preserving subsequent edits. Keep the app, HTML, CSS, offline inventory, catalog and lessons in sync. Run the rollback and persistence tests. Never reset main or clear a learner’s storage.
+
+---
+
+## Earlier release · imprint5
 
 The latest verified runtime is `hallweng-20261217-imprint5`, commit `3613035b54d3a1b2a5177fa865f8fefdcdbc3c7a`. Resolve the checkout with `git rev-parse HEAD`. This evidence update changes documentation only. Check for newer work before modifying main.
 
@@ -13,7 +43,7 @@ The latest verified runtime is `hallweng-20261217-imprint5`, commit `3613035b54d
 
 The rows are consecutive fast-forwards from `d6e0f500720747ba99defbfb97336a098b17b201`, the approved Imprint tree `a46625de0363ce64b9672686125363f4b0e9eab6`. Test counts are Node, Chromium and staged browser cases, in order. The source of truth is Git. Three named historical checkpoint files and the precise AC01–AC18 definitions were unavailable. The earlier evidence below remains historical.
 
-## Deployment requires attention
+### Deployment findings on imprint5
 
 - **FAIL** The built-in Pages publisher ran separately from Study Hub verification. At the baseline [verification failed](https://github.com/hallasgojerwinbagangan-bit/project-001/actions/runs/49959580665) on the simultaneous-write warning while [Pages deployed](https://github.com/hallasgojerwinbagangan-bit/project-001/actions/runs/49959579759). Later green runs do not prevent a repeat. The owner-only publish job was skipped on pushes. No changes were made to its safeguards.
 - **FAIL** Direct requests for `/project-001/topics.json` and `/project-001/pdfs/math-functions.pdf` returned HTTP 404. Old tabs or direct bookmarks can lose those resources. The staged 651-file release includes both paths. The active catalog and booklets under `study-hub/` work. Fragment forwarding is tested separately.
@@ -29,9 +59,9 @@ The rows are consecutive fast-forwards from `d6e0f500720747ba99defbfb97336a098b1
 - **PASS** Three cold Chromium 149 runs per path on a local gzip server at 412 × 823, 4× CPU slowdown, 150 ms latency and 1,638.4 kbps yielded median LCP of 0.580 s for the homepage, 1.428 s for the Hub and 1.928 s for Functions. Observed layout shift was zero in all nine traces. This used browser protocol throttling and a short observation window. Comparisons with historical Lighthouse simulations are approximate. INP was not measured.
 - **NOT EXECUTED** Independent human review, a subject expert check of every claim and distractor, learner transfer studies, real phones and shortcuts, manual TalkBack or VoiceOver, full WCAG conformance, field performance and trademark clearance. Review here consisted of adversarial self-review and a separate GitHub runner.
 
-## Remaining editorial work
+### Editorial queue on imprint5
 
-The catalog still has 123 lessons below the diagnostic 1,500-word target. Forty-eight Easy rounds and nineteen Hard rounds still repeat a single normalized prompt. A broader three-use screen flags 60 Easy, 64 Medium and 64 Hard rounds. Begin with the 30 first Hard questions for Functions and Their Graphs. Preserve old IDs, later rotations, the disabled guided-case binding and the companion booklet. Independently check reasoning, units, accepted answers and distractors before expanding. Keep Freelancing out of scope.
+The catalog still has 123 lessons below the diagnostic 1,500-word target. Forty-eight Easy rounds and nineteen Hard rounds still repeat a single normalized prompt. A broader three-use screen flags 60 Easy, 64 Medium and 64 Hard rounds. The first 30 Hard questions for Functions and Their Graphs were next at this checkpoint. Preserve old IDs, later rotations, the disabled guided-case binding and the companion booklet. Independently check reasoning, units, accepted answers and distractors before expanding. Keep Freelancing out of scope.
 
 If a release regresses, preserve student records and make a targeted correction or revert on top of the latest main. Run the staged rollback and restart tests, wait for old tabs to close and verify the deployed version. Never reset main to a historical snapshot or clear browser data as a repair.
 
