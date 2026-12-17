@@ -77,9 +77,15 @@ def check(online, destination, sync_legacy=False):
         LESSON-AUDIT.csv icon-192.png icon-512.png manifest.webmanifest sw.js offline-map.js
         hallweng.manifest.schema.json hallweng_taxonomy.json vendor/js-yaml-LICENSE.txt
         vendor/marked-LICENSE.md content/apple-touch-icon.png""".split())
+    # The two display faces only render fixed lettering in Study Hub.
+    subsets = {
+        "fonts/italic.woff2": "5674c05226fc0afbcba6cc7145b54d039bb7af14fce16e331b9aa6be30371174",
+        "fonts/spacegrotesk.woff2": "9d510597b1d9babc35be4b0c7c40ef63ee2449712dc20e2a8e7f94e61ce8b0ea",
+    }
     for font in sorted(f for f in home if f.startswith("fonts/")):
-        if (ROOT / font).read_bytes() != (REPO / font).read_bytes():
-            raise ValueError(f"Study Hub must carry its own identical copy of {font}")
+        expected = subsets.get(font) or hashlib.sha256((REPO / font).read_bytes()).hexdigest()
+        if hashlib.sha256((ROOT / font).read_bytes()).hexdigest() != expected:
+            raise ValueError(f"Check Study Hub font or license {font}")
         names.add(font)
     # Preserve historical direct file URLs even outside the active catalog.
     names.update({"assets/jerwin-hallasgo.webp", "content/text.txt", "pdfs/test.txt"})
