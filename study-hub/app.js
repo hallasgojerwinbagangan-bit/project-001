@@ -601,7 +601,7 @@
     return;
   }
 
-  const RELEASE = 'hallweng-20261217-imprint3';
+  const RELEASE = 'hallweng-20261217-imprint4';
   const GUIDED_CASE_PILOT = false;
   const HOME_STARTER_ENABLED = false; // Independent opt-in, never enabled by a query parameter.
   if (document.documentElement.dataset.p001AppRelease === RELEASE) return;
@@ -830,7 +830,7 @@
   function impactData(){const records=state.progress;const academicOnly=obj=>Object.fromEntries(Object.entries(obj).filter(([id])=>measured(topicById(id))));return {schemaVersion:4,concepts:concepts(),topicsVisited:records.visited.filter(id=>measured(topicById(id))).length,bestQuiz:academicOnly(records.bestQuiz),levels:academicOnly(records.levels),mastery:{best:academicOnly(records.mastery.best),cleared:Object.fromEntries(Object.entries(academicOnly(records.mastery.items)).map(([id,items])=>[id,{attempted:Object.keys(items).length,cleared:Object.values(items).filter(r=>r.cleared).length}]))},rootCauses:academicOnly(records.rootCauses),activity:records.activity,bookmarkCounts:Object.fromEntries(BOOKMARK_TYPES.map(k=>[k,bookmarks[k].length]))};}
   function renderTrust(){
     restoreConnectionLine();state.currentId=null;activePack=null;readerMode='full';$('reader').classList.remove('quick-review');$('reader').dataset.readerMode='full';++bookletRequest;bookletAbort?.abort();$('study-layout').dataset.page='home';document.title='Trust & adoption — HALLWENG';
-    $('reader').innerHTML=`<div class="trust-page"><div class="charter-nav"><button type="button" data-home class="pillar-back">← Back to home</button><button type="button" class="trust-link" aria-haspopup="dialog" aria-controls="about-modal" data-about>About me</button></div><p class="eyebrow">HALLWENG / TRUST & GOVERNANCE</p><h1>Trust Charter</h1><div class="summary"><strong>Free forever · No login · No ads · No personal data collection by the app · Openly licensed educational content where indicated.</strong><p>Progress stays in this browser unless you export or share it. GitHub Pages serves the site and both JavaScript libraries. It may process ordinary network requests. No analytics integration is enabled. UI branding does not change original authorship or license obligations.</p></div><h2>Accessibility & control</h2><label class="check-label"><input type="checkbox" id="low-data" ${lowData?'checked':''}> Low-data / reduced visual effects mode</label><p class="when">Text-first lessons; PDFs are checked only when Book mode is selected. This is not an offline PWA.</p><button type="button" data-clear-local>Clear my HALLWENG data</button><h2>Local impact & portfolio</h2><p>Export Academic and English mastery, root-cause counts and activity without account data. English includes practice. Other Skills and Business lessons are reading-only.</p><button type="button" data-info="portfolio">Open Impact Ledger →</button><h2>School adoption & study packs</h2><p>Use curated topic links, printable reviewers and available companion PDFs. Confirm alignment with your own syllabus. Content retains the license declared in each topic; preserve attribution when redistributing. Report corrections with topic ID and section. Review changes through GitHub pull requests, update verification metadata, and validate schema and answer keys before publishing.</p>${Object.entries(PACKS).map(([id,p])=>`<button class="queue-topic" type="button" data-pack="${id}"><span>${esc(p.title)}</span>→</button>`).join('')}<h2>V2 gate</h2><p>Offline PWA/APK, community contributions and expanded tracks are deferred. Evaluate actual learning outcomes, content accuracy and device performance before expanding.</p><p class="when">Public Markdown and repository URLs can identify their author. Shared links contain this site’s public address. Earlier revisions remain in Git history.</p></div>`;
+    $('reader').innerHTML=`<div class="trust-page"><div class="charter-nav"><button type="button" data-home class="pillar-back">← Back to home</button><button type="button" class="trust-link" aria-haspopup="dialog" aria-controls="about-modal" data-about>About me</button></div><p class="eyebrow">HALLWENG / TRUST & GOVERNANCE</p><h1>Trust Charter</h1><div class="summary"><strong>Free forever · No login · No ads · No personal data collection by the app · Openly licensed educational content where indicated.</strong><p>Progress stays in this browser unless you export or share it. GitHub Pages serves the site and both JavaScript libraries. It may process ordinary network requests. No analytics integration is enabled. UI branding does not change original authorship or license obligations.</p></div><h2>Accessibility & control</h2><label class="check-label"><input type="checkbox" id="low-data" ${lowData?'checked':''}> Low-data / reduced visual effects mode</label><p class="when">The Hub can save opened lessons for offline reading in supported browsers. Copies may expire. Download PDFs in Book mode while connected.</p><button type="button" data-clear-local>Clear my HALLWENG data</button><h2>Local impact & portfolio</h2><p>Export Academic and English mastery, root-cause counts and activity without account data. English includes practice. Other Skills and Business lessons are reading-only.</p><button type="button" data-info="portfolio">Open Impact Ledger →</button><h2>School adoption & study packs</h2><p>Use curated topic links, printable reviewers and available companion PDFs. Confirm alignment with your own syllabus. Content retains the license declared in each topic; preserve attribution when redistributing. Report corrections with topic ID and section. Review changes through GitHub pull requests, update verification metadata, and validate schema and answer keys before publishing.</p>${Object.entries(PACKS).map(([id,p])=>`<button class="queue-topic" type="button" data-pack="${id}"><span>${esc(p.title)}</span>→</button>`).join('')}<h2>V2 gate</h2><p>A native app, community contributions and expanded tracks are deferred. Evaluate actual learning outcomes, content accuracy and device performance before expanding.</p><p class="when">Public Markdown and repository URLs can identify their author. Shared links contain this site’s public address. Earlier revisions remain in Git history.</p></div>`;
   }
   function renderPortfolio(){
     restoreConnectionLine();state.currentId=null;activePack=null;readerMode='full';$('reader').classList.remove('quick-review');$('reader').dataset.readerMode='full';++bookletRequest;bookletAbort?.abort();$('study-layout').dataset.page='home';document.title='Impact Ledger — HALLWENG';const d=impactData();
@@ -1057,10 +1057,12 @@
   function renderHomeActions(){
     const host=$('home-actions');
     if(!host || !loaded || baseView!=='landing')return;
+    const focus=host.contains(document.activeElement) ? document.activeElement : null;
     const due=reviewItems(true).filter(row=>row.due);
     const next=due[0];
     const starter=HOME_STARTER_ENABLED && measured(topicById('math-functions'));
-    host.hidden=!next && !starter;
+    const last=topicById(state.progress.lastTopic);
+    host.hidden=!next && !starter && !last;
     if(next){
       host.innerHTML=`<button type="button" class="primary-btn" data-due>Review now · ${due.length} due today</button><p>${esc(next.topic.meta.title)}</p>`;
       host.querySelector('button').onclick=()=>openReviewItem(next.topic,next.id);
@@ -1074,6 +1076,13 @@
         });
       };
     }else host.replaceChildren();
+    if(last){
+      host.insertAdjacentHTML('beforeend',`<button type="button" data-resume data-topic="${esc(last.meta.id)}"><strong>Continue reading</strong> ${esc(last.meta.title)}</button>`);
+    }
+    if(focus){
+      const restored=host.querySelector(focus.hasAttribute('data-resume')?'[data-resume]':'[data-due]');
+      (restored || host.querySelector('button') || $('reader')).focus({preventScroll:true});
+    }
   }
 
   function masteryPanel(){
@@ -1654,9 +1663,17 @@
   const yieldUI=()=>window.scheduler?.yield ? window.scheduler.yield() :
     new Promise(resolve=>setTimeout(resolve,0));
   const enqueue=createQueue(4);
+  const storedLessons=new Set();
   let offlineReady;
   function enableOffline() {
     if (!('serviceWorker' in navigator) || offlineReady) return;
+    navigator.serviceWorker.addEventListener('message',event=>{
+      if(event.source!==navigator.serviceWorker.controller || event.data?.type!=='lesson-stored')return;
+      const t=state.topics.find(t=>t.entry.path===event.data.path && t.entry.sha256===event.data.digest);
+      if(!t)return;
+      storedLessons.add(t.meta.id);
+      if(t.meta.id===state.currentId && navigator.onLine!==false)updateConnectionPill(false);
+    });
     offlineReady = navigator.serviceWorker.register('./sw.js', {scope:'./',updateViaCache:'none'})
       .then(() => navigator.serviceWorker.ready)
       .catch(() => null);
@@ -1957,7 +1974,11 @@
     navigation++;
     if (GUIDED_CASE_PILOT) GuidedCases.cancel();
     if(!loading)$('reader').setAttribute('aria-busy','false');
-    if($('load-warning').dataset.lesson){showWarning('');delete $('load-warning').dataset.lesson;}
+    if($('load-warning').dataset.lesson){
+      showWarning('');
+      delete $('load-warning').dataset.lesson;
+      listOfflineLessons(navigator.onLine===false);
+    }
   }
   async function requestLesson(t,action) {
     cancelNavigation();
@@ -1974,6 +1995,8 @@
         const previous=topicById(state.currentId);
         const detail=previous && previous!==t ? ' Still showing '+previous.meta.title+'.' : '';
         showWarning('Could not open '+t.meta.title+'.'+detail+' '+error.message);
+        // Being connected to a network does not imply this site is reachable.
+        listOfflineLessons(true);
         const b=document.createElement('button');b.type='button';b.textContent='Retry lesson';
         b.onclick=()=>requestLesson(t,action);$('load-warning').append(b);$('load-warning').dataset.lesson='true';
       }
@@ -2293,12 +2316,51 @@
     return assessmentBank(topic).filter(item=>item.mode==='quiz' && ids.has(item.id));
   }
 
+  let offlineScan=0;
+  async function listOfflineLessons(offline) {
+    const box=$('offline-lessons'), scan=++offlineScan;
+    box.hidden=!offline || !loaded;
+    if(box.hidden){
+      box.open=false;
+      box.querySelector('div').replaceChildren();
+      return;
+    }
+    const base=canonicalUrl(), name='hallweng:'+base+':lessons';
+    const keys=new Set();
+    try {
+      // List only keys for this Hub. The worker verifies the bytes on open.
+      if(navigator.serviceWorker?.controller && await caches.has(name)){
+        for(const request of await (await caches.open(name)).keys())keys.add(request.url);
+      }
+    }catch{ /* A restricted browser can still use lessons held by this tab. */ }
+    if(scan!==offlineScan)return;
+    const choices=state.topics.filter(t=>t.ready ||
+      keys.has(new URL(t.entry.path,base).href+'?sha256='+t.entry.sha256));
+    box.querySelector('summary').textContent=`Offline lessons to try (${choices.length})`;
+    const list=box.querySelector('div');
+    list.textContent=choices.length ? 'Keep this tab open. Some lessons may only be available in this tab.' :
+      'No copies found here. Reconnect and open a lesson to read it later.';
+    for(const t of choices){
+      const button=document.createElement('button');
+      button.type='button';
+      button.dataset.topic=t.meta.id;
+      button.textContent=t.meta.title;
+      button.onclick=()=>{box.open=false;openTopic(t.meta.id);};
+      list.appendChild(button);
+    }
+  }
+
+  function updateConnectionPill(offline) {
+    const pill=$('network-status');
+    pill.textContent=offline ? 'Offline' : storedLessons.has(state.currentId) ? 'Online · Lesson saved offline' : 'Online';
+    pill.classList.toggle('offline',offline);
+  }
+
   function updateNetwork() {
     const offline = navigator.onLine === false;
+    listOfflineLessons(offline || !!$('load-warning').dataset.lesson);
     $('connection-line').dataset.offline = String(offline);
-    const pill = $('network-status');
-    pill.textContent = offline ? 'Offline' : 'Online';
-    pill.classList.toggle('offline', offline);
+    updateConnectionPill(offline);
     $('network-detail').textContent = offline ? (state.topics.length ? 'Keep this tab open. Previously saved lessons may also be available.' : 'No catalog available yet. Reconnect to load the library.') : 'Study at your own pace.';
   }
 
@@ -2579,6 +2641,7 @@
   }
 
   function restoreConnectionLine() {
+    if(navigator.onLine!==false)$('network-status').textContent='Online';
     const line = $('connection-line');
     $('main-content').insertBefore(line, $('release-warning'));
   }
@@ -2854,11 +2917,17 @@
     const request=++bookletRequest;bookletAbort?.abort();if(readerMode!=='book')return;
     const topic=topicById(state.currentId),link=$('booklet-link'),status=$('book-status');if(!topic||!link||!status)return;
     const root=new URL('./',document.baseURI),url=explicit||pdfUrl(topic,document.baseURI);
+    $('book-retry')?.remove();
+    link.classList.add('hidden');
+    link.removeAttribute('href');
+    if(navigator.onLine===false){
+      status.textContent='You’re offline. Reconnect for the PDF or open a downloaded copy from your files. You can still read this lesson in Full mode.';
+      return;
+    }
     if(!url||!url.startsWith(root.href)||!/\.pdf$/i.test(new URL(url).pathname)){status.textContent='Booklet not uploaded yet';return;}
     const controller=new AbortController();
     bookletAbort=controller;
     const stale=()=>request!==bookletRequest || !link.isConnected || readerMode!=='book';
-    $('book-retry')?.remove();
     let outcome=bookletCache.get(url);
     if(!outcome){
       status.textContent='Checking for the topic’s PDF…';
@@ -3265,7 +3334,7 @@
       else if(e.target.closest('[data-impact-copy]'))copyText(JSON.stringify(impactData(),null,2),'Impact Ledger copied.');
       else if(e.target.closest('[data-impact-download]')){const u=URL.createObjectURL(new Blob([JSON.stringify(impactData(),null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='hallweng-impact.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
       else if(e.target.closest('[data-study-pack-copy]'))copyStudyPack();
-      else if(e.target.closest('[data-report-topic]')){const t=topicById(state.currentId);if(t)copyText(`HALLWENG correction report\nTopic: ${t.meta.id}\nSection: [specify]\nIssue: [describe]\nSuggested correction and evidence: [optional]\n${topicUrl(t.meta.id)}`,'Template copied. Fill it in and share it separately. Nothing has been sent.');}
+      else if(e.target.closest('[data-report-topic]')){const t=topicById(state.currentId);if(t)copyText(`HALLWENG correction report\nLesson: ${t.meta.title}\nTopic: ${t.meta.id}\nLesson version: ${t.meta.version}\nHub: ${RELEASE}\nView: ${readerMode}\nSection or question: [specify]\nIssue: [describe]\nSuggested correction and evidence: [optional]\n${topicUrl(t.meta.id)}`,'Template copied. Fill it in and share it separately. Nothing has been sent.');}
       else if(e.target.closest('[data-assessment]')) {const topic=topicById(state.currentId); if(topic)openAssessment(topic,e.target.closest('[data-assessment]').dataset.assessment);}
       else if (mode) setReaderMode(mode.dataset.mode);
       else if (practice) openPractice(practice.dataset.practice);
@@ -3423,8 +3492,9 @@
       if (section && topic && !section.childNodes.length) section.innerHTML=printAuthoredQuiz(topic);
     });
     window.addEventListener('afterprint', clearPrintMode);
-    window.addEventListener('online', () => { updateNetwork(); if(state.currentId) refreshBooklet(); });
-    window.addEventListener('offline', updateNetwork);
+    for(const event of ['online','offline']){
+      window.addEventListener(event, () => { updateNetwork(); if(state.currentId) refreshBooklet(); });
+    }
     $('import-btn').addEventListener('click', () => {
       $('import-text').value = ''; resetPreview();
       showDialog($('import-modal')); $('import-text').focus();

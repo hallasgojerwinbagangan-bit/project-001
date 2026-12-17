@@ -20,15 +20,15 @@
     html[data-starting] #loading-hw{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
   </style>
   <template id="release-files">
-    <link rel="stylesheet" href="./style.css?v=hallweng-20261217-imprint3" integrity="sha384-GYx/7OKvFvcjFu8BBeaNQlUydKtO/WTZIGcPXTny7Mqa2qTGXRASsoEgHGuhHC3b">
+    <link rel="stylesheet" href="./style.css?v=hallweng-20261217-imprint4" integrity="sha384-miYgWZZ/qaKnhvHL88W0rZzqvn36IHa3tCJxLkXaJoHIH6mx7kmSgfkPffvH1V66">
     <script defer src="./vendor/js-yaml-4.3.3.min.js" integrity="sha384-ZEeSHfvJKG+PnrXFTi/PguKM6OSYNByT/g9YWQe5tTK8InaSetTpbVDP2PKxm90p"></script>
     <script defer src="./vendor/marked-12.0.2.min.js" integrity="sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi"></script>
-    <script defer src="./app.js?v=hallweng-20261217-imprint3" integrity="sha384-9LW6x9VVuzDAZKiXexPNTqvzmXlmkE/9LboCln4VY3CsbmZfARjFHtYKX5qWc9LU"></script>
+    <script defer src="./app.js?v=hallweng-20261217-imprint4" integrity="sha384-1mA/zlCuo+Hm8vPlKEh1iMJmV083/1Iau2HVdJ8CdpI/GxxGB149daQC51KcO9Ez"></script>
   </template>
   <script>
     (() => {
       document.documentElement.dataset.starting = '';
-      const expected = 'hallweng-20261217-imprint3';
+      const expected = 'hallweng-20261217-imprint4';
       const url = new URL(location.href);
       const retry = url.searchParams.get('release-retry');
       // Reuse a verified replacement through ordinary reloads. A new release
@@ -146,6 +146,7 @@
       <div class="connection-line" id="connection-line"><span id="network-status" class="network-pill" role="status">Checking connection</span><span id="network-detail"></span></div>
       <div id="release-warning" class="hidden" role="alert"><span id="release-reason"></span> Check your connection and retry. Your saved progress is untouched. <button id="retry-release-assets" type="button">Reload website files</button></div>
       <div id="save-warning" class="load-warning hidden" role="alert"></div>
+      <details id="offline-lessons" class="load-warning" hidden><summary>Offline lessons</summary><div></div></details>
       <div id="load-warning" class="load-warning hidden" role="status"></div>
       <div id="mobile-resume" class="resume mobile-resume hidden"></div>
       <article id="reader" class="reader" tabindex="-1" aria-busy="true"><div class="empty-state welcome-hub pillar-hub minimal-landing"><h1>Learn with HALLWENG</h1><p class="pillar-prompt">Free review lessons, practice and printable guides for academics, practical skills and business.</p><nav class="pillar-access" aria-label="Learning pillars"><button type="button" class="pillar-button" id="start-first" data-pillar="academics" aria-label="Academics — Students" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5-9 5-9-5zm4 3v6c3 3 7 3 10 0v-6m4-3v8"/></svg><strong>Academics</strong></button><button type="button" class="pillar-button" data-pillar="skills" aria-label="Skills — Freelancers" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18m-11 0v3h4v-3"/></svg><strong>Skills</strong></button><button type="button" class="pillar-button" data-pillar="business" aria-label="Business — Aspiring Entrepreneurs" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 16v-4h4v4m2 0V8h4v8m2 0V4h4v12"/></svg><strong>Business</strong></button></nav></div></article>

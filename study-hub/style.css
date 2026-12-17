@@ -502,7 +502,7 @@ textarea {display:block;width:100%;max-width:100%;min-height:110px;resize:vertic
 .cram-return {width:100%;margin-top:12px;color:var(--accent);font-weight:600}
 
 /* Menu consistency release: desktop and mobile share the same panel state. */
-:root { --p001-release: hallweng-20261217-imprint3; }
+:root { --p001-release: hallweng-20261217-imprint4; }
 #save-warning button {margin:8px 8px 0 0;min-height:44px;overflow-wrap:anywhere;max-width:100%}
 #save-warning p {margin:0}
 #import-preview {border-left:3px solid var(--accent);padding:10px 12px;background:var(--note-bg)}
@@ -714,6 +714,8 @@ html[data-theme="warm"] {
   .reader .topic-meta-strip {display:flex;align-items:center;gap:6px 12px;border:0;margin:0 0 12px;padding:0;color:var(--muted);font-size:11px;line-height:1.55}
   .topic-meta-strip .connection-line {display:flex;flex:0 1 auto;width:auto;margin:0;gap:5px;font-size:11px}
   .topic-meta-strip .connection-line > span {font-size:11px}
+  .topic-meta-strip .connection-line[data-offline="false"] {min-width:min(100%,19em)}
+  .topic-meta-strip .network-pill {white-space:normal;overflow-wrap:anywhere}
   .topic-meta-strip .connection-line:not(:has(.offline)) #network-detail {display:none}
   .subject-crumb {color:var(--accent);font-weight:650}
   .verification-meta {flex-basis:100%;overflow-wrap:anywhere}
@@ -1091,6 +1093,10 @@ html[data-low-data="true"] .hw-ink,html[data-low-data="true"] .flip-back {animat
   .search-count,.search-item .search-subject,.search-snippet {font-size:13px}
   .search-snippet {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   #home-actions {margin:0 auto 20px;max-width:100%}
+  #home-actions [data-resume] {display:block;margin:8px auto 0;padding:10px 14px;min-height:44px;max-width:100%;background:var(--note-bg);border:1px solid var(--border);border-radius:10px;color:var(--fg);font:500 15px/1.45 var(--ui);overflow-wrap:anywhere}
+  #home-actions [data-resume] strong {display:block;color:var(--accent)}
+  #offline-lessons summary {cursor:pointer;padding-block:10px;font-weight:650}
+  #offline-lessons button {display:block;text-align:left;min-height:44px;padding:8px;color:var(--fg);font-size:15px}
   #home-actions p {margin:6px 0 0;color:var(--muted);font:14px/1.4 var(--ui)}
   #menu-review .queue-badge {flex-shrink:0;font-size:12px}
   #menu-review .feature-copy {min-width:0}

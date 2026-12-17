@@ -60,6 +60,8 @@ self.addEventListener('message', event => {
     if (!await matches(new TextEncoder().encode(raw), LESSONS[path])) return;
     const cache = await caches.open(lessonName);
     await cache.put(lessonKey(path), new Response(raw, {headers:{'Content-Type':'text/plain;charset=utf-8'}}));
+    // Acknowledge this exact edition only after the write succeeds.
+    event.source?.postMessage({type:'lesson-stored',path,digest:LESSONS[path]});
   })().catch(() => {})); // Insufficient space must never prevent online reading.
 });
 

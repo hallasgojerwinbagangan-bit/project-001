@@ -161,6 +161,124 @@ class Site(unittest.TestCase):
         for icon in manifest["icons"]:
             self.assertTrue(self.ctx.request.get(self.hub + icon["src"]).ok)
 
+    def test_keyboard_focus_survives_menu_breakpoint_and_dialogs(self):
+        p = self.p
+        p.goto(self.hub + "#topic=math-functions")
+        p.wait_for_selector(".topic-heading")
+        for _ in range(2):
+            p.locator("#menu-toggle").press("Enter")
+            p.keyboard.press("Shift+Tab")
+            self.assertTrue(p.evaluate("!!document.activeElement.closest('#sidebar')"))
+            p.keyboard.press("Tab")
+            self.assertEqual(p.evaluate("document.activeElement.id"),"drawer-close")
+            p.keyboard.press("Escape")
+            self.assertEqual(p.evaluate("document.activeElement.id"),"menu-toggle")
+        p.set_viewport_size({"width":820,"height":800})
+        p.locator("#menu-toggle").press("Enter")
+        p.set_viewport_size({"width":821,"height":800})
+        p.wait_for_function("!document.querySelector('#main-content').inert")
+        p.locator("#drawer-close").focus()
+        p.set_viewport_size({"width":820,"height":800})
+        p.wait_for_function("document.querySelector('#sidebar').inert")
+        self.assertEqual(p.evaluate("document.activeElement.id"),"menu-toggle")
+        p.locator("#search-trigger").press("Enter")
+        self.assertEqual(p.evaluate("document.activeElement.id"),"search-input")
+        p.keyboard.press("Escape")
+        self.assertEqual(p.evaluate("document.activeElement.id"),"search-trigger")
+        self.assertTrue(p.url.endswith("#topic=math-functions"))
+
+    def test_restart_keeps_conflicting_lessons(self):
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as directory:
+            def start():
+                return self.pw.chromium.launch_persistent_context(directory,
+                    executable_path=os.environ.get("CHROME_BIN"),args=["--no-sandbox"],
+                    reduced_motion="reduce")
+            context = start()
+            try:
+                first, other = context.pages[0], context.new_page()
+                for tab in (first, other):
+                    tab.goto(self.hub)
+                    tab.wait_for_selector(".minimal-landing")
+                    tab.wait_for_selector("#reader[aria-busy=false]")
+                first.evaluate("""()=>{navigator.locks.request('hallweng-progress',
+                    ()=>new Promise(resolve=>window.unlock=resolve))}""")
+                first.wait_for_function("typeof window.unlock==='function'")
+                for tab, lesson in ((first,"math-functions"),(other,"math-quadratics")):
+                    tab.evaluate("id=>location.hash='topic='+id",lesson)
+                    tab.wait_for_selector(".topic-heading")
+                first.wait_for_function("""async()=> (await navigator.locks.query()).pending
+                    .filter(lock=>lock.name==='hallweng-progress').length===2""")
+                first.evaluate("unlock()")
+                first.wait_for_selector("#save-warning")
+                other.wait_for_selector("#save-warning")
+            finally:
+                context.close()
+            context = start()
+            try:
+                tab = context.pages[0]
+                tab.goto(self.hub)
+                tab.wait_for_selector("#save-warning")
+                lessons = tab.evaluate("""Object.keys(localStorage).filter(k=>k==='p001_progress' ||
+                    k.startsWith('p001_recovery_')).map(k=>JSON.parse(localStorage[k]).lastTopic)""")
+                self.assertCountEqual(lessons,["math-functions","math-quadratics"])
+            finally:
+                context.close()
+
+    def test_resume_after_return_and_reload(self):
+        p = self.p
+        p.set_viewport_size({"width":320,"height":700})
+        p.goto(self.hub)
+        self.ready()
+        self.assertTrue(p.is_hidden("#home-actions"))
+        for lesson in ("math-systems-linear", "business-intro-economics-scarcity-and-opportunity-cost"):
+            p.goto(self.hub + "#topic=" + lesson)
+            p.wait_for_selector(".topic-heading")
+            p.wait_for_function("id=>JSON.parse(localStorage.p001_checkpoint_v1||'null') && JSON.parse(localStorage.p001_progress).lastTopic===id", arg=lesson)
+            p.click("#home-btn")
+            p.wait_for_selector(".minimal-landing")
+            p.reload()
+            self.ready()
+            resume = p.locator("#home-actions [data-resume]")
+            self.assertTrue(resume.is_visible())
+            self.assertEqual(resume.get_attribute("data-topic"), lesson)
+            self.assertLessEqual(p.evaluate("document.documentElement.scrollWidth"), 320)
+            resume.focus()
+            p.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+            self.assertTrue(resume.evaluate("button=>document.activeElement===button"))
+            resume.press("Enter")
+            p.wait_for_selector(".topic-heading")
+            self.assertTrue(p.url.endswith("#topic=" + lesson))
+
+    def test_book_offline_then_reconnect(self):
+        p = self.p
+        p.goto(self.hub + "#topic=math-functions")
+        p.wait_for_selector(".topic-heading")
+        p.select_option("#mobile-reader-mode","book")
+        p.wait_for_selector("#booklet-link")
+        self.ctx.set_offline(True)
+        p.wait_for_selector("#network-status.offline")
+        self.assertTrue(p.is_hidden("#booklet-link"))
+        self.assertIsNone(p.get_attribute("#booklet-link","href"))
+        self.assertIn("offline",p.inner_text("#book-status").lower())
+        self.ctx.set_offline(False)
+        p.wait_for_selector("#booklet-link")
+        self.assertTrue(p.get_attribute("#booklet-link","href").endswith("math-functions.pdf"))
+
+    def test_report_is_contextual_and_private(self):
+        self.ctx.grant_permissions(["clipboard-write","clipboard-read"])
+        p = self.p
+        p.goto(self.hub + "?private=never-copy#topic=math-systems-linear")
+        p.wait_for_selector(".topic-heading")
+        p.click("[data-report-topic]")
+        p.wait_for_function("async()=> (await navigator.clipboard.readText()).includes('HALLWENG')")
+        report = p.evaluate("navigator.clipboard.readText()")
+        for part in ("Systems of Linear Equations","Section","Issue","math-systems-linear",
+                     "Lesson version",p.evaluate("document.documentElement.dataset.p001AppRelease")):
+            self.assertIn(part,report)
+        for part in ("never-copy","p001_","lastTopic","bestQuiz","bookmarks"):
+            self.assertNotIn(part,report)
+
     def test_offline_scope_missing_lesson_reconnect_and_cache_repair(self):
         p = self.p
         p.goto(self.hub + "#topic=math-functions")
@@ -173,7 +291,12 @@ class Site(unittest.TestCase):
         self.assertEqual(p.evaluate("navigator.serviceWorker.ready.then(r=>r.scope)"), self.hub)
         p.locator("#reader .bookmark-toggle:visible").first.click()
         p.wait_for_function("localStorage.p001_bookmarks && JSON.parse(localStorage.p001_bookmarks).topics.includes('math-functions')")
+        p.wait_for_function("document.querySelector('#network-status').textContent.includes('Lesson saved offline')")
         self.ctx.set_offline(True)
+        p.wait_for_selector("#offline-lessons")
+        p.click("#offline-lessons summary")
+        p.wait_for_selector("#offline-lessons [data-topic=math-functions]")
+        self.assertEqual(p.locator("#offline-lessons [data-topic=math-quadratics]").count(),0)
         p.reload()
         p.wait_for_selector(".topic-heading")
         self.assertIn("Functions", p.title())
@@ -183,8 +306,14 @@ class Site(unittest.TestCase):
         # The failed lesson should never replace the current lesson or its URL.
         self.assertTrue(p.url.endswith("#topic=math-functions"))
         self.assertIn("Quadratic", p.inner_text("#load-warning"))
+        # A browser may report online even when it cannot reach the server.
+        p.wait_for_selector("#offline-lessons")
+        if not p.locator("#offline-lessons").evaluate("el=>el.open"):
+            p.click("#offline-lessons summary")
+        p.wait_for_selector("#offline-lessons [data-topic=math-functions]")
         self.ctx.set_offline(False)
         p.click("#load-warning button")
+        p.wait_for_selector("#offline-lessons",state="hidden")
         p.wait_for_function("document.title.includes('Quadratic')")
         self.assertTrue(p.url.endswith("#topic=math-quadratics"))
         p.evaluate("""async()=>{
