@@ -1,8 +1,14 @@
 # Study Hub · Checkpoint 242 · 17 December 2026
 
+## Imprint8 · Study Hub information controls
+
+Current runtime marker `hallweng-20261217-imprint8`. The sidebar test in `tools/site_test.py` checks both controls at 320, 390 and 1280 CSS pixels, including keyboard focus, the profile dialog, charter navigation and browser Back. The original [sidebar revision](https://github.com/hallasgojerwinbagangan-bit/project-001/commit/30b2c25f650bd4b1b9b9386810aaa986d87eece9) had a mismatched stylesheet digest. Regenerate the integrity and offline files together with `python -B tools/seal_assets.py` after changing the shell.
+
+The existing `test_brand_settles_before_main_home` failed in Chrome 151 both on the previous layout with only the integrity files regenerated and on Imprint8. The logo and its test are unchanged.
+
 ## Imprint7 · Study Hub logo
 
-Current runtime marker `hallweng-20261217-imprint7`. The [pre-animation release](https://github.com/hallasgojerwinbagangan-bit/project-001/tree/5351eb3676e8f2e7ec8b2b826d9ada97b075d986) is the rollback point. Check the return to the main homepage with motion enabled and disabled. The internal Back to home controls and Escape still return to the Hub landing.
+Previous runtime marker `hallweng-20261217-imprint7`. The [pre-animation release](https://github.com/hallasgojerwinbagangan-bit/project-001/tree/5351eb3676e8f2e7ec8b2b826d9ada97b075d986) is the rollback point. Check the return to the main homepage with motion enabled and disabled. The internal Back to home controls and Escape still return to the Hub landing.
 
 ## Imprint6 · release record
 

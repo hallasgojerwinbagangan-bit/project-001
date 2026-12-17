@@ -1,4 +1,4 @@
-# HALLWENG · 2026.12.17-imprint7
+# HALLWENG · 2026.12.17-imprint8
 
 A free, static study site for phones and desktop browsers. Try the sample print order, then open [Study Hub](study-hub/) to search or browse the library. No account, server application, installation or payment is required.
 
@@ -29,7 +29,7 @@ Local preview from this directory uses `python -m http.server 8000 --bind 127.0.
 - Open a topic and choose **Flip Cards**. Choose **Compare two terms**, select a second term and try giving an example of each. **Check both definitions** shows the answers. **Back to card** returns to your place. Comparing terms leaves your score and review plan untouched.
 - In **Functions and Their Graphs**, the first Medium and Hard rounds mix problems. For a number-only response, leave off units and enter the sign when needed. A format warning lets you fix the response before grading.
 
-- Choose About me at the bottom of the menu or in the Trust Charter to meet the student behind HALLWENG. The portrait loads only on request. Low-data mode shows initials instead.
+- At the bottom of the menu, choose **About me** to meet the student behind HALLWENG or **Trust Charter** to review privacy and accessibility. The profile also opens from the charter. The portrait loads only on request. Low-data mode shows initials instead.
 - On a phone, open the menu to browse the shelf. On a larger display, the sidebar opens by default. The study-level filter applies to the academic shelf. Search and review work across levels.
 - Choose Full Reader, Quick Review, Flip Cards, Cram Mode or Book. On a phone, use the Reader mode selector and More tools. Reloading a lesson keeps its link open. Book offers a printable companion after a header check. If a server fails to respond, use Retry booklet. A PDF can also be opened directly from the pdfs folder without running the site.
 - Search lists matching lessons first, followed by workspaces and commands with separate counts. Use the top search box, Ctrl/Cmd+K or slash. Try “takt”, “ppc”, “exam”, “English practice group”, “review plan”, “impact” or “restore”. Commands that require an open topic appear inside the reader.

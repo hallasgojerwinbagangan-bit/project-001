@@ -251,6 +251,42 @@ class Site(unittest.TestCase):
         for icon in manifest["icons"]:
             self.assertTrue(self.ctx.request.get(self.hub + icon["src"]).ok)
 
+    def test_sidebar_information_on_phone_and_desktop(self):
+        p = self.p
+        for width, height in ((320, 568), (390, 844), (1280, 800)):
+            with self.subTest(width=width):
+                p.set_viewport_size({"width": width, "height": height})
+                p.goto(self.hub)
+                self.ready()
+                if width <= 820:
+                    p.locator("#menu-toggle").press("Enter")
+                group = p.get_by_role("group", name="HALLWENG information")
+                about = group.get_by_role("button", name="About me", exact=True)
+                charter = group.get_by_role("link", name="Trust Charter", exact=True)
+                p.evaluate("document.fonts.ready")
+                self.assertEqual(charter.get_attribute("href"), "#view=trust")
+                self.assertFalse(p.locator(".menu-utilities").evaluate("el => el.open"))
+                for control in (about, charter):
+                    box = control.bounding_box()
+                    self.assertGreaterEqual(min(box["height"], box["width"]), 48)
+                    self.assertLessEqual(box["y"] + box["height"], height)
+                    self.assertTrue(control.evaluate("el => el.scrollWidth <= el.clientWidth"))
+                about.press("Space")
+                self.assertTrue(p.is_visible("#about-modal[open]"))
+                p.keyboard.press("Escape")
+                self.assertTrue(about.evaluate("el => el === document.activeElement"))
+                p.keyboard.press("Tab")
+                self.assertTrue(charter.evaluate("el => el.matches(':focus-visible')"))
+                p.keyboard.press("Enter")
+                p.wait_for_selector(".trust-page")
+                self.assertEqual(p.url, self.hub + "#view=trust")
+                self.assertEqual(p.evaluate("document.activeElement.id"), "reader")
+                if width <= 820:
+                    self.assertTrue(p.locator("#sidebar").evaluate("el => el.inert"))
+                p.go_back()
+                p.wait_for_selector(".minimal-landing")
+                self.assertEqual(p.url, self.hub)
+
     def test_keyboard_focus_survives_menu_breakpoint_and_dialogs(self):
         p = self.p
         p.goto(self.hub + "#topic=math-functions")

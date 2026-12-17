@@ -1,3 +1,8 @@
+# Changes in 2026.12.17-imprint8
+
+- Group About me and Trust Charter in the menu footer. Each row has a short description and a touch target at least 48 CSS pixels tall. Trust Charter supports opening in a new tab.
+- Refresh the Study Hub integrity hashes and offline inventory so browsers accept the updated stylesheet.
+
 # Changes in 2026.12.17-imprint7
 
 - Return to the main HALLWENG homepage from the Study Hub brand. The symbol lifts, opens briefly, turns once at up to 112% size and settles while the lettering reveals from left to right. Reduced motion skips the effect. Offline users stay inside the Hub.

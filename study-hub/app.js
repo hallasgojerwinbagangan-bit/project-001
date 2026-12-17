@@ -613,7 +613,7 @@
     return;
   }
 
-  const RELEASE = 'hallweng-20261217-imprint7';
+  const RELEASE = 'hallweng-20261217-imprint8';
   const GUIDED_CASE_PILOT = false;
   const HOME_STARTER_ENABLED = false; // Independent opt-in, never enabled by a query parameter.
   if (document.documentElement.dataset.p001AppRelease === RELEASE) return;
@@ -3542,8 +3542,16 @@
       const practice = e.target.closest('[data-queue-practice]');
       const savedOpen = e.target.closest('[data-bookmark-open]');
       const savedRemove = e.target.closest('[data-bookmark-remove]');
+      const info = e.target.closest('[data-info]');
       if(e.target.closest('[data-about]'))openAbout(e.target.closest('[data-about]'));
-      else if(e.target.closest('[data-info]'))openInfo(e.target.closest('[data-info]').dataset.info);
+      else if (info) {
+        // Keep native link actions such as Ctrl/Cmd-click and opening a new tab.
+        if (info.matches('a[href]')) {
+          if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+        }
+        openInfo(info.dataset.info);
+      }
       else if (e.target.closest('button[data-pillar]')) openPillar(e.target.closest('button[data-pillar]').dataset.pillar);
       else if (e.target.closest('[data-home]')) goHome();
       else if (savedOpen) bookmarkAction(savedOpen.dataset.bookmarkOpen, false);

@@ -21,15 +21,15 @@
     html[data-starting] #loading-hw{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
   </style>
   <template id="release-files">
-    <link rel="stylesheet" href="./style.css?v=hallweng-20261217-imprint7" integrity="sha384-e59yBrkJM0IcJg2wv2hVm9L6H2E+zaK2HUpj20xE6SAIHNbCK7r5oIgal3pftArB">
+    <link rel="stylesheet" href="./style.css?v=hallweng-20261217-imprint8" integrity="sha384-M8NcTHZ/HqgMPBZnl/FYj+ELR41ijydUaPg2FxwP/+Q75it7ywY4RjvfBwkROMAj">
     <script defer src="./vendor/js-yaml-4.3.3.min.js" integrity="sha384-ZEeSHfvJKG+PnrXFTi/PguKM6OSYNByT/g9YWQe5tTK8InaSetTpbVDP2PKxm90p"></script>
     <script defer src="./vendor/marked-12.0.2.min.js" integrity="sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi"></script>
-    <script defer src="./app.js?v=hallweng-20261217-imprint7" integrity="sha384-hD4uYpuDeaYiutkbp4kmkqF3yOKU9RfuNDZ4UXiBJBeBgSQMwdxqY6VNEirbV6nx"></script>
+    <script defer src="./app.js?v=hallweng-20261217-imprint8" integrity="sha384-KZHdplteGdQ+JkurDeEuLiF4tXUfTZKoc34WcGGakVibCnWmJe4BljM+iZeh5jmV"></script>
   </template>
   <script>
     (() => {
       document.documentElement.dataset.starting = '';
-      const expected = 'hallweng-20261217-imprint7';
+      const expected = 'hallweng-20261217-imprint8';
       const url = new URL(location.href);
       const retry = url.searchParams.get('release-retry');
       // Reuse a verified replacement through ordinary reloads. A new release
@@ -156,9 +156,19 @@
       <div id="resume-banner" class="resume hidden"></div>
       <div class="sidebar-footer">
         <span class="status-dot"></span> HALLWENG · Free to learn.
-        <div class="sidebar-links">
-          <button type="button" class="trust-link" data-info="trust">Trust Charter</button>
-          <button type="button" class="trust-link" data-about aria-haspopup="dialog" aria-controls="about-modal">About me</button>
+        <div class="sidebar-links" role="group" aria-label="HALLWENG information">
+          <button type="button" class="trust-link" data-about aria-haspopup="dialog" aria-controls="about-modal"
+                  aria-labelledby="profile-label" aria-describedby="profile-detail">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>
+            <span><strong id="profile-label">About me</strong><small id="profile-detail">Who built HALLWENG</small></span>
+            <span class="feature-chevron" aria-hidden="true">›</span>
+          </button>
+          <a class="trust-link" href="#view=trust" data-info="trust"
+             aria-labelledby="charter-label" aria-describedby="charter-detail">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5zM8.5 11.5 11 14l4.5-5"/></svg>
+            <span><strong id="charter-label">Trust Charter</strong><small id="charter-detail">Privacy &amp; accessibility</small></span>
+            <span class="feature-chevron" aria-hidden="true">›</span>
+          </a>
         </div>
       </div>
     </aside>
