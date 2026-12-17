@@ -163,10 +163,63 @@ class Site(unittest.TestCase):
         p.wait_for_selector(".primary")
         self.assertFalse(p.evaluate("!!navigator.serviceWorker.controller"))
 
+    def test_sticky_header_and_motion_preference(self):
+        p = self.p
+        p.goto(self.home)
+        def layers():
+            return p.evaluate("""() => {
+              const matrix = q => getComputedStyle(document.querySelector(q)).transform;
+              return [matrix('.print'), matrix('.stub')];
+            }""")
+        initial = layers()
+        p.evaluate("scrollTo(0, 220)")
+        self.assertEqual(p.locator("header").bounding_box()["y"], 0)
+        self.assertEqual(layers(), initial)
+        p.emulate_media(reduced_motion="no-preference")
+        p.wait_for_function("document.querySelector('.press').style.getPropertyValue('--picture-y') !== ''")
+        moved = layers()
+        for before, after in zip(initial, moved):
+            self.assertNotEqual(before, after)
+        p.emulate_media(reduced_motion="reduce")
+        self.assertEqual(layers(), initial)
+        p.locator(".tool-link").press("Enter")
+        p.wait_for_url(self.home + "#freelance")
+        self.assertGreaterEqual(p.locator("#quote-title").bounding_box()["y"], p.locator("header").bounding_box()["height"])
+        self.assertEqual(p.locator("header").bounding_box()["y"], 0)
+        p.locator("header .brand").press("Enter")
+        self.assertEqual(p.evaluate("scrollY"), 0)
+
+    def test_freelance_quote_and_clipboard_fallback(self):
+        p = self.p
+        p.set_viewport_size({"width":320, "height":640})
+        p.add_init_script("Object.defineProperty(navigator,'clipboard',{value:undefined})")
+        p.goto(self.home + "#freelance")
+        self.assertEqual(p.inner_text("#quote-total"), "₱1,100")
+        p.fill("#hours", "1.5")
+        p.fill("#rate", "250.25")
+        p.fill("#expenses", "0")
+        self.assertEqual(p.inner_text("#quote-total"), "₱375.38")
+        p.locator("#copy-quote").press("Enter")
+        self.assertIn("₱375.38", p.input_value("#quote-text"))
+        self.assertTrue(p.is_visible("#quote-text"))
+        for selector, value in [("#expenses","-1"), ("#hours",""), ("#rate","0"), ("#hours","0.001")]:
+            p.fill(selector, value)
+            self.assertTrue(p.is_hidden("#quote-text"))
+            self.assertTrue(p.is_disabled("#copy-quote"))
+            self.assertEqual(p.inner_text("#quote-total"), "—")
+            self.assertTrue(p.inner_text("#quote-error"))
+            p.fill(selector, "1")
+        self.assertEqual(p.inner_text("#quote-total"), "₱2")
+        self.assertTrue(p.is_enabled("#copy-quote"))
+        self.assertLessEqual(p.evaluate("document.documentElement.scrollWidth"), 320)
+        self.assertEqual(p.evaluate("localStorage.length"), 0)
+
     def test_without_home_script(self):
         self.ctx.route("**/home.js", lambda route: route.abort())
         self.p.goto(self.home)
         self.assertTrue(self.p.is_hidden("#more"))
+        self.assertTrue(self.p.is_hidden("#freelance"))
+        self.assertTrue(self.p.is_hidden(".tool-link"))
         self.assertEqual(self.p.inner_text("#total"), "₱23")
         self.p.click(".primary")
         self.p.wait_for_selector(".minimal-landing")

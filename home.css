@@ -13,8 +13,12 @@ h1,h2,h3,p{margin:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .bound{width:min(1180px,88%);margin:auto}
 .icon{width:20px;height:20px;flex-shrink:0}
-header,.links,.brand,.rowhead,footer,.phead,.stubtop,.adjust,.line{display:flex;align-items:center;justify-content:space-between}
-header{height:92px;border-bottom:1px solid var(--line)}
+.topbar,.links,.brand,.rowhead,footer,.phead,.stubtop,.adjust,.line{display:flex;align-items:center;justify-content:space-between}
+html{--nav-height:92px;scroll-padding-top:var(--nav-height)}
+header{position:sticky;top:0;background:var(--bg);z-index:5}
+.topbar{height:var(--nav-height);border-bottom:1px solid var(--line)}
+.tool-link{color:var(--accent);gap:.25em}
+.tool-link:hover{text-decoration:underline;text-underline-offset:4px}
 .brand{gap:11px;font:750 23px/1 spacegrotesk,Arial,sans-serif;letter-spacing:.04em}
 .brand svg{width:40px;height:40px;display:block}
 .links{gap:36px;font-size:15px}
@@ -90,7 +94,7 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:820px){
  .bound{width:min(89.6%,600px)}
- header{height:74px}.brand{font-size:19px;gap:8px}.brand svg{width:33px;height:33px}
+ html{--nav-height:68px}.links{gap:14px;font-size:14px}.brand{font-size:19px;gap:8px}.brand svg{width:33px;height:33px}
  .links .quiet{display:none}
  .hero{grid-template-columns:minmax(0,1fr);gap:25px;padding:40px 0 25px}
  h1{font-size:clamp(42px,11.9vw,72px);margin:16px 0 18px;letter-spacing:-.045em}
@@ -131,3 +135,77 @@ dialog:not([open]){display:none}
 #close{font-size:24px}
 .pbody a{color:var(--accent);text-underline-offset:3px}
 @media(forced-colors:active){button,.primary,.outline{border:1px solid ButtonText}}
+
+/* Keep the original rotations at rest. Only artwork moves with the scroll. */
+@media(prefers-reduced-motion:no-preference){
+ .print{transform:translateY(var(--picture-y,0px)) rotate(-9deg)}
+ .print:before{transform:translate(5%,calc(2% + var(--sheet-y,0px))) rotate(5deg)}
+ .print:after{transform:translate(11%,calc(3% + 2 * var(--sheet-y,0px))) rotate(11deg)}
+ .stub{transform:translateY(var(--receipt-y,0px)) rotate(var(--tilt,3deg))}
+}
+@media(max-width:820px){.stub{--tilt:2deg}}
+@media(max-height:510px){html{--nav-height:58px}}
+@media(max-width:560px){
+ .tool-link span{display:none}
+ .tool-link{text-transform:capitalize}
+ .links{gap:10px}
+}
+@media(max-width:430px){.outline .BOOK{display:none}}
+@media(max-width:370px){
+ .links{font-size:13px;gap:5px}
+ .outline{font-size:13px;padding:0 9px}
+ .brand{font-size:15px;gap:5px}
+ .brand svg{width:27px}
+}
+
+/* Freelance calculator and its printable-paper style preview. */
+.freelance{scroll-margin-top:-1px;display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center;border-top:1px solid var(--line);padding:clamp(54px,6vw,86px) 0}
+.quote-intro{grid-column:2;min-width:0}
+.quote-intro h2{font-weight:720;font-size:clamp(44px,5.1vw,70px);line-height:1.05;letter-spacing:-.052em;margin:18px 0}
+.quote-intro p{max-width:27em;color:var(--muted);font-size:clamp(16px,1.3vw,18px);line-height:1.55;font-weight:500;text-wrap:pretty}
+.quote-fields{display:grid;grid-template-columns:1fr minmax(144px,42%);align-items:center;gap:12px 16px;margin-top:24px;max-width:450px}
+.quote-fields label{font-size:16px;font-weight:700;line-height:1.35}
+.field{display:flex;align-items:center;gap:6px;min-height:50px;background:var(--panel);color:var(--muted);border:1px solid #838677;border-radius:12px;padding:0 14px;font-weight:650}
+.field input{width:100%;min-width:0;min-height:48px;border:0;background:transparent;color:var(--text);font:inherit;font-size:17px;text-align:right;padding:0;font-variant-numeric:tabular-nums;appearance:textfield}
+.field input::-webkit-inner-spin-button,.field input::-webkit-outer-spin-button{appearance:none;margin:0}
+.field:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.field input:focus{outline:0}
+.field:has([aria-invalid=true]){border-color:var(--accent)}
+.quote-intro .quote-error:not(:empty){color:var(--accent);font-weight:650;font-size:15px;margin-top:12px}
+.folio{position:relative;grid-column:1;grid-row:1;isolation:isolate;width:84%;max-width:436px;margin:0 auto;min-width:0}
+.folio:before,.folio:after{content:"";position:absolute;inset:0;border-radius:5px;z-index:-2;transform:rotate(-7deg);background:#194537}
+.folio:after{transform:rotate(4deg);background:#ffd195;z-index:-1}
+.proposal{position:relative;padding:clamp(22px,2.9vw,40px);border:1px solid #c9bd9b;border-radius:4px;background:var(--panel);box-shadow:0 6px 22px #4730161c;font-weight:550;font-variant-numeric:tabular-nums}
+.proposal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:21px;margin-bottom:24px;border-bottom:1px dashed var(--line)}
+.proposal-head h3{font:700 clamp(23px,2vw,28px)/1.1 spacegrotesk,Arial,sans-serif;letter-spacing:-.04em}
+.stamp{width:23%;transform:rotate(7deg)}
+.proposal .line{gap:6px;flex-wrap:wrap;margin:12px 0}
+.proposal .line b{margin-left:auto}
+.quote-sum{display:grid;gap:6px;border-top:1px dashed var(--muted);margin:24px 0 20px;padding-top:21px}
+.quote-sum label{font-size:12px;letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:var(--accent)}
+.quote-sum output{font-size:clamp(35px,3.2vw,46px);letter-spacing:-.045em;line-height:1.2;font-weight:800;overflow-wrap:anywhere}
+.quote-sum .large{font-size:clamp(18px,2vw,26px)}
+.copy-quote{border-radius:var(--radius);background:var(--text);color:var(--ink);min-height:52px;padding:0 22px;font-size:16px;width:100%}
+.copy-quote:enabled:hover{background:#255746}
+#copy-status:not(:empty){margin-top:10px;text-align:center;font-size:14px}
+#quote-text{display:block;margin-top:10px;width:100%;font:inherit;resize:vertical;color:var(--text);background:var(--bg)}
+@media(max-width:820px){
+ .freelance{grid-template-columns:minmax(0,1fr);gap:34px;padding:30px 0 58px}
+ .quote-intro,.folio{grid-column:auto;grid-row:auto}
+ .quote-intro h2{font-size:clamp(40px,10.35vw,61px);margin:14px 0}
+ .quote-fields{max-width:none;gap:10px 12px;margin-top:18px}
+ .folio{width:91%}
+ .proposal{padding:24px}
+ .proposal-head{margin-bottom:15px;padding-bottom:16px}
+ .quote-sum{margin:18px 0;padding-top:16px}
+}
+@media(max-width:440px){
+ .quote-fields label,.proposal .line{font-size:14px}
+ .quote-intro p{font-size:15px}
+ .proposal-head{margin-bottom:10px;padding-bottom:10px}
+ .proposal .line{margin:8px 0}
+ .quote-sum{margin:12px 0;padding-top:12px}
+ .field{padding:0 10px}
+ .proposal{padding:19px}
+ .quote-sum .large{font-size:19px}
+}
