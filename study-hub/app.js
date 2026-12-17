@@ -613,7 +613,7 @@
     return;
   }
 
-  const RELEASE = 'hallweng-20261217-imprint9';
+  const RELEASE = 'hallweng-20261217-imprint10';
   const GUIDED_CASE_PILOT = false;
   const HOME_STARTER_ENABLED = false; // Independent opt-in, never enabled by a query parameter.
   if (document.documentElement.dataset.p001AppRelease === RELEASE) return;

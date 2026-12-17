@@ -175,6 +175,35 @@ class Site(unittest.TestCase):
         self.assertTrue(self.p.locator(".proof img").evaluate(
             "img => new URL(img.currentSrc).pathname.endsWith('.jpg') && img.naturalWidth > 0"))
 
+    def test_phone_intro_artwork_and_hub_spacing(self):
+        p = self.p
+        for width, height in ((320, 568), (390, 844), (430, 932), (540, 960)):
+            with self.subTest(width=width):
+                p.set_viewport_size({"width": width, "height": height})
+                p.goto(self.home)
+                p.evaluate("document.fonts.ready.then(() => true)")
+                purpose = p.locator(".intro .purpose")
+                self.assertEqual(purpose.inner_text(), "Free lessons for school, skills and business.")
+                box = purpose.bounding_box()
+                self.assertLessEqual(box["y"] + box["height"], p.locator("h1").bounding_box()["y"])
+                self.assertLessEqual(p.evaluate("document.documentElement.scrollWidth"), width)
+                photo = p.locator(".print").bounding_box()
+                stub = p.locator(".stub").bounding_box()
+                # The cat's head ends about halfway across and two thirds down
+                # this rotated print. Leave room for the moving, serrated edge.
+                self.assertTrue(stub["x"] >= photo["x"] + .5 * photo["width"]
+                                or stub["y"] >= photo["y"] + .7 * photo["height"] + 16)
+                self.assertLess(stub["y"] + stub["height"] + 16, p.locator(".collection").bounding_box()["y"])
+                p.locator(".primary").click()
+                self.ready()
+                p.wait_for_selector(".minimal-landing .imprint-label")
+                p.evaluate("document.fonts.ready.then(() => true)")
+                header = p.locator("#topbar").bounding_box()
+                label = p.locator(".imprint-label").bounding_box()
+                gap = label["y"] - header["y"] - header["height"]
+                self.assertGreaterEqual(gap, 16)
+                self.assertLessEqual(gap, 44)
+
     def test_home_header_actions(self):
         p = self.p
         p.goto(self.home)

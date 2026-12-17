@@ -58,11 +58,6 @@ h1{word-spacing:.02em}h1 span,em{color:var(--accent)}
  background:#f8ce91 url("data:image/jpeg;base64,/9j/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAQAAwDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABAAF/8QAJBAAAgEDAwMFAAAAAAAAAAAAAQIDAAQRBRIhEzFBFCJRcYH/xAAVAQEBAAAAAAAAAAAAAAAAAAAEBf/EABgRAAIDAAAAAAAAAAAAAAAAAAECABIh/9oADAMBAAIRAxEAPwBdhbW6J6vosI1wSfK8eR8c96WuoQRNIEZ2DMW9zHjNWiXMfUkjldcbAu0jAI7ftYsyokrqI4yFJAwcjH3U/Dpi6spqpE//2Q==") center top/100% auto no-repeat;
 }
 .proof img{position:absolute;top:0;right:0;display:block;width:100%;height:auto}
-/* Keep both eyes clear of the receipt on narrow phones. */
-@media(max-width:350px){
- .proof picture{background-size:120% auto;background-position:right top}
- .proof img{width:120%}
-}
 .collection{border-top:1px solid var(--line);padding:26px 0 42px}
 .rowhead{gap:15px;margin-bottom:18px}
 h2{font-family:var(--display),Arial,sans-serif;font-size:clamp(24px,2.25vw,32px);letter-spacing:-.05em;line-height:1.22}
@@ -82,6 +77,11 @@ footer button{margin-left:auto}
 h1{font-size:clamp(44px,5.68vw,76px);letter-spacing:-.052em;line-height:1.08;font-weight:720}
 em{font-family:italic,Georgia,serif;font-weight:500;letter-spacing:-.045em;font-size:1.16em}
 .intro p{max-width:26em}
+.intro .purpose{
+ display:flex;align-items:center;gap:12px;color:var(--accent);
+ font-size:clamp(1rem,1.35vw,1.125rem);line-height:1.4;font-weight:750;text-wrap:balance;
+}
+.purpose::before{content:"";width:27px;height:3px;background:currentColor;flex:none}
 .pic{border-radius:50%}
 .press{position:relative;isolation:isolate;aspect-ratio:1.21;display:flex;align-items:center;justify-content:flex-end;margin:12px 0;}
 .print{position:absolute;z-index:-1;top:2%;left:4%;width:63%;transform:rotate(-9deg)}
@@ -138,8 +138,17 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:560px){
  .rowhead h2{font-size:21px}
- .stub{margin-top:32%}
- .press{min-height:300px}
+ .intro .purpose::before{width:20px}
+ .hero{padding-top:28px}
+ /* Share one cell so the lower receipt reserves space before the divider.
+    Limit relative motion to keep the cat visible as the page scrolls. */
+ .press{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;aspect-ratio:auto;--travel:.2}
+ .print,.stub{grid-area:1/1}
+ .print{position:relative}
+ .stub{justify-self:end;margin-top:min(62%,180px);min-width:204px;padding-inline:10px}
+}
+@media(max-width:420px){
+ .purpose::before{display:none}
 }
 @media(max-width:370px){
  .eyebrow{letter-spacing:.08em}
@@ -160,10 +169,10 @@ dialog:not([open]){display:none}
 
 /* Keep the original rotations at rest. Only artwork moves with the scroll. */
 @media(prefers-reduced-motion:no-preference){
- .print{transform:translateY(var(--picture-y,0px)) rotate(-9deg)}
- .print:before{transform:translate(5%,calc(2% + var(--sheet-y,0px))) rotate(5deg)}
- .print:after{transform:translate(11%,calc(3% + 2 * var(--sheet-y,0px))) rotate(11deg)}
- .stub{transform:translateY(var(--receipt-y,0px)) rotate(var(--tilt,3deg))}
+ .print{transform:translateY(calc(var(--travel,1) * var(--picture-y,0px))) rotate(-9deg)}
+ .print:before{transform:translate(5%,calc(2% + var(--travel,1) * var(--sheet-y,0px))) rotate(5deg)}
+ .print:after{transform:translate(11%,calc(3% + 2 * var(--travel,1) * var(--sheet-y,0px))) rotate(11deg)}
+ .stub{transform:translateY(calc(var(--travel,1) * var(--receipt-y,0px))) rotate(var(--tilt,3deg))}
 }
 @media(max-width:820px){.stub{--tilt:2deg}}
 /* Stack icons above labels before shortening the two longer names. */
