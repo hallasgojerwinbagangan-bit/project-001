@@ -1,6 +1,6 @@
 # Easy Level 1 assessment standard
 
-Apply this gate to each proposed starter before adding the lesson to `tools/starters.test.cjs`. The current pilot covers Functions and Their Graphs, Systems of Linear Equations, Production Planning and Control, and Descriptive Statistics. The optional homepage question is controlled separately by `HOME_STARTER_ENABLED`, which defaults to false. Due reviews take priority when the switch is enabled. Guided cases have their own disabled switch.
+Apply this gate to each proposed starter before adding the lesson to `tools/starters.test.cjs`. The current pilot covers Functions and Their Graphs, Systems of Linear Equations, General Mathematics, Production Planning and Control, and Descriptive Statistics. The optional homepage question is controlled separately by `HOME_STARTER_ENABLED`, which defaults to false. Due reviews take priority when the switch is enabled. Guided cases have their own disabled switch.
 
 ## Design and review
 
@@ -20,7 +20,15 @@ Before wider rollout, use a voluntary, supervised learner test with unseen trans
 
 Regenerate the per-topic evidence with `python -B tools/check_content.py --audit > tools/curriculum-audit.csv`. The report uses the actual Study Hub question selector. Each peak is the highest number of first-round questions with identical wording after lowercasing, replacing numbers and collapsing whitespace. Empty peaks mean a reading-only topic. A peak above three triggers editorial review. A peak of one cannot rule out repetitive reasoning.
 
-The first round contains ten Easy items, twenty multiple-choice and five typed Medium items, and thirty typed Hard items. Before this batch, 49 Easy and 19 Hard rounds had a single normalized stem. That narrow measure misses rounds where 29 of 30 prompts use the same template. After the Systems starter, 61 Easy, 65 Medium and 65 Hard rounds exceed the three-use screen. The counts of entirely uniform Easy and Hard rounds are unchanged. The next priority is an application and error-diagnosis set for General Mathematics.
+The first round contains ten Easy items, twenty multiple-choice and five typed Medium items, and thirty typed Hard items. Before this batch, 49 Easy and 19 Hard rounds had a single normalized stem. That narrow measure misses rounds where 29 of 30 prompts use the same template. After the Systems starter, 61 Easy, 65 Medium and 65 Hard rounds exceed the three-use screen. The counts of entirely uniform Easy and Hard rounds are unchanged. General Mathematics now has a second revision described below.
+
+## General Mathematics follow-up
+
+For `general-math`, compare one receipt with two, distinguish charges per file, page and sheet, and test whether a whole-number order crosses a strict or inclusive threshold. The lesson develops these decisions before practice. The four-page booklet uses a setup error, a changing average and a minimum saving. Existing questions stay available in the bank. The ten Easy starters and 55 Medium and Hard application items replace only the first round in each difficulty. No previous score is regraded.
+
+The General Mathematics peaks fell from 10, 20 and 29 to one in each round. Across the catalog, 48 Easy and 19 Hard sets still use just one normalized stem. The broader review queue includes 60 Easy, 64 Medium and 64 Hard rounds. Keep these counts separate. Some questions test a shared idea even with distinct wording. Next inspect Functions and Their Graphs, where all 30 first Hard prompts still match one pattern.
+
+The Node test compares the previous and current order at levels two through ten and derives the 35 typed answers from the constraints. The phone test uses a fresh profile to answer all 65 questions and checks level records after reload. A separate test verifies an immediate retry cannot raise the original score or change the review date.
 
 The gate checks all authored quiz IDs, choice uniqueness, response acceptance and ten rounds per difficulty. Separate equations recompute 4,225 numerical keys, their final explanation values and 130 worked results. The comparison allows half a unit in the last displayed decimal for three-place rounding. It never reads the lesson formula as executable code. This tolerance is for editorial checking only. The app still requires the requested rounded value. The 950 paired classifications are compared with their component cases. Fixed reference keys catch unintended changes to the other reviewed items. These checks cannot settle ambiguity or validate every claim. The CSV records a next review for every topic.
 

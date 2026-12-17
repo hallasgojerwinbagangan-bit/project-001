@@ -10,6 +10,7 @@ const catalog = require('../study-hub/topics.json');
 // Review the decisions, distractors and key before adding a lesson here.
 const keys = new Map([
   ['math-functions','BCADBACDCA'],
+  ['general-math','DABCCBADBA'],
   ['production-planning','CBDACBDACB'],
   ['math-systems-linear','BDACABDCBA'],
   ['stats-descriptive','BDACBDACBA']
@@ -56,5 +57,45 @@ for(const [id,key] of keys) test(id+' starter blueprint, key and preserved pract
     for(let level=difficulty==='easy'?2:1;level<=10;level++){
       assert.ok(levelPlan(topic,'quiz',difficulty,level).items.every(q=>q.source!=='Starter'));
     }
+  }
+});
+
+test('general mathematics uses new decisions in level one, keeping old rotations beyond it',()=>{
+  const t=topics.find(t=>t.meta.id==='general-math');
+  const prev={...t,meta:{...t.meta,quiz:t.meta.quiz.filter(q=>!q.transfer&&!q.starter)}};
+  const mid=levelPlan(t,'quiz','medium',1).items;
+  const hard=levelPlan(t,'quiz','hard',1).items;
+  const letter=q=>'ABCD'[q.choices.indexOf(q.answer)];
+  assert.equal(mid.slice(0,20).map(letter).join(''),'CBADDBACACBDDCABBDAC');
+  assert.deepEqual(mid.slice(20).map(q=>Number(q.answer)),[
+    (69-24)/3, 76-4*13, (91-55)/(21-9), Math.floor((100-16)/5), 2*15-15
+  ]);
+  // Derive each result separately from the stored key. Strict vs inclusive
+  // bounds, discrete orders and purchase increments change the rounding.
+  const first=predicate=>Array.from({length:501},(_,i)=>i).find(predicate);
+  const answers=[
+    first(n=>42+2*n<18+3*n),first(n=>37+2*n<=12+5*n),
+    first(n=>18+3*n-(42+2*n)>=12),Math.floor((155-22)/4),
+    first(n=>n>0&&(30+3*n)/n<=4),first(n=>n>0&&(24+2*n)/n<3),
+    (88-40)/(26-10), 40-10*(88-40)/(26-10), 40+7*(88-40)/(26-10),
+    ((105-15)/3)/5, (3*18+3*42)-(18+3*42),
+    2*(12+4*8)-(12+4*17), 18+3*32-(42+2*32),
+    75-3*16, first(n=>25+3*n>100),Math.floor((91-10)/3/4)*4,
+    Math.ceil(51/2)*3+12, Math.floor((88-13)/5)*2,
+    2*(9+3*14)+6, 10+3*(7*4)+2*7,
+    (20+2*23)-(5+3*23),first(n=>55+2*n-6<19+4*n),
+    (85-25)/20, (129-9)/4-6, first(n=>3*(n+2)+12>=75),
+    (35+2*20)-(10+3*20), first(n=>30+2*n<=90 && 30+2*n<6+3*n),
+    (76-4*12)/2, Math.floor((146-2*16)/3), first(n=>n>0&&15+2*n<=5*n)
+  ];
+  assert.deepEqual(hard.map(q=>Number(q.answer)),answers);
+  for(const group of [mid,hard]){
+    assert.ok(group.every(q=>q.source==='Application'));
+    assert.equal(new Set(group.map(q=>q.concept)).size,group.length);
+    assert.equal(new Set(group.map(q=>stem(q.question))).size,group.length);
+  }
+  for(const d of ['easy','medium','hard'])for(let n=2;n<=10;n++){
+    const ids=topic=>levelPlan(topic,'quiz',d,n).items.map(q=>q.id);
+    assert.deepEqual(ids(t),ids(prev));
   }
 });

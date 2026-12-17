@@ -601,7 +601,7 @@
     return;
   }
 
-  const RELEASE = 'hallweng-20261217-imprint4';
+  const RELEASE = 'hallweng-20261217-imprint5';
   const GUIDED_CASE_PILOT = false;
   const HOME_STARTER_ENABLED = false; // Independent opt-in, never enabled by a query parameter.
   if (document.documentElement.dataset.p001AppRelease === RELEASE) return;
@@ -709,10 +709,14 @@
   function levelPlan(topic,mode,difficulty,level){
     // Ten retrieval rounds. Rotate the verified pool without duplicate items in a round.
     const multiplier=1;
-    // The pilot is a separate first round. Preserve the old pools and rotations for later levels.
+    // Reviewed first rounds leave the existing pools and later rotations intact.
     if(mode==='quiz' && difficulty==='easy' && level===1) {
       const starter=assessmentBank(topic).filter(i=>i.source==='Starter');
       if(starter.length) return {target:10, items:starter};
+    }
+    if(mode==='quiz' && difficulty!=='easy' && level===1){
+      const applications=assessmentBank(topic).filter(i=>i.source==='Application' && i.difficulty===difficulty);
+      if(applications.length)return {target:difficulty==='medium'?25:30,items:applications};
     }
     const pool=assessmentBank(topic).filter(i=>i.mode===mode&&i.difficulty===difficulty&&
       (mode!=='quiz'||['Authored','Applied review','Calculated variant'].includes(i.source)));
@@ -895,8 +899,8 @@
     const problems=list(m.worked_problems).filter(x=>text(x.problem).trim()&&text(x.answer).trim());
     for(const {question:q,id} of quizEntries(topic)){
       const right=correctChoiceIndex(q),choices=list(q.choices).map((c,i)=>choiceInfo(c,i).label);
-      if(right>=0)add({id,concept:q.concept,mode:'quiz',difficulty:levelOf(q.difficulty),type:'mc',question:text(q.question),choices,answer:choices[right],explanation:text(q.explanation)||`The original answer key identifies ${choices[right]}.`,source:q.starter?'Starter':q.variant?'Applied review':'Authored'});
-      else if(['id','identification'].includes(text(q.type).toLowerCase()))add({id,concept:q.concept,mode:'quiz',difficulty:levelOf(q.difficulty),type:'id',question:text(q.question),answer:text(Array.isArray(q.answer)?q.answer[0]:q.answer),aliases:[...list(q.answer).slice(1),...list(q.aliases||q.accepted_answers)].map(text),explanation:text(q.explanation),source:q.variant?'Applied review':'Authored'});
+      if(right>=0)add({id,concept:q.concept,mode:'quiz',difficulty:levelOf(q.difficulty),type:'mc',question:text(q.question),choices,answer:choices[right],explanation:text(q.explanation)||`The original answer key identifies ${choices[right]}.`,source:q.starter?'Starter':q.transfer?'Application':q.variant?'Applied review':'Authored'});
+      else if(['id','identification'].includes(text(q.type).toLowerCase()))add({id,concept:q.concept,mode:'quiz',difficulty:levelOf(q.difficulty),type:'id',question:text(q.question),answer:text(Array.isArray(q.answer)?q.answer[0]:q.answer),aliases:[...list(q.answer).slice(1),...list(q.aliases||q.accepted_answers)].map(text),explanation:text(q.explanation),source:q.transfer?'Application':q.variant?'Applied review':'Authored'});
     }
     function mc(difficulty,question,answer,pool,explanation){
       answer=text(answer).trim();const others=[...new Set(pool.map(x=>text(x).trim()))].filter(x=>x&&answerKey(x)!==answerKey(answer));
@@ -1237,6 +1241,10 @@
         inputs.classList.add('choices');const buttons=item.choices.map((choice,j)=>{const b=document.createElement('button');b.type='button';b.className='quiz-choice';b.innerHTML=`<span class="choice-letter">${String.fromCharCode(65+j)}</span><span class="choice-text">${esc(choice)}</span><span class="choice-feedback"></span>`;b.onclick=()=>{if(card.dataset.done)return;const ok=choice===item.answer;buttons.forEach((x,k)=>{x.disabled=true;if(item.choices[k]===item.answer||k===j){x.classList.add(item.choices[k]===item.answer?'correct':'wrong');x.querySelector('.choice-feedback').textContent=item.choices[k]===item.answer?'✔ Correct':'✘ Wrong';}});showFeedback(ok,`Answer: ${item.answer}. ${item.explanation||''}`);finish(card,item,ok);};inputs.append(b);return b;});
       }else if(item.type==='id'){
         inputs.innerHTML='<form class="identification-form"><label>Type your answer<input type="text" required autocomplete="off" spellcheck="false" placeholder="Answer in the lesson’s notation"></label><button type="submit" class="primary-btn">Check Answer</button></form><p class="when">Use the lesson’s symbols and units. Equivalent formatting is accepted; symbolic algebra is not evaluated.</p>';
+        if(/\b(?:number|digits|numeric answer) only\b/i.test(item.question)){
+          inputs.querySelector('input').placeholder='Number only';
+          inputs.querySelector('.when').textContent='Enter just the value. Include a minus sign for a negative result.';
+        }
         const form=inputs.querySelector('form'),input=form.querySelector('input');form.onsubmit=e=>{e.preventDefault();if(card.dataset.done||!input.value.trim())return;const ok=matchIdentification(input.value,item);form.querySelectorAll('input,button').forEach(b=>b.disabled=true);showFeedback(ok,`Accepted answer: ${item.answer}. ${item.explanation||''}`);finish(card,item,ok);};
       }else if(item.type==='practice'){
         inputs.innerHTML=`<p class="when">${esc(item.task)}</p><dl class="problem-data"><dt>Given</dt><dd>${esc(item.given||'See problem statement')}</dd><dt>Required</dt><dd>${esc(item.required||'Final answer')}</dd></dl><form class="practice-verify identification-form"><label>Optional: enter final answer before revealing steps<input required autocomplete="off" spellcheck="false"></label><button type="submit">Check independent answer</button></form><div class="practice-steps">${item.steps.map((step,j)=>`<div class="step-item"><strong>Step ${j+1}</strong>${esc(step)}</div>`).join('')}</div><button type="button" class="primary-btn practice-reveal">${item.steps.length?'Reveal Next Step':'Reveal Answer'}</button><div class="practice-answer hidden"><p><strong>Final answer:</strong> ${esc(item.answer)}</p>${item.note?`<p><strong>Common mistakes:</strong> ${esc(item.note)}</p>`:''}<p>How did you do?</p><div class="self-check"><button type="button" data-self="yes">Solved independently</button><button type="button" data-self="no">Need more practice</button></div></div>`;
@@ -1623,7 +1631,7 @@
     }
   }
 
-  const manifestHash='ce964be3bdea9353c21a175a5a33d29f378d3a7760242c9b79a9b7eebbc11162';
+  const manifestHash='f415db1b93700b5a24f536462b65c32a079af761db78f1b47158a22e8ba01030';
   const catalog=new Map(), transfers=new Map();
   let worker, serial=0, navigation=0, faults=0;
   function sendJob(entry,pdf=false) {
@@ -3076,8 +3084,9 @@
   function printAuthoredQuiz(topic) {
     if(!measured(topic))return '';
     const questions=list(topic.meta.quiz);
-    const originals=questions.filter(q=>!q.variant && !q.starter);
-    const items=originals.length ? originals : LEVELS.map(d=>questions.find(q=>q.difficulty===d)).filter(Boolean);
+    const originals=questions.filter(q=>!q.variant && !q.starter && !q.transfer);
+    const selected=list(topic.meta.booklet_quiz).map(id=>questions.find(q=>q.id===id)).filter(Boolean);
+    const items=originals.length ? originals : selected.length===3 ? selected : LEVELS.map(d=>questions.find(q=>q.difficulty===d)).filter(Boolean);
     return items.length ? `<h2>Independent review questions</h2>${items.map((q,i)=>`<div class="quiz-card"><strong>${i+1}. ${esc(q.question)}</strong>${list(q.choices).length?`<ol>${list(q.choices).map(c=>`<li>${esc(c)}</li>`).join('')}</ol>`:''}</div>`).join('')}<h3>Answer key</h3>${items.map((q,i)=>'<p>'+(i+1)+'. '+esc(q.answer)+' · '+esc(q.explanation)+'</p>').join('')}` : '';
   }
   function focusQuiz() { const topic=topicById(state.currentId); if(topic) openAssessment(topic,'quiz'); }

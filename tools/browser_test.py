@@ -315,6 +315,68 @@ class StudyHub(unittest.TestCase):
         p.click('#undo-import')
         p.wait_for_function("JSON.parse(localStorage.p001_progress).bestQuiz['math-functions']===82")
 
+    def test_retry_preserves_first_attempt_and_due_review(self):
+        p=self.p
+        p.goto(self.url+'#topic=general-math')
+        p.click('#jump-quiz')
+        first=p.locator('.assessment-card').first
+        first.locator('.quiz-choice').first.click()
+        row="JSON.parse(localStorage.p001_progress).mastery.items['general-math']?.['quote-mc-1']"
+        p.wait_for_function("!!"+row)
+        original=p.evaluate(row)
+        self.assertEqual((original['attempts'],original['correct']),(1,0))
+        first.locator('.retry-now').click()
+        first.locator('.quiz-choice').nth(3).click()
+        self.assertIn("Correct on retry",first.locator('.retry-note').inner_text())
+        self.assertEqual(p.evaluate(row),original)
+        p.keyboard.press('Escape')
+        p.click('#home-btn')
+        p.reload()
+        self.ready()
+        self.assertTrue(p.is_visible('[data-resume]'))
+        p.click('[data-due]')
+        first.locator('.quiz-choice').nth(3).click()
+        p.wait_for_function(row+"?.attempts===2")
+        self.assertEqual(p.evaluate(row)['correct'],1)
+        self.assertIsNone(p.evaluate("JSON.parse(localStorage.p001_progress).bestQuiz['general-math']"))
+        self.assertLessEqual(p.evaluate("JSON.parse(localStorage.p001_progress).levels?.['general-math']?.quiz_easy?.unlocked||1"),1)
+
+    def test_print_quote_rounds_restore_separate_levels(self):
+        p=self.p
+        p.set_viewport_size({'width':320,'height':740})
+        p.goto(self.url+'#topic=general-math')
+        # Independent values and choice order are checked in starters.test.cjs.
+        rounds = {
+            'easy':list('DABCCBADBA'),
+            'medium':list('CBADDBACACBDDCABBDAC') + [15,24,3,16,15],
+            'hard':[25,9,36,33,30,25,3,10,61,6,36,8,8,27,26,24,90,30,108,108,
+                    -8,16,3,24,19,5,25,14,38,5],
+        }
+        for level,answers in rounds.items():
+            p.click('#jump-quiz')
+            if level!='easy':
+                p.click('.quiz-settings summary')
+                p.click('[data-level='+level+']')
+            for answer in answers:
+                if p.is_visible('#next-assessment-batch'):
+                    p.click('#next-assessment-batch')
+                card=p.locator('.assessment-card:not([data-done])').first
+                if isinstance(answer,str):
+                    card.locator('.quiz-choice').nth('ABCD'.index(answer)).click()
+                else:
+                    self.assertNotIn('symbols and units',card.inner_text())
+                    card.locator('input').fill(str(answer))
+                    card.locator('input').press('Enter')
+            p.wait_for_function("""d=>JSON.parse(localStorage.p001_progress).levels?.['general-math']
+                ?.['quiz_'+d]?.unlocked===2""",arg=level)
+            self.assertLessEqual(p.evaluate("document.documentElement.scrollWidth"),320)
+            p.keyboard.press('Escape')
+        p.reload()
+        p.wait_for_selector('.topic-heading')
+        records=p.evaluate("JSON.parse(localStorage.p001_progress).levels['general-math']")
+        for level in rounds:
+            self.assertEqual(records['quiz_'+level]['unlocked'],2)
+
     def test_quiz_and_round_trip(self):
         p=self.p
         self.ctx.grant_permissions(['clipboard-read','clipboard-write'])

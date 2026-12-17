@@ -116,6 +116,7 @@ function audit(entry) {
       if(terms.length===2)pairs++;
     } else if(q.id==='challenge-1')assert.equal(String(q.answer),String(challenges[id]),label);
     else if(/^q[1-6]$/.test(q.id))assert.equal(q.answer,keys[id][Number(q.id[1])-1],label);
+    else if(q.transfer)assert.equal(id,'general-math',label+' needs an independent application key');
     else assert.ok(q.starter,label+' missing reference');
   }
   for(const w of meta.worked_problems||[]){
