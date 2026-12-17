@@ -6,12 +6,13 @@ const ids = new Set(require('../topics.json').map(t => t.id));
 const known = id => ids.has(id);
 const code = data => Buffer.from(JSON.stringify(data)).toString('base64');
 
-test('an unsuccessful import leaves all three prior records byte-identical', () => {
-  for (const key of ['p001_preimport', 'p001_bookmarks', 'p001_progress']) {
+test('an unsuccessful import leaves all prior records byte-identical', () => {
+  for (const key of ['p001_preimport', 'p001_bookmarks', 'p001_progress','p001_checkpoint_v1']) {
     for (const absent of [true, false]) {
       const data = new Map([['p001_progress','current']]);
       if (!absent) {
         data.set('p001_preimport','older');
+        data.set('p001_checkpoint_v1','current');
         data.set('p001_bookmarks','old marks');
       }
       const before = new Map(data);

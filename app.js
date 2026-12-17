@@ -298,7 +298,9 @@
       const changes = [
         ...(!rollback ? [['p001_preimport',previous]] : []),
         ['p001_bookmarks',JSON.stringify(next)],
-        ['p001_progress',raw]
+        ['p001_progress',raw],
+        // An already-open pre-upgrade tab does not know this key.
+        ['p001_checkpoint_v1',raw]
       ];
       if (changes.some(([,value])=>new TextEncoder().encode(value).length>3000000))
         throw Error('Oversize progress');
@@ -309,6 +311,7 @@
           if (prior === value) continue;
           if (!db.set(key,value)) throw Error('Insufficient storage');
           undo.push([key,prior]);
+          if (db.get(key)!==value) throw Error('Write not confirmed');
         }
       } catch (error) {
         for (const [key,prior] of undo.reverse()) {
@@ -826,7 +829,7 @@
     try {
       await exclusive(()=>{
         if (pendingWrite || dirty || !samePair(storedPair(),baseline)) throw Error('Changed');
-        for (const key of [...recoveries(),backupKey,PROGRESS_KEY,BOOKMARK_KEY,'p001_theme',
+        for (const key of [...recoveries(),backupKey,PROGRESS_KEY,BOOKMARK_KEY,checkpointKey,'p001_theme',
           'p001_student_context','p001_active_pillar','p001_visited','p001_low_data']) {
           if (!storage.remove(key)) throw Error('Unavailable');
         }
@@ -1224,6 +1227,8 @@
   }
 
   const PROGRESS_KEY='p001_progress', BOOKMARK_KEY='p001_bookmarks', backupKey='p001_preimport';
+  const checkpointKey='p001_checkpoint_v1';
+  let divergence=null;
   const recoveryPrefix='p001_recovery_';
   const recoveryKey=recoveryPrefix+Date.now()+'_'+Math.random().toString(36).slice(2);
   const state = { topics: [], currentId: null, progress: normalizeProgress({}) };
@@ -1232,8 +1237,8 @@
 
   // A denied read must never look like a new profile during a write.
   const records={...storage, get:key=>localStorage.getItem(key)};
-  const storedPair=()=>[records.get(PROGRESS_KEY),records.get(BOOKMARK_KEY)];
-  const samePair=(a,b)=>a && b && a[0]===b[0] && a[1]===b[1];
+  const storedPair=()=>[records.get(PROGRESS_KEY),records.get(BOOKMARK_KEY),records.get(checkpointKey)];
+  const samePair=(a,b)=>a && b && a[0]===b[0] && a[1]===b[1] && a[2]===b[2];
   const snapshot=()=>JSON.stringify({...state.progress,bookmarks});
   function readSnapshot(raw,mirror=null) {
     if (raw?.length>3000000 || mirror?.length>3000000) throw Error('Large record');
@@ -1252,7 +1257,18 @@
   function readStored() {
     try {
       const pair=storedPair();
-      if (!samePair(baseline,pair)) adopt(readSnapshot(...pair),pair);
+      if (samePair(baseline,pair)) return;
+      const [raw,mirror,checkpoint]=pair;
+      const current=readSnapshot(raw,mirror);
+      // Older builds synchronize bookmark changes but may replace a whole
+      // score table from memory. Never pick a winner based on the last write.
+      if (checkpoint!==null && (raw!==checkpoint ||
+          JSON.stringify(JSON.parse(checkpoint).bookmarks)!==mirror)) {
+        divergence={pair,current,protected:readSnapshot(checkpoint)};
+        blocked='Two saved versions differ. Close older Study Hub tabs and compare the versions below. Saving is paused until you choose. The other version will stay as a separate copy.';
+        return;
+      }
+      adopt(current,pair);
     } catch {
       blocked='This browser’s saved data could not be read safely. It has been left untouched. Download a recovery copy before making any changes.';
     }
@@ -1394,6 +1410,50 @@
     link.click();
     setTimeout(()=>URL.revokeObjectURL(link.href),1000);
   }
+  function compareSessions(box,button) {
+    const versions=divergence;
+    for (const key of ['protected','current']) {
+      const version=versions[key];
+      const label=key==='protected' ? 'Protected copy' : 'Other browser copy';
+      const scores=Object.entries(version.bestQuiz);
+      const marks=normalizeBookmarks(version.bookmarks);
+      const count=BOOKMARK_TYPES.reduce((n,k)=>n+marks[k].length,0);
+      const details=document.createElement('details');
+      const summary=document.createElement('summary');
+      summary.textContent=label+' · '+scores.length+(scores.length===1?' score':' scores')+' · '+count+(count===1?' bookmark':' bookmarks');
+      const info=document.createElement('p');
+      info.textContent='Last topic — '+(version.lastTopic || 'None')+'. '+
+        scores.map(([id,score])=>id+' '+score+'%').join(', ');
+      details.append(summary,info);
+      box.append(details);
+      button('Copy code · '+label,()=>copyText(encodeProgress(version,marks),'Copied. Keep this code private.'));
+      const keep=button('Use '+label.toLowerCase(),()=>chooseSession(versions,key));
+      keep.dataset.keep=key;
+    }
+  }
+  async function chooseSession(versions,key) {
+    if (!confirm('Use this version and keep the other as a separate copy? The page will reload.')) return;
+    try {
+      await exclusive(()=>{
+        if (versions!==divergence || !samePair(storedPair(),versions.pair))
+          throw Error('A tab changed the saved versions. Reload and compare again.');
+        if (dirty && !storage.set(recoveryKey,snapshot())) throw Error(unavailable);
+        const other=key==='protected' ? versions.current : versions.protected;
+        const rawOther=JSON.stringify(other);
+        const copy=recoveryPrefix+Date.now()+'_'+crypto.getRandomValues(new Uint32Array(3)).join('');
+        if (records.get(copy)!==null || !storage.set(copy,rawOther) || records.get(copy)!==rawOther)
+          throw Error(unavailable);
+        const chosen=versions[key];
+        const next=normalizeBookmarks(chosen.bookmarks);
+        const raw=JSON.stringify({...chosen,bookmarks:next});
+        storeImport(records,raw,next,null,true);
+        dirty=false;
+      });
+      location.reload();
+    } catch {
+      notify('Could not switch safely. Copy both codes and check storage or other tabs before retrying.');
+    }
+  }
   function showSaveWarning() {
     const box=$('save-warning'), copies=recoveries();
     box.replaceChildren();
@@ -1404,14 +1464,15 @@
     box.append(text);
     const button=(label,action)=>{
       const b=document.createElement('button');
-      b.type='button'; b.textContent=label; b.onclick=action; box.append(b);
+      b.type='button'; b.textContent=label; b.onclick=action; box.append(b); return b;
     };
+    if (divergence) compareSessions(box,button);
     if (blocked) {
-      button('Export this tab',exportProgress);
+      if (dirty || !divergence) button('Export this tab',exportProgress);
       button('Download stored data',()=>{
         try {
           const [progress,marks]=storedPair();
-          downloadCopy(JSON.stringify({progress,bookmarks:marks,previous:records.get(backupKey)}),'hallweng-recovery.json');
+          downloadCopy(JSON.stringify({progress,bookmarks:marks,previous:records.get(backupKey),protected:records.get(checkpointKey)}),'hallweng-recovery.json');
         } catch {notify('This browser is blocking access to stored data.');}
       });
     }
@@ -1477,7 +1538,7 @@
       if (!samePair(storedPair(),baseline)) return pauseSaving(conflict);
       const raw=snapshot();
       storeImport(records,raw,bookmarks,null,true);
-      baseline=[raw,JSON.stringify(bookmarks)];
+      baseline=[raw,JSON.stringify(bookmarks),raw];
       dirty=false;
       revision++;
       storage.remove(recoveryKey);
@@ -1997,7 +2058,7 @@
           (restoreRaw!==null && records.get(backupKey)!==restoreRaw)) throw Error('Progress changed');
       // A restore also saves the outgoing session so an accidental restore can be undone.
       storeImport(records,raw,next,old,false);
-      adopt(clean,[raw,JSON.stringify(next)]);
+      adopt(clean,[raw,JSON.stringify(next),raw]);
     });
     refreshProgress();
   }
@@ -3105,8 +3166,11 @@
       const entry = readBookmarkButton(button);
       if (entry) changeBookmark(entry.kind, entry.item);
     });
+    // A storage event can arrive between the two writes in a different
+    // process. Read after that writer releases its lock.
     window.addEventListener('storage', e => {
-      if (e.key===null || e.key===BOOKMARK_KEY || e.key===PROGRESS_KEY) followOtherTab();
+      if (e.key===null || e.key===BOOKMARK_KEY || e.key===PROGRESS_KEY || e.key===checkpointKey)
+        exclusive(followOtherTab).catch(()=>pauseSaving(unavailable));
       if (e.key?.startsWith(recoveryPrefix)) showSaveWarning();
     });
     window.addEventListener('pageshow',followOtherTab);
@@ -3430,7 +3494,7 @@
     document.addEventListener('visibilitychange',()=>{
       if(!document.hidden && baseView==='landing')renderHomeActions();
     });
-    document.addEventListener('visibilitychange',()=>{if(document.hidden)saveSeparateCopy();else followOtherTab();});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)saveSeparateCopy();else exclusive(followOtherTab).catch(()=>pauseSaving(unavailable));});
     $('exam-close').onclick=exitExam;
     $('pack-submit').onclick=openPackCode;
     $('pack-close').onclick=()=>closeDialog($('pack-modal'));
