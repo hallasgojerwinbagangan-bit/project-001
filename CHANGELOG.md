@@ -1,3 +1,11 @@
+# Changes in 2026.12.17-imprint1 · review branch
+
+- Combine the on-demand profile and prior reliability repairs. Preserve the Trust Charter, low-data initials and all 144 source and PDF pairs.
+- Add Imprint, a one-click Study Hub entry and the Leaf icon. Replace the former HW loader lettering and glow so the loading mark matches the selected identity. Keep the Hub reader design for the next step.
+- Move the root Study Hub entry to its own directory to make room for the homepage. Generate compatibility copies during staging to keep old public download URLs without maintaining two sets of sources.
+- Retain the reliability branch’s removal of the outdated js-yaml 4.1.0 script. New pages use the reviewed 4.3.3 pin. Cached old HTML may need one reload.
+- Add an independent recovery copy for conflicting old tabs and verify offline startup and opened lessons. Keep both pilots disabled. No lessons, assessments, saved-data formats or study pack formats were removed.
+
 # Changes in 2026.12.17-r4g
 
 - Coordinate study saves across tabs and preview replacement imports. Preserve undo data on a failed write and carry older checklists and topic IDs through transfers.

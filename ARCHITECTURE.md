@@ -1,5 +1,27 @@
 # Architecture and risk register
 
+## Step 4 · 17 December 2026
+
+The root and Study Hub are independent static entries. The header link returns to the Hub landing page. The menu and Hub landing page also offer HALLWENG home. A fixed path handles old fragments. The root never reads the study database. All registration URLs, the manifest identity, the scope and Hub assets resolve inside the Hub folder.
+
+### Decision log
+
+| Options | Decision and confidence | Evidence and limits |
+|---|---|---|
+| Replace the old URL, split across hosts or use a subfolder | Same-origin subfolder and old-path aliases, high | [GitHub Docs, accessed 2026](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages), [MDN contributors, accessed 2026](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage) and same-profile navigation checks. Bare-root shortcuts cannot be distinguished from new visits. |
+| Trust the last write or retain both versions | Checkpoint with explicit choice, high for the reproduced failure | [WHATWG, 2026](https://html.spec.whatwg.org/multipage/webstorage.html), [W3C, accessed 2026](https://www.w3.org/TR/web-locks/) and the mixed-release quiz test. Old code cannot be made to acquire a lock retroactively. |
+| Cache every file, depend on normal HTTP caching or save verified files on demand | Hub startup files and opened lessons, medium until phone testing | [MDN contributors, accessed 2026](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers), [Google web.dev, accessed 2026](https://web.dev/learn/pwa/service-workers) and staged network failure tests. This limits the first download. |
+| Imprint, Folio or Signal | Imprint and Leaf, owner preference | The owner selected the simpler composition. No claim of better retention or demand follows from this choice. |
+
+The technical documents describe platform behavior. They are not student studies and have no applicable participant count. Engineering confidence comes from tests in one Chromium environment.
+
+### Maintainer notes
+
+- Keep source lessons, catalog and PDF pairs under study-hub. For runtime changes, coordinate the release tokens, run `python -B tools/seal_assets.py` and review the resulting integrity hashes and offline map. Checks never regenerate them. Stage with `tools/release.py`. Only staged files belong in Pages.
+- The nested worker verifies every startup file before installation. Old tabs retain the prior worker until closed. A broken update cannot activate over it. Lessons are cached after parsing and independent byte verification. Cache names include the scope. Activation removes obsolete project cache entries without touching progress. A worker cannot guarantee storage availability, survive eviction or provide a first-ever offline visit.
+- The old progress and bookmark keys remain readable. New writes are compared against their initial values and checked against a separate checkpoint under a shared lock. On disagreement, further ordinary writes pause. Selecting a version requires confirmation and a verified copy of the unselected version. Local storage is not a transactional database. Keep private exports, especially before a release, browser reset or phone change.
+- To roll back after installing the worker, serve a reviewed last-good nested version with its matching worker, map and inventory, even when restoring the older root. Reverting to a pre-worker tree alone can leave existing browsers running an old cached release. Keep the nested address reachable, close old tabs, reconnect, verify the active version, and retest offline before resuming publication.
+
 ## Phase 0 · 16 December 2026
 
 Start with the audited static revision. Retain the existing five-mode reader and native dialogs. Work in batches with a content build, application integration, print build and independent release checks. A failed QA gate stays visible in the report.

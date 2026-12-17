@@ -5,7 +5,7 @@ Version 0.1 · Effective 2026-12-14
    [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
    Retain the license notice and identify adaptations. Third-party credits
    appear in the lesson sources. Local dependencies carry their own notices
-   in the vendor directory.
+   in the study-hub/vendor directory.
 
 2. Third-party content may be included only if it is public
    domain, CC0, CC BY, or CC BY-SA, and must carry attribution
@@ -22,3 +22,7 @@ Version 0.1 · Effective 2026-12-14
 
 6. Content of unclear licensing status is removed until the
    question is resolved. Unclear is not the same as okay.
+
+## Imprint assets
+
+The homepage uses locally hosted Manrope, Space Grotesk and Newsreader Italic under the SIL Open Font License 1.1. The fonts directory contains the three notices. The Leaf vector, landscape and interface line icons were drawn for this project. Trademark clearance remains open.
