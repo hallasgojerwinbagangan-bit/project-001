@@ -94,6 +94,48 @@ class StudyHub(unittest.TestCase):
         if accept:
             p.wait_for_selector('#import-modal',state='hidden')
 
+    def test_legacy_tab_cannot_erase_protected_session(self):
+        p = self.p
+        p.goto(self.url)
+        self.ready()
+        self.submit({'lastTopic':'math-functions','bestQuiz':{'math-functions':96},
+                     'bookmarks':{'topics':['math-functions']}})
+        p.close()
+        # An already open pre-upgrade tab writes its stale full snapshot.
+        old = self.ctx.new_page()
+        old.goto(self.url+'topics.json')
+        old.evaluate("""()=>{
+            localStorage.p001_progress=JSON.stringify({
+              lastTopic:'math-quadratics',bestQuiz:{'math-quadratics':71}});
+            localStorage.p001_bookmarks=JSON.stringify({topics:['math-quadratics']});
+        }""")
+        self.p = p = self.ctx.new_page()
+        p.goto(self.url)
+        self.ready()
+        p.wait_for_selector('#save-warning [data-keep="protected"]')
+        self.assertIn('96%',p.inner_text('#save-warning'))
+        self.assertIn('71%',p.inner_text('#save-warning'))
+        p.once('dialog',lambda dialog: dialog.accept())
+        p.click('[data-keep="protected"]')
+        p.wait_for_function("JSON.parse(localStorage.p001_progress).bestQuiz['math-functions']===96")
+        p.reload()
+        self.ready()
+        self.assertEqual(p.evaluate('JSON.parse(localStorage.p001_bookmarks).topics'),['math-functions'])
+        self.assertEqual(p.evaluate("""Object.keys(localStorage)
+            .filter(k=>k.startsWith('p001_recovery_'))
+            .map(k=>JSON.parse(localStorage[k]).bestQuiz['math-quadratics'])"""),[71])
+
+    def test_corrupt_safety_copy_keeps_all_bytes(self):
+        p = self.p
+        p.goto(self.url)
+        self.ready()
+        self.submit({'lastTopic':'math-functions','bestQuiz':{'math-functions':81}})
+        p.evaluate("localStorage.p001_checkpoint_v1='broken'")
+        before=p.evaluate('[localStorage.p001_progress,localStorage.p001_bookmarks,localStorage.p001_checkpoint_v1]')
+        p.goto(self.url+'?reopen=1#topic=math-quadratics')
+        p.wait_for_selector('#save-warning')
+        self.assertEqual(p.evaluate('[localStorage.p001_progress,localStorage.p001_bookmarks,localStorage.p001_checkpoint_v1]'),before)
+
     def test_old_tab_does_not_erase_import(self):
         p,other = self.p,self.ctx.new_page()
         for tab in [p,other]:
