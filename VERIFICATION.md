@@ -1,4 +1,44 @@
-# HALLWENG Imprint · Step 4 · 17 December 2026
+# Study Hub · Checkpoint 242 · 17 December 2026
+
+## Current release
+
+The latest verified runtime is `hallweng-20261217-imprint5`, commit `3613035b54d3a1b2a5177fa865f8fefdcdbc3c7a`. Resolve the checkout with `git rev-parse HEAD`. This evidence update changes documentation only. Check for newer work before modifying main.
+
+| Change on main | Local tests | GitHub verification | Pages build and deployment | Live checks |
+| --- | --- | --- | --- | --- |
+| [Progress and import recovery](https://github.com/hallasgojerwinbagangan-bit/project-001/commit/6dd9ae8bc26c9a0956584932147a916f5f624ce0) | PASS 17 + 26 + 8 | [PASS](https://github.com/hallasgojerwinbagangan-bit/project-001/actions/runs/49962608571) | [PASS](https://github.com/hallasgojerwinbagangan-bit/project-001/actions/runs/49962607024) | PASS 9 current paths |
+| [17 lessons and booklets, assessment audit](https://github.com/hallasgojerwinbagangan-bit/project-001/commit/9062adfc9d0e9ab14f170c03482f3e6581f92d0a) | PASS 20 + 26 + 8 | [PASS](https://github.com/hallasgojerwinbagangan-bit/project-001/actions/runs/49965042784) | [PASS](https://github.com/hallasgojerwinbagangan-bit/project-001/actions/runs/49965041203) | PASS all 34 revised files, search, quiz launch, reload and offline |
+| [Resume, offline copies and corrections](https://github.com/hallasgojerwinbagangan-bit/project-001/commit/82fd60315dd95901f856433934eafcbc53444266) | PASS 20 + 26 + 13 | [PASS](https://github.com/hallasgojerwinbagangan-bit/project-001/actions/runs/49966072138) | [PASS](https://github.com/hallasgojerwinbagangan-bit/project-001/actions/runs/49966070905) | PASS search, resume, quiz, Book mode disconnect and offline reload |
+| [General Mathematics](https://github.com/hallasgojerwinbagangan-bit/project-001/commit/3613035b54d3a1b2a5177fa865f8fefdcdbc3c7a) | PASS 22 + 28 + 13 | [PASS](https://github.com/hallasgojerwinbagangan-bit/project-001/actions/runs/50012590839) | [PASS](https://github.com/hallasgojerwinbagangan-bit/project-001/actions/runs/50012590035) | PASS current assets and booklet, Easy and Hard responses, resume and offline reload at 320 and 1280 CSS pixels |
+
+The rows are consecutive fast-forwards from `d6e0f500720747ba99defbfb97336a098b17b201`, the approved Imprint tree `a46625de0363ce64b9672686125363f4b0e9eab6`. Test counts are Node, Chromium and staged browser cases, in order. The source of truth is Git. Three named historical checkpoint files and the precise AC01–AC18 definitions were unavailable. The earlier evidence below remains historical.
+
+## Deployment requires attention
+
+- **FAIL** The built-in Pages publisher ran separately from Study Hub verification. At the baseline [verification failed](https://github.com/hallasgojerwinbagangan-bit/project-001/actions/runs/49959580665) on the simultaneous-write warning while [Pages deployed](https://github.com/hallasgojerwinbagangan-bit/project-001/actions/runs/49959579759). Later green runs do not prevent a repeat. The owner-only publish job was skipped on pushes. No changes were made to its safeguards.
+- **FAIL** Direct requests for `/project-001/topics.json` and `/project-001/pdfs/math-functions.pdf` returned HTTP 404. Old tabs or direct bookmarks can lose those resources. The staged 651-file release includes both paths. The active catalog and booklets under `study-hub/` work. Fragment forwarding is tested separately.
+- **BLOCKED** The available GitHub integration cannot change Pages settings or dispatch an owner-only workflow. **First action** for the repository owner is to verify [Pages source](https://github.com/hallasgojerwinbagangan-bit/project-001/settings/pages), use **GitHub Actions** and dispatch [Study Hub](https://github.com/hallasgojerwinbagangan-bit/project-001/actions/workflows/study-hub.yml) on main with the complete reviewed current SHA. The check rejects an older SHA. Confirm that verification precedes publication, recheck both 404s against staged bytes and confirm the separate publisher no longer runs. If the revision has advanced, repeat the checks on that revision.
+
+## Scope and evidence
+
+- **PASS** The storage fixes in `study-hub/app.js` guard intervening writes and preserve the previous undo through an interrupted import. Added negative cases in `tools/reliability.test.cjs` and `tools/browser_test.py`. The two-tab test waits for both lock requests before release. The historical CI timeout was not reproduced locally. A persistent Chromium restart in `tools/site_test.py` retained both conflicting versions for recovery. Conflicts still require a choice. Browser storage is not a durable off-device backup.
+- **PASS** The nested Hub keeps Imprint, 144 lesson IDs, 144 companion PDFs, 451 A4 pages and 84 graded topics. Both pilots stay disabled. All 12,176 previous assessment IDs retained their mode, difficulty and type among 12,251 current items. The catalog, matching lesson and PDF digests, release markers and offline map passed. All 288 current lesson and PDF paths were compared with production across the rollout. The General Mathematics pair was rechecked after its update. The local online release check screened both pinned dependencies and produced the same staged bytes as the offline check.
+- **PASS** The Hub can resume graded and reading-only lessons. The service worker acknowledges successful lesson writes. A dropped connection hides the PDF link. Missing lessons offer a retry and a list of possible local copies. Copies can be evicted. Printing and Book mode remain available. Correction templates use a clean link, topic, title, view and version without progress. No report is transmitted.
+- **PASS** The [topic audit](https://github.com/hallasgojerwinbagangan-bit/project-001/blob/main/tools/curriculum-audit.csv) and [assessment notes](ASSESSMENT-QUALITY.md) explain the 5,743 quiz entries, 4,225 recalculated variants, 130 example results, 950 case-pair comparisons and 2,520 round checks. Run `python -B tools/check_content.py --audit` to reproduce the CSV. Each of the new 65 General Mathematics first-round prompts was answered at 320 pixels. Tests cover all 35 typed calculations, later rotations, retries, due reviews and saved levels.
+- **PASS** Keyboard and reflow checks included the 820/821 boundary, drawer containment, Escape, focus return, dialogs and five reading modes. An axe-core sample of 27 states at 320, 390, 820 and 1280 CSS pixels found zero automated violations or horizontal overflow across the Systems reader, drawer, quiz, return screen, warm theme and search.
+- **PASS** Three cold Chromium 149 runs per path on a local gzip server at 412 × 823, 4× CPU slowdown, 150 ms latency and 1,638.4 kbps yielded median LCP of 0.580 s for the homepage, 1.428 s for the Hub and 1.928 s for Functions. Observed layout shift was zero in all nine traces. This used browser protocol throttling and a short observation window. Comparisons with historical Lighthouse simulations are approximate. INP was not measured.
+- **NOT EXECUTED** Independent human review, a subject expert check of every claim and distractor, learner transfer studies, real phones and shortcuts, manual TalkBack or VoiceOver, full WCAG conformance, field performance and trademark clearance. Review here consisted of adversarial self-review and a separate GitHub runner.
+
+## Remaining editorial work
+
+The catalog still has 123 lessons below the diagnostic 1,500-word target. Forty-eight Easy rounds and nineteen Hard rounds still repeat a single normalized prompt. A broader three-use screen flags 60 Easy, 64 Medium and 64 Hard rounds. Begin with the 30 first Hard questions for Functions and Their Graphs. Preserve old IDs, later rotations, the disabled guided-case binding and the companion booklet. Independently check reasoning, units, accepted answers and distractors before expanding. Keep Freelancing out of scope.
+
+If a release regresses, preserve student records and make a targeted correction or revert on top of the latest main. Run the staged rollback and restart tests, wait for old tabs to close and verify the deployed version. Never reset main to a historical snapshot or clear browser data as a repair.
+
+---
+
+
+## Historical Imprint branch review · 17 December 2026
 
 This branch is a candidate for independent review. The following record supersedes the older status notes for this branch only. No release approval is implied.
 
@@ -23,7 +63,7 @@ python -B tools/site_test.py
 
 The browser suite can use installed Chrome instead by setting CHROME_BIN to the executable. The stage directory must be new. Do not commit it. Run `python -B tools/seal_assets.py` after authorized edits to a pinned file. Read the actual diff before accepting new hashes. Change the release marker in HTML, CSS, JavaScript and the two asset URLs together for the next release. Never recompute hashes to make a failed verification pass without explaining the byte changes.
 
-## Current branch evidence
+## Earlier branch evidence
 
 Production reference and recovery branch `backup/before-imprint-59aaf23` both pointed to `59aaf23dd792ba114e37ffbc0b2f6fc694c7e309` at preflight. The prior repair is preserved at `backup/study-hub-r4g-6ef2591`. These are code snapshots. They cannot recover an individual browser's erased records.
 
@@ -34,7 +74,7 @@ Production reference and recovery branch `backup/before-imprint-59aaf23` both po
 - GitHub advisory checks for the two pinned runtime libraries and the release inventory's credential patterns passed locally. These checks do not prove absence of every security issue.
 - The two landing screens passed automated axe checks at 320, 390, 820 and 1320 CSS pixels. Reviewed keyboard navigation and dialog dismissal, focus return, reduced motion and blocked homepage script behavior. Physical Android and iOS shortcuts, TalkBack, VoiceOver, full manual WCAG 2.2 AA and field data remain open.
 
-### Current phone simulation
+### Earlier phone simulation
 
 Lighthouse 13.8.0 ran three cold mobile simulations per page on a local gzip server under the project path. Settings were 150 ms RTT, 1,638.4 kbps and 4× CPU slowdown. Values show the median with range where useful.
 

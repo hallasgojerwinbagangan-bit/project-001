@@ -1,4 +1,4 @@
-# HALLWENG · 2026.12.17-imprint1
+# HALLWENG · 2026.12.17-imprint5
 
 A free, static study site for phones and desktop browsers. Try the sample print order, then open [Study Hub](study-hub/) to search or browse the library. No account, server application, installation or payment is required.
 
@@ -12,13 +12,13 @@ A free, static study site for phones and desktop browsers. Try the sample print 
 
 All 144 published IDs have companion PDFs, at least six key terms and revised teaching material. The lesson audit lists 21 readings at or above the 1,500-word editorial target and 123 shorter readings. This is an interim curriculum release and the full library depth target remains open.
 
-See [the per-lesson audit](study-hub/LESSON-AUDIT.csv), [test notes](VERIFICATION.md) and [the curriculum map](CURRICULUM.md). No assessment completion constitutes a credential or an official exam prediction.
+See [the per-lesson audit](study-hub/LESSON-AUDIT.csv), [assessment audit](https://github.com/hallasgojerwinbagangan-bit/project-001/blob/main/tools/curriculum-audit.csv), [release evidence](VERIFICATION.md) and [the curriculum map](CURRICULUM.md). No assessment completion constitutes a credential or an official exam prediction.
 
 ## Test and release
 
-1. Use a feature branch. See [verification and rollback](VERIFICATION.md) for the exact commands, known limitations and publishing checklist.
-2. The Study Hub workflow tests pushes to main and fix branches and pull requests to main. Use GitHub Actions as the Pages source before merging. Direct branch publishing can bypass the verification job.
-3. Only the owner can request a deployment of an independently reviewed main revision. Publication requires a separate approval. The workflow verifies the exact revision and assembles a static artifact. Keep the complete release together.
+1. Check the current main revision before editing. See [verification and rollback](VERIFICATION.md) for the exact commands, known limitations and publishing checklist.
+2. The Study Hub workflow tests pushes to main and fix branches and pull requests to main. Use GitHub Actions as the Pages source for the checked artifact. Direct branch publishing can bypass the verification job.
+3. The protected publish job requires the repository owner to dispatch the workflow with the full current main SHA. The job verifies the exact revision and assembles a static artifact. Keep the complete release together.
 4. Visit the HTTPS address. Test the three pillars, then open #topic=production-planning in a fresh tab. Reload and confirm that Production Planning stays open. Test #topic=skills-english-grammar-for-clear-meaning for the exception to ungraded Skills.
 5. Add ?qa=1 to the Study Hub URL, expand Pilot QA and choose Check library. This optional diagnostic downloads all lesson text and checks companion headers. Run it on Wi-Fi. Export its report before clearing the tab.
 
