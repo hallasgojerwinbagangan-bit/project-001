@@ -1280,3 +1280,56 @@ html[data-low-data="true"] .hw-ink,html[data-low-data="true"] .flip-back {animat
   .pillar-workspace-page .pillar-button {padding:8px}
   .pillar-workspace-page .pillar-button strong {font-size:13px}
 }
+
+
+/* Sidebar utility refresh: lightweight, keyboard-accessible, and theme-aware. */
+@media screen {
+  .sidebar .back-to-site {
+    align-self:stretch;justify-content:flex-start;margin:8px 8px 4px;
+    padding:0 14px;border:1px solid var(--border);border-radius:12px;
+    background:var(--surface);text-decoration:none;
+    transition:background .18s ease,border-color .18s ease,transform .18s ease;
+  }
+  .sidebar .back-to-site:hover {background:var(--accent-soft);transform:translateX(-2px)}
+  .sidebar .menu-utilities {
+    display:block;margin:12px 8px 0;padding:6px;
+    border:1px solid var(--border);border-radius:14px;background:var(--surface);
+  }
+  .sidebar .menu-utilities summary {
+    display:list-item;list-style:none;position:relative;
+    padding:12px 40px 12px 14px;min-height:46px;
+    border-radius:10px;color:var(--text);font-weight:650;
+  }
+  .sidebar .menu-utilities summary::-webkit-details-marker {display:none}
+  .sidebar .menu-utilities summary::after {
+    content:"";position:absolute;right:17px;top:17px;width:8px;height:8px;
+    border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);
+    transform:rotate(45deg);transition:transform .18s ease;
+  }
+  .sidebar .menu-utilities[open] summary::after {transform:rotate(225deg);top:21px}
+  .sidebar .menu-utilities[open] summary {background:var(--accent-soft)}
+  .sidebar .menu-utilities button {border-radius:9px;padding-inline:12px}
+  .sidebar .menu-utilities .when {padding:4px 12px 10px}
+  .sidebar .sidebar-footer {
+    margin:14px 8px 8px;padding:16px 14px 12px;
+    border:1px solid var(--border);border-radius:14px;
+    background:var(--surface);font-size:12px;line-height:1.6;
+  }
+  .sidebar .sidebar-footer .status-dot {width:8px;height:8px;margin-right:8px}
+  .sidebar .sidebar-links {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+  .sidebar .sidebar-links .trust-link {
+    display:flex;align-items:center;justify-content:center;min-height:42px;
+    padding:8px 6px;border:1px solid var(--border);border-radius:10px;
+    background:var(--bg);color:var(--text);text-decoration:none;
+    font:600 12px/1.3 var(--ui);text-align:center;
+    transition:background .18s ease,border-color .18s ease;
+  }
+  .sidebar .sidebar-links .trust-link:hover {background:var(--accent-soft);border-color:var(--accent)}
+  .sidebar .back-to-site:focus-visible,
+  .sidebar .menu-utilities summary:focus-visible,
+  .sidebar .sidebar-links .trust-link:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .sidebar .back-to-site,.sidebar .menu-utilities summary::after,
+  .sidebar .sidebar-links .trust-link {transition:none}
+}
