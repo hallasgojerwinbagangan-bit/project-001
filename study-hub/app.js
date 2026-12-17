@@ -2776,7 +2776,7 @@
           <div id="home-actions" hidden></div>
           <button type="button" class="primary-btn landing-search" data-find-lesson>Find a lesson <span aria-hidden="true">→</span></button>
           ${pillarButtons()}
-        </div>`;
+          <a class="back-to-site" href="../">← HALLWENG home</a></div>`;
       }
     } else {
       const academicCount = state.topics.filter(t => pillarOf(t)==='academics' && topicRelevant(t)).length;
