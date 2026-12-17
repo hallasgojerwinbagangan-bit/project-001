@@ -9,6 +9,7 @@ import unittest
 from urllib.parse import urlsplit
 
 from playwright.sync_api import sync_playwright
+from release import legacy_downloads
 
 SITE = Path(os.environ.get("PAGES_DIR", "_site")).resolve()
 PREFIX = "/project-001/"
@@ -62,6 +63,34 @@ class Pages(SimpleHTTPRequestHandler):
             super().do_GET()
         except (BrokenPipeError, ConnectionResetError):
             pass  # Rapid navigations can cancel in-flight icon and shell downloads.
+
+
+class Compatibility(unittest.TestCase):
+    def test_alias_guard_never_repairs_during_verification(self):
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as folder:
+            repo = Path(folder).resolve()
+            src = repo / "study-hub" / "topics.json"
+            src.parent.mkdir()
+            src.write_bytes(b"new")
+            alias = repo / "topics.json"
+            names = {"topics.json", "index.html", "sw.js"}
+            with self.assertRaisesRegex(ValueError, "Missing or stale"):
+                legacy_downloads(repo, names)
+            self.assertFalse(alias.exists())
+            alias.write_bytes(b"old")
+            with self.assertRaisesRegex(ValueError, "Missing or stale"):
+                legacy_downloads(repo, names)
+            self.assertEqual(alias.read_bytes(), b"old")
+            self.assertEqual(legacy_downloads(repo, names, sync=True), 1)
+            self.assertEqual(alias.read_bytes(), b"new")
+            self.assertFalse((repo / "sw.js").exists())
+            alias.unlink()
+            alias.symlink_to(src)
+            with self.assertRaisesRegex(ValueError, "Unsafe"):
+                legacy_downloads(repo, names, sync=True)
+            with self.assertRaisesRegex(ValueError, "Unsafe"):
+                legacy_downloads(repo, {"content/../index.html"}, sync=True)
 
 
 class Site(unittest.TestCase):

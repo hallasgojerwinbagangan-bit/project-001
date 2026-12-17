@@ -6,6 +6,7 @@ import re
 import shutil
 from seal_assets import offline_map
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from urllib.parse import urlencode
 from urllib.request import urlopen
 
@@ -28,7 +29,33 @@ def check_advisories(package, version):
         raise ValueError(f"Review GitHub advisories for {package}@{version} before publishing")
 
 
-def check(online, destination):
+def legacy_downloads(repo, names, sync=False):
+    """Keep branch-published bookmarks identical to the reviewed nested data."""
+    mirrors = []
+    for name in sorted(names):
+        if name not in {"topics.json", "catalog-worker.js", "assets/jerwin-hallasgo.webp"} and not name.startswith(("content/", "pdfs/")):
+            continue
+        rel = Path(name)
+        src, target = repo / "study-hub" / rel, repo / rel
+        if (rel.is_absolute() or ".." in rel.parts or src.resolve() != src or not src.is_file()
+                or target.resolve() != target or (target.exists() and not target.is_file())):
+            raise ValueError(f"Unsafe legacy download path {name}")
+        mirrors.append((src, target))
+    for src, target in mirrors:
+        if sync and (not target.exists() or target.read_bytes() != src.read_bytes()):
+            target.parent.mkdir(parents=True, exist_ok=True)
+            # Replace a generated file without writing through a hard link.
+            with NamedTemporaryFile(dir=target.parent, delete=False) as out:
+                out.write(src.read_bytes())
+            tmp = Path(out.name)
+            tmp.chmod(0o644)
+            tmp.replace(target)
+        if not target.is_file() or target.read_bytes() != src.read_bytes():
+            raise ValueError(f"Missing or stale {target.relative_to(repo)}. Run python -B tools/release.py --sync-legacy")
+    return len(mirrors)
+
+
+def check(online, destination, sync_legacy=False):
     topics = json.loads((ROOT / "topics.json").read_bytes())
     ids = sorted(t["id"] for t in topics)
     measured = sorted(t["id"] for t in topics if t["capabilities"]["assessments"])
@@ -75,26 +102,29 @@ def check(online, destination):
         if name not in home and name not in {"sw.js", "offline-map.js", "manifest.webmanifest",
                                            "icon-192.png", "icon-512.png"}:
             inventory[name] = ROOT / name
-    if destination:
-        destination.mkdir(parents=True, exist_ok=False)
     for name, original in sorted(inventory.items()):
         src = original.resolve()
         if not src.is_relative_to(REPO) or src != original or not src.is_file():
             raise ValueError(f"Invalid release path {name}")
         if src.suffix not in {".png", ".pdf"} and SECRETS.search(src.read_bytes()):
             raise ValueError(f"Review possible credential in {name}")
-        if destination:
+    count = legacy_downloads(REPO, names, sync_legacy)
+    if destination:
+        destination.mkdir(parents=True, exist_ok=False)
+        for name, src in sorted(inventory.items()):
             target = destination / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(src, target)
             if target.read_bytes() != src.read_bytes():
                 raise ValueError(f"Staging mismatch for {name}")
-    print(f"{len(inventory)} public files, {len(ids)} topics, {len(measured)} graded, both pilots off")
+    print(f"{len(inventory)} public files, {count} legacy downloads, {len(ids)} topics, {len(measured)} graded, both pilots off")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--online", action="store_true", help="Require a clean advisory response for both pins")
-    parser.add_argument("--stage", type=Path, help="New directory for the deployment artifact")
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument("--sync-legacy", action="store_true", help="Refresh generated root downloads after editing Study Hub")
+    output.add_argument("--stage", type=Path, help="New directory for the deployment artifact")
     args = parser.parse_args()
-    check(args.online, args.stage)
+    check(args.online, args.stage, args.sync_legacy)
