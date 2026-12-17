@@ -244,6 +244,7 @@
       if (own(value, 'mastery') && !record(value.mastery)) throw new Error('mastery must be an object');
       if (own(value, 'missedByTopic') && !record(value.missedByTopic)) throw new Error('missedByTopic must be an object');
       for(const field of ['levels','rootCauses','playbooks','activity','bookmarks'])if(own(value,field)&&!record(value[field]))throw new Error('Invalid '+field);
+      if(Object.keys(value.missedByTopic||{}).length>1000)throw Error('Too many missed topics');
       for(const [id, missed] of Object.entries(value.missedByTopic||{})){
         if(!safeId(id)||!Array.isArray(missed)||missed.length>20000||!missed.every(safeId))throw Error('Invalid missed items');
       }
@@ -261,15 +262,16 @@
         if(!record(group))return false;
         mapping(group,r=>record(r)&&validMode(r.mode)&&LEVELS.includes(r.difficulty)&&
           Number.isSafeInteger(r.attempts)&&r.attempts>0&&Number.isSafeInteger(r.correct)&&
-          r.correct>=0&&r.correct<=r.attempts&&[r.streak,r.box,r.last,r.due].every(x=>x==null||Number.isFinite(x)&&x>=0));
+          r.correct>=0&&r.correct<=r.attempts&&(r.streak==null||r.streak<=r.correct)&&
+          (r.box==null||r.box<=3)&&[r.streak,r.box,r.last,r.due].every(x=>x==null||Number.isSafeInteger(x)&&x>=0));
         return true;
       });
-      mapping(value.mastery?.best,group=>{if(!record(group))return false;mapping(group,score);return true;});
+      mapping(value.mastery?.best,group=>{if(!record(group))return false;mapping(group,(n,k)=>/^(quiz|spot)_(easy|medium|hard)$/.test(k)&&score(n));return true;});
       mapping(value.levels,group=>{
         if(!record(group))return false;
         mapping(group,(row,k)=>record(row)&&/^(quiz|practice|spot)_(easy|medium|hard)$/.test(k)&&
           Array.isArray(row.completed)&&row.completed.every(n=>Number.isInteger(n)&&n>=1&&n<=10)&&
-          record(row.best)&&Object.values(row.best).every(score));
+          record(row.best)&&Object.entries(row.best).every(([n,pct])=>/^(?:[1-9]|10)$/.test(n)&&score(pct)));
         return true;
       });
       mapping(value.rootCauses, group=>{
@@ -292,34 +294,47 @@
     }
 
 
-    // Capture every touched key, including an older undo snapshot. Reverse a
-    // failed write in reverse order, restoring both values and absent keys.
-    function storeImport(db,raw,next,previous,rollback) {
+    // Stage the outgoing session under a normal recovery key. If the tab
+    // closes mid-import, the older undo and this separate copy remain readable.
+    // Publish the new undo only after all three current records are confirmed.
+    function storeImport(db,raw,next,previous,saveOnly,expected,stageKey) {
       const changes = [
-        ...(!rollback ? [['p001_preimport',previous]] : []),
-        ['p001_bookmarks',JSON.stringify(next)],
-        ['p001_progress',raw],
-        // An already-open pre-upgrade tab does not know this key.
-        ['p001_checkpoint_v1',raw]
+        ['p001_bookmarks',JSON.stringify(next),expected?.[1]],
+        ['p001_progress',raw,expected?.[0]],
+        ['p001_checkpoint_v1',raw,expected?.[2]]
       ];
+      if (!saveOnly) {
+        if (stageKey) changes.unshift([stageKey,previous,null]);
+        changes.push(['p001_preimport',previous,db.get('p001_preimport')]);
+      }
       if (changes.some(([,value])=>new TextEncoder().encode(value).length>3000000))
         throw Error('Oversize progress');
       const undo = [];
       try {
-        for (const [key,value] of changes) {
+        for (const [key,value,expectedValue] of changes) {
           const prior = db.get(key);
+          // Legacy tabs do not participate in our Web Lock.
+          if (expectedValue!==undefined && prior!==expectedValue) throw Error('Progress changed');
           if (prior === value) continue;
           if (!db.set(key,value)) throw Error('Insufficient storage');
-          undo.push([key,prior]);
+          undo.push([key,prior,value]);
           if (db.get(key)!==value) throw Error('Write not confirmed');
         }
       } catch (error) {
-        for (const [key,prior] of undo.reverse()) {
-          if (prior == null) db.remove(key);
-          else db.set(key,prior);
+        let restored=true;
+        for (const [key,prior,written] of undo.reverse()) {
+          try {
+            if (key===stageKey && !restored) continue;
+            // A later edit belongs to the other tab, even during rollback.
+            if (db.get(key)!==written) { restored=false; continue; }
+            if (prior == null) db.remove(key);
+            else db.set(key,prior);
+            if (db.get(key)!==prior) restored=false;
+          } catch { restored=false; }
         }
         throw error;
       }
+      if (!saveOnly && stageKey) db.remove(stageKey);
     }
     function shareMessage(topic,readerMode,link,packTitle){
       const modes={full:'Full Reader',quick:'Quick Review',flip:'Flip Cards',cram:'Cram Mode',book:'Book'};
@@ -586,7 +601,7 @@
     return;
   }
 
-  const RELEASE = 'hallweng-20261217-imprint1';
+  const RELEASE = 'hallweng-20261217-imprint2';
   const GUIDED_CASE_PILOT = false;
   const HOME_STARTER_ENABLED = false; // Independent opt-in, never enabled by a query parameter.
   if (document.documentElement.dataset.p001AppRelease === RELEASE) return;
@@ -1446,7 +1461,7 @@
         const chosen=versions[key];
         const next=normalizeBookmarks(chosen.bookmarks);
         const raw=JSON.stringify({...chosen,bookmarks:next});
-        storeImport(records,raw,next,null,true);
+        storeImport(records,raw,next,null,true,versions.pair);
         dirty=false;
       });
       location.reload();
@@ -1537,7 +1552,7 @@
     pendingWrite=exclusive(()=>{
       if (!samePair(storedPair(),baseline)) return pauseSaving(conflict);
       const raw=snapshot();
-      storeImport(records,raw,bookmarks,null,true);
+      storeImport(records,raw,bookmarks,null,true,baseline);
       baseline=[raw,JSON.stringify(bookmarks),raw];
       dirty=false;
       revision++;
@@ -2067,7 +2082,8 @@
           (restoreRaw===null && (!$('import-modal').open || preview?.imported!==imported)) ||
           (restoreRaw!==null && records.get(backupKey)!==restoreRaw)) throw Error('Progress changed');
       // A restore also saves the outgoing session so an accidental restore can be undone.
-      storeImport(records,raw,next,old,false);
+      const stageKey=recoveryPrefix+Date.now()+'_'+crypto.getRandomValues(new Uint32Array(3)).join('');
+      storeImport(records,raw,next,old,false,baseline,stageKey);
       adopt(clean,[raw,JSON.stringify(next),raw]);
     });
     refreshProgress();
@@ -3423,9 +3439,11 @@
         await applyImport(preview.imported,preview.revision);
         closeDialog($('import-modal'));
         notify('Imported. Restore the previous snapshot from the menu if needed.');
-      } catch {
+      } catch (error) {
         resetPreview();
-        $('import-error').textContent='Import stopped. Check the code, storage space and changes from other tabs. Review it again before replacing progress.';
+        $('import-error').textContent=error.message==='Unsupported schema'
+          ? 'This code uses a different progress format. Keep the code and try an updated Study Hub. Your progress is unchanged.'
+          : 'Import stopped. Check the code, storage space and changes from other tabs. Review it again before replacing progress.';
         $('import-error').classList.remove('hidden');
         $('import-text').focus();
       } finally { $('import-confirm').disabled=false; }

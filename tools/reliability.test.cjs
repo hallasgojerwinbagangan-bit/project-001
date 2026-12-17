@@ -57,3 +57,47 @@ test('every historical link ID resolves in packs, summary, history and bookmarks
   const mapped=Navigation.resolveProgress(Transfer.decodeProgress(code({bestQuiz:both})),known);
   assert.deepEqual(mapped.bestQuiz,both);
 });
+
+test('an intervening legacy write is neither replaced nor rolled back', () => {
+  const data = new Map([['p001_progress','original'],['p001_preimport','older']]);
+  const db = {
+    get:k=>data.get(k) ?? null, remove:k=>data.delete(k),
+    set(k,v) {
+      data.set(k,v);
+      if(k==='p001_bookmarks')data.set('p001_progress','other tab');
+      return true;
+    }
+  };
+  assert.throws(()=>Transfer.storeImport(db,'replacement',{},'original',false,
+    ['original',null,null],'p001_recovery_1_test'));
+  assert.deepEqual([...data],[['p001_progress','other tab'],['p001_preimport','older']]);
+});
+
+test('a closed tab leaves the former session and earlier undo available during import',()=>{
+  const data=new Map([['p001_progress','original'],['p001_preimport','older']]);
+  const phases=[], key='p001_recovery_1_test';
+  const db={get:k=>data.get(k)??null, remove:k=>data.delete(k),
+    set(k,v){data.set(k,v);phases.push(new Map(data));return true;}};
+  Transfer.storeImport(db,'replacement',{},'original',false,['original',null,null],key);
+  for(const phase of phases){
+    if(phase.get('p001_preimport')==='original'){
+      assert.equal(phase.get('p001_checkpoint_v1'),'replacement');
+      assert.equal(phase.get('p001_progress'),'replacement');
+    }else{
+      assert.equal(phase.get('p001_preimport'),'older');
+      assert.equal(phase.get(key),'original');
+    }
+  }
+  assert.equal(data.has(key),false);
+  assert.equal(data.get('p001_preimport'),'original');
+});
+
+test('damaged histories cannot disappear silently during normalization',()=>{
+  const base={schemaVersion:4,lastTopic:null,bestQuiz:{}};
+  for(const extra of [
+    {missedByTopic:Object.fromEntries(Array.from({length:1001},(_,i)=>['topic-'+i,['q']]))},
+    {mastery:{best:{topic:{quiz_unknown:85}}}},
+    {levels:{topic:{quiz_easy:{completed:[1],best:{'11':100}}}}},
+    {mastery:{items:{topic:{q:{mode:'quiz',difficulty:'easy',attempts:2,correct:1,streak:2}}}}}
+  ])assert.throws(()=>Transfer.decodeProgress(code({...base,...extra})));
+});

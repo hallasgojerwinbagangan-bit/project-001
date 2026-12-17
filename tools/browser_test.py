@@ -245,12 +245,54 @@ class StudyHub(unittest.TestCase):
         for tab,name in [(p,'math-functions'),(other,'math-quadratics')]:
             tab.goto(self.url+'#topic='+name)
             tab.wait_for_selector('.topic-heading')
+        # A heading can paint before both writes are queued. Check the actual
+        # lock queue before releasing it and require recovery in both tabs.
+        p.wait_for_function("""async()=> (await navigator.locks.query()).pending
+            .filter(entry=>entry.name==='hallweng-progress').length===2""")
         p.evaluate("releaseLock()")
         other.wait_for_selector('#save-warning')
+        p.wait_for_selector('#save-warning')
         p.wait_for_function("Object.keys(localStorage).some(k=>k.startsWith('p001_recovery_'))")
         saved=p.evaluate("""Object.keys(localStorage).filter(k=>k==='p001_progress' ||
           k.startsWith('p001_recovery_')).map(k=>JSON.parse(localStorage[k]).lastTopic)""")
         self.assertCountEqual(saved,['math-functions','math-quadratics'])
+
+    def test_quiz_and_bookmark_conflict_survives_reopening(self):
+        p,other=self.p,self.ctx.new_page()
+        for tab in (p,other):
+            tab.goto(self.url+'#topic=math-functions')
+            tab.wait_for_selector('.topic-heading')
+            tab.wait_for_function("!!localStorage.p001_checkpoint_v1")
+        p.click('#jump-quiz')
+        other.locator('#reader .bookmark-toggle:visible').first.click()
+        other.wait_for_function("JSON.parse(localStorage.p001_bookmarks).topics.includes('math-functions')")
+        for letter in 'BCADBACDCA':
+            if p.is_visible('#next-assessment-batch'):
+                p.click('#next-assessment-batch')
+            p.locator('.assessment-card:not([data-done])').first.locator('.quiz-choice').nth('ABCD'.index(letter)).click()
+        p.wait_for_function("""Object.keys(localStorage).some(k=>k.startsWith('p001_recovery_') &&
+           JSON.parse(localStorage[k]).bestQuiz['math-functions']===100)""")
+        p.close()
+        other.close()
+        reopened=self.ctx.new_page()
+        reopened.goto(self.url)
+        self.ready(reopened)
+        reopened.wait_for_selector('#save-warning')
+        self.assertIn('math-functions',reopened.evaluate('JSON.parse(localStorage.p001_bookmarks).topics'))
+        self.assertEqual(reopened.evaluate("""Object.keys(localStorage).filter(k=>k.startsWith('p001_recovery_'))
+            .map(k=>JSON.parse(localStorage[k]).levels['math-functions'].quiz_easy.unlocked)"""),[2])
+
+    def test_future_import_keeps_prior_undo_and_progress(self):
+        p=self.p
+        p.goto(self.url)
+        self.ready()
+        self.submit({'lastTopic':'math-functions','bestQuiz':{'math-functions':89}})
+        read="JSON.stringify(Object.entries(localStorage).sort())"
+        before=p.evaluate(read)
+        self.submit({'schemaVersion':100,'lastTopic':None,'bestQuiz':{}},False)
+        self.assertIn('different progress format',p.inner_text('#import-error'))
+        self.assertTrue(p.is_hidden('#import-preview'))
+        self.assertEqual(p.evaluate(read),before)
 
     def test_restore_and_invalidated_preview(self):
         p,other=self.p,self.ctx.new_page()
