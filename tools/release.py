@@ -69,6 +69,7 @@ def check(online, destination, sync_legacy=False):
     if (ROOT / "offline-map.js").read_text() != offline_map(ROOT):
         raise ValueError("Stale offline release inventory")
     home = set("""index.html home.css home.js icon.svg apple-touch-icon.png
+        assets/print-cat-324.avif assets/print-cat-432.avif assets/print-cat-648.avif assets/print-cat.jpg
         fonts/manrope.woff2 fonts/spacegrotesk.woff2 fonts/italic.woff2
         fonts/manrope-OFL.txt fonts/spacegrotesk-OFL.txt fonts/newsreader-OFL.txt
         .nojekyll LICENSING.md README.md COVERAGE.csv CURRICULUM.md

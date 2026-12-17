@@ -137,6 +137,44 @@ class Site(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, "did not become true"):
             wait_until_true(self.p, "async()=>false", timeout=90)
 
+    def test_print_photo(self):
+        # A new context for each screen avoids reusing a larger cached candidate.
+        for width, scale in [(320, 1), (390, 2), (390, 3), (820, 1), (1280, 1)]:
+            with self.subTest(width=width, scale=scale):
+                page = self.browser.new_page(viewport={"width": width, "height": 844},
+                                             device_scale_factor=scale, reduced_motion="reduce")
+                try:
+                    page.goto(self.home)
+                    photo = page.locator(".proof img")
+                    self.assertTrue(photo.evaluate("img => img.complete && img.naturalWidth > 0"))
+                    sizes = page.evaluate("""() => performance.getEntriesByType('resource')
+                        .filter(r => r.name.includes('/assets/print-cat')).map(r => r.encodedBodySize)""")
+                    self.assertEqual(len(sizes), 1)
+                    self.assertTrue(0 < sizes[0] < 20000)
+                finally:
+                    page.close()
+        # Exercise the fallback without AVIF selection or the homepage script.
+        def fallback(route):
+            response = route.fetch()
+            html = response.text().replace('type="image/avif"', 'type="image/unsupported"')
+            route.fulfill(response=response, body=html)
+        pending = []
+        self.p.route(self.home, fallback)
+        self.p.route("**/home.js", lambda route: route.abort())
+        self.p.route("**/assets/print-cat.jpg", lambda route: pending.append(route))
+        self.p.goto(self.home, wait_until="domcontentloaded")
+        self.p.evaluate("document.fonts.ready.then(() => true)")
+        frame = self.p.locator(".proof picture")
+        before = frame.bounding_box()
+        self.assertGreater(before["height"], 0)
+        self.assertIn("data:image/jpeg", frame.evaluate("el => getComputedStyle(el).backgroundImage"))
+        self.assertEqual(len(pending), 1)
+        pending[0].continue_()
+        self.p.wait_for_load_state()
+        self.assertEqual(frame.bounding_box(), before)
+        self.assertTrue(self.p.locator(".proof img").evaluate(
+            "img => img.currentSrc.endsWith('.jpg') && img.naturalWidth > 0"))
+
     def test_receipt_keyboard_and_home_roundtrip(self):
         p = self.p
         p.goto(self.home)

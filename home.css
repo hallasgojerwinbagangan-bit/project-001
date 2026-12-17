@@ -37,7 +37,17 @@ h1{word-spacing:.02em}h1 span,em{color:var(--accent)}
 .primary .icon{width:23px;height:23px}
 .trust{display:flex;align-items:center;gap:8px;color:var(--muted);font-weight:600;font-size:14px;margin:18px 0 0 1px}
 .trust .icon{width:17px;height:17px}
-.proof>svg{width:100%;display:block}
+/* Keep the 300 × 344 print area. A tiny preview shows through until the photo paints. */
+.proof picture{
+ display:block;position:relative;overflow:hidden;padding-top:114.6667%;
+ background:#302c28 url("data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCcZGBYWGDAiJBwnOTI8OzgyNzY/R1pMP0NVRDY3TmtPVV1gZWZlPUtvd25idlpjZWH/2wBDARESEhgVGC4ZGS5hQTdBYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWH/wAARCAAQAAwDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAABgT/xAAjEAABAwMCBwAAAAAAAAAAAAABAgMRAAQSITEFBhNBQlFh/8QAFAEBAAAAAAAAAAAAAAAAAAAAAf/EABURAQEAAAAAAAAAAAAAAAAAAAAR/9oADAMBAAIRAxEAPwAs7wq7ctHb5DctIUQtPkn6R613qEDemfL7jVtdOoXGC04wrXIdwZoldNdC5cbgQFHGNiJ0igyP/9k=") center bottom/100% auto no-repeat;
+}
+.proof img{position:absolute;bottom:0;left:0;display:block;width:100%;height:auto}
+/* Keep both eyes clear of the receipt on narrow phones. */
+@media(max-width:350px){
+ .proof picture{background-size:118% auto;background-position:right 76%}
+ .proof img{width:118%;left:-18%;bottom:-9%}
+}
 .collection{border-top:1px solid var(--line);padding:26px 0 42px}
 .rowhead{gap:15px;margin-bottom:18px}
 h2{font-family:var(--display),Arial,sans-serif;font-size:clamp(24px,2.25vw,32px);letter-spacing:-.05em;line-height:1.22}
