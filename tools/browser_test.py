@@ -8,6 +8,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
+from browser_wait import wait_until_true
 
 ROOT = Path(__file__).resolve().parents[1] / 'study-hub'
 
@@ -247,7 +248,7 @@ class StudyHub(unittest.TestCase):
             tab.wait_for_selector('.topic-heading')
         # A heading can paint before both writes are queued. Check the actual
         # lock queue before releasing it and require recovery in both tabs.
-        p.wait_for_function("""async()=> (await navigator.locks.query()).pending
+        wait_until_true(p, """async()=> (await navigator.locks.query()).pending
             .filter(entry=>entry.name==='hallweng-progress').length===2""")
         p.evaluate("releaseLock()")
         other.wait_for_selector('#save-warning')
@@ -408,7 +409,7 @@ class StudyHub(unittest.TestCase):
         p.wait_for_selector('.topic-heading')
         self.menu()
         p.click('#export-btn')
-        p.wait_for_function("async()=>!!(await navigator.clipboard.readText())")
+        wait_until_true(p, "async()=>!!(await navigator.clipboard.readText())")
         raw=p.evaluate('navigator.clipboard.readText()')
         self.submit({'lastTopic':None,'bestQuiz':{}})
         self.submit(raw)

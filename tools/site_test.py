@@ -9,6 +9,7 @@ import unittest
 from urllib.parse import urlsplit
 
 from playwright.sync_api import sync_playwright
+from browser_wait import wait_until_true
 from release import legacy_downloads
 
 SITE = Path(os.environ.get("PAGES_DIR", "_site")).resolve()
@@ -129,6 +130,13 @@ class Site(unittest.TestCase):
     def ready(self):
         self.p.wait_for_selector("#reader[aria-busy=false]")
 
+    def test_async_checks_require_a_true_result(self):
+        self.p.evaluate("window.polls = 0")
+        wait_until_true(self.p, "async()=>{await Promise.resolve();return ++window.polls === 3}")
+        self.assertEqual(self.p.evaluate("window.polls"), 3)
+        with self.assertRaisesRegex(AssertionError, "did not become true"):
+            wait_until_true(self.p, "async()=>false", timeout=90)
+
     def test_receipt_keyboard_and_home_roundtrip(self):
         p = self.p
         p.goto(self.home)
@@ -236,7 +244,7 @@ class Site(unittest.TestCase):
                 for tab, lesson in ((first,"math-functions"),(other,"math-quadratics")):
                     tab.evaluate("id=>location.hash='topic='+id",lesson)
                     tab.wait_for_selector(".topic-heading")
-                first.wait_for_function("""async()=> (await navigator.locks.query()).pending
+                wait_until_true(first, """async()=> (await navigator.locks.query()).pending
                     .filter(lock=>lock.name==='hallweng-progress').length===2""")
                 first.evaluate("unlock()")
                 first.wait_for_selector("#save-warning")
@@ -334,7 +342,7 @@ class Site(unittest.TestCase):
         p.goto(self.hub + "?private=never-copy#topic=math-systems-linear")
         p.wait_for_selector(".topic-heading")
         p.click("[data-report-topic]")
-        p.wait_for_function("async()=> (await navigator.clipboard.readText()).includes('HALLWENG')")
+        wait_until_true(p, "async()=> (await navigator.clipboard.readText()).includes('HALLWENG')")
         report = p.evaluate("navigator.clipboard.readText()")
         for part in ("Systems of Linear Equations","Section","Issue","math-systems-linear",
                      "Lesson version",p.evaluate("document.documentElement.dataset.p001AppRelease")):
@@ -347,7 +355,7 @@ class Site(unittest.TestCase):
         p.goto(self.hub + "#topic=math-functions")
         p.wait_for_selector(".topic-heading")
         p.wait_for_function("!!navigator.serviceWorker.controller")
-        p.wait_for_function("""async()=> (await caches.keys()).some(k=>k.endsWith(':lessons')) &&
+        wait_until_true(p, """async()=> (await caches.keys()).some(k=>k.endsWith(':lessons')) &&
           (await caches.match('content/math/01-functions.md',{ignoreSearch:true}))!==undefined""")
         self.assertTrue(all(path.startswith(PREFIX + "study-hub/") for path in self.server.hits))
         self.assertFalse(any(path.endswith(".pdf") for path in self.server.hits))
@@ -422,18 +430,18 @@ class Site(unittest.TestCase):
         p.goto(self.hub + "#topic=math-functions")
         p.wait_for_selector(".topic-heading")
         p.wait_for_function("!!navigator.serviceWorker.controller && !!document.documentElement.dataset.later")
-        p.wait_for_function("async()=>!!await caches.match('content/math/01-functions.md',{ignoreSearch:true})")
+        wait_until_true(p, "async()=>!!await caches.match('content/math/01-functions.md',{ignoreSearch:true})")
         p.wait_for_function("!!localStorage.p001_checkpoint_v1")
         before = p.evaluate("localStorage.p001_checkpoint_v1")
         self.server.later = False
         p.evaluate("navigator.serviceWorker.ready.then(r=>r.update()).then(()=>true)")
-        p.wait_for_function("async()=>!!(await navigator.serviceWorker.ready).waiting")
+        wait_until_true(p, "async()=>!!(await navigator.serviceWorker.ready).waiting")
         self.assertTrue(p.evaluate("!!document.documentElement.dataset.later"))
         # A tab outside the scope can observe activation without keeping the old worker alive.
         observer = self.ctx.new_page()
         observer.goto(self.home)
         p.close()
-        observer.wait_for_function("""async()=> {
+        wait_until_true(observer, """async()=> {
           const reg = await navigator.serviceWorker.getRegistration('./study-hub/');
           return reg && !reg.waiting && reg.active?.state==='activated' &&
             !(await caches.keys()).some(name=>name.includes(':shell:next-'));
