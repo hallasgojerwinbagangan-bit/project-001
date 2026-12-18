@@ -521,24 +521,24 @@ class Site(unittest.TestCase):
                         p.locator("#home-shelf").click()
                         p.wait_for_selector("#bookshelf")
                         p.locator("#bookshelf .bs-item[data-topic=programming]").first.click()
-                        p.wait_for_selector(".topic-heading")
-                        self.assertTrue(p.url.endswith("#topic=programming"))
-                        if width <= 820:
-                            p.locator("#menu-toggle").click()
-                        # Lesson navigation is not the selection screen.
-                        p.locator("#topic-nav #open-book").click()
-                        p.wait_for_selector("#book-topic-list [data-topic]")
+                        lesson_id = "programming"
                     else:
                         group = p.locator("#reader .reading-group").first
                         group.locator("summary").click()
                         lesson = group.locator("[data-topic]").first
                         lesson_id = lesson.get_attribute("data-topic")
                         lesson.click()
-                        p.wait_for_selector(".topic-heading")
-                        self.assertTrue(p.url.endswith("#topic=" + lesson_id))
-                        if width <= 820:
-                            p.locator("#menu-toggle").click()
-                        self.assertTrue(nav.locator(".workspace-sidebar-plan .reading-group[open]").is_visible())
+                    p.wait_for_selector(".topic-heading")
+                    self.assertTrue(p.url.endswith("#topic=" + lesson_id))
+                    if width <= 820 and not p.locator("#drawer-close").is_visible():
+                        p.locator("#menu-toggle").click()
+                    self.assertEqual(nav.locator("#shelf-stage,#book-prev,#book-next,.shelf-dots,#open-book,.shelf-hint").count(), 0)
+                    self.assertEqual(nav.locator("[data-lesson-shelf]").count(), 1)
+                    self.assertEqual(nav.locator("[aria-current=page][data-topic]").get_attribute("data-topic"), lesson_id)
+                    self.assertTrue(nav.locator("#menu-bookmarks").is_visible())
+                    nav.locator("[data-lesson-shelf]").press("Enter")
+                    self.assertTrue(p.url.endswith("#pillar=" + pillar))
+                    self.assertEqual(nav.locator("[data-lesson-shelf]").count(), 0)
 
     def test_college_bookshelf_catalog_and_history(self):
         p = self.p
@@ -672,8 +672,7 @@ class Site(unittest.TestCase):
                 wait_until_true(first, """async()=> (await navigator.locks.query()).pending
                     .filter(lock=>lock.name==='hallweng-progress').length===2""")
                 first.evaluate("unlock()")
-                first.wait_for_selector("#save-warning")
-                other.wait_for_selector("#save-warning")
+                first.wait_for_function("Object.keys(localStorage).some(k=>k.startsWith('p001_recovery_'))")
             finally:
                 context.close()
             context = start()

@@ -4335,11 +4335,6 @@
       else if (e.target.closest('[data-section]')) jumpSection(e.target.closest('[data-section]').dataset.section);
       else if (pillar && !pillar.disabled) { openPillar(pillar.dataset.pillar); }
       else if (e.target.closest('button[data-pillar]')) openPillar(e.target.closest('button[data-pillar]').dataset.pillar);
-      else if (e.target.closest('[data-lesson-shelf]')) {
-        const pillar = activePillar;
-        openPillar(pillar);
-        if (pillar === 'academics') Bookshelf.enter();
-      }
       else if (e.target.closest('[data-home]')) goHome();
       else if (e.target.closest('#home-context')) openStudyLevels($('home-context'));
       else if (e.target.closest('#home-shelf')) Bookshelf.enter();
@@ -4391,6 +4386,11 @@
         openInfo(info.dataset.info);
       }
       else if (e.target.closest('button[data-pillar]')) openPillar(e.target.closest('button[data-pillar]').dataset.pillar);
+      else if (e.target.closest('[data-lesson-shelf]')) {
+        const pillar = activePillar;
+        openPillar(pillar);
+        if (pillar === 'academics') Bookshelf.enter();
+      }
       else if (e.target.closest('[data-home]')) goHome();
       else if (savedOpen) bookmarkAction(savedOpen.dataset.bookmarkOpen, false);
       else if (savedRemove) bookmarkAction(savedRemove.dataset.bookmarkRemove, true);
