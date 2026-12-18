@@ -1031,6 +1031,35 @@ class Site(unittest.TestCase):
         self.assertFalse(observer.evaluate("!!document.documentElement.dataset.later"))
         self.assertIn("Functions", observer.title())
 
+    def test_dark_book_surface_and_long_review_formulas(self):
+        p = self.p
+        p.emulate_media(color_scheme="dark")
+        p.set_viewport_size({"width":320,"height":700})
+        p.goto(self.hub + "#topic=programming")
+        p.wait_for_selector("#notes-section")
+        self.assertEqual(p.get_attribute("html", "data-theme"), "dark")
+        p.select_option("#mobile-reader-mode", "book")
+        p.wait_for_selector(".book-surface .eyebrow")
+        self.assertEqual(p.locator(".book-surface").evaluate("e=>getComputedStyle(e).backgroundColor"),
+                         p.locator(".topbar").evaluate("e=>getComputedStyle(e).backgroundColor"))
+        p.select_option("#mobile-reader-mode", "full")
+        p.click("#menu-toggle")
+        p.click("#menu-review")
+        p.click("#start-cram")
+        p.wait_for_selector(".cram-reference")
+        # Even a long token must fit without a non-focusable horizontal scrollbar.
+        widths = p.locator(".cram-reference").first.evaluate("""el => {
+          const sample = document.createElement('div');
+          sample.className = 'cram-formula';
+          const code = document.createElement('code');
+          code.textContent = 'x'.repeat(120);
+          sample.append(code);
+          el.append(sample);
+          return [code.scrollWidth, code.clientWidth];
+        }""")
+        self.assertGreater(widths[1], 0)
+        self.assertEqual(*widths)
+
     def test_programming_trace_is_keyboard_readable(self):
         p = self.p
         p.goto(self.hub + '#topic=programming')

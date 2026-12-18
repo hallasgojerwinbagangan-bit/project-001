@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-3ckAHdrLaL8RsuiDNqAbwgfSc98aGLUYfRXwd8QBKRk=' 'sha256-mo9R4UtO2n6HkqF0k9QQrc+g32rk7qOjfuixn0ye/0s=' 'sha256-Hh0koiGjZ2o7NPQYJVg6WLOYh4ONYbu8wqch0dIfMsw='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; worker-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-3ckAHdrLaL8RsuiDNqAbwgfSc98aGLUYfRXwd8QBKRk=' 'sha256-oqoCbkc9jzEQi1M5PImY1gIsSJc3Uh7SJ4F9GCqExFE=' 'sha256-Hh0koiGjZ2o7NPQYJVg6WLOYh4ONYbu8wqch0dIfMsw='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; worker-src 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="KitePorch Study Hub offers free lessons for school, skills and business. No account needed.">
   <meta name="color-scheme" content="light dark">
@@ -19,6 +19,7 @@
   <style>
     /* The fallback page and final reader use different header heights. Only
        expose the requested view once its layout is available. */
+    html[data-starting] body{margin:0}
     html[data-starting] body > :is(.topbar,.layout,.skip-link,#progress-bar){visibility:hidden}
     html[data-starting] #loading-hw{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:var(--bg,#faf9f3);color:var(--accent,#1b513f);font:500 16px manrope,Arial,sans-serif}
     html[data-theme=dark]{color-scheme:dark;--bg:#11231f;--accent:#a4e4c5}
@@ -27,15 +28,15 @@
   </style>
   <style>.academic-workspace .level-heading {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}</style>
   <template id="release-files">
-    <link rel="stylesheet" href="./style.css?v=kiteporch-20261218-review13" integrity="sha384-9FRBGc7KvUx/mKQaiXQlYW+jM/y+3jOLhuMsis5qh9yQBThJBT+Mn8l7GgZLi130">
+    <link rel="stylesheet" href="./style.css?v=kiteporch-20261218-review14" integrity="sha384-Q8BCsZQbVIMvJk1UpUdlvLs10/55omz6ESBuTEYRWzFxXzCMntdeXLO/RhYnrzCW">
     <script defer src="./vendor/js-yaml-4.3.3.min.js" integrity="sha384-ZEeSHfvJKG+PnrXFTi/PguKM6OSYNByT/g9YWQe5tTK8InaSetTpbVDP2PKxm90p"></script>
     <script defer src="./vendor/marked-12.0.2.min.js" integrity="sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi"></script>
-    <script defer src="./app.js?v=kiteporch-20261218-review13" integrity="sha384-zzSE+cnwVQZjqHYoAbeweV6wRHI/XVVAso/mQ/3/s/bILf0r/okAZm5XWzVEH6K7"></script>
+    <script defer src="./app.js?v=kiteporch-20261218-review14" integrity="sha384-3I0DBa1KXdQYc4q1Y61jtgvz8QhHiwD4y3C1zSiXAHo/Ygl/RB7sgQY2NX8uBeK2"></script>
   </template>
   <script>
     (() => {
       document.documentElement.dataset.starting = '';
-      const expected = 'kiteporch-20261218-review13';
+      const expected = 'kiteporch-20261218-review14';
       // This public catalog is needed by every route. Overlap the first
       // transfer with script loading. Only the app may validate and use it.
       const controller = new AbortController();

@@ -501,7 +501,7 @@ textarea {display:block;width:100%;max-width:100%;min-height:110px;resize:vertic
 .cram-reference {padding:10px 0;border-top:1px solid var(--border);min-width:0;font-size:13px}
 .cram-reference p {margin:8px 0 0;font-size:12px;line-height:1.5}
 .cram-formula {display:grid;gap:3px;padding:6px 0;min-width:0}
-.cram-formula code {font-family:var(--mono);display:block;max-width:100%;overflow-x:auto;white-space:pre;background:var(--code);padding:6px;border-radius:4px}
+.cram-formula code {font-family:var(--mono);display:block;min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:pre-wrap;background:var(--code);padding:6px;border-radius:4px}
 .cram-card h3 {font-size:16px;margin:8px 0 14px;line-height:1.5}
 .cram-card .when {font-size:12px;margin:8px 0 0}
 #cram-status {padding:14px;background:var(--accent-soft);border-radius:8px;font-weight:650;font-size:14px}
@@ -510,7 +510,7 @@ textarea {display:block;width:100%;max-width:100%;min-height:110px;resize:vertic
 .cram-return {width:100%;margin-top:12px;color:var(--accent);font-weight:600}
 
 /* Menu consistency release: desktop and mobile share the same panel state. */
-:root { --p001-release: kiteporch-20261218-review13; }
+:root { --p001-release: kiteporch-20261218-review14; }
 #save-warning button {margin:8px 8px 0 0;min-height:44px;overflow-wrap:anywhere;max-width:100%}
 #save-warning p {margin:0}
 #import-preview {border-left:3px solid var(--accent);padding:10px 12px;background:var(--note-bg)}
@@ -969,8 +969,8 @@ html[data-theme="warm"] {
   .flip-controls {display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0}
   .flip-controls button,.flip-controls span,.trust-page button,.playbook-card button,.report-topic,.diagnosis-form button,.level-select select {min-height:44px}
   .flip-controls span {display:grid;place-items:center;font-size:13px;color:var(--muted)}
-  .book-surface {color:#1c1e1b;background:#fff;border-color:#dedfd6}
-  .book-surface .when{color:#575e56}
+  .book-surface {color:var(--fg)}
+  .book-surface .when{color:var(--muted)}
   .book-surface .primary-btn {display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
   .cram-prompt {padding:10px 0;border-bottom:1px solid var(--border)}.cram-prompt summary {min-height:44px;cursor:pointer;font-weight:600;overflow-wrap:anywhere}
   .level-select {display:grid;gap:4px;margin:12px 0;color:var(--muted);font-size:13px}
