@@ -358,7 +358,7 @@ class Site(unittest.TestCase):
                 if width <= 820:
                     p.locator("#menu-toggle").press("Enter")
                 group = p.get_by_role("group", name="KitePorch information")
-                about = group.get_by_role("button", name="About me", exact=True)
+                about = group.get_by_role("button", name="About us", exact=True)
                 charter = group.get_by_role("link", name="Trust Charter", exact=True)
                 p.evaluate("document.fonts.ready")
                 self.assertEqual(charter.get_attribute("href"), "#view=trust")
@@ -609,7 +609,15 @@ class Site(unittest.TestCase):
         self.assertEqual(p.inner_html("#home-btn svg"), artwork)
         self.assertEqual(p.inner_html("#loading-hw svg"), artwork)
         self.assertEqual(p.locator("#home-btn svg path").count(), 4)
-        self.assertNotIn("HALLWENG", p.locator("body").text_content())
+        self.assertEqual(p.text_content("#about-title"), "HALLWENG")
+        self.assertIn("Developed by HALLWENG.", p.text_content("#about-modal"))
+        outside_credit = p.evaluate("""() => {
+            const body = document.body.cloneNode(true);
+            body.querySelector('#about-modal').remove();
+            return body.textContent;
+        }""")
+        self.assertNotIn("HALLWENG", outside_credit)
+        self.assertNotIn("About me", outside_credit)
 
     def test_brand_settles_before_main_home(self):
         p = self.p
@@ -864,23 +872,19 @@ class Site(unittest.TestCase):
         self.assertFalse(observer.evaluate("!!document.documentElement.dataset.later"))
         self.assertIn("Functions", observer.title())
 
-    def test_portrait_is_optional(self):
+    def test_creator_credit_is_text_only(self):
         p = self.p
-        p.goto(self.hub + "#view=trust")
-        p.wait_for_selector(".trust-page")
         photo = PREFIX + "study-hub/assets/jerwin-hallasgo.webp"
-        self.assertNotIn(photo, self.server.hits)
-        p.evaluate("localStorage.p001_low_data='true'")
-        p.reload()
-        p.click(".trust-page [data-about]")
-        p.wait_for_selector("#about-modal[open]")
-        self.assertTrue(p.is_hidden("#about-photo"))
-        self.assertNotIn(photo, self.server.hits)
-        p.evaluate("localStorage.p001_low_data='false'")
-        p.reload()
-        p.click(".trust-page [data-about]")
-        p.wait_for_selector("#about-photo:visible")
-        self.assertIn(photo, self.server.hits)
+        for setting in ("true", "false"):
+            p.goto(self.hub + "#view=trust")
+            p.evaluate("v => localStorage.p001_low_data=v", setting)
+            p.reload()
+            p.locator(".trust-page").get_by_role("button", name="About us", exact=True).click()
+            p.wait_for_selector("#about-modal[open]")
+            self.assertIn("Creator of KitePorch", p.inner_text("#about-modal"))
+            self.assertEqual(p.locator("#about-modal img").count(), 0)
+            self.assertNotIn(photo, self.server.hits)
+            p.keyboard.press("Escape")
 
     def test_library_and_public_compatibility_paths(self):
         catalog = json.loads((SITE / "study-hub/topics.json").read_bytes())

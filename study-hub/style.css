@@ -502,7 +502,7 @@ textarea {display:block;width:100%;max-width:100%;min-height:110px;resize:vertic
 .cram-return {width:100%;margin-top:12px;color:var(--accent);font-weight:600}
 
 /* Menu consistency release: desktop and mobile share the same panel state. */
-:root { --p001-release: kiteporch-20261218-brand1; }
+:root { --p001-release: kiteporch-20261218-review2; }
 #save-warning button {margin:8px 8px 0 0;min-height:44px;overflow-wrap:anywhere;max-width:100%}
 #save-warning p {margin:0}
 #import-preview {border-left:3px solid var(--accent);padding:10px 12px;background:var(--note-bg)}
@@ -1147,7 +1147,6 @@ html[data-low-data="true"] .hw-ink,html[data-low-data="true"] .flip-back {animat
   html:has(#about-modal[open]) {overflow:hidden}
   #about-modal {
     --inset:clamp(1.25rem,6vw,2rem);
-    --portrait:clamp(5rem,21vw,6.25rem);
     margin:auto;width:min(31.5rem,calc(100% - 1.5rem));max-height:calc(100vh - 1.5rem);
     max-height:calc(100dvh - 1.5rem);overscroll-behavior:contain;overflow:auto;
     background:var(--surface);border:0;border-radius:1.25rem;box-shadow:0 24px 80px #112a2040;
@@ -1155,8 +1154,8 @@ html[data-low-data="true"] .hw-ink,html[data-low-data="true"] .flip-back {animat
   #about-modal::backdrop {background:rgb(15 32 25 / 48%)}
   .about-cover {
     position:relative;isolation:isolate;display:flex;justify-content:space-between;align-items:flex-start;
-    background:var(--accent);color:var(--on-accent);min-height:calc(var(--portrait) / 2 + 4rem);gap:.5rem;
-    padding:.75rem .875rem calc(var(--portrait) / 2 + .5rem) var(--inset);
+    background:var(--accent);color:var(--on-accent);min-height:4rem;gap:.5rem;
+    padding:.75rem .875rem  .75rem var(--inset);
   }
   .about-cover span {display:flex;align-items:center;min-height:44px;font:650 .75rem/1.4 var(--ui);letter-spacing:.14em;text-transform:uppercase}
   .about-pages {
@@ -1166,14 +1165,7 @@ html[data-low-data="true"] .hw-ink,html[data-low-data="true"] .flip-back {animat
   #about-close {flex:none;border-radius:50%;background:var(--accent-hover);color:inherit}
   #about-close:hover {border-color:currentColor}
   #about-close:focus-visible {outline-color:currentColor}
-  .about-copy {padding:0 var(--inset) 1.5rem;display:flow-root}
-  .about-portrait {
-    position:relative;display:grid;place-items:center;width:var(--portrait);height:var(--portrait);
-    margin:calc(var(--portrait) / -2) 0 .875rem;border-radius:50%;overflow:hidden;
-    box-shadow:0 0 0 4px var(--surface),0 0 0 5px var(--border);
-    background:var(--accent-soft);color:var(--accent);font:500 2rem var(--editorial);
-  }
-  .about-portrait img {position:absolute;inset:0;width:100%;height:100%}
+  .about-copy {padding:1.25rem var(--inset) 1.5rem;display:flow-root}
   #about-title {margin:0;font:500 clamp(1.875rem,7.5vw,2.375rem)/1.12 var(--editorial);letter-spacing:-.035em}
   .about-copy p {margin:1rem 0 0;font:1rem/1.55 var(--ui);text-wrap:pretty}
   .about-copy .about-school {

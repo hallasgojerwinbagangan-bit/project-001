@@ -22,15 +22,15 @@
   </style>
   <style>.academic-workspace .level-heading {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}</style>
   <template id="release-files">
-    <link rel="stylesheet" href="./style.css?v=kiteporch-20261218-brand1" integrity="sha384-InRbc4ya6HcZwfxvxETMIuAXiSFXH+6THc6NQ2lzTDy9A13S24GV485tMV5dqaJI">
+    <link rel="stylesheet" href="./style.css?v=kiteporch-20261218-review2" integrity="sha384-JQlSzEJMkJUUqFNpZVW2DE55tT9KrkO58bpK+tSjkqVzn+Y7LIEJvKDr7WjwuWfx">
     <script defer src="./vendor/js-yaml-4.3.3.min.js" integrity="sha384-ZEeSHfvJKG+PnrXFTi/PguKM6OSYNByT/g9YWQe5tTK8InaSetTpbVDP2PKxm90p"></script>
     <script defer src="./vendor/marked-12.0.2.min.js" integrity="sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi"></script>
-    <script defer src="./app.js?v=kiteporch-20261218-brand1" integrity="sha384-1Od19T9+iVgk6hOBYXGWaZCrPuCx8rj8t6u31YGK9/YcROv9VlGUe0K8nrEsAI4h"></script>
+    <script defer src="./app.js?v=kiteporch-20261218-review2" integrity="sha384-vy+fA/8ocfhD/c/DmHFAxqDlYMzKRpYbjAdNg4csnBC+fbhCtqirHKalE5tERApW"></script>
   </template>
   <script>
     (() => {
       document.documentElement.dataset.starting = '';
-      const expected = 'kiteporch-20261218-brand1';
+      const expected = 'kiteporch-20261218-review2';
       const url = new URL(location.href);
       const retry = url.searchParams.get('release-retry');
       // Reuse a verified replacement through ordinary reloads. A new release
@@ -229,7 +229,6 @@
         </button>
       </div>
       <div class="about-copy">
-        <span id="about-photo" hidden aria-hidden="true"></span>
         <h2 id="about-title">HALLWENG</h2>
         <p class="about-school">Creator of KitePorch</p>
         <p>KitePorch is built around a simple idea: useful knowledge should be accessible, practical, and easy to explore. Whether you are preparing for an exam, developing a skill, or learning how businesses work, this space is designed to help you move from understanding to application.</p>
