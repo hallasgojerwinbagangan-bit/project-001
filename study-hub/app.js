@@ -613,7 +613,7 @@
     return;
   }
 
-  const RELEASE = 'kiteporch-20261218-review11';
+  const RELEASE = 'kiteporch-20261218-review12';
   const GUIDED_CASE_PILOT = false;
   const HOME_STARTER_ENABLED = false; // Independent opt-in, never enabled by a query parameter.
   if (document.documentElement.dataset.p001AppRelease === RELEASE) return;
@@ -3847,9 +3847,17 @@
           else { el.disabled = true; el.tabIndex = -1; }
         }
       }
+      for (const block of template.content.querySelectorAll('pre')) {
+        block.tabIndex = 0;
+        block.setAttribute('role','region');
+        block.setAttribute('aria-label','Code example');
+      }
       for (const table of template.content.querySelectorAll('table')) {
         const wrap = document.createElement('div'); wrap.className = 'table-scroll'; wrap.tabIndex = 0;
-        wrap.setAttribute('role', 'region'); wrap.setAttribute('aria-label', 'Scrollable table');
+        const heading = table.previousElementSibling;
+        const label = heading?.matches('h2,h3,h4') ? heading.textContent : 'Scrollable table';
+        wrap.setAttribute('role', 'region'); wrap.setAttribute('aria-label', label);
+        for (const th of table.querySelectorAll('thead th')) th.scope = 'col';
         table.before(wrap); wrap.append(table);
       }
       return template.content;
@@ -3941,9 +3949,12 @@
   }
 
   function jumpSection(id) {
-    if(!['full','quick'].includes(readerMode))setReaderMode('full');
-    const target = $(id);
-    if (!target || !$('reader').contains(target)) return;
+    if(id === 'notes-section' || !['full','quick'].includes(readerMode))setReaderMode('full');
+    const section = $(id);
+    if (!section || !$('reader').contains(section)) return;
+    const title = id === 'notes-section' &&
+      section.querySelector(':scope > :is(h2,h3,h4):first-child, .notes-empty h2');
+    const target = title || section;
     target.scrollIntoView({block:'start', behavior:reducedMotion.matches?'instant':'smooth'});
     target.setAttribute('tabindex','-1'); target.focus({preventScroll:true});
     updateProgress();
@@ -3985,7 +3996,7 @@
     const modeOptions = [['full','Full Reader'],['quick','Quick Review'],['flip','Flip Cards'],['cram','Cram Mode'],['book','Book']];
     const prereqs = list(m.prerequisites).map(id => topicById(id)).filter(Boolean);
     $('reader').classList.toggle('quick-review', quickReview);
-    const sections = [['overview-section','Overview'], ...(terms?[['terms-section','Key Terms']]:[]), ...(formulas?[['formulas-section','Formulas']]:[]), ...(problems?[['worked-section','Worked Problems']]:[])];
+    const sections = [['overview-section','Overview'], ...(terms?[['terms-section','Terms']]:[]), ...(formulas?[['formulas-section','Formulas']]:[]), ['notes-section','Notes'], ...(problems?[['worked-section','Examples']]:[])];
     $('reader').innerHTML = `<header class="topic-heading"><div class="meta topic-meta-strip"><span id="topic-network-slot"></span><span class="subject-crumb">${esc(m.subject)} / Study notes</span><span class="verification-meta">${meta.map(esc).join(' · ')}</span></div><div class="bookmark-card-heading topic-title-row"><h1>${esc(m.title)}</h1><div class="title-bookmark">${bookmarkButton('topics', m.id)}</div></div></header>
       <div class="reader-actions study-toolbar"><div class="reader-modes" role="group" aria-label="Study mode">${modeOptions.map(([id,label])=>`<button type="button" data-mode="${id}" aria-pressed="${readerMode===id}">${label}</button>`).join('')}</div><label class="mobile-mode-label" for="mobile-reader-mode">Reader mode <select id="mobile-reader-mode">${modeOptions.map(([id,label])=>`<option value="${id}"${readerMode===id?' selected':''}>${label}</option>`).join('')}</select></label><div class="reader-utilities">${measured(topic)?`<button type="button" id="jump-quiz" title="Go to Quiz">${actionIcons.quiz}<span class="action-long">Go to Quiz</span><span class="action-short">Quiz</span></button>`:''}<details class="reader-more"><summary>More tools</summary><div class="reader-more-actions">${measured(topic)?`<button type="button" data-assessment="practice" title="Practice Problems">${actionIcons.shelf}<span class="action-long">Practice Problems</span><span class="action-short">Practice</span></button><button type="button" data-assessment="spot" title="Spot the Mistake">${actionIcons.review}<span class="action-long">Spot the Mistake</span><span class="action-short">Mistake</span></button>`:''}<button type="button" id="print-trigger" aria-haspopup="dialog" title="Print / Save PDF">${actionIcons.print}<span class="action-long">Print / Save PDF</span><span class="action-short">Print</span></button></div></details><div class="mobile-topic-bookmark">${bookmarkButton('topics', m.id)}</div></div></div>
       <nav class="topic-anchors" aria-label="In this topic">${sections.map(([id,label])=>`<button type="button" data-section="${id}">${label}</button>`).join('')}</nav>
@@ -4009,12 +4020,20 @@
       ${section('Key terms', terms ? `<ul class="term-list">${terms}</ul>` : '', 'id="terms-section"')}
       ${section('Formula reference', formulas, 'id="formulas-section"')}
       ${!terms && !formulas ? '<p class="sheet-empty">No formulas or key terms are listed for this topic.</p>' : ''}
-      <div class="body-content" data-full-only></div>
+      <div class="body-content" id="notes-section" role="region" aria-label="Lesson notes" data-full-only></div>
       ${section('Step-by-step worked problems', problems ? `<button type="button" id="expand-all-problems">Expand All Steps in All Problems</button>${problems}` : '', 'id="worked-section"')}
       <div id="alternate-reader" class="hidden"></div><button type="button" class="report-topic" data-report-topic>Copy correction template</button><p class="print-only print-canonical">KitePorch · #topic=${esc(m.id)} · ${esc(m.license||'License not specified')}</p><section class="print-only" id="print-full-quiz"></section>`;
     $('topic-network-slot').replaceWith($('connection-line'));
     updateNetwork();
-    try { $('reader').querySelector('.body-content').append(renderMarkdown(topic.body)); }
+    const notes = $('notes-section');
+    try {
+      notes.append(renderMarkdown(topic.body));
+      if (!notes.textContent.trim() && !notes.querySelector('img[src]')) {
+        notes.innerHTML = `<section class="notes-empty"><h2>Lesson notes aren’t available yet</h2>
+          <p>You can still use the overview or choose another lesson.</p>
+          <button type="button" data-lesson-shelf>Back to Bookshelf</button></section>`;
+      }
+    }
     catch (error) {
       console.warn('KitePorch: Markdown rendering failed', error);
       const p = document.createElement('p'); p.textContent = topic.body; p.style.whiteSpace = 'pre-wrap';
@@ -4211,12 +4230,21 @@
     resetMenu();
   }
 
+  const readingThemes = {white:'Light', warm:'Warm Paper', dark:'Dark'};
+  function nextTheme() {
+    const names = Object.keys(readingThemes);
+    return names[(names.indexOf(document.documentElement.dataset.theme) + 1) % names.length];
+  }
   function setTheme(theme, persist = true) {
-    const next = theme === 'warm' ? 'warm' : 'white';
+    const next = Object.hasOwn(readingThemes, theme) ? theme : 'white';
     document.documentElement.dataset.theme = next;
-    $('theme-label').textContent = next === 'warm' ? 'Warm Paper' : 'White';
-    $('theme-toggle').setAttribute('aria-label', `Current theme: ${next === 'warm' ? 'Warm Paper' : 'Pure Studio White'}. Switch theme`);
-    $('theme-toggle').title = next === 'warm' ? 'Switch to Pure Studio White' : 'Switch to Warm Paper';
+    const label = readingThemes[next];
+    $('theme-label').textContent = label;
+    const action = 'Switch to ' + readingThemes[nextTheme()];
+    $('theme-toggle').setAttribute('aria-label', label + ' theme. ' + action);
+    $('theme-toggle').title = action;
+    document.querySelector('meta[name="theme-color"]').content =
+      {white:'#faf9f3', warm:'#f6efdf', dark:'#11231f'}[next];
     if (persist && !storage.set('p001_theme', next)) notify('Theme changed for this session only.');
   }
 
@@ -4315,7 +4343,14 @@
     $('reader').addEventListener('change', e => {
       if (e.target.id === 'mobile-reader-mode') setReaderMode(e.target.value);
     });
+    function returnToShelf() {
+      const pillar = activePillar;
+      openPillar(pillar);
+      if (pillar === 'academics') Bookshelf.enter();
+    }
+
     $('reader').addEventListener('click', e => {
+      if (e.target.closest('[data-lesson-shelf]')) return returnToShelf();
       if (Bookshelf.handle(e)) return;
       const pillar = e.target.closest('.pillar-button[data-pillar]');
       const pill = e.target.closest('.recall-pill');
@@ -4393,11 +4428,7 @@
         openInfo(info.dataset.info);
       }
       else if (e.target.closest('button[data-pillar]')) openPillar(e.target.closest('button[data-pillar]').dataset.pillar);
-      else if (e.target.closest('[data-lesson-shelf]')) {
-        const pillar = activePillar;
-        openPillar(pillar);
-        if (pillar === 'academics') Bookshelf.enter();
-      }
+      else if (e.target.closest('[data-lesson-shelf]')) returnToShelf();
       else if (e.target.closest('[data-home]')) goHome();
       else if (savedOpen) bookmarkAction(savedOpen.dataset.bookmarkOpen, false);
       else if (savedRemove) bookmarkAction(savedRemove.dataset.bookmarkRemove, true);
@@ -4511,7 +4542,7 @@
       });
     }
     reducedMotion.addEventListener('change',renderSidebar);
-    $('theme-toggle').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'warm' ? 'white' : 'warm'));
+    $('theme-toggle').addEventListener('click', () => setTheme(nextTheme()));
     $('export-btn').addEventListener('click',exportProgress);
     $('share-btn').addEventListener('click', shareTopic);
     $('print-close').addEventListener('click', () => closeDialog($('print-modal')));
@@ -4653,7 +4684,7 @@
     syncViewport();
     window.addEventListener('pageshow', e => { if (e.persisted) syncViewport(); });
     $('reader-level-name').textContent = studyLevels[context];
-    setTheme(storage.get('p001_theme'), false);
+    setTheme(storage.get('p001_theme') || document.documentElement.dataset.theme, false);
     updateNetwork();
     renderHome(false);
     if (/Mac|iPhone|iPad/i.test(navigator.platform || '')) $('shortcut-label').textContent = '⌘ K';

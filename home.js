@@ -1,5 +1,16 @@
 'use strict';
 
+// Honor the explicit Study Hub choice on return, including back-forward cache.
+function syncReadingTheme() {
+  let theme;
+  try { theme = localStorage.getItem('p001_theme'); } catch {}
+  const dark = theme === 'dark' || (!theme && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#11231f' : '#faf6ea';
+}
+syncReadingTheme();
+addEventListener('pageshow', syncReadingTheme);
+
 // Keep shared URLs local. The Hub validates the lesson or pack itself.
 function forwardStudyLink() {
   const params = new URLSearchParams(location.hash.slice(1));

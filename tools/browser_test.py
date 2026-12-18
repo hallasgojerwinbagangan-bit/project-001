@@ -536,6 +536,34 @@ class StudyHub(unittest.TestCase):
         self.assertIn('Programming', p.title())
         self.assertTrue(any('marked-' in url and 'retry=' in url for url in self.server.requests))
 
+    def test_reader_notes_keyboard_theme_and_empty_state(self):
+        p = self.p
+        p.goto(self.url + '#topic=programming')
+        p.wait_for_selector('.body-content h2')
+        for theme in ['warm', 'dark']:
+            p.locator('#theme-toggle').press('Enter')
+            self.assertEqual(p.get_attribute('html', 'data-theme'), theme)
+        p.reload()
+        p.wait_for_selector('.body-content h2')
+        self.assertEqual(p.get_attribute('html', 'data-theme'), 'dark')
+        p.select_option('#mobile-reader-mode', 'quick')
+        p.locator('[data-section=notes-section]').press('Enter')
+        self.assertEqual(p.input_value('#mobile-reader-mode'), 'full')
+        self.assertTrue(p.locator('#notes-section h2').first.evaluate('h => h === document.activeElement'))
+        self.assertGreaterEqual(p.locator('#notes-section h2').first.bounding_box()['y'],
+                                p.locator('#topbar').bounding_box()['height'] - 1)
+        p.locator('#theme-toggle').press('Enter')
+        self.assertEqual(p.get_attribute('html', 'data-theme'), 'white')
+        # An empty renderer result and stripped markup have the same reading state.
+        # Exercise that boundary without changing a lesson or disabling integrity.
+        for body, slug in [('', 'math-functions'), ('<script></script>', 'math-quadratics')]:
+            p.evaluate('body => { window.marked.parse = () => body }', body)
+            p.evaluate('id => location.hash = "topic=" + id', slug)
+            p.wait_for_selector('.notes-empty')
+            p.get_by_role('heading', name='Lesson notes aren’t available yet').wait_for()
+            p.locator('.notes-empty button').press('Enter')
+            p.wait_for_selector('#bookshelf')
+
     def test_retry_library(self):
         self.retry_case('vendor/js-yaml-4.3.3.min.js','corrupt')
 

@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-h7THylIUHLaaU/LLSPWCR6+pU0q/luqIKhMeNNgg0mY=' 'sha256-2qsESFlBPzPR7FiiMnn82iOpwXl/3LCfgRxaFvGuo2o=' 'sha256-Hh0koiGjZ2o7NPQYJVg6WLOYh4ONYbu8wqch0dIfMsw='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; worker-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-3ckAHdrLaL8RsuiDNqAbwgfSc98aGLUYfRXwd8QBKRk=' 'sha256-H4AWDIqjJZS1lO8+YEpze9j4+kTf7gd/OEzaMcPgeBE=' 'sha256-Hh0koiGjZ2o7NPQYJVg6WLOYh4ONYbu8wqch0dIfMsw='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; worker-src 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="KitePorch Study Hub offers free lessons for school, skills and business. No account needed.">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="light dark">
   <meta property="og:type" content="website"><meta property="og:title" content="KitePorch Study Hub"><meta property="og:description" content="Free academic study, freelance skills and entrepreneurship frameworks. No login.">
   <meta name="twitter:card" content="summary"><meta name="twitter:title" content="KitePorch Study Hub"><meta name="twitter:description" content="Free learning and practical frameworks.">
   <meta name="theme-color" content="#faf6ea"><meta name="apple-mobile-web-app-title" content="KitePorch">
@@ -14,27 +14,28 @@
   <link rel="manifest" href="./manifest.webmanifest?v=kp1">
   <link rel="icon" href="./icon.svg?v=kp1" type="image/svg+xml"><link rel="apple-touch-icon" href="./apple-touch-icon.png?v=kp1">
   <title>Study Hub · KitePorch</title>
-  <script>try { if (localStorage.getItem('p001_theme') === 'warm') document.documentElement.dataset.theme = 'warm'; } catch (_) {}</script>
+  <script>try { const saved = localStorage.getItem('p001_theme'); if (['white','warm','dark'].includes(saved)) document.documentElement.dataset.theme = saved; else if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark'; } catch (_) {}</script>
   <style>svg{width:19px;height:19px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.skip-link:not(:focus){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.hidden{display:none!important}</style>
   <style>
     /* The fallback page and final reader use different header heights. Only
        expose the requested view once its layout is available. */
     html[data-starting] body > :is(.topbar,.layout,.skip-link,#progress-bar){visibility:hidden}
     html[data-starting] #loading-hw{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:var(--bg,#faf9f3);color:var(--accent,#1b513f);font:500 16px manrope,Arial,sans-serif}
+    html[data-theme=dark]{color-scheme:dark;--bg:#11231f;--accent:#a4e4c5}
     #loading-hw span{display:grid;place-items:center;padding:0;width:76px;height:76px}
     #loading-hw small{font:500 13px/20px Arial,sans-serif}
   </style>
   <style>.academic-workspace .level-heading {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}</style>
   <template id="release-files">
-    <link rel="stylesheet" href="./style.css?v=kiteporch-20261218-review11" integrity="sha384-YoLwhFNVKjTp879H76+teVrZ4miSUusPas5zdP9gTgGPrneP/f9f4tBlfQRkAf4G">
+    <link rel="stylesheet" href="./style.css?v=kiteporch-20261218-review12" integrity="sha384-yVXXh2zyY3ukCUJfuS32MCitYKGdXbk6BM1cYduYQNZlCiPoWD3/XgqIn26/66Ll">
     <script defer src="./vendor/js-yaml-4.3.3.min.js" integrity="sha384-ZEeSHfvJKG+PnrXFTi/PguKM6OSYNByT/g9YWQe5tTK8InaSetTpbVDP2PKxm90p"></script>
     <script defer src="./vendor/marked-12.0.2.min.js" integrity="sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi"></script>
-    <script defer src="./app.js?v=kiteporch-20261218-review11" integrity="sha384-U3CKVOiQX8JcSYlZ6iQB0wtAjkUOrckWQxt1fMJoUWHy8z+lDqI1WAcuMYSvfbao"></script>
+    <script defer src="./app.js?v=kiteporch-20261218-review12" integrity="sha384-jKq6OQYsYZ09vFos4uufbcnYqAhbECqdUzLpLyjmpmEOMyC5GB6klOFF3nr3JcoR"></script>
   </template>
   <script>
     (() => {
       document.documentElement.dataset.starting = '';
-      const expected = 'kiteporch-20261218-review11';
+      const expected = 'kiteporch-20261218-review12';
       // This public catalog is needed by every route. Overlap the first
       // transfer with script loading. Only the app may validate and use it.
       const controller = new AbortController();

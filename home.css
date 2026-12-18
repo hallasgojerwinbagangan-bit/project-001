@@ -292,3 +292,13 @@ dialog:not([open]){display:none}
  .proposal{padding:19px}
  .quote-sum .large{font-size:19px}
 }
+
+@media screen {
+ html[data-theme=dark]{color-scheme:dark}
+ html[data-theme=dark] body{
+   --bg:#11231f;--panel:#192f29;--text:#f4f4e7;--muted:#c1d0c6;
+   --accent:#ffac83;--ink:#11231f;--line:#63796e;--tint:#503428
+ }
+ html[data-theme=dark] .brand{color:var(--text)}
+ html[data-theme=dark] .copy-quote:enabled:hover{background:#a4e4c5}
+}

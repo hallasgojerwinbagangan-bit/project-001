@@ -187,7 +187,7 @@ class Site(unittest.TestCase):
             route.fulfill(response=response, body=html)
         pending = []
         self.p.route(self.home, fallback)
-        self.p.route("**/home.js", lambda route: route.abort())
+        self.p.route("**/home.js*", lambda route: route.abort())
         self.p.route("**/assets/print-cat.jpg*", lambda route: pending.append(route))
         self.p.goto(self.home, wait_until="domcontentloaded")
         self.p.evaluate("document.fonts.ready.then(() => true)")
@@ -370,7 +370,7 @@ class Site(unittest.TestCase):
         self.assertEqual(p.evaluate("localStorage.length"), 0)
 
     def test_without_home_script(self):
-        self.ctx.route("**/home.js", lambda route: route.abort())
+        self.ctx.route("**/home.js*", lambda route: route.abort())
         self.p.goto(self.home)
         self.assertTrue(self.p.is_hidden("#more"))
         self.assertTrue(self.p.is_hidden("#freelance"))
