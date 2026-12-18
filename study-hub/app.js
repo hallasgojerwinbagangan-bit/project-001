@@ -613,7 +613,7 @@
     return;
   }
 
-  const RELEASE = 'kiteporch-20261218-review6';
+  const RELEASE = 'kiteporch-20261218-review7';
   const GUIDED_CASE_PILOT = false;
   const HOME_STARTER_ENABLED = false; // Independent opt-in, never enabled by a query parameter.
   if (document.documentElement.dataset.p001AppRelease === RELEASE) return;
@@ -3918,6 +3918,28 @@
     updateProgress();
   }
 
+  // Program references describe the setting, not endorsement of a lesson.
+  function courseFitNote(entry) {
+    const fit = {
+      'math-functions': 'General algebra review. Start with substituting numbers into a formula. No specific grade or curriculum is assumed.',
+      'general-math': 'Senior high General Mathematics. Practice modeling a bill with fixed and per-page charges. The reference identifies the subject, not a specific competency.',
+      'production-planning': 'Industrial Engineering review. Compare takt time with cycle time. The program reference does not confirm a course schedule or exam coverage.'
+    }[entry.id];
+    if (!fit) return '';
+    const references = new Map([
+      ['https://www.deped.gov.ph/wp-content/uploads/5_4_2026_SSHS-Key-Features.pdf','DepEd · Strengthened SHS overview (PDF)'],
+      ['https://qcu.edu.ph/academics/colleges-and-courses-offered/college-of-engineering/','QCU · Engineering programs']
+    ]);
+    const links = entry.sources.filter(url => references.has(url)).map(url =>
+      `<a href="${esc(url)}" rel="noreferrer">${esc(references.get(url))}</a>`);
+    return `<details class="lesson-note" data-full-only>
+      <summary>Course fit and sources</summary>
+      <p>${esc(fit)}</p>
+      <p>Original examples and exercises by KitePorch. Lesson checked by KitePorch on <time>${esc(entry.last_verified)}</time>.</p>
+      ${links.join(' · ')}
+    </details>`;
+  }
+
   function renderTopic(topic) {
     restoreConnectionLine();
     const m = topic.meta;
@@ -3939,6 +3961,7 @@
       <div id="overview-section" class="summary"><span class="eyebrow">THE BIG IDEA</span><p>${text(m.summary) ? esc(m.summary) : 'Read the topic notes and reference material.'}</p></div>
       ${section('Learning objectives', objectives ? `<ul>${objectives}</ul>` : '', 'data-full-only')}
       ${prereqs.length ? `<p class="when" data-full-only>Need a refresher? Open a prerequisite · ${prereqs.map(t => `<a href="#topic=${encodeURIComponent(t.meta.id)}">${esc(t.meta.title)}</a>`).join(' · ')}</p>` : ''}
+      ${courseFitNote(topic.entry)}
       ${section('Key terms', terms ? `<ul class="term-list">${terms}</ul>` : '', 'id="terms-section"')}
       ${section('Formula reference', formulas, 'id="formulas-section"')}
       ${!terms && !formulas ? '<p class="sheet-empty">No formulas or key terms are listed for this topic.</p>' : ''}
