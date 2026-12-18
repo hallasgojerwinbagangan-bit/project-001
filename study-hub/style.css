@@ -504,7 +504,7 @@ textarea {display:block;width:100%;max-width:100%;min-height:110px;resize:vertic
 .cram-return {width:100%;margin-top:12px;color:var(--accent);font-weight:600}
 
 /* Menu consistency release: desktop and mobile share the same panel state. */
-:root { --p001-release: kiteporch-20261218-review5; }
+:root { --p001-release: kiteporch-20261218-review6; }
 #save-warning button {margin:8px 8px 0 0;min-height:44px;overflow-wrap:anywhere;max-width:100%}
 #save-warning p {margin:0}
 #import-preview {border-left:3px solid var(--accent);padding:10px 12px;background:var(--note-bg)}

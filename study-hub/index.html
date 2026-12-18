@@ -22,15 +22,15 @@
   </style>
   <style>.academic-workspace .level-heading {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}</style>
   <template id="release-files">
-    <link rel="stylesheet" href="./style.css?v=kiteporch-20261218-review5" integrity="sha384-zlrt72xMrnPMSMHJraWS5fD3KTR9wLXYhUbhfPFJmDAo8ENXomR3ZtnoN2FmqoB9">
+    <link rel="stylesheet" href="./style.css?v=kiteporch-20261218-review6" integrity="sha384-OyAb/tJF2PIj1Pb0Gi3UOeI3uGzFKyqzU5RO3mN5DNnxcqF6NMgnAKXh50Wbs7NJ">
     <script defer src="./vendor/js-yaml-4.3.3.min.js" integrity="sha384-ZEeSHfvJKG+PnrXFTi/PguKM6OSYNByT/g9YWQe5tTK8InaSetTpbVDP2PKxm90p"></script>
     <script defer src="./vendor/marked-12.0.2.min.js" integrity="sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi"></script>
-    <script defer src="./app.js?v=kiteporch-20261218-review5" integrity="sha384-bFJZbFn13kJ+DVZeljXVCAnNFmjF2xRlrDcVsExgvcZ7BKk21xVqaYB32aKOwV+B"></script>
+    <script defer src="./app.js?v=kiteporch-20261218-review6" integrity="sha384-SJpyjZ7RI3t5gNhrFCoRAhkiP/t9TW+9C9V5dtPY3ylNYwPEGe5mmJptAVndIsGc"></script>
   </template>
   <script>
     (() => {
       document.documentElement.dataset.starting = '';
-      const expected = 'kiteporch-20261218-review5';
+      const expected = 'kiteporch-20261218-review6';
       const url = new URL(location.href);
       const retry = url.searchParams.get('release-retry');
       // Reuse a verified replacement through ordinary reloads. A new release
@@ -158,7 +158,7 @@
         <button id="import-btn" type="button" title="Import progress" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Import Progress</span></button>
         <button type="button" id="undo-import">Restore pre-import snapshot</button>
         <button type="button" id="open-pack">Open study pack code</button>
-        <p class="when">Export copies a progress code. Paste it on another phone/browser to continue where you left off.</p>
+        <p class="when">Save your export code privately. Use Import Progress on another device. Sharing this browser? Trust Charter → Clear my KitePorch data resets everyone’s progress here. Offline lessons, history and downloads remain.</p>
       </details>
       <div id="resume-banner" class="resume hidden"></div>
       <div class="sidebar-footer">
