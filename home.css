@@ -13,7 +13,7 @@ h1,h2,h3,p{margin:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .bound{width:min(1180px,88%);margin:auto}
 .icon{width:20px;height:20px;flex-shrink:0}
-.topbar,.links,.brand,.rowhead,footer,.phead,.stubtop,.adjust,.line{display:flex;align-items:center;justify-content:space-between}
+.topbar,.links,.brand,.rowhead,.phead,.stubtop,.adjust,.line{display:flex;align-items:center;justify-content:space-between}
 html{--nav-height:72px;scroll-padding-top:var(--nav-height)}
 header{position:sticky;top:0;background:var(--bg);z-index:5}
 .topbar{min-height:var(--nav-height);flex-wrap:wrap;border-bottom:1px solid var(--line)}
@@ -103,9 +103,19 @@ h2{font-family:var(--display),Arial,sans-serif;font-size:clamp(24px,2.25vw,32px)
 .pict{width:28px;height:28px;stroke-width:1.7}
 .subject b{display:block;font-family:var(--display),Arial,sans-serif;font-weight:750;font-size:20px;letter-spacing:-.035em}
 .subject small{display:block;margin-top:4px;color:var(--muted);font-size:14px;font-weight:550}
-footer{border-top:1px solid var(--line);justify-content:flex-start;padding:14px 0 24px;font-size:14px;font-weight:500;color:var(--muted);gap:8px}
-footer strong{display:block;font-size:16px;letter-spacing:-.02em;color:var(--text);margin-bottom:3px}
-footer button{margin-left:auto}
+footer{
+ display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 40px;
+ overflow-wrap:anywhere;border-top:1px solid var(--line);padding:24px 0 calc(24px + env(safe-area-inset-bottom,0px));
+}
+.footer-note{font-size:.875rem;font-weight:500;line-height:1.5;color:var(--muted)}
+.footer-note strong{display:block;font-size:1.0625rem;letter-spacing:-.02em;color:var(--text);margin-bottom:3px}
+.footer-actions{display:flex;align-items:center;flex-wrap:wrap;gap:4px clamp(20px,2.5vw,32px)}
+.footer-actions>*{gap:8px;font-size:.9375rem;line-height:1.4;border-radius:5px}
+.footer-actions svg{
+ width:20px;height:20px;flex:none;fill:none;stroke:var(--accent);
+ stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+}
+.footer-actions>*:is(:focus-visible,:active) span{text-decoration:underline;text-underline-offset:4px}
 #close{border:1px solid var(--line);border-radius:var(--radius);font-weight:650}
 .subject{border:none;border-radius:0;background:none;padding:12px 18px 12px 0}
 .hero{grid-template-columns:1.07fr 1fr;gap:2%}
@@ -145,7 +155,7 @@ body:has(dialog[open]){overflow:hidden}
 @media(hover:hover){
  .primary:hover{filter:brightness(.91)}
  .subject:hover{border-color:var(--accent);color:var(--accent)}
- .all:hover,footer button:hover,summary:hover{text-decoration:underline;text-underline-offset:5px}
+ .all:hover,.footer-actions>*:hover span,summary:hover{text-decoration:underline;text-underline-offset:5px}
 }
 @media(min-width:821px) and (max-width:1050px){
  .bound{width:92%}.subject{padding:16px;gap:10px}.pic{height:44px;width:44px}.subject b{font-size:18px}
@@ -168,7 +178,7 @@ body:has(dialog[open]){overflow:hidden}
  .items{grid-template-columns:auto;gap:10px}.subject{padding:16px}
  .subject b{font-size:18px}.collection{padding:14px 0 28px}
  .rowhead{margin-bottom:9px;gap:8px}.all{font-size:13px;gap:5px}.all svg{width:17px}
- footer{flex-wrap:wrap;font-size:13px;gap:6px}footer button{margin:0}
+ footer{row-gap:8px;padding-block:20px calc(16px + env(safe-area-inset-bottom,0px))}
  .phead,.pbody{padding:18px}
 }
 @media(max-width:560px){

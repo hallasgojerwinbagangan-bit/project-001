@@ -369,6 +369,44 @@ class Site(unittest.TestCase):
         self.assertLessEqual(p.evaluate("document.documentElement.scrollWidth"), 320)
         self.assertEqual(p.evaluate("localStorage.length"), 0)
 
+    def test_footer_groups_resources_and_restores_focus(self):
+        page = self.p
+        page.goto(self.home)
+        footer = page.get_by_role("contentinfo")
+        note = footer.locator("p")
+        menu = footer.get_by_role("navigation", name="Study resources")
+        pdf = menu.get_by_role("link", name="Lesson PDFs")
+        guide = menu.get_by_role("button", name="How it works")
+        guide.wait_for()
+        page.evaluate("document.fonts.ready")
+        for width in (1366, 821, 820, 768, 390, 320):
+            with self.subTest(width=width):
+                page.set_viewport_size({"width": width, "height": 640})
+                a, b, text = pdf.bounding_box(), guide.bounding_box(), note.bounding_box()
+                self.assertAlmostEqual(a["y"], b["y"], delta=1)
+                gap = b["x"] - a["x"] - a["width"]
+                self.assertGreaterEqual(gap, 16)
+                self.assertLessEqual(gap, 40)
+                if width >= 821:
+                    self.assertGreater(a["x"] - text["x"] - text["width"], gap)
+                elif width <= 390:
+                    self.assertGreater(a["y"], text["y"] + text["height"])
+                for box in (a, b):
+                    self.assertGreaterEqual(min(box["width"], box["height"]), 48)
+                self.assertTrue(footer.evaluate("f => f.scrollWidth <= f.clientWidth"))
+        pdf.focus()
+        page.keyboard.press("Tab")
+        self.assertTrue(guide.evaluate("g => g === document.activeElement"))
+        page.keyboard.press("Enter")
+        page.wait_for_selector("#panel[open]")
+        page.keyboard.press("Escape")
+        page.wait_for_selector("#panel", state="hidden")
+        self.assertTrue(guide.evaluate("g => g === document.activeElement"))
+        footer.evaluate("f => f.ownerDocument.documentElement.style.fontSize = '200%'")
+        self.assertTrue(footer.evaluate("f => f.scrollWidth <= f.clientWidth"))
+        pdf.press("Enter")
+        page.wait_for_url(self.home + "booklets.html")
+
     def test_booklets_without_javascript(self):
         context = self.browser.new_context(java_script_enabled=False, viewport={"width":320,"height":740})
         self.addCleanup(context.close)
