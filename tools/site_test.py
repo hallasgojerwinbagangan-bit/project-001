@@ -1031,6 +1031,25 @@ class Site(unittest.TestCase):
         self.assertFalse(observer.evaluate("!!document.documentElement.dataset.later"))
         self.assertIn("Functions", observer.title())
 
+    def test_programming_trace_is_keyboard_readable(self):
+        p = self.p
+        p.goto(self.hub + '#topic=programming')
+        p.wait_for_selector('#notes-section pre code')
+        p.set_viewport_size({"width":320,"height":700})
+        p.locator('[data-section=notes-section]').press('Enter')
+        p.keyboard.press('Tab')
+        self.assertTrue(p.locator('#notes-section pre').evaluate("e=>e===document.activeElement"))
+        self.assertIn("while (i < length)", p.locator('#notes-section pre code').inner_text())
+        p.keyboard.press('Tab')
+        self.assertTrue(p.locator('#notes-section .table-scroll').evaluate("e=>e===document.activeElement"))
+        table = p.locator('#notes-section table')
+        self.assertEqual(table.get_by_role("columnheader").all_inner_texts(), ["State", "Next index", "Total"])
+        self.assertEqual(table.locator('tbody tr').last.locator('td').all_inner_texts(), ['Add 9','3','20'])
+        self.assertLessEqual(p.evaluate('document.documentElement.scrollWidth'), 320)
+        pill = p.locator('#notes-section .recall-pill')
+        pill.press('Enter')
+        self.assertEqual(pill.get_attribute('aria-expanded'), 'true')
+
     def test_creator_credit_is_text_only(self):
         p = self.p
         photo = PREFIX + "study-hub/assets/jerwin-hallasgo.webp"
@@ -1051,7 +1070,7 @@ class Site(unittest.TestCase):
             for field in ("path", "pdf"):
                 rel = topic[field]
                 self.assertEqual((SITE/rel).read_bytes(), (SITE/"study-hub"/rel).read_bytes())
-        for path in ["pdfs/math-functions.pdf","content/skills/math/01-functions.md","topics.json"]:
+        for path in ["pdfs/math-functions.pdf","content/skills/math/01-functions.md","content/bsie/programming.md","topics.json"]:
             self.assertTrue(self.ctx.request.get(self.home + path).ok)
         p = self.p
         p.goto(self.hub + "?qa=1")

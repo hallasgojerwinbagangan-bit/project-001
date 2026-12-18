@@ -800,18 +800,56 @@ changelog: New worked analysis and transfer examples
 
 ## Trace the last pass through a loop
 
-A list holds the numbers 4, 7 and 9 at positions zero, one and two. Start total at zero. While the index is below the length, add the current value, then increment the index. The successive states are index one with total four, index two with total eleven, and index three with total twenty.
+The list contains `4`, `7` and `9`. Its positions start at zero. **Predict the last index the loop reads.** Will it be the same as the value of `i` when the loop stops?
 
-At index three the guard is false. The invariant is that total equals the sum of values strictly before the current index. With an empty list the initial state already satisfies the final requirement. Using an inclusive upper limit would request position three, which does not exist. A bound of length minus one with strict comparison would omit nine.
+In this C example, `i` is the next position to read. The accumulator `total` starts at zero.
 
-Trace a running sum beginning at zero. After processing k items, the sum should contain exactly the first k inputs. Verify this claim before the loop, after an iteration and at exit.
+```c
+int a[] = {4, 7, 9};
+int length = 3;
+int i = 0, total = 0;
+
+while (i < length) {
+    total += a[i];
+    i++;
+}
+```
+
+### Check the index and total after each pass
+
+| State | Next index | Total |
+| --- | ---: | ---: |
+| Start | 0 | 0 |
+| Add 4 | 1 | 4 |
+| Add 7 | 2 | 11 |
+| Add 9 | 3 | 20 |
+
+The last read is `a[2]`. After adding 9, the loop increments `i` to 3. The guard `3 < 3` is false, so the loop stops before reading `a[3]`.
+
+**Loop invariant** — Each time the guard runs, `total` equals the sum of the first `i` values. Check the row where `i` is 2. The first two values add up to `4 + 7 = 11`.
+
+### What happens at the boundary?
+
+- **Empty list.** With `length = 0`, the first check fails. The total stays at 0.
+- **One pass too many.** Using `i <= length` would try to read position 3, outside this array.
+- **One pass too few.** Using `i < length - 1` would skip 9 and leave the total at 11.
+
+Cover the table and trace the loop again. After processing `k` items, which values must the total include?
 
 ## Nested loop count · iteration
 
-{{Iteration|One execution of a loop body}}. Find the number of inner body executions with no early exits. x = outer loop trips. y = inner loop trips per outer iteration.
+An {{Iteration|One execution of a loop body}} is one pass through the body. Before counting passes, ask whether every row has the same length. Assume both loops run without early exits.
 
-If the inner bound depends on the row, add each row length instead of multiplying by a constant.
+### When every row has the same length
 
-For i from 1 through 5, an inner loop executes i times. How many inner operations occur?
+With `x` outer passes and `y` inner passes per row, the inner body runs **x × y times**. For six rows of three, that gives `6 × 3 = 18`.
 
-List the counts as 1, 2, 3, 4 and 5. Pair 1 with 5 and 2 with 4. Both pairs total 6. Add the remaining 3 to 12. Multiplying 5 by 5 ignores the changing bound.
+### When the row length changes
+
+For rows 1 through 5, the inner loop runs as many times as the row number. Predict the count before checking the sum.
+
+1. Write the row lengths in order. They are 1, 2, 3, 4 and 5.
+2. Pair the ends. Both `1 + 5` and `2 + 4` give 6.
+3. Include the middle row. The total is `6 + 6 + 3 = 15` executions.
+
+Multiplying `5 × 5` assumes every row has five passes. Only the last row does. Next time you review, explain which row lengths would make multiplication valid.

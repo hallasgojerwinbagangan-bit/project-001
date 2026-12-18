@@ -30,8 +30,21 @@ def check_advisories(package, version):
 
 
 def legacy_downloads(repo, names, sync=False):
-    """Keep branch-published bookmarks identical to the reviewed nested data."""
+    """Verify branch mirrors, including the single pinned historical edition."""
     mirrors = []
+    # On branch-based hosts the old Programming download and its catalog
+    # remain a consistent snapshot. Staging always publishes current bytes
+    # at both URLs. Reject any third version of the archived lesson.
+    old_path = "content/bsie/programming.md"
+    old_digest = "2cc9fb9e87028a977881d79d1bf399aa9fd509b1d7c73e41ab44117fc4d9a55a"
+    legacy_path = repo / old_path
+    current_digest = "0680564ce8b598ec4b5cba66fd9e8a0716de16d39ad246ba5ee73df351f4c7c0"
+    current_path = repo / "study-hub" / old_path
+    historical = (old_path in names and legacy_path.resolve() == legacy_path
+                  and current_path.resolve() == current_path and current_path.is_file()
+                  and hashlib.sha256(current_path.read_bytes()).hexdigest() == current_digest
+                  and legacy_path.is_file()
+                  and hashlib.sha256(legacy_path.read_bytes()).hexdigest() == old_digest)
     for name in sorted(names):
         if name not in {"topics.json", "catalog-worker.js", "assets/jerwin-hallasgo.webp"} and not name.startswith(("content/", "pdfs/")):
             continue
@@ -42,15 +55,23 @@ def legacy_downloads(repo, names, sync=False):
             raise ValueError(f"Unsafe legacy download path {name}")
         mirrors.append((src, target))
     for src, target in mirrors:
-        if sync and (not target.exists() or target.read_bytes() != src.read_bytes()):
+        expected = src.read_bytes()
+        if historical and target == legacy_path:
+            continue  # verified by digest above
+        if historical and target == repo / "topics.json":
+            catalog = json.loads(expected)
+            entry = next(item for item in catalog if item["path"] == old_path)
+            entry["sha256"] = old_digest
+            expected = json.dumps(catalog, ensure_ascii=False, separators=(",", ":")).encode()
+        if sync and (not target.exists() or target.read_bytes() != expected):
             target.parent.mkdir(parents=True, exist_ok=True)
             # Replace a generated file without writing through a hard link.
             with NamedTemporaryFile(dir=target.parent, delete=False) as out:
-                out.write(src.read_bytes())
+                out.write(expected)
             tmp = Path(out.name)
             tmp.chmod(0o644)
             tmp.replace(target)
-        if not target.is_file() or target.read_bytes() != src.read_bytes():
+        if not target.is_file() or target.read_bytes() != expected:
             raise ValueError(f"Missing or stale {target.relative_to(repo)}. Run python -B tools/release.py --sync-legacy")
     return len(mirrors)
 

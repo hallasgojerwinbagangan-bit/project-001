@@ -613,7 +613,7 @@
     return;
   }
 
-  const RELEASE = 'kiteporch-20261218-review12';
+  const RELEASE = 'kiteporch-20261218-review13';
   const GUIDED_CASE_PILOT = false;
   const HOME_STARTER_ENABLED = false; // Independent opt-in, never enabled by a query parameter.
   if (document.documentElement.dataset.p001AppRelease === RELEASE) return;
@@ -1709,7 +1709,7 @@
     }
   }
 
-  const manifestHash='449c2997182b23ac5828f0911b39d3669cace74cae2b8e290757c9c4a185f0ef';
+  const manifestHash='3bc0fc32cd674641e6c4679792c0de6141bbbe833f15344c9b0e253ec121455b';
   const catalog=new Map(), transfers=new Map();
   let worker, serial=0, navigation=0, faults=0;
   function sendJob(entry,pdf=false) {
