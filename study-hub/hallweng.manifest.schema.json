@@ -29,6 +29,8 @@
       "sources",
       "sha256",
       "pdf_sha256",
+      "pdf_bytes",
+      "pdf_pages",
       "minutes",
       "last_verified",
       "verified_by"
@@ -160,6 +162,8 @@
         "type": "string",
         "pattern": "^[0-9a-f]{64}$"
       },
+      "pdf_bytes": {"type": "integer", "minimum": 1},
+      "pdf_pages": {"type": "integer", "minimum": 1},
       "pdf_sha256": {
         "type": "string",
         "pattern": "^[0-9a-f]{64}$"

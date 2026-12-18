@@ -613,7 +613,7 @@
     return;
   }
 
-  const RELEASE = 'kiteporch-20261218-review2';
+  const RELEASE = 'kiteporch-20261218-review4';
   const GUIDED_CASE_PILOT = false;
   const HOME_STARTER_ENABLED = false; // Independent opt-in, never enabled by a query parameter.
   if (document.documentElement.dataset.p001AppRelease === RELEASE) return;
@@ -820,7 +820,7 @@
     const panel=$('alternate-reader');if(!panel)return;
     let url;
     try{const path=pdfUrl(topic,document.baseURI);if(!path)throw Error('Invalid PDF');url=new URL(path);}catch(_){panel.innerHTML='<h2>Booklet not uploaded yet</h2>';return;}
-    panel.innerHTML='<section class="book-surface"><p class="eyebrow">BOOK / BLACK INK</p><h2>Companion PDF</h2><p id="book-status" role="status">Checking for the topic’s PDF…</p><a id="booklet-link" class="primary-btn hidden" target="_blank" rel="noopener noreferrer">Open / Download PDF ↗</a><p class="when">The file opens in your browser’s PDF viewer or downloads on supported phones. No embedded PDF engine.</p></section>';
+    panel.innerHTML='<section class="book-surface"><p class="eyebrow">BOOK / BLACK INK</p><h2>Companion PDF</h2><p id="book-status" role="status">Checking for the topic’s PDF…</p><a id="booklet-link" class="primary-btn hidden" download>Download PDF</a><p class="when">If the file opens in a viewer, save a copy to read offline.</p></section>';
     refreshBooklet(url.href);
   }
   function flashItems(topic){if(measured(topic))return assessmentBank(topic).filter(i=>i.mode==='flip');return list(topic.meta.key_terms).map((k,i)=>({id:`reading-term-${i}`,term:text(k.term),answer:text(k.definition)})).filter(k=>k.term&&k.answer);}
@@ -1709,7 +1709,7 @@
     }
   }
 
-  const manifestHash='fff72865038bb7bea6adb79e2014f892f5badb59417ec98ee9f4c00bb9a1bc22';
+  const manifestHash='5a577088ff44afacda88fb0f8eab33f03a55cd3cda4a67b361881e7ca47ca1df';
   const catalog=new Map(), transfers=new Map();
   let worker, serial=0, navigation=0, faults=0;
   function sendJob(entry,pdf=false) {
@@ -3836,23 +3836,51 @@
   let bookletRequest = 0, bookletAbort;
 
   async function refreshBooklet(explicit) {
-    const request=++bookletRequest;bookletAbort?.abort();if(readerMode!=='book')return;
-    const topic=topicById(state.currentId),link=$('booklet-link'),status=$('book-status');if(!topic||!link||!status)return;
+    const request=++bookletRequest;
+    bookletAbort?.abort();
+    const topic=topicById(state.currentId);
+    if(!topic)return;
+    const targets=[];
+    if(readerMode==='book' && $('booklet-link'))targets.push('');
+    if($('print-modal').open)targets.push('print-');
+    if(!targets.length)return;
     const root=new URL('./',document.baseURI),url=explicit||pdfUrl(topic,document.baseURI);
-    $('book-retry')?.remove();
-    link.classList.add('hidden');
-    link.removeAttribute('href');
+    const update=(message,available=false,retryable=false)=>{
+      for(const prefix of targets){
+        const link=$(prefix+'booklet-link'),status=$(prefix+'book-status');
+        if(!link || !status)continue;
+        $(prefix+'book-retry')?.remove();
+        status.textContent=message;
+        link.classList.toggle('hidden',!available);
+        link.removeAttribute('href');
+        if(available){
+          const {pdf_pages:pages,pdf_bytes:bytes}=topic.entry;
+          link.textContent=pages && bytes
+            ? `Download PDF · ${pages} ${pages===1?'page':'pages'} · ${Math.round(bytes/1000)} kB`
+            : 'Download PDF';
+          link.href=url;
+        }
+        if(retryable){
+          const retry=document.createElement('button');
+          retry.id=prefix+'book-retry';
+          retry.type='button';
+          retry.textContent='Retry PDF';
+          retry.onclick=()=>refreshBooklet();
+          status.after(retry);
+        }
+      }
+    };
     if(navigator.onLine===false){
-      status.textContent='You’re offline. Reconnect for the PDF or open a downloaded copy from your files. You can still read this lesson in Full mode.';
+      update('You’re offline. Reconnect for the PDF or open a downloaded copy from your files.');
       return;
     }
-    if(!url||!url.startsWith(root.href)||!/\.pdf$/i.test(new URL(url).pathname)){status.textContent='Booklet not uploaded yet';return;}
+    if(!url||!url.startsWith(root.href)||!/\.pdf$/i.test(new URL(url).pathname)){update('Booklet not uploaded yet');return;}
     const controller=new AbortController();
     bookletAbort=controller;
-    const stale=()=>request!==bookletRequest || !link.isConnected || readerMode!=='book';
+    const stale=()=>request!==bookletRequest || state.currentId!==topic.meta.id;
     let outcome=bookletCache.get(url);
     if(!outcome){
-      status.textContent='Checking for the topic’s PDF…';
+      update('Checking for the topic’s PDF…');
       try {
         const head=await sendJob({pdf:url},true);
         outcome=LessonLoader.bookletState(head.status,head.type);
@@ -3874,21 +3902,11 @@
     }
     if(stale())return;
     if(outcome==='available'){
-      status.textContent='The companion book is available.';
-      link.href=url;
-      link.classList.remove('hidden');
+      update('',true);
       return;
     }
-    status.textContent=outcome==='missing'
-      ? 'Booklet not uploaded yet'
-      : 'Could not confirm the booklet. Check your connection and try again.';
-    const retry=document.createElement('button');
-    retry.id='book-retry';
-    retry.type='button';
-    retry.className='primary-btn';
-    retry.textContent='Retry booklet';
-    retry.onclick=()=>refreshBooklet(url);
-    status.after(retry);
+    update(outcome==='missing' ? 'Booklet not uploaded yet'
+      : 'Could not confirm the booklet. Check your connection and try again.',false,true);
   }
 
   function jumpSection(id) {
@@ -4267,7 +4285,7 @@
         for (const button of $('reader').querySelectorAll('.reveal-next:not(:disabled)')) revealStep(button, true);
       }
       else if (copy) copySolution(copy.closest('.problem-card'));
-      else if (e.target.closest('#print-trigger')) showDialog($('print-modal'));
+      else if (e.target.closest('#print-trigger')) { showDialog($('print-modal')); refreshBooklet(); }
       else if (e.target.closest('#jump-quiz')) focusQuiz();
       else if (e.target.closest('#saved-retake')) {
         const current = topicById(state.currentId);

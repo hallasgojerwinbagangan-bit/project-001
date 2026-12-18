@@ -1,6 +1,7 @@
 """Refresh the manifest hashes in a reviewed checkout. This is a maintainer utility."""
 from pathlib import Path
 import hashlib
+import fitz
 import json
 import re
 
@@ -19,6 +20,10 @@ for item in data:
         if not file.is_relative_to(root/folder) or file.suffix != suffix:
             raise ValueError('Invalid path ' + str(file))
         item[dest] = hashlib.sha256(file.read_bytes()).hexdigest()
+        if field == 'pdf':
+            item['pdf_bytes'] = file.stat().st_size
+            with fitz.open(file) as book:
+                item['pdf_pages'] = book.page_count
 raw = json.dumps(data, ensure_ascii=False, separators=(',',':')).encode()
 digest = hashlib.sha256(raw).hexdigest()
 source, changed = re.subn("const manifestHash='[0-9a-f]{64}'", "const manifestHash='"+digest+"'", app.read_text(encoding='utf-8'))

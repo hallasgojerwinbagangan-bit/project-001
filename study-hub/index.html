@@ -22,15 +22,15 @@
   </style>
   <style>.academic-workspace .level-heading {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}</style>
   <template id="release-files">
-    <link rel="stylesheet" href="./style.css?v=kiteporch-20261218-review2" integrity="sha384-JQlSzEJMkJUUqFNpZVW2DE55tT9KrkO58bpK+tSjkqVzn+Y7LIEJvKDr7WjwuWfx">
+    <link rel="stylesheet" href="./style.css?v=kiteporch-20261218-review4" integrity="sha384-lY09UAK3p+sTqsxDfRVWncP2dbjl8j6gWbV3R3Yp7q4qoKv2nJr4MeSVEPa1SQVU">
     <script defer src="./vendor/js-yaml-4.3.3.min.js" integrity="sha384-ZEeSHfvJKG+PnrXFTi/PguKM6OSYNByT/g9YWQe5tTK8InaSetTpbVDP2PKxm90p"></script>
     <script defer src="./vendor/marked-12.0.2.min.js" integrity="sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi"></script>
-    <script defer src="./app.js?v=kiteporch-20261218-review2" integrity="sha384-vy+fA/8ocfhD/c/DmHFAxqDlYMzKRpYbjAdNg4csnBC+fbhCtqirHKalE5tERApW"></script>
+    <script defer src="./app.js?v=kiteporch-20261218-review4" integrity="sha384-eVkXnZg1qMH7vyPyJJzzrBSpHZEW2aP/ST8CjgjQhhTYUgPYFIWwJexFBfzvnQCg"></script>
   </template>
   <script>
     (() => {
       document.documentElement.dataset.starting = '';
-      const expected = 'kiteporch-20261218-review2';
+      const expected = 'kiteporch-20261218-review4';
       const url = new URL(location.href);
       const retry = url.searchParams.get('release-retry');
       // Reuse a verified replacement through ordinary reloads. A new release
@@ -249,7 +249,10 @@
   <dialog id="import-modal" class="modal hidden" aria-labelledby="import-title">
     <form class="modal-box" id="import-form"><div class="modal-heading"><h2 id="import-title">Import progress</h2><button id="import-close" class="icon-btn" type="button" aria-label="Close import">×</button></div><p class="muted">Export copies a progress code. Paste it on another phone/browser to continue where you left off. Import replaces the progress in this browser, including on shared devices.</p><label for="import-text">Progress code</label><textarea id="import-text" rows="5" placeholder="Paste your code here…" spellcheck="false" required></textarea><p id="import-preview" role="status" tabindex="-1" class="hidden"></p><p id="import-error" class="form-error hidden" role="alert"></p><div class="modal-actions"><button id="import-cancel" type="button">Cancel</button><button id="import-confirm" class="primary-btn" type="submit">Review import</button></div></form>
   </dialog>
-  <dialog id="print-modal" class="modal hidden" aria-labelledby="print-title"><div class="modal-box"><div class="modal-heading"><h2 id="print-title">Print / Save PDF</h2><button id="print-close" class="icon-btn" type="button" aria-label="Close print options">×</button></div><p class="muted">Choose a black-and-white layout. Select Save as PDF in your browser's print screen to keep a copy.</p><div class="print-options"><button id="print-full" type="button" class="primary-btn">Print Full Topic</button><button id="print-sheet" type="button">Print Formula + Key Terms Sheet Only</button></div></div></dialog>
+  <dialog id="print-modal" class="modal hidden" aria-labelledby="print-title"><div class="modal-box"><div class="modal-heading"><h2 id="print-title">Print / Save PDF</h2><button id="print-close" class="icon-btn" type="button" aria-label="Close print options">×</button></div>
+    <p id="print-book-status" class="muted" role="status"></p>
+    <a id="print-booklet-link" class="hidden" download>Download PDF</a>
+    <p class="muted">You can also print this lesson or save it as a PDF from your browser. Page counts may differ.</p><div class="print-options"><button id="print-full" type="button" class="primary-btn">Print Full Topic</button><button id="print-sheet" type="button">Print Formula + Key Terms Sheet Only</button></div></div></dialog>
   <dialog id="copy-modal" class="modal hidden" aria-labelledby="copy-title"><div class="modal-box"><div class="modal-heading"><h2 id="copy-title">Copy manually</h2><button id="copy-close" type="button" class="icon-btn" aria-label="Close copy dialog">×</button></div><p>Automatic clipboard access is unavailable. Select and copy the text below.</p><textarea id="copy-text" rows="4" readonly aria-label="Text to copy"></textarea></div></dialog>
   <dialog id="cram-modal" class="modal hidden" aria-labelledby="cram-title">
     <div class="modal-box cram-box"><div class="modal-heading"><div><p class="eyebrow">REVIEW PLAN / QUICK PRACTICE</p><h2 id="cram-title">5-Minute Cram</h2></div><button id="cram-close" class="icon-btn" type="button" aria-label="Close cram drill">×</button></div><div id="cram-content"></div></div>

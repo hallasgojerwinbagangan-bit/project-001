@@ -728,6 +728,29 @@ class Site(unittest.TestCase):
             p.locator("#flip-card").press("Space")
             self.assertTrue(p.is_visible("#flip-card .flip-back"))
 
+    def test_print_and_book_share_the_same_companion(self):
+        p = self.p
+        p.goto(self.hub + "#topic=math-functions")
+        p.click(".reader-more summary")
+        p.click("#print-trigger")
+        link = p.locator("#print-booklet-link")
+        link.wait_for()
+        expected = link.get_attribute("href")
+        self.assertTrue(expected.endswith("/pdfs/math-functions.pdf"))
+        self.assertEqual(link.inner_text(), "Download PDF · 6 pages · 76 kB")
+        self.assertTrue(link.evaluate("a=>a.hasAttribute('download')"))
+        self.ctx.set_offline(True)
+        p.wait_for_selector("#network-status.offline")
+        self.assertIsNone(link.get_attribute("href"))
+        self.assertTrue(p.is_visible("#print-full") and p.is_visible("#print-sheet"))
+        self.ctx.set_offline(False)
+        link.wait_for()
+        p.click("#print-close")
+        p.select_option("#mobile-reader-mode","book")
+        p.wait_for_selector("#booklet-link")
+        self.assertEqual(p.get_attribute("#booklet-link","href"), expected)
+        self.assertEqual(p.inner_text("#booklet-link"), link.inner_text())
+
     def test_book_offline_then_reconnect(self):
         p = self.p
         p.goto(self.hub + "#topic=math-functions")

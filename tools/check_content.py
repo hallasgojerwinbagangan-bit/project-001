@@ -152,6 +152,8 @@ def check():
             )
         with fitz.open(root / e["pdf"]) as book:
             require(len(book) > 0, name + " empty booklet")
+            require(len(book) == e["pdf_pages"], name + " incorrect PDF page count")
+            require((root / e["pdf"]).stat().st_size == e["pdf_bytes"], name + " incorrect PDF size")
             check_book(book, name)
             plain = []
             for page in book:
