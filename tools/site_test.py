@@ -367,8 +367,8 @@ class Site(unittest.TestCase):
                 if width <= 820:
                     p.locator("#menu-toggle").press("Enter")
                 group = p.get_by_role("group", name="KitePorch information")
-                about = group.get_by_role("button", name="About us", exact=True)
-                charter = group.get_by_role("link", name="Trust Charter", exact=True)
+                about = group.get_by_role("button", name="About us Who built KitePorch", exact=True)
+                charter = group.get_by_role("link", name="Trust Charter Privacy & accessibility", exact=True)
                 p.evaluate("document.fonts.ready")
                 self.assertEqual(charter.get_attribute("href"), "#view=trust")
                 self.assertFalse(p.locator(".menu-utilities").evaluate("el => el.open"))

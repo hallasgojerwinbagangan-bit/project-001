@@ -22,15 +22,15 @@
   </style>
   <style>.academic-workspace .level-heading {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}</style>
   <template id="release-files">
-    <link rel="stylesheet" href="./style.css?v=kiteporch-20261218-review7" integrity="sha384-f8QclVOgh05gNjslqLiBh9RGXVZp+2HXJeXtcbOmol6A+yRELo4KkdKb0vleGM1E">
+    <link rel="stylesheet" href="./style.css?v=kiteporch-20261218-review8" integrity="sha384-JXwN/h4vxaAKceHNIfunCtlZ6Z4P2MZS+7gAo1dAA56VlSiQP2KAHL049KPOW8iR">
     <script defer src="./vendor/js-yaml-4.3.3.min.js" integrity="sha384-ZEeSHfvJKG+PnrXFTi/PguKM6OSYNByT/g9YWQe5tTK8InaSetTpbVDP2PKxm90p"></script>
     <script defer src="./vendor/marked-12.0.2.min.js" integrity="sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi"></script>
-    <script defer src="./app.js?v=kiteporch-20261218-review7" integrity="sha384-R6jNLMW2nJKjBBSMMt0EBLXkVegI3Ql1dhQ8KIfxjdmcO0qnKzy8xXTo5zEofqDV"></script>
+    <script defer src="./app.js?v=kiteporch-20261218-review8" integrity="sha384-DHhN0Egran9o2mBcg4g5hBrxl/VFtLpGD9PmHmzEj2TiFc/fVIwZ86OU0wAGBlWW"></script>
   </template>
   <script>
     (() => {
       document.documentElement.dataset.starting = '';
-      const expected = 'kiteporch-20261218-review7';
+      const expected = 'kiteporch-20261218-review8';
       const url = new URL(location.href);
       const retry = url.searchParams.get('release-retry');
       // Reuse a verified replacement through ordinary reloads. A new release
@@ -164,16 +164,14 @@
       <div class="sidebar-footer">
         <span class="status-dot"></span> KitePorch · Free to learn.
         <div class="sidebar-links" role="group" aria-label="KitePorch information">
-          <button type="button" class="trust-link" data-about aria-haspopup="dialog" aria-controls="about-modal"
-                  aria-labelledby="profile-label" aria-describedby="profile-detail">
+          <button type="button" class="trust-link" data-about aria-haspopup="dialog" aria-controls="about-modal">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>
-            <span><strong id="profile-label">About us</strong><small id="profile-detail">Who built KitePorch</small></span>
+            <span><strong>About us</strong><small>Who built KitePorch</small></span>
             <span class="feature-chevron" aria-hidden="true">›</span>
           </button>
-          <a class="trust-link" href="#view=trust" data-info="trust"
-             aria-labelledby="charter-label" aria-describedby="charter-detail">
+          <a class="trust-link" href="#view=trust" data-info="trust">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5zM8.5 11.5 11 14l4.5-5"/></svg>
-            <span><strong id="charter-label">Trust Charter</strong><small id="charter-detail">Privacy &amp; accessibility</small></span>
+            <span><strong>Trust Charter</strong><small>Privacy &amp; accessibility</small></span>
             <span class="feature-chevron" aria-hidden="true">›</span>
           </a>
         </div>
