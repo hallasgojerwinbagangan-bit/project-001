@@ -728,6 +728,21 @@ class Site(unittest.TestCase):
             p.locator("#flip-card").press("Space")
             self.assertTrue(p.is_visible("#flip-card .flip-back"))
 
+    def test_optional_fee_explanation(self):
+        p = self.p
+        p.goto(self.hub + "#topic=math-functions")
+        note = p.locator('#overview-section details[lang="fil"]')
+        note.locator("> summary").press("Enter")
+        self.assertTrue(note.locator("p").first.is_visible())
+        self.assertFalse(note.locator("details p").is_visible())
+        note.locator("details summary").press("Space")
+        self.assertIn("₱11", note.locator("details p").inner_text())
+        p.select_option("#mobile-reader-mode", "quick")
+        self.assertFalse(note.is_visible())
+        p.goto(self.hub + "#topic=math-quadratics")
+        p.wait_for_selector(".topic-heading h1:has-text('Quadratic')")
+        self.assertEqual(note.count(), 0)
+
     def test_print_and_book_share_the_same_companion(self):
         p = self.p
         p.goto(self.hub + "#topic=math-functions")

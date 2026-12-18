@@ -613,7 +613,7 @@
     return;
   }
 
-  const RELEASE = 'kiteporch-20261218-review8';
+  const RELEASE = 'kiteporch-20261218-review9';
   const GUIDED_CASE_PILOT = false;
   const HOME_STARTER_ENABLED = false; // Independent opt-in, never enabled by a query parameter.
   if (document.documentElement.dataset.p001AppRelease === RELEASE) return;
@@ -3958,7 +3958,20 @@
     $('reader').innerHTML = `<header class="topic-heading"><div class="meta topic-meta-strip"><span id="topic-network-slot"></span><span class="subject-crumb">${esc(m.subject)} / Study notes</span><span class="verification-meta">${meta.map(esc).join(' · ')}</span></div><div class="bookmark-card-heading topic-title-row"><h1>${esc(m.title)}</h1><div class="title-bookmark">${bookmarkButton('topics', m.id)}</div></div></header>
       <div class="reader-actions study-toolbar"><div class="reader-modes" role="group" aria-label="Study mode">${modeOptions.map(([id,label])=>`<button type="button" data-mode="${id}" aria-pressed="${readerMode===id}">${label}</button>`).join('')}</div><label class="mobile-mode-label" for="mobile-reader-mode">Reader mode <select id="mobile-reader-mode">${modeOptions.map(([id,label])=>`<option value="${id}"${readerMode===id?' selected':''}>${label}</option>`).join('')}</select></label><div class="reader-utilities">${measured(topic)?`<button type="button" id="jump-quiz" title="Go to Quiz">${actionIcons.quiz}<span class="action-long">Go to Quiz</span><span class="action-short">Quiz</span></button>`:''}<details class="reader-more"><summary>More tools</summary><div class="reader-more-actions">${measured(topic)?`<button type="button" data-assessment="practice" title="Practice Problems">${actionIcons.shelf}<span class="action-long">Practice Problems</span><span class="action-short">Practice</span></button><button type="button" data-assessment="spot" title="Spot the Mistake">${actionIcons.review}<span class="action-long">Spot the Mistake</span><span class="action-short">Mistake</span></button>`:''}<button type="button" id="print-trigger" aria-haspopup="dialog" title="Print / Save PDF">${actionIcons.print}<span class="action-long">Print / Save PDF</span><span class="action-short">Print</span></button></div></details><div class="mobile-topic-bookmark">${bookmarkButton('topics', m.id)}</div></div></div>
       <nav class="topic-anchors" aria-label="In this topic">${sections.map(([id,label])=>`<button type="button" data-section="${id}">${label}</button>`).join('')}</nav>
-      <div id="overview-section" class="summary"><span class="eyebrow">THE BIG IDEA</span><p>${text(m.summary) ? esc(m.summary) : 'Read the topic notes and reference material.'}</p></div>
+      <div id="overview-section" class="summary">
+        <span class="eyebrow">THE BIG IDEA</span>
+        <p>${text(m.summary) ? esc(m.summary) : 'Read the topic notes and reference material.'}</p>
+        ${m.id === 'math-functions' ? `
+          <details class="lesson-note" data-full-only lang="fil">
+            <summary><span lang="en">Setup fee</span> · Paliwanag sa Filipino</summary>
+            <p>Sa halimbawang ito, isang beses lang sinisingil ang ₱3 sa bawat order. Ang ₱2 naman ay para sa bawat pahina.</p>
+            <p>Kung 4 na pahina ang ipi-print mo sa iisang order, magkano ang babayaran mo?</p>
+            <details>
+              <summary>Tingnan ang sagot</summary>
+              <p>₱11. Ang apat na pahina ay ₱8 (4 × ₱2). Idagdag ang ₱3 nang isang beses lang dahil iisa ang order.</p>
+            </details>
+          </details>` : ''}
+      </div>
       ${section('Learning objectives', objectives ? `<ul>${objectives}</ul>` : '', 'data-full-only')}
       ${prereqs.length ? `<p class="when" data-full-only>Need a refresher? Open a prerequisite · ${prereqs.map(t => `<a href="#topic=${encodeURIComponent(t.meta.id)}">${esc(t.meta.title)}</a>`).join(' · ')}</p>` : ''}
       ${courseFitNote(topic.entry)}
