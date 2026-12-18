@@ -54,8 +54,16 @@ header{position:sticky;top:0;background:var(--bg);z-index:5}
 }
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
  .links>*>span::before,.links>*>span::after{
-  transition:clip-path .38s cubic-bezier(.22,.72,.26,1),left .38s cubic-bezier(.22,.72,.26,1),transform .38s ease,opacity .12s;
+  transition:clip-path .55s cubic-bezier(.3,.55,.3,1),left .55s cubic-bezier(.3,.55,.3,1),transform .55s ease,opacity .12s;
  }
+ .links>*:is(:hover,:focus-visible)>span::after{
+  animation:kite-flutter 1.45s .45s ease-in-out 2;
+ }
+}
+@keyframes kite-flutter{
+ 0%,100%{translate:0 0;rotate:0deg}
+ 30%{translate:0 -2px;rotate:-18deg}
+ 68%{translate:-1px 1px;rotate:12deg}
 }
 @media(forced-colors:active){
  .links>*>span::before,.links>*>span::after{display:none}
