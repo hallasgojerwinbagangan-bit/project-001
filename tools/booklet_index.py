@@ -36,7 +36,7 @@ def render(topics):
     ul{list-style:none;padding:0}
     li{border-top:1px solid var(--line);padding:.25rem 0}
     li a{color:var(--ink);width:100%;justify-content:space-between;gap:1rem}
-    li a::after{content:"PDF";font-size:.8rem;color:var(--link);letter-spacing:.04em}
+    li a::after{content:"PDF";flex:none;white-space:nowrap;font-size:.8rem;color:var(--link);letter-spacing:.04em}
   </style>
 </head>
 <body id="top">

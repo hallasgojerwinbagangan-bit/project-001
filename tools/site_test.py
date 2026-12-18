@@ -383,6 +383,10 @@ class Site(unittest.TestCase):
         self.assertCountEqual(links.evaluate_all("links=>links.map(a=>a.getAttribute('href'))"),
                               ['./study-hub/' + entry['pdf'] for entry in catalog])
         self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), 320)
+        self.assertTrue(links.evaluate_all('''items => items.every(link => {
+            const tag = getComputedStyle(link, '::after');
+            return tag.whiteSpace === 'nowrap' && link.scrollWidth <= link.clientWidth;
+        })'''))
         self.assertFalse(any(path.endswith('.pdf') for path in self.server.hits))
         self.assertEqual(self.ctx.request.head(links.first.evaluate('a=>a.href')).status, 200)
 
