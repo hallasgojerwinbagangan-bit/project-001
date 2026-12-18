@@ -10,6 +10,23 @@ FILES = {"style.css", "app.js", "vendor/js-yaml-4.3.3.min.js", "vendor/marked-12
 PATTERN = re.compile(r'((?:src|href)="\./([^"?]+)(?:\?[^"]*)?" integrity="sha384-)([^"]+)"')
 
 
+def policy(html):
+    """Seal the reviewed bootstrap blocks without enabling arbitrary inline JS."""
+    scripts = re.findall(r"<script>(.*?)</script>", html, re.S)
+    hashes = ["'sha256-" + base64.b64encode(hashlib.sha256(s.encode()).digest()).decode() + "'"
+              for s in scripts]
+    directives = [
+        "default-src 'self'", "base-uri 'none'", "object-src 'none'", "frame-src 'none'",
+        "form-action 'none'", "script-src 'self'" + "".join(" " + h for h in hashes),
+        "script-src-attr 'none'", "style-src 'self' 'unsafe-inline'", "worker-src 'self'"
+    ]
+    tag = '<meta http-equiv="Content-Security-Policy" content="' + "; ".join(directives) + '">'
+    result, count = re.subn(r'<meta http-equiv="Content-Security-Policy" content="[^"]*">', tag, html)
+    if count != 1 or result.index(tag) > result.index("<script"):
+        raise ValueError("Expected one early script policy")
+    return result
+
+
 def sealed(root, html):
     names = [name for _, name, _ in PATTERN.findall(html)]
     if len(names) != len(FILES) or set(names) != FILES:
@@ -20,7 +37,7 @@ def sealed(root, html):
         digest = base64.b64encode(hashlib.sha384(data).digest()).decode()
         return match[1] + digest + '"'
 
-    return PATTERN.sub(replace, html)
+    return policy(PATTERN.sub(replace, html))
 
 
 def offline_map(root):
@@ -36,6 +53,8 @@ def offline_map(root):
 
 
 if __name__ == "__main__":
+    home = ROOT.parent / "index.html"
+    home.write_text(policy(home.read_text(encoding="utf8")), encoding="utf8")
     page = ROOT / "index.html"
     page.write_text(sealed(ROOT, page.read_text(encoding="utf8")), encoding="utf8")
     (ROOT / "offline-map.js").write_text(offline_map(ROOT), encoding="utf8")

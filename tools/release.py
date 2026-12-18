@@ -4,7 +4,7 @@ import hashlib
 import json
 import re
 import shutil
-from seal_assets import offline_map
+from seal_assets import offline_map, policy, sealed
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from urllib.parse import urlencode
@@ -62,6 +62,10 @@ def check(online, destination, sync_legacy=False):
     for names, expected in [(ids, "c8f92da874a89014050830f0e0a80879aed5e3cd933e80205fe2e90963321251"), (measured, "2196746eb38b4421083321eacdc28725486dac2d5899f354b1ea8640c9001523")]:
         if hashlib.sha256("\n".join(names).encode()).hexdigest() != expected:
             raise ValueError("Published topic inventory or assessment eligibility changed")
+    home_html = (REPO / "index.html").read_text()
+    hub_html = (ROOT / "index.html").read_text()
+    if policy(home_html) != home_html or sealed(ROOT, hub_html) != hub_html:
+        raise ValueError("Review script policy and integrity hashes before staging")
     app = (ROOT / "app.js").read_text()
     for switch in ("GUIDED_CASE_PILOT", "HOME_STARTER_ENABLED"):
         if f"const {switch} = false;" not in app:

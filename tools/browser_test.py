@@ -8,7 +8,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
-from browser_wait import wait_until_true
+from browser_wait import wait_for_state, wait_until_true
 
 ROOT = Path(__file__).resolve().parents[1] / 'study-hub'
 
@@ -101,7 +101,7 @@ class StudyHub(unittest.TestCase):
         p=self.p
         p.goto(self.url+'#topic=math-functions')
         p.wait_for_selector('.topic-heading')
-        p.wait_for_function('!!localStorage.p001_checkpoint_v1')
+        wait_for_state(p, '!!localStorage.p001_checkpoint_v1')
         before=p.evaluate('localStorage.p001_checkpoint_v1')
         p.evaluate("location.hash='view=trust'")
         p.once('dialog',lambda d:d.dismiss())
@@ -119,7 +119,7 @@ class StudyHub(unittest.TestCase):
         p=self.p
         p.goto(self.url+'#topic=math-functions')
         p.wait_for_selector('.topic-heading')
-        p.wait_for_function('!!localStorage.p001_checkpoint_v1')
+        wait_for_state(p, '!!localStorage.p001_checkpoint_v1')
         read='[localStorage.p001_progress,localStorage.p001_bookmarks,localStorage.p001_checkpoint_v1]'
         before=p.evaluate(read)
         p.evaluate("""()=>{
@@ -167,7 +167,7 @@ class StudyHub(unittest.TestCase):
         self.assertIn('71%',p.text_content('#save-warning'))
         p.once('dialog',lambda dialog: dialog.accept())
         p.click('[data-keep="protected"]')
-        p.wait_for_function("JSON.parse(localStorage.p001_progress).bestQuiz['math-functions']===96")
+        wait_for_state(p, "JSON.parse(localStorage.p001_progress).bestQuiz['math-functions']===96")
         p.reload()
         self.ready()
         self.assertEqual(p.evaluate('JSON.parse(localStorage.p001_bookmarks).topics'),['math-functions'])
@@ -194,13 +194,13 @@ class StudyHub(unittest.TestCase):
         self.submit({'lastTopic':'math-functions','bestQuiz':{'math-functions':91}})
         other.goto(self.url+'#topic=math-quadratics')
         other.wait_for_selector('.topic-heading')
-        other.wait_for_function("JSON.parse(localStorage.p001_progress).lastTopic==='math-quadratics'")
+        wait_for_state(other, "JSON.parse(localStorage.p001_progress).lastTopic==='math-quadratics'")
         self.assertEqual(other.evaluate('JSON.parse(localStorage.p001_progress).bestQuiz'),{'math-functions':91})
 
     def test_import_cancel_and_invalid_code(self):
         p = self.p
         p.goto(self.url+'#topic=math-functions')
-        p.wait_for_function("!!localStorage.p001_progress")
+        wait_for_state(p, "!!localStorage.p001_progress")
         before = p.evaluate('localStorage.p001_progress')
         self.submit({'lastTopic':None}, False)
         self.assertTrue(p.is_visible('#import-preview'))
@@ -248,7 +248,7 @@ class StudyHub(unittest.TestCase):
             self.ready(tab)
         p.evaluate("""() => {navigator.locks.request('hallweng-progress', () =>
           new Promise(resolve=>window.releaseLock=resolve))}""")
-        p.wait_for_function("typeof window.releaseLock==='function'")
+        wait_for_state(p, "typeof window.releaseLock==='function'")
         for tab,name in [(p,'math-functions'),(other,'math-quadratics')]:
             tab.goto(self.url+'#topic='+name)
             tab.wait_for_selector('.topic-heading')
@@ -259,7 +259,7 @@ class StudyHub(unittest.TestCase):
         p.evaluate("releaseLock()")
         other.wait_for_selector('#save-warning')
         p.wait_for_selector('#save-warning')
-        p.wait_for_function("Object.keys(localStorage).some(k=>k.startsWith('p001_recovery_'))")
+        wait_for_state(p, "Object.keys(localStorage).some(k=>k.startsWith('p001_recovery_'))")
         saved=p.evaluate("""Object.keys(localStorage).filter(k=>k==='p001_progress' ||
           k.startsWith('p001_recovery_')).map(k=>JSON.parse(localStorage[k]).lastTopic)""")
         self.assertCountEqual(saved,['math-functions','math-quadratics'])
@@ -269,15 +269,15 @@ class StudyHub(unittest.TestCase):
         for tab in (p,other):
             tab.goto(self.url+'#topic=math-functions')
             tab.wait_for_selector('.topic-heading')
-            tab.wait_for_function("!!localStorage.p001_checkpoint_v1")
+            wait_for_state(tab, "!!localStorage.p001_checkpoint_v1")
         p.click('#jump-quiz')
         other.locator('#reader .bookmark-toggle:visible').first.click()
-        other.wait_for_function("JSON.parse(localStorage.p001_bookmarks).topics.includes('math-functions')")
+        wait_for_state(other, "JSON.parse(localStorage.p001_bookmarks).topics.includes('math-functions')")
         for letter in 'BCADBACDCA':
             if p.is_visible('#next-assessment-batch'):
                 p.click('#next-assessment-batch')
             p.locator('.assessment-card:not([data-done])').first.locator('.quiz-choice').nth('ABCD'.index(letter)).click()
-        p.wait_for_function("""Object.keys(localStorage).some(k=>k.startsWith('p001_recovery_') &&
+        wait_for_state(p, """Object.keys(localStorage).some(k=>k.startsWith('p001_recovery_') &&
            JSON.parse(localStorage[k]).bestQuiz['math-functions']===100)""")
         p.close()
         other.close()
@@ -310,7 +310,7 @@ class StudyHub(unittest.TestCase):
         self.submit(old)
         self.submit({'lastTopic':None},False)
         other.goto(self.url+'#topic=math-quadratics')
-        other.wait_for_function("JSON.parse(localStorage.p001_progress).lastTopic==='math-quadratics'")
+        wait_for_state(other, "JSON.parse(localStorage.p001_progress).lastTopic==='math-quadratics'")
         p.click('#import-confirm')
         p.wait_for_selector('#import-error')
         p.click('#import-cancel')
@@ -320,7 +320,7 @@ class StudyHub(unittest.TestCase):
         p.once('dialog',lambda dialog:dialog.accept())
         self.menu()
         p.click('#undo-import')
-        p.wait_for_function("JSON.parse(localStorage.p001_progress).bestQuiz['math-functions']===82")
+        wait_for_state(p, "JSON.parse(localStorage.p001_progress).bestQuiz['math-functions']===82")
 
     def test_retry_preserves_first_attempt_and_due_review(self):
         p=self.p
@@ -329,7 +329,7 @@ class StudyHub(unittest.TestCase):
         first=p.locator('.assessment-card').first
         first.locator('.quiz-choice').first.click()
         row="JSON.parse(localStorage.p001_progress).mastery.items['general-math']?.['quote-mc-1']"
-        p.wait_for_function("!!"+row)
+        wait_for_state(p, "!!"+row)
         original=p.evaluate(row)
         self.assertEqual((original['attempts'],original['correct']),(1,0))
         first.locator('.retry-now').click()
@@ -344,7 +344,7 @@ class StudyHub(unittest.TestCase):
         self.assertTrue(p.is_visible('[data-resume]'))
         p.click('[data-due]')
         first.locator('.quiz-choice').nth(3).click()
-        p.wait_for_function(row+"?.attempts===2")
+        wait_for_state(p, row+"?.attempts===2")
         self.assertEqual(p.evaluate(row)['correct'],1)
         self.assertIsNone(p.evaluate("JSON.parse(localStorage.p001_progress).bestQuiz['general-math']"))
         self.assertLessEqual(p.evaluate("JSON.parse(localStorage.p001_progress).levels?.['general-math']?.quiz_easy?.unlocked||1"),1)
@@ -392,7 +392,7 @@ class StudyHub(unittest.TestCase):
                         self.assertFalse(card.locator('.retry-now').count())
                     card.locator('input').fill(str(answer).replace('-', '−'))
                     card.locator('input').press('Enter')
-            p.wait_for_function("""params=>JSON.parse(localStorage.p001_progress).levels?.[params.topic]
+            wait_for_state(p, """params=>JSON.parse(localStorage.p001_progress).levels?.[params.topic]
                 ?.['quiz_'+params.level]?.unlocked===2""",arg=dict(topic=topic, level=level))
             self.assertLessEqual(p.evaluate("document.documentElement.scrollWidth"),320)
             p.keyboard.press('Escape')
@@ -411,7 +411,7 @@ class StudyHub(unittest.TestCase):
             if p.is_visible('#next-assessment-batch'):
                 p.click('#next-assessment-batch')
             p.locator('.assessment-card:not([data-done])').first.locator('.quiz-choice').nth('ABCD'.index(letter)).click()
-        p.wait_for_function("JSON.parse(localStorage.p001_progress).bestQuiz['math-functions']===100")
+        wait_for_state(p, "JSON.parse(localStorage.p001_progress).bestQuiz['math-functions']===100")
         p.reload()
         p.wait_for_selector('.topic-heading')
         self.menu()
@@ -426,7 +426,7 @@ class StudyHub(unittest.TestCase):
         p=self.p
         p.add_init_script("Object.defineProperty(navigator,'locks',{value:undefined})")
         p.goto(self.url+'#topic=math-functions')
-        p.wait_for_function("!!localStorage.p001_progress")
+        wait_for_state(p, "!!localStorage.p001_progress")
         self.assertEqual(p.evaluate("JSON.parse(localStorage.p001_progress).lastTopic"),'math-functions')
 
     def test_all_lesson_files_and_booklet_headers(self):
@@ -467,7 +467,7 @@ class StudyHub(unittest.TestCase):
         p=self.p
         p.goto(self.url+'#topic=math-functions')
         p.locator('#reader .bookmark-toggle:visible').first.click()
-        p.wait_for_function("localStorage.p001_bookmarks && JSON.parse(localStorage.p001_bookmarks).topics.includes('math-functions')")
+        wait_for_state(p, "localStorage.p001_bookmarks && JSON.parse(localStorage.p001_bookmarks).topics.includes('math-functions')")
         p.reload()
         p.wait_for_selector('.topic-heading')
         self.assertEqual(p.locator('#reader .bookmark-toggle:visible').first.get_attribute('aria-pressed'),'true')
@@ -518,7 +518,7 @@ class StudyHub(unittest.TestCase):
         self.assertIn('Production Planning',p.inner_text('#load-warning'))
         self.ctx.set_offline(False)
         p.click('#load-warning button')
-        p.wait_for_function("document.title.includes('Production Planning')")
+        wait_for_state(p, "document.title.includes('Production Planning')")
         self.assertTrue(p.url.endswith('#topic=production-planning'))
 
     def test_retry_library(self):

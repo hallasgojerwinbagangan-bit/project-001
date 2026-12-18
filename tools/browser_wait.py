@@ -22,3 +22,15 @@ def wait_until_true(page, predicate, timeout=9000):
     }""", timeout)
     if ok is not True:
         raise AssertionError(f"Browser condition did not become true within {timeout} ms: {predicate}")
+
+
+def wait_for_state(page, expression, *, arg=None, timeout=9000):
+    """Poll trusted test expressions through the driver without requiring page eval."""
+    import json
+    # Some browser versions implement wait_for_function using a string eval.
+    # Keep script policy enforced in every context, including recovery tests.
+    predicate = """async () => {
+        const state = (""" + expression + """);
+        return Boolean(await (typeof state === 'function' ? state(""" + json.dumps(arg) + """) : state));
+    }"""
+    wait_until_true(page, predicate, timeout)

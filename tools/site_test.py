@@ -9,7 +9,7 @@ import unittest
 from urllib.parse import urlsplit
 
 from playwright.sync_api import sync_playwright
-from browser_wait import wait_until_true
+from browser_wait import wait_for_state, wait_until_true
 from release import legacy_downloads
 
 SITE = Path(os.environ.get("PAGES_DIR", "_site")).resolve()
@@ -30,6 +30,11 @@ class Pages(SimpleHTTPRequestHandler):
     def do_GET(self):
         path = urlsplit(self.path).path
         self.server.hits.append(path)
+        # Browser offline emulation can leave the service worker online.
+        # Fail the origin too, so an uncached request really cannot succeed.
+        if getattr(self.server, "unavailable", None) == path:
+            self.send_error(503)
+            return
         if self.server.later and path.startswith(PREFIX + "study-hub/"):
             name = path.removeprefix(PREFIX + "study-hub/") or "index.html"
             if name in ("index.html", "sw.js", "offline-map.js"):
@@ -115,6 +120,7 @@ class Site(unittest.TestCase):
 
     def setUp(self):
         self.server.later = False
+        self.server.unavailable = None
         self.server.hits = []
         self.server.broken = False
         self.ctx = self.browser.new_context(viewport={"width":390,"height":844}, reduced_motion="reduce")
@@ -136,6 +142,24 @@ class Site(unittest.TestCase):
         self.assertEqual(self.p.evaluate("window.polls"), 3)
         with self.assertRaisesRegex(AssertionError, "did not become true"):
             wait_until_true(self.p, "async()=>false", timeout=90)
+
+    def test_script_policy_and_referrer_on_both_pages(self):
+        for url in (self.home, self.hub + "#topic=programming"):
+            with self.subTest(url=url):
+                self.p.goto(url)
+                if url != self.home:
+                    self.p.wait_for_selector(".topic-heading")
+                self.assertEqual(self.p.locator('meta[name=referrer]').get_attribute("content"), "no-referrer")
+                self.p.evaluate("""() => {
+                  window.blockedDirectives = [];
+                  document.addEventListener('securitypolicyviolation', e => blockedDirectives.push(e.effectiveDirective));
+                  const probe = document.createElement('script');
+                  probe.textContent = 'window.unapprovedScriptRan = true';
+                  document.head.append(probe);
+                  probe.remove();
+                }""")
+                wait_for_state(self.p, "blockedDirectives.some(d => d.startsWith('script-src'))")
+                self.assertFalse(self.p.evaluate("!!window.unapprovedScriptRan"))
 
     def test_print_photo(self):
         # A new context for each screen avoids reusing a larger cached candidate.
@@ -304,7 +328,7 @@ class Site(unittest.TestCase):
         self.assertEqual(p.locator("header").bounding_box()["y"], 0)
         self.assertEqual(layers(), initial)
         p.emulate_media(reduced_motion="no-preference")
-        p.wait_for_function("document.querySelector('.press').style.getPropertyValue('--picture-y') !== ''")
+        wait_for_state(p, "document.querySelector('.press').style.getPropertyValue('--picture-y') !== ''")
         moved = layers()
         for before, after in zip(initial, moved):
             self.assertNotEqual(before, after)
@@ -451,7 +475,7 @@ class Site(unittest.TestCase):
                 self.assertLessEqual(p.evaluate("document.documentElement.scrollWidth"), width)
 
         p.set_viewport_size({"width": 390, "height": 844})
-        p.wait_for_function("document.querySelector('#sidebar').inert")
+        wait_for_state(p, "document.querySelector('#sidebar').inert")
         p.locator("#theme-toggle").click()
         trigger.click()
         p.mouse.click(3, 3)
@@ -601,7 +625,7 @@ class Site(unittest.TestCase):
         for width in (320, 390, 768, 820, 821, 1024, 1366, 1440):
             with self.subTest(width=width):
                 p.set_viewport_size({"width":width, "height":800})
-                p.wait_for_function("mobile => document.querySelector('#sidebar').inert === mobile", arg=width <= 820)
+                wait_for_state(p, "mobile => document.querySelector('#sidebar').inert === mobile", arg=width <= 820)
                 self.assertLessEqual(p.evaluate("document.documentElement.scrollWidth"), width)
                 self.assertGreaterEqual(p.locator("#bookshelf").bounding_box()["y"],
                                         p.locator("#topbar").bounding_box()["height"])
@@ -609,9 +633,9 @@ class Site(unittest.TestCase):
                 self.assertTrue(p.locator('#bookshelf').evaluate("""s => [...s.querySelectorAll('button')]
                     .every(b => !b.offsetWidth || b.offsetHeight >= 44 && b.offsetWidth >= 44)"""))
         p.locator('.bs-filters [data-turn="1"]').click()
-        p.wait_for_function("document.querySelector('.bs-chips').scrollLeft > 0")
+        wait_for_state(p, "document.querySelector('.bs-chips').scrollLeft > 0")
         p.locator('.bs-row [data-turn="1"]').first.click()
-        p.wait_for_function("document.querySelector('.bs-track').scrollLeft > 0")
+        wait_for_state(p, "document.querySelector('.bs-track').scrollLeft > 0")
         p.locator('.bs-row [data-browse="BSIE"]').click()
         self.assertTrue(p.locator('button[data-program="BSIE"]:focus').is_visible())
         p.locator("#bs-subject").select_option("Mathematics")
@@ -640,10 +664,10 @@ class Site(unittest.TestCase):
         p.set_viewport_size({"width":820,"height":800})
         p.locator("#menu-toggle").press("Enter")
         p.set_viewport_size({"width":821,"height":800})
-        p.wait_for_function("!document.querySelector('#main-content').inert")
+        wait_for_state(p, "!document.querySelector('#main-content').inert")
         p.locator("#drawer-close").focus()
         p.set_viewport_size({"width":820,"height":800})
-        p.wait_for_function("document.querySelector('#sidebar').inert")
+        wait_for_state(p, "document.querySelector('#sidebar').inert")
         self.assertEqual(p.evaluate("document.activeElement.id"),"menu-toggle")
         p.locator("#search-trigger").press("Enter")
         self.assertEqual(p.evaluate("document.activeElement.id"),"search-input")
@@ -667,14 +691,14 @@ class Site(unittest.TestCase):
                     tab.wait_for_selector("#reader[aria-busy=false]")
                 first.evaluate("""()=>{navigator.locks.request('hallweng-progress',
                     ()=>new Promise(resolve=>window.unlock=resolve))}""")
-                first.wait_for_function("typeof window.unlock==='function'")
+                wait_for_state(first, "typeof window.unlock==='function'")
                 for tab, lesson in ((first,"math-functions"),(other,"math-quadratics")):
                     tab.evaluate("id=>location.hash='topic='+id",lesson)
                     tab.wait_for_selector(".topic-heading")
                 wait_until_true(first, """async()=> (await navigator.locks.query()).pending
                     .filter(lock=>lock.name==='hallweng-progress').length===2""")
                 first.evaluate("unlock()")
-                first.wait_for_function("Object.keys(localStorage).some(k=>k.startsWith('p001_recovery_'))")
+                wait_for_state(first, "Object.keys(localStorage).some(k=>k.startsWith('p001_recovery_'))")
             finally:
                 context.close()
             context = start()
@@ -759,7 +783,7 @@ class Site(unittest.TestCase):
         for lesson in ("math-systems-linear", "business-intro-economics-scarcity-and-opportunity-cost"):
             p.goto(self.hub + "#topic=" + lesson)
             p.wait_for_selector(".topic-heading")
-            p.wait_for_function("id=>JSON.parse(localStorage.p001_checkpoint_v1||'null') && JSON.parse(localStorage.p001_progress).lastTopic===id", arg=lesson)
+            wait_for_state(p, "id=>JSON.parse(localStorage.p001_checkpoint_v1||'null') && JSON.parse(localStorage.p001_progress).lastTopic===id", arg=lesson)
             p.click("#home-btn")
             p.wait_for_url(self.home)
             p.locator(".primary").press("Enter")
@@ -882,15 +906,15 @@ class Site(unittest.TestCase):
         p = self.p
         p.goto(self.hub + "#topic=math-functions")
         p.wait_for_selector(".topic-heading")
-        p.wait_for_function("!!navigator.serviceWorker.controller")
+        wait_for_state(p, "!!navigator.serviceWorker.controller")
         wait_until_true(p, """async()=> (await caches.keys()).some(k=>k.endsWith(':lessons')) &&
           (await caches.match('content/math/01-functions.md',{ignoreSearch:true}))!==undefined""")
         self.assertTrue(all(path.startswith(PREFIX + "study-hub/") for path in self.server.hits))
         self.assertFalse(any(path.endswith(".pdf") for path in self.server.hits))
         self.assertEqual(p.evaluate("navigator.serviceWorker.ready.then(r=>r.scope)"), self.hub)
         p.locator("#reader .bookmark-toggle:visible").first.click()
-        p.wait_for_function("localStorage.p001_bookmarks && JSON.parse(localStorage.p001_bookmarks).topics.includes('math-functions')")
-        p.wait_for_function("document.querySelector('#network-status').textContent.includes('Lesson saved offline')")
+        wait_for_state(p, "localStorage.p001_bookmarks && JSON.parse(localStorage.p001_bookmarks).topics.includes('math-functions')")
+        wait_for_state(p, "document.querySelector('#network-status').textContent.includes('Lesson saved offline')")
         self.ctx.set_offline(True)
         p.wait_for_selector("#offline-lessons")
         p.click("#offline-lessons summary")
@@ -900,6 +924,7 @@ class Site(unittest.TestCase):
         p.wait_for_selector(".topic-heading")
         self.assertIn("Functions", p.title())
         self.assertTrue(p.evaluate("JSON.parse(localStorage.p001_bookmarks).topics.includes('math-functions')"))
+        self.server.unavailable = PREFIX + "study-hub/content/math/02-quadratics.md"
         p.evaluate("location.hash='topic=math-quadratics'")
         p.wait_for_selector("#load-warning:not(.hidden)")
         # The failed lesson should never replace the current lesson or its URL.
@@ -910,10 +935,11 @@ class Site(unittest.TestCase):
         if not p.locator("#offline-lessons").evaluate("el=>el.open"):
             p.click("#offline-lessons summary")
         p.wait_for_selector("#offline-lessons [data-topic=math-functions]")
+        self.server.unavailable = None
         self.ctx.set_offline(False)
         p.click("#load-warning button")
         p.wait_for_selector("#offline-lessons",state="hidden")
-        p.wait_for_function("document.title.includes('Quadratic')")
+        wait_for_state(p, "document.title.includes('Quadratic')")
         self.assertTrue(p.url.endswith("#topic=math-quadratics"))
         p.evaluate("""async()=>{
           const name=(await caches.keys()).find(n=>n.includes(':shell:'));
@@ -929,7 +955,7 @@ class Site(unittest.TestCase):
         p = self.p
         p.goto(self.hub)
         p.wait_for_selector(".minimal-landing")
-        p.wait_for_function("!!navigator.serviceWorker.controller")
+        wait_for_state(p, "!!navigator.serviceWorker.controller")
         self.server.broken = True
         result = p.evaluate("""async()=>{
           const reg=await navigator.serviceWorker.ready;
@@ -957,9 +983,9 @@ class Site(unittest.TestCase):
         p = self.p
         p.goto(self.hub + "#topic=math-functions")
         p.wait_for_selector(".topic-heading")
-        p.wait_for_function("!!navigator.serviceWorker.controller && !!document.documentElement.dataset.later")
+        wait_for_state(p, "!!navigator.serviceWorker.controller && !!document.documentElement.dataset.later")
         wait_until_true(p, "async()=>!!await caches.match('content/math/01-functions.md',{ignoreSearch:true})")
-        p.wait_for_function("!!localStorage.p001_checkpoint_v1")
+        wait_for_state(p, "!!localStorage.p001_checkpoint_v1")
         before = p.evaluate("localStorage.p001_checkpoint_v1")
         # Seed old publisher labels in a second lesson, plus a tampered lesson.
         # The unchanged functions lesson still exercises regular cache reuse.
