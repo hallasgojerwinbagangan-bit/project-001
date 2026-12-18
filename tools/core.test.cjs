@@ -69,3 +69,17 @@ test('Book distinguishes a missing PDF from an inconclusive response',()=>{
   for(const type of [null,'','text/html','application/pdfx','image/application/pdf'])assert.equal(state(200,type),'unconfirmed');
   assert.equal(state(200,'Application/PDF; version=1.7'),'available');
 });
+
+test('classroom terms lead to relevant lessons without exposing the alias list',()=>{
+  const list=catalog.map(meta=>({meta,searchFields:CatalogSearch.indexed(meta)}));
+  const search=q=>CatalogSearch.rankTopics(list,q,q.split(' '));
+  for(const query of ['gastos sa pagprint','printing cost','punsiyon','punsyon']){
+    const hit=search(query)[0];
+    assert.equal(hit.topic.meta.id,'math-functions');
+    assert.ok(!hit.snippet.includes('punsiyon'));
+  }
+  assert.equal(search('probabilidad')[0].topic.meta.id,'stats-probability-counting');
+  assert.deepEqual(search('algebra').map(x=>x.topic.meta.id).sort(),
+    ['math-functions','math-quadratics','math-systems-linear']);
+  assert.equal(search('matatag').length,0);
+});

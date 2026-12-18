@@ -373,7 +373,7 @@
 
     function indexed(entry) {
       const f=makeSearchFields(entry,'');
-      f.push({value:text(entry.keywords),weight:4},{value:list(entry.aliases).join(' '),weight:7},{value:text(entry.track),weight:3},{value:text(entry.id),weight:6});
+      f.push({value:text(entry.keywords),weight:4},{value:list(entry.aliases).join(' '),weight:7,alias:true},{value:text(entry.track),weight:3},{value:text(entry.id),weight:6});
       for(const field of f){
         field.lower=normalize(field.value);
         field.words=field.lower.split(' ');
@@ -412,7 +412,7 @@
           return [{topic,score:tokens.some(token=>matches[0].words.some(word=>editDistanceOne(token,word)))?0.9:0.5,snippet:snippet(topic.meta.summary,'')}];
         }
         const score = matches.reduce((sum, f) => sum + (f.lower.includes(normalized) ? f.weight * 2 : tokens.some(token => f.lower.includes(token)) ? f.weight : 0), 0);
-        const preview = matches.filter(f => f.lower.includes(normalized)).sort((a, b) => b.weight - a.weight).find(f => f.value !== topic.meta.title && f.value !== topic.meta.subject);
+        const preview = matches.filter(f => !f.alias && f.lower.includes(normalized)).sort((a, b) => b.weight - a.weight).find(f => f.value !== topic.meta.title && f.value !== topic.meta.subject);
         return [{ topic, score, snippet: snippet(preview?.value || topic.meta.summary || topic.body, normalized) }];
       }).sort((a, b) => b.score - a.score);
     }
@@ -613,7 +613,7 @@
     return;
   }
 
-  const RELEASE = 'kiteporch-20261218-review4';
+  const RELEASE = 'kiteporch-20261218-review5';
   const GUIDED_CASE_PILOT = false;
   const HOME_STARTER_ENABLED = false; // Independent opt-in, never enabled by a query parameter.
   if (document.documentElement.dataset.p001AppRelease === RELEASE) return;
@@ -1709,7 +1709,7 @@
     }
   }
 
-  const manifestHash='5a577088ff44afacda88fb0f8eab33f03a55cd3cda4a67b361881e7ca47ca1df';
+  const manifestHash='449c2997182b23ac5828f0911b39d3669cace74cae2b8e290757c9c4a185f0ef';
   const catalog=new Map(), transfers=new Map();
   let worker, serial=0, navigation=0, faults=0;
   function sendJob(entry,pdf=false) {
@@ -4039,7 +4039,7 @@
     const counts=[[lessons,'lesson'],[pillarHits,'workspace'],[actions,'command']];
     $('search-count').textContent=searchHits.length
       ? counts.map(([rows,label])=>`${rows.length} ${label}${rows.length===1?'':'s'}`).join(' · ')
-      : loaded?'No matches':'Loading lessons…';
+      : loaded?'No matches. Try a shorter term or the subject name.':'Loading lessons…';
     let index=0;
     res.innerHTML=counts.map(([rows,label])=>{
       if(!rows.length)return '';
