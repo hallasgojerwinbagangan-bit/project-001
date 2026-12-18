@@ -33,8 +33,33 @@ header{position:sticky;top:0;background:var(--bg);z-index:5}
 .links .short-name{display:none}
 .links>*:focus-visible{outline-offset:0}
 .links>*:active{background:var(--tint)}
+/* A miniature of the brand kite draws a string under the visible label. */
+.links>*>span{position:relative}
+.links>*>span::before,.links>*>span::after{
+ content:"";position:absolute;top:100%;height:10px;pointer-events:none;opacity:var(--flight,0);
+}
+.links>*>span::before{
+ left:0;right:5px;clip-path:inset(0 calc(100% - 100% * var(--flight,0)) 0 0);
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6 C30 -2 62 12 99 5' fill='none' stroke='%23b73b1b' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+}
+.links>*>span::after{
+ width:10px;left:calc((100% - 5px) * var(--flight,0) - 5px);
+ transform:rotate(calc(18deg + 42deg * var(--flight,0)));
+ clip-path:polygon(50% 0,100% 40%,50% 100%,0 40%);
+ background:conic-gradient(from 0deg at 50% 40%,#f4bf48 25%,#be4022 25% 50%,#172f3b 50% 75%,#ed7041 75%);
+}
+.links>*:is(:focus-visible,:active){--flight:1}
 @media(hover:hover){
- .links>*:hover{text-decoration:underline var(--accent) 2px;text-underline-offset:4px}
+ .links>*:hover{--flight:1}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .links>*>span::before,.links>*>span::after{
+  transition:clip-path .38s cubic-bezier(.22,.72,.26,1),left .38s cubic-bezier(.22,.72,.26,1),transform .38s ease,opacity .12s;
+ }
+}
+@media(forced-colors:active){
+ .links>*>span::before,.links>*>span::after{display:none}
+ .links>*:is(:hover,:focus-visible,:active){text-decoration:underline}
 }
 @media(forced-colors:active){
  .links>*{border:1px solid ButtonText}
