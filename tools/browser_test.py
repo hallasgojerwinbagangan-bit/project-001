@@ -166,7 +166,11 @@ class StudyHub(unittest.TestCase):
         self.assertIn('96%',p.text_content('#save-warning'))
         self.assertIn('71%',p.text_content('#save-warning'))
         p.once('dialog',lambda dialog: dialog.accept())
-        p.click('[data-keep="protected"]')
+        # Resolving a protected snapshot intentionally reloads after the
+        # storage transaction. Do not poll JavaScript in the outgoing page.
+        with p.expect_navigation(wait_until='domcontentloaded'):
+            p.click('[data-keep="protected"]')
+        self.ready()
         wait_for_state(p, "JSON.parse(localStorage.p001_progress).bestQuiz['math-functions']===96")
         p.reload()
         self.ready()
