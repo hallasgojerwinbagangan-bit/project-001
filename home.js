@@ -133,7 +133,7 @@ function setupHome() {
   byId('less').onclick = () => update(-1);
   byId('more').onclick = () => update(1);
   byId('less').hidden = byId('more').hidden = false;
-  byId('hint').textContent = 'Change the page count to see which part of the price stays the same.';
+  byId('hint').textContent = 'Try changing the page count.';
 
   const dialog = byId('panel');
   if (dialog.showModal) {

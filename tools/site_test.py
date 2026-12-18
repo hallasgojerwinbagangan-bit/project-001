@@ -231,6 +231,15 @@ class Site(unittest.TestCase):
         p.keyboard.press("Escape")
         self.assertTrue(p.locator("header [data-about]").evaluate("el => el === document.activeElement"))
 
+    def test_receipt_lesson_shortcut(self):
+        p = self.p
+        p.goto(self.home)
+        p.get_by_role("link", name="See how the price works").press("Enter")
+        p.wait_for_selector("#overview-section p")
+        self.assertEqual(p.url, self.hub + "#topic=math-functions")
+        p.go_back()
+        self.assertTrue(p.is_visible(".intro .primary"))
+
     def test_receipt_keyboard_and_home_roundtrip(self):
         p = self.p
         p.goto(self.home)
