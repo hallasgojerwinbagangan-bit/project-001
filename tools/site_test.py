@@ -369,6 +369,23 @@ class Site(unittest.TestCase):
         self.assertLessEqual(p.evaluate("document.documentElement.scrollWidth"), 320)
         self.assertEqual(p.evaluate("localStorage.length"), 0)
 
+    def test_booklets_without_javascript(self):
+        context = self.browser.new_context(java_script_enabled=False, viewport={"width":320,"height":740})
+        self.addCleanup(context.close)
+        page = context.new_page()
+        page.goto(self.home)
+        self.assertTrue(page.locator('a[href="./booklets.html"]').is_visible())
+        page.goto(self.hub)
+        page.get_by_role("link", name="Browse lesson PDFs by subject").click()
+        page.wait_for_url(self.home + 'booklets.html')
+        catalog = json.loads((SITE / "study-hub/topics.json").read_bytes())
+        links = page.locator('li a')
+        self.assertCountEqual(links.evaluate_all("links=>links.map(a=>a.getAttribute('href'))"),
+                              ['./study-hub/' + entry['pdf'] for entry in catalog])
+        self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), 320)
+        self.assertFalse(any(path.endswith('.pdf') for path in self.server.hits))
+        self.assertEqual(self.ctx.request.head(links.first.evaluate('a=>a.href')).status, 200)
+
     def test_without_home_script(self):
         self.ctx.route("**/home.js*", lambda route: route.abort())
         self.p.goto(self.home)

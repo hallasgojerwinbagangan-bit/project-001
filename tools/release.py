@@ -4,6 +4,7 @@ import hashlib
 import json
 import re
 import shutil
+from booklet_index import render as booklet_index
 from seal_assets import offline_map, policy, sealed
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -93,7 +94,9 @@ def check(online, destination, sync_legacy=False):
             raise ValueError(f"Unapproved pilot switch {switch}")
     if (ROOT / "offline-map.js").read_text() != offline_map(ROOT):
         raise ValueError("Stale offline release inventory")
-    home = set("""index.html home.css home.js icon.svg apple-touch-icon.png
+    if (REPO / "booklets.html").read_text(encoding="utf-8") != booklet_index(topics):
+        raise ValueError("Stale booklet index. Run python -B tools/booklet_index.py")
+    home = set("""booklets.html index.html home.css home.js icon.svg apple-touch-icon.png
         assets/print-cat-324.avif assets/print-cat-432.avif assets/print-cat-648.avif assets/print-cat.jpg
         fonts/manrope.woff2 fonts/spacegrotesk.woff2 fonts/italic.woff2
         fonts/manrope-OFL.txt fonts/spacegrotesk-OFL.txt fonts/newsreader-OFL.txt

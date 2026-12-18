@@ -157,7 +157,11 @@
 </head>
 <body>
   <div id="loading-hw" class="hw-loader" role="status" aria-label="Loading KitePorch"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" style="width:76px;height:76px;stroke:none" viewBox="0 0 64 64" aria-hidden="true"><path fill="#ed7041" d="M32 2 5 23H32Z"/><path fill="#f4bf48" d="M32 2 59 23H32Z"/><path fill="#172f3b" d="M5 23H32V52Z M31 49C33 57 27 57 21 58L21 62C31 61 36 57 33 49Z"/><path fill="#be4022" d="M59 23H32V52Z"/></svg></span><small>Preparing your workspace</small></div>
-  <noscript><style>#loading-hw{display:none!important}</style><p>Turn on JavaScript to open lessons and quizzes. Saved progress stays in this browser.</p></noscript>
+  <noscript>
+    <style>body{margin:2rem auto;padding:0 1rem;max-width:38rem;font:1.125rem/1.6 system-ui}body > :is(.topbar,.layout,.skip-link,#loading-hw,#progress-bar){display:none!important}</style>
+    <main><h1>KitePorch Study Hub</h1><p>Open the printable lessons without JavaScript. Turn on JavaScript for quizzes and progress tracking.</p>
+      <p><a href="../booklets.html">Browse lesson PDFs by subject</a></p><a href="../">KitePorch home</a></main>
+  </noscript>
   <a class="skip-link" href="#reader">Skip to reading area</a>
   <div id="progress-bar" role="progressbar" aria-label="Page scroll progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
   <header class="topbar" id="topbar">
@@ -215,7 +219,7 @@
     <button id="drawer-backdrop" class="drawer-backdrop hidden" type="button" tabindex="-1" aria-label="Close menu"></button>
     <main class="reader-wrap" id="main-content">
       <div class="connection-line" id="connection-line"><span id="network-status" class="network-pill" role="status">Checking connection</span><span id="network-detail"></span></div>
-      <div id="release-warning" class="hidden" role="alert"><span id="release-reason"></span> Check your connection and retry. Your saved progress is untouched. <button id="retry-release-assets" type="button">Reload website files</button></div>
+      <div id="release-warning" class="hidden" role="alert"><span id="release-reason"></span> Check your connection and retry. Your saved progress is untouched. <button id="retry-release-assets" type="button">Reload website files</button> <a href="../booklets.html">Browse lesson PDFs</a></div>
       <div id="save-warning" class="load-warning hidden" role="alert"></div>
       <details id="offline-lessons" class="load-warning" hidden><summary>Offline lessons</summary><div></div></details>
       <div id="load-warning" class="load-warning hidden" role="status"></div>
@@ -294,7 +298,6 @@
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
   <dialog class="modal hidden" id="exam-modal" aria-labelledby="exam-heading"><div class="modal-box"><div class="modal-heading"><h2 id="exam-heading">Mixed exam simulation</h2><button type="button" id="exam-close" aria-label="Close exam">×</button></div><div id="exam-body"></div></div></dialog>
   <dialog class="modal hidden" id="pack-modal" aria-labelledby="pack-heading"><div class="modal-box"><div class="modal-heading"><h2 id="pack-heading">Classroom study pack</h2><button id="pack-close" aria-label="Close">×</button></div><label>Paste a KitePorch pack code<textarea id="pack-code" rows="5" maxlength="200000"></textarea></label><p id="pack-error" role="alert"></p><button id="pack-submit" class="primary-btn">Open study group</button></div></dialog>
-  <noscript><p class="noscript">KitePorch needs JavaScript to load topics and run quizzes.</p></noscript>
   <!-- Keep the CSS fallback for browsers without Web Animations. -->
   <style>
     @keyframes hw-return-spin {from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
