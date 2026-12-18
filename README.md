@@ -6,7 +6,9 @@ A free, static study site for phones and desktop browsers. Try the sample print 
 
 - The homepage at `/project-001/` uses only its own HTML, CSS, JavaScript, icons and local fonts. The print order is a sample. It never places an order or stores a result.
 - Open `/project-001/study-hub/` directly or add it to your home screen. A shortcut to the old bare project address opens the new homepage. A link with a lesson, study pack, area or information fragment opens Study Hub when scripting is available.
-- See [the test record](VERIFICATION.md) for staging. Edit lessons and PDFs only in `study-hub/`. After sealing changes there, run `python -B tools/release.py --sync-legacy` and review the generated files. Both the branch and staged site retain the original download addresses. Verification rejects missing or different copies.
+- [Browse all 144 printable lessons](booklets.html) without JavaScript. Interactive tools and local progress require scripting.
+- See the [production review](https://github.com/hallasgojerwinbagangan-bit/project-001/blob/main/PRODUCTION_REVIEW.md), [research ledger](https://github.com/hallasgojerwinbagangan-bit/project-001/blob/main/RESEARCH_LEDGER.md) and [earlier test record](VERIFICATION.md).
+- Edit lessons and PDFs only in `study-hub/`. After approved catalog or lesson changes, regenerate the directory with `python -B tools/booklet_index.py`, update integrity data with `python -B tools/seal_assets.py` after checking the catalog hashes, and review the results of `python -B tools/release.py --sync-legacy`. The branch keeps a pinned older Programming download and its matching root catalog. Staging publishes current canonical bytes on both paths.
 
 ## Reading depth and limits
 
