@@ -262,10 +262,34 @@ class Site(unittest.TestCase):
         p.wait_for_selector(".minimal-landing")
         self.assertEqual(p.url, self.hub)
         self.assertTrue(p.is_hidden(".minimal-landing .back-to-site"))
-        p.locator("#sidebar .back-to-site").press("Enter")
+        p.locator("#home-btn").press("Enter")
         p.wait_for_url(self.home)
         p.wait_for_selector(".primary")
         self.assertFalse(p.evaluate("!!navigator.serviceWorker.controller"))
+
+    def test_study_sidebar_home_navigation(self):
+        p = self.p
+        for width in (320, 390, 1280):
+            with self.subTest(width=width):
+                p.set_viewport_size({"width": width, "height": 844})
+                p.goto(self.hub + "#pillar=academics")
+                self.ready()
+                self.assertTrue(p.get_by_role("button", name="Open Bookshelf").is_visible())
+                p.locator(".pillar-back[data-home]").press("Enter")
+                self.assertTrue(p.locator(".minimal-landing").is_visible())
+                p.locator('[data-pillar="academics"]').first.click()
+                if width <= 820:
+                    p.locator("#menu-toggle").click()
+                sidebar = p.locator("#sidebar")
+                self.assertTrue(sidebar.locator("#menu-bookmarks").is_visible())
+                self.assertTrue(sidebar.locator(".menu-utilities summary").is_visible())
+                self.assertEqual(sidebar.locator(".back-to-site").count(), 0)
+                self.assertLessEqual(p.evaluate("document.documentElement.scrollWidth"), width)
+                if width <= 820:
+                    p.locator("#drawer-close").press("Enter")
+                p.locator("#home-btn").press("Enter")
+                p.wait_for_url(self.home)
+                self.assertTrue(p.locator(".primary").is_visible())
 
     def test_sticky_header_and_motion_preference(self):
         p = self.p
