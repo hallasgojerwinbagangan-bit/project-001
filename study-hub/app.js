@@ -613,7 +613,7 @@
     return;
   }
 
-  const RELEASE = 'kiteporch-20261218-review10';
+  const RELEASE = 'kiteporch-20261218-review11';
   const GUIDED_CASE_PILOT = false;
   const HOME_STARTER_ENABLED = false; // Independent opt-in, never enabled by a query parameter.
   if (document.documentElement.dataset.p001AppRelease === RELEASE) return;
@@ -1698,7 +1698,7 @@
     if (retry) {
       const b = document.createElement('button');
       b.type = 'button'; b.textContent = 'Retry loading';
-      if (!window.jsyaml?.load || !window.marked?.parse) {
+      if (!window.kiteporchReader) {
         b.textContent = 'Reload page';
         b.addEventListener('click', () => location.reload());
       } else if (typeof retry === 'function') {
@@ -1770,7 +1770,8 @@
     if(t.ready)return Promise.resolve(t);
     if(!t.pending)t.pending=new Promise((resolve,reject)=>{
       const run=async()=>{
-        const e=t.entry, raw=await fetchLesson(e);
+        const e=t.entry;
+        const [raw] = await Promise.all([fetchLesson(e), window.kiteporchReader()]);
         const parsed=parseTopicFile(raw,e.path,e);
         if(parsed.meta.title!==e.title||parsed.meta.subject!==e.subject||parsed.meta.version!==e.version||
            measured(parsed)!==measured(t))throw Error('Lesson metadata differs from catalog');
@@ -2102,12 +2103,18 @@
     $('reader').setAttribute('aria-busy','true');
     showWarning('');
     try {
-      if(!window.jsyaml?.load||!window.marked?.parse)throw Error('Required script unavailable. Check your connection.');
       let raw;
       for(let attempt=0;attempt<2;attempt++){
         try{
           const url = 'topics.json?v='+RELEASE+(attempt?'&reload='+Date.now():'');
-          raw=await (await fetchChecked(url, attempt ? 'no-store' : 'no-cache')).text();
+          if (!attempt && window.kiteporchCatalog) {
+            const pending = window.kiteporchCatalog;
+            delete window.kiteporchCatalog;
+            raw = await pending;
+            if (raw === null) throw Error('Catalog download failed');
+          } else {
+            raw=await (await fetchChecked(url, attempt ? 'no-store' : 'no-cache')).text();
+          }
           if(await digest(raw)!==manifestHash){
             const error = Error('Manifest mismatch. Refresh after the full release is deployed.');
             error.name = 'ManifestMismatch';

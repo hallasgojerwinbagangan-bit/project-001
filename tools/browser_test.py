@@ -521,6 +521,21 @@ class StudyHub(unittest.TestCase):
         wait_for_state(p, "document.title.includes('Production Planning')")
         self.assertTrue(p.url.endswith('#topic=production-planning'))
 
+    def test_catalog_defers_parsers_and_recovers_on_first_use(self):
+        p = self.p
+        p.goto(self.url)
+        self.ready()
+        self.assertFalse(any('/vendor/' in url for url in self.server.requests))
+        self.assertEqual(sum('topics.json?' in url for url in self.server.requests), 1)
+        self.server.failures['/project-001/study-hub/vendor/marked-12.0.2.min.js'] = 'corrupt'
+        p.evaluate("location.hash='topic=programming'")
+        p.wait_for_selector('#load-warning button')
+        self.assertIn('marked', p.inner_text('#load-warning'))
+        p.click('#load-warning button')
+        p.wait_for_selector('.body-content h2')
+        self.assertIn('Programming', p.title())
+        self.assertTrue(any('marked-' in url and 'retry=' in url for url in self.server.requests))
+
     def test_retry_library(self):
         self.retry_case('vendor/js-yaml-4.3.3.min.js','corrupt')
 

@@ -1,6 +1,6 @@
 @font-face{font-family:manrope;font-weight:400 800;font-style:normal;font-display:swap;src:url('./fonts/manrope.woff2') format('woff2')}
-@font-face{font-family:spacegrotesk;font-weight:400 700;font-style:normal;font-display:swap;src:url('./fonts/spacegrotesk.woff2') format('woff2')}
-@font-face{font-family:italic;font-weight:500;font-style:italic;font-display:swap;src:url('./fonts/italic.woff2') format('woff2')}
+@font-face{font-family:spacegrotesk;font-weight:400 700;font-style:normal;font-display:swap;src:url('./fonts/home-display.woff2') format('woff2')}
+@font-face{font-family:italic;font-weight:500;font-style:italic;font-display:swap;src:url('./fonts/home-italic.woff2') format('woff2')}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{font-family:manrope,Arial,sans-serif}

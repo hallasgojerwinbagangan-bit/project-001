@@ -144,11 +144,14 @@ class Site(unittest.TestCase):
             wait_until_true(self.p, "async()=>false", timeout=90)
 
     def test_script_policy_and_referrer_on_both_pages(self):
+        self.p.add_init_script("""window.violations = [];
+          document.addEventListener('securitypolicyviolation', e => violations.push(e.effectiveDirective))""")
         for url in (self.home, self.hub + "#topic=programming"):
             with self.subTest(url=url):
                 self.p.goto(url)
                 if url != self.home:
                     self.p.wait_for_selector(".topic-heading")
+                self.assertEqual(self.p.evaluate("violations"), [])
                 self.assertEqual(self.p.locator('meta[name=referrer]').get_attribute("content"), "no-referrer")
                 self.p.evaluate("""() => {
                   window.blockedDirectives = [];

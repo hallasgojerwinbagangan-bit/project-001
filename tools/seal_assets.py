@@ -20,6 +20,9 @@ def policy(html):
         "form-action 'none'", "script-src 'self'" + "".join(" " + h for h in hashes),
         "script-src-attr 'none'", "style-src 'self' 'unsafe-inline'", "worker-src 'self'"
     ]
+    if not scripts:
+        # The homepage uses CSS-embedded artwork. Keep data URLs image-only.
+        directives.append("img-src 'self' data:")
     tag = '<meta http-equiv="Content-Security-Policy" content="' + "; ".join(directives) + '">'
     result, count = re.subn(r'<meta http-equiv="Content-Security-Policy" content="[^"]*">', tag, html)
     if count != 1 or result.index(tag) > result.index("<script"):

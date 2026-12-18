@@ -105,6 +105,8 @@ def check(online, destination, sync_legacy=False):
         if online:
             check_advisories(pkg, version)
         names.add(name)
+    # Home-only fixed lettering. Keep these separate from the Hub font inventory.
+    home.update({"fonts/home-italic.woff2", "fonts/home-display.woff2"})
     # The only source of truth is the nested folder. Publish legacy direct
     # paths for existing downloads, bookmarks and already running old tabs.
     inventory = {name: REPO / name for name in home}

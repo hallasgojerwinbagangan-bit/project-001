@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-h7THylIUHLaaU/LLSPWCR6+pU0q/luqIKhMeNNgg0mY=' 'sha256-qWmZxEbpSw/2IH+qS0h9/waIl2BclxdHigPBfZwCrKk=' 'sha256-Hh0koiGjZ2o7NPQYJVg6WLOYh4ONYbu8wqch0dIfMsw='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; worker-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-h7THylIUHLaaU/LLSPWCR6+pU0q/luqIKhMeNNgg0mY=' 'sha256-2qsESFlBPzPR7FiiMnn82iOpwXl/3LCfgRxaFvGuo2o=' 'sha256-Hh0koiGjZ2o7NPQYJVg6WLOYh4ONYbu8wqch0dIfMsw='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; worker-src 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="KitePorch Study Hub offers free lessons for school, skills and business. No account needed.">
   <meta name="color-scheme" content="light">
@@ -20,19 +20,29 @@
     /* The fallback page and final reader use different header heights. Only
        expose the requested view once its layout is available. */
     html[data-starting] body > :is(.topbar,.layout,.skip-link,#progress-bar){visibility:hidden}
-    html[data-starting] #loading-hw{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+    html[data-starting] #loading-hw{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:var(--bg,#faf9f3);color:var(--accent,#1b513f);font:500 16px manrope,Arial,sans-serif}
+    #loading-hw span{display:grid;place-items:center;padding:0;width:76px;height:76px}
+    #loading-hw small{font:500 13px/20px Arial,sans-serif}
   </style>
   <style>.academic-workspace .level-heading {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}</style>
   <template id="release-files">
-    <link rel="stylesheet" href="./style.css?v=kiteporch-20261218-review10" integrity="sha384-LuwYxzeaTycPfjzf4a3Fc3MsMiXuM/WoxJcmMIYYoHtStZP47NJFNcPD3YQmEuU/">
+    <link rel="stylesheet" href="./style.css?v=kiteporch-20261218-review11" integrity="sha384-YoLwhFNVKjTp879H76+teVrZ4miSUusPas5zdP9gTgGPrneP/f9f4tBlfQRkAf4G">
     <script defer src="./vendor/js-yaml-4.3.3.min.js" integrity="sha384-ZEeSHfvJKG+PnrXFTi/PguKM6OSYNByT/g9YWQe5tTK8InaSetTpbVDP2PKxm90p"></script>
     <script defer src="./vendor/marked-12.0.2.min.js" integrity="sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi"></script>
-    <script defer src="./app.js?v=kiteporch-20261218-review10" integrity="sha384-qPj2GRi1FMVJPUM5vE1ntDlOEu2pjgV4YxVwaw3KehkewbraP1YFr92+PTZl+5Ox"></script>
+    <script defer src="./app.js?v=kiteporch-20261218-review11" integrity="sha384-U3CKVOiQX8JcSYlZ6iQB0wtAjkUOrckWQxt1fMJoUWHy8z+lDqI1WAcuMYSvfbao"></script>
   </template>
   <script>
     (() => {
       document.documentElement.dataset.starting = '';
-      const expected = 'kiteporch-20261218-review10';
+      const expected = 'kiteporch-20261218-review11';
+      // This public catalog is needed by every route. Overlap the first
+      // transfer with script loading. Only the app may validate and use it.
+      const controller = new AbortController();
+      const cutoff = setTimeout(() => controller.abort(), 12000);
+      window.kiteporchCatalog = fetch('topics.json?v=' + expected, {
+        signal: controller.signal, cache: 'no-cache', redirect: 'error'
+      }).then(response => response.ok ? response.text() : null)
+        .catch(() => null).finally(() => clearTimeout(cutoff));
       const url = new URL(location.href);
       const retry = url.searchParams.get('release-retry');
       // Reuse a verified replacement through ordinary reloads. A new release
@@ -48,7 +58,7 @@
       if (retry) counter = Math.max(counter+1, /^[0-9]{1,8}$/.test(retry) ? Number(retry) : 1);
       const domReady = new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve, {once:true}));
       const files = document.getElementById('release-files').content.children;
-      // The template is inert. Start all four transfers together, using fresh
+      // The template is inert. Load only the assets in use, using fresh
       // asset URLs on explicit retry. Never accept code with different bytes.
       function load(source) {
         return new Promise((resolve, reject) => {
@@ -59,7 +69,7 @@
           if (counter) path.searchParams.set('retry',counter);
           if (css) {
             file.rel = 'stylesheet';
-            file.setAttribute('blocking','render');
+            // The inline loading state can paint while the sheet downloads.
           } else file.async = false;
           file.integrity = source.integrity;
           file.onload = resolve;
@@ -72,11 +82,33 @@
       const deadline = new Promise((_, reject) => {
         timer = setTimeout(() => reject(new Error('Loading took too long.')),15000);
       });
-      Promise.race([Promise.all([domReady,...Array.from(files,load)]),deadline]).then(() => {
+      const library = Array.from(files).filter(el => el.getAttribute('src')?.startsWith('./vendor/'));
+      const shell = Array.from(files).filter(el => !library.includes(el));
+      let tools;
+      window.kiteporchReader = () => {
+        if (!tools) {
+          let expiry;
+          const limit = new Promise((_, reject) => {
+            expiry = setTimeout(() => reject(Error('Reading tools timed out.')), 15000);
+          });
+          tools = Promise.race([Promise.all(library.map(load)), limit]).then(() => {
+            if (!window.jsyaml?.load || !window.marked?.parse) throw Error('A reading tool did not start.');
+          }).catch(error => {
+            tools = null;
+            counter++;
+            throw error;
+          }).finally(() => clearTimeout(expiry));
+        }
+        return tools;
+      };
+      // Preserve startup recovery on deep links. Plain catalog visits need
+      // neither parser until the student actually chooses a lesson.
+      const ready = [domReady, ...shell.map(load)];
+      if (location.hash || retry) ready.push(window.kiteporchReader());
+      Promise.race([Promise.all(ready),deadline]).then(() => {
         const root = document.documentElement;
         if (getComputedStyle(root).getPropertyValue('--p001-release').trim() !== expected ||
             root.dataset.p001AppRelease !== expected) throw new Error('These website files are from different releases.');
-        if (!window.jsyaml?.load || !window.marked?.parse) throw new Error('A reading tool did not start.');
         if (retry) {
           const current = new URL(location.href);
           current.searchParams.delete('release-retry');
