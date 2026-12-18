@@ -2644,6 +2644,18 @@
       nav.innerHTML = '<p class="workspace-hint">Choose a pillar to open its workspace.</p>';
       renderMenu(nav); return;
     }
+    if (baseView === 'topic' && state.currentId) {
+      const current = topicById(state.currentId);
+      if (current) {
+        const topics = state.topics.filter(t => pillarOf(t) === activePillar && t.meta.subject === current.meta.subject)
+          .sort((a,b) => (a.order || 0) - (b.order || 0) || a.meta.title.localeCompare(b.meta.title));
+        nav.innerHTML = `<button type="button" class="back-shelf" data-lesson-shelf>← Back to Bookshelf</button>
+          <h3 class="book-list-title">${esc(displaySubject(current.meta.subject))}</h3><div id="book-topic-list"></div>`;
+        renderBookRows(topics);
+        renderMenu(nav);
+        return;
+      }
+    }
     if (selecting) {
       nav.replaceChildren();
       renderMenu(nav); return;
@@ -4323,6 +4335,11 @@
       else if (e.target.closest('[data-section]')) jumpSection(e.target.closest('[data-section]').dataset.section);
       else if (pillar && !pillar.disabled) { openPillar(pillar.dataset.pillar); }
       else if (e.target.closest('button[data-pillar]')) openPillar(e.target.closest('button[data-pillar]').dataset.pillar);
+      else if (e.target.closest('[data-lesson-shelf]')) {
+        const pillar = activePillar;
+        openPillar(pillar);
+        if (pillar === 'academics') Bookshelf.enter();
+      }
       else if (e.target.closest('[data-home]')) goHome();
       else if (e.target.closest('#home-context')) openStudyLevels($('home-context'));
       else if (e.target.closest('#home-shelf')) Bookshelf.enter();
