@@ -613,7 +613,7 @@
     return;
   }
 
-  const RELEASE = 'kiteporch-20261218-review9';
+  const RELEASE = 'kiteporch-20261218-review10';
   const GUIDED_CASE_PILOT = false;
   const HOME_STARTER_ENABLED = false; // Independent opt-in, never enabled by a query parameter.
   if (document.documentElement.dataset.p001AppRelease === RELEASE) return;
@@ -2525,7 +2525,7 @@
     }
     renderSidebar();
     $('sidebar').scrollTop = 0;
-    if (focus) (view === 'menu' || view === 'library' ? $('shelf-stage') || $('menu-review') : $('back-menu'))?.focus({preventScroll:true});
+    if (focus) (view === 'menu' || view === 'library' ? $('shelf-stage') || $('menu-review') || $('menu-bookmarks') : $('back-menu'))?.focus({preventScroll:true});
   }
 
   function renderMenu(nav) {
@@ -2632,13 +2632,20 @@
     const panelTitle = panelView === 'review' ? 'Review Plan' : panelView === 'bookmarks' ? 'Bookmarks' : neutral ? 'Study space' : PILLAR_INFO[activePillar].title;
     $('panel-title').textContent = panelTitle;
     $('panel-eyebrow').textContent = panelView === 'review' ? 'LOCAL PRACTICE' : panelView === 'bookmarks' ? 'SAVED FOR LATER' : academic ? 'YOUR LIBRARY' : neutral ? 'KitePorch' : 'YOUR WORKSPACE';
+    // The category landing already owns book discovery. Keep its sidebar for
+    // study tools; the opened bookshelf and lesson reader keep their navigation.
+    const selecting = workspacePillar() && !activePack && !Bookshelf.isOpen() && !$('sidebar').classList.contains('bs-drawer');
     const count = $('library-count');
-    count.classList.toggle('hidden', !academic || !['menu','library'].includes(panelView));
+    count.classList.toggle('hidden', selecting || !academic || !['menu','library'].includes(panelView));
     if (!academic) count.textContent = '';
     if (panelView === 'review') { renderQueue(nav); return; }
     if (panelView === 'bookmarks') { renderBookmarks(nav); return; }
     if (neutral) {
       nav.innerHTML = '<p class="workspace-hint">Choose a pillar to open its workspace.</p>';
+      renderMenu(nav); return;
+    }
+    if (selecting) {
+      nav.replaceChildren();
       renderMenu(nav); return;
     }
     if (!academic) {
@@ -2662,6 +2669,7 @@
       return;
     }
     if (Bookshelf.sidebar(nav,groups)) return;
+    if ($('sidebar').classList.contains('bs-drawer')) { Bookshelf.schoolSidebar(nav); return; }
     const index = groups.findIndex(([subject]) => subject === activeBook);
     const flat = nativeShelf();
     const flatDesktop = !mobile.matches && flatShelf();
@@ -3558,26 +3566,30 @@
       }
       return false;
     }
+    function schoolSidebar(nav) {
+      nav.innerHTML = `<div class="bs-view bs-school">
+          <div id="shelf-stage" tabindex="-1">${feature(null)}</div>${sections(null,false)}</div>`;
+      renderMenu(nav);
+      watch(nav);
+    }
+
     function enter() {
+      if (!loaded) return;
       // The two school levels keep their mobile drawer and its original
       // close/focus behavior. No college program filters apply to these rows.
       if (!college() && mobile.matches) {
         showHomePanel();
         $('sidebar').classList.add('bs-drawer');
-        const nav = $('topic-nav');
-        nav.innerHTML = `<div class="bs-view bs-school">
-          <div id="shelf-stage" tabindex="-1">${feature(null)}</div>${sections(null,false)}</div>`;
-        renderMenu(nav);
-        watch(nav);
-        $('shelf-stage').focus({preventScroll:true});
+        renderSidebar();
+        ($('shelf-stage') || $('drawer-close')).focus({preventScroll:true});
       } else open();
     }
-    return {isOpen, open, enter, sidebar, handle, selected, update};
+    return {isOpen, open, enter, sidebar, schoolSidebar, handle, selected, update};
   })();
 
   function exploreAcademics() {
     if (activePillar !== 'academics' || workspacePillar() !== 'academics') openPillar('academics', {focus:false});
-    showHomePanel();
+    Bookshelf.enter();
   }
 
   function animateBrand(button, animations) {

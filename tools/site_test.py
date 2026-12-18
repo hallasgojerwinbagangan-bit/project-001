@@ -440,6 +440,13 @@ class Site(unittest.TestCase):
         p.locator("#home-shelf").click()
         p.wait_for_selector("#shelf-stage")
         self.assertEqual(p.inner_text("#library-count"), "49 of 81 topics · Senior High")
+        p.locator("#menu-bookmarks").click()
+        p.locator("#back-menu").click()
+        self.assertTrue(p.locator(".bs-school").is_visible())
+        self.assertEqual(p.locator("#book-prev,#open-book").count(), 0)
+        p.locator("#drawer-close").click()
+        p.locator("#menu-toggle").click()
+        self.assertEqual(p.locator("#shelf-stage,#open-book").count(), 0)
         p.locator("#drawer-close").click()
         p.reload()
         self.ready()
@@ -457,6 +464,57 @@ class Site(unittest.TestCase):
         p.goto(self.hub + "#pillar=academics")
         trigger.wait_for()
         self.assertEqual(p.inner_text("#level-summary"), "16 of 81 topics")
+
+    def test_category_selection_has_one_book_entry(self):
+        p = self.p
+        duplicate = "#shelf-stage,#book-prev,#book-next,.shelf-dots,#open-book,.shelf-hint,.workspace-sidebar-plan"
+        for width in (320, 390, 1366):
+            p.set_viewport_size({"width": width, "height": 844})
+            for pillar in ("academics", "skills", "business"):
+                with self.subTest(width=width, pillar=pillar):
+                    p.goto(self.hub + "#pillar=" + pillar)
+                    self.ready()
+                    if width <= 820:
+                        p.locator("#menu-toggle").click()
+                    nav = p.locator("#topic-nav")
+                    self.assertEqual(nav.locator(duplicate).count(), 0)
+                    self.assertFalse(p.locator("#library-count").is_visible())
+                    self.assertTrue(nav.locator("#menu-bookmarks").is_visible())
+                    self.assertTrue(p.locator(".menu-utilities summary").is_visible())
+                    self.assertEqual(nav.locator("#menu-review").count(), int(pillar == "academics"))
+                    nav.locator("#menu-bookmarks").click()
+                    nav.locator("#back-menu").press("Enter")
+                    self.assertEqual(nav.locator(duplicate).count(), 0)
+                    self.assertTrue(nav.locator("#menu-review:focus,#menu-bookmarks:focus").is_visible())
+                    if pillar == "academics":
+                        nav.locator("#menu-review").click()
+                        nav.locator("#back-menu").click()
+                        self.assertEqual(nav.locator(duplicate).count(), 0)
+                    if width <= 820:
+                        p.locator("#drawer-close").click()
+                    self.assertLessEqual(p.evaluate("document.documentElement.scrollWidth"), width)
+                    if pillar == "academics":
+                        p.locator("#home-shelf").click()
+                        p.wait_for_selector("#bookshelf")
+                        p.locator("#bookshelf .bs-item[data-topic=programming]").first.click()
+                        p.wait_for_selector(".topic-heading")
+                        self.assertTrue(p.url.endswith("#topic=programming"))
+                        if width <= 820:
+                            p.locator("#menu-toggle").click()
+                        # Lesson navigation is not the selection screen.
+                        p.locator("#topic-nav #open-book").click()
+                        p.wait_for_selector("#book-topic-list [data-topic]")
+                    else:
+                        group = p.locator("#reader .reading-group").first
+                        group.locator("summary").click()
+                        lesson = group.locator("[data-topic]").first
+                        lesson_id = lesson.get_attribute("data-topic")
+                        lesson.click()
+                        p.wait_for_selector(".topic-heading")
+                        self.assertTrue(p.url.endswith("#topic=" + lesson_id))
+                        if width <= 820:
+                            p.locator("#menu-toggle").click()
+                        self.assertTrue(nav.locator(".workspace-sidebar-plan .reading-group[open]").is_visible())
 
     def test_college_bookshelf_catalog_and_history(self):
         p = self.p
