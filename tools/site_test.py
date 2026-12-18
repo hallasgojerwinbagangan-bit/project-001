@@ -537,7 +537,9 @@ class Site(unittest.TestCase):
                     self.assertEqual(nav.locator("[aria-current=page][data-topic]").get_attribute("data-topic"), lesson_id)
                     self.assertTrue(nav.locator("#menu-bookmarks").is_visible())
                     nav.locator("[data-lesson-shelf]").press("Enter")
-                    self.assertTrue(p.url.endswith("#pillar=" + pillar))
+                    self.assertEqual(p.url.split("#", 1)[1].split("&", 1)[0], "pillar=" + pillar)
+                    if width <= 820 and not p.locator("#drawer-close").is_visible():
+                        p.locator("#menu-toggle").click()
                     self.assertEqual(nav.locator("[data-lesson-shelf]").count(), 0)
 
     def test_college_bookshelf_catalog_and_history(self):
