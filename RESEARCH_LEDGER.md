@@ -1,6 +1,6 @@
 # KitePorch research ledger
 
-107 distinct papers. Checked 18 December 2026. Each linked article page or abstract record was opened. Bibliographic data comes from the publisher's byline and citation fields or the arXiv record. Journal years use the cited volume where supplied. An arXiv entry identifies the deposited version only, with no assumption of peer review. Conference names and journal abbreviations follow the sources. Some metadata lists family name first. Each paper appears once.
+108 distinct papers. Checked 18 December 2026. Each linked article page or abstract record was opened. Bibliographic data comes from the publisher's byline and citation fields or the arXiv record. Journal years use the cited volume where supplied. An arXiv entry identifies the deposited version only, with no assumption of peer review. Conference names and journal abbreviations follow the sources. Some metadata lists family name first. Each paper appears once.
 
 The middle column summarizes the paper. The right column is a local engineering or teaching decision, including constraints on what to preserve and what to test. Findings in other tasks or populations are analogies with limits. None establishes a particular CSS value or a learning gain here. Local results and release conditions are recorded in [the review](PRODUCTION_REVIEW.md).
 
@@ -32,6 +32,7 @@ The middle column summarizes the paper. The right column is a local engineering 
 | **T04** [An Empirical Analysis of UI-based Flaky Tests](https://arxiv.org/abs/2103.02669)<br>Romano, Alan · Song, Zihe · Grandhi, Sampath · Yang, Wei · Wang, Weihang<br>arXiv (preprint), 2021 | UI flakiness had multiple root causes and distinct repair strategies. | Isolate tests in disposable contexts and reset simulated server failures between cases. |
 | **T05** [Semantics-based Automated Web Testing](https://arxiv.org/abs/1508.03905)<br>Guo, Hai-Feng · Ouyang, Qing · Siy, Harvey<br>arXiv (preprint), 2015 | Semantic constraints supported generation and reduction of meaningful web test cases. | Test a structurally valid empty topic separately from an invalid or missing file. |
 | **T06** [Fragment-Based Test Generation For Web Apps](https://arxiv.org/abs/2110.14043)<br>Yandrapally, Rahulkrishna · Mesbah, Ali<br>arXiv (preprint), 2021 | Fragment-level comparisons detected visible changes despite varying application state. | Assert on the visible reader, previous title, location and retry action independently. |
+| **T07** [Practical AJAX Race Detection for JavaScript Web Applications](https://2018.fseconference.org/details/fse-2018-research-papers/29/Practical-AJAX-Race-Detection-for-JavaScript-Web-Applications)<br>Christoffer Quist Adamsen · Anders Møller · Saba Alimadadi · Frank Tip<br>ESEC/FSE, 2018 | Controlling event order exposed harmful races that ordinary executions can miss. | Apply the test method to storage. Queue two saves, delay one tab's reads and require separate recoverable sessions. The reproduced overwrite motivates reserving the save before comparing local state. |
 
 ## Load time, transfer and caching
 

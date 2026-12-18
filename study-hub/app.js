@@ -1643,15 +1643,19 @@
   }
   function saveProgress() {
     dirty=true;
-    if (pendingWrite) return pendingWrite;
+    // A new edit can arrive between the previous commit and lock release.
+    if (pendingWrite) return pendingWrite.then(ok=>ok && dirty ? saveProgress() : ok);
     if (blocked) {
       if (baseline) return Promise.resolve(pauseSaving(blocked));
       // Unreadable data must stay byte-for-byte intact. Keep new work available separately.
       showSaveWarning();
       return Promise.resolve(false);
     }
-    pendingWrite=exclusive(()=>{
-      if (!samePair(storedPair(),baseline)) return pauseSaving(conflict);
+    // Reserve the save before queuing for the shared progress lock. A second
+    // tab can still see stale localStorage when that lock changes hands.
+    // If saves overlap, keep the other tab separate regardless of its reads.
+    const commit=reserved=>exclusive(()=>{
+      if (!reserved || !samePair(storedPair(),baseline)) return pauseSaving(conflict);
       const raw=snapshot();
       storeImport(records,raw,bookmarks,null,true,baseline);
       baseline=[raw,JSON.stringify(bookmarks),raw];
@@ -1659,7 +1663,11 @@
       revision++;
       storage.remove(recoveryKey);
       return true;
-    }).catch(()=>pauseSaving(unavailable)).finally(()=>{pendingWrite=null;});
+    });
+    const write=navigator.locks?.request
+      ? navigator.locks.request('hallweng-save-intent',{ifAvailable:true},commit)
+      : commit(true);
+    pendingWrite=write.catch(()=>pauseSaving(unavailable)).finally(()=>{pendingWrite=null;});
     return pendingWrite;
   }
   function exportProgress() {

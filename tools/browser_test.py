@@ -246,10 +246,30 @@ class StudyHub(unittest.TestCase):
         self.assertIsNone(p.evaluate("localStorage.getItem('p001_progress')"))
 
     def test_simultaneous_writes_keep_both_sessions(self):
+        self.check_competing_tabs(stale=False)
+
+    def test_competing_tab_with_delayed_storage_updates(self):
+        self.check_competing_tabs(stale=True)
+
+    def check_competing_tabs(self, stale):
         p,other=self.p,self.ctx.new_page()
         for tab in (p,other):
             tab.goto(self.url)
             self.ready(tab)
+        if stale:
+            # Model a second renderer that still sees the initial empty records
+            # until it writes each key. Never hide the underlying stored result.
+            other.evaluate("""() => {
+              const proto = Storage.prototype, get = proto.getItem, set = proto.setItem;
+              const stale = new Set(['p001_progress', 'p001_bookmarks', 'p001_checkpoint_v1']);
+              proto.getItem = function(k) {
+                return this === localStorage && stale.has(k) ? null : get.call(this, k);
+              };
+              proto.setItem = function(k, v) {
+                if (this === localStorage) stale.delete(k);
+                return set.call(this, k, v);
+              };
+            }""")
         p.evaluate("""() => {navigator.locks.request('hallweng-progress', () =>
           new Promise(resolve=>window.releaseLock=resolve))}""")
         wait_for_state(p, "typeof window.releaseLock==='function'")
@@ -261,6 +281,10 @@ class StudyHub(unittest.TestCase):
         wait_until_true(p, """async()=> (await navigator.locks.query()).pending
             .filter(entry=>entry.name==='hallweng-progress').length===2""")
         p.evaluate("releaseLock()")
+        if stale:
+            # Drain the queue before looking at the first tab's real records.
+            p.evaluate("() => navigator.locks.request('hallweng-progress', () => true)")
+            self.assertEqual(p.evaluate("JSON.parse(localStorage.p001_progress).lastTopic"), 'math-functions')
         other.wait_for_selector('#save-warning')
         p.wait_for_selector('#save-warning')
         wait_for_state(p, "Object.keys(localStorage).some(k=>k.startsWith('p001_recovery_'))")
