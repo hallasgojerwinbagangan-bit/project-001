@@ -16,7 +16,8 @@ def render(topics):
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Download free Industrial Engineering, math, statistics and physics lessons from KitePorch. No account or JavaScript needed.">
-  <title>Lesson PDFs by subject · KitePorch</title>
+  <title>Industrial Engineering lesson PDFs by subject · KitePorch</title>
+  <link rel="canonical" href="./booklets.html">
   <link rel="icon" href="./icon.svg">
   <style>
     @font-face{font-family:manrope;font-weight:400 800;font-style:normal;font-display:swap;src:url('./fonts/manrope.woff2') format('woff2')}

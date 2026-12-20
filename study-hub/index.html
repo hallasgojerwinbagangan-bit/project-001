@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-3ckAHdrLaL8RsuiDNqAbwgfSc98aGLUYfRXwd8QBKRk=' 'sha256-AxcBLxQNb+F8WhYlDt0kV77Z47XFBoSIay1rr5CS1aM=' 'sha256-Hh0koiGjZ2o7NPQYJVg6WLOYh4ONYbu8wqch0dIfMsw='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; worker-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-3ckAHdrLaL8RsuiDNqAbwgfSc98aGLUYfRXwd8QBKRk=' 'sha256-q+YNpvD97SRdoe/S6NE2cwN1fcUzyDv+yD+I5+/CTG4=' 'sha256-Hh0koiGjZ2o7NPQYJVg6WLOYh4ONYbu8wqch0dIfMsw='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; worker-src 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="KitePorch Study Hub offers free lessons for Industrial Engineering. No account needed.">
+  <meta name="description" content="Choose a free Industrial Engineering lesson, take a practice quiz or download a PDF. The bookshelf also covers math, statistics and physics.">
   <meta name="color-scheme" content="light dark">
   <meta property="og:type" content="website"><meta property="og:title" content="KitePorch Study Hub"><meta property="og:description" content="Free Industrial Engineering lessons, practice quizzes and printable PDFs. No account needed.">
   <meta name="twitter:card" content="summary"><meta name="twitter:title" content="KitePorch Study Hub"><meta name="twitter:description" content="Free Industrial Engineering lessons, practice quizzes and printable PDFs. No account needed.">
@@ -13,7 +13,8 @@
   <link rel="preload" href="./fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="manifest" href="./manifest.webmanifest?v=kp1">
   <link rel="icon" href="./icon.svg?v=kp1" type="image/svg+xml"><link rel="apple-touch-icon" href="./apple-touch-icon.png?v=kp1">
-  <title>Study Hub · KitePorch</title>
+  <title>Industrial Engineering Study Hub · KitePorch</title>
+  <link rel="canonical" href="./">
   <script>try { const saved = localStorage.getItem('p001_theme'); if (['white','warm','dark'].includes(saved)) document.documentElement.dataset.theme = saved; else if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark'; } catch (_) {}</script>
   <style>svg{width:19px;height:19px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.skip-link:not(:focus){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.hidden{display:none!important}</style>
   <style>
@@ -27,15 +28,15 @@
     #loading-hw small{font:500 13px/20px Arial,sans-serif}
   </style>
   <template id="release-files">
-    <link rel="stylesheet" href="./style.css?v=kiteporch-20261220-ie3" integrity="sha384-oaD+T2zKvYQkmpwfpvdmUw22Z0q97EJ58TP/8vALpq+GmBgWeHVQ9ry4PFF1FdmT">
+    <link rel="stylesheet" href="./style.css?v=kiteporch-20261220-ie4" integrity="sha384-pSE1FDjOFo56pgHyp+ZX9vaqv+HFUBSNALGL1AYHhLV3Df7bH7Qnu5TYewisMIIy">
     <script defer src="./vendor/js-yaml-4.3.3.min.js" integrity="sha384-ZEeSHfvJKG+PnrXFTi/PguKM6OSYNByT/g9YWQe5tTK8InaSetTpbVDP2PKxm90p"></script>
     <script defer src="./vendor/marked-12.0.2.min.js" integrity="sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi"></script>
-    <script defer src="./app.js?v=kiteporch-20261220-ie3" integrity="sha384-ztf5O05ndQUd3+GuoVjhNmThflnoKjB98xaOLSFtMcmQlQBgvGnEG6ek1XJgB9bg"></script>
+    <script defer src="./app.js?v=kiteporch-20261220-ie4" integrity="sha384-JEmmYEWDcNTIJ1/3JXflR1RHtZCS8VK7YH8HrpJDMwvtTo3HMTFcreJ611xSyCPU"></script>
   </template>
   <script>
     (() => {
       document.documentElement.dataset.starting = '';
-      const expected = 'kiteporch-20261220-ie3';
+      const expected = 'kiteporch-20261220-ie4';
       // This public catalog is needed by every route. Overlap the first
       // transfer with script loading. Only the app may validate and use it.
       const controller = new AbortController();

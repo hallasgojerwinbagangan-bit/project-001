@@ -136,6 +136,38 @@ class Site(unittest.TestCase):
     def ready(self):
         self.p.wait_for_selector("#reader[aria-busy=false]")
 
+    def test_page_and_lesson_metadata(self):
+        p = self.p
+
+        def metadata(canonical):
+            self.assertEqual(p.locator("head link[rel=canonical]").evaluate("e => e.href"), canonical)
+            self.assertEqual(p.locator("main h1:visible").count(), 1)
+            self.assertEqual(p.locator("img:not([alt])").count(), 0)
+            title = p.locator("head title").text_content().strip()
+            description = p.locator("head meta[name=description]").get_attribute("content").strip()
+            self.assertTrue(title and description)
+            return title, description
+
+        pages = []
+        for url in (self.home, self.home + "booklets.html", self.hub):
+            p.goto(url + "?ref=test")
+            if url == self.hub:
+                p.wait_for_selector("#bookshelf h1")
+            pages.append(metadata(url))
+        shelf = pages[-1]
+        for topic in json.loads((SITE / "study-hub/topics.json").read_bytes()):
+            with self.subTest(topic=topic["id"]):
+                p.goto(self.hub + "?ref=test#topic=" + topic["id"])
+                wait_for_state(p, "title => document.querySelector('.topic-heading h1')?.textContent === title",
+                               arg=topic["title"])
+                pages.append(metadata(self.hub))
+                self.assertEqual(pages[-1], (topic["title"] + " — KitePorch", topic["summary"]))
+        for field in zip(*pages):
+            self.assertEqual(len(set(field)), len(field))
+        p.goto(self.hub + "?ref=test#pillar=academics&shelf=BSIE")
+        p.wait_for_selector("#bookshelf h1")
+        self.assertEqual(metadata(self.hub), shelf)
+
     def test_async_checks_require_a_true_result(self):
         self.p.evaluate("window.polls = 0")
         wait_until_true(self.p, "async()=>{await Promise.resolve();return ++window.polls === 3}")

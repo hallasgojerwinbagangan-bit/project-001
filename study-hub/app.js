@@ -613,7 +613,7 @@
     return;
   }
 
-  const RELEASE = 'kiteporch-20261220-ie3';
+  const RELEASE = 'kiteporch-20261220-ie4';
   const GUIDED_CASE_PILOT = false;
   const HOME_STARTER_ENABLED = false; // Independent opt-in, never enabled by a query parameter.
   if (document.documentElement.dataset.p001AppRelease === RELEASE) return;
@@ -842,16 +842,26 @@
     $('cram-reader-start').onclick=()=>{state.progress.activity.cramSessions++;saveProgress();openAssessment(topic,'cram',items);};
   }
 
+  // A lesson and the bookshelf share one HTML document. Restore its original
+  // metadata when navigating back, including through browser history.
+  const descriptionTag = document.querySelector('meta[name="description"]');
+  const shelfTitle = document.title;
+  const shelfDescription = descriptionTag.content;
+  function setPageMetadata(title = shelfTitle, description = shelfDescription) {
+    document.title = title;
+    descriptionTag.content = description;
+  }
+
   function canonicalUrl(){const url=new URL('./',location.href);url.search='';url.hash='';return url.href;}
   function topicUrl(id){return `${canonicalUrl()}#topic=${encodeURIComponent(id)}`;}
-  function openPack(id,{updateHash=true}={}){if(!own(PACKS,id))return false;openPillar('academics',{updateHash:false,focus:false});activePack=id;const pack=PACKS[id];if(updateHash){const u=new URL(location.href);u.hash=`pack=${id}`;history.pushState(null,'',u);}const available=pack.ids.map(topicById).filter(Boolean);$('reader').innerHTML=`<div class="welcome-hub"><button type="button" data-home class="pillar-back">← Back to home</button><p class="eyebrow">CLASSROOM STUDY PACK</p><h1>${esc(pack.title)}</h1><p>${available.length} of ${pack.ids.length} curated topics loaded. This pack is a selection of foundation lessons, not an official syllabus endorsement.</p>${available.map(t=>`<button type="button" class="queue-topic" data-topic="${esc(t.meta.id)}"><span>${esc(t.meta.title)}</span>→</button>`).join('')}<button type="button" data-copy-pack="${id}">Copy pack link</button></div>`;document.title=`${pack.title} — KitePorch`;return true;}
+  function openPack(id,{updateHash=true}={}){if(!own(PACKS,id))return false;openPillar('academics',{updateHash:false,focus:false});activePack=id;const pack=PACKS[id];if(updateHash){const u=new URL(location.href);u.hash=`pack=${id}`;history.pushState(null,'',u);}const available=pack.ids.map(topicById).filter(Boolean);$('reader').innerHTML=`<div class="welcome-hub"><button type="button" data-home class="pillar-back">← Back to home</button><p class="eyebrow">CLASSROOM STUDY PACK</p><h1>${esc(pack.title)}</h1><p>${available.length} of ${pack.ids.length} curated topics loaded. This pack is a selection of foundation lessons, not an official syllabus endorsement.</p>${available.map(t=>`<button type="button" class="queue-topic" data-topic="${esc(t.meta.id)}"><span>${esc(t.meta.title)}</span>→</button>`).join('')}<button type="button" data-copy-pack="${id}">Copy pack link</button></div>`;setPageMetadata(`${pack.title} — KitePorch`, `Review ${available.length} lessons together in this KitePorch study pack.`);return true;}
   function impactData(){const records=state.progress;const academicOnly=obj=>Object.fromEntries(Object.entries(obj).filter(([id])=>measured(topicById(id))));return {schemaVersion:4,concepts:concepts(),topicsVisited:records.visited.filter(id=>measured(topicById(id))).length,bestQuiz:academicOnly(records.bestQuiz),levels:academicOnly(records.levels),mastery:{best:academicOnly(records.mastery.best),cleared:Object.fromEntries(Object.entries(academicOnly(records.mastery.items)).map(([id,items])=>[id,{attempted:Object.keys(items).length,cleared:Object.values(items).filter(r=>r.cleared).length}]))},rootCauses:academicOnly(records.rootCauses),activity:records.activity,bookmarkCounts:Object.fromEntries(BOOKMARK_TYPES.map(k=>[k,bookmarks[k].length]))};}
   function renderTrust(){
-    restoreConnectionLine();state.currentId=null;activePack=null;readerMode='full';$('reader').classList.remove('quick-review');$('reader').dataset.readerMode='full';++bookletRequest;bookletAbort?.abort();$('study-layout').dataset.page='home';document.title='Trust & adoption — KitePorch';
+    restoreConnectionLine();state.currentId=null;activePack=null;readerMode='full';$('reader').classList.remove('quick-review');$('reader').dataset.readerMode='full';++bookletRequest;bookletAbort?.abort();$('study-layout').dataset.page='home';setPageMetadata('Trust Charter — KitePorch', 'Read how KitePorch stores progress on your device, supports accessibility and lets you report a mistake.');
     $('reader').innerHTML=`<div class="trust-page"><div class="charter-nav"><button type="button" data-home class="pillar-back">← Back to home</button><button type="button" class="trust-link" aria-haspopup="dialog" aria-controls="about-modal" data-about>About us</button></div><p class="eyebrow">KitePorch / PRIVACY & ACCESSIBILITY</p><h1>Trust Charter</h1><div class="summary"><strong>Free to use · No account needed · No ads</strong><p>Your progress stays in this browser unless you export or share it. Anyone using the same browser profile can see it. KitePorch has no analytics enabled. GitHub Pages hosts the site and processes requests for its files.</p></div><h2>Accessibility & control</h2><label class="check-label"><input type="checkbox" id="low-data" ${lowData?'checked':''}> Use less data and reduce visual effects</label><p class="when">The Hub can save opened lessons for offline reading in supported browsers. Copies may expire. Download PDFs from Print or Book while connected. Clearing progress leaves offline lessons, downloads and browser history in place.</p><button type="button" data-clear-local>Clear my KitePorch data</button><h2>Your study progress</h2><p>Review your activity, download your quiz results and choose lessons to share.</p><button type="button" data-info="portfolio">Open study summary →</button><h2>Using lessons in class</h2><p>Check the topics against your syllabus before you study. You can share a study pack or print a lesson PDF. When sharing copies, follow the license in each lesson and credit the author. To flag an error, open “Found a mistake?” at the end of the lesson. Copy the report or share it with your teacher.</p>${Object.entries(PACKS).map(([id,p])=>`<button class="queue-topic" type="button" data-pack="${id}"><span>${esc(p.title)}</span>→</button>`).join('')}<h2>V2 gate</h2><p>A native app, community contributions and expanded tracks are deferred. Evaluate actual learning outcomes, content accuracy and device performance before expanding.</p><p class="when">Public Markdown and repository URLs can identify their author. Shared links contain this site’s public address. Earlier revisions remain in Git history.</p></div>`;
   }
   function renderPortfolio(){
-    restoreConnectionLine();state.currentId=null;activePack=null;readerMode='full';$('reader').classList.remove('quick-review');$('reader').dataset.readerMode='full';++bookletRequest;bookletAbort?.abort();$('study-layout').dataset.page='home';document.title='Study summary — KitePorch';const d=impactData();
+    restoreConnectionLine();state.currentId=null;activePack=null;readerMode='full';$('reader').classList.remove('quick-review');$('reader').dataset.readerMode='full';++bookletRequest;bookletAbort?.abort();$('study-layout').dataset.page='home';setPageMetadata('Study summary — KitePorch', 'Review the lessons and practice activity saved in this browser to plan your next study session.');const d=impactData();
     const reached=Object.entries(d.levels).flatMap(([tid,rows])=>Object.entries(rows).map(([key,r])=>({tid,key,level:r.unlocked,done:r.completed.length})));const selected=new Set([...state.progress.visited,...bookmarks.topics]);
     $('reader').innerHTML=`<div class="trust-page"><button type="button" data-info="trust" class="pillar-back">← Back to Trust Charter</button><p class="eyebrow">SAVED IN THIS BROWSER</p><h1>Study summary</h1><p class="when">Use this summary to plan your next review. It reflects activity saved in this browser and does not certify course completion.</p><div class="queue-stats"><div><strong>${d.topicsVisited}</strong><small>Visited</small></div><div><strong>${d.activity.cramSessions}</strong><small>Cram sessions</small></div><div><strong>${bookmarkCount()}</strong><small>Bookmarks</small></div></div><h2>Levels reached</h2>${reached.length?reached.map(r=>`<p>${esc(topicById(r.tid)?.meta.title||r.tid)} · ${esc(r.key)} · Level ${r.level} (${r.done} complete)</p>`).join(''):'<p class="when">No completed levels yet.</p>'}${paretoHtml()}<button type="button" data-impact-copy>Copy study summary (JSON)</button><button type="button" data-impact-download>Download JSON</button><h2>Study Pack Code</h2><p class="when">Choose lessons to share. The code includes lesson links and references to saved items. You can include your best quiz scores below. Your notes stay private.</p><div class="pack-choices">${state.topics.map(t=>`<label class="check-label"><input type="checkbox" data-pack-topic="${esc(t.meta.id)}" ${selected.has(t.meta.id)?'checked':''}> ${esc(t.meta.title)}</label>`).join('')||'<p>No loaded topics.</p>'}</div><label class="check-label"><input id="pack-progress" type="checkbox"> Include selected topics’ best quiz scores</label><button type="button" data-study-pack-copy>Copy Study Pack Code</button></div>`;
   }
@@ -2907,9 +2917,9 @@
       cancelNavigation();
       const hash = '#pillar=academics&shelf='+selectedCode;
       if (push && location.hash !== hash) history.pushState(null,'',hash);
-      document.title = 'Bookshelf — KitePorch';
+      setPageMetadata();
       $('reader').innerHTML = `<div id="bookshelf" class="bs-view">
-        <div class="bs-trail"><h1>Industrial Engineering</h1><a href="../">Back to home</a></div>
+        <div class="bs-trail"><h1>Study Hub</h1><a href="../">Back to home</a></div>
         <div id="home-actions" hidden></div><div class="bs-mobile"></div><div class="bs-rows"></div></div>`;
       if (!mobile.matches && $('sidebar').inert) openDrawer(false);
       update();
@@ -3076,7 +3086,7 @@
     state.progress.lastTopic = id;
     if (measured(topic) && !state.progress.visited.includes(id)) state.progress.visited.push(id);
     saveProgress();
-    document.title = `${topic.meta.title} — KitePorch`;
+    setPageMetadata(`${topic.meta.title} — KitePorch`, topic.meta.summary);
     storage.set('p001_visited','true');
     renderSidebar(); renderResume(); resetScroll();
     if (focus) $('reader').focus({ preventScroll: true });
