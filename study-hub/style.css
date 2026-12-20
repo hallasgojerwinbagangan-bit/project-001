@@ -504,7 +504,7 @@ textarea {display:block;width:100%;max-width:100%;min-height:110px;resize:vertic
 .cram-return {width:100%;margin-top:12px;color:var(--accent);font-weight:600}
 
 /* Menu consistency release: desktop and mobile share the same panel state. */
-:root { --p001-release: kiteporch-20261220-ie1; }
+:root { --p001-release: kiteporch-20261220-ie2; }
 #save-warning button {margin:8px 8px 0 0;min-height:44px;overflow-wrap:anywhere;max-width:100%}
 #save-warning p {margin:0}
 #import-preview {border-left:3px solid var(--accent);padding:10px 12px;background:var(--note-bg)}
@@ -1173,12 +1173,11 @@ html[data-low-data="true"] .hw-ink,html[data-low-data="true"] .flip-back {animat
     --ui:manrope,Arial,sans-serif;
     --editorial:manrope,Arial,sans-serif;
     --serif:manrope,Arial,sans-serif;
-    --bg:#faf9f3;--surface:#fff;--sidebar:#faf6ea;--fg:#17392f;
-    --muted:#525f54;--border:#d7d7c7;--accent:#1b513f;--accent-hover:#123529;
-    --accent-soft:#e9f0e7;--rust:#a43418;--peach:#f7dfc8;
+    --bg:#faf6ea;--surface:#fffcf4;--sidebar:#faf6ea;--fg:#17392f;
+    --muted:#525f54;--border:#c8c7b2;--accent:#17392f;--accent-hover:#123529;
+    --accent-soft:#e9f0e7;--rust:#b73b1b;--peach:#f7dfc8;
   }
   html[data-theme=warm] {--rust:#973415;--peach:#f6dbbe}
-  html[data-current-view=landing][data-theme=white] {--bg:#faf6ea;--surface:#fffcf4}
   .brand-name {font-family:spacegrotesk,Arial,sans-serif;font-weight:700;letter-spacing:-.035em;color:#172f3b}
   .reader h1,.reader h2,.reader h3,.modal-box h2,.sidebar h2,.flip-front strong {
     font-family:var(--ui);font-weight:750;letter-spacing:-.033em;
@@ -1463,7 +1462,7 @@ html[data-low-data="true"] .hw-ink,html[data-low-data="true"] .flip-back {animat
   html[data-theme=dark] {
     color-scheme:dark;
     --bg:#11231f;--surface:#192f29;--sidebar:#142922;--fg:#f4f4e7;
-    --muted:#c1d0c6;--border:#506a60;--accent:#a4e4c5;--accent-hover:#cef4d8;
+    --muted:#c1d0c6;--border:#63796e;--accent:#a4e4c5;--accent-hover:#cef4d8;
     --accent-soft:#24473b;--on-accent:#102a20;--code:#0b1b17;
     --rust:#ffac83;--peach:#503428;--ok:#a3e7b9;--ok-bg:#183f32;
     --bad:#ffb7ac;--bad-bg:#4e2524;--note:#f7d68d;--note-bg:#42351e;

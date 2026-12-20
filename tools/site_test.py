@@ -565,8 +565,8 @@ class Site(unittest.TestCase):
         self.assertEqual(p.inner_html("#home-btn svg"), artwork)
         self.assertEqual(p.inner_html("#loading-hw svg"), artwork)
         self.assertEqual(p.locator("#home-btn svg path").count(), 4)
-        self.assertEqual(p.text_content("#about-title"), "HALLWENG")
-        self.assertIn("Developed by HALLWENG.", p.text_content("#about-modal"))
+        self.assertEqual(p.text_content("#about-title"), "About KitePorch")
+        self.assertIn("Jerwin Hallasgo founded HALLWENG, which developed KitePorch.", p.text_content("#about-modal"))
         outside_credit = p.evaluate("""() => {
             const body = document.body.cloneNode(true);
             body.querySelector('#about-modal').remove();
@@ -925,7 +925,7 @@ class Site(unittest.TestCase):
             p.reload()
             p.locator(".trust-page").get_by_role("button", name="About us", exact=True).click()
             p.wait_for_selector("#about-modal[open]")
-            self.assertIn("Creator of KitePorch", p.inner_text("#about-modal"))
+            self.assertIn("Industrial Engineering Study Hub", p.inner_text("#about-modal"))
             self.assertEqual(p.locator("#about-modal img").count(), 0)
             self.assertNotIn(photo, self.server.hits)
             p.keyboard.press("Escape")

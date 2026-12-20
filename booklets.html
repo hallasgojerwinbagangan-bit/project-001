@@ -2,19 +2,21 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Find printable KitePorch lesson PDFs by subject in Academics, Skills and Business. No account or JavaScript needed.">
+  <meta name="description" content="Download free Industrial Engineering, math, statistics and physics lessons from KitePorch. No account or JavaScript needed.">
   <title>Lesson PDFs by subject · KitePorch</title>
   <link rel="icon" href="./icon.svg">
   <style>
-    :root{color-scheme:light dark;--paper:#faf6ea;--ink:#17392f;--link:#983015;--line:#cdcdbd}
-    @media(prefers-color-scheme:dark){:root{--paper:#11231f;--ink:#f4f4e7;--link:#ffac83;--line:#506a60}}
-    body{max-width:56rem;margin:auto;padding:0 clamp(1rem,5vw,3rem) 4rem;background:var(--paper);color:var(--ink);font:1.05rem/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+    @font-face{font-family:manrope;font-weight:400 800;font-style:normal;font-display:swap;src:url('./fonts/manrope.woff2') format('woff2')}
+    @font-face{font-family:spacegrotesk;font-weight:400 700;font-style:normal;font-display:swap;src:url('./fonts/home-display.woff2') format('woff2')}
+    :root{color-scheme:light dark;--paper:#faf6ea;--ink:#17392f;--brand:#172f3b;--link:#b73b1b;--line:#c8c7b2}
+    @media(prefers-color-scheme:dark){:root{--paper:#11231f;--ink:#f4f4e7;--brand:#f4f4e7;--link:#ffac83;--line:#63796e}}
+    body{max-width:56rem;margin:auto;padding:0 clamp(1rem,5vw,3rem) 4rem;background:var(--paper);color:var(--ink);font:1.05rem/1.55 manrope,Arial,sans-serif;overflow-wrap:anywhere}
     header,nav{display:flex;align-items:center;gap:.25rem 1.2rem;flex-wrap:wrap}
     header{padding:1rem 0;border-bottom:1px solid var(--line);justify-content:space-between}
-    header a:first-child{color:var(--ink);font-size:1.25rem;text-decoration:none}
+    header a:first-child{color:var(--brand);font:700 1.25rem/1 spacegrotesk,Arial,sans-serif;letter-spacing:-.04em;text-decoration:none}
     img{margin-right:.5rem}
     h1,h2,h3{line-height:1.18;letter-spacing:-.025em;text-wrap:balance}
     h1{font-size:clamp(2.15rem,6vw,3.6rem);margin:2.5rem 0 1rem}
