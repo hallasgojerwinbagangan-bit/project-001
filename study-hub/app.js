@@ -2545,7 +2545,7 @@
     // study tools; the opened bookshelf and lesson reader keep their navigation.
     const selecting = workspacePillar() && !activePack && !Bookshelf.isOpen() && !$('sidebar').classList.contains('bs-drawer');
     const count = $('library-count');
-    count.classList.toggle('hidden', selecting || !academic || !['menu','library'].includes(panelView));
+    count.classList.toggle('hidden', Bookshelf.isOpen() || selecting || !academic || !['menu','library'].includes(panelView));
     if (!academic) count.textContent = '';
     if (panelView === 'review') { renderQueue(nav); return; }
     if (panelView === 'bookmarks') { renderBookmarks(nav); return; }
@@ -2921,8 +2921,8 @@
     function sidebar(nav, groups) {
       if (!isOpen()) return false;
       $('panel-title').textContent = 'Bookshelf';
-      nav.innerHTML = `<div class="bs-side">${feature()}
-        <label for="bs-subject">Browse by subject</label>
+      nav.innerHTML = `<div class="bs-side">
+        <label class="sr-only" for="bs-subject">Browse by subject</label>
         <select id="bs-subject"><option value="">Choose a subject</option>
           ${groups.map(([name,topics]) => `<option value="${esc(name)}">${esc(displaySubject(name))} (${topics.length})</option>`).join('')}
         </select></div>`;

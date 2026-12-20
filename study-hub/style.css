@@ -1384,10 +1384,6 @@ html[data-low-data="true"] .hw-ink,html[data-low-data="true"] .flip-back {animat
   .bs-progress progress::-webkit-progress-value {background:var(--rust)}
   .bs-progress progress::-moz-progress-bar {background:var(--rust)}
   .bs-side {margin:0 3px 16px}
-  .bs-side .bs-feature {border-block:1px solid var(--border);padding:22px 0;margin:10px 0 18px}
-  .bs-side .bs-cover {display:none}
-  @media (min-width:821px) { .library-open .bs-mobile {display:none} }
-  .bs-side label {display:block;font-size:14px;font-weight:750;margin:12px 0 6px}
   .bs-side select {font:650 14px var(--ui);color:var(--fg);background:var(--surface);width:100%;border:1px solid var(--border);min-height:46px;border-radius:8px;padding:0 8px}
   .bs-mobile .bs-feature,.bs-school .bs-feature {
     display:grid;grid-template-columns:clamp(92px,28%,153px) minmax(0,1fr);gap:clamp(12px,4cqi,24px);
@@ -1520,4 +1516,3 @@ html[data-low-data="true"] .hw-ink,html[data-low-data="true"] .flip-back {animat
 .bs-trail {min-height:44px;justify-content:space-between;margin-bottom:12px}
 .bs-trail h1 {font-size:clamp(16px,2vw,22px)}
 .bs-trail a {display:inline-flex;align-items:center;min-height:44px;color:var(--fg);text-decoration:underline}
-@media (max-width:820px) { .bs-side .bs-feature {display:none} }
