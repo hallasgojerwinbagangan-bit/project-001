@@ -356,7 +356,7 @@ class StudyHub(unittest.TestCase):
         p.click('#jump-quiz')
         first=p.locator('.assessment-card').first
         first.locator('.quiz-choice').first.click()
-        row="JSON.parse(localStorage.p001_progress).mastery.items['math-functions']?.['graph-mc-1']"
+        row="JSON.parse(localStorage.p001_progress).mastery.items['math-functions']?.['starter-01']"
         wait_for_state(p, "!!"+row)
         original=p.evaluate(row)
         self.assertEqual((original['attempts'],original['correct']),(1,0))

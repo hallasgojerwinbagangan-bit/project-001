@@ -176,7 +176,7 @@ textarea {display:block;width:100%;max-width:100%;min-height:110px;resize:vertic
 .search-footer {display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);font-size:11px;color:var(--muted)}
 .modal-actions {display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
 .form-error {color:var(--bad);margin-top:8px!important}
-.toast {position:fixed;bottom:18px;right:18px;z-index:150;width:max-content;max-width:calc(100% - 36px);padding:12px 17px;background:var(--fg);color:var(--bg);border-radius:10px;box-shadow:var(--shadow);font-size:13px}
+.toast {pointer-events:none;position:fixed;bottom:18px;right:18px;z-index:150;width:max-content;max-width:calc(100% - 36px);padding:12px 17px;background:var(--fg);color:var(--bg);border-radius:10px;box-shadow:var(--shadow);font-size:13px}
 .noscript {padding:20px}
 @media(max-width:1050px) and (min-width:821px) {
   :root {--sidebar-width:250px}
@@ -1520,3 +1520,4 @@ html[data-low-data="true"] .hw-ink,html[data-low-data="true"] .flip-back {animat
 .bs-trail {min-height:44px;justify-content:space-between;margin-bottom:12px}
 .bs-trail h1 {font-size:clamp(16px,2vw,22px)}
 .bs-trail a {display:inline-flex;align-items:center;min-height:44px;color:var(--fg);text-decoration:underline}
+@media (max-width:820px) { .bs-side .bs-feature {display:none} }
