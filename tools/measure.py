@@ -22,11 +22,12 @@ def preview():
 
 
 def sample(browser, url, selector, control):
-    ctx = browser.new_context(viewport={"width": 390, "height": 844},
+    ctx = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True,
                               reduced_motion="reduce", service_workers="block")
     try:
         page = ctx.new_page()
         cdp = ctx.new_cdp_session(page)
+        cdp.send("Emulation.setCPUThrottlingRate", {"rate": 4})
         cdp.send("Network.enable")
         cdp.send("Network.emulateNetworkConditions", {
             "offline": False, "latency": 80, "downloadThroughput": 500000,
@@ -44,6 +45,7 @@ def sample(browser, url, selector, control):
           }""")
         page.goto(url)
         page.wait_for_selector(selector)
+        ready_ms = page.evaluate("performance.now()")
         page.evaluate("document.fonts.ready")
         page.wait_for_timeout(650)  # fixed paint observation window, after the ready check
         result = page.evaluate("""() => {
@@ -53,6 +55,7 @@ def sample(browser, url, selector, control):
             fcp:performance.getEntriesByName('first-contentful-paint')[0].startTime,
             requests:entries.length, bytes:entries.reduce((sum,e) => sum+e.encodedBodySize,0)};
         }""")
+        result["ready_ms"] = ready_ms
         page.locator(control).first.click()
         page.wait_for_timeout(300)
         # One synthetic action is an event timing sample, never a field INP.
@@ -66,11 +69,11 @@ if __name__ == "__main__":
     routes = [
         ("", ".primary", ".links [data-about]"),
         ("study-hub/", "#reader[aria-busy=false] h1", "#search-trigger"),
-        ("study-hub/#topic=programming", "#reader[aria-busy=false] .body-content", "#theme-toggle"),
+        ("study-hub/#topic=production-planning", "#reader[aria-busy=false] #notes-section", "#theme-toggle"),
     ]
     with preview() as base, sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.environ.get("CHROME_BIN"), args=["--disable-gpu"])
-        print(browser.version, flush=True)
+        print("Synthetic Chromium, 4x CPU slowdown, 80 ms latency, 500000 bytes/s down", browser.version, flush=True)
         for path, target, control in routes:
             runs = [sample(browser, base + path, target, control) for _ in range(5)]
             medians = {key:median(r[key] for r in runs) for key in runs[0]}
