@@ -1516,3 +1516,12 @@ html[data-low-data="true"] .hw-ink,html[data-low-data="true"] .flip-back {animat
 .bs-trail {min-height:44px;justify-content:space-between;margin-bottom:12px}
 .bs-trail h1 {font-size:clamp(16px,2vw,22px)}
 .bs-trail a {display:inline-flex;align-items:center;min-height:44px;color:var(--fg);text-decoration:underline}
+
+@media screen and (max-width:820px) and (max-height:640px) {
+  .layout:has(#bookshelf) .bs-side {margin-bottom:0}
+  .layout:has(#bookshelf) .menu-features {margin-top:6px;padding-top:6px}
+  .layout:has(#bookshelf) .menu-section-label {display:none}
+  .layout:has(#bookshelf) .sidebar .menu-utilities {margin-top:4px;padding:2px}
+  .layout:has(#bookshelf) .sidebar .sidebar-footer {margin-top:6px;padding-block:6px}
+  .layout:has(#bookshelf) .sidebar .sidebar-links {margin-top:3px;padding-top:0}
+}
