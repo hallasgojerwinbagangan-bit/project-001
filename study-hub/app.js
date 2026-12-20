@@ -8,10 +8,10 @@
   const text = value => value == null ? '' : value instanceof Date ? value.toISOString().slice(0, 10) : typeof value === 'object' ? (Array.isArray(value) ? value.map(text).join(' · ') : '') : String(value);
   const esc = value => text(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const SUBJECTS = ['Mathematics', 'Statistics and Probability', 'Physics'];
-  const pillars = Object.freeze(['academics', 'skills', 'business']);
+  const pillars = Object.freeze(['academics']);
   const validPillar = value => pillars.includes(value);
   const pillarOf = topic => validPillar(topic?.meta?.pillar) ? topic.meta.pillar : 'academics';
-  const eligible=m=>m.pillar==='academics'||(m.pillar==='skills'&&m.subject==='English'&&m.id.startsWith('skills-english-'));
+  const eligible=m=>m.pillar==='academics';
   const measured=t=>!!t&&eligible(t.meta)&&t.meta.capabilities?.assessments===true;
   const CAUSES = ['Method','Data/Measurement','Concept/Material','Execution/Machine','Assumption/Man','Context/Environment'];
   const LEVELS = ['easy','medium','hard'];
@@ -351,7 +351,7 @@
     function shareMessage(topic,readerMode,link,packTitle){
       const modes={full:'Full Reader',quick:'Quick Review',flip:'Flip Cards',cram:'Cram Mode',book:'Book'};
 
-      return topic?`KitePorch — ${topic.meta.title} (${topic.meta.subject})\n${measured(topic)?'Study notes, worked solutions and practice.':'Reading notes and practical frameworks.'} Try ${modes[readerMode]||'Full Reader'}.\nFree · No login · No ads\n${link}`:`KitePorch — ${packTitle||'Academics, Skills and Business'}\nFree learning and practical frameworks. No login · No ads\n${link}`;
+      return topic?`KitePorch — ${topic.meta.title} (${topic.meta.subject})\n${measured(topic)?'Study notes, worked solutions and practice.':'Reading notes and practical frameworks.'} Try ${modes[readerMode]||'Full Reader'}.\nFree · No login · No ads\n${link}`:`KitePorch — ${packTitle||'Industrial Engineering'}\nFree lessons and practice. No login · No ads\n${link}`;
     }
     return Object.freeze({encodeProgress,decodeProgress,validateProgress,storeImport,shareMessage});
   })();
@@ -613,7 +613,7 @@
     return;
   }
 
-  const RELEASE = 'kiteporch-20261218-review14';
+  const RELEASE = 'kiteporch-20261220-ie1';
   const GUIDED_CASE_PILOT = false;
   const HOME_STARTER_ENABLED = false; // Independent opt-in, never enabled by a query parameter.
   if (document.documentElement.dataset.p001AppRelease === RELEASE) return;
@@ -633,22 +633,7 @@
   let loaded = false;
   let incompleteLibrary = true;
   let quickReview = false;
-  const studyLevels = {
-    senior_high: 'Senior High',
-    college_broad: 'College (Broad)',
-    review_college: 'College entrance review'
-  };
-  // Older browsers may have a display label instead of a catalog key.
-  const storedContext = storage.get('p001_student_context');
-  let context = own(studyLevels, storedContext) ? storedContext
-    : storedContext === 'Review for Upcoming College' ? 'review_college'
-    : Object.keys(studyLevels).find(key => studyLevels[key] === storedContext) || 'college_broad';
-  const PILLAR_INFO = Object.freeze({
-    academics: { title: 'Academics', focus: 'All students & self-learners', description: 'Focused review in school subjects, engineering foundations and entrance preparation. Browse by study level or search all topics.', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5-9 5-9-5zm4 3v6c3 3 7 3 10 0v-6m4-3v8"/></svg>', planned: [] },
-    skills: { title: 'Skills', focus: 'Freelancers', description: 'A workspace for building practical, independent professional skills.', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18m-11 0v3h4v-3"/></svg>', planned: ['Service & Pricing Foundations', 'Client Communication', 'Portfolio & Proof', 'Getting Paid & Admin', 'Practical Skill Tracks'] },
-    business: { title: 'Business', focus: 'Business learners and aspiring entrepreneurs', description: 'A workspace for building disciplined, evidence-based businesses.', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 16v-4h4v4m2 0V8h4v8m2 0V4h4v12"/></svg>', planned: ['Validate the Opportunity', 'Offer, Pricing & Positioning', 'Operations & Systems', 'Finance & Cashflow', 'Growth & Distribution'] }
-  });
-  let activePillar = validPillar(storage.get('p001_active_pillar')) ? storage.get('p001_active_pillar') : 'academics';
+  let activePillar = 'academics';
   // Main view is independent of the last persisted pillar. Review and bookmarks
   // are panel views: preserve the underlying reader/workspace when they open.
   let baseView = 'landing';
@@ -660,16 +645,6 @@
     const root = document.documentElement;
     root.dataset.currentView = currentView;
     root.dataset.workspaceView = baseView;
-    // The Academics page owns its picker. Only lessons need a header trigger.
-    const showStudyLevel = currentView === 'topic' && activePillar === 'academics';
-    root.dataset.academicContext = String(showStudyLevel);
-    root.dataset.activePillar = activePillar;
-    document.querySelector('.context-control').classList.toggle('hidden', !showStudyLevel);
-    // No workspace badge on the neutral landing. The pillar heading already
-    // identifies Skills and Business; do not create an empty mobile header row.
-    const indicator = $('pillar-indicator');
-    indicator.textContent = '';
-    indicator.classList.add('hidden');
   }
   const declaredReadingOnly = new Set();
   function activatePillar(id) {
@@ -700,10 +675,6 @@
   let lowData = storage.get('p001_low_data') === 'true';
   const PACKS = {
     'bsie-foundations':{title:'BSIE foundation study group',ids:['calculus-1','physics-engineers','chemistry-engineers','programming','engineering-drawing']},
-    'exam-prep':{title:'Entrance test mixed review',ids:['cat-math','cat-science','cat-reading','cat-abstract']},
-    'english-practice':{title:'English practice group',ids:["skills-english-grammar-for-clear-meaning", "skills-english-vocabulary-in-context", "skills-english-reading-and-writing-for-comprehension"]}, 
-    'senior-high-math': {title:'Senior High Math Pack',ids:['math-functions','math-quadratics','math-systems-linear','math-trigonometry']},
-    'entrance-core': {title:'Entrance Review Core 12',ids:['math-functions','math-quadratics','math-systems-linear','math-trigonometry','math-limits-derivatives','stats-descriptive','stats-probability-counting','stats-normal-zscores','physics-units-vectors-kinematics','physics-newtons-laws-fbd','physics-work-energy-power','physics-momentum-collisions']}
   };
   // No telemetry, cookies or external script by default. Optional integration is intentionally inactive.
   const analyticsConfig = Object.freeze({enabled:false, send:null});
@@ -743,21 +714,7 @@
       if(!items.length||!base)return [];
       const offset=((level-1)*7)%items.length;
       const rotated = items.slice(offset).concat(items.slice(0,offset));
-      if (mode !== 'quiz' || topic.meta.pillar !== 'skills') return rotated.slice(0,base);
-      const groups = new Map();
-      for (const item of rotated) {
-        const key = item.concept || item.id;
-        if (!groups.has(key)) groups.set(key, []);
-        groups.get(key).push(item);
-      }
-      const selected = [];
-      for (let round = 0; selected.length < Math.min(base,rotated.length); round++) {
-        for (const group of groups.values()) {
-          if (group[round]) selected.push(group[round]);
-          if (selected.length === base) break;
-        }
-      }
-      return selected;
+      return rotated.slice(0,base);
     };
     if(mode==='quiz'){
       const mc=difficulty==='easy'?10:difficulty==='medium'?20:0, id=difficulty==='medium'?5:difficulty==='hard'?30:0;
@@ -884,11 +841,6 @@
     panel.innerHTML=`<section class="cram-reader"><p class="eyebrow">HIGH-YIELD SURVIVAL SHEET</p><h2>Cram Mode</h2><p>${esc(m.summary)}</p><h3>Formula strip</h3>${list(m.formulas).length?list(m.formulas).map(f=>`<div class="formula-card"><strong>${esc(f.name)}</strong><div class="formula-expr">${esc(f.expr)}</div></div>`).join(''):'<p class="when">No formulas listed.</p>'}<h3>Top terms</h3><ul>${list(m.key_terms).slice(0,6).map(t=>`<li><strong>${esc(t.term)}</strong> — ${esc(t.definition)}</li>`).join('')}</ul><h3>Critical traps</h3>${list(m.worked_problems).filter(p=>text(p.common_mistakes)).map(p=>`<p class="mistake-note">${esc(p.common_mistakes)}</p>`).join('')||'<p class="when">No authored mistake notes.</p>'}${paretoHtml(m.id)}<h3>Rapid self-check</h3><p class="when">${items.length} available prompts. No time pressure.</p>${items.map((item,i)=>`<details class="cram-prompt"><summary>${i+1}. ${esc(item.question)}</summary><p>${esc(item.answer)} — ${esc(item.explanation)}</p></details>`).join('')}<button class="primary-btn" type="button" id="cram-reader-start" ${items.length?'':'disabled'}>Start ${items.length} self-check questions</button></section>`;
     $('cram-reader-start').onclick=()=>{state.progress.activity.cramSessions++;saveProgress();openAssessment(topic,'cram',items);};
   }
-  function readingLibrary(pillar,sidebar=false){
-    const groups=new Map();for(const topic of state.topics.filter(t=>pillarOf(t)===pillar)){const name=topic.meta.subject;if(!groups.has(name))groups.set(name,[]);groups.get(name).push(topic);}
-    if(!groups.size)return '<p class="when">No published lessons loaded yet. Try reloading the library.</p>';
-    return [...groups.entries()].sort(([a],[b])=>a.localeCompare(b,'en')).map(([subject,topics])=>[subject,topics.slice().sort((a,b)=>(a.order||0)-(b.order||0)||a.meta.title.localeCompare(b.meta.title))]).map(([subject,topics])=>`<details class="reading-group" ${sidebar&&topics.some(t=>t.meta.id===state.currentId)?'open':''}><summary>${esc(subject)} <span>${topics.length} lessons</span></summary><div>${topics.map(t=>`<button type="button" class="queue-topic${t.meta.id===state.currentId?' active':''}" data-topic="${esc(t.meta.id)}"><span>${esc(t.meta.title)}</span>→</button>`).join('')}</div></details>`).join('');
-  }
 
   function canonicalUrl(){const url=new URL('./',location.href);url.search='';url.hash='';return url.href;}
   function topicUrl(id){return `${canonicalUrl()}#topic=${encodeURIComponent(id)}`;}
@@ -896,7 +848,7 @@
   function impactData(){const records=state.progress;const academicOnly=obj=>Object.fromEntries(Object.entries(obj).filter(([id])=>measured(topicById(id))));return {schemaVersion:4,concepts:concepts(),topicsVisited:records.visited.filter(id=>measured(topicById(id))).length,bestQuiz:academicOnly(records.bestQuiz),levels:academicOnly(records.levels),mastery:{best:academicOnly(records.mastery.best),cleared:Object.fromEntries(Object.entries(academicOnly(records.mastery.items)).map(([id,items])=>[id,{attempted:Object.keys(items).length,cleared:Object.values(items).filter(r=>r.cleared).length}]))},rootCauses:academicOnly(records.rootCauses),activity:records.activity,bookmarkCounts:Object.fromEntries(BOOKMARK_TYPES.map(k=>[k,bookmarks[k].length]))};}
   function renderTrust(){
     restoreConnectionLine();state.currentId=null;activePack=null;readerMode='full';$('reader').classList.remove('quick-review');$('reader').dataset.readerMode='full';++bookletRequest;bookletAbort?.abort();$('study-layout').dataset.page='home';document.title='Trust & adoption — KitePorch';
-    $('reader').innerHTML=`<div class="trust-page"><div class="charter-nav"><button type="button" data-home class="pillar-back">← Back to home</button><button type="button" class="trust-link" aria-haspopup="dialog" aria-controls="about-modal" data-about>About us</button></div><p class="eyebrow">KitePorch / TRUST & GOVERNANCE</p><h1>Trust Charter</h1><div class="summary"><strong>Free forever · No login · No ads · No personal data collection by the app · Openly licensed educational content where indicated.</strong><p>Progress stays in this browser unless you export or share it. GitHub Pages serves the site and both JavaScript libraries. It may process ordinary network requests. No analytics integration is enabled. UI branding does not change original authorship or license obligations.</p></div><h2>Accessibility & control</h2><label class="check-label"><input type="checkbox" id="low-data" ${lowData?'checked':''}> Low-data / reduced visual effects mode</label><p class="when">The Hub can save opened lessons for offline reading in supported browsers. Copies may expire. Download PDFs from Print or Book while connected. Clearing progress leaves offline lessons, downloads and browser history in place.</p><button type="button" data-clear-local>Clear my KitePorch data</button><h2>Local impact & portfolio</h2><p>Export Academic and English mastery, root-cause counts and activity without account data. English includes practice. Other Skills and Business lessons are reading-only.</p><button type="button" data-info="portfolio">Open Impact Ledger →</button><h2>School adoption & study packs</h2><p>Use curated topic links, printable reviewers and available companion PDFs. Confirm alignment with your own syllabus. Content retains the license declared in each topic; preserve attribution when redistributing. Report corrections with topic ID and section. Review changes through GitHub pull requests, update verification metadata, and validate schema and answer keys before publishing.</p>${Object.entries(PACKS).map(([id,p])=>`<button class="queue-topic" type="button" data-pack="${id}"><span>${esc(p.title)}</span>→</button>`).join('')}<h2>V2 gate</h2><p>A native app, community contributions and expanded tracks are deferred. Evaluate actual learning outcomes, content accuracy and device performance before expanding.</p><p class="when">Public Markdown and repository URLs can identify their author. Shared links contain this site’s public address. Earlier revisions remain in Git history.</p></div>`;
+    $('reader').innerHTML=`<div class="trust-page"><div class="charter-nav"><button type="button" data-home class="pillar-back">← Back to home</button><button type="button" class="trust-link" aria-haspopup="dialog" aria-controls="about-modal" data-about>About us</button></div><p class="eyebrow">KitePorch / TRUST & GOVERNANCE</p><h1>Trust Charter</h1><div class="summary"><strong>Free forever · No login · No ads · No personal data collection by the app · Openly licensed educational content where indicated.</strong><p>Progress stays in this browser unless you export or share it. GitHub Pages serves the site and both JavaScript libraries. It may process ordinary network requests. No analytics integration is enabled. UI branding does not change original authorship or license obligations.</p></div><h2>Accessibility & control</h2><label class="check-label"><input type="checkbox" id="low-data" ${lowData?'checked':''}> Low-data / reduced visual effects mode</label><p class="when">The Hub can save opened lessons for offline reading in supported browsers. Copies may expire. Download PDFs from Print or Book while connected. Clearing progress leaves offline lessons, downloads and browser history in place.</p><button type="button" data-clear-local>Clear my KitePorch data</button><h2>Local impact & portfolio</h2><p>Export lesson mastery, root-cause counts and activity without account data.</p><button type="button" data-info="portfolio">Open Impact Ledger →</button><h2>School adoption & study packs</h2><p>Use curated topic links, printable reviewers and available companion PDFs. Confirm alignment with your own syllabus. Content retains the license declared in each topic; preserve attribution when redistributing. Report corrections with topic ID and section. Review changes through GitHub pull requests, update verification metadata, and validate schema and answer keys before publishing.</p>${Object.entries(PACKS).map(([id,p])=>`<button class="queue-topic" type="button" data-pack="${id}"><span>${esc(p.title)}</span>→</button>`).join('')}<h2>V2 gate</h2><p>A native app, community contributions and expanded tracks are deferred. Evaluate actual learning outcomes, content accuracy and device performance before expanding.</p><p class="when">Public Markdown and repository URLs can identify their author. Shared links contain this site’s public address. Earlier revisions remain in Git history.</p></div>`;
   }
   function renderPortfolio(){
     restoreConnectionLine();state.currentId=null;activePack=null;readerMode='full';$('reader').classList.remove('quick-review');$('reader').dataset.readerMode='full';++bookletRequest;bookletAbort?.abort();$('study-layout').dataset.page='home';document.title='Impact Ledger — KitePorch';const d=impactData();
@@ -918,11 +870,9 @@
         adopt(normalizeProgress({}),storedPair());
       });
       showSaveWarning();
-      context='college_broad';
       activePillar='academics';
       lowData=false;
       document.documentElement.dataset.lowData='false';
-      $('reader-level-name').textContent = studyLevels[context];
       setTheme('white',false);
       goHome();
       notify('Local KitePorch data cleared.');
@@ -1122,13 +1072,12 @@
 
   function renderHomeActions(){
     const host=$('home-actions');
-    if(!host || !loaded || baseView!=='landing')return;
+    if(!host || !loaded || !Bookshelf.isOpen())return;
     const focus=host.contains(document.activeElement) ? document.activeElement : null;
     const due=reviewItems(true).filter(row=>row.due);
     const next=due[0];
     const starter=HOME_STARTER_ENABLED && measured(topicById('math-functions'));
-    const last=topicById(state.progress.lastTopic);
-    host.hidden=!next && !starter && !last;
+    host.hidden=!next && !starter;
     if(next){
       host.innerHTML=`<button type="button" class="primary-btn" data-due>Review now · ${due.length} due today</button><p>${esc(next.topic.meta.title)}</p>`;
       host.querySelector('button').onclick=()=>openReviewItem(next.topic,next.id);
@@ -1142,11 +1091,8 @@
         });
       };
     }else host.replaceChildren();
-    if(last){
-      host.insertAdjacentHTML('beforeend',`<button type="button" data-resume data-topic="${esc(last.meta.id)}"><strong>Continue reading</strong> ${esc(last.meta.title)}</button>`);
-    }
     if(focus){
-      const restored=host.querySelector(focus.hasAttribute('data-resume')?'[data-resume]':'[data-due]');
+      const restored=host.querySelector('[data-due]');
       (restored || host.querySelector('button') || $('reader')).focus({preventScroll:true});
     }
   }
@@ -1508,7 +1454,7 @@
     renderSidebar();
     renderResume();
     renderHomeActions();
-    if (Bookshelf.isOpen()) Bookshelf.update(Bookshelf.selected(),false);
+    if (Bookshelf.isOpen()) Bookshelf.update();
     if (baseView==='portfolio') renderPortfolio();
   }
   function recoveries() {
@@ -1717,7 +1663,7 @@
     }
   }
 
-  const manifestHash='3bc0fc32cd674641e6c4679792c0de6141bbbe833f15344c9b0e253ec121455b';
+  const manifestHash='f1fbd6d41564bd644f0be2412bcf6b01fd701f2dc9d24944a8405f41a05d8d15';
   const catalog=new Map(), transfers=new Map();
   let worker, serial=0, navigation=0, faults=0;
   function sendJob(entry,pdf=false) {
@@ -1802,10 +1748,6 @@
         lessonSha256: "971f90611d8e704b71675d652513d31f2c7b920a5e1fd70fefe9235ad714280c",
         path: "guided-cases/production-planning.json",
         sha256: "e9abd9a41afe6fd8b4aee502005ab2db4d2e4e4531e1bd95be3101d85f37aacc"}],
-      ["business-turn-ideas-alive-unit-economics-and-pilot-launch", {subject: "Business", model: "lunchMargin", revision: 1,
-        lessonSha256: "9f5a8b9066f409e23dd7b9b6da8942705bfae5e959f48a05b716196bed08ad22",
-        path: "guided-cases/business-turn-ideas-alive-unit-economics-and-pilot-launch.json",
-        sha256: "60e436c606867d5ca365cf0f16dfc02a55dd8375eda23bbc3ba8a2d924c4e32a"}]
     ]);
 
     // Pure, closed registry. All parameters refer to reviewed cases, never source expressions.
@@ -1818,10 +1760,6 @@
         const slow=Math.max(4,n,5),count=Math.floor(420/slow),limit=n>5?'Pack':n===5?'Pack + seal':'Seal';
         return {value:count+' kits',name:'Ideal capacity',line:limit+' at '+slow+' min/kit. '+(count===70?'Exactly meets demand.':count<70?(70-count)+' kits short of demand.':(count-70)+' kits above demand.'),row:[n,limit,count],count,slow};
      }},
-     lunchMargin:{label:'Orders sold',unit:'boxes',lo:0,hi:20,start:12,values:[0,9,10,12],cols:['Sold','Contribution','Balance'],caption:'Covering the daily stall fee',calc(n){
-        const balance=18*n-180, value=(balance<0?'−':'')+'₱'+Math.abs(balance);
-        return {value,name:balance>0?'Surplus':balance<0?'Loss':'Break-even',line:'₱'+(50*n)+' sales − ₱'+(32*n)+' variable costs − ₱180 rent.',row:[n,'₱'+(18*n),value],balance};
-     }}
     });
     function solve(model,n){
       if(!Object.prototype.hasOwnProperty.call(models,model)) throw new RangeError('Unknown model');
@@ -1885,7 +1823,7 @@
     function rule(c){let d=el('div',undefined,'rule');d.append(el('strong',c.rule),el('span',c.units,'fine'));return d}
     function steps(c){let d=el('section');d.append(el('h3','Follow the example'));c.steps.forEach(([title,text],i)=>d.append(reveal((i+1)+'. '+title,text)));return d}
     function transfer(c){
-     let d=el('section',undefined,'panel');d.append(el('h3',c.model==='lunchMargin'?'Discuss the trade-off':'Try a different case'),el('p',c.prompt),reveal('Get a hint',c.hint),reveal(c.model==='lunchMargin'?'Consider one approach':'Compare your reasoning',c.explanation),el('h3','Return to this later'),el('p',c.later),reveal('Review the idea',c.laterNote));return d
+     let d=el('section',undefined,'panel');d.append(el('h3','Try a different case'),el('p',c.prompt),reveal('Get a hint',c.hint),reveal('Compare your reasoning',c.explanation),el('h3','Return to this later'),el('p',c.later),reveal('Review the idea',c.laterNote));return d
     }
     function full(c){
      let top=el('div',undefined,'grid'),left=el('section',undefined,'left'),ask=el('div',undefined,'hint');
@@ -1894,10 +1832,10 @@
     }
     function paper(c){
      let d=el('div',undefined,'worksheet');
-     d.append(el('div','KP   /   KitePorch     ·     '+c.subject+'     /     '+(c.model==='lunchMargin'?'Ungraded guide':'Practice sheet'),'tag'),el('h2',c.title),el('p',c.intro),el('p',c.concept),el('h3',c.rule),el('p',c.units),el('h3','Predict and compare'),el('p',c.prediction),table(c));
+     d.append(el('div','KP   /   KitePorch     ·     '+c.subject+'     /     '+('Practice sheet'),'tag'),el('h2',c.title),el('p',c.intro),el('p',c.concept),el('h3',c.rule),el('p',c.units),el('h3','Predict and compare'),el('p',c.prediction),table(c));
      if(c.model==='linePace')d.append(el('p','Flow in minutes per kit — Cut 4 → Pack as shown → Seal 5.'));
      d.append(el('h3','Worked example'));
-     c.steps.forEach(([title,txt],i)=>d.append(el('p',(i+1)+'. '+title+' — '+txt)));d.append(el('h3',c.model==='lunchMargin'?'Discuss a change':'Try it on paper'),el('p',c.prompt),el('div',undefined,'write'),el('div',undefined,'write'),el('p',c.later),el('div',undefined,'write'));
+     c.steps.forEach(([title,txt],i)=>d.append(el('p',(i+1)+'. '+title+' — '+txt)));d.append(el('h3','Try it on paper'),el('p',c.prompt),el('div',undefined,'write'),el('div',undefined,'write'),el('p',c.later),el('div',undefined,'write'));
      let key=el('div',undefined,'key');key.append(el('b','Fold here before you start  /  Compare reasoning'),el('p',c.hint),el('p',c.explanation),el('p',c.laterNote));const terms=el('dl');c.cards.forEach(([term,meaning])=>terms.append(el('dt',term),el('dd',meaning)));key.append(terms);d.append(key);return d
     }
 
@@ -2168,7 +2106,7 @@
     }
   }
   function topicRelevant(t){
-    return pillarOf(t)!=='academics'||t.entry.contexts.includes(context);
+    return t.entry.pillar === 'academics';
   }
 
   // Preview a decoded record. Any edit or concurrent save invalidates consent.
@@ -2254,7 +2192,7 @@
       (rows.length?'<h3>Concept progress</h3>'+rows.map(r=>'<p class="when">'+esc(topicById(r.id)?.meta.title)+' · '+esc(r.name)+' · '+r.correct+'/'+r.attempts+' correct · '+r.cleared+'/'+r.items+' cleared</p>').join(''):'')+
       '<button type="button" class="primary-btn" data-exam>Timed mixed drill</button></section>';
   }
-  function reviewAllowed(){return !['skills','business'].includes(baseView)&&(baseView!=='topic'||measured(topicById(state.currentId)));}
+  function reviewAllowed(){return (baseView!=='topic'||measured(topicById(state.currentId)));}
   async function prepareReview(){
     if(!reviewAllowed())openPillar('academics',{focus:false});
     openDrawer(false);switchPanel('review');
@@ -2265,11 +2203,8 @@
   }
   async function sampleTopics(limit){
     const pool=state.topics.filter(t=>measured(t)&&(topicRelevant(t)||t.meta.id===state.currentId));
-    // Include a second language lesson during an English drill, without scoring other Skills.
-    if(topicById(state.currentId)?.entry.track==='English')pool.sort((a,b)=>Number(b.entry.track==='English')-Number(a.entry.track==='English'));
     const chosen=[],current=topicById(state.currentId);
     if(measured(current))chosen.push(current);
-    if(current?.entry.track==='English')chosen.push(...pool.filter(t=>t!==current&&t.entry.track==='English').slice(0,limit-1));
     for(const t of pool.filter(t=>t.ready&&!chosen.includes(t)))if(chosen.length<limit)chosen.push(t);
     const remaining=pool.filter(t=>!chosen.includes(t));
     while(chosen.length<limit&&remaining.length)chosen.push(remaining.splice(Math.floor(Math.random()*remaining.length),1)[0]);
@@ -2382,47 +2317,6 @@
       groups.get(t.meta.subject).push(t);
     }
     return [...groups.entries()].map(([name,items])=>[name,items.sort((a,b)=>a.order-b.order)]).sort((a,b) => a[0].localeCompare(b[0], 'en'));
-  }
-
-  function levelSummary() {
-    const all = state.topics.filter(t => pillarOf(t) === 'academics');
-    return loaded ? `${all.filter(topicRelevant).length} of ${all.length} topics` : 'Loading topics…';
-  }
-
-  function openStudyLevels(trigger) {
-    const icons = {
-      senior_high: 'M2 8l10-5 10 5-10 5L2 8zm4 2v6q6 5 12 0v-6m4-2v8',
-      college_broad: 'M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1V5zm9 1v14',
-      review_college: 'M5 4h9m-9 5h6m-6 5h3m-3 6h14M11 16l1-4 7-7 3 3-7 7zM17 7l3 3'
-    };
-    const academic = state.topics.filter(t => pillarOf(t) === 'academics');
-    $('level-choices').innerHTML = Object.entries(studyLevels).map(([key, label]) => {
-      const count = academic.filter(t => t.entry.contexts.includes(key)).length;
-      return `<button type="button" class="level-choice" data-study-level="${key}" aria-current="${key === context}">
-        <span class="level-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[key]}"/></svg></span>
-        <span>${esc(label)}<small>${loaded ? count + (count === 1 ? ' topic' : ' topics') : 'Loading topics…'}</small></span>
-        <svg class="level-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L19 7"/></svg>
-      </button>`;
-    }).join('');
-    trigger.focus({preventScroll:true});
-    const dialog = $('study-level-modal');
-    showDialog(dialog, true);
-    dialog.scrollTop = 0;
-    dialog.querySelector('[aria-current="true"]').focus();
-  }
-
-  function setContext(value) {
-    if (!own(studyLevels, value) || !hasAcademicContext()) return;
-    context = value;
-    $('reader-level-name').textContent = studyLevels[context];
-    if ($('home-level-name')) {
-      $('home-level-name').textContent = studyLevels[context];
-      $('level-summary').textContent = levelSummary();
-    }
-    if (!storage.set('p001_student_context', context)) notify('Study level changed for this session only.');
-    bookFilter = '';
-    renderSidebar();
-    if (state.currentId) refreshBooklet();
   }
 
   function topicById(id) { return catalog.get(id); }
@@ -2560,7 +2454,7 @@
     const missed = stats.rows.filter(r => r.missed).sort((a,b) => b.missed-a.missed || (a.score??-1)-(b.score??-1));
     const weak = weakRows(stats.rows);
     const row = (r, isMissed) => `<button type="button" class="queue-topic" ${isMissed ? 'data-queue-practice' : 'data-topic'}="${esc(r.topic.meta.id)}"><span><strong>${esc(r.topic.meta.title)}</strong><small>${isMissed ? `${r.missed} missed · Retake` : !r.visited ? 'Not visited · Open topic' : r.missed ? `${r.missed} missed · Open topic` : typeof r.score !== 'number' ? 'No quiz score · Open topic' : 'Open topic'}</small></span>${typeof r.score === 'number' ? `<span class="nav-score">${r.score}%</span>` : ''}</button>`;
-    nav.innerHTML = `<button type="button" id="back-menu" class="back-shelf">← Back to Menu</button><p class="menu-intro">Saved on this browser. Academics and English across study levels.</p>${recommend()}
+    nav.innerHTML = `<button type="button" id="back-menu" class="back-shelf">← Back to Menu</button><p class="menu-intro">Saved on this browser. Industrial Engineering and foundations.</p>${recommend()}
       ${measured(topicById(state.progress.lastTopic)) ? `<section class="queue-section"><h3>Continue reading</h3><button type="button" class="queue-topic" data-topic="${esc(state.progress.lastTopic)}"><span>${esc(topicById(state.progress.lastTopic).meta.title)}</span><span aria-hidden="true">→</span></button></section>` : ''}<section class="queue-section"><h3>Local study stats</h3><div class="queue-stats"><div><strong>${stats.visited}/${stats.rows.length}</strong><small>Visited</small></div><div><strong>${stats.avg === null ? '—' : stats.avg+'%'}</strong><small>Best avg.</small></div><div><strong>${stats.mastered}</strong><small>Level 10 tracks</small></div></div><p class="queue-note">Best average is the legacy quiz average. Level 10 tracks count complete progression tracks, not whole-syllabus credentials.</p></section>
       <section class="queue-section cram-launch"><p class="eyebrow">SHORT ON TIME?</p><h3>5-Minute Cram</h3><p>Up to 5 questions from weak topics, with formulas and common mistakes. No timer or score penalty.</p><button type="button" class="primary-btn" id="start-cram" ${stats.rows.length ? '' : 'disabled'}>Start rapid drill →</button></section>
       ${masteryPanel()}${paretoHtml()}<section class="queue-section"><h3>Missed questions <span class="queue-badge">${stats.pending}</span></h3>${missed.length ? missed.map(r=>row(r,true)).join('') : '<p class="queue-note">No saved mistakes yet. Try a topic quiz to build your review queue.</p><button type="button" class="queue-library" id="queue-library">Browse Library →</button>'}</section>
@@ -2644,7 +2538,7 @@
     $('sidebar').dataset.view = panelView;
     const academic = hasAcademicContext();
     const neutral = ['landing','trust','portfolio'].includes(baseView);
-    const panelTitle = panelView === 'review' ? 'Review Plan' : panelView === 'bookmarks' ? 'Bookmarks' : neutral ? 'Study space' : PILLAR_INFO[activePillar].title;
+    const panelTitle = panelView === 'review' ? 'Review Plan' : panelView === 'bookmarks' ? 'Bookmarks' : neutral ? 'Study space' : 'Industrial Engineering';
     $('panel-title').textContent = panelTitle;
     $('panel-eyebrow').textContent = panelView === 'review' ? 'LOCAL PRACTICE' : panelView === 'bookmarks' ? 'SAVED FOR LATER' : academic ? 'YOUR LIBRARY' : neutral ? 'KitePorch' : 'YOUR WORKSPACE';
     // The category landing already owns book discovery. Keep its sidebar for
@@ -2656,7 +2550,7 @@
     if (panelView === 'review') { renderQueue(nav); return; }
     if (panelView === 'bookmarks') { renderBookmarks(nav); return; }
     if (neutral) {
-      nav.innerHTML = '<p class="workspace-hint">Choose a pillar to open its workspace.</p>';
+      nav.innerHTML = '<p class="workspace-hint">Industrial Engineering</p>';
       renderMenu(nav); return;
     }
     if (baseView === 'topic' && state.currentId) {
@@ -2675,19 +2569,14 @@
       nav.replaceChildren();
       renderMenu(nav); return;
     }
-    if (!academic) {
-      const info=PILLAR_INFO[activePillar];
-      nav.innerHTML=`<button type="button" class="back-shelf" data-home>← Back to home</button><p class="workspace-hint">${esc(info.focus)} · Reading library</p><section class="workspace-sidebar-plan" aria-label="Published lessons">${readingLibrary(activePillar,true)}</section>`;
-      renderMenu(nav);return;
-    }
     const groups = groupedTopics();
     const back = ''; // The shelf is the default menu; only topic lists need Back to shelf.
     const total = groups.reduce((sum, [,topics]) => sum + topics.length, 0);
     const pillarTotal = state.topics.filter(t => pillarOf(t) === activePillar).length;
-    $('library-count').textContent = loaded ? `${total} of ${pillarTotal} topics · ${studyLevels[context]}` : 'Loading your library…';
+    $('library-count').textContent = loaded ? `${total} lessons` : 'Loading your library…';
     if (!groups.some(([subject]) => subject === activeBook)) activeBook = groups[Math.min(1, groups.length-1)]?.[0] || null;
     if (!groups.some(([subject]) => subject === openBook)) { openBook = null; bookFilter = ''; }
-    if (!groups.length) { nav.innerHTML = `${back}<div class="pillar-sidebar-empty">${PILLAR_INFO[activePillar].icon}<p>${loaded ? (activePillar === 'academics' ? 'No topics available at this study level.' : 'New modules will appear here when published.') : 'Loading topics…'}</p><button type="button" data-pillar="academics" ${activePillar === 'academics' ? 'class="hidden"' : ''}>Explore Academics →</button></div>`; renderMenu(nav); return; }
+    if (!groups.length) { nav.textContent='No lessons loaded.'; renderMenu(nav); return; }
     if (openBook) {
       const topics = groups.find(([subject]) => subject === openBook)[1];
       nav.innerHTML = `${back}<button type="button" id="back-shelf" class="back-shelf">← Back to shelf</button><h3 class="book-list-title">${esc(displaySubject(openBook))}</h3><label class="sr-only" for="book-filter">Filter topics</label><input id="book-filter" type="search" placeholder="Filter topics…" value="${esc(bookFilter)}" autocomplete="off"><div id="book-topic-list"></div>`;
@@ -2696,7 +2585,6 @@
       return;
     }
     if (Bookshelf.sidebar(nav,groups)) return;
-    if ($('sidebar').classList.contains('bs-drawer')) { Bookshelf.schoolSidebar(nav); return; }
     const index = groups.findIndex(([subject]) => subject === activeBook);
     const flat = nativeShelf();
     const flatDesktop = !mobile.matches && flatShelf();
@@ -2809,92 +2697,15 @@
     cram: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
   };
 
-  function showHomePanel(view = 'menu') {
-    if (!$('sidebar').classList.contains('is-open')) openDrawer(false);
-    switchPanel(view);
-    if (view === 'menu') ($('shelf-stage') || $('drawer-close')).focus({preventScroll:true});
-  }
-
-  function pillarButtons() {
-    const previews = {
-      academics:'Math, science and entrance exam practice',
-      skills:'English, computing and practical skills',
-      business:'Test ideas, set prices and plan operations'
-    };
-    return `<nav class="pillar-access" aria-label="Learning pillars">${pillars.map(id => {
-      const info = PILLAR_INFO[id];
-      return `<button type="button" class="pillar-button" data-pillar="${id}"
-        ${!workspacePillar() && id==='academics'?'id="start-first"':''}
-        ${workspacePillar()===id?'aria-current="page"':''}>
-        <span class="pillar-icon" aria-hidden="true">${info.icon}</span>
-        <span><strong>${esc(info.title)}</strong><span class="pillar-preview">${previews[id]}</span></span>
-        <svg class="pillar-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
-      </button>`;
-    }).join('')}</nav>`;
-  }
-
-  function renderLanding(scroll = true) {
+  function renderLanding() {
+    if (!loaded) return;
     restoreConnectionLine();
     ++bookletRequest; bookletAbort?.abort();
     state.currentId = null;
-    readerMode='full';quickReview=false;$('reader').dataset.readerMode='full';$('reader').classList.remove('quick-review');
-    const info = workspacePillar() ? PILLAR_INFO[workspacePillar()] : null;
-    $('study-layout').dataset.page = info ? 'pillar' : 'home';
-    document.title = info ? `${info.title} — KitePorch` : 'KitePorch — Academics · Skills · Business';
-    if (!info) {
-      // Keep the live landing DOM when asynchronous topic loading completes.
-      // This preserves keyboard focus and avoids replaying the entrance animation.
-      if (!$('reader').querySelector('.minimal-landing .pillar-button:not(:disabled)')) {
-        $('reader').innerHTML = `<div class="empty-state welcome-hub pillar-hub minimal-landing"><p class="imprint-label">Study Hub</p>
-          <h1>What will you <em>study?</em></h1>
-          <p class="pillar-prompt">Choose a subject or find a lesson by name.</p>
-          <div id="home-actions" hidden></div>
-          <button type="button" class="primary-btn landing-search" data-find-lesson>Find a lesson <span aria-hidden="true">→</span></button>
-          ${pillarButtons()}
-          <a class="back-to-site" href="../">← KitePorch home</a></div>`;
-      }
-    } else {
-      const workspace = workspacePillar() === 'academics'
-        ? `<section class="academic-workspace" aria-label="Bookshelf">
-            <div class="level-heading">
-              <span id="home-level-label">Study level</span>
-              <output id="level-summary" for="home-context" aria-live="polite">${levelSummary()}</output>
-            </div>
-            <button type="button" id="home-context" class="study-level-trigger" aria-haspopup="dialog"
-              aria-controls="study-level-modal" aria-labelledby="home-level-label home-level-name" aria-describedby="level-summary">
-              <span id="home-level-name">${esc(studyLevels[context])}</span>
-            </button>
-            <button type="button" id="home-shelf" class="primary-btn" aria-controls="reader sidebar">
-              Open Bookshelf <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-            </button>
-          </section>`
-        : `<section class="pillar-workspace"><p class="eyebrow">READING LIBRARY</p><p class="muted">${workspacePillar()==='skills'?'Read practical guides. English also offers quizzes and review.':'Read practical guides without grades or scores.'}</p>${readingLibrary(workspacePillar())}</section>`;
-      $('reader').innerHTML = `<div class="empty-state welcome-hub pillar-hub pillar-workspace-page">
-        <div class="workspace-title">
-          <h1>Study <em>Hub</em><span class="sr-only"> — ${esc(info.title)}</span></h1>
-          <svg class="book-stack" viewBox="0 0 82 60" aria-hidden="true">
-            <circle cx="53" cy="25" r="23" fill="var(--peach)"/>
-            <g transform="rotate(-5 41 33)">
-              <path fill="#1b513f" d="M70 41H17a7 7 0 0 0 0 14h53Z"/>
-              <path fill="#fffbec" d="M70 44H23a4 4 0 0 0 0 8h47Z"/>
-              <path fill="#c88b38" d="M18 28h46a6.5 6.5 0 0 1 0 13H18Z"/>
-              <path fill="#fffbec" d="M18 31h41a3.5 3.5 0 0 1 0 7H18Z"/>
-              <g transform="rotate(-5 38 28)">
-                <path fill="#b73b1b" d="M60 15H20a6.5 6.5 0 0 0 0 13h40Z"/>
-                <path fill="#fffbec" d="M60 18H25a3.5 3.5 0 0 0 0 7h35Z"/>
-              </g>
-              <path fill="#b73b1b" d="M48 45h7v14l-3.5-3-3.5 3Z"/>
-            </g>
-          </svg>
-        </div>
-        ${pillarButtons()}
-        ${workspace}
-        <button type="button" class="pillar-back" data-home>← Back to home</button>
-      </div>`;
-    }
-    renderHomeActions();
+    baseView = 'academics';
+    $('study-layout').dataset.page = 'pillar';
     storage.set('p001_visited', 'true');
-    renderSidebar(); renderResume(); if(scroll) resetScroll();
+    Bookshelf.open('BSIE',false);
   }
 
   function renderHome(scroll = true) {
@@ -2918,351 +2729,6 @@
 
   // Bookshelf metadata is display-only. Only a verified topic may open the reader.
   const Bookshelf = (() => {
-    // QCU program list: https://qcu.edu.ph/about/history/
-    // Each group is a study year in the linked edition. Unsequenced CHED
-    // subjects have no QCU year or admission status attached to them.
-    const programs = [
-      {code: 'BSIT', name: 'Information Technology', edition: 2021,
-        source: 'https://qcu.edu.ph/wp-content/uploads/2022/07/BSIT-2021-Applicable-for-BSIT-incoming-1st-yr-students-for-2021-2022-_-AY-2022-2023.pdf', courses: [
-          [
-            'Fundamentals of Programming', 'Gender and Society', 'Introduction to Computing',
-            'Mathematics in the Modern World', 'National Service Training Program 1', 'People and the Earth’s Ecosystems',
-            'Physical Fitness and Wellness', 'Web Systems and Technologies 1 (Electives)', 'Intermediate Programming',
-            'National Service Training Program 2', 'Networking 1', 'Philippine Popular Culture',
-            'Platform Technologies (Electives)', 'Purposive Communication', 'Rhythmic Activities',
-            'Science, Technology and Society',
-          ],
-          [
-            'Art Appreciation', 'Data Structures and Algorithms', 'Individual and Dual Sports',
-            'Information Management', 'Networking 2', 'Object-Oriented Programming',
-            'Systems Analysis and Design', 'Advanced Database Systems', 'Integrative Programming and Technologies 1',
-            'Introduction to Human Computer Interaction', 'Readings in Philippine History', 'Software Engineering',
-            'Team Sports', 'Understanding the Self',
-          ],
-          [
-            'Architecture and Organization', 'Discrete Mathematics', 'Integrative Programming and Technologies 2 (Electives)',
-            'Social Professional Issues 1', 'Systems Integration and Architecture 1', 'The Contemporary World',
-            'The Life and Works of Rizal', 'Algorithms and Complexity', 'Application Development and Emerging Technologies',
-            'Ethics', 'Fundamental of Information Assurance and Security 1', 'Quantitative Methods',
-            'Systems Integration and Architecture 2 (Electives)',
-          ],
-          [
-            'Automata Theory and Formal Language', 'Capstone Project and Research 1', 'Information Assurance and Security 2',
-            'Practicum 1', 'Capstone Project and Research 2', 'Practicum 2',
-            'Systems Administration and Maintenance',
-          ],
-        ]},
-      {code: 'BSIE', name: 'Industrial Engineering', edition: 2021,
-        source: 'https://qcu.edu.ph/wp-content/uploads/2022/07/BSIE-2021-Applicable-for-BSIE-incoming-1st-year-students-for-AY-2021-2022-_-AY-2022-2023.pdf', courses: [
-          [
-            'Calculus 1', 'Chemistry for Engineers', 'Gender and Society',
-            'Mathematics in the Modern World', 'National Service Training Program 1', 'Physical Fitness and Wellness',
-            'Principles of Industrial Engineering', 'Purposive Communication', 'Statistical Analysis for Industrial Engineering 1',
-            'Calculus 2', 'Industrial Organization and Management', 'National Service Training Program 2',
-            'People and the Earth’s Ecosystems', 'Physics for Engineers', 'Rhythmic Activities',
-            'Science, Technology and Society', 'Statistical Analysis for Industrial Engineering 2', 'Understanding the Self',
-          ],
-          [
-            'Computer-Aided Drafting', 'Differential Equations', 'Engineering Mechanics',
-            'Financial Accounting', 'Individual and Dual Sports', 'Industrial Materials and Processes',
-            'Philippine Popular Culture', 'Readings in Philippine History', 'Advanced Mathematics for Industrial Engineering',
-            'Computer Fundamentals and Programming', 'Managerial Accounting', 'Principles of Economics',
-            'Team Sports', 'Technopreneurship 101', 'The Contemporary World',
-            'Work Study and Measurement',
-          ],
-          [
-            'Art Appreciation', 'Elementary Electrical Engineering', 'Environmental Science',
-            'Ergonomics 1', 'Ethics', 'IE Industry Immersion 1 (120 Hours)',
-            'Operations Research 1', 'The Life and Works of Rizal', 'Basic Occupational Safety and Health',
-            'Engineering Economics', 'Ergonomics 2', 'IE Elective 1',
-            'IE Industry Immersion 2 (120 Hours)', 'Operations Research 2', 'Quality Management Systems',
-            'Thermodynamics',
-          ],
-          [
-            'IE Capstone Project', 'IE Elective 2', 'Operations Management',
-            'Systems Engineering', 'IE Elective 3', 'Information System',
-            'Integrative Engineering', 'Project Feasibility', 'Supply Chain Management',
-          ],
-        ]},
-      {code: 'BSECE', name: 'Electronics Engineering', edition: 2021,
-        source: 'https://qcu.edu.ph/wp-content/uploads/2022/07/BSECE-2021-Applicable-for-BSECE-incoming-1st-year-students-for-AY-2021-2022-_-AY-2022-2023.pdf', courses: [
-          [
-            'Calculus 1', 'Chemistry for Engineers', 'Engineering Data Analysis',
-            'Gender and Society', 'Mathematics in the Modern World', 'National Service Training Program 1',
-            'Physical Fitness and Wellness', 'Principles of Electronics Engineering', 'Understanding the Self',
-            'Calculus 2', 'Computer Programming', 'Engineering Management',
-            'National Service Training Program 2', 'People and the Earth’s Ecosystems', 'Physics for Engineers',
-            'Purposive Communication', 'Rhythmic Activities', 'Science, Technology and Society',
-          ],
-          [
-            'Art Appreciation', 'Computer-Aided Drafting', 'Differential Equations',
-            'Environmental Science and Engineering', 'Individual and Dual Sports', 'Philippine Popular Culture',
-            'Physics 2', 'Readings in Philippine History', 'The Life and Works of Rizal',
-            'Advanced Engineering Mathematics for ECE', 'Circuits 1', 'Electromagnetics',
-            'Electronics 1: Electronic Devices and Circuits', 'Ethics', 'Material Science and Engineering',
-            'Team Sports', 'The Contemporary World',
-          ],
-          [
-            'Circuits 2', 'Logic Circuits and Switching Theory', 'Electronics 2: Electronic Circuit Analysis and Design',
-            'Engineering Economics', 'Methods of Research', 'On-the-Job Training / Practicum 1 (80 Hours)',
-            'Technopreneurship 101', 'Communication 1: Principles of Communication System', 'Microprocessor and Microcontroller Systems and Design',
-            'Electronics 3: Electronic Systems and Design', 'Feedback and Control Systems', 'Integrative Engineering 1: General Engineering and Applied Science',
-            'On-the-Job Training / Practicum 2 (160 Hours)',
-          ],
-          [
-            'Communication 2: Modulation and Coding Techniques', 'Design 1/Capstone Project', 'ECE Elective 1',
-            'ECE Laws, Contracts, Ethics, Standards and Safety', 'Integrative Engineering 2: Electronics Systems and Technology', 'Seminars/Colloquium',
-            'Communication 3: Data Communication', 'Transmission Media, Antenna System and Design', 'Design 2/Capstone Project',
-            'ECE Elective 2', 'Signals, Spectra, Signal Processing',
-          ],
-        ]},
-      {code: 'BSIS', name: 'Information Systems', edition: 2023,
-        source: 'https://qcu.edu.ph/wp-content/uploads/2024/05/BSIS-curriculum_Signed-CHED-NCR_June-2023.pdf', courses: [
-          [
-            'Mathematics in the Modern World', 'Gender and Society', 'People and the Earth’s Ecosystems',
-            'The Life and Works of Rizal', 'Introduction to Computing', 'Fundamentals of Programming',
-            'Physical Fitness and Wellness', 'National Service Training Program 1', 'Purposive Communication',
-            'Philippine Popular Culture', 'Web Systems and Technologies', 'Intermediate Programming',
-            'Fundamentals of Information Systems', 'Organization and Management Concepts', 'Rhythmic Activities',
-            'National Service Training Program 2',
-          ],
-          [
-            'Art Appreciation', 'Data Structures and Algorithms', 'Information Management',
-            'Discrete Mathematics', 'Professional Issues in IS', 'Financial Management',
-            'Enterprise Systems', 'Individual and Dual Sports', 'Understanding the Self',
-            'Science, Technology and Society', 'Readings in Philippine History', 'Business Process Management',
-            'Human Computer Interaction', 'IT Infrastructure and Network Technologies', 'Object-Oriented Programming',
-            'Team Sports',
-          ],
-          [
-            'The Contemporary World', 'Algorithms and Complexity', 'Evaluation of Business Performance',
-            'IT Audit and Controls', 'Systems Analysis and Design', 'Enterprise Architecture',
-            'Ethics', 'Quantitative Methods', 'Automata Theory and Formal Languages',
-            'IS Project Management 1', 'IS Innovations and New Technologies', 'Application Development and Emerging Technologies',
-          ],
-          [
-            'Capstone Project 1', 'Practicum for Information Systems 1', 'IS Strategy Management and Acquisition',
-            'Capstone Project 2', 'Practicum for Information Systems 2', 'Systems Administration and Maintenance',
-          ],
-        ]},
-      {code: 'BSCS', name: 'Computer Science', edition: 2023,
-        source: 'https://qcu.edu.ph/wp-content/uploads/2024/05/BSCS-curriculum_Signed-CHED-NCR_June-2023.pdf', courses: [
-          [
-            'Mathematics in the Modern World', 'Gender and Society', 'People and the Earth’s Ecosystems',
-            'College Algebra', 'Introduction to Computing', 'Fundamentals of Programming',
-            'Physical Fitness and Wellness', 'National Service Training Program 1', 'Science, Technology and Society',
-            'Purposive Communication', 'Philippine Popular Culture', 'Readings in Philippine History',
-            'Intermediate Programming', 'Discrete Structure 1', 'Rhythmic Activities',
-            'National Service Training Program 2',
-          ],
-          [
-            'The Life and Works of Rizal', 'Art Appreciation', 'Discrete Structure 2',
-            'Data Structures and Algorithms', 'Information Management', 'Object-Oriented Programming',
-            'Networks and Communications', 'Individual and Dual Sports', 'Ethics',
-            'Architecture and Organization', 'Understanding the Self', 'Advanced Database Systems',
-            'Programming Languages', 'Operating Systems', 'Information Assurance and Security',
-            'Human Computer Interaction', 'Team Sports',
-          ],
-          [
-            'The Contemporary World', 'Business Process Management', 'Algorithms and Complexity',
-            'Application Development and Emerging Technologies', 'Integrative Programming and Technologies', 'Software Engineering 1',
-            'System Fundamentals', 'Automata Theory and Formal Languages', 'Advanced Statistics with Computer Applications',
-            'Systems Integration and Architecture', 'Software Engineering 2', 'Evaluation of Business Performance',
-            'Graphics and Visual Computing',
-          ],
-          [
-            'Social Issues and Professional Practice 1', 'Thesis Writing 1', 'Practicum',
-            'Thesis Writing 2', 'Systems Administration and Maintenance', 'Intelligent Systems',
-          ],
-        ]},
-      {code: 'BSCpE', name: 'Computer Engineering', edition: 0,
-        source: 'https://legacy.ched.gov.ph/wp-content/uploads/2018/04/CMO-87-s.-2017-BS-Computer-Engineering.pdf', courses: [
-          [
-            'Embedded Systems', 'Logic Circuits and Design', 'Microprocessors',
-            'Computer Architecture and Organization', 'Programming Logic and Design', 'Computer Networks and Security',
-            'Computer Engineering as a Discipline', 'Fundamentals of Electrical Circuits', 'Fundamentals of Electronic Circuits',
-            'Discrete Mathematics', 'Numerical Methods', 'Fundamentals of Mixed Signals and Sensors',
-            'Computer Engineering Drafting and Design', 'Data Structures and Algorithms', 'Object Oriented Programming',
-            'Software Design', 'Methods of Research', 'Operating Systems',
-            'Data and Digital Communications', 'Digital Signal Processing', 'Feedback and Control Systems',
-            'Introduction to HDL', 'Seminars and Fieldtrips', 'Basic Occupational Health and Safety',
-            'CpE Laws and Professional Practice', 'Emerging Technologies in CpE', 'CpE Practice and Design 1',
-            'CpE Practice and Design 2',
-          ],
-        ]},
-      {code: 'BSEE', name: 'Electrical Engineering', edition: 0,
-        source: 'https://legacy.ched.gov.ph/wp-content/uploads/2018/04/CMO-88-s.-2017-BS-Electrical-Engineering.pdf', courses: [
-          [
-            'Electrical Circuits 1', 'Power Systems Analysis', 'Electrical Machines 1',
-            'Electrical Apparatus and Devices', 'Instrumentation and Control', 'Electrical Systems and Illumination Engineering Design',
-            'Electrical Circuits 2', 'Electronic Circuits: Devices and Analysis', 'Fundamentals of Power Plant Engineering Design',
-            'Electrical Machines 2', 'Industrial Electronics', 'Fundamentals of Electronic Communications',
-            'Engineering Mathematics for EE', 'Electrical Standards and Practices', 'Research Methods',
-            'Research Project or Capstone Design Project', 'Seminars and Colloquia', 'On-the-job Training',
-          ],
-        ]},
-      {code: 'BSA', name: 'Accountancy', edition: 2025,
-        source: 'https://qcu.edu.ph/wp-content/uploads/2025/10/2025-2026.BSA_.CurriculumP1.pdf', courses: [
-          [
-            'National Service Training Program 1', 'Physical Activities Toward Health and Fitness 1', 'Understanding the Self',
-            'Gender and Society', 'People and the Earth’s Ecosystems', 'Mathematics in the Modern World',
-            'Financial Accounting and Reporting 1', 'IT Application Tools in Business', 'Human Behavior in Organizations',
-            'National Service Training Program 2', 'Physical Activities Toward Health and Fitness 2', 'Readings in Philippine History',
-            'Science, Technology and Society', 'Purposive Communication', 'Philippine Popular Culture',
-            'Financial Accounting and Reporting 2', 'Management Science', 'Conceptual Framework and Accounting Standards',
-          ],
-          [
-            'Physical Activities Toward Health and Fitness 3', 'Ethics', 'The Contemporary World',
-            'Operations Management and TQM', 'Intermediate Accounting 1', 'Financial Management',
-            'Cost Accounting and Control', 'Law on Obligations and Contracts', 'Accounting Information System',
-            'Physical Activities Toward Health and Fitness 4', 'Art Appreciation', 'Rizal’s Life and Works',
-            'Intermediate Accounting 2', 'Income Taxation', 'Strategic Cost Management',
-            'Statistical Analysis with Software Application', 'Auditing and Assurance Principles',
-          ],
-          [
-            'Economic Development', 'Business Laws and Regulations', 'Business Taxation',
-            'Intermediate Accounting 3', 'Governance, Business Ethics, Risk Management and Internal Control', 'Strategic Business Analysis',
-            'Accounting Research Methods', 'Financial Markets', 'Regulatory Framework and Legal Issues in Business',
-            'Accountancy Research', 'Accounting for Special Transactions', 'Auditing and Assurance: Concepts and Applications 1',
-            'Accounting for Government and Non-Profit Organizations', 'Accounting for Business Combinations', 'Auditing in a CIS Environment',
-            'Valuation Concepts and Methods', 'Strategic Management', 'International Business and Trade',
-            'Principles and Methods in Teaching Accounting',
-          ],
-          [
-            'Managerial Economics', 'Accounting Internship', 'Operations Auditing',
-            'Auditing and Assurance: Concepts and Applications 2', 'Auditing and Assurance: Specialized Industries', 'Integrative Review: Financial Accounting and Reporting',
-            'Integrative Review: Advanced Financial Accounting and Reporting', 'Integrative Review: Auditing', 'Integrative Review: Management Services',
-            'Integrative Review: Taxation', 'Integrative Review: Regulatory Framework for Business Transactions', 'Integrative Review: Information Systems and Control',
-          ],
-        ]},
-      {code: 'BSMA', name: 'Management Accounting', edition: 2022,
-        source: 'https://qcu.edu.ph/wp-content/uploads/2022/07/BSMA-2022-Applicable-for-BSMA-incoming-1st-year-students-for-AY-2022-2023.pdf', courses: [
-          [
-            'Art Appreciation', 'Financial Accounting and Reporting', 'Gender and Society',
-            'National Service Training Program 1', 'Philippine Popular Culture', 'Physical Fitness and Wellness',
-            'The Contemporary World', 'Understanding the Self', 'Conceptual Framework and Accounting Standard',
-            'IT Application Tools in Business', 'Mathematics in the Modern World', 'National Service Training Program 2',
-            'Purposive Communication', 'Readings in Philippine History', 'Rhythmic Activities',
-            'Rizal’s Life and Works',
-          ],
-          [
-            'Cost Accounting and Control', 'Ethics', 'Financial Management',
-            'Human Behavior in Organization', 'Individual and Dual Sports', 'Intermediate Accounting 1',
-            'Law on Obligation and Contract', 'Managerial Economics', 'Science, Technology and Society',
-            'Accounting Information System', 'Income Taxation', 'Intermediate Accounting 2',
-            'Management Science', 'Operations Management and TQM', 'People and the Earth’s Ecosystems',
-            'Statistical Analysis with Software Application', 'Strategic Cost Management', 'Team Sports',
-          ],
-          [
-            'Business Law and Regulations', 'Business Taxation', 'Economic Development',
-            'Human Resource Management (Elective 1)', 'Intermediate Accounting 3', 'International Business Trade',
-            'Strategic Management', 'Valuation Concepts and Methods', 'Accounting for Business Combinations',
-            'Accounting for Government and Non-Profit Organizations', 'Accounting Research Methods', 'Governance, Business Ethics, Risk Management and Internal Control',
-            'Project Management', 'Regulatory Framework and Legal Issues in Business', 'Strategic Business Analysis',
-          ],
-          [
-            'Financial Markets', 'Management Accounting Research', 'Performance Management Systems',
-            'Strategic Tax Management', 'Sustainability and Strategic Audit', 'Management Accounting Internship',
-            'Updates in Managerial Accounting (Elective 2)',
-          ],
-        ]},
-      {code: 'BSEntrep', name: 'Entrepreneurship', edition: 2021,
-        source: 'https://qcu.edu.ph/wp-content/uploads/2025/10/Curriculum-BS-ENTREP.pdf', courses: [
-          [
-            'National Service Training Program 1', 'Physical Activities Toward Health and Fitness 1', 'Understanding the Self',
-            'Gender and Society', 'People and the Earth’s Ecosystems', 'Mathematics in the Modern World',
-            'Entrepreneurial Marketing Strategies', 'Entrepreneurial Behavior', 'Microeconomics',
-            'National Service Training Program 2', 'Physical Activities Toward Health and Fitness 2', 'Readings in Philippine History',
-            'Science, Technology and Society', 'Purposive Communication', 'Philippine Popular Culture',
-            'Financial Accounting and Reporting 1', 'Innovation Management', 'Programs and Policies on Enterprise Development',
-          ],
-          [
-            'Physical Activities Toward Health and Fitness 3', 'Ethics', 'The Contemporary World',
-            'Financial Management', 'Business Law and Taxation for MSMEs', 'Market Research and Consumer Behavior',
-            'Opportunity Seeking', 'E-Commerce', 'Managing of a Service Enterprise',
-            'Physical Activities Toward Health and Fitness 4', 'Art Appreciation', 'Rizal’s Life and Works',
-            'Events Management', 'Human Resource Management', 'Business Plan Preparation',
-            'Social Enterprise', 'Pricing and Costing', 'Operations Management (TQM)',
-          ],
-          [
-            'Strategic Management', 'Supply Chain Management', 'International Business and Trade',
-            'Managing a Manufacturing Enterprise', 'Business Plan Implementation 1: Product Development and Market Analysis', 'Business Plan Implementation 2',
-            'Wholesale and Retail Sales Management', 'Franchising', 'Micro-financing',
-          ],
-        ]},
-      {code: 'BECEd', name: 'Early Childhood Education', edition: 2022,
-        source: 'https://qcu.edu.ph/wp-content/uploads/2022/07/BECEd-2022-Applicable-for-BECEd-incoming-1st-year-students-for-AY-2022-2023.pdf', courses: [
-          [
-            'Child Development', 'Health, Nutrition and Safety', 'National Service Training Program 1',
-            'Physical Fitness and Wellness', 'Purposive Communication', 'Science, Technology and Society',
-            'The Child and Adolescent Learner and Learning Principles', 'The Teaching Profession', 'Understanding the Self',
-            'Foundation of Early Childhood Education', 'Foundation of Special and Inclusive Education', 'Gender and Society',
-            'Mathematics in the Modern World', 'National Service Training Program 2', 'Play and Developmentally Appropriate Practices in Early Childhood Education',
-            'Readings in Philippine History', 'Rhythmic Activities', 'The Teacher and the Community, School Culture and Organizational Leadership',
-          ],
-          [
-            'Art Appreciation', 'Assessment in Learning 1', 'Creative Arts, Music and Movement in Early Childhood Education',
-            'Facilitating Learner-Centered Teaching', 'Individual and Dual Sports', 'Numeracy Development',
-            'People and the Earth’s Ecosystems', 'Philippine Popular Culture', 'The Contemporary World',
-            'Assessment in Learning 2', 'Children’s Literature', 'Ethics',
-            'Inclusive Education in Early Childhood Settings', 'Integrative Teaching Strategies', 'Rizal, Life, Works and Writing',
-            'Team Sports', 'Technology for Teaching and Learning 1', 'The Teacher and the School Curriculum',
-          ],
-          [
-            'Assessment of Children’s Development and Learning', 'Building and Enhancing New Literacies Across the Curriculum', 'Content and Pedagogy in the Mother Tongue Based Multilingual Education',
-            'Science in Early Childhood Education', 'Social Studies in Early Childhood Education', 'Technology for Teaching and Learning 2',
-            'Early Childhood Education Curriculum Models', 'Early Learning Environment', 'Field Study 1',
-            'Guiding Children’s Behavior and Moral Development', 'Infant and Toddler Programs', 'Literacy Development',
-          ],
-          [
-            'Family, School and Community Partnership', 'Field Study 2', 'Management of Early Childhood Education Program',
-            'Research in Early Childhood Education', 'Teaching Internship',
-          ],
-        ]},
-      {code: 'BSNEd', name: 'Special Needs Education', edition: 0,
-        source: 'https://legacy.ched.gov.ph/wp-content/uploads/2017/11/CMO-No.-77-s.-2017.pdf', courses: [
-          [
-            'Early Childhood Inclusive Education', 'Curriculum and Pedagogy in Inclusive Education', 'Development of Individualized Education Plans',
-            'Gifted and Talented Learners', 'Educational Assessment of Students with Additional Needs', 'Behavior Management and Modification',
-            'Transition Education', 'Learners with Developmental Disabilities', 'Learners with Sensory and Physical Disabilities',
-            'Learners with Emotional, Behavioral, Language and Communication Disabilities', 'Adapted Physical Education and Recreation, Music and Health', 'Instructional Adaptations in Language and Literacy Instruction',
-            'Instructional Adaptations in Mathematics and Science Instruction', 'Research in Special Needs and Inclusive Education', 'Teaching Multi-grade Classes',
-          ],
-        ]},
-    ];
-
-    // A title can introduce a related lesson without claiming course completion.
-    const links = new Map([
-      ['Fundamentals of Programming','programming'], ['Computer Programming','programming'],
-      ['Computer Fundamentals and Programming','programming'], ['Programming Logic and Design','programming'],
-      ['Calculus 1','calculus-1'], ['Calculus 2','calculus-2'],
-      ['Operations Research 1','or-1'], ['Operations Research 2','or-2'],
-      ['Computer-Aided Drafting','engineering-drawing'], ['Engineering Economics','engineering-economy'],
-      ['Physics for Engineers','physics-engineers'], ['Chemistry for Engineers','chemistry-engineers'],
-      ['Industrial Materials and Processes','industrial-materials'], ['Engineering Management','engineering-management'],
-      ['Ergonomics 1','ergonomics'], ['Basic Occupational Safety and Health','safety-management'],
-      ['Statistical Analysis for Industrial Engineering 1','ie-statistics'],
-      ['Work Study and Measurement','methods-engineering'], ['Supply Chain Management','supply-chain'],
-      ['Statistical Analysis with Software Application','stats-sampling-hypothesis'],
-      ['College Algebra','math-systems-linear'], ['Operations Management','production-planning'],
-      ['Operations Management and TQM','quality-control'], ['Operations Management (TQM)','quality-control'],
-      ['Quality Management Systems','quality-control'], ['Engineering Data Analysis','stats-descriptive']
-    ]);
-    const highlights = {
-      BSIT: ['Fundamentals of Programming', 'Introduction to Human Computer Interaction', 'Data Structures and Algorithms',
-        'Object-Oriented Programming', 'Advanced Database Systems', 'Networking 1', 'Web Systems and Technologies 1 (Electives)'],
-      BSIE: ['Operations Research 1','Operations Management','Ergonomics 1','Quality Management Systems',
-        'Work Study and Measurement','Supply Chain Management','Industrial Materials and Processes'],
-      BSECE: ['Computer Programming','Circuits 1','Electromagnetics','Electronics 1: Electronic Devices and Circuits',
-        'Feedback and Control Systems','Signals, Spectra, Signal Processing'],
-      BSIS: ['Fundamentals of Information Systems','Enterprise Systems','Systems Analysis and Design','IT Audit and Controls','Business Process Management'],
-      BSCS: ['Data Structures and Algorithms','Discrete Structure 1','Operating Systems','Programming Languages','Intelligent Systems'],
-      BSA: ['Financial Accounting and Reporting 1','Auditing and Assurance Principles','Income Taxation','Financial Management','Cost Accounting and Control'],
-      BSMA: ['Cost Accounting and Control','Income Taxation','Performance Management Systems','Valuation Concepts and Methods'],
-      BSEntrep: ['Entrepreneurial Marketing Strategies','Business Plan Preparation','Opportunity Seeking','E-Commerce','Pricing and Costing'],
-      BECEd: ['Child Development','Numeracy Development','Children’s Literature','Literacy Development','Infant and Toddler Programs']
-    };
-
     // Original cover illustrations. Keep lettering in HTML for zoom and reflow.
     const motifs = {
       clock: '<path d="M12 62h42M18 51h20M7 40h29M20 29h21M63 9h18M72 9v6M95 23l6-7m-3-3 7 6"/><circle cx="72" cy="44" r="29"/><circle cx="72" cy="44" r="24"/><path class="foil" d="M72 44V20a24 24 0 0 1 22 33z"/><path d="M72 24v20l11 5"/>',
@@ -3312,22 +2778,13 @@
       [/early|inclusive|development|environment|plant|ecosystem|teaching/i,'sprout'],
       [/education|learning|literature|philippine|writing|history|english|research/i,'book']
     ];
-    // Keep the same binding and visual cue in previews, year lists and filters.
-    const bindings = new Map([
-      ['Computer Programming',0], ['Fundamentals of Programming',0], ['Introduction to Human Computer Interaction',1],
-      ['Data Structures and Algorithms',2], ['Object-Oriented Programming',3],
-      ['Advanced Database Systems',4], ['Networking 1',5], ['Operations Research 1',6],
-      ['Operations Management',7], ['Ergonomics 1',8], ['Quality Management Systems',0],
-      ['Work Study and Measurement',5], ['Supply Chain Management',6]
-    ]);
+    const bindings = new Map([['Computer Programming',0], ['Operations Research 1',6], ['Supply Chain Management',6]]);
     function cover(title, label) {
       const index = bindings.get(title) ?? Array.from(title).reduce((hash,c) => (hash*31 + c.charCodeAt(0)) >>> 0,0);
       const motif = /supply chain|materials and processes/i.test(title) ? 'crates'
         : designs.find(([match]) => match.test(title))?.[1] || ['book','geometry','orbit','tree'][index%4];
       const [ink, shade] = themes[index % themes.length];
-      const short = title.replace(/ \(Electives?\)$/,'').replace(/^Introduction to Human Computer Interaction$/,'Human–Computer Interaction')
-        .replace('Industrial Engineering','IE').replace('Information Technology','IT')
-        .replace('Human Computer Interaction','Human–Computer Interaction');
+      const short = title.replace('Industrial Engineering','IE');
       return `<span class="bs-cover" style="--ink:${ink};--shade:${shade}" aria-hidden="true">
         <span class="bs-edition">${esc(label)}</span>
         <span class="bs-lettering">${esc(short)}</span>
@@ -3336,62 +2793,17 @@
     }
 
     const isOpen = () => baseView === 'academics' && !!$('bookshelf');
-    const college = () => context === 'college_broad';
-    const selected = () => programs.find(p => p.code === $('bookshelf')?.dataset.program);
     const topicTitle = t => t.meta.title.split(' · ')[0];
-    const chip = (code, name, active) => `<button type="button" class="bs-chip" data-program="${code}"
-      aria-pressed="${code === active}" title="${esc(name)}">${code === 'all' ? 'All programs' : code}</button>`;
-    function course(program, title, year) {
-      const t = topicById(links.get(title));
-      return {title, code:program.code, year:program.edition ? year : 0,
-        topic:t && topicRelevant(t) ? t : null};
-    }
-    function catalogRows(program) {
-      if (program) {
-        return program.courses.map((list, i) => ({
-          title: program.edition ? 'Year ' + (i+1) : 'CHED subject guide',
-          books: list.map(title => course(program,title,i+1))
-        }));
-      }
-      return programs.map(p => {
-        const books = p.courses.flatMap((list,i) => list.map(title => course(p,title,i+1)));
-        const priority = highlights[p.code] || [];
-        const rank = b => priority.includes(b.title) ? priority.indexOf(b.title) : b.topic ? 50 : 100;
-        books.sort((a,b) => rank(a)-rank(b));
-        return {title:p.code + ' · ' + p.name, books, program:p};
-      });
-    }
     function lessonRows() {
-      return groupedTopics().map(([subject,items]) => ({
-        title:displaySubject(subject), books:items.map(topic => ({title:topicTitle(topic),topic,code:'Lesson'}))
+      return groupedTopics().sort(([a],[b]) => Number(b==='Industrial Engineering')-Number(a==='Industrial Engineering')).map(([subject,items]) => ({
+        title:displaySubject(subject), books:items.map(topic => ({title:topicTitle(topic),topic}))
       }));
     }
-    function rows(program, available) {
-      if (!college()) {
-        const subjects = lessonRows();
-        const singles = subjects.filter(row => row.books.length === 1);
-        if (singles.length < 2) return subjects;
-        const strands = singles.map(row => ({...row.books[0],code:row.title}));
-        return [{title:'Senior High strands',books:strands}, ...subjects.filter(row => row.books.length > 1)];
-      }
-      const result = catalogRows(program);
-      // Every college lesson remains accessible, including topics that are
-      // independent of the published degree outlines.
-      const used = new Set(result.flatMap(row => row.books.map(b => b.topic?.meta.id)));
-      const extra = lessonRows().map(row => ({
-        title:row.title, books:row.books.filter(b => !used.has(b.topic.meta.id))
-      })).filter(row => row.books.length && (!program || row.title === 'Mathematics' || row.title === 'Statistics & Probability'));
-      result.splice(program ? result.length : 2, 0, ...extra);
-      return result.map(row => ({...row, books:available ? row.books.filter(b => b.topic) : row.books}))
-        .filter(row => row.books.length);
-    }
-
     function card(book) {
-      const {topic,code,title,year} = book;
-      const label = code + (year ? ' · Y' + year : '');
+      const {topic,title} = book;
+      const label = topic.meta.subject === 'Industrial Engineering' ? 'BSIE' : 'Foundation';
       const drawing = cover(title, label);
       const name = `<span class="bs-name">${esc(title)}</span>`;
-      if (!topic) return `<div class="bs-item bs-soon">${drawing}${name}<span class="bs-meta">Coming Soon</span></div>`;
       const id = topic.meta.id;
       const visited = state.progress.visited.includes(id);
       return `<button type="button" class="bs-item" data-topic="${esc(id)}" title="${esc(topic.meta.title)}">
@@ -3399,52 +2811,45 @@
         <span class="sr-only">Open lesson: ${esc(topic.meta.title)}</span></button>`;
     }
 
-    function feature(program) {
-      const items = groupedTopics().flatMap(([,items]) => items);
-      if (!items.length) return '';
-      const courses = program ? catalogRows(program).flatMap(row => row.books) : [];
-      const relevant = [...new Set(courses.map(b => b.topic).filter(Boolean))];
-      const pool = relevant.length ? relevant : program
-        ? items.filter(t => ['Mathematics','Statistics and Probability'].includes(t.meta.subject)) : items;
+    function feature() {
+      const pool = lessonRows().flatMap(row => row.books.map(book => book.topic));
       if (!pool.length) return '';
       const last = pool.find(t => t.meta.id === state.progress.lastTopic);
-      const first = college() && !program ? topicById('programming') : null;
-      const t = last || first || pool.find(t => !state.progress.visited.includes(t.meta.id)) || pool[0];
+      const t = last || pool.find(t => !state.progress.visited.includes(t.meta.id)) || pool[0];
       const visited = pool.filter(item => state.progress.visited.includes(item.meta.id)).length;
-      const label = program && relevant.length ? program.code : t.meta.id === 'programming' ? 'BSIT' : displaySubject(t.meta.subject);
+      const label = t.meta.subject === "Industrial Engineering" ? "BSIE" : "Foundation";
       const title = topicTitle(t);
-      const scope = program ? relevant.length ? program.code : 'foundation' : college() ? 'college' : '';
+      
       const count = pool.length === 1 ? 'lesson' : 'lessons';
       const subtitle = t.meta.title.split(' · ')[1] || t.entry.summary.split('. ')[0];
       return `<div class="bs-feature">
         ${cover(title,label)}
         <div class="bs-info">
-          <span class="bs-kicker">${last ? 'Continue reading' : !relevant.length && program ? 'From your library' : 'Featured lesson'}</span>
+          <span class="bs-kicker">${last ? 'Continue reading' : 'Featured lesson'}</span>
           <strong>${esc(title)}</strong>
           <span class="bs-desc">${esc(subtitle)} · ${t.entry.minutes} min</span>
           <div class="bs-actions">
-            <button type="button" class="bs-read" data-topic="${esc(t.meta.id)}">${last ? 'Continue reading' : 'Start reading'}</button>
+            <button type="button" class="bs-read" ${last ? 'data-resume' : ''} data-topic="${esc(t.meta.id)}">${last ? 'Continue reading' : 'Start reading'}</button>
             <button type="button" class="bs-plan" data-bs-plan>Review Plan</button>
           </div>
           <span class="bs-progress"><progress value="${visited}" max="${pool.length}" aria-label="Lessons visited"></progress>
-            ${visited} of ${pool.length} ${scope} ${count} visited</span>
+            ${visited} of ${pool.length} ${count} visited</span>
         </div>
       </div>`;
     }
 
     function rowMarkup(row) {
       const heading = esc(row.title);
-      const guide = row.program && !row.program.edition ? '<small>CHED guide</small>' : '';
       const more = row.books.length > 1;
-      const action = row.program ? `data-browse="${row.program.code}"` : 'data-bs-expand aria-expanded="false"';
+      const action = 'data-bs-expand aria-expanded="false"';
       return `<section class="bs-row" aria-label="${heading}">
-        <div class="bs-rowhead"><h2>${heading}${guide}</h2>
+        <div class="bs-rowhead"><h2>${heading}</h2>
           ${more ? `<button type="button" class="bs-more" ${action} aria-label="See all: ${heading}">See all</button>
           <button type="button" data-turn="-1" aria-label="Previous books: ${heading}">‹</button>
           <button type="button" data-turn="1" aria-label="Next books: ${heading}">›</button>` : ''}
         </div>
         <div class="bs-track" tabindex="0" role="group" aria-label="${heading} books">
-          ${row.books.slice(0,row.program ? 8 : undefined).map(card).join('')}
+          ${row.books.map(card).join('')}
         </div></section>`;
     }
 
@@ -3454,59 +2859,32 @@
       const expanded = row.classList.contains('bs-expanded');
       const arrows = row.querySelectorAll('[data-turn]');
       if (!arrows.length) return;
-      const chips = track.matches('.bs-chips');
       const overflow = end > 2 && !expanded;
       for (const button of arrows) {
-        // Keep arrow space stable when resizing the filter strip.
-        if (!chips) button.hidden = !overflow;
+        button.hidden = !overflow;
         button.setAttribute('aria-disabled',String(button.dataset.turn === '1' ? track.scrollLeft >= end-2 : track.scrollLeft <= 2));
       }
       const toggle = row.querySelector('[data-bs-expand]');
       if (toggle) toggle.hidden = !overflow && !expanded;
-      if (!chips) track.tabIndex = overflow ? 0 : -1;
+      track.tabIndex = overflow ? 0 : -1;
     }
     const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(entries => {
       for (const {target} of entries) if (target.isConnected) syncArrows(target);
     }) : null;
     function watch(root) {
       observer?.disconnect();
-      root.querySelectorAll('.bs-track,.bs-chips').forEach(track => {
+      root.querySelectorAll('.bs-track').forEach(track => {
         track.onscroll = () => syncArrows(track);
         observer?.observe(track);
         syncArrows(track);
       });
     }
 
-    function sections(program, available) {
-      const list = rows(program,available);
-      const foundationsOnly = available && program && !list.some(row => row.books.some(b => b.code === program.code));
-      const message = foundationsOnly ? '<p class="bs-empty">No program lessons yet. Showing shared foundations.</p>' : '';
-      const source = program ? `<div class="bs-source"><strong>${esc(program.name)}</strong>
-        <a href="${program.source}" target="_blank" rel="noopener noreferrer">${program.edition ? 'QCU study plan · '+program.edition : 'CHED guide · sample subjects'} ↗</a></div>` : '';
-      return source + message + list.map(rowMarkup).join('') + (college() ? `<div class="bs-note">
-        ${program?.edition ? 'Years follow the linked edition.' : program ? 'These subjects follow CHED guidance. QCU sequencing may differ.' :
-        'Program shelves preview selected subjects. Choose a program to browse its full list.'}
-        KitePorch lessons cover individual topics. Coming Soon titles have no lesson yet.
-        <a href="https://qcu.edu.ph/about/history/" target="_blank" rel="noopener noreferrer">QCU program list ↗</a></div>` : '');
-    }
-
-    function update(program, replace = true) {
+    function update() {
       const root = $('bookshelf');
-      const code = program?.code || 'all';
-      root.dataset.program = code;
-      if (replace) {
-        const available = !!$('bs-available')?.checked;
-        history.replaceState({...history.state, shelfAvailable:available},'','#pillar=academics&shelf='+code);
-      }
-      const chips = root.querySelector('.bs-chips');
-      if (chips) {
-        for (const b of chips.children) b.setAttribute('aria-pressed',String(b.dataset.program === code));
-        const active = chips.querySelector('[aria-pressed=true]');
-        const left = active.getBoundingClientRect().left-chips.getBoundingClientRect().left;
-        if (left < 0 || left+active.offsetWidth > chips.clientWidth) chips.scrollLeft += left-12;
-      }
-      root.querySelector('.bs-mobile').innerHTML = feature(program);
-      root.querySelector('.bs-rows').innerHTML = sections(program,!!$('bs-available')?.checked);
+      root.querySelector('.bs-mobile').innerHTML = feature();
+      root.querySelector('.bs-rows').innerHTML = lessonRows().map(rowMarkup).join('');
+      renderHomeActions();
       watch(root);
       if (!mobile.matches && !$('sidebar').inert) {
         resetMenu();
@@ -3516,29 +2894,25 @@
 
     function open(code='all', push=true) {
       if (!loaded) return;
-      if (baseView !== 'academics' || state.currentId || activePack) openPillar('academics',{updateHash:false,focus:false});
+      restoreConnectionLine();
+      readerMode='full'; quickReview=false;
+      $('reader').dataset.readerMode='full';
+      $('reader').classList.remove('quick-review');
+      baseView = 'academics'; state.currentId = null; activePack = null;
+      syncView();
+      openBook = null; panelView = 'menu';
+      $('study-layout').dataset.page = 'pillar';
+      const selectedCode = 'BSIE';
       if (mobile.matches && !$('sidebar').inert) closeDrawer(false);
       cancelNavigation();
-      const program = college() && programs.find(p => p.code === code);
-      const selectedCode = program?.code || 'all';
       const hash = '#pillar=academics&shelf='+selectedCode;
       if (push && location.hash !== hash) history.pushState(null,'',hash);
       document.title = 'Bookshelf — KitePorch';
       $('reader').innerHTML = `<div id="bookshelf" class="bs-view">
-        <div class="bs-trail"><button type="button" data-pillar="academics">Academics</button>
-          <span aria-hidden="true">›</span><h1>${college() ? 'College' : esc(studyLevels[context])} Bookshelf</h1>
-          ${college() ? '<label><input type="checkbox" id="bs-available"> Available only</label>' : ''}</div>
-        ${college() ? `<div class="bs-filters"><strong>College programs</strong>
-          <button type="button" data-turn="-1" aria-label="Previous programs">‹</button>
-          <div class="bs-chips" role="group" aria-label="Filter by program">
-            ${chip('all','All programs',selectedCode)}${programs.map(p=>chip(p.code,p.name,selectedCode)).join('')}
-          </div>
-          <button type="button" data-turn="1" aria-label="More programs">›</button>
-        </div>` : ''}
-        <div class="bs-mobile"></div><div class="bs-rows"></div></div>`;
+        <div class="bs-trail"><h1>Industrial Engineering</h1><a href="../">Back to home</a></div>
+        <div id="home-actions" hidden></div><div class="bs-mobile"></div><div class="bs-rows"></div></div>`;
       if (!mobile.matches && $('sidebar').inert) openDrawer(false);
-      if ($('bs-available')) $('bs-available').checked = history.state?.shelfAvailable === true;
-      update(program,false);
+      update();
       renderResume();
       resetScroll();
       $('reader').focus({preventScroll:true});
@@ -3547,7 +2921,7 @@
     function sidebar(nav, groups) {
       if (!isOpen()) return false;
       $('panel-title').textContent = 'Bookshelf';
-      nav.innerHTML = `<div class="bs-side">${feature(selected())}
+      nav.innerHTML = `<div class="bs-side">${feature()}
         <label for="bs-subject">Browse by subject</label>
         <select id="bs-subject"><option value="">Choose a subject</option>
           ${groups.map(([name,topics]) => `<option value="${esc(name)}">${esc(displaySubject(name))} (${topics.length})</option>`).join('')}
@@ -3561,22 +2935,12 @@
       if (!button || !button.closest('.bs-view,.bs-side')) return false;
       const d = button.dataset;
       if (button.hasAttribute('data-bs-plan')) { prepareReview(); return true; }
-      if (d.program || d.browse) {
-        const code = d.program || d.browse;
-        update(programs.find(p => p.code === code));
-        if (d.browse) {
-          resetScroll();
-          $('bookshelf').querySelector('[aria-pressed=true]').focus({preventScroll:true});
-        }
-        return true;
-      }
-      const row = button.closest('.bs-row,.bs-filters');
+      const row = button.closest('.bs-row');
       if (!row) return false;
-      const track = row.querySelector('.bs-track,.bs-chips');
+      const track = row.querySelector('.bs-track');
       if (d.turn) {
         if (button.getAttribute('aria-disabled') !== 'true') {
-          const stride = track.matches('.bs-chips') ? track.clientWidth * .8
-            : track.children[1].offsetLeft-track.children[0].offsetLeft;
+          const stride = track.children[1].offsetLeft-track.children[0].offsetLeft;
           track.scrollBy({left:Number(d.turn)*Math.max(1,Math.floor((track.clientWidth+12)/stride))*stride,
             behavior:reducedMotion.matches?'instant':'smooth'});
         }
@@ -3593,25 +2957,7 @@
       }
       return false;
     }
-    function schoolSidebar(nav) {
-      nav.innerHTML = `<div class="bs-view bs-school">
-          <div id="shelf-stage" tabindex="-1">${feature(null)}</div>${sections(null,false)}</div>`;
-      renderMenu(nav);
-      watch(nav);
-    }
-
-    function enter() {
-      if (!loaded) return;
-      // The two school levels keep their mobile drawer and its original
-      // close/focus behavior. No college program filters apply to these rows.
-      if (!college() && mobile.matches) {
-        showHomePanel();
-        $('sidebar').classList.add('bs-drawer');
-        renderSidebar();
-        ($('shelf-stage') || $('drawer-close')).focus({preventScroll:true});
-      } else open();
-    }
-    return {isOpen, open, enter, sidebar, schoolSidebar, handle, selected, update};
+    return {isOpen, open, enter: () => open(), sidebar, handle, update};
   })();
 
   function exploreAcademics() {
@@ -3740,7 +3086,6 @@
 
   function routeFromHash(force = false) {
     cancelNavigation();
-    if ($('study-level-modal').open) closeDialog($('study-level-modal'));
     if ($('assessment-modal').open) closeAssessment();
     if ($('cram-modal').open) endCram();
     const {params,id,canonicalized}=parseRoute(location.hash,topicById);
@@ -3972,12 +3317,10 @@
   function courseFitNote(entry) {
     const fit = {
       'math-functions': 'General algebra review. Start with substituting numbers into a formula. No specific grade or curriculum is assumed.',
-      'general-math': 'Senior high General Mathematics. Practice modeling a bill with fixed and per-page charges. The reference identifies the subject, not a specific competency.',
       'production-planning': 'Industrial Engineering review. Compare takt time with cycle time. The program reference does not confirm a course schedule or exam coverage.'
     }[entry.id];
     if (!fit) return '';
     const references = new Map([
-      ['https://www.deped.gov.ph/wp-content/uploads/5_4_2026_SSHS-Key-Features.pdf','DepEd · Strengthened SHS overview (PDF)'],
       ['https://qcu.edu.ph/academics/colleges-and-courses-offered/college-of-engineering/','QCU · Engineering programs']
     ]);
     const links = entry.sources.filter(url => references.has(url)).map(url =>
@@ -4126,11 +3469,10 @@
       const priority=hit=>Number(pillarOf(hit.topic)===preferred && topicRelevant(hit.topic));
       lessons.sort((a,b)=>priority(b)-priority(a));
     }
-    const pillarHits = pillars.filter(id => !tokens.length || tokens.every(t=>`${PILLAR_INFO[id].title} ${PILLAR_INFO[id].focus} ${PILLAR_INFO[id].description} ${PILLAR_INFO[id].planned.join(' ')}`.toLowerCase().includes(t))).map(id=>({pillar:id,topic:{meta:{title:PILLAR_INFO[id].title,subject:'Workspace'}},snippet:PILLAR_INFO[id].description}));
     const actions=commands(normalized);
-    searchHits=[...lessons,...pillarHits,...actions];
+    searchHits=[...lessons,...actions];
     const res=$('search-results');
-    const counts=[[lessons,'lesson'],[pillarHits,'workspace'],[actions,'command']];
+    const counts=[[lessons,'lesson'],[actions,'command']];
     $('search-count').textContent=searchHits.length
       ? counts.map(([rows,label])=>`${rows.length} ${label}${rows.length===1?'':'s'}`).join(' · ')
       : loaded?'No matches. Try a shorter term or the subject name.':'Loading lessons…';
@@ -4169,7 +3511,7 @@
     if (!hit) return;
     closeDialog($('search-modal'));
     if(hit.action){hit.action();return;}
-    if(hit.pillar) openPillar(hit.pillar); else openTopic(hit.topic.meta.id);
+    openTopic(hit.topic.meta.id);
   }
 
   function showDialog(dialog, keepDrawer = false) {
@@ -4335,32 +3677,14 @@
       
       if(e.target.id==='low-data'){lowData=e.target.checked;storage.set('p001_low_data',String(lowData));document.documentElement.dataset.lowData=String(lowData);renderSidebar();}
     });
-    // Use native button keyboard activation; never synthesize a second click.
-    $('reader').addEventListener('keydown', e => {
-      const button = e.target.closest('.pillar-button');
-      if (button && !button.disabled && (e.key === 'Enter' || e.key === ' ')) {
-        button.classList.add('pillar-key-pressed');
-      }
-    });
-    $('reader').addEventListener('keyup', e => {
-      if (e.key === 'Enter' || e.key === ' ') e.target.closest('.pillar-button')?.classList.remove('pillar-key-pressed');
-    });
-    $('reader').addEventListener('focusout', e => {
-      e.target.closest('.pillar-button')?.classList.remove('pillar-key-pressed');
-    });
     $('reader').addEventListener('change', e => {
       if (e.target.id === 'mobile-reader-mode') setReaderMode(e.target.value);
     });
-    function returnToShelf() {
-      const pillar = activePillar;
-      openPillar(pillar);
-      if (pillar === 'academics') Bookshelf.enter();
-    }
+    function returnToShelf() { Bookshelf.enter(); }
 
     $('reader').addEventListener('click', e => {
       if (e.target.closest('[data-lesson-shelf]')) return returnToShelf();
       if (Bookshelf.handle(e)) return;
-      const pillar = e.target.closest('.pillar-button[data-pillar]');
       const pill = e.target.closest('.recall-pill');
       const step = e.target.closest('.reveal-next');
       const topic = e.target.closest('[data-topic]');
@@ -4371,7 +3695,6 @@
       const copy = e.target.closest('.copy-solution');
       if(e.target.closest('[data-about]'))openAbout(e.target.closest('[data-about]'));
       else if(e.target.closest('[data-info]'))openInfo(e.target.closest('[data-info]').dataset.info);
-      else if(e.target.closest('[data-find-lesson]'))openSearch();
       else if(e.target.closest('[data-clear-local]'))clearLocal();
       else if(e.target.closest('[data-pack]'))openPack(e.target.closest('[data-pack]').dataset.pack);
       else if(e.target.closest('[data-copy-pack]'))copyText(`${canonicalUrl()}#pack=${e.target.closest('[data-copy-pack]').dataset.copyPack}`,'Study pack link copied.');
@@ -4383,12 +3706,7 @@
       else if (mode) setReaderMode(mode.dataset.mode);
       else if (practice) openPractice(practice.dataset.practice);
       else if (e.target.closest('[data-section]')) jumpSection(e.target.closest('[data-section]').dataset.section);
-      else if (pillar && !pillar.disabled) { openPillar(pillar.dataset.pillar); }
-      else if (e.target.closest('button[data-pillar]')) openPillar(e.target.closest('button[data-pillar]').dataset.pillar);
       else if (e.target.closest('[data-home]')) goHome();
-      else if (e.target.closest('#home-context')) openStudyLevels($('home-context'));
-      else if (e.target.closest('#home-shelf')) Bookshelf.enter();
-      else if (e.target.closest('[data-open-workspace]')) showHomePanel();
       else if (homeBook) { openDrawer(); drillBook(homeBook.dataset.homeBook); }
       else if (expand) revealStep(expand, true);
       else if (e.target.closest('#expand-all-problems')) {
@@ -4408,9 +3726,6 @@
     $('mobile-resume').addEventListener('click', e => {
       const topic = e.target.closest('[data-topic]');
       if (topic) openTopic(topic.dataset.topic);
-    });
-    $('reader').addEventListener('change', e => {
-      if (e.target.id === 'bs-available') Bookshelf.update(Bookshelf.selected());
     });
     $('sidebar').addEventListener('change', e => {
       if (e.target.id === 'choose-book') selectBook(Number(e.target.value));
@@ -4435,7 +3750,6 @@
         }
         openInfo(info.dataset.info);
       }
-      else if (e.target.closest('button[data-pillar]')) openPillar(e.target.closest('button[data-pillar]').dataset.pillar);
       else if (e.target.closest('[data-lesson-shelf]')) returnToShelf();
       else if (e.target.closest('[data-home]')) goHome();
       else if (savedOpen) bookmarkAction(savedOpen.dataset.bookmarkOpen, false);
@@ -4496,15 +3810,6 @@
         $('topic-nav').querySelectorAll('[data-book-dot]').forEach((d,j)=>d.setAttribute('aria-pressed',String(i===j)));
       },100);
     },true);
-    const levelDialog = $('study-level-modal');
-    $('student-context').addEventListener('click', e => openStudyLevels(e.currentTarget));
-    $('level-close').addEventListener('click', () => closeDialog(levelDialog));
-    $('level-choices').addEventListener('click', e => {
-      const choice = e.target.closest('[data-study-level]');
-      if (!choice) return;
-      closeDialog(levelDialog);
-      setContext(choice.dataset.studyLevel);
-    });
     for(const id of ['menu-toggle','rail-toggle']) $(id).addEventListener('click',()=> $('sidebar').classList.contains('is-open')?closeDrawer():openDrawer());
     $('drawer-close').addEventListener('click',()=>closeDrawer());
     $('drawer-backdrop').addEventListener('click',()=>closeDrawer());
@@ -4612,14 +3917,6 @@
         const dialog = document.querySelector('dialog[open]');
         if (dialog) { e.preventDefault(); if(dialog.id==='exam-modal')exitExam();else if(dialog.id==='cram-modal')endCram();else if(dialog.id==='assessment-modal')closeAssessment();else closeDialog(dialog); return; }
       }
-      if (levelDialog.open) {
-        if (e.key === 'Tab') {
-          const first = $('level-close'), last = $('level-choices').lastElementChild;
-          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-        }
-        return;
-      }
       // The About dialog is above the drawer. Keep Tab and study shortcuts inside it.
       if (about.open) {
         if (e.key === 'Tab') {
@@ -4672,7 +3969,7 @@
     readStored();
     window.addEventListener('pagehide',saveSeparateCopy);
     document.addEventListener('visibilitychange',()=>{
-      if(!document.hidden && baseView==='landing')renderHomeActions();
+      if(!document.hidden && Bookshelf.isOpen())renderHomeActions();
     });
     document.addEventListener('visibilitychange',()=>{if(document.hidden)saveSeparateCopy();else exclusive(followOtherTab).catch(()=>pauseSaving(unavailable));});
     $('exam-close').onclick=exitExam;
@@ -4691,7 +3988,6 @@
     syncView();
     syncViewport();
     window.addEventListener('pageshow', e => { if (e.persisted) syncViewport(); });
-    $('reader-level-name').textContent = studyLevels[context];
     setTheme(storage.get('p001_theme') || document.documentElement.dataset.theme, false);
     updateNetwork();
     renderHome(false);

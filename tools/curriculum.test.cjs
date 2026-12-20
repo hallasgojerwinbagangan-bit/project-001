@@ -5,8 +5,8 @@ const {audit}=require('./audit.cjs');
 const catalog=require('../study-hub/topics.json');
 test('all quiz keys, scored rounds, numeric variants and example calculations',()=>{
   const results=catalog.map(audit);
-  assert.equal(results.filter(row=>row.peaks.length).length,84);
-  assert.ok(results.reduce((sum,row)=>sum+row.calculated,0)>=4225);
+  assert.equal(results.filter(row=>row.peaks.length).length,38);
+  assert.ok(results.reduce((sum,row)=>sum+row.calculated,0)>=2470);
 });
 
 test('reviewed problem statements preserve symbols, equations and assumptions',()=>{

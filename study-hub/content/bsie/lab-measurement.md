@@ -783,7 +783,7 @@ curriculum_code: CHED CMO 96 s. 2017
 semester: Flexible review
 minutes: 12
 prerequisites:
-- physical-science
+- physics-units-vectors-kinematics
 verified_by: KitePorch
 last_verified: '2026-12-16'
 verification_scope: KitePorch editorial and automated structural checks. Independent study material.

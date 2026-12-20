@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-3ckAHdrLaL8RsuiDNqAbwgfSc98aGLUYfRXwd8QBKRk=' 'sha256-oqoCbkc9jzEQi1M5PImY1gIsSJc3Uh7SJ4F9GCqExFE=' 'sha256-Hh0koiGjZ2o7NPQYJVg6WLOYh4ONYbu8wqch0dIfMsw='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; worker-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-3ckAHdrLaL8RsuiDNqAbwgfSc98aGLUYfRXwd8QBKRk=' 'sha256-NdyblCjweskyOsc5XwId0bshljw43Cdlv5HzotG6p5g=' 'sha256-Hh0koiGjZ2o7NPQYJVg6WLOYh4ONYbu8wqch0dIfMsw='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; worker-src 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="KitePorch Study Hub offers free lessons for school, skills and business. No account needed.">
+  <meta name="description" content="KitePorch Study Hub offers free lessons for Industrial Engineering. No account needed.">
   <meta name="color-scheme" content="light dark">
-  <meta property="og:type" content="website"><meta property="og:title" content="KitePorch Study Hub"><meta property="og:description" content="Free academic study, freelance skills and entrepreneurship frameworks. No login.">
+  <meta property="og:type" content="website"><meta property="og:title" content="KitePorch Study Hub"><meta property="og:description" content="Free Industrial Engineering lessons and printable exercises. No login.">
   <meta name="twitter:card" content="summary"><meta name="twitter:title" content="KitePorch Study Hub"><meta name="twitter:description" content="Free learning and practical frameworks.">
   <meta name="theme-color" content="#faf6ea"><meta name="apple-mobile-web-app-title" content="KitePorch">
   <link rel="preload" href="./fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
@@ -26,17 +26,16 @@
     #loading-hw span{display:grid;place-items:center;padding:0;width:76px;height:76px}
     #loading-hw small{font:500 13px/20px Arial,sans-serif}
   </style>
-  <style>.academic-workspace .level-heading {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}</style>
   <template id="release-files">
-    <link rel="stylesheet" href="./style.css?v=kiteporch-20261218-review14" integrity="sha384-Q8BCsZQbVIMvJk1UpUdlvLs10/55omz6ESBuTEYRWzFxXzCMntdeXLO/RhYnrzCW">
+    <link rel="stylesheet" href="./style.css?v=kiteporch-20261220-ie1" integrity="sha384-WHmq+cjY+jxYMuG15p4sBsJwMizyXc52tiROjDhM56ZKy7Q0jy1+wHxuXksXLuRp">
     <script defer src="./vendor/js-yaml-4.3.3.min.js" integrity="sha384-ZEeSHfvJKG+PnrXFTi/PguKM6OSYNByT/g9YWQe5tTK8InaSetTpbVDP2PKxm90p"></script>
     <script defer src="./vendor/marked-12.0.2.min.js" integrity="sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi"></script>
-    <script defer src="./app.js?v=kiteporch-20261218-review14" integrity="sha384-Cp6/bPjGB1/n5KwQbj2NGpyOyGIYMckZwr82y/+6Rsl7E8WX1f+It4wHFx2hecVg"></script>
+    <script defer src="./app.js?v=kiteporch-20261220-ie1" integrity="sha384-CfztKwZsW94p8OWRnSD4uiBUcKUe/+nvgxHgtsEg6jZghLNpIFkk9bWQEEJ5iLO2"></script>
   </template>
   <script>
     (() => {
       document.documentElement.dataset.starting = '';
-      const expected = 'kiteporch-20261218-review14';
+      const expected = 'kiteporch-20261220-ie1';
       // This public catalog is needed by every route. Overlap the first
       // transfer with script loading. Only the app may validate and use it.
       const controller = new AbortController();
@@ -149,7 +148,6 @@
  #topbar {display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto}
  #topbar .brand-group {grid-column:1;grid-row:1}
  #topbar .top-actions {grid-column:2;grid-row:1;gap:0}
- #topbar .context-control,#topbar .pillar-indicator {grid-column:1/-1;grid-row:2}
 }
 /* The landing page already provides home navigation through the sidebar. */
 .reader .back-to-site { display:none !important; }
@@ -174,12 +172,6 @@
       </button>
     </div>
     
-    <div class="context-control hidden">
-      <span id="reader-level-label">Study level</span>
-      <button id="student-context" type="button" class="study-level-trigger" aria-haspopup="dialog"
-              aria-controls="study-level-modal" aria-labelledby="reader-level-label reader-level-name"><span id="reader-level-name"></span></button>
-    </div>
-    <div id="pillar-indicator" class="pillar-indicator hidden" aria-live="polite"></div>
     <div class="top-actions" aria-label="Study tools">
       <button id="search-trigger" class="search-btn" type="button" aria-label="Search lessons (Ctrl+K or /)" title="Search lessons (Ctrl+K or /)" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><span class="sr-only">Search lessons</span><kbd id="shortcut-label" class="sr-only">Ctrl K</kbd></button>
       <button id="theme-toggle" type="button" title="Switch reading theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span id="theme-label">White</span></button>
@@ -191,7 +183,7 @@
     <aside id="sidebar" class="sidebar" data-view="menu" inert aria-label="KitePorch menu">
       <div class="sidebar-heading"><div><p class="eyebrow" id="panel-eyebrow" style="display:none">KitePorch</p><h2 id="panel-title">Study space</h2></div><button id="drawer-close" class="icon-btn drawer-close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
       <p id="library-count" class="library-count hidden" aria-live="polite"></p>
-      <nav id="topic-nav" aria-label="Study menu"><p class="workspace-hint">Choose a pillar to open its workspace.</p></nav>
+      <nav id="topic-nav" aria-label="Study menu"><p class="workspace-hint">Industrial Engineering</p></nav>
       <details class="menu-utilities"><summary>Progress tools</summary>
         <button id="export-btn" type="button" title="Export progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg><span>Export Progress</span></button>
         <button id="import-btn" type="button" title="Import progress" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Import Progress</span></button>
@@ -224,22 +216,10 @@
       <details id="offline-lessons" class="load-warning" hidden><summary>Offline lessons</summary><div></div></details>
       <div id="load-warning" class="load-warning hidden" role="status"></div>
       <div id="mobile-resume" class="resume mobile-resume hidden"></div>
-      <article id="reader" class="reader" tabindex="-1" aria-busy="true"><div class="empty-state welcome-hub pillar-hub minimal-landing"><h1>Learn with KitePorch</h1><p class="pillar-prompt">Free review lessons, practice and printable guides for academics, practical skills and business.</p><nav class="pillar-access" aria-label="Learning pillars"><button type="button" class="pillar-button" id="start-first" data-pillar="academics" aria-label="Academics — Students" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5-9 5-9-5zm4 3v6c3 3 7 3 10 0v-6m4-3v8"/></svg><strong>Academics</strong></button><button type="button" class="pillar-button" data-pillar="skills" aria-label="Skills — Freelancers" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18m-11 0v3h4v-3"/></svg><strong>Skills</strong></button><button type="button" class="pillar-button" data-pillar="business" aria-label="Business — Aspiring Entrepreneurs" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 16v-4h4v4m2 0V8h4v8m2 0V4h4v12"/></svg><strong>Business</strong></button></nav></div></article>
+      <article id="reader" class="reader" tabindex="-1" aria-busy="true">Loading the Industrial Engineering bookshelf…</article>
       <footer class="reader-footer">KitePorch <span>Export copies a progress code. Paste it on another phone/browser to continue where you left off.</span></footer>
     </main>
   </div>
-  <dialog id="study-level-modal" class="modal hidden" aria-labelledby="level-title" aria-describedby="level-hint">
-    <div class="level-panel">
-      <div class="modal-heading">
-        <h2 id="level-title">Choose study level</h2>
-        <button id="level-close" type="button" class="icon-btn" aria-label="Close study level">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
-        </button>
-      </div>
-      <p id="level-hint">Your level filters the Bookshelf. Search still covers all topics.</p>
-      <div id="level-choices"></div>
-    </div>
-  </dialog>
   <dialog id="about-modal" class="modal hidden" aria-labelledby="about-title">
     <div class="about-card">
       <div class="about-cover">
@@ -268,7 +248,7 @@
       <div class="about-copy">
         <h2 id="about-title">HALLWENG</h2>
         <p class="about-school">Creator of KitePorch</p>
-        <p>KitePorch is built around a simple idea: useful knowledge should be accessible, practical, and easy to explore. Whether you are preparing for an exam, developing a skill, or learning how businesses work, this space is designed to help you move from understanding to application.</p>
+        <p>Use KitePorch to review Industrial Engineering topics, work through examples and check your answers. Each lesson has a printable copy.</p>
         <p><strong>Developed by HALLWENG.</strong><br>HALLWENG was founded by Jerwin Hallasgo.</p>
         <button type="button" id="about-return">Back to studying</button>
       </div>
@@ -279,7 +259,7 @@
       <div class="modal-heading"><h2 id="search-title">Search lessons and commands</h2><button class="icon-btn" id="search-close" type="button" aria-label="Close search">×</button></div>
       <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="search-input" type="search" placeholder="Topics, formulas, questions…" autocomplete="off" spellcheck="false" role="combobox" aria-label="Search the topic library" aria-autocomplete="list" aria-expanded="true" aria-controls="search-results"></div>
       <div id="search-count" class="search-count" role="status"></div>
-      <div id="search-results" class="search-results" role="listbox" aria-label="Lessons, workspaces and commands"></div>
+      <div id="search-results" class="search-results" role="listbox" aria-label="Lessons and commands"></div>
       <div class="search-footer"><span><kbd>↑</kbd> <kbd>↓</kbd> Navigate</span><span><kbd>Enter</kbd> Open</span><span><kbd>Esc</kbd> Close</span></div>
     </div>
   </dialog>

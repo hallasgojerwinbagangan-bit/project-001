@@ -101,3 +101,12 @@ test('damaged histories cannot disappear silently during normalization',()=>{
     {mastery:{items:{topic:{q:{mode:'quiz',difficulty:'easy',attempts:2,correct:1,streak:2}}}}}
   ])assert.throws(()=>Transfer.decodeProgress(code({...base,...extra})));
 });
+
+test('IE shelf preserves scores and bookmarks for retired IDs through an export', () => {
+  const old = {lastTopic:'general-math',bestQuiz:{'general-math':80,'production-planning':90},
+    bookmarks:{topics:['general-math','production-planning']}};
+  const saved = Navigation.resolveProgress(Transfer.decodeProgress(code(old)),known);
+  const recovered = Transfer.decodeProgress(Transfer.encodeProgress(saved,saved.bookmarks));
+  assert.deepEqual(recovered.bestQuiz, old.bestQuiz);
+  assert.deepEqual(recovered.bookmarks.topics, old.bookmarks.topics);
+});

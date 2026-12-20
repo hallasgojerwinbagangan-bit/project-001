@@ -783,7 +783,7 @@ curriculum_code: CHED CMO 96 s. 2017
 semester: Flexible review
 minutes: 13
 prerequisites:
-- chemistry-1
+- math-systems-linear
 verified_by: KitePorch
 last_verified: '2026-12-16'
 verification_scope: KitePorch editorial and automated structural checks. Independent study material.

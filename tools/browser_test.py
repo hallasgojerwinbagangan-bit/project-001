@@ -109,7 +109,7 @@ class StudyHub(unittest.TestCase):
         self.assertEqual(p.evaluate('localStorage.p001_checkpoint_v1'),before)
         p.once('dialog',lambda d:d.accept())
         p.click('[data-clear-local]')
-        p.wait_for_selector('.minimal-landing')
+        p.wait_for_selector('#bookshelf')
         p.reload()
         self.ready()
         self.assertEqual(p.evaluate('[localStorage.p001_progress,localStorage.p001_bookmarks,localStorage.p001_checkpoint_v1]'),[None]*3)
@@ -352,40 +352,30 @@ class StudyHub(unittest.TestCase):
 
     def test_retry_preserves_first_attempt_and_due_review(self):
         p=self.p
-        p.goto(self.url+'#topic=general-math')
+        p.goto(self.url+'#topic=math-functions')
         p.click('#jump-quiz')
         first=p.locator('.assessment-card').first
         first.locator('.quiz-choice').first.click()
-        row="JSON.parse(localStorage.p001_progress).mastery.items['general-math']?.['quote-mc-1']"
+        row="JSON.parse(localStorage.p001_progress).mastery.items['math-functions']?.['graph-mc-1']"
         wait_for_state(p, "!!"+row)
         original=p.evaluate(row)
         self.assertEqual((original['attempts'],original['correct']),(1,0))
         first.locator('.retry-now').click()
-        first.locator('.quiz-choice').nth(3).click()
+        first.locator('.quiz-choice').nth(1).click()
         self.assertIn("Correct on retry",first.locator('.retry-note').inner_text())
         self.assertEqual(p.evaluate(row),original)
         p.keyboard.press('Escape')
         p.keyboard.press('Escape')  # Back to the Hub without leaving this standalone fixture.
-        p.wait_for_selector('.minimal-landing')
+        p.wait_for_selector('#bookshelf')
         p.reload()
         self.ready()
-        self.assertTrue(p.is_visible('[data-resume]'))
+        self.assertTrue(p.is_visible('.bs-mobile [data-resume]'))
         p.click('[data-due]')
-        first.locator('.quiz-choice').nth(3).click()
+        first.locator('.quiz-choice').nth(1).click()
         wait_for_state(p, row+"?.attempts===2")
         self.assertEqual(p.evaluate(row)['correct'],1)
-        self.assertIsNone(p.evaluate("JSON.parse(localStorage.p001_progress).bestQuiz['general-math']"))
-        self.assertLessEqual(p.evaluate("JSON.parse(localStorage.p001_progress).levels?.['general-math']?.quiz_easy?.unlocked||1"),1)
-
-    def test_print_quote_rounds_restore_separate_levels(self):
-        # Independent values and choice order are checked in starters.test.cjs.
-        rounds = {
-            'easy':list('DABCCBADBA'),
-            'medium':list('CBADDBACACBDDCABBDAC') + [15,24,3,16,15],
-            'hard':[25,9,36,33,30,25,3,10,61,6,36,8,8,27,26,24,90,30,108,108,
-                    -8,16,3,24,19,5,25,14,38,5],
-        }
-        self.check_first_rounds('general-math', rounds)
+        self.assertIsNone(p.evaluate("JSON.parse(localStorage.p001_progress).bestQuiz['math-functions']"))
+        self.assertLessEqual(p.evaluate("JSON.parse(localStorage.p001_progress).levels?.['math-functions']?.quiz_easy?.unlocked||1"),1)
 
     def test_graph_rounds_restore_separate_levels(self):
         self.check_first_rounds('math-functions', {
@@ -464,7 +454,7 @@ class StudyHub(unittest.TestCase):
         p.click('#audit-run')
         p.wait_for_selector('#audit-save:enabled',timeout=45000)
         report=json.loads(p.inner_text('#audit-result'))
-        self.assertEqual(report['topics'],144)
+        self.assertEqual(report['topics'],38)
         self.assertEqual(report['runtimeErrors'],0)
         for field in ['failed','missingPDF','unconfirmedPDF','gaps']:
             self.assertEqual(report[field],[])

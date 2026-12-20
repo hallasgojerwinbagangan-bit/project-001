@@ -47,7 +47,6 @@ def check_assets(root, catalog):
     approved = {
         "math-functions": "printCost",
         "production-planning": "linePace",
-        "business-turn-ideas-alive-unit-economics-and-pilot-launch": "lunchMargin",
     }
     sidecars = list((root / "guided-cases").glob("*.json"))
     if {file.stem for file in sidecars} != set(approved):

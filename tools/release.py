@@ -81,7 +81,7 @@ def check(online, destination, sync_legacy=False):
     topics = json.loads((ROOT / "topics.json").read_bytes())
     ids = sorted(t["id"] for t in topics)
     measured = sorted(t["id"] for t in topics if t["capabilities"]["assessments"])
-    for names, expected in [(ids, "c8f92da874a89014050830f0e0a80879aed5e3cd933e80205fe2e90963321251"), (measured, "2196746eb38b4421083321eacdc28725486dac2d5899f354b1ea8640c9001523")]:
+    for names, expected in [(ids, "d914ac1961c1e8b82b9041207e3b7dc6b8435d168abf259bda75e07fbcea69c8"), (measured, "d914ac1961c1e8b82b9041207e3b7dc6b8435d168abf259bda75e07fbcea69c8")]:
         if hashlib.sha256("\n".join(names).encode()).hexdigest() != expected:
             raise ValueError("Published topic inventory or assessment eligibility changed")
     home_html = (REPO / "index.html").read_text()
@@ -104,7 +104,7 @@ def check(online, destination, sync_legacy=False):
         ASSESSMENT-QUALITY.md VERIFICATION.md ARCHITECTURE.md CHANGELOG.md CONTENT-ADAPTER.md""".split())
     names = set("""index.html style.css app.js catalog-worker.js topics.json icon.svg apple-touch-icon.png
         LESSON-AUDIT.csv icon-192.png icon-512.png manifest.webmanifest sw.js offline-map.js
-        hallweng.manifest.schema.json hallweng_taxonomy.json vendor/js-yaml-LICENSE.txt
+        hallweng.manifest.schema.json vendor/js-yaml-LICENSE.txt
         vendor/marked-LICENSE.md content/apple-touch-icon.png""".split())
     # The two display faces only render fixed lettering in Study Hub.
     subsets = {
@@ -118,8 +118,6 @@ def check(online, destination, sync_legacy=False):
         names.add(font)
     # Preserve historical direct file URLs even outside the active catalog.
     names.update({"assets/jerwin-hallasgo.webp", "content/text.txt", "pdfs/test.txt"})
-    names.update(f"content/skills/math/{n}.md" for n in (
-        "01-functions", "02-quadratics", "03-systems-linear", "04-trigonometry", "05-limits-derivatives"))
     names.update(t[k] for t in topics for k in ("path", "pdf"))
     names.update(p.relative_to(ROOT).as_posix() for p in (ROOT / "guided-cases").glob("*.json"))
     for pkg, (version, digest) in PINS.items():

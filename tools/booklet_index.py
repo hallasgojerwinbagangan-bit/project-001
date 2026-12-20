@@ -44,10 +44,10 @@ def render(topics):
 <main>
 <h1>Lesson PDFs by subject</h1>
 <p>Choose a title to open its printable booklet. You need a connection to download it. Save a copy to read offline.</p>
-<nav aria-label="Jump to a collection"><a href="#academics">Academics</a><a href="#skills">Skills</a><a href="#business">Business</a></nav>''']
-    for pillar in ('academics', 'skills', 'business'):
+''']
+    for pillar in ('academics',):
         entries = [entry for entry in topics if entry['pillar'] == pillar]
-        parts.append(f'<section><h2 id="{pillar}">{pillar.title()} ({len(entries)})</h2>')
+        parts.append(f'<section><h2 id="{pillar}">Industrial Engineering and foundations ({len(entries)})</h2>')
         for subject in sorted({entry['subject'] for entry in entries}, key=str.casefold):
             parts.append(f'<h3>{escape(subject)}</h3><ul>')
             for entry in entries:

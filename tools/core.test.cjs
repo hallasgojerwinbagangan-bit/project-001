@@ -11,7 +11,7 @@ test('identification preserves mathematical operators and SI prefixes', () => {
   assert.equal(check('m','m/s'),false);
 });
 test('original subject contexts and assessment policy',()=>{
-  assert.equal(catalog.filter(eligible).length,84);
+  assert.equal(catalog.filter(eligible).length,38);
   assert.ok(catalog.every(e=>e.capabilities.assessments===eligible(e)));
   assert.deepEqual(['senior_high','college_broad','review_college'].map(c=>catalog.slice(0,15).filter(e=>e.contexts.includes(c)).length),[10,15,12]);
   assert.deepEqual(ContentAdapter.validateCatalog(catalog),catalog);

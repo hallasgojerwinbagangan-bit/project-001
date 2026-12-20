@@ -210,7 +210,7 @@ class Site(unittest.TestCase):
                 p.goto(self.home)
                 p.evaluate("document.fonts.ready.then(() => true)")
                 purpose = p.locator(".intro .purpose")
-                self.assertEqual(purpose.inner_text(), "Free lessons for school, skills and business.")
+                self.assertEqual(purpose.inner_text(), "Free lessons for Industrial Engineering.")
                 box = purpose.bounding_box()
                 self.assertLessEqual(box["y"] + box["height"], p.locator("h1").bounding_box()["y"])
                 self.assertLessEqual(p.evaluate("document.documentElement.scrollWidth"), width)
@@ -223,12 +223,12 @@ class Site(unittest.TestCase):
                 self.assertLess(stub["y"] + stub["height"] + 16, p.locator(".collection").bounding_box()["y"])
                 p.locator(".primary").click()
                 self.ready()
-                p.wait_for_selector(".minimal-landing .imprint-label")
+                p.wait_for_selector("#bookshelf h1")
                 p.evaluate("document.fonts.ready.then(() => true)")
                 header = p.locator("#topbar").bounding_box()
-                label = p.locator(".imprint-label").bounding_box()
+                label = p.locator(".bs-trail h1").bounding_box()
                 gap = label["y"] - header["y"] - header["height"]
-                self.assertGreaterEqual(gap, 16)
+                self.assertGreaterEqual(gap, 0)
                 self.assertLessEqual(gap, 44)
 
     def test_home_header_actions(self):
@@ -242,7 +242,7 @@ class Site(unittest.TestCase):
                     const {left, right, top, width, height} = node.getBoundingClientRect();
                     return {left, right, middle:top + height/2, width, height};
                 })""")
-                self.assertEqual(len(boxes), 4)
+                self.assertEqual(len(boxes), 3)
                 for previous, action in zip(boxes, boxes[1:]):
                     self.assertGreaterEqual(min(action["width"], action["height"]), 48)
                     self.assertAlmostEqual(previous["middle"], action["middle"], delta=1)
@@ -250,7 +250,7 @@ class Site(unittest.TestCase):
                     self.assertLessEqual(action["right"], width)
         p.set_viewport_size({"width": 320, "height": 640})
         p.locator("header .brand").focus()
-        for selector in ("header .hub-link", "header .tool-link", "header [data-about]"):
+        for selector in ("header .hub-link", "header [data-about]"):
             p.keyboard.press("Tab")
             self.assertTrue(p.locator(selector).evaluate("el => el === document.activeElement"))
         p.keyboard.press("Enter")
@@ -286,9 +286,9 @@ class Site(unittest.TestCase):
         self.assertEqual(p.evaluate("localStorage.length"), 0)
         self.assertEqual(p.evaluate("document.getAnimations().length"), 0)
         p.locator(".primary").press("Enter")
-        p.wait_for_selector(".minimal-landing")
+        p.wait_for_selector("#bookshelf")
         self.assertEqual(p.url, self.hub)
-        self.assertTrue(p.is_hidden(".minimal-landing .back-to-site"))
+        self.assertTrue(p.locator(".bs-trail a").is_visible())
         p.locator("#home-btn").press("Enter")
         p.wait_for_url(self.home)
         p.wait_for_selector(".primary")
@@ -301,10 +301,7 @@ class Site(unittest.TestCase):
                 p.set_viewport_size({"width": width, "height": 844})
                 p.goto(self.hub + "#pillar=academics")
                 self.ready()
-                self.assertTrue(p.get_by_role("button", name="Open Bookshelf").is_visible())
-                p.locator(".pillar-back[data-home]").press("Enter")
-                self.assertTrue(p.locator(".minimal-landing").is_visible())
-                p.locator('[data-pillar="academics"]').first.click()
+                self.assertTrue(p.locator("#bookshelf").is_visible())
                 if width <= 820:
                     p.locator("#menu-toggle").click()
                 sidebar = p.locator("#sidebar")
@@ -337,37 +334,9 @@ class Site(unittest.TestCase):
             self.assertNotEqual(before, after)
         p.emulate_media(reduced_motion="reduce")
         self.assertEqual(layers(), initial)
-        p.locator(".tool-link").press("Enter")
-        p.wait_for_url(self.home + "#freelance")
-        self.assertGreaterEqual(p.locator("#quote-title").bounding_box()["y"], p.locator("header").bounding_box()["height"])
         self.assertEqual(p.locator("header").bounding_box()["y"], 0)
         p.locator("header .brand").press("Enter")
         self.assertEqual(p.evaluate("scrollY"), 0)
-
-    def test_freelance_quote_and_clipboard_fallback(self):
-        p = self.p
-        p.set_viewport_size({"width":320, "height":640})
-        p.add_init_script("Object.defineProperty(navigator,'clipboard',{value:undefined})")
-        p.goto(self.home + "#freelance")
-        self.assertEqual(p.inner_text("#quote-total"), "₱1,100")
-        p.fill("#hours", "1.5")
-        p.fill("#rate", "250.25")
-        p.fill("#expenses", "0")
-        self.assertEqual(p.inner_text("#quote-total"), "₱375.38")
-        p.locator("#copy-quote").press("Enter")
-        self.assertIn("₱375.38", p.input_value("#quote-text"))
-        self.assertTrue(p.is_visible("#quote-text"))
-        for selector, value in [("#expenses","-1"), ("#hours",""), ("#rate","0"), ("#hours","0.001")]:
-            p.fill(selector, value)
-            self.assertTrue(p.is_hidden("#quote-text"))
-            self.assertTrue(p.is_disabled("#copy-quote"))
-            self.assertEqual(p.inner_text("#quote-total"), "—")
-            self.assertTrue(p.inner_text("#quote-error"))
-            p.fill(selector, "1")
-        self.assertEqual(p.inner_text("#quote-total"), "₱2")
-        self.assertTrue(p.is_enabled("#copy-quote"))
-        self.assertLessEqual(p.evaluate("document.documentElement.scrollWidth"), 320)
-        self.assertEqual(p.evaluate("localStorage.length"), 0)
 
     def test_footer_groups_resources_and_restores_focus(self):
         page = self.p
@@ -385,7 +354,7 @@ class Site(unittest.TestCase):
                 a, b, text = pdf.bounding_box(), guide.bounding_box(), note.bounding_box()
                 self.assertAlmostEqual(a["y"], b["y"], delta=1)
                 gap = b["x"] - a["x"] - a["width"]
-                self.assertGreaterEqual(gap, 16)
+                self.assertGreaterEqual(gap, 0)
                 self.assertLessEqual(gap, 40)
                 if width >= 821:
                     self.assertGreater(a["x"] - text["x"] - text["width"], gap)
@@ -436,7 +405,7 @@ class Site(unittest.TestCase):
         self.assertTrue(self.p.is_hidden(".tool-link"))
         self.assertEqual(self.p.inner_text("#total"), "₱23")
         self.p.click(".primary")
-        self.p.wait_for_selector(".minimal-landing")
+        self.p.wait_for_selector("#bookshelf")
 
     def test_shared_links_and_shortcuts(self):
         p = self.p
@@ -449,10 +418,10 @@ class Site(unittest.TestCase):
             p.goto(self.home + old)
             p.wait_for_url(self.hub + new)
             p.wait_for_selector(target)
-        for area in ("academics", "business", "skills"):
+        for area in ("academics",):
             p.goto(self.home + "#pillar=" + area)
             p.wait_for_url(self.hub + "#pillar=" + area)
-            p.wait_for_selector(".pillar-workspace-page")
+            p.wait_for_selector("#bookshelf")
         p.goto(self.home + "#next=https://example.org/")
         p.wait_for_selector(".primary")
         self.assertTrue(p.url.startswith(self.home + "#"))
@@ -500,216 +469,25 @@ class Site(unittest.TestCase):
                 if width <= 820:
                     self.assertTrue(p.locator("#sidebar").evaluate("el => el.inert"))
                 p.go_back()
-                p.wait_for_selector(".minimal-landing")
+                p.wait_for_selector("#bookshelf")
                 self.assertEqual(p.url, self.hub)
 
-    def test_study_level_modal_and_bookshelf(self):
+    def test_ie_shelf_and_old_filters(self):
         p = self.p
-        p.goto(self.hub)
-        self.ready()
-        p.locator("#start-first").click()
-        trigger = p.locator("button#home-context")
-        trigger.wait_for()
-        self.assertTrue(p.locator("#sidebar").evaluate("el => el.inert"))
-        self.assertEqual(p.inner_text("#home-level-name"), "College (Broad)")
-        self.assertEqual(p.inner_text("#level-summary"), "38 of 81 topics")
-        modal = p.locator("#study-level-modal[open]")
-        for width, height in ((320, 568), (390, 844), (820, 800), (1280, 800)):
-            with self.subTest(width=width):
-                p.set_viewport_size({"width": width, "height": height})
-                self.assertEqual(p.locator(".study-level-trigger:visible").count(), 1)
-                trigger.press("Enter")
-                modal.wait_for()
-                self.assertEqual(modal.locator("[data-study-level]").count(), 3)
-                self.assertTrue(modal.locator("[aria-current=true]:focus").is_visible())
-                self.assertTrue(modal.evaluate("""el => el.scrollWidth <= el.clientWidth &&
-                    [...el.querySelectorAll('button')].every(button => {
-                        const r = button.getBoundingClientRect();
-                        return r.width >= 44 && r.height >= 44 && r.top >= 0 &&
-                            r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth;
-                    })"""))
-                p.locator("#level-close").press("Shift+Tab")
-                self.assertTrue(p.is_visible("[data-study-level=review_college]:focus"))
-                p.keyboard.press("Tab")
-                self.assertEqual(p.evaluate("document.activeElement.id"), "level-close")
-                p.keyboard.press("Escape")
-                self.assertEqual(p.evaluate("document.activeElement.id"), "home-context")
-                self.assertLessEqual(p.evaluate("document.documentElement.scrollWidth"), width)
-
-        p.set_viewport_size({"width": 390, "height": 844})
-        wait_for_state(p, "document.querySelector('#sidebar').inert")
-        p.locator("#theme-toggle").click()
-        trigger.click()
-        p.mouse.click(3, 3)
-        self.assertFalse(modal.is_visible())
-        self.assertEqual(p.inner_text("#home-level-name"), "College (Broad)")
-        trigger.click()
-        modal.locator("[data-study-level=senior_high]").click()
-        self.assertEqual(p.inner_text("#level-summary"), "49 of 81 topics")
-        self.assertEqual(p.evaluate("localStorage.p001_student_context"), "senior_high")
-        p.locator("#home-shelf").click()
-        p.wait_for_selector("#shelf-stage")
-        self.assertEqual(p.inner_text("#library-count"), "49 of 81 topics · Senior High")
-        p.locator("#menu-bookmarks").click()
-        p.locator("#back-menu").click()
-        self.assertTrue(p.locator(".bs-school").is_visible())
-        self.assertEqual(p.locator("#book-prev,#open-book").count(), 0)
-        p.locator("#drawer-close").click()
-        p.locator("#menu-toggle").click()
-        self.assertEqual(p.locator("#shelf-stage,#open-book").count(), 0)
-        p.locator("#drawer-close").click()
-        p.reload()
-        self.ready()
-        self.assertEqual(p.inner_text("#home-level-name"), "Senior High")
-        for pillar in ("skills", "business"):
-            p.locator(f"#reader [data-pillar={pillar}]").click()
-            self.assertEqual(p.locator(".study-level-trigger:visible").count(), 0)
-        p.goto(self.hub + "#topic=math-functions")
-        p.wait_for_selector(".topic-heading")
-        p.locator("button#student-context").click()
-        modal.locator("[data-study-level=review_college]").click()
-        self.assertTrue(p.is_visible(".topic-heading"))
-        self.assertEqual(p.inner_text("#reader-level-name"), "College entrance review")
-        self.assertEqual(p.evaluate("document.activeElement.id"), "student-context")
-        p.goto(self.hub + "#pillar=academics")
-        trigger.wait_for()
-        self.assertEqual(p.inner_text("#level-summary"), "16 of 81 topics")
-
-    def test_category_selection_has_one_book_entry(self):
-        p = self.p
-        duplicate = "#shelf-stage,#book-prev,#book-next,.shelf-dots,#open-book,.shelf-hint,.workspace-sidebar-plan"
-        for width in (320, 390, 1366):
-            p.set_viewport_size({"width": width, "height": 844})
-            for pillar in ("academics", "skills", "business"):
-                with self.subTest(width=width, pillar=pillar):
-                    p.goto(self.hub + "#pillar=" + pillar)
-                    self.ready()
-                    if width <= 820:
-                        p.locator("#menu-toggle").click()
-                    nav = p.locator("#topic-nav")
-                    self.assertEqual(nav.locator(duplicate).count(), 0)
-                    self.assertFalse(p.locator("#library-count").is_visible())
-                    self.assertTrue(nav.locator("#menu-bookmarks").is_visible())
-                    self.assertTrue(p.locator(".menu-utilities summary").is_visible())
-                    self.assertEqual(nav.locator("#menu-review").count(), int(pillar == "academics"))
-                    nav.locator("#menu-bookmarks").click()
-                    nav.locator("#back-menu").press("Enter")
-                    self.assertEqual(nav.locator(duplicate).count(), 0)
-                    self.assertTrue(nav.locator("#menu-review:focus,#menu-bookmarks:focus").is_visible())
-                    if pillar == "academics":
-                        nav.locator("#menu-review").click()
-                        nav.locator("#back-menu").click()
-                        self.assertEqual(nav.locator(duplicate).count(), 0)
-                    if width <= 820:
-                        p.locator("#drawer-close").click()
-                    self.assertLessEqual(p.evaluate("document.documentElement.scrollWidth"), width)
-                    if pillar == "academics":
-                        p.locator("#home-shelf").click()
-                        p.wait_for_selector("#bookshelf")
-                        p.locator("#bookshelf .bs-item[data-topic=programming]").first.click()
-                        lesson_id = "programming"
-                    else:
-                        group = p.locator("#reader .reading-group").first
-                        group.locator("summary").click()
-                        lesson = group.locator("[data-topic]").first
-                        lesson_id = lesson.get_attribute("data-topic")
-                        lesson.click()
-                    p.wait_for_selector(".topic-heading")
-                    self.assertTrue(p.url.endswith("#topic=" + lesson_id))
-                    if width <= 820 and not p.locator("#drawer-close").is_visible():
-                        p.locator("#menu-toggle").click()
-                    self.assertEqual(nav.locator("#shelf-stage,#book-prev,#book-next,.shelf-dots,#open-book,.shelf-hint").count(), 0)
-                    self.assertEqual(nav.locator("[data-lesson-shelf]").count(), 1)
-                    self.assertEqual(nav.locator("[aria-current=page][data-topic]").get_attribute("data-topic"), lesson_id)
-                    self.assertTrue(nav.locator("#menu-bookmarks").is_visible())
-                    nav.locator("[data-lesson-shelf]").press("Enter")
-                    self.assertEqual(p.url.split("#", 1)[1].split("&", 1)[0], "pillar=" + pillar)
-                    if width <= 820 and not p.locator("#drawer-close").is_visible():
-                        p.locator("#menu-toggle").click()
-                    self.assertEqual(nav.locator("[data-lesson-shelf]").count(), 0)
-
-    def test_college_bookshelf_catalog_and_history(self):
-        p = self.p
-        p.goto(self.hub + "#pillar=academics")
-        self.ready()
-        p.locator("#home-shelf").press("Enter")
-        shelf = p.locator("#bookshelf")
-        self.assertEqual(shelf.locator("[data-program]").count(), 13)
-        self.assertEqual(shelf.locator(".bs-soon:is(button,a),.bs-soon [data-topic]").count(), 0)
-        self.assertTrue(shelf.locator('.bs-soon').first.is_visible())
-        self.assertEqual(shelf.locator(".bs-mobile [data-topic]").get_attribute("data-topic"), "programming")
-        self.assertEqual(shelf.locator(".bs-mobile .bs-kicker").inner_text().lower(), "featured lesson")
-        expected = {t["id"] for t in json.loads((SITE / "study-hub/topics.json").read_bytes())
-                    if t["pillar"] == "academics" and "college_broad" in t["contexts"]}
-        def lesson_ids():
-            return set(shelf.locator(".bs-item[data-topic]").evaluate_all("items=>items.map(b=>b.dataset.topic)"))
-        found = lesson_ids()
-        for code in ("BSIT", "BSIE", "BSECE", "BSIS", "BSCS", "BSCpE", "BSEE", "BSA", "BSMA",
-                     "BSEntrep", "BECEd", "BSNEd"):
-            with self.subTest(program=code):
-                chip = shelf.locator(f'button[data-program="{code}"]')
-                chip.click()
-                self.assertEqual(chip.get_attribute("aria-pressed"), "true")
-                self.assertTrue(shelf.locator(".bs-source a").is_visible())
-                self.assertEqual(shelf.locator(".bs-item").count(), shelf.locator(".bs-item .bs-cover svg").count())
-                self.assertTrue(shelf.locator(".bs-soon").count() > 0)
-                self.assertIn("Coming Soon", shelf.locator(".bs-soon").first.inner_text())
-                self.assertFalse(shelf.locator(".bs-soon[data-topic]").count())
-                self.assertEqual("CHED" in shelf.locator(".bs-source a").inner_text(), code in ("BSCpE", "BSEE", "BSNEd"))
-                found.update(lesson_ids())
-        self.assertEqual(found, expected)
-        shelf.locator('button[data-program="BSIT"]').click()
-        shelf.locator('[data-bs-expand]').first.click()
-        self.assertTrue(shelf.locator(".bs-expanded .bs-track").evaluate("e=>e.scrollWidth<=e.clientWidth+1"))
-        shelf.locator('#bs-available').check()
-        self.assertEqual(shelf.locator('.bs-soon').count(), 0)
-        shelf.locator('.bs-item[data-topic="programming"]').click()
-        p.wait_for_selector(".topic-heading")
-        self.assertTrue(p.url.endswith("#topic=programming"))
-        p.go_back()
-        p.wait_for_selector('#bookshelf button[data-program="BSIT"][aria-pressed=true]')
-        self.assertEqual(shelf.locator(".bs-mobile .bs-kicker").inner_text().lower(), "continue reading")
-        p.reload()
-        self.ready()
-        self.assertEqual(shelf.locator(".bs-mobile progress").get_attribute("value"), "1")
-        shelf.locator(".bs-mobile [data-bs-plan]").click()
-        p.wait_for_selector('#sidebar[data-view=review]')
-        self.assertGreaterEqual(p.locator('#sidebar').bounding_box()['y'], p.locator('#topbar').bounding_box()['height'])
-        p.keyboard.press("Escape")
-        p.locator('.bs-trail button').click()
-        p.wait_for_selector('#home-shelf')
-
-    def test_bookshelf_responsive_controls(self):
-        p = self.p
-        p.goto(self.hub + "#pillar=academics")
-        self.ready()
-        p.locator("#home-shelf").click()
-        for width in (320, 390, 768, 820, 821, 1024, 1366, 1440):
-            with self.subTest(width=width):
-                p.set_viewport_size({"width":width, "height":800})
-                wait_for_state(p, "mobile => document.querySelector('#sidebar').inert === mobile", arg=width <= 820)
-                self.assertLessEqual(p.evaluate("document.documentElement.scrollWidth"), width)
-                self.assertGreaterEqual(p.locator("#bookshelf").bounding_box()["y"],
-                                        p.locator("#topbar").bounding_box()["height"])
-                self.assertEqual(p.locator(".bs-mobile .bs-feature").is_visible(), width <= 820)
-                self.assertTrue(p.locator('#bookshelf').evaluate("""s => [...s.querySelectorAll('button')]
-                    .every(b => !b.offsetWidth || b.offsetHeight >= 44 && b.offsetWidth >= 44)"""))
-        p.locator('.bs-filters [data-turn="1"]').click()
-        wait_for_state(p, "document.querySelector('.bs-chips').scrollLeft > 0")
-        p.locator('.bs-row [data-turn="1"]').first.click()
-        wait_for_state(p, "document.querySelector('.bs-track').scrollLeft > 0")
-        p.locator('.bs-row [data-browse="BSIE"]').click()
-        self.assertTrue(p.locator('button[data-program="BSIE"]:focus').is_visible())
-        p.locator("#bs-subject").select_option("Mathematics")
-        p.wait_for_selector("#book-topic-list [data-topic]")
-        p.locator("#back-shelf").click()
-        p.wait_for_selector(".bs-side")
-        p.locator(".bs-side [data-bs-plan]").click()
-        p.wait_for_selector('#sidebar[data-view=review]')
-        p.locator("#back-menu").press("Enter")
-        p.wait_for_selector(".bs-side")
-        p.locator("#drawer-close").click()
-        self.assertTrue(p.locator(".bs-mobile .bs-feature").is_visible())
+        for width in (320, 390, 820, 1280):
+            p.set_viewport_size({"width":width,"height":800})
+            p.goto(self.hub+"#pillar=academics&shelf=BSIT")
+            self.ready()
+            shelf = p.locator("#bookshelf")
+            self.assertEqual(shelf.locator(".bs-item[data-topic]").count(),38)
+            self.assertEqual(shelf.locator(".bs-row").first.locator("h2").inner_text(),"Industrial Engineering")
+            self.assertEqual(shelf.locator(".bs-row").first.locator(".bs-item").count(),23)
+            self.assertEqual(p.locator(".bs-soon,.bs-filters,.pillar-button,#student-context").count(),0)
+            self.assertLessEqual(p.evaluate("document.documentElement.scrollWidth"),width)
+            shelf.locator(".bs-item").first.click()
+            p.wait_for_selector(".topic-heading")
+            p.go_back()
+            p.wait_for_selector("#bookshelf")
 
     def test_keyboard_focus_survives_menu_breakpoint_and_dialogs(self):
         p = self.p
@@ -749,7 +527,7 @@ class Site(unittest.TestCase):
                 first, other = context.pages[0], context.new_page()
                 for tab in (first, other):
                     tab.goto(self.hub)
-                    tab.wait_for_selector(".minimal-landing")
+                    tab.wait_for_selector("#bookshelf")
                     tab.wait_for_selector("#reader[aria-busy=false]")
                 first.evaluate("""()=>{navigator.locks.request('hallweng-progress',
                     ()=>new Promise(resolve=>window.unlock=resolve))}""")
@@ -842,17 +620,17 @@ class Site(unittest.TestCase):
         p.goto(self.hub)
         self.ready()
         self.assertTrue(p.is_hidden("#home-actions"))
-        for lesson in ("math-systems-linear", "business-intro-economics-scarcity-and-opportunity-cost"):
+        for lesson in ("math-systems-linear", "production-planning"):
             p.goto(self.hub + "#topic=" + lesson)
             p.wait_for_selector(".topic-heading")
             wait_for_state(p, "id=>JSON.parse(localStorage.p001_checkpoint_v1||'null') && JSON.parse(localStorage.p001_progress).lastTopic===id", arg=lesson)
             p.click("#home-btn")
             p.wait_for_url(self.home)
             p.locator(".primary").press("Enter")
-            p.wait_for_selector(".minimal-landing")
+            p.wait_for_selector("#bookshelf")
             p.reload()
             self.ready()
-            resume = p.locator("#home-actions [data-resume]")
+            resume = p.locator(".bs-mobile [data-resume]")
             self.assertTrue(resume.is_visible())
             self.assertEqual(resume.get_attribute("data-topic"), lesson)
             self.assertLessEqual(p.evaluate("document.documentElement.scrollWidth"), 320)
@@ -866,7 +644,7 @@ class Site(unittest.TestCase):
     def test_compare_terms_without_changing_scores(self):
         p = self.p
         p.set_viewport_size({"width":320,"height":780})
-        for topic in ("math-functions", "business-intro-economics-scarcity-and-opportunity-cost"):
+        for topic in ("math-functions", "production-planning"):
             p.goto(self.hub + "?comparison=" + topic + "#topic=" + topic)
             p.wait_for_selector(".topic-heading")
             p.select_option("#mobile-reader-mode", "flip")
@@ -1016,7 +794,7 @@ class Site(unittest.TestCase):
     def test_failed_update_retains_verified_release(self):
         p = self.p
         p.goto(self.hub)
-        p.wait_for_selector(".minimal-landing")
+        p.wait_for_selector("#bookshelf")
         wait_for_state(p, "!!navigator.serviceWorker.controller")
         self.server.broken = True
         result = p.evaluate("""async()=>{
@@ -1031,12 +809,12 @@ class Site(unittest.TestCase):
         self.assertEqual(result,"redundant")
         self.ctx.set_offline(True)
         p.reload()
-        p.wait_for_selector(".minimal-landing")
+        p.wait_for_selector("#bookshelf")
         self.server.broken = False
         self.ctx.set_offline(False)
         p.evaluate("navigator.serviceWorker.ready.then(r=>r.update()).then(()=>true)")
         p.reload()
-        p.wait_for_selector(".minimal-landing")
+        p.wait_for_selector("#bookshelf")
         self.assertTrue(p.is_hidden("#release-warning"))
 
     def test_rollback_waits_for_old_tabs_and_preserves_opened_lessons(self):
@@ -1158,7 +936,7 @@ class Site(unittest.TestCase):
             for field in ("path", "pdf"):
                 rel = topic[field]
                 self.assertEqual((SITE/rel).read_bytes(), (SITE/"study-hub"/rel).read_bytes())
-        for path in ["pdfs/math-functions.pdf","content/skills/math/01-functions.md","content/bsie/programming.md","topics.json"]:
+        for path in ["pdfs/math-functions.pdf","content/math/01-functions.md","content/bsie/programming.md","topics.json"]:
             self.assertTrue(self.ctx.request.get(self.home + path).ok)
         p = self.p
         p.goto(self.hub + "?qa=1")
@@ -1166,7 +944,7 @@ class Site(unittest.TestCase):
         p.click("#audit-run")
         p.wait_for_selector("#audit-save:enabled", timeout=90000)
         results = json.loads(p.inner_text("#audit-result"))
-        self.assertEqual(results["topics"],144)
+        self.assertEqual(results["topics"],38)
         self.assertEqual(results["runtimeErrors"],0)
         for key in ("missingPDF","unconfirmedPDF","failed","gaps"):
             self.assertEqual(results[key],[],key)

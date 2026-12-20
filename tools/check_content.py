@@ -119,11 +119,7 @@ def check():
         )
         if count < 1500:
             depth.append(name)
-        measured = e["pillar"] == "academics" or (
-            e["pillar"] == "skills"
-            and e["subject"] == "English"
-            and name.startswith("skills-english-")
-        )
+        measured = e["pillar"] == "academics"
         require(measured == e["capabilities"]["assessments"], name + " policy")
         if measured:
             graded += 1

@@ -45,14 +45,15 @@
         "pattern": "^content/[a-z0-9/-]+[.]md$"
       },
       "pillar": {
-        "enum": [
-          "academics",
-          "skills",
-          "business"
-        ]
+        "const": "academics"
       },
       "subject": {
-        "type": "string"
+        "enum": [
+          "Industrial Engineering",
+          "Mathematics",
+          "Physics",
+          "Statistics and Probability"
+        ]
       },
       "title": {
         "type": "string"
@@ -88,7 +89,7 @@
         "type": "object",
         "properties": {
           "assessments": {
-            "type": "boolean"
+            "const": true
           }
         },
         "required": [
@@ -162,8 +163,14 @@
         "type": "string",
         "pattern": "^[0-9a-f]{64}$"
       },
-      "pdf_bytes": {"type": "integer", "minimum": 1},
-      "pdf_pages": {"type": "integer", "minimum": 1},
+      "pdf_bytes": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "pdf_pages": {
+        "type": "integer",
+        "minimum": 1
+      },
       "pdf_sha256": {
         "type": "string",
         "pattern": "^[0-9a-f]{64}$"
@@ -180,52 +187,6 @@
         "const": "KitePorch"
       }
     },
-    "additionalProperties": true,
-    "if": {
-      "anyOf": [
-        {
-          "properties": {
-            "pillar": {
-              "const": "academics"
-            }
-          }
-        },
-        {
-          "properties": {
-            "pillar": {
-              "const": "skills"
-            },
-            "subject": {
-              "const": "English"
-            },
-            "id": {
-              "pattern": "^skills-english-"
-            }
-          }
-        }
-      ]
-    },
-    "then": {
-      "properties": {
-        "capabilities": {
-          "properties": {
-            "assessments": {
-              "const": true
-            }
-          }
-        }
-      }
-    },
-    "else": {
-      "properties": {
-        "capabilities": {
-          "properties": {
-            "assessments": {
-              "const": false
-            }
-          }
-        }
-      }
-    }
+    "additionalProperties": true
   }
 }
