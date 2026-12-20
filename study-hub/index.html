@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-3ckAHdrLaL8RsuiDNqAbwgfSc98aGLUYfRXwd8QBKRk=' 'sha256-fQfnjC2uSZP9bCdilFUN1sYKJr+R3S/tBPAo4Qrll6A=' 'sha256-Hh0koiGjZ2o7NPQYJVg6WLOYh4ONYbu8wqch0dIfMsw='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; worker-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-3ckAHdrLaL8RsuiDNqAbwgfSc98aGLUYfRXwd8QBKRk=' 'sha256-AxcBLxQNb+F8WhYlDt0kV77Z47XFBoSIay1rr5CS1aM=' 'sha256-Hh0koiGjZ2o7NPQYJVg6WLOYh4ONYbu8wqch0dIfMsw='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; worker-src 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="KitePorch Study Hub offers free lessons for Industrial Engineering. No account needed.">
   <meta name="color-scheme" content="light dark">
@@ -27,15 +27,15 @@
     #loading-hw small{font:500 13px/20px Arial,sans-serif}
   </style>
   <template id="release-files">
-    <link rel="stylesheet" href="./style.css?v=kiteporch-20261220-ie2" integrity="sha384-fTbWx1y4x2ZvGa95ZYZFj6AyW5Bh1/oDK22/ixMu5tYU62iZ++P8VNXrKqBO6IjQ">
+    <link rel="stylesheet" href="./style.css?v=kiteporch-20261220-ie3" integrity="sha384-oaD+T2zKvYQkmpwfpvdmUw22Z0q97EJ58TP/8vALpq+GmBgWeHVQ9ry4PFF1FdmT">
     <script defer src="./vendor/js-yaml-4.3.3.min.js" integrity="sha384-ZEeSHfvJKG+PnrXFTi/PguKM6OSYNByT/g9YWQe5tTK8InaSetTpbVDP2PKxm90p"></script>
     <script defer src="./vendor/marked-12.0.2.min.js" integrity="sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi"></script>
-    <script defer src="./app.js?v=kiteporch-20261220-ie2" integrity="sha384-Y1atw+M54JkznRiBwui6W8lzhOHT5DoQloHan0L1zKBlf0PiKwHS9ukPvcslGeVF"></script>
+    <script defer src="./app.js?v=kiteporch-20261220-ie3" integrity="sha384-ztf5O05ndQUd3+GuoVjhNmThflnoKjB98xaOLSFtMcmQlQBgvGnEG6ek1XJgB9bg"></script>
   </template>
   <script>
     (() => {
       document.documentElement.dataset.starting = '';
-      const expected = 'kiteporch-20261220-ie2';
+      const expected = 'kiteporch-20261220-ie3';
       // This public catalog is needed by every route. Overlap the first
       // transfer with script loading. Only the app may validate and use it.
       const controller = new AbortController();

@@ -12,7 +12,7 @@ Content uses the same identifiers and controls. The body adds objectives, key_te
 
 ## Assessment
 
-Academics and the Skills subject English with a skills-english- ID require capabilities.assessments set to true. Set it to false everywhere else. Add quiz, worked_problems and optional practice_problems and spot_the_mistake arrays only to assessed lessons. Other guides do not award progress, grades or diagnoses. Ordinary bookmarks and last-opened navigation are available for every lesson.
+All 38 active lessons use the academics pillar and require capabilities.assessments set to true. Include quiz and worked_problems. Additional practice_problems and spot_the_mistake arrays are optional. Keep the catalog, lesson metadata and PDF aligned.
 
 Multiple-choice entries use id, question, difficulty, four distinct choices prefixed A. through D., answer as a letter, explanation and concept. Identification uses type identification, a text answer and optional aliases. Applied items use variant true. Number-only model items reserve the model- prefix and use three-decimal final rounding when necessary. Contrast pairs reserve contrast- and require both terms in order. Do not use those prefixes for ordinary authored text.
 
@@ -25,7 +25,7 @@ Review timing follows the local clock. A wrong response resets the box. Correct 
 1. Update YAML and the matching entry together. Keep prerequisites acyclic. Maintain keywords, aliases and formula names for search before a lesson is opened. Record which source actually supports each new claim.
 2. Export a matching A4 booklet to pdfs/<id>.pdf or an explicitly listed site-relative PDF path. Use embedded fonts, selectable black type and a host-independent `#topic=<id>` footer. Recheck answers before release.
 3. Run `python tools/rehash.py` from the site folder after reviewing the changes. It calculates byte hashes and updates the manifest digest in app.js. The script does not validate academic content. No script runs at deployment.
-4. Validate the schema, check JavaScript syntax, test a fresh deep link and run ?qa=1. When updating a local dependency, update its vendor file, license notice, SHA-384 digest in index.html and pinned filename in tools/editorial.py. Change cache tokens in HTML, CSS and JavaScript together for a new app release.
+4. Regenerate the directory and integrity files, synchronize the root copies and run the tests in [the release checklist](VERIFICATION.md). Keep vendor files, licenses and pinned digests together when updating dependencies.
 5. Publish all files as a unit. If a release fails, restore the entire previous site together. Do not reset local progress to fix a mismatched deployment.
 
 

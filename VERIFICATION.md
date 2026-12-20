@@ -1,3 +1,60 @@
+# IE pilot release and recovery
+
+## Check the release
+
+Use a clean checkout of the current main revision on Linux with Node 24, Python 3.12 and Chrome. Run the following from the repository root. Choose a fresh staging directory for every run.
+
+```bash
+python -m pip install -r tools/requirements.txt
+export CHROME_BIN="$(command -v google-chrome)"
+export PAGES_DIR="$(mktemp -d)/site"
+node --check home.js
+node --check study-hub/app.js
+node --check study-hub/sw.js
+node --check study-hub/catalog-worker.js
+node --check study-hub/offline-map.js
+node --test tools/*.test.cjs
+python -B tools/check_content.py
+python -B tools/release.py --stage "$PAGES_DIR"
+python -B tools/browser_test.py
+python -B tools/site_test.py
+python -B tools/measure.py
+```
+
+The expected catalog has 23 IE and 15 supporting lessons with 38 matching PDFs. Both experimental switches stay off. If a check fails, inspect the first failure before changing any reference values.
+
+For an approved lesson edit, regenerate its PDF with `python tools/print_lesson.py TOPIC_ID` using ReportLab and the DejaVu system fonts. Run `python tools/rehash.py` after reviewing the lesson and the PDF. For a shell change, update the same release marker in the Hub HTML, JavaScript and CSS. Rebuild with `python tools/booklet_index.py`, `python tools/seal_assets.py` and `python tools/release.py --sync-legacy` as applicable. Review the diff, then repeat the checks. Never regenerate hashes during verification.
+
+## Publishing and rollback
+
+In repository **Settings → Pages → Build and deployment → Source**, select **GitHub Actions**. Branch publishing runs independently and can publish a failed revision. The Study Hub workflow checks the actual source. A branch publishing warning means verification alone cannot block deployment.
+
+With the Actions source selected, a main push runs the checks, checks the dependencies and staged files, then publishes the verified artifact only if main still points to that revision. The owner can also run **Study Hub** manually on main with its full current commit SHA. Check both the verification and publish jobs. A skipped publish job is not evidence of a protected deployment.
+
+After release, open the homepage, bookshelf and Production Planning lesson in a clean browser. Check its quiz and PDF. Open a lesson online and retry it offline in the same profile. If a release breaks, revert only the faulty changes with a new commit on main, preserving later edits. Repeat the checks and confirm the Pages deployment. Avoid clearing student data.
+
+## Support
+
+During a pilot, tell students who will receive reports before they begin. Open **Found a mistake?** and add the section, problem and expected answer. Copy the report or choose a recipient in the device share menu. Reports include the public lesson link, version and entered note. They do not automatically reach the maintainer. Never request progress codes or personal information in public issues.
+
+For a broken lesson, collect the lesson link, release marker, browser and steps. Reproduce in a clean profile, then check the catalog and offline inventory. For a disputed answer, follow the [review procedure](CURRICULUM.md). Record the resolution and tell the reporter which version fixes it.
+
+For a stale page, reconnect, close old Hub tabs and use **Reload website files**. For conflicting progress, keep a private export of each session before importing anything. Check the preview and use **Restore pre-import snapshot** if needed. If local data has already been erased and no export exists, there is no server copy to restore.
+
+## Performance and field checks
+
+The measurement script runs five cold starts per route at 390 × 844 with touch emulation, 4× CPU slowdown, 80 ms latency, 500,000 bytes/s down and service workers blocked. The median ready time measures navigation through the route-specific ready selector. Paint timing, layout shifts and one interaction are lab observations. Compare like-for-like runs before changing the site.
+
+The [first benchmark run](https://github.com/hallasgojerwinbagangan-bit/project-001/actions/runs/50579715343) at commit `3f7e8d1` measured median ready times of 0.48 seconds on the homepage, 1.33 seconds on the shelf and 1.73 seconds for Production Planning. These measurements precede the updated correction form.
+
+On a physical entry-level Android phone, record model, Android and Chrome versions and network conditions. Use a separate test profile. Repeat the three routes five times, timing until the primary control responds. Check keyboard focus, quiz submission, offline reopening and PDF download. Keep raw timings and report failures alongside medians. This field check and the [student pilot](CURRICULUM.md) require real participants or hardware.
+
+---
+
+## Historical checks
+
+The following entries document earlier releases. Their catalog counts, routes and commands may differ from the current pilot.
+
 # KitePorch · 18 December 2026
 
 Runtime marker `kiteporch-20261218-brand1`. Checked locally against [the preceding release](https://github.com/hallasgojerwinbagangan-bit/project-001/tree/9eddc6711f159c7f20c1a5dc68342faef43931f2).

@@ -733,14 +733,32 @@ class Site(unittest.TestCase):
         p = self.p
         p.goto(self.hub + "?private=never-copy#topic=math-systems-linear")
         p.wait_for_selector(".topic-heading")
+        p.click(".lesson-report summary")
+        p.fill("#report-note", "Example 2: check the sign.")
         p.click("[data-report-topic]")
         wait_until_true(p, "async()=> (await navigator.clipboard.readText()).includes('KitePorch')")
         report = p.evaluate("navigator.clipboard.readText()")
-        for part in ("Systems of Linear Equations","Section","Issue","math-systems-linear",
+        for part in ("Example 2: check the sign.","Systems of Linear Equations","Section","Issue","math-systems-linear",
                      "Lesson version",p.evaluate("document.documentElement.dataset.p001AppRelease")):
             self.assertIn(part,report)
         for part in ("never-copy","p001_","lastTopic","bestQuiz","bookmarks"):
             self.assertNotIn(part,report)
+
+    def test_correction_share_is_explicit(self):
+        p = self.p
+        p.add_init_script("""Object.defineProperty(navigator, 'share', {value: async ({text}) => {
+            window.sharedReports.push(text);
+        }}); window.sharedReports = [];""")
+        p.goto(self.hub + "?private=never-copy#topic=production-planning")
+        p.click(".lesson-report summary")
+        p.fill("#report-note", "Check the time units")
+        self.assertEqual(p.evaluate("window.sharedReports"), [])
+        p.click("[data-share-report]")
+        reports = p.evaluate("window.sharedReports")
+        self.assertEqual(len(reports), 1)
+        self.assertIn("Check the time units", reports[0])
+        self.assertIn("#topic=production-planning", reports[0])
+        self.assertNotIn("never-copy", reports[0])
 
     def test_offline_scope_missing_lesson_reconnect_and_cache_repair(self):
         p = self.p

@@ -1,6 +1,12 @@
 # Architecture and risk register
 
-## Step 4 · 17 December 2026
+## Current IE pilot
+
+The static homepage links to the Study Hub shelf and a script-free PDF directory. The Hub loads 38 catalog entries. Scores and bookmarks stay in the browser. A lesson report uses the clipboard or the device share menu and has no server endpoint. The offline worker covers the Hub and previously opened lessons. See [release and recovery](VERIFICATION.md) for the current checks.
+
+## Historical decisions · 17 December 2026
+
+The entries below predate the IE pilot and describe retired sections as well as retained features.
 
 The root and Study Hub are independent static entries. The header link returns to the Hub landing page. The menu and Hub landing page also offer KitePorch home. A fixed path handles old fragments. The root never reads the study database. All registration URLs, the manifest identity, the scope and Hub assets resolve inside the Hub folder.
 

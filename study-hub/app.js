@@ -613,7 +613,7 @@
     return;
   }
 
-  const RELEASE = 'kiteporch-20261220-ie2';
+  const RELEASE = 'kiteporch-20261220-ie3';
   const GUIDED_CASE_PILOT = false;
   const HOME_STARTER_ENABLED = false; // Independent opt-in, never enabled by a query parameter.
   if (document.documentElement.dataset.p001AppRelease === RELEASE) return;
@@ -848,7 +848,7 @@
   function impactData(){const records=state.progress;const academicOnly=obj=>Object.fromEntries(Object.entries(obj).filter(([id])=>measured(topicById(id))));return {schemaVersion:4,concepts:concepts(),topicsVisited:records.visited.filter(id=>measured(topicById(id))).length,bestQuiz:academicOnly(records.bestQuiz),levels:academicOnly(records.levels),mastery:{best:academicOnly(records.mastery.best),cleared:Object.fromEntries(Object.entries(academicOnly(records.mastery.items)).map(([id,items])=>[id,{attempted:Object.keys(items).length,cleared:Object.values(items).filter(r=>r.cleared).length}]))},rootCauses:academicOnly(records.rootCauses),activity:records.activity,bookmarkCounts:Object.fromEntries(BOOKMARK_TYPES.map(k=>[k,bookmarks[k].length]))};}
   function renderTrust(){
     restoreConnectionLine();state.currentId=null;activePack=null;readerMode='full';$('reader').classList.remove('quick-review');$('reader').dataset.readerMode='full';++bookletRequest;bookletAbort?.abort();$('study-layout').dataset.page='home';document.title='Trust & adoption — KitePorch';
-    $('reader').innerHTML=`<div class="trust-page"><div class="charter-nav"><button type="button" data-home class="pillar-back">← Back to home</button><button type="button" class="trust-link" aria-haspopup="dialog" aria-controls="about-modal" data-about>About us</button></div><p class="eyebrow">KitePorch / PRIVACY & ACCESSIBILITY</p><h1>Trust Charter</h1><div class="summary"><strong>Free to use · No account needed · No ads</strong><p>Your progress stays in this browser unless you export or share it. Anyone using the same browser profile can see it. KitePorch has no analytics enabled. GitHub Pages hosts the site and processes requests for its files.</p></div><h2>Accessibility & control</h2><label class="check-label"><input type="checkbox" id="low-data" ${lowData?'checked':''}> Use less data and reduce visual effects</label><p class="when">The Hub can save opened lessons for offline reading in supported browsers. Copies may expire. Download PDFs from Print or Book while connected. Clearing progress leaves offline lessons, downloads and browser history in place.</p><button type="button" data-clear-local>Clear my KitePorch data</button><h2>Your study progress</h2><p>Review your activity, download your quiz results and choose lessons to share.</p><button type="button" data-info="portfolio">Open study summary →</button><h2>Using lessons in class</h2><p>Check the topics against your syllabus before you study. You can share a study pack or print a lesson PDF. When sharing copies, follow the license in each lesson and credit the author. If you spot an error, include the lesson title and section in your report.</p>${Object.entries(PACKS).map(([id,p])=>`<button class="queue-topic" type="button" data-pack="${id}"><span>${esc(p.title)}</span>→</button>`).join('')}<h2>V2 gate</h2><p>A native app, community contributions and expanded tracks are deferred. Evaluate actual learning outcomes, content accuracy and device performance before expanding.</p><p class="when">Public Markdown and repository URLs can identify their author. Shared links contain this site’s public address. Earlier revisions remain in Git history.</p></div>`;
+    $('reader').innerHTML=`<div class="trust-page"><div class="charter-nav"><button type="button" data-home class="pillar-back">← Back to home</button><button type="button" class="trust-link" aria-haspopup="dialog" aria-controls="about-modal" data-about>About us</button></div><p class="eyebrow">KitePorch / PRIVACY & ACCESSIBILITY</p><h1>Trust Charter</h1><div class="summary"><strong>Free to use · No account needed · No ads</strong><p>Your progress stays in this browser unless you export or share it. Anyone using the same browser profile can see it. KitePorch has no analytics enabled. GitHub Pages hosts the site and processes requests for its files.</p></div><h2>Accessibility & control</h2><label class="check-label"><input type="checkbox" id="low-data" ${lowData?'checked':''}> Use less data and reduce visual effects</label><p class="when">The Hub can save opened lessons for offline reading in supported browsers. Copies may expire. Download PDFs from Print or Book while connected. Clearing progress leaves offline lessons, downloads and browser history in place.</p><button type="button" data-clear-local>Clear my KitePorch data</button><h2>Your study progress</h2><p>Review your activity, download your quiz results and choose lessons to share.</p><button type="button" data-info="portfolio">Open study summary →</button><h2>Using lessons in class</h2><p>Check the topics against your syllabus before you study. You can share a study pack or print a lesson PDF. When sharing copies, follow the license in each lesson and credit the author. To flag an error, open “Found a mistake?” at the end of the lesson. Copy the report or share it with your teacher.</p>${Object.entries(PACKS).map(([id,p])=>`<button class="queue-topic" type="button" data-pack="${id}"><span>${esc(p.title)}</span>→</button>`).join('')}<h2>V2 gate</h2><p>A native app, community contributions and expanded tracks are deferred. Evaluate actual learning outcomes, content accuracy and device performance before expanding.</p><p class="when">Public Markdown and repository URLs can identify their author. Shared links contain this site’s public address. Earlier revisions remain in Git history.</p></div>`;
   }
   function renderPortfolio(){
     restoreConnectionLine();state.currentId=null;activePack=null;readerMode='full';$('reader').classList.remove('quick-review');$('reader').dataset.readerMode='full';++bookletRequest;bookletAbort?.abort();$('study-layout').dataset.page='home';document.title='Study summary — KitePorch';const d=impactData();
@@ -3373,7 +3373,14 @@
       ${!terms && !formulas ? '<p class="sheet-empty">No formulas or key terms are listed for this topic.</p>' : ''}
       <div class="body-content" id="notes-section" role="region" aria-label="Lesson notes" data-full-only></div>
       ${section('Step-by-step worked problems', problems ? `<button type="button" id="expand-all-problems">Expand All Steps in All Problems</button>${problems}` : '', 'id="worked-section"')}
-      <div id="alternate-reader" class="hidden"></div><button type="button" class="report-topic" data-report-topic>Copy correction template</button><p class="print-only print-canonical">KitePorch · #topic=${esc(m.id)} · ${esc(m.license||'License not specified')}</p><section class="print-only" id="print-full-quiz"></section>`;
+      <div id="alternate-reader" class="hidden"></div><details class="lesson-report">
+        <summary>Found a mistake?</summary>
+        <label for="report-note">Which section or question needs a correction?</label>
+        <textarea id="report-note" rows="3" maxlength="1000" autocomplete="off" aria-describedby="report-help" placeholder="Describe the issue and what you expected."></textarea>
+        <p id="report-help">Leave out personal details. The report includes this lesson’s link and version. Choose who receives it, such as your teacher. KitePorch doesn’t receive a copy.</p>
+        <button type="button" class="report-topic" data-report-topic>Copy report</button>
+        ${typeof navigator.share === 'function' ? '<button type="button" class="report-topic" data-share-report>Share report…</button>' : ''}
+      </details><p class="print-only print-canonical">KitePorch · #topic=${esc(m.id)} · ${esc(m.license||'License not specified')}</p><section class="print-only" id="print-full-quiz"></section>`;
     $('topic-network-slot').replaceWith($('connection-line'));
     updateNetwork();
     const notes = $('notes-section');
@@ -3610,6 +3617,23 @@
     }
   }
 
+  async function shareCorrection(useShare) {
+    const topic = topicById(state.currentId);
+    if (!topic) return;
+    const {title, id, version} = topic.meta;
+    const note = $('report-note').value.trim();
+    const text = [
+      'KitePorch correction report', `Lesson: ${title}`, `Topic: ${id}`,
+      `Lesson version: ${version}`, `Hub: ${RELEASE}`, `View: ${readerMode}`,
+      `Section and Issue: ${note || '[describe the mistake here]'}`, topicUrl(id)
+    ].join('\n');
+    if (useShare && typeof navigator.share === 'function') {
+      try { await navigator.share({text}); return; }
+      catch (error) { if (error?.name === 'AbortError') return; }
+    }
+    await copyText(text, 'Report copied. Paste it into a message to share it.');
+  }
+
   async function shareTopic() {
     const topic = topicById(state.currentId);
     const link=topic?topicUrl(topic.meta.id):activePack?canonicalUrl()+'#pack='+activePack:canonicalUrl();
@@ -3701,7 +3725,7 @@
       else if(e.target.closest('[data-impact-copy]'))copyText(JSON.stringify(impactData(),null,2),'Study summary copied.');
       else if(e.target.closest('[data-impact-download]')){const u=URL.createObjectURL(new Blob([JSON.stringify(impactData(),null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='kiteporch-impact.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
       else if(e.target.closest('[data-study-pack-copy]'))copyStudyPack();
-      else if(e.target.closest('[data-report-topic]')){const t=topicById(state.currentId);if(t)copyText(`KitePorch correction report\nLesson: ${t.meta.title}\nTopic: ${t.meta.id}\nLesson version: ${t.meta.version}\nHub: ${RELEASE}\nView: ${readerMode}\nSection or question: [specify]\nIssue: [describe]\nSuggested correction and evidence: [optional]\n${topicUrl(t.meta.id)}`,'Template copied. Fill it in and share it separately. Nothing has been sent.');}
+      else if(e.target.closest('[data-report-topic],[data-share-report]')) shareCorrection(!!e.target.closest('[data-share-report]'));
       else if(e.target.closest('[data-assessment]')) {const topic=topicById(state.currentId); if(topic)openAssessment(topic,e.target.closest('[data-assessment]').dataset.assessment);}
       else if (mode) setReaderMode(mode.dataset.mode);
       else if (practice) openPractice(practice.dataset.practice);
